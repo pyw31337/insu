@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "insu-20261201T081704Z",
-  "observed_at": "2026-12-01T08:17:04.329153+00:00",
+  "run_id": "insu-20261202T144925Z",
+  "observed_at": "2026-12-02T14:49:25.394978+00:00",
   "service_id": "insu",
   "source": "persisted_policy_ledger",
   "stages": {
