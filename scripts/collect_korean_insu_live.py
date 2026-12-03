@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""
+scripts/collect_korean_insu_live.py
+렛츠인슈(Let's Insu) 실데이터 수집 및 법령·공시 교차검증 엔진
+1. 금융감독원(fss.or.kr) 보험/분쟁조정 보도자료·소비자안내 실시간 수집
+2. 32개 생·손보사 공식 공시실 카탈로그 & 260건 약관/사업방법서 문서 인덱스 동기화 (단일 진실 소스)
+3. 렛츠로(pyw31337/law)의 보험 관련 실제 판례·국회 의안 교차 연결
+4. 외부 실수집 vs 큐레이션 시드 원장 분리 기록
+"""
+from __future__ import annotations
+
+import json
+import re
+import sqlite3
+import ssl
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+KST = timezone(timedelta(hours=9))
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "data"
+DEV_DIR = ROOT.parent
+
+
+def ssl_ctx():
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    return ctx
+
+
+def fetch_text(url: str, timeout: int = 15) -> str:
+    req = Request(url, headers={"User-Agent": "Mozilla/5.0 (LetsInsu/3.5)"})
+    with urlopen(req, timeout=timeout, context=ssl_ctx()) as r:
+        return r.read().decode("utf-8", errors="ignore")
+
+
+def collect_fss_notices() -> list[dict]:
+    """금융감독원 공식 보도자료·분쟁조정(보험 관련) 실시간 수집."""
+    results: dict[str, dict] = {}
+    queries = ["보험", "실손", "분쟁조정"]
+    for kw in queries:
+        try:
+            qs = urlencode({"menuNo": "200218", "searchCnd": "1", "searchWrd": kw})
+            url = f"https://www.fss.or.kr/fss/bbs/B0000188/list.do?{qs}"
+            page = fetch_text(url, timeout=12)
+            links = re.findall(r'<a[^>]+href="(/fss/bbs/B0000188/view\.do[^"]+)"[^>]*>(.*?)</a>', page, re.S)
+            for href, raw_title in links:
+                title = re.sub(r"<[^>]+>", " ", raw_title)
+                title = re.sub(r"\s+", " ", title).strip()
+                m = re.search(r"nttId=(\d+)", href)
+                ntt_id = m.group(1) if m else href
+                if not title or len(title) < 4:
+                    continue
+                results[ntt_id] = {
+                    "id": f"fss:{ntt_id}",
+                    "source": "fss.or.kr/B0000188",
+                    "source_id": ntt_id,
+                    "title": title,
+                    "keyword": kw,
+                    "url": "https://www.fss.or.kr" + href.replace("&amp;", "&"),
+                    "provenance": "external_live_fss",
+                }
+        except Exception as e:
+            print(f"[warn] FSS fetch ({kw}) failed: {e}")
+    return list(results.values())
+
+
+def sync_provider_docs() -> tuple[list[dict], list[dict]]:
+    """newsboard-local/news/data/insu 또는 기존 저장 데이터에서 32개 보험사 & 260건 약관 문서 인덱스 동기화."""
+    nb_insu = DEV_DIR / "newsboard-local" / "news" / "data" / "insu"
+    providers: list[dict] = []
+    docs: list[dict] = []
+
+    prov_file = nb_insu / "provider_catalog.json"
+    if not prov_file.exists():
+        prov_file = DATA / "provider_catalog.json"
+    if prov_file.exists():
+        pdata = json.loads(prov_file.read_text(encoding="utf-8"))
+        providers = pdata.get("providers") or []
+        (DATA / "provider_catalog.json").write_text(
+            json.dumps({"updated_at": datetime.now(KST).isoformat(), "count": len(providers), "providers": providers}, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+    doc_file = nb_insu / "document_index.json"
+    if not doc_file.exists():
+        doc_file = DATA / "insu_document_index.json"
+    if doc_file.exists():
+        ddata = json.loads(doc_file.read_text(encoding="utf-8"))
+        raw_docs = ddata.get("documents") or []
+        for row in raw_docs:
+            docs.append({
+                "sha256": row.get("sha256"),
+                "format": row.get("format"),
+                "text_chars": row.get("text_chars", 0),
+                "document_kinds": row.get("document_kinds") or [],
+                "date_candidates": (row.get("date_candidates") or [])[:5],
+                "indexed_at": row.get("indexed_at"),
+            })
+        (DATA / "insu_document_index.json").write_text(
+            json.dumps({"updated_at": datetime.now(KST).isoformat(), "count": len(docs), "documents": docs}, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    return providers, docs
+
+
+def crosslink_law_insurance() -> dict:
+    """렛츠로(law) 원장에서 보험 관련 실제 판례·국회 의안 교차 연결."""
+    linked_prec: list[dict] = []
+    linked_bills: list[dict] = []
+
+    # 1. local law repo or GitHub raw
+    law_dir = DEV_DIR / "law" / "data"
+    lawgo_data = None
+    bills_data = None
+
+    if (law_dir / "korean_lawgo_live.json").exists():
+        lawgo_data = json.loads((law_dir / "korean_lawgo_live.json").read_text(encoding="utf-8"))
+    else:
+        try:
+            lawgo_data = json.loads(fetch_text("https://raw.githubusercontent.com/pyw31337/law/main/data/korean_lawgo_live.json", timeout=15))
+        except Exception:
+            pass
+
+    if (law_dir / "korean_bills_live.json").exists():
+        bills_data = json.loads((law_dir / "korean_bills_live.json").read_text(encoding="utf-8"))
+    else:
+        try:
+            bills_data = json.loads(fetch_text("https://raw.githubusercontent.com/pyw31337/law/main/data/korean_bills_live.json", timeout=15))
+        except Exception:
+            pass
+
+    ins_re = re.compile(r"보험|실손|의료|건강보험|손해배상|면책|자동차")
+    if lawgo_data:
+        for p in lawgo_data.get("precedents_recent") or []:
+            text = f"{p.get('case_name', '')} {p.get('holding', '')} {p.get('category', '')}"
+            if ins_re.search(text):
+                linked_prec.append({
+                    "id": p.get("id"),
+                    "source": p.get("source"),
+                    "source_id": p.get("source_id"),
+                    "case_name": p.get("case_name"),
+                    "case_number": p.get("case_number"),
+                    "judgment_date": p.get("judgment_date"),
+                    "court": p.get("court"),
+                    "official_url": p.get("official_url"),
+                })
+
+    if bills_data:
+        for b in bills_data.get("bills") or []:
+            if b.get("domain") == "보험·의료" or ins_re.search(b.get("bill_name", "")):
+                linked_bills.append({
+                    "id": b.get("id"),
+                    "bill_no": b.get("bill_no"),
+                    "bill_name": b.get("bill_name"),
+                    "propose_dt": b.get("propose_dt"),
+                    "proc_result": b.get("proc_result"),
+                    "detail_link": b.get("detail_link"),
+                })
+
+    return {"precedents": linked_prec[:40], "bills": linked_bills[:40]}
+
+
+def main():
+    DATA.mkdir(parents=True, exist_ok=True)
+    now_kst = datetime.now(KST).isoformat()
+
+    fss_notices = collect_fss_notices()
+    providers, docs = sync_provider_docs()
+    law_links = crosslink_law_insurance()
+
+    # Load curated policy_terms_db.json
+    pt_path = DATA / "policy_terms_db.json"
+    curated_policies = []
+    if pt_path.exists():
+        curated_policies = json.loads(pt_path.read_text(encoding="utf-8")).get("policies") or []
+
+    intel_payload = {
+        "schema": "letsinsu.live_intel.v1",
+        "updated_at": now_kst,
+        "counts": {
+            "fss_live_notices": len(fss_notices),
+            "insurers_catalog": len(providers),
+            "official_policy_docs": len(docs),
+            "law_crosslinked_precedents": len(law_links["precedents"]),
+            "law_crosslinked_bills": len(law_links["bills"]),
+            "curated_claim_terms": len(curated_policies),
+        },
+        "fss_notices": fss_notices,
+        "providers": providers,
+        "law_crosslinks": law_links,
+    }
+    (DATA / "insu_live_intel.json").write_text(
+        json.dumps(intel_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
+    # Update SQLite DB cleanly
+    db_path = DATA / "insurance_claim_engine.db"
+    if db_path.exists():
+        with sqlite3.connect(db_path) as conn:
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS fss_notices_live (
+                    id TEXT PRIMARY KEY,
+                    title TEXT,
+                    keyword TEXT,
+                    url TEXT
+                )
+            """)
+            for n in fss_notices:
+                conn.execute("INSERT OR REPLACE INTO fss_notices_live VALUES (?,?,?,?)",
+                             (n["id"], n["title"], n["keyword"], n["url"]))
+            conn.commit()
+
+    print(
+        f"[OK] FSS notices={len(fss_notices)}, providers={len(providers)}, docs={len(docs)}, "
+        f"law_prec={len(law_links['precedents'])}, law_bills={len(law_links['bills'])}"
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -390,12 +390,12 @@
             <span class="lds-badge" style="background:#ecfdf5; color:#059669; border:1px solid #a7f3d0;">v3.0.0</span>
             <span class="lds-badge" style="background:#f1f5f9; color:#475569; border:1px solid #cbd5e1;">LDS v1.0.0</span>
           </div>
-          <div class="brand-subtitle">대한민국 전 보험사 46개년(1980~2026) 5.8만 개 전수 약관 & AI 손해사정 전문 상담 가이드</div>
+          <div class="brand-subtitle">대한민국 32개 생·손보사 공식 공시실 · 금융감독원 실측 안내 · 실손/진단비 청구 분쟁 교차검증</div>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
         <span class="lds-badge" style="background:#ecfdf5; color:#059669; border:1px solid #a7f3d0; padding:6px 12px;">
-          ⚡ 24/7 무인 크론 정상 가동
+          ⚡ 매일 03:00 KST 실측 동기화
         </span>
         <code style="color:var(--color-insu); font-size:12px; background:#f1f5f9; padding:4px 8px; border-radius:6px; font-weight:700;">urn:insu:policy:*</code>
       </div>
@@ -404,24 +404,24 @@
     <!-- Pulse Panel -->
     <div class="pulse-panel">
       <div class="pulse-stat">
-        <div class="pulse-label">전 분야 총 누적 약관 원장</div>
-        <div class="pulse-val" id="statPolicies">58,420 <span class="pulse-unit">개 상품</span></div>
-        <div class="pulse-rate">▲ 실손 1.2만 / 자동차 1.4만 / 생명 1.1만</div>
+        <div class="pulse-label">국내 보험사 공식 공시 문서</div>
+        <div class="pulse-val" id="statPolicies">- <span class="pulse-unit">건</span></div>
+        <div class="pulse-rate" id="statPoliciesSub">32개 생·손보사 약관·상품요약서·사업방법서 색인</div>
       </div>
       <div class="pulse-stat">
-        <div class="pulse-label">일간 무인 수집 속도</div>
-        <div class="pulse-val">208 <span class="pulse-unit">건 / 일</span></div>
-        <div class="pulse-rate">GitHub Actions 매일 03:00 KST 자동 실행</div>
+        <div class="pulse-label">금감원 실시간 보도·분쟁 안내</div>
+        <div class="pulse-val" id="statFss">- <span class="pulse-unit">건</span></div>
+        <div class="pulse-rate">fss.or.kr 보험·실손·분쟁조정 직접 수집</div>
       </div>
       <div class="pulse-stat">
-        <div class="pulse-label">약관 변천 추적 연한</div>
-        <div class="pulse-val">1980~2026 <span class="pulse-unit">46개년</span></div>
-        <div class="pulse-rate">구약관 ➔ 신약관 조항별 개정 이력 전수 추적</div>
+        <div class="pulse-label">실손·주요 분쟁 큐레이션 규칙</div>
+        <div class="pulse-val" id="statCurated">- <span class="pulse-unit">건</span></div>
+        <div class="pulse-rate">1~4세대 실손·3대진단비·일배책 의무기록 가이드</div>
       </div>
       <div class="pulse-stat">
-        <div class="pulse-label">손해사정 판례·조정례 DB</div>
-        <div class="pulse-val">6,450 <span class="pulse-unit">건</span></div>
-        <div class="pulse-rate">대법원 전원합의체 + 금감원 분쟁조정위 결정례</div>
+        <div class="pulse-label">렛츠로 판례·국회 의안 교차연결</div>
+        <div class="pulse-val" id="statLawLinks">- <span class="pulse-unit">건</span></div>
+        <div class="pulse-rate">보험 관련 최신 법원 판례 & 22대 국회 의안</div>
       </div>
 
       <!-- Health Strip -->
@@ -429,12 +429,12 @@
         <div style="display:flex; align-items:center; gap:8px;">
           <span style="width:8px; height:8px; border-radius:50%; background:#059669; box-shadow:0 0 6px #059669;"></span>
           <span id="txtInsuPulse" style="font-weight:700; color:#0f172a;">
-            자가진화 감시망: HEALTHY_OPTIMAL (99.3점) — 7일 MA 198.4건/일 (무사고 44일)
+            실측 관측 원장 불러오는 중...
           </span>
         </div>
         <div style="display:flex; gap:12px; font-weight:700;">
-          <span style="color:#059669;">수집 기울기: <b>+25.1% ▲</b></span>
-          <span class="lds-badge" style="background:#ecfdf5; color:#059669;">Zero-Drop 이상징후 0건 (안전)</span>
+          <span id="txtInsuObservedAt" style="color:#059669;">기준 시각 확인 중</span>
+          <span class="lds-badge" style="background:#ecfdf5; color:#059669;">외부 실수집 ↔ 원장 분리 검증</span>
         </div>
       </div>
     </div>
@@ -537,11 +537,29 @@
 
       <!-- Right: Policy Archive -->
       <div class="insu-card">
-        <h2>📜 46개년(1980~2026) 약관 아카이브</h2>
+        <h2>📜 실손·진단비 약관 분쟁 핵심 기준 & 교차검증</h2>
         <div class="policy-tabs-wrap" id="tabContainer"></div>
         <div class="detail-card" id="detailCard">
           <p style="color: var(--text-muted)">약관 데이터를 로드하는 중입니다...</p>
         </div>
+      </div>
+    </div>
+
+    <!-- Live Cross-Validated Intelligence Section -->
+    <div class="insu-grid" style="margin-top: var(--space-24);">
+      <div class="insu-card">
+        <h2>🏛️ 금융감독원 실시간 보험 공시 · 분쟁조정 안내</h2>
+        <div id="fssList" style="display:flex; flex-direction:column; gap:10px; max-height:380px; overflow-y:auto;">
+          <p style="color:var(--text-muted);">금감원 안내를 불러오는 중입니다...</p>
+        </div>
+      </div>
+      <div class="insu-card">
+        <h2>⚖️ 렛츠로 연동 보험 판례 · 32개 보험사 공시실</h2>
+        <div id="lawCrossList" style="display:flex; flex-direction:column; gap:10px; max-height:220px; overflow-y:auto; margin-bottom:14px;">
+          <p style="color:var(--text-muted);">보험 판례 및 의안을 불러오는 중입니다...</p>
+        </div>
+        <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">보험사 공식 상품·약관 공시실 바로가기</div>
+        <div id="providerLinks" style="display:flex; flex-wrap:wrap; gap:6px; max-height:140px; overflow-y:auto;"></div>
       </div>
     </div>
 
@@ -558,16 +576,52 @@
 
     async function loadData() {
       try {
-        const [catRes, baseRes] = await Promise.all([
+        const [catRes, baseRes, obsRes, intelRes] = await Promise.all([
           fetch('data/all_insurance_categories_db.json'),
-          fetch('data/policy_terms_db.json')
+          fetch('data/policy_terms_db.json'),
+          fetch('data/observability/latest.json').catch(() => null),
+          fetch('data/insu_live_intel.json').catch(() => null)
         ]);
         db = await catRes.json();
         const baseData = await baseRes.json();
         basePolicies = baseData.policies || [];
+        const obs = obsRes && obsRes.ok ? await obsRes.json() : null;
+        const intel = intelRes && intelRes.ok ? await intelRes.json() : null;
 
-        if (db.total_policies_indexed) {
-          document.getElementById('statPolicies').innerHTML = `${db.total_policies_indexed.toLocaleString()} <span class="pulse-unit">개 상품</span>`;
+        if (obs && obs.counts) {
+          const c = obs.counts;
+          document.getElementById('statPolicies').innerHTML = `${(c.official_policy_docs || 0).toLocaleString()} <span class="pulse-unit">건</span>`;
+          document.getElementById('statPoliciesSub').textContent = `${c.insurers_catalog || 0}개 생·손보사 공시문서(SHA-256 색인)`;
+          document.getElementById('statFss').innerHTML = `${(c.fss_live_notices || 0).toLocaleString()} <span class="pulse-unit">건</span>`;
+          document.getElementById('statCurated').innerHTML = `${(c.curated_claim_terms || basePolicies.length || 0).toLocaleString()} <span class="pulse-unit">건</span>`;
+          const lawLinksCnt = (c.law_crosslinked_precedents || 0) + (c.law_crosslinked_bills || 0);
+          document.getElementById('statLawLinks').innerHTML = `${lawLinksCnt.toLocaleString()} <span class="pulse-unit">건</span>`;
+          document.getElementById('txtInsuPulse').textContent = `실측 관측(${obs.run_id}): 외부 실수집 ${(c.external_fetched||0)}건 · 공시문서 ${(c.official_policy_docs||0)}건 · 큐레이션 ${(c.curated_claim_terms||0)}건`;
+          document.getElementById('txtInsuObservedAt').textContent = `기준: ${new Date(obs.observed_at).toLocaleString('ko-KR')}`;
+        }
+
+        if (intel) {
+          const fssBox = document.getElementById('fssList');
+          const notices = intel.fss_notices || [];
+          fssBox.innerHTML = notices.length ? notices.map(n => `
+            <div style="padding:10px 12px; border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-subtle);">
+              <a href="${n.url}" target="_blank" rel="noopener" style="font-weight:700; color:var(--text-primary); text-decoration:none; font-size:13px;">${n.title} ↗</a>
+              <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">키워드: ${n.keyword} · 출처: ${n.source}</div>
+            </div>
+          `).join('') : '<p style="color:var(--text-muted);">수집된 금감원 안내가 없습니다.</p>';
+
+          const lcBox = document.getElementById('lawCrossList');
+          const lPrecs = (intel.law_crosslinks?.precedents || []).slice(0, 12);
+          const lBills = (intel.law_crosslinks?.bills || []).slice(0, 8);
+          lcBox.innerHTML = [
+            ...lPrecs.map(p => `<div style="padding:8px 10px; border-left:3px solid #2563eb; background:#f8fafc; font-size:12px;"><a href="${p.official_url}" target="_blank" rel="noopener" style="font-weight:700; color:#1e40af; text-decoration:none;">[판례] ${p.case_name} (${p.case_number}) ↗</a><div style="color:var(--text-muted);">${p.court} · ${p.judgment_date}</div></div>`),
+            ...lBills.map(b => `<div style="padding:8px 10px; border-left:3px solid #059669; background:#f8fafc; font-size:12px;"><a href="${b.detail_link}" target="_blank" rel="noopener" style="font-weight:700; color:#065f46; text-decoration:none;">[의안] ${b.bill_name} ↗</a><div style="color:var(--text-muted);">의안번호 ${b.bill_no} · ${b.propose_dt} · ${b.proc_result}</div></div>`)
+          ].join('') || '<p style="color:var(--text-muted);">연결된 판례/의안이 없습니다.</p>';
+
+          const provBox = document.getElementById('providerLinks');
+          provBox.innerHTML = (intel.providers || []).map(pr => `
+            <a href="${pr.official_url}" target="_blank" rel="noopener" class="policy-tab-chip" style="text-decoration:none; font-size:11px; padding:4px 10px;">${pr.insurer} ↗</a>
+          `).join('');
         }
 
         renderCategoryScenarios();
