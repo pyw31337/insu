@@ -1,268 +1,15 @@
 {
   "schema": "letsinsu.live_intel.v1",
-  "updated_at": "2026-12-03T09:57:38.187294+09:00",
+  "updated_at": "2026-12-04T04:15:44.609572+09:00",
   "counts": {
-    "fss_live_notices": 28,
+    "fss_live_notices": 0,
     "insurers_catalog": 32,
     "official_policy_docs": 260,
     "law_crosslinked_precedents": 28,
     "law_crosslinked_bills": 40,
     "curated_claim_terms": 11
   },
-  "fss_notices": [
-    {
-      "id": "fss:250092",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "250092",
-      "title": "보험 광고에 대한 금융소비자보호법 위반 제재 조치 및 유의사항 안내",
-      "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250092&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:250089",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "250089",
-      "title": "전세 계약이 조기 종료되었다면 보험료도 환급받으세요",
-      "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250089&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:250054",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "250054",
-      "title": "26.9월말 보험회사 대출채권 현황",
-      "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250054&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:250030",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "250030",
-      "title": "보험 판매수수료의 과도한 경쟁을 억제하여 소비자의 보험료 부담을 낮추겠습니다.",
-      "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250030&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:250011",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "250011",
-      "title": "2026년 1~9월 보험회사 경영실적(잠정)",
-      "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250011&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:249964",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "249964",
-      "title": "보험업법 시행령, 금융기관검사및제재에관한규정 개정안 입법예고(’26.11.25.~’27.1.4.) 실시",
-      "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=249964&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:249919",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "249919",
-      "title": "깜빡 잊고 지나가버린 지난 3년간 실손보험금, ‘실손24’를 통해 한방에 청구하고 받을 수 있습니다",
-      "keyword": "실손",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=249919&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:249916",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "249916",
-      "title": "저축성보험, 만기 후에도 최대 3년까지 연금으로 전환할 수 있습니다",
-      "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=249916&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:249905",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "249905",
-      "title": "전동킥보드로 사고 내고 음주운전 차량 표적 사고 유발까지... 자동차 보험사기, 이렇게 예방하세요",
-      "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=249905&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:249734",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "249734",
-      "title": "계리가정보고서 도입 등 보험업감독규정 개정안 금융위원회 의결",
-      "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=249734&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:232597",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "232597",
-      "title": "의료계,플랫폼 협력으로 “실손24” 연계율 제고 나선다.",
-      "keyword": "실손",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=232597&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:218809",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "218809",
-      "title": "금융소비자 보호 및 실손보험금 누수 방지를 위해 체외충격파 치료 분쟁조정기준을 마련하였습니다.",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218809&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:218168",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "218168",
-      "title": "2025년 실손의료보험 사업실적(잠정)",
-      "keyword": "실손",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218168&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:217901",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "217901",
-      "title": "최근 민원사례로 알아보는 실손의료보험 관련 소비자 유의사항",
-      "keyword": "실손",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217901&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:217686",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "217686",
-      "title": "치료 후 실손보험금 청구는 일일이 서류 챙겨 보낼 필요 없이 앱(실손 24) 하나면 끝",
-      "keyword": "실손",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217686&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:217561",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "217561",
-      "title": "5월 6일부터 치료비 부담이 큰 중증질환의 보장을 강화하고, 보험료는 낮춘 5세대 실손의료보험이 새롭게 출시, 판매됩니다",
-      "keyword": "실손",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217561&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:217247",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "217247",
-      "title": "아직 미흡한 동네 병, 의원에서의 스마트폰 실손보험금 청구(실손24)도 빨리 확대되도록, 다양한 개선책을 적극 추진하겠습니다.",
-      "keyword": "실손",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217247&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:208766",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "208766",
-      "title": "실손보험 악용 보험사기 발본색원을 위해 「특별 신고, 포상 기간」을 운영합니다",
-      "keyword": "실손",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=208766&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:207662",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "207662",
-      "title": "이제 네이버와 토스에서도 「실손24」를 이용하여 실손보험금을 청구할 수 있습니다.",
-      "keyword": "실손",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=207662&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:238317",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "238317",
-      "title": "금융분쟁조정위원회, 예금부당해지에 따른 금융회사에 대한 책임 인정",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=238317&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:219361",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "219361",
-      "title": "금융분쟁조정위원회, 금융소비자 권익보호를 위해 간편심사보험의 계약전 알릴의무 범위를 명확화",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=219361&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:219178",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "219178",
-      "title": "여행자보험 가입 시 알아야 할 유익정보 및 주요 분쟁조정사례를 알려드립니다",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=219178&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:218954",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "218954",
-      "title": "금융분쟁조정위원회, 채권형 랩 상품 운용시 선관주의, 충실의무를 위반한 증권사의 손해배상책임 인정",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218954&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:217793",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "217793",
-      "title": "금융분쟁조정위원회, 일반교통사고로 자동차손해배상보장법에서정한 상해(1~3등급)를 입힌 경우 형사합의금 지급 결정",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217793&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:217099",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "217099",
-      "title": "금융분쟁조정위원회, 티몬, 위메프 사태 관련 금융소비자의 카드사를 상대로 한 청약철회권 인정 결정",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217099&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:209593",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "209593",
-      "title": "이제 금융감독원 홈페이지에서 보험분쟁조정 사례를 좀 더 쉽게 찾아볼 수 있어요",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=209593&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:206820",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "206820",
-      "title": "지역별 찾아가는 분쟁조정 간담회 실시",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=206820&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=1",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:193377",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "193377",
-      "title": "금융분쟁조정위원회, 디스커버리 펀드 투자손실 배상 결정",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=193377&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=1",
-      "provenance": "external_live_fss"
-    }
-  ],
+  "fss_notices": [],
   "providers": [
     {
       "id": "insurer-001",
@@ -786,272 +533,272 @@
         "bill_no": "2223472",
         "bill_name": "노인장기요양보험법 일부개정법률안",
         "propose_dt": "2026-12-01",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_1B877D8F54454C6FA185A174F80934&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_1B877D8F54454C6FA185A174F80934&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2223445",
         "bill_no": "2223445",
         "bill_name": "여객자동차 운수사업법 일부개정법률안",
         "propose_dt": "2026-12-01",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2Z6X0X8W1W3E1D4D2B5C3B9B0J8H7&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2Z6X0X8W1W3E1D4D2B5C3B9B0J8H7&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2223318",
         "bill_no": "2223318",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-11-27",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D2E6C0D9Y2Z1Y1Y0W1V3V3D1E5C9D9&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D2E6C0D9Y2Z1Y1Y0W1V3V3D1E5C9D9&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2223248",
         "bill_no": "2223248",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-11-25",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_3F5D6C33850441EA9815BF24D1C6D2&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_3F5D6C33850441EA9815BF24D1C6D2&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2222896",
         "bill_no": "2222896",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-11-17",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C16EAE9B3A504BBE8B6707F6AB1096&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C16EAE9B3A504BBE8B6707F6AB1096&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2222369",
         "bill_no": "2222369",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-11-02",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2Y6Z0Y4Y2G1F1F0D4E8D3D2L3L1J1&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2Y6Z0Y4Y2G1F1F0D4E8D3D2L3L1J1&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2222214",
         "bill_no": "2222214",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-10-28",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E299BB67AECC4B1C9998AA46F03B96&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E299BB67AECC4B1C9998AA46F03B96&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2222068",
         "bill_no": "2222068",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-10-23",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_39AAB30937334A96B3087D22BCE1EF&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_39AAB30937334A96B3087D22BCE1EF&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2222066",
         "bill_no": "2222066",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-10-23",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2Z6Z0H9I1G5E1F0D0Z1A1Z5X1Y4W1&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2Z6Z0H9I1G5E1F0D0Z1A1Z5X1Y4W1&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2221902",
         "bill_no": "2221902",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-10-15",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_8ED32CA4E74B4058BAE7D2751D2787&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_8ED32CA4E74B4058BAE7D2751D2787&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2221588",
         "bill_no": "2221588",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-09-28",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B2J6I0I9G1H4G0G8C5C5B3Z6Z8Y8Z0&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B2J6I0I9G1H4G0G8C5C5B3Z6Z8Y8Z0&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2221395",
         "bill_no": "2221395",
         "bill_name": "보험업법 일부개정법률안",
         "propose_dt": "2026-09-16",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Y2W6X0V9W1D1C1D2B5B5A3B8W1X4V0&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Y2W6X0V9W1D1C1D2B5B5A3B8W1X4V0&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2221107",
         "bill_no": "2221107",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-09-04",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E2E6C0B8B2A1A0W9X3V2U0U4S6T9B2&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E2E6C0B8B2A1A0W9X3V2U0U4S6T9B2&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2221021",
         "bill_no": "2221021",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-09-02",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_O2M6N0L7M2K2L1S1T2S2Q4Q4P3Q0L8&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_O2M6N0L7M2K2L1S1T2S2Q4Q4P3Q0L8&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2220778",
         "bill_no": "2220778",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-08-25",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C2D6B0X8Y2W0W1V4V3U0V1C4D2B1Z9&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C2D6B0X8Y2W0W1V4V3U0V1C4D2B1Z9&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2220684",
         "bill_no": "2220684",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-08-21",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_O2M6N0L8K0K5G0G9E4F5E1E6D3K9L6&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_O2M6N0L8K0K5G0G9E4F5E1E6D3K9L6&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2220640",
         "bill_no": "2220640",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-08-19",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2B6Z0A8Y0Z4H1F8G4E6F1D2E2M1K3&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2B6Z0A8Y0Z4H1F8G4E6F1D2E2M1K3&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2220636",
         "bill_no": "2220636",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-08-19",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Y2W6E0F8D1D4C1D5B0B7X0V6W6U8V2&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Y2W6E0F8D1D4C1D5B0B7X0V6W6U8V2&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2220622",
         "bill_no": "2220622",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-08-18",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E2C6D0Y8Z0X5W1W0V2V8D3E3C4D1B6&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E2C6D0Y8Z0X5W1W0V2V8D3E3C4D1B6&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2220537",
         "bill_no": "2220537",
         "bill_name": "보험업법 일부개정법률안",
         "propose_dt": "2026-08-11",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B2Z6A0V3X0V6V1T4U4S1T2B7Z4A8Y0&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B2Z6A0V3X0V6V1T4U4S1T2B7Z4A8Y0&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2220157",
         "bill_no": "2220157",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-07-24",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Q2P6X0X7V2W4U1V1T4B3C0A7B1Z0A9&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Q2P6X0X7V2W4U1V1T4B3C0A7B1Z0A9&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2220001",
         "bill_no": "2220001",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-07-16",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F2F6D0E7Z0Y7Z0X9X5V1X3E3F5D0B2&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F2F6D0E7Z0Y7Z0X9X5V1X3E3F5D0B2&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2219462",
         "bill_no": "2219462",
         "bill_name": "보험업법 일부개정법률안",
         "propose_dt": "2026-06-24",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_I2H6F0O6N2M2U1S7R1Q8R5M4L7K1I0&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_I2H6F0O6N2M2U1S7R1Q8R5M4L7K1I0&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2219388",
         "bill_no": "2219388",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-06-19",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2Z6I0J6I0O8N1M6L4T7S1R3L1N7V0&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2Z6I0J6I0O8N1M6L4T7S1R3L1N7V0&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2219326",
         "bill_no": "2219326",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-06-18",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_O2N6M0T6R0Q4X0X8R5Q4P3X4W1V4C4&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_O2N6M0T6R0Q4X0X8R5Q4P3X4W1V4C4&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2219323",
         "bill_no": "2219323",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-06-18",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_L2J6K0R4Q2R0P1Q1O0O9W3X1V0U2U0&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_L2J6K0R4Q2R0P1Q1O0O9W3X1V0U2U0&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2218477",
         "bill_no": "2218477",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-04-21",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Q2R6P0O4P2N0O1V6U5V0T2U0S8S5B0&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Q2R6P0O4P2N0O1V6U5V0T2U0S8S5B0&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2218361",
         "bill_no": "2218361",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-04-15",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_P2N6O0W4U1V4T1U5S0T4B0Z3A0Y9Z7&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_P2N6O0W4U1V4T1U5S0T4B0Z3A0Y9Z7&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2218144",
         "bill_no": "2218144",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-04-07",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_J2I6I0G4P0P3N1O7M2N7M0H6I1G0H3&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_J2I6I0G4P0P3N1O7M2N7M0H6I1G0H3&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2217968",
         "bill_no": "2217968",
         "bill_name": "국민건강보험법 일부개정법률안",
         "propose_dt": "2026-03-31",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_P2N4N1V2W2U7V1U3S1S9A5B8Z9A6Y8&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_P2N4N1V2W2U7V1U3S1S9A5B8Z9A6Y8&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2213084",
         "bill_no": "2213084",
         "bill_name": "보험업법 일부개정법률안",
         "propose_dt": "2025-09-17",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_S2B5Z0Y9W0X9F1E5C5B7X5Y2X0V9U2&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_S2B5Z0Y9W0X9F1E5C5B7X5Y2X0V9U2&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2212970",
         "bill_no": "2212970",
         "bill_name": "보험업법 일부개정법률안",
         "propose_dt": "2025-09-15",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_T2A5T0A9Y1L5G1K3B2J3H5A4X7E1J8&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_T2A5T0A9Y1L5G1K3B2J3H5A4X7E1J8&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2210756",
         "bill_no": "2210756",
         "bill_name": "보험업법 일부개정법률안",
         "propose_dt": "2025-06-12",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2V5T0U4S2A4B1Z7Z1Y8Z3X2X0F3E5&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2V5T0U4S2A4B1Z7Z1Y8Z3X2X0F3E5&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2209675",
         "bill_no": "2209675",
         "bill_name": "보험업법 일부개정법률안",
         "propose_dt": "2025-04-09",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_H2O5N0L3W1T7S1B6A4Z6T4S3R7Q5B2&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_H2O5N0L3W1T7S1B6A4Z6T4S3R7Q5B2&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2208983",
@@ -1059,15 +806,15 @@
         "bill_name": "보험업법 일부개정법률안",
         "propose_dt": "2025-03-17",
         "proc_result": "대안반영폐기",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_K2K5J0R3R0P4Q1P1P1N1W3W8U5V2T8&ageFrom=22&ageTo=22"
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_K2K5J0R3R0P4Q1P1P1N1W3W8U5V2T8&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2208666",
         "bill_no": "2208666",
         "bill_name": "보험업법 일부개정법률안",
         "propose_dt": "2025-03-05",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_T2S4T0O8P2N8O0M9N3L9L1U3S0S7Q4&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_T2S4T0O8P2N8O0M9N3L9L1U3S0S7Q4&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2208401",
@@ -1075,7 +822,7 @@
         "bill_name": "보험업법 일부개정법률안",
         "propose_dt": "2025-02-25",
         "proc_result": "대안반영폐기",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_H2F5F0D2M1M2K1L5K0K7I3Q4R7P4Q1&ageFrom=22&ageTo=22"
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_H2F5F0D2M1M2K1L5K0K7I3Q4R7P4Q1&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2208266",
@@ -1083,15 +830,15 @@
         "bill_name": "보험업법 일부개정법률안",
         "propose_dt": "2025-02-19",
         "proc_result": "대안반영폐기",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_O2O4W1V2U1U2T1I5J2H7F3G3E6F3N7&ageFrom=22&ageTo=22"
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_O2O4W1V2U1U2T1I5J2H7F3G3E6F3N7&ageFrom=22&ageTo=22"
       },
       {
         "id": "bill:2208233",
         "bill_no": "2208233",
         "bill_name": "보험업법 일부개정법률안",
         "propose_dt": "2025-02-18",
-        "proc_result": "심사중",
-        "detail_link": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_X2Y4W1W2V2T6U1C1C0A0B1A0A8Y6G1&ageFrom=22&ageTo=22"
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_X2Y4W1W2V2T6U1C1C0A0B1A0A8Y6G1&ageFrom=22&ageTo=22"
       }
     ]
   }
