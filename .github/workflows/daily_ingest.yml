@@ -24,6 +24,7 @@ jobs:
       - name: Collect live insurance intelligence and publish evidence
         run: |
           python3 scripts/collect_korean_insu_live.py
+          python3 scripts/build_integrated_insu_analytics.py
           python3 scripts/record_observability.py
 
       - name: Commit & Push Incremental Data
