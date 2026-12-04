@@ -1,0 +1,327 @@
+{
+ "schema": "lets_service_admin_status_v1",
+ "service_id": "insu",
+ "service_name": "렛츠인슈",
+ "repo": "pyw31337/insu",
+ "generated_at": "2026-12-04T05:56:00+00:00",
+ "build": {
+  "id": "3be2d999ff7b",
+  "built_at": "2026-12-04T05:56:00+00:00"
+ },
+ "overall": {
+  "level": "attn",
+  "high": 1,
+  "medium": 0,
+  "low": 0
+ },
+ "kpis": [
+  {
+   "key": "documents",
+   "label": "보험 문서",
+   "value": 260,
+   "unit": "건",
+   "note": null
+  },
+  {
+   "key": "providers",
+   "label": "보험사",
+   "value": 32,
+   "unit": "곳",
+   "note": null
+  },
+  {
+   "key": "claim-rules",
+   "label": "청구 규칙",
+   "value": 16,
+   "unit": "건",
+   "note": null
+  },
+  {
+   "key": "fss",
+   "label": "금감원 공지",
+   "value": 28,
+   "unit": "건",
+   "note": null
+  }
+ ],
+ "datasets": [
+  {
+   "id": "documents",
+   "label": "보험 문서 색인",
+   "paths": "data/insu_document_index.json",
+   "files": 1,
+   "bytes": 101245,
+   "records": 260,
+   "last_at": "2026-12-03T19:16:21+00:00",
+   "age_hours": 10.7,
+   "cadence_hours": 36,
+   "stale": null,
+   "error": null
+  },
+  {
+   "id": "providers",
+   "label": "보험사 목록",
+   "paths": "data/provider_catalog.json",
+   "files": 1,
+   "bytes": 10036,
+   "records": 32,
+   "last_at": "2026-12-03T19:16:21+00:00",
+   "age_hours": 10.7,
+   "cadence_hours": 36,
+   "stale": null,
+   "error": null
+  },
+  {
+   "id": "intel",
+   "label": "금감원·실시간 인텔",
+   "paths": "data/insu_live_intel.json",
+   "files": 1,
+   "bytes": 34372,
+   "records": null,
+   "last_at": "2026-12-03T19:16:21+00:00",
+   "age_hours": 10.7,
+   "cadence_hours": 36,
+   "stale": null,
+   "error": null
+  },
+  {
+   "id": "claim-rules",
+   "label": "보험금 청구 규칙(원장 DB)",
+   "paths": "data/insurance_claim_engine.db",
+   "files": 1,
+   "bytes": 86016,
+   "records": 16,
+   "last_at": "2026-12-03T19:16:21+00:00",
+   "age_hours": 10.7,
+   "cadence_hours": null,
+   "stale": null,
+   "error": null
+  },
+  {
+   "id": "fss",
+   "label": "금감원 공지(원장 DB)",
+   "paths": "data/insurance_claim_engine.db",
+   "files": 1,
+   "bytes": 86016,
+   "records": 28,
+   "last_at": "2026-12-03T19:16:21+00:00",
+   "age_hours": 10.7,
+   "cadence_hours": null,
+   "stale": null,
+   "error": null
+  },
+  {
+   "id": "claim-matrix",
+   "label": "청구 심사 시나리오",
+   "paths": "data/claim_examination_matrix.json",
+   "files": 1,
+   "bytes": 21272,
+   "records": 16,
+   "last_at": "2026-12-03T19:16:21+00:00",
+   "age_hours": 10.7,
+   "cadence_hours": null,
+   "stale": null,
+   "error": null
+  },
+  {
+   "id": "policy-terms",
+   "label": "약관 분쟁·용어",
+   "paths": "data/policy_terms_db.json",
+   "files": 1,
+   "bytes": 8837,
+   "records": 11,
+   "last_at": "2026-12-03T19:16:21+00:00",
+   "age_hours": 10.7,
+   "cadence_hours": null,
+   "stale": null,
+   "error": null
+  },
+  {
+   "id": "categories",
+   "label": "보험 분류",
+   "paths": "data/all_insurance_categories_db.json",
+   "files": 1,
+   "bytes": 10036,
+   "records": 4,
+   "last_at": "2026-12-03T19:16:21+00:00",
+   "age_hours": 10.7,
+   "cadence_hours": null,
+   "stale": null,
+   "error": null
+  },
+  {
+   "id": "traffic",
+   "label": "교통사고 과실 사례",
+   "paths": "data/traffic_accident_cases_db.json",
+   "files": 1,
+   "bytes": 11286,
+   "records": 4,
+   "last_at": "2026-12-03T19:16:21+00:00",
+   "age_hours": 10.7,
+   "cadence_hours": null,
+   "stale": null,
+   "error": null,
+   "declared": 4950
+  }
+ ],
+ "checks": [
+  {
+   "id": "documents",
+   "label": "보험 문서 색인 — 열림·건수",
+   "ok": true,
+   "detail": "260건 · 1개 파일"
+  },
+  {
+   "id": "documents-fresh",
+   "label": "보험 문서 색인 — 갱신 주기 36시간",
+   "ok": true,
+   "detail": "마지막 커밋 11시간 전"
+  },
+  {
+   "id": "providers",
+   "label": "보험사 목록 — 열림·건수",
+   "ok": true,
+   "detail": "32건 · 1개 파일"
+  },
+  {
+   "id": "providers-fresh",
+   "label": "보험사 목록 — 갱신 주기 36시간",
+   "ok": true,
+   "detail": "마지막 커밋 11시간 전"
+  },
+  {
+   "id": "intel",
+   "label": "금감원·실시간 인텔 — 열림·건수",
+   "ok": true,
+   "detail": "건수 측정 안 함 · 1개 파일"
+  },
+  {
+   "id": "intel-fresh",
+   "label": "금감원·실시간 인텔 — 갱신 주기 36시간",
+   "ok": true,
+   "detail": "마지막 커밋 11시간 전"
+  },
+  {
+   "id": "claim-rules",
+   "label": "보험금 청구 규칙(원장 DB) — 열림·건수",
+   "ok": true,
+   "detail": "16건 · 1개 파일"
+  },
+  {
+   "id": "fss",
+   "label": "금감원 공지(원장 DB) — 열림·건수",
+   "ok": true,
+   "detail": "28건 · 1개 파일"
+  },
+  {
+   "id": "claim-matrix",
+   "label": "청구 심사 시나리오 — 열림·건수",
+   "ok": true,
+   "detail": "16건 · 1개 파일"
+  },
+  {
+   "id": "policy-terms",
+   "label": "약관 분쟁·용어 — 열림·건수",
+   "ok": true,
+   "detail": "11건 · 1개 파일"
+  },
+  {
+   "id": "categories",
+   "label": "보험 분류 — 열림·건수",
+   "ok": true,
+   "detail": "4건 · 1개 파일"
+  },
+  {
+   "id": "traffic",
+   "label": "교통사고 과실 사례 — 열림·건수",
+   "ok": true,
+   "detail": "4건 · 1개 파일"
+  },
+  {
+   "id": "obs",
+   "label": "관측 원장(허브가 읽는 파일) 형식",
+   "ok": true,
+   "detail": "schema=lets_observability_v1 · run_id=insu-20261203T191621Z"
+  }
+ ],
+ "coverage": [],
+ "pipeline": {
+  "stages": {
+   "collect": {
+    "status": "success",
+    "ok": 68,
+    "external_fetched": 68,
+    "ledger_verified": 303,
+    "artifact": true
+   },
+   "analyze": {
+    "status": "success",
+    "ok": 328,
+    "detail": "Official insurer document index & law precedent/bill cross-links"
+   },
+   "quality": {
+    "status": "success",
+    "quality_issue_count": 0,
+    "detail": "External live FSS/law counts separated from curated policy ledger"
+   },
+   "publish": {
+    "status": "success",
+    "artifact": true
+   }
+  },
+  "last_success_at": "2026-12-03T19:16:21.653070+00:00",
+  "age_hours": 10.7,
+  "observed_at": "2026-12-03T19:16:21.653070+00:00",
+  "run_id": "insu-20261203T191621Z",
+  "counts": {
+   "records": 371,
+   "external_fetched": 68,
+   "fss_live_notices": 0,
+   "insurers_catalog": 32,
+   "official_policy_docs": 260,
+   "law_crosslinked_precedents": 28,
+   "law_crosslinked_bills": 40,
+   "curated_claim_terms": 11,
+   "published_total": 371,
+   "increment": 0
+  }
+ },
+ "workflow_filter": "Ingestion|Deploy",
+ "issues": [
+  {
+   "severity": "high",
+   "key": "declared-traffic",
+   "title": "교통사고 과실 사례: 적어 둔 건수와 실제 건수가 크게 달라요",
+   "detail": "파일에는 4,950건이라고 적혀 있지만 실제로 열어 센 건수는 4건이에요. 실제 수집 건수만 표기해야 해요(RULE #75).",
+   "count": 4,
+   "action": null
+  }
+ ],
+ "storage": {
+  "bytes": 501754,
+  "limit_bytes": 1000000000,
+  "breakdown": {
+   "청구 규칙 원장 DB": 86016,
+   "수집 자료(JSON)": 199984,
+   "관측": 1532,
+   "기타": 214222
+  }
+ },
+ "links": {
+  "site": "https://pyw31337.github.io/insu/",
+  "repo": "https://github.com/pyw31337/insu",
+  "actions": "https://github.com/pyw31337/insu/actions",
+  "issues": "https://github.com/pyw31337/insu/issues",
+  "pulls": "https://github.com/pyw31337/insu/pulls",
+  "pages_settings": "https://github.com/pyw31337/insu/settings/pages",
+  "docs": "https://github.com/pyw31337/insu/blob/main/README.md",
+  "law": "https://pyw31337.github.io/law/"
+ },
+ "feeds": [],
+ "hub": {
+  "observability_url": "https://pyw31337.github.io/insu/data/observability/latest.json",
+  "status_url": "https://pyw31337.github.io/insu/data/admin/status.json",
+  "admin_url": "https://pyw31337.github.io/insu/admin/",
+  "hub_url": "https://pyw31337.github.io/lets/"
+ }
+}
