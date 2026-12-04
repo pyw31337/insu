@@ -1,0 +1,39 @@
+name: insu-archive
+# 보험 원본(보험사 공식 공시 약관·사업방법서) 수집·보관·분석은 렛츠인슈가 소유한다(예전에는 pyw31337/news 의 data 브랜치).
+# 저장: 이 저장소의 'insu-archive' 브랜치 insu/ (원본 파일 raw_documents 는 용량 때문에 커밋하지 않고 해시·텍스트·색인만 보관).
+# 원칙: 보험사 공식 페이지에서 찾은 HTTPS 링크만, 로그인·캡차·접근제한을 우회하지 않는다. 변경분만 받는다.
+on:
+  schedule:
+    - cron: '20 18 * * 0'   # 매주 월요일 03:20 KST
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: insu-archive, cancel-in-progress: false }
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: 보관 브랜치를 data/insu 로 가져오기
+        run: |
+          git clone --depth 1 --branch insu-archive "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" arch
+          mkdir -p data && rm -rf data/insu && mv arch/insu data/insu
+          printf 'raw_documents/\n' > data/insu/.gitignore
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pypdf
+      - name: 공식 목록 → 후보 링크 → 변경분 수집 → 텍스트·색인
+        env:
+          INSU_BOOTSTRAP_BATCH: '200'
+        run: |
+          python scripts/insu/official_catalog.py
+          python scripts/insu/bootstrap_fetch.py
+          python scripts/insu/document_extract.py || echo "::warning::문서 텍스트 추출 일부 실패"
+          python scripts/insu/version_diff.py
+          python scripts/insu/coverage_target.py
+      - name: 저장
+        run: |
+          mv data/insu arch/insu
+          cd arch && git config user.name letsinsu-bot && git config user.email bot@users.noreply.github.com
+          git add -A insu && git commit -qm "insu archive $(date -u +%FT%H:%MZ)" || exit 0
+          for i in 1 2 3; do git push origin HEAD:insu-archive && break; git pull --rebase -X theirs origin insu-archive; done
