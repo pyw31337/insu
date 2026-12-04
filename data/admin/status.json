@@ -3,10 +3,10 @@
  "service_id": "insu",
  "service_name": "렛츠인슈",
  "repo": "pyw31337/insu",
- "generated_at": "2026-12-04T05:56:00+00:00",
+ "generated_at": "2026-12-04T05:59:31+00:00",
  "build": {
-  "id": "3be2d999ff7b",
-  "built_at": "2026-12-04T05:56:00+00:00"
+  "id": "928b1bc44be3",
+  "built_at": "2026-12-04T05:59:31+00:00"
  },
  "overall": {
   "level": "attn",
@@ -52,11 +52,12 @@
    "files": 1,
    "bytes": 101245,
    "records": 260,
-   "last_at": "2026-12-03T19:16:21+00:00",
+   "last_at": "2026-12-04T04:16:21.169238+09:00",
    "age_hours": 10.7,
    "cadence_hours": 36,
    "stale": null,
-   "error": null
+   "error": null,
+   "group": null
   },
   {
    "id": "providers",
@@ -65,11 +66,12 @@
    "files": 1,
    "bytes": 10036,
    "records": 32,
-   "last_at": "2026-12-03T19:16:21+00:00",
+   "last_at": "2026-12-04T04:16:21.165757+09:00",
    "age_hours": 10.7,
    "cadence_hours": 36,
    "stale": null,
-   "error": null
+   "error": null,
+   "group": null
   },
   {
    "id": "intel",
@@ -78,11 +80,12 @@
    "files": 1,
    "bytes": 34372,
    "records": null,
-   "last_at": "2026-12-03T19:16:21+00:00",
+   "last_at": "2026-12-04T04:15:44.609572+09:00",
    "age_hours": 10.7,
    "cadence_hours": 36,
    "stale": null,
-   "error": null
+   "error": null,
+   "group": null
   },
   {
    "id": "claim-rules",
@@ -95,7 +98,8 @@
    "age_hours": 10.7,
    "cadence_hours": null,
    "stale": null,
-   "error": null
+   "error": null,
+   "group": null
   },
   {
    "id": "fss",
@@ -108,7 +112,8 @@
    "age_hours": 10.7,
    "cadence_hours": null,
    "stale": null,
-   "error": null
+   "error": null,
+   "group": null
   },
   {
    "id": "claim-matrix",
@@ -117,11 +122,12 @@
    "files": 1,
    "bytes": 21272,
    "records": 16,
-   "last_at": "2026-12-03T19:16:21+00:00",
-   "age_hours": 10.7,
+   "last_at": "2026-12-03T09:28:00.940758+09:00",
+   "age_hours": 29.5,
    "cadence_hours": null,
    "stale": null,
-   "error": null
+   "error": null,
+   "group": null
   },
   {
    "id": "policy-terms",
@@ -130,11 +136,12 @@
    "files": 1,
    "bytes": 8837,
    "records": 11,
-   "last_at": "2026-12-03T19:16:21+00:00",
-   "age_hours": 10.7,
+   "last_at": "2026-11-26T08:56:11.976831+09:00",
+   "age_hours": 198.1,
    "cadence_hours": null,
    "stale": null,
-   "error": null
+   "error": null,
+   "group": null
   },
   {
    "id": "categories",
@@ -143,11 +150,12 @@
    "files": 1,
    "bytes": 10036,
    "records": 4,
-   "last_at": "2026-12-03T19:16:21+00:00",
-   "age_hours": 10.7,
+   "last_at": "2026-11-26T08:56:11.976831+09:00",
+   "age_hours": 198.1,
    "cadence_hours": null,
    "stale": null,
-   "error": null
+   "error": null,
+   "group": null
   },
   {
    "id": "traffic",
@@ -156,11 +164,12 @@
    "files": 1,
    "bytes": 11286,
    "records": 4,
-   "last_at": "2026-12-03T19:16:21+00:00",
-   "age_hours": 10.7,
+   "last_at": "2026-11-18T13:29:00+09:00",
+   "age_hours": 385.5,
    "cadence_hours": null,
    "stale": null,
    "error": null,
+   "group": null,
    "declared": 4950
   }
  ],
@@ -298,13 +307,13 @@
   }
  ],
  "storage": {
-  "bytes": 501754,
+  "bytes": 512602,
   "limit_bytes": 1000000000,
   "breakdown": {
    "청구 규칙 원장 DB": 86016,
    "수집 자료(JSON)": 199984,
    "관측": 1532,
-   "기타": 214222
+   "기타": 225070
   }
  },
  "links": {
