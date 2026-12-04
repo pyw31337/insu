@@ -72,7 +72,7 @@ def collect_fss_notices() -> list[dict]:
     return list(results.values())
 
 
-NEWS_INSU_RAW = "https://raw.githubusercontent.com/pyw31337/news/data/insu"
+NEWS_INSU_RAW = "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu"  # 렛츠인슈 자체 아카이브(원본 소유). 예전: pyw31337/news:data/insu
 
 
 def _news_insu_json(name: str):
