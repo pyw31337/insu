@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-18T10:08:55.843546+00:00",
+  "updated_at": "2026-12-04T07:29:52.409940+00:00",
   "providers": [
     {
       "provider_id": "insurer-001",
@@ -13,7 +13,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-11-18T10:08:45.158434+00:00"
+      "discovered_at": "2026-12-04T07:29:32.345972+00:00"
     },
     {
       "provider_id": "insurer-002",
@@ -312,7 +312,7 @@
           "verified": false
         }
       ],
-      "discovered_at": "2026-11-18T10:08:45.082975+00:00"
+      "discovered_at": "2026-12-04T07:29:32.046467+00:00"
     },
     {
       "provider_id": "insurer-004",
@@ -326,7 +326,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-11-18T10:08:44.572370+00:00"
+      "discovered_at": "2026-12-04T07:29:31.565085+00:00"
     },
     {
       "provider_id": "insurer-005",
@@ -340,7 +340,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-11-18T10:08:44.218669+00:00"
+      "discovered_at": "2026-12-04T07:29:31.228950+00:00"
     },
     {
       "provider_id": "insurer-006",
@@ -354,7 +354,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-11-18T10:08:44.684784+00:00"
+      "discovered_at": "2026-12-04T07:29:31.686522+00:00"
     },
     {
       "provider_id": "insurer-007",
@@ -368,320 +368,13 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-11-18T10:08:45.010977+00:00"
+      "discovered_at": "2026-12-04T07:29:31.846101+00:00"
     },
     {
       "provider_id": "insurer-008",
       "insurer": "흥국화재",
       "source_url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-      "candidate_links": [
-        {
-          "url": "javascript:void(0);",
-          "label": "공시",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "여신거래약관(가계용)",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "여신거래약관(기업용)",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "정기경영공시",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "수시경영공시",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "지배구조공시",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "공시이용안내",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "보험상품공시",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "적용이율공시",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "연금/퇴직보험공시",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "저축보험공시",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "연금저축공시 (2019년 09월 이전)",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "연금저축공시 (2019년 12월 이후)",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "연금저축공시 (2025년 12월 이후)",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "출산육아휴직 보험료 할인 제도 공시",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "민원공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "사업방법서",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품요약서",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "사업방법서",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품요약서",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "사업방법서",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품요약서",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "사업방법서",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품요약서",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "사업방법서",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품요약서",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "사업방법서",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품요약서",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "사업방법서",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품요약서",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "사업방법서",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품요약서",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "사업방법서",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품요약서",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "사업방법서",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품요약서",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "공시정보",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "경영공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "상품공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "- 공시이용안내",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "- 보험상품공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "- 적용이율공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "- 저축보험공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "- 연금저축공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "보험가격공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "모집수수료율공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "자동차보험공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "수시공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "홈페이지 이용약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "전자금융거래약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
-          "label": "홈페이지이용약관",
-          "verified": false
-        }
-      ],
-      "discovered_at": "2026-11-18T10:08:45.252804+00:00"
+      "error": "<urlopen error timed out>"
     },
     {
       "provider_id": "insurer-009",
@@ -734,7 +427,7 @@
           "verified": false
         }
       ],
-      "discovered_at": "2026-11-18T10:08:45.876063+00:00"
+      "discovered_at": "2026-12-04T07:29:33.075535+00:00"
     },
     {
       "provider_id": "insurer-010",
@@ -1102,7 +795,7 @@
           "verified": false
         }
       ],
-      "discovered_at": "2026-11-18T10:08:46.228391+00:00"
+      "discovered_at": "2026-12-04T07:29:33.527527+00:00"
     },
     {
       "provider_id": "insurer-011",
@@ -1116,57 +809,13 @@
       "source_url": "https://www.hanainsure.co.kr/w/disclosure/product/saleProduct",
       "candidate_links": [
         {
-          "url": "https://www.hanainsure.co.kr/w/disclosure/manage/regularMngDisclosure",
-          "label": "공시실",
-          "verified": false
-        },
-        {
-          "url": "https://www.hanainsure.co.kr/w/disclosure/price",
-          "label": "가격공시",
-          "verified": false
-        },
-        {
           "url": "https://www.hanainsure.co.kr/w/disclosure/product/saleProduct",
-          "label": "상품공시",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "약관 및 정책",
-          "verified": false
-        },
-        {
-          "url": "https://www.hanainsure.co.kr/w/terms/homepageContract",
-          "label": "온라인서비스통합회원가입이용약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.hanainsure.co.kr/w/terms/positionInfContract",
-          "label": "위치기반서비스이용약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.hanainsure.co.kr/w/terms/creditInfNotice",
-          "label": "신용정보활용체제공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.hanainsure.co.kr/download/<@=info.sPolicyFileID @>",
-          "label": "약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.hanainsure.co.kr/download/<@=info.sBizFileID @>",
-          "label": "사업방법서",
-          "verified": false
-        },
-        {
-          "url": "https://www.hanainsure.co.kr/download/<@=info.sSummaryFileID @>",
-          "label": "상품요약서",
-          "verified": false
+          "label": "공식 상품·약관 공시 페이지(렌더링 후보)",
+          "verified": false,
+          "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-11-18T10:08:45.763905+00:00"
+      "discovered_at": "2026-12-04T07:29:35.478040+00:00"
     },
     {
       "provider_id": "insurer-013",
@@ -1180,13 +829,13 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-11-18T10:08:45.826558+00:00"
+      "discovered_at": "2026-12-04T07:29:32.774520+00:00"
     },
     {
       "provider_id": "insurer-014",
       "insurer": "한화생명",
       "source_url": "https://www.hanwhalife.com//main/disclosure/goods/disclosurenotice/DF_GDDN000_P10000.do?MENU_ID1=DF_GDGL000",
-      "error": "HTTP Error 403: Forbidden"
+      "error": "The read operation timed out"
     },
     {
       "provider_id": "insurer-015",
@@ -1204,49 +853,7 @@
       "provider_id": "insurer-017",
       "insurer": "메트라이프생명",
       "source_url": "https://brand.metlife.co.kr/pn/paReal/insuProductDisclMain.do",
-      "candidate_links": [
-        {
-          "url": "javascript:pnPageGo(",
-          "label": "공시실",
-          "verified": false
-        },
-        {
-          "url": "javascript:pnPageGo(",
-          "label": "경영공시",
-          "verified": false
-        },
-        {
-          "url": "javascript:pnPageGo(",
-          "label": "보험상품공시",
-          "verified": false
-        },
-        {
-          "url": "javascript:pnPageGoEqt(",
-          "label": "보험상품가격공시",
-          "verified": false
-        },
-        {
-          "url": "javascript:pnPageGo(",
-          "label": "수익증권펀드공시",
-          "verified": false
-        },
-        {
-          "url": "javascript:pnPageGo(",
-          "label": "사회공헌공시",
-          "verified": false
-        },
-        {
-          "url": "javascript:pnPageGo(",
-          "label": "방카슈랑스 모집수수료율 공시",
-          "verified": false
-        },
-        {
-          "url": "https://brand.metlife.co.kr/pn/paReal/main.do",
-          "label": "공시실",
-          "verified": false
-        }
-      ],
-      "discovered_at": "2026-11-18T10:08:46.292321+00:00"
+      "error": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nSecurity Redirect"
     },
     {
       "provider_id": "insurer-018",
@@ -1260,7 +867,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-11-18T10:08:47.137608+00:00"
+      "discovered_at": "2026-12-04T07:29:34.191057+00:00"
     },
     {
       "provider_id": "insurer-019",
@@ -1280,7 +887,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-11-18T10:08:46.624607+00:00"
+      "discovered_at": "2026-12-04T07:29:34.276018+00:00"
     },
     {
       "provider_id": "insurer-021",
@@ -1318,7 +925,7 @@
           "verified": false
         }
       ],
-      "discovered_at": "2026-11-18T10:08:48.378709+00:00"
+      "discovered_at": "2026-12-04T07:29:36.912567+00:00"
     },
     {
       "provider_id": "insurer-022",
@@ -1332,7 +939,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-11-18T10:08:46.948634+00:00"
+      "discovered_at": "2026-12-04T07:29:34.948105+00:00"
     },
     {
       "provider_id": "insurer-023",
@@ -1346,7 +953,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-11-18T10:08:47.332890+00:00"
+      "discovered_at": "2026-12-04T07:29:36.007600+00:00"
     },
     {
       "provider_id": "insurer-024",
@@ -1505,7 +1112,7 @@
           "verified": false
         }
       ],
-      "discovered_at": "2026-11-18T10:08:47.814710+00:00"
+      "discovered_at": "2026-12-04T07:29:39.368360+00:00"
     },
     {
       "provider_id": "insurer-026",
@@ -1519,7 +1126,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-11-18T10:08:47.942299+00:00"
+      "discovered_at": "2026-12-04T07:29:37.230396+00:00"
     },
     {
       "provider_id": "insurer-027",
@@ -1539,7 +1146,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-11-18T10:08:48.004584+00:00"
+      "discovered_at": "2026-12-04T07:29:38.136043+00:00"
     },
     {
       "provider_id": "insurer-029",
@@ -1553,7 +1160,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-11-18T10:08:48.607912+00:00"
+      "discovered_at": "2026-12-04T07:29:38.802867+00:00"
     },
     {
       "provider_id": "insurer-030",
@@ -1567,7 +1174,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-11-18T10:08:48.679382+00:00"
+      "discovered_at": "2026-12-04T07:29:39.679861+00:00"
     },
     {
       "provider_id": "insurer-031",
@@ -1596,7 +1203,7 @@
           "verified": false
         }
       ],
-      "discovered_at": "2026-11-18T10:08:49.923390+00:00"
+      "discovered_at": "2026-12-04T07:29:40.444595+00:00"
     }
   ]
 }
