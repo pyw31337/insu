@@ -43,10 +43,12 @@ def collect_fss_notices() -> list[dict]:
     queries = ["보험", "실손", "분쟁조정"]
     for kw in queries:
         try:
-            qs = urlencode({"menuNo": "200218", "searchCnd": "1", "searchWrd": kw})
+          for page_no in range(1, 13):  # 키워드당 최대 12쪽 — 새 글이 없으면 멈춘다(예전엔 1쪽만 읽어 28건)
+            qs = urlencode({"menuNo": "200218", "searchCnd": "1", "searchWrd": kw, "pageIndex": page_no})
             url = f"https://www.fss.or.kr/fss/bbs/B0000188/list.do?{qs}"
             page = fetch_text(url, timeout=12)
             links = re.findall(r'<a[^>]+href="(/fss/bbs/B0000188/view\.do[^"]+)"[^>]*>(.*?)</a>', page, re.S)
+            before = len(results)
             for href, raw_title in links:
                 title = re.sub(r"<[^>]+>", " ", raw_title)
                 title = re.sub(r"\s+", " ", title).strip()
@@ -63,9 +65,23 @@ def collect_fss_notices() -> list[dict]:
                     "url": "https://www.fss.or.kr" + href.replace("&amp;", "&"),
                     "provenance": "external_live_fss",
                 }
+            if len(results) == before:
+                break
         except Exception as e:
             print(f"[warn] FSS fetch ({kw}) failed: {e}")
     return list(results.values())
+
+
+NEWS_INSU_RAW = "https://raw.githubusercontent.com/pyw31337/news/data/insu"
+
+
+def _news_insu_json(name: str):
+    """뉴스보드 data 브랜치의 보험 원장(공개 raw). 받지 못하면 None — 기존 파일을 그대로 둔다."""
+    try:
+        return json.loads(fetch_text(f"{NEWS_INSU_RAW}/{name}", timeout=30))
+    except Exception as e:
+        print(f"[warn] news:data insu/{name} 못 받음: {str(e)[:80]}")
+        return None
 
 
 def sync_provider_docs() -> tuple[list[dict], list[dict]]:
@@ -74,6 +90,10 @@ def sync_provider_docs() -> tuple[list[dict], list[dict]]:
     providers: list[dict] = []
     docs: list[dict] = []
 
+    for _name, _dest in (("provider_catalog.json", "provider_catalog.json"), ("document_index.json", "insu_document_index.json")):
+        _remote = _news_insu_json(_name)
+        if _remote:
+            (DATA / _dest).write_text(json.dumps(_remote, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     prov_file = nb_insu / "provider_catalog.json"
     if not prov_file.exists():
         prov_file = DATA / "provider_catalog.json"
