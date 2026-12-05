@@ -266,19 +266,20 @@
       padding: var(--space-16);
       margin-top: var(--space-14);
     }
-    .gauge-bar-bg {
-      height: 10px;
-      background: #e2e8f0;
+    .evidence-status {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
       border-radius: var(--radius-full);
-      overflow: hidden;
-      margin: var(--space-8) 0;
+      background: #eff6ff;
+      color: #1d4ed8;
     }
-    .gauge-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #10b981, #059669);
-      border-radius: var(--radius-full);
-      transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
+    .evidence-status.none { background: #f1f5f9; color: #475569; }
+    .prec-item { margin-top: 6px; }
+    .prec-item a { color: #1e40af; font-weight: 700; text-decoration: none; }
+    .prec-item a:hover { text-decoration: underline; }
+    .prec-meta { color: #64748b; font-size: 11px; }
 
     .warning-box {
       background: #fff1f2;
@@ -461,14 +462,11 @@
         </div>
 
         <div class="gauge-container" id="grpGauge">
-          <div style="display:flex; justify-content:space-between; font-size:13px;">
-            <span style="font-weight:700; color:var(--text-primary);">소비자 보험금 전액 수령 확률</span>
-            <span style="color:#059669; font-weight:800;" id="txtProb">92% (승소 유력)</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px; gap:8px;">
+            <span style="font-weight:700; color:var(--text-primary);">근거 상태</span>
+            <span class="evidence-status none" id="txtEvidenceStatus">불러오는 중</span>
           </div>
-          <div class="gauge-bar-bg">
-            <div class="gauge-bar-fill" id="barFill" style="width: 92%;"></div>
-          </div>
-          <div style="font-size:11px; color:var(--text-muted);">대법원 확정 판례 및 상법 제680조·약관 불이익 원칙 적용 기준</div>
+          <div style="font-size:12px; color:var(--text-secondary); margin-top:6px; line-height:1.5;" id="txtEvidenceNote">공개된 지급률·승소율 통계가 없어 확률을 표시하지 않습니다.</div>
         </div>
 
         <div class="warning-box" id="boxWarning">
@@ -476,11 +474,11 @@
         </div>
 
         <div class="precedent-box" id="boxPrecedent">
-          ⚖️ <strong>대법원 확정 판례 및 법리 근거</strong>
+          ⚖️ <strong>확인된 판례</strong>
         </div>
 
         <div class="defense-box" id="boxDefense">
-          <div class="defense-title">💡 소비자 승소 방어 전략 & 필수 제출 서류</div>
+          <div class="defense-title">💡 소비자 대응 전략 & 필수 제출 서류</div>
           <p id="defenseText" style="font-size:13px; color:#064e3b; line-height:1.6; white-space:pre-line;"></p>
         </div>
 
@@ -573,15 +571,32 @@
     let db = {};
     let currentCat = 'auto_insurance';
     let basePolicies = [];
+    let claimScenarios = [];
+    // 상단 분야 버튼 ↔ 청구검토 매트릭스(claim_examination_matrix.json) 카테고리 매핑
+    const CAT_MATCH = {
+      auto_insurance: c => c.includes('자동차') || c.includes('운전자'),
+      fire_property: c => c.includes('화재') || c.includes('재산'),
+      life_whole: c => c.includes('간병') || c.includes('치매') || c.includes('생명'),
+      indemnity_health: c => /실손|암|뇌|심장|수술|치아|항암/.test(c),
+      liability: c => c.includes('배상책임')
+    };
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    function scenariosFor(cat) {
+      const m = CAT_MATCH[cat];
+      return m ? claimScenarios.filter(s => m(String(s.category || ''))) : [];
+    }
 
     async function loadData() {
       try {
-        const [catRes, baseRes, obsRes, intelRes] = await Promise.all([
+        const [catRes, baseRes, obsRes, intelRes, matrixRes] = await Promise.all([
           fetch('data/all_insurance_categories_db.json'),
           fetch('data/policy_terms_db.json'),
           fetch('data/observability/latest.json').catch(() => null),
-          fetch('data/insu_live_intel.json').catch(() => null)
+          fetch('data/insu_live_intel.json').catch(() => null),
+          fetch('data/claim_examination_matrix.json').catch(() => null)
         ]);
+        const matrix = matrixRes && matrixRes.ok ? await matrixRes.json() : null;
+        claimScenarios = (matrix && matrix.claim_scenarios) || [];
         db = await catRes.json();
         const baseData = await baseRes.json();
         basePolicies = baseData.policies || [];
@@ -683,13 +698,18 @@
 
     function renderCategoryScenarios() {
       const sel = document.getElementById('selScenario');
-      const scenarios = (db.deep_consulting_scenarios || []).filter(s => s.category === currentCat);
+      const scenarios = scenariosFor(currentCat);
       if (!scenarios.length) {
-        sel.innerHTML = '<option>해당 분야 기본 사례 로드 중</option>';
+        sel.innerHTML = '<option>이 분야에는 아직 검토 시나리오가 없습니다</option>';
+        document.getElementById('boxWarning').innerHTML = '⚠️ <strong>보험사 예상 면책 논리</strong>: 등록된 시나리오 없음';
+        document.getElementById('boxPrecedent').innerHTML = '⚖️ <strong>확인된 판례</strong>: 없음';
+        document.getElementById('defenseText').textContent = '';
+        document.getElementById('txtEvidenceStatus').textContent = '시나리오 없음';
+        document.getElementById('txtEvidenceStatus').className = 'evidence-status none';
         return;
       }
       sel.innerHTML = scenarios.map((s, idx) => `
-        <option value="${idx}">${s.title}</option>
+        <option value="${idx}">${esc(s.issue_name)}</option>
       `).join('');
       renderScenarioDetail();
     }
@@ -697,17 +717,27 @@
     function renderScenarioDetail() {
       const sel = document.getElementById('selScenario');
       const idx = parseInt(sel.value) || 0;
-      const scenarios = (db.deep_consulting_scenarios || []).filter(s => s.category === currentCat);
+      const scenarios = scenariosFor(currentCat);
       const s = scenarios[idx] || scenarios[0];
       if (!s) return;
+      const ev = s.evidence || {};
+      const precs = ev.precedents || [];
 
-      document.getElementById('boxWarning').innerHTML = `⚠️ <strong>보험사 예상 면책 논리</strong>: ${s.insurer_defense}`;
-      document.getElementById('boxPrecedent').innerHTML = `⚖️ <strong>대법원 판례 & 법리 근거</strong>: ${s.legal_precedent}`;
-      document.getElementById('defenseText').textContent = s.consumer_strategy;
+      document.getElementById('boxWarning').innerHTML = `⚠️ <strong>보험사 예상 면책 논리</strong>: ${esc(s.insurer_denial_logic)}`;
+      document.getElementById('boxPrecedent').innerHTML = precs.length
+        ? '⚖️ <strong>확인된 판례</strong>' + precs.map(p => `
+            <div class="prec-item">
+              <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.court)} ${esc(p.decided)} 선고 ${esc(p.case_no)} ↗</a>
+              <div>${esc(p.holding)}</div>
+            </div>`).join('') + `<div class="prec-meta" style="margin-top:6px;">ⓘ 법제처 국가법령정보센터에서 사건번호로 확인 (${esc(precs[0].verified_at)})</div>`
+        : '⚖️ <strong>확인된 판례</strong>: 이 쟁점에 대해 사건번호로 확인한 판례가 없습니다. 약관 조항과 의무기록으로 개별 입증해야 합니다.';
+      const docs = (s.required_documents || []).map((d, i) => `${i + 1}) ${d}`).join('\n');
+      document.getElementById('defenseText').textContent = `${s.winning_defense_strategy}${docs ? '\n\n[필수 제출 서류]\n' + docs : ''}`;
 
-      const prob = (currentCat === 'life_whole' || currentCat === 'fire_property') ? 95 : 88;
-      document.getElementById('txtProb').textContent = `${prob}% (승소 유력)`;
-      document.getElementById('barFill').style.width = `${prob}%`;
+      const st = document.getElementById('txtEvidenceStatus');
+      st.textContent = precs.length ? `확인된 판례 ${precs.length}건` : '확인된 판례 없음';
+      st.className = 'evidence-status' + (precs.length ? '' : ' none');
+      document.getElementById('txtEvidenceNote').textContent = ev.outcome_note || '공개된 지급률·승소율 통계가 없어 확률을 표시하지 않습니다.';
     }
 
     function renderBaseTabs() {
@@ -740,8 +770,9 @@
           <div class="detail-text" style="color:#b91c1c;">${p.insurer_defense || ''}</div>
         </div>
         <div class="detail-row">
-          <div class="detail-label" style="color:#2563eb;">대법원 승소 판례 & 금감원 조정례</div>
+          <div class="detail-label" style="color:#2563eb;">판례 · 조정례 근거</div>
           <div class="detail-text">${p.court_precedent || ''}</div>
+          ${(p.court_precedent_links || []).length ? `<div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">${p.court_precedent_links.map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="policy-tab-chip" style="text-decoration:none; font-size:11px; padding:3px 9px;">${l.case_no} 원문 ↗</a>`).join('')}</div>` : ''}
         </div>
         <div class="detail-row">
           <div class="detail-label" style="color:#d97706;">소비자 부지급 방어 가이드</div>

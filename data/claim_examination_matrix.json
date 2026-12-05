@@ -1,22 +1,60 @@
 {
-  "schema_version": "3.5.0",
-  "updated_at": "2026-12-03T09:28:00.940758+09:00",
+  "schema_version": "3.6.0",
+  "updated_at": "2026-12-05T19:26:35.057947+09:00",
   "total_claim_scenarios": 16,
+  "evidence_policy": {
+    "rule": "RULE #75 — 출처·산출 근거 없는 수령/승소 확률(%)은 싣지 않음",
+    "precedent_source": "법제처 국가법령정보센터 사건번호 검색으로 직접 확인한 판례만 URL과 함께 수록",
+    "verified_at": "2026-12-05",
+    "scenarios_with_verified_precedent": 4
+  },
   "claim_scenarios": [
     {
       "rule_id": "indemnity_cataract_multifocal",
       "category": "실손의료비",
       "target_years": "2009년 10월 ~ 2017년 3월 (2세대 실손)",
       "issue_name": "백내장 다초점 인공수정체 삽입술 입원의료비 부지급 분쟁",
-      "insurer_denial_logic": "대법원 2022다216749 판결을 근거로 6시간 이상 낮병동 입원 실질이 없거나 시력교정 목적이라며 통원 한도(25만원)만 지급 통보",
+      "insurer_denial_logic": "입원 필요성이 없고 6시간 이상 관찰·치료의 실질이 없다거나 시력교정 목적이라며 통원 한도(25만원)만 지급 통보 (하급심 예: 서울서부지법 2024나44829 — 입원 필요성 부정, 청구 기각)",
       "policy_clause": "질병입원의료비 약관 제3조: 피보험자가 질병으로 인하여 병원에 입원하여 치료를 받은 경우 본인부담금 80~90% 보상",
       "required_documents": [
         "세극등현미경 검사 결과지 원본 (LOCS III 혼탁도 3단계 이상 명시)",
         "수술 전/후 안축장 길이 측정 검사지 (IOL Master)",
         "6시간 이상 낮병동 재원 및 바이탈 사인(혈압/맥박), 수술 후 안정 치료 간호기록지"
       ],
-      "winning_defense_strategy": "1. 세극등현미경 검사지상 백내장 혼탁 소견 입증\n2. 2016년 이전 가입 약관에는 '다초점렌즈 면책' 규정이 없음을 명시한 금감원 분쟁조정 결정례 제시\n3. 단순 통원 불가 사유(망막 합병증 관찰 등 주치의 소견서) 첨부하여 재심 청구",
-      "success_rate_eval": "적정 검사지 및 6시간 입원 차트 구비 시 85% 이상 수령 가능"
+      "winning_defense_strategy": "1. 세극등현미경 검사지상 백내장 혼탁 소견 입증\n2. 약관상 입원 정의(자택 치료 곤란·의사 관리 하 치료 전념) 충족을 의무기록으로 입증 — 법원은 단순 체류 시간이 아니라 입원 필요성의 실질을 본다(서울서부지법 2024나44829, 대법원 2022다216688 참고)\n3. 단순 통원 불가 사유(망막 합병증 관찰 등 주치의 소견서) 첨부하여 재심 청구",
+      "evidence": {
+        "status": "verified_precedent",
+        "outcome_statistics": null,
+        "outcome_note": "공개된 지급률·승소율 통계 없음 — 결과는 개별 약관·의무기록·사실관계에 따라 달라지므로 확률을 표시하지 않습니다.",
+        "precedents": [
+          {
+            "court": "서울서부지방법원",
+            "decided": "2025-04-11",
+            "case_no": "2024나44829",
+            "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=614529",
+            "source": "법제처 국가법령정보센터",
+            "verified_at": "2026-12-05",
+            "holding": "백내장 수술 후 약 하루 병원에 머물렀어도 입원 필요성(자택 치료 곤란 등)이 인정되지 않으면 약관상 입원치료가 아니라며 입원의료비 청구 기각(확정).",
+            "direction": "insurer_favorable"
+          },
+          {
+            "court": "대법원",
+            "decided": "2024-12-24",
+            "case_no": "2022다216688",
+            "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=609435",
+            "source": "법제처 국가법령정보센터",
+            "verified_at": "2026-12-05",
+            "holding": "보험사가 안과의원을 상대로 낸 손해배상 청구 기각을 유지. 다만 '백내장 수술은 원칙적으로 입원치료'라는 원심 설시는 다소 부적절하다고 지적.",
+            "direction": "mixed"
+          }
+        ],
+        "removed_citations": [
+          {
+            "case_no": "2022다216749",
+            "reason": "법제처 판례 검색(사건번호) 결과 없음 — 오기 또는 미존재로 보고 삭제"
+          }
+        ]
+      }
     },
     {
       "rule_id": "indemnity_chiro_10th_audit",
@@ -31,7 +69,13 @@
         "주치의의 VAS 통증 척도 개선 및 일상생활 복귀 소견서"
       ],
       "winning_defense_strategy": "치료 전 통증 7점 -> 10회 치료 후 3점으로 개선된 VAS 기록지와 ROM 호전 수치가 의무기록지에 명시되어 있으면 보험사 내부 자문의 면책 통보에 정면 반박 가능",
-      "success_rate_eval": "치료 호전 평가 기록지 구비 시 90% 이상 지급"
+      "evidence": {
+        "status": "no_verified_precedent",
+        "outcome_statistics": null,
+        "outcome_note": "공개된 지급률·승소율 통계 없음 — 결과는 개별 약관·의무기록·사실관계에 따라 달라지므로 확률을 표시하지 않습니다.",
+        "precedents": [],
+        "removed_citations": []
+      }
     },
     {
       "rule_id": "indemnity_mammotome_breast",
@@ -45,8 +89,14 @@
         "병리조직검사 결과지 (섬유선종 Fibroadenoma 등 양성신생물 확진)",
         "당일 입원 수술 기록지 (출혈 관찰 및 압박 붕대 처치 기록)"
       ],
-      "winning_defense_strategy": "보건복지부 신의료기술 인정 고시(제2019-170호) 및 대법원 확정 판례에 따라 맘모톰 시술은 단순 조직검사가 아닌 '양성 병변 절제 목적의 수술'임을 입증하여 수술비 및 입원의료비 전액 수령",
-      "success_rate_eval": "초음파 차트 및 병리결과지 첨부 시 95% 이상 승소"
+      "winning_defense_strategy": "보건복지부 신의료기술 인정 고시(제2019-170호) 및 판례 사건번호 미확인 — 맘모톰 시술은 단순 조직검사가 아닌 '양성 병변 절제 목적의 수술'임을 입증하여 수술비 및 입원의료비 전액 수령",
+      "evidence": {
+        "status": "no_verified_precedent",
+        "outcome_statistics": null,
+        "outcome_note": "공개된 지급률·승소율 통계 없음 — 결과는 개별 약관·의무기록·사실관계에 따라 달라지므로 확률을 표시하지 않습니다.",
+        "precedents": [],
+        "removed_citations": []
+      }
     },
     {
       "rule_id": "indemnity_rhinitis_septoplasty",
@@ -61,7 +111,13 @@
         "이비인후과 전문의의 '코막힘으로 인한 수면무호흡·기능 개선 목적' 소견서"
       ],
       "winning_defense_strategy": "보건복지부 고시 신의료기술(제457호) 비밸브재건술 기능개선 요건 부합 서류 제출 및 미용성형과 분리된 이비인후과 수술기록지 제시",
-      "success_rate_eval": "비강통기도 검사지 구비 시 90% 이상 지급"
+      "evidence": {
+        "status": "no_verified_precedent",
+        "outcome_statistics": null,
+        "outcome_note": "공개된 지급률·승소율 통계 없음 — 결과는 개별 약관·의무기록·사실관계에 따라 달라지므로 확률을 표시하지 않습니다.",
+        "precedents": [],
+        "removed_citations": []
+      }
     },
     {
       "rule_id": "cancer_c77_metastasis_primary",
@@ -75,8 +131,30 @@
         "상품설명서 및 약관 교부·설명 확인 영수증",
         "조직검사 결과지 (Pathology Report) 상 림프절 전이(Metastatic Carcinoma) 명시본"
       ],
-      "winning_defense_strategy": "대법원 2015다1039 전원합의체 판례 원용: 보험사가 계약 체결 시 '원발부위 기준 분류 조항'을 명시적으로 설명하지 않았음을 입증(설명확인서 부존재 또는 미체크)하여 상법 제638조의3에 따라 해당 조항 무효화 후 일반암 진단비 100% 수령",
-      "success_rate_eval": "설명의무 위반 입증 시 95% 승소"
+      "winning_defense_strategy": "대법원 2025. 3. 13. 선고 2023다250746 판결 원용(원발부위 기준 분류조항은 설명의무 대상인 '중요한 내용'): 보험사가 계약 체결 시 해당 조항을 구체적으로 설명하지 않았음을 입증(설명확인서 부존재 또는 미체크)하여 상법 제638조의3에 따라 해당 조항 무효화 후 일반암 진단비 청구",
+      "evidence": {
+        "status": "verified_precedent",
+        "outcome_statistics": null,
+        "outcome_note": "공개된 지급률·승소율 통계 없음 — 결과는 개별 약관·의무기록·사실관계에 따라 달라지므로 확률을 표시하지 않습니다.",
+        "precedents": [
+          {
+            "court": "대법원",
+            "decided": "2025-03-13",
+            "case_no": "2023다250746",
+            "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=605061",
+            "source": "법제처 국가법령정보센터",
+            "verified_at": "2026-12-05",
+            "holding": "암보험 약관의 '원발부위 기준 분류조항'은 설명의무 대상인 중요한 내용이므로, 이를 달리 본 원심(청구 기각)을 파기환송.",
+            "direction": "consumer_favorable"
+          }
+        ],
+        "removed_citations": [
+          {
+            "case_no": "2015다1039",
+            "reason": "법제처 판례 검색(사건번호) 결과 없음 — '전원합의체' 표기도 확인 불가하여 삭제"
+          }
+        ]
+      }
     },
     {
       "rule_id": "cancer_d37_neuroendocrine",
@@ -90,8 +168,40 @@
         "병리조직검사 결과지 (Synaptophysin, Chromogranin 양성 반응, Ki-67 지수 명시)",
         "KCD 한국표준질병사인분류 제7차/제8차 병리학회 진단 가이드라인"
       ],
-      "winning_defense_strategy": "대법원 2018다254203 판결 및 KCD 질병사인분류 기준에 따라 소화관 신경내분비종양(NET G1)은 악성 종양의 잠재력을 지니므로 일반암(C20)으로 인정되어야 한다는 법원 감정의 소견 및 금융감독원 분쟁조정 결정례 제시",
-      "success_rate_eval": "병리검사지 기재 항목 충족 시 90% 일반암 전액 수령"
+      "winning_defense_strategy": "대법원 2018. 7. 24. 선고 2017다285109·2017다256828 판결 원용: 1㎝ 미만 직장 유암종(D37.5 진단 포함)도 약관상 '암'의 의미가 다의적이면 작성자 불이익 원칙에 따라 '소화기관의 악성 신생물'(암)로 해석 — 단, 판결은 당시 적용 KCD 차수(제3·6차) 기준이므로 가입 시점 약관의 KCD 차수 확인 필요",
+      "evidence": {
+        "status": "verified_precedent",
+        "outcome_statistics": null,
+        "outcome_note": "공개된 지급률·승소율 통계 없음 — 결과는 개별 약관·의무기록·사실관계에 따라 달라지므로 확률을 표시하지 않습니다.",
+        "precedents": [
+          {
+            "court": "대법원",
+            "decided": "2018-07-24",
+            "case_no": "2017다285109",
+            "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=204878",
+            "source": "법제처 국가법령정보센터",
+            "verified_at": "2026-12-05",
+            "holding": "D37.5로 진단된 1㎝ 미만 직장 유암종도 약관상 '암'의 의미가 다의적이면 작성자 불이익 원칙에 따라 '소화기관의 악성 신생물'(암)로 해석(제6차 KCD 기준).",
+            "direction": "consumer_favorable"
+          },
+          {
+            "court": "대법원",
+            "decided": "2018-07-24",
+            "case_no": "2017다256828",
+            "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=199737",
+            "source": "법제처 국가법령정보센터",
+            "verified_at": "2026-12-05",
+            "holding": "상세불명의 직장 유암종은 약관의 규제에 관한 법률 제5조 제2항(작성자 불이익)에 따라 약관상 '암'에 해당 — 이와 다른 원심 파기(제3차 KCD 기준).",
+            "direction": "consumer_favorable"
+          }
+        ],
+        "removed_citations": [
+          {
+            "case_no": "2018다254203",
+            "reason": "법제처 판례 검색(사건번호) 결과 없음 — 같은 쟁점의 확인된 2018. 7. 24. 대법원 판결 2건으로 대체"
+          }
+        ]
+      }
     },
     {
       "rule_id": "brain_i63_lacunar_infarction",
@@ -106,7 +216,13 @@
         "초진기록지 (어지럼증, 두통, 손발 저림 등 경미한 초기 증상 기재본)"
       ],
       "winning_defense_strategy": "금융분쟁조정위원회 결정례: 약관상 뇌졸중 진단비 지급 요건은 'I63 코드로 진단 확정'되는 것이지 영구적인 신경학적 마비나 중증 장해를 요건으로 하지 않음을 입증하고, 전문의 진단서의 유효성을 주장",
-      "success_rate_eval": "급성 병변 확인 시 90% 이상 지급"
+      "evidence": {
+        "status": "no_verified_precedent",
+        "outcome_statistics": null,
+        "outcome_note": "공개된 지급률·승소율 통계 없음 — 결과는 개별 약관·의무기록·사실관계에 따라 달라지므로 확률을 표시하지 않습니다.",
+        "precedents": [],
+        "removed_citations": []
+      }
     },
     {
       "rule_id": "heart_i21_unspecified_infarction",
@@ -120,8 +236,19 @@
         "응급실 의무기록지 및 사망진단서(시체검안서)",
         "부검감정서 (시행한 경우) 또는 과거 협심증 진료 내역서"
       ],
-      "winning_defense_strategy": "대법원 2017다278144 판결 원용: 급성심근경색으로 인한 급사의 경우 시간적 한계로 정밀검사를 완료할 수 없었던 부득이한 사정이 인정되므로, 정황 증거와 사망진단서상 추정 진단만으로도 진단비 지급 대상에 해당함을 주장",
-      "success_rate_eval": "구급일지상 흉통 정황 확인 시 80% 이상 수령"
+      "winning_defense_strategy": "(판례 미확인 — 기존 인용 사건번호는 법제처 판례 검색에서 확인되지 않아 삭제) 병원 도착 전 사망 등으로 정밀검사를 완료할 수 없었던 사정을 구급일지·사망진단서·부검감정서 등 정황 자료로 소명하여 진단 요건 충족을 주장",
+      "evidence": {
+        "status": "no_verified_precedent",
+        "outcome_statistics": null,
+        "outcome_note": "공개된 지급률·승소율 통계 없음 — 결과는 개별 약관·의무기록·사실관계에 따라 달라지므로 확률을 표시하지 않습니다.",
+        "precedents": [],
+        "removed_citations": [
+          {
+            "case_no": "2017다278144",
+            "reason": "법제처 판례 검색(사건번호) 결과 없음, 같은 쟁점(급사·효소 미충족 시 진단비)의 대법원 판결도 찾지 못해 삭제 — 판례 근거 없음으로 표시"
+          }
+        ]
+      }
     },
     {
       "rule_id": "surgery_hifu_uterine_fibroid",
@@ -136,7 +263,13 @@
         "진단서상 질병코드(D25, 자궁의 평활근종) 및 수술명(HIFU)"
       ],
       "winning_defense_strategy": "보건복지부 신의료기술평가 인정 고시 및 금융분쟁조정위원회 조정 결정: 첨단 의료기기를 이용한 에너지 집속 괴사술은 현대 의학상 '절단, 절제에 준하는 외과적 수술 조작'으로 인정됨을 제시하여 1종~5종 질병수술비 전액 청구",
-      "success_rate_eval": "괴사율 입증 시 95% 전액 지급"
+      "evidence": {
+        "status": "no_verified_precedent",
+        "outcome_statistics": null,
+        "outcome_note": "공개된 지급률·승소율 통계 없음 — 결과는 개별 약관·의무기록·사실관계에 따라 달라지므로 확률을 표시하지 않습니다.",
+        "precedents": [],
+        "removed_citations": []
+      }
     },
     {
       "rule_id": "liability_water_leak_preservation",
@@ -150,8 +283,30 @@
         "누수 탐지 소견서 및 탐지 검사 사진 (배관 파손 위치 명시)",
         "공사 견적서 및 영수증 (반드시 '아래층 피해 확산 방지 방수공사' 명시)"
       ],
-      "winning_defense_strategy": "대법원 2019다282218 리딩 판례 제출: 우리 집 배관을 수리하지 않으면 아래층 침수 피해가 계속 확산되므로, 자택 바닥 철거 및 방수 공사비는 상법 제680조의 '손해방지비용'에 해당함을 명시하여 전액 청구",
-      "success_rate_eval": "손해방지비용 청구서와 판례 제출 시 90% 이상 전액 수령"
+      "winning_defense_strategy": "대법원 2022. 3. 31. 선고 2021다201085, 201092 판결 원용: 누수 탐지비용과 아래층(제3자) 피해 발생·확대를 막는 공사비는 상법 제680조 '손해방지비용'에 해당할 수 있음 — 다만 방수공사비 전부인지는 세부 작업의 목적·내용별로 개별 판단하므로 견적서를 작업별로 구분해 청구",
+      "evidence": {
+        "status": "verified_precedent",
+        "outcome_statistics": null,
+        "outcome_note": "공개된 지급률·승소율 통계 없음 — 결과는 개별 약관·의무기록·사실관계에 따라 달라지므로 확률을 표시하지 않습니다.",
+        "precedents": [
+          {
+            "court": "대법원",
+            "decided": "2022-03-31",
+            "case_no": "2021다201085, 201092",
+            "url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=227257",
+            "source": "법제처 국가법령정보센터",
+            "verified_at": "2026-12-05",
+            "holding": "책임보험에서 누수 탐지비용과 제3자 손해의 발생·확대를 막는 공사비는 상법 제680조 손해방지비용에 해당할 수 있으나, 방수공사비 전부 또는 일부 해당 여부는 세부 작업의 목적·내용을 살펴 개별 판단.",
+            "direction": "mixed"
+          }
+        ],
+        "removed_citations": [
+          {
+            "case_no": "2019다282218",
+            "reason": "법제처 판례 검색(사건번호) 결과 없음 — 같은 쟁점의 확인된 대법원 2021다201085 판결로 대체('전액 보상' 표현도 판결 취지에 맞게 수정)"
+          }
+        ]
+      }
     },
     {
       "rule_id": "dental_implant_bone_graft",
@@ -166,7 +321,13 @@
         "수술확인서 (치조골 이식술 코드가 명시된 진단서)"
       ],
       "winning_defense_strategy": "약관의 규제에 관한 법률상 작성자 불이익의 원칙 원용: 골이식술은 약관상 명백한 수술 분류 항목에 해당하며 임플란트 보철 치료비와는 별개의 원인으로 발생한 골 결손 처치이므로 질병수술비 동시 수령 가능",
-      "success_rate_eval": "자가골/인공골 이식 확인서 구비 시 90% 이상 수령"
+      "evidence": {
+        "status": "no_verified_precedent",
+        "outcome_statistics": null,
+        "outcome_note": "공개된 지급률·승소율 통계 없음 — 결과는 개별 약관·의무기록·사실관계에 따라 달라지므로 확률을 표시하지 않습니다.",
+        "precedents": [],
+        "removed_citations": []
+      }
     },
     {
       "rule_id": "dementia_caregiver_cdr2",
@@ -181,7 +342,13 @@
         "간병인 유급 영수증 및 간병일지 (간병인 보험 청구 시)"
       ],
       "winning_defense_strategy": "금감원 표준약관 지침에 따라 공인된 신경심리검사(SNSB/L-K-WAIS)와 전문의 진단이 존재하면 보험사 자체 의료자문만을 이유로 보험금 지급을 지연할 수 없음을 통고",
-      "success_rate_eval": "종합인지평가 결과지 구비 시 92% 승인"
+      "evidence": {
+        "status": "no_verified_precedent",
+        "outcome_statistics": null,
+        "outcome_note": "공개된 지급률·승소율 통계 없음 — 결과는 개별 약관·의무기록·사실관계에 따라 달라지므로 확률을 표시하지 않습니다.",
+        "precedents": [],
+        "removed_citations": []
+      }
     },
     {
       "rule_id": "indemnity_knee_cartistem",
@@ -196,7 +363,13 @@
         "보건복지부 신의료기술 고시 부합 소견서"
       ],
       "winning_defense_strategy": "보건복지부 고시(제2023-128호) 무릎 골관절염 골수흡인농축물 관절강내 주사 신의료기술 승인 고시문 및 MRI상 연골 결손 면적 입증 자료 제출",
-      "success_rate_eval": "KL 등급 충족 시 90% 이상 지급"
+      "evidence": {
+        "status": "no_verified_precedent",
+        "outcome_statistics": null,
+        "outcome_note": "공개된 지급률·승소율 통계 없음 — 결과는 개별 약관·의무기록·사실관계에 따라 달라지므로 확률을 표시하지 않습니다.",
+        "precedents": [],
+        "removed_citations": []
+      }
     },
     {
       "rule_id": "cancer_targeted_drug_offlabel",
@@ -211,7 +384,13 @@
         "항암제 투여 기록지 및 약제비 영수증"
       ],
       "winning_defense_strategy": "심평원 허가초과 항암요법 승인 절차를 거친 치료이거나 해당 특약 약관상 '식약처 안전성 인정 범위'에 부합함을 입증하여 5천만~1억원 한도 전액 청구",
-      "success_rate_eval": "다학제 승인 서류 구비 시 88% 수령"
+      "evidence": {
+        "status": "no_verified_precedent",
+        "outcome_statistics": null,
+        "outcome_note": "공개된 지급률·승소율 통계 없음 — 결과는 개별 약관·의무기록·사실관계에 따라 달라지므로 확률을 표시하지 않습니다.",
+        "precedents": [],
+        "removed_citations": []
+      }
     },
     {
       "rule_id": "surgery_colon_polypectomy_grade",
@@ -225,8 +404,14 @@
         "병리조직검사 결과지 (관상선종 Tubular Adenoma 등 명시)",
         "진료비 세부내역서 (시술 코드 Q7701, Q7702, Q7703 기재 확인)"
       ],
-      "winning_defense_strategy": "약관 수술분류표 및 법원 판례: 올가미를 이용한 고주파 전류 소작 절제술(Snare EMR)은 단순 생검과 구별되는 명백한 2종 수술에 해당함을 증명하여 2종 수술비 전액 수령",
-      "success_rate_eval": "내시경 수술기록지 첨부 시 98% 승소"
+      "winning_defense_strategy": "약관 수술분류표(판례 사건번호 미확인): 올가미를 이용한 고주파 전류 소작 절제술(Snare EMR)은 단순 생검과 구별되는 명백한 2종 수술에 해당함을 증명하여 2종 수술비 전액 수령",
+      "evidence": {
+        "status": "no_verified_precedent",
+        "outcome_statistics": null,
+        "outcome_note": "공개된 지급률·승소율 통계 없음 — 결과는 개별 약관·의무기록·사실관계에 따라 달라지므로 확률을 표시하지 않습니다.",
+        "precedents": [],
+        "removed_citations": []
+      }
     },
     {
       "rule_id": "traffic_victim_fault_ratio_680",
@@ -241,7 +426,13 @@
         "형사합의서 및 피해자 통장 사본 (교통사고처리지원금 청구 시)"
       ],
       "winning_defense_strategy": "2022~2024년 가입 최신 운전자보험 약관의 '경찰조사단계 확장 특약' 원문을 제시하고, 경찰조사 출석 통지서와 함께 변호사 착수금 영수증을 제출하여 검찰 송치 전 즉시 지급 수령",
-      "success_rate_eval": "특약 약관 확인 시 95% 즉시 지급"
+      "evidence": {
+        "status": "no_verified_precedent",
+        "outcome_statistics": null,
+        "outcome_note": "공개된 지급률·승소율 통계 없음 — 결과는 개별 약관·의무기록·사실관계에 따라 달라지므로 확률을 표시하지 않습니다.",
+        "precedents": [],
+        "removed_citations": []
+      }
     }
   ]
 }
