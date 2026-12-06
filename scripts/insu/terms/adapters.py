@@ -1,0 +1,620 @@
+"""보험사 공시실 어댑터: 각 사 '상품공시(판매·판매중지)' 목록을 상품×판매기간 버전 행으로 바꾼다.
+
+행 형식(모든 어댑터 공통)
+    {
+      "insurer_id", "product_code", "product_name", "line", "category",
+      "sale_start", "sale_end",            # 'YYYY-MM-DD' 또는 None(판매중)
+      "on_sale": bool,
+      "docs": {"terms": {...}, "method": {...}, "summary": {...}}   # 문서별 다운로드 방법
+    }
+docs 의 각 항목은 {"url": ...} (GET) 또는 {"url": ..., "form": {...}} (POST form) 이다.
+새 보험사를 붙일 때는 아래 형식의 함수를 만들고 ADAPTERS 에 등록한다.
+"""
+from __future__ import annotations
+
+import urllib.error
+import urllib.parse
+from datetime import datetime
+
+import html
+import json
+import re
+
+from common import WORK_DIR, PoliteClient, Throttled, now_iso, ymd
+
+
+# 어댑터가 남기는 실행 메모(예: 요청 제한으로 일부만 수집) — collect_catalog 가 카탈로그에 기록
+RUN_NOTES: dict[str, dict] = {}
+
+
+# --------------------------------------------------------------------------- 삼성화재
+def samsungfire(client: PoliteClient, log) -> list[dict]:
+    base = "https://www.samsungfire.com"
+    data = client.post_json(
+        base + "/vh/data/VH.HDIF0103.do", {},
+        headers={"Referer": base + "/vh/page/VH.HPIF0103.do"}, timeout=120,
+    )
+    rows = []
+    for x in data["responseMessage"]["body"]["data"]["list"]:
+        # 공시 화면 스크립트 기준: file1=보험약관, file2=사업방법서, file3=상품요약서
+        docs = {}
+        for key, kind in (("prdfilename1", "terms"), ("prdfilename2", "method"), ("prdfilename3", "summary")):
+            if x.get(key):
+                docs[kind] = {"url": base + x[key]}
+        end = ymd(x.get("saleEnDt"))
+        rows.append({
+            "insurer_id": "insurer-001",
+            "product_code": x.get("prdCode"),
+            "product_name": (x.get("prdName") or "").strip(),
+            "line": x.get("prdGun"),
+            "category": x.get("prdGb"),
+            "variant": x.get("jongGb") if x.get("jongGb") not in (None, "", "0") else None,   # 1종·2종 등
+            "sale_start": ymd(x.get("saleStDt")),
+            "sale_end": end,
+            "on_sale": end is None,
+            "docs": docs,
+        })
+    log(f"삼성화재: 목록 1회 요청 → {len(rows)}개 버전")
+    return rows
+
+
+# --------------------------------------------------------------------------- 메리츠화재
+MERITZ = "https://www.meritzfire.com"
+
+
+def _meritz_call(client: PoliteClient, srv: str, body: dict, screen: str) -> dict:
+    now = datetime.now().strftime("%Y%m%d%H%M%S%f")[:17]
+    header = {
+        "encryDivCd": "0", "globId": "", "rcvmsgSrvId": srv, "resultRcvmsgSrvId": "", "esbIntfId": "",
+        "exsIntfId": "", "ipv6Addr1": "", "ipv6Addr2": "", "teleMsgMacAdr": "", "envirInfoDivCd": "",
+        "firstTranssLcatgBizafairCd": "", "transsLcatgBizafairCd": "", "reqRespnsDivCd": "Q", "syncDivCd": "S",
+        "teleMsgReqDttm": now, "prcesResultDivCd": "", "teleMsgRespnsDttm": "", "clienTrespnsDttm": "",
+        "handcapLcatgBizafairCd": "", "teleMsgVerDivCd": "", "langDivCd": "KR", "belongGrpCd": "", "empNo": "",
+        "empId": "", "dptCd": "", "hgrkDptCd": "", "nxupDptCd": "", "transGrpCd": "F",
+        "screenId": "/disclosure/product-announcement/product-list.do", "lowrnkScreenId": screen, "resveLet": "",
+    }
+    res = client.post_json(MERITZ + "/json.smart", {"header": header, "body": body},
+                           headers={"Referer": MERITZ + "/disclosure/product-announcement/product-list.do"})
+    return res.get("body") or {}
+
+
+def meritzfire(client: PoliteClient, log) -> list[dict]:
+    """상품마다 판매기간 목록을 따로 조회해야 해서 요청이 많다(약 1,300회).
+    상품별 결과를 체크포인트에 쌓고, 사이트가 요청을 제한하면 멈췄다가 다음 실행에서 이어간다."""
+    ck_path = WORK_DIR / "meritz_checkpoint.json"
+    ck = json.loads(ck_path.read_text(encoding="utf-8")) if ck_path.exists() else {"products": {}}
+    done = ck["products"]
+    throttled = False
+
+    def save():
+        ck_path.parent.mkdir(parents=True, exist_ok=True)
+        ck["updated_at"] = now_iso()
+        ck_path.write_text(json.dumps(ck, ensure_ascii=False), encoding="utf-8")
+
+    try:
+        for notf, screen in (("Y", "/"), ("N", "/02")):           # Y=판매상품, N=판매중지상품
+            for srt in range(1, 30):
+                body = _meritz_call(client, "f.cg.he.cu.ua.o.bc.PbanBc.retrievePdList",
+                                    {"notfYn": notf, "srtSq": str(srt)}, screen)
+                cats = {str(c.get("srtSq")): c.get("cdNm") for c in body.get("pdList") or []}
+                if str(srt) not in cats:
+                    break
+                products = body.get("pdDtlList") or []
+                todo = [p for p in products if f"{notf}:{p.get('nwPdCd')}" not in done]
+                log(f"메리츠화재 {'판매' if notf == 'Y' else '판매중지'} · {cats[str(srt)]}: 상품 {len(products)}개(남은 {len(todo)})")
+                for p in todo:
+                    lst = _meritz_call(client, "f.cg.he.cu.ua.o.bc.PbanBc.retrieveSalPdListForCdNm",
+                                       {"notfYn": notf, "nwPdCd": p.get("nwPdCd")}, screen).get("salPdList") or []
+                    done[f"{notf}:{p.get('nwPdCd')}"] = {"line": cats[str(srt)], "category": p.get("cdNm"),
+                                                         "name": p.get("ttlNm"), "notf": notf, "list": lst}
+                    if len(done) % 25 == 0:
+                        save()
+    except Throttled as e:
+        throttled = True
+        log(f"메리츠화재: 요청 제한 감지 — 여기서 멈추고 다음 실행에서 이어감 ({e})")
+    save()
+
+    rows, seen = [], set()
+    for key, item in done.items():
+        notf = item["notf"]
+        for v in item["list"]:
+            k = (v.get("ntbdDtlSeq"), v.get("ttlNm"))
+            if k in seen:
+                continue
+            seen.add(k)
+            docs = {}
+            for f, kind, label in (("file1", "terms", "약관"), ("file2", "method", "사업방법서"),
+                                   ("file3", "summary", "요약서")):
+                token = v.get(f + "#[E]")          # 서버가 내려준 다운로드 토큰(화면과 같은 값)
+                if token:
+                    docs[kind] = {"url": MERITZ + "/hp/fileDownload.do",
+                                  "form": {"path": token, "id": token,
+                                           "orgFileName": f"{v.get('ttlNm', '')}{label}.pdf"}}
+            end = ymd(v.get("putupEdDdTm"))       # '-' 이면 현재 판매 중인 버전
+            rows.append({
+                "insurer_id": "insurer-005",
+                "product_code": key.split(":", 1)[1],
+                "product_name": (v.get("ttlNm") or item.get("name") or "").strip(),
+                "line": item["line"],
+                "category": item.get("category") or item["line"],
+                "sale_start": ymd(v.get("bgnDt")) or ymd(v.get("putupStDdTm")),
+                "sale_end": end,
+                "on_sale": notf == "Y" and end is None,
+                "docs": docs,
+            })
+    RUN_NOTES["insurer-005"] = {"partial": throttled, "products_done": len(done)}
+    log(f"메리츠화재: {len(rows)}개 버전{' (부분 — 제한으로 중단)' if throttled else ''}")
+    return rows
+
+
+# --------------------------------------------------------------------------- 흥국화재
+HKFIRE = "https://www.heungkukfire.co.kr"
+_HK_DOC = re.compile(r"fn_filedownX\('([^']*)','([^']*)',\s*'([^']*)'[^)]*\)[^>]*>\s*([^<]+)<")
+
+
+def _strip(x: str) -> str:
+    return html.unescape(re.sub(r"<[^>]+>|\s+", " ", x)).strip()
+
+
+def heungkukfire(client: PoliteClient, log) -> list[dict]:
+    """서버가 표(10행/쪽)를 그려 주는 공시실. mode=go(판매)/stop(판매중지) × type 1장기·2일반·3자동차."""
+    rows = []
+    for mode in ("go", "stop"):
+        for typ, line in (("1", "장기"), ("2", "일반"), ("3", "자동차")):
+            page, last = 1, 1
+            while page <= last:
+                form = f"mode={mode}&type={typ}&page={page}".encode()
+                _, _, body = client.request(HKFIRE + "/FRW/announce/insGoodsGongsiSale.do", data=form,
+                                            headers={"Content-Type": "application/x-www-form-urlencoded"})
+                h = body.decode("utf-8", "ignore")
+                pages = [int(n) for n in re.findall(r"goPage\((\d+)\)", h)]
+                last = max(pages + [page])
+                for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", h, re.S):
+                    if "fn_filedownX" not in tr:
+                        continue
+                    tds = re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)
+                    if len(tds) < 5:
+                        continue
+                    cat, _year, name, period = (_strip(t) for t in tds[:4])
+                    start, _, end = period.partition("~")
+                    docs = {}
+                    for path, real, save, label in _HK_DOC.findall(tds[4]):
+                        kind = "terms" if "약관" in label else "method" if "사업방법" in label else \
+                            "summary" if "요약" in label else None
+                        if kind and kind not in docs:
+                            docs[kind] = {"url": HKFIRE + "/common/download.do",
+                                          "form": {"filePath": path, "fileRealName": html.unescape(real),
+                                                   "fileSaveName": save, "mode": "View"}}
+                    end_d = ymd(end.strip())
+                    rows.append({
+                        "insurer_id": "insurer-008",
+                        "product_code": None,
+                        "product_name": name,
+                        "line": line,
+                        "category": cat,
+                        "sale_start": ymd(start.strip()),
+                        "sale_end": end_d,
+                        "on_sale": mode == "go" and end_d is None,
+                        "docs": docs,
+                    })
+                if page == 1 or page % 25 == 0 or page == last:
+                    log(f"흥국화재 {'판매' if mode == 'go' else '판매중지'} · {line}: {page}/{last}쪽")
+                page += 1
+    log(f"흥국화재: {len(rows)}개 버전")
+    return rows
+
+
+# --------------------------------------------------------------------------- 공통: 체크포인트
+STOP_ERRORS = (Throttled, urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ConnectionError)
+
+
+class Checkpoint:
+    """요청이 많은 공시실용: 항목별 결과를 쌓고, 제한·장애가 오면 멈췄다가 다음 실행에서 이어간다."""
+
+    def __init__(self, name: str):
+        self.path = WORK_DIR / f"{name}_checkpoint.json"
+        self.data = json.loads(self.path.read_text(encoding="utf-8")) if self.path.exists() else {}
+        self.items: dict = self.data.setdefault("items", {})
+        self._n = 0
+
+    def put(self, key: str, value) -> None:
+        self.items[key] = value
+        self._n += 1
+        if self._n % 25 == 0:
+            self.save()
+
+    def save(self) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.data["updated_at"] = now_iso()
+        self.path.write_text(json.dumps(self.data, ensure_ascii=False), encoding="utf-8")
+
+
+def _form(d: dict, encoding: str = "utf-8") -> bytes:
+    return urllib.parse.urlencode(d, encoding=encoding).encode("ascii")
+
+
+FORM_HDR = {"Content-Type": "application/x-www-form-urlencoded"}
+
+
+# --------------------------------------------------------------------------- 현대해상
+HI = "https://www.hi.co.kr"
+_HI_LINE = {"01": "일반", "02": "자동차", "03": "장기", "04": "퇴직보험", "05": "퇴직연금"}
+
+
+def _hi_call(client: PoliteClient, tran_id: str, req: dict, timeout: int = 60) -> dict:
+    """화면의 doRequest 와 같은 평문 JSON 전문(암호화 없음, isSecure=false)."""
+    body = {"header": {"gId": "", "tranId": tran_id, "channelId": "HI-HOME", "clientIp": "127.0.0.1",
+                       "menuId": "100932", "loginId": None}, "request": req}
+    res = client.post_json(HI + "/ajax.xhi", body, timeout=timeout,
+                           headers={"Referer": HI + "/serviceAction.do?menuId=100932"})
+    if (res.get("responseStatus") or {}).get("exceptionOccurred"):
+        raise RuntimeError(f"{tran_id} 오류: {res.get('messages')}")
+    d = res.get("data") or {}
+    return d[0] if isinstance(d, list) else d
+
+
+def hicoins(client: PoliteClient, log) -> list[dict]:
+    """화면 첫 조회(HHCA0310M38S, 빈 조건)가 판매·판매중지 전체 버전을 한 번에 내준다."""
+    data = _hi_call(client, "HHCA0310M38S", {}, timeout=180)
+    rows = []
+    for key, on in (("slYProdList", True), ("slNProdList", False)):
+        lst = data.get(key) or []
+        lst = json.loads(lst) if isinstance(lst, str) else lst
+        for x in lst:
+            docs = {}
+            for f, kind in (("clauApnflId", "terms"), ("userMthdApnflId", "method"), ("prodSmryApnflId", "summary")):
+                if x.get(f):
+                    docs[kind] = {"hi_apnfl": x[f]}       # 받을 때 HHCA0310M26S 로 실제 경로를 묻는다
+            end = ymd(x.get("slEdDt"))
+            cat = (x.get("prodCatCd") or "")[:2]
+            rows.append({
+                "insurer_id": "insurer-002",
+                "product_code": None,                     # repInsCd 는 연관상품 묶음 대표코드라 상품 식별에 못 쓴다
+                "product_name": (x.get("prodNm") or "").strip(),
+                "line": _HI_LINE.get(cat, "기타"),
+                "category": _HI_LINE.get(cat, "기타"),
+                "variant": x.get("prodTy") or None,       # 자동차보험은 같은 이름에 유형(prodTy)이 여럿
+                "sale_start": ymd(x.get("slStDt")),
+                "sale_end": end,
+                "on_sale": on and end is None,
+                "docs": docs,
+            })
+    # 같은 상품명·시작일에 약관이 다른 행이 드물게 있다(개정 당일 교체 등) → 종료일로 구분해 둘 다 남긴다
+    seen: dict[tuple, int] = {}
+    for r in rows:
+        k = (r["product_name"], r["variant"], r["sale_start"])
+        seen[k] = seen.get(k, 0) + 1
+    for r in rows:
+        if seen[(r["product_name"], r["variant"], r["sale_start"])] > 1:
+            r["variant"] = f"{r['variant'] or ''}~{r['sale_end'] or '현재'}"
+    log(f"현대해상: 목록 1회 요청 → {len(rows)}개 버전")
+    return rows
+
+
+def _hi_resolve(client: PoliteClient, apnfl: str) -> dict:
+    d = _hi_call(client, "HHCA0310M26S", {"apnflId": apnfl})
+    if not d.get("savFileNm"):
+        raise FileNotFoundError(f"첨부 경로 없음: {apnfl}")
+    name = urllib.parse.quote(f"{d['savFileNm']}.{d.get('flExts') or 'pdf'}", safe="")
+    return {"url": f"{HI}/FileActionServlet/download/0{d['savPath']}/{name}"}
+
+
+# --------------------------------------------------------------------------- KB손해보험
+KB = "https://www.kbinsure.co.kr"
+_KB_ROW = re.compile(r"<tr>\s*<td>\s*(판매중지|판매중)\s*</td>\s*<td>([^<]*)</td>\s*<td>([^<]*)</td>\s*"
+                     r"<td[^>]*><a href=\"javascript:detail\('([^']*)','([^']*)','([^']*)'\);\">([^<]*)</a>", re.S)
+_KB_VER = re.compile(r"<tr>\s*<td[^>]*>(\d{8})</td>\s*<td[^>]*>(\d{8})?\s*</td>(.*?)</tr>", re.S)
+
+
+def kbinsure(client: PoliteClient, log) -> list[dict]:
+    """목록 1회(devonRowSize 로 전체) + 상품별 판매기간 화면(약 4,100회). 체크포인트로 이어 받는다."""
+    _, _, body = client.request(KB + "/CG802030001.ec", timeout=120, headers=FORM_HDR, data=_form(
+        {"devonTargetRow": 1, "devonRowSize": 9999, "devonOrderBy": "", "gubun": "", "goodsNm": "",
+         "onsaleYn": "", "bojongNo": "", "bojongSeq": ""}))
+    products = _KB_ROW.findall(body.decode("cp949", "ignore"))
+    log(f"KB손해보험: 상품 {len(products)}개")
+    ck = Checkpoint("kbinsure")
+    throttled = False
+    try:
+        for sale, line, code, no, gubun, seq, name in products:
+            key = f"{no}:{gubun}:{seq}"
+            if key in ck.items:
+                continue
+            _, _, b = client.request(KB + "/CG802030002.ec", headers={**FORM_HDR, "Referer": KB + "/CG802030001.ec"},
+                                     data=_form({"devonTargetRow": 1, "devonOrderBy": "", "gubun": gubun, "goodsNm": "",
+                                                 "onsaleYn": "", "bojongNo": no, "bojongSeq": seq}))
+            h = b.decode("cp949", "ignore")
+            if "판매시작일" not in h:
+                raise Throttled(f"판매기간 표 없음: {key}")
+            vers = []
+            for st, en, cells in _KB_VER.findall(h):
+                files = re.findall(r'href="/CG802030003\.ec\?fileNm=([^"]+)"[^>]*>\s*<img[^>]*alt="([^"]*)"', cells)
+                vers.append([st, en or "", files])
+            ck.put(key, {"sale": sale, "line": line.strip(), "code": code.strip(), "name": html.unescape(name).strip(),
+                         "versions": vers})
+            if len(ck.items) % 250 == 0:
+                log(f"KB손해보험: {len(ck.items)}/{len(products)}개 상품")
+    except STOP_ERRORS as e:
+        throttled = True
+        log(f"KB손해보험: 요청 제한/장애 감지 — 여기서 멈추고 다음 실행에서 이어감 ({e})")
+    ck.save()
+
+    rows = []
+    for key, it in ck.items.items():
+        no, _, seq = key.split(":")
+        code = it["code"] or no.strip()
+        pcode = (code if seq == "1" else f"{code}-{seq}") if code else key     # 같은 코드의 1종·2종은 seq 로 구분
+        vers = [v for i, v in enumerate(it["versions"]) if v not in it["versions"][:i]]   # 완전히 같은 행 제거
+        starts = [v[0] for v in vers]
+        for st, en, files in vers:
+            docs = {}
+            for fname, alt in files:
+                kind = "terms" if "약관" in alt else "method" if "사업방법" in alt else "summary" if "요약" in alt else None
+                if kind and kind not in docs:
+                    fname = html.unescape(fname)
+                    docs[kind] = {"url": f"{KB}/CG802030003.ec?fileNm=" + urllib.parse.quote(fname, encoding="cp949")}
+            # 판매기간 화면이 같은 날짜에 종(種)별 행을 함께 내주는 경우가 있다(약 900건) → 약관 파일명으로 구분해 모두 남긴다
+            term = next((html.unescape(f) for f, a in files if "약관" in a), None) or (files[0][0] if files else "")
+            end = ymd(en)
+            rows.append({
+                "insurer_id": "insurer-004", "product_code": pcode,
+                "product_name": it["name"] or f"{it['line']} (상품코드 {code}, 공시실에 상품명 없음)",
+                "line": it["line"], "category": it["line"],
+                "variant": term.rsplit(".", 1)[0] if starts.count(st) > 1 else None,
+                "sale_start": ymd(st), "sale_end": end,
+                "on_sale": it["sale"] == "판매중" and end is None, "docs": docs,
+            })
+    want = {f"{no}:{gubun}:{seq}" for _, _, _, no, gubun, seq, _ in products}
+    partial = throttled or not want <= set(ck.items)
+    RUN_NOTES["insurer-004"] = {"partial": partial, "products_done": len(ck.items),
+                                **({"note": f"상품 {len(ck.items)}/{len(want)}개 수집, 체크포인트로 이어 받는 중"} if partial else {})}
+    log(f"KB손해보험: {len(rows)}개 버전{' (부분)' if partial else ''}")
+    return rows
+
+
+# --------------------------------------------------------------------------- 롯데손해보험
+LOTTE = "https://www.lotteins.co.kr"
+_LT_ROW = re.compile(r"<tr><td class='alignC'>([^<]*)</td><td class='alignC'>([^<]*)</td>"
+                     r"<td class='alignC'>([^<]*?)~\s*(?:<br>)?([^<]*)</td>(.*?)</tr>", re.S)
+_LT_DOC = re.compile(r"href=(/upload/\S+?)\s+title='새창열림_([^ ']+)")
+
+
+def _lotte_post(client: PoliteClient, fields: dict) -> str:
+    base = {"ops_tc": "dfi.c.d.g.cmd.Cdg079Cmd", "rtnUri": "/web/C/D/H/cdh190_result.jsp",
+            "lcode": "", "mcode": "", "scode": "", "startdate": ""}
+    _, _, b = client.request(LOTTE + "/CChannelSvl", data=_form({**base, **fields}, "cp949"), timeout=120,
+                             headers={**FORM_HDR, "Referer": LOTTE + "/web/C/D/H/cdh190.jsp"})
+    return b.decode("cp949", "ignore")
+
+
+def _lotte_search(client: PoliteClient, word: str) -> list[tuple]:
+    """상품명 검색 결과는 판매·판매중지 버전을 문서 링크와 함께 한 번에 그린다."""
+    h = _lotte_post(client, {"task": "searchKey", "issale": "Y", "srcPrdNm": word})
+    a = h.find('getElementById("searchviewissale").innerHTML = "')
+    b = h.find('getElementById("searchviewisnotsale").innerHTML = "')
+    if a < 0 or b < 0:
+        raise Throttled(f"검색 결과 영역 없음: {word}")
+    out = []
+    for seg, on in ((h[a:b], True), (h[b:], False)):
+        out += [(on,) + r for r in _LT_ROW.findall(seg)]
+    return out
+
+
+def lotteins(client: PoliteClient, log) -> list[dict]:
+    """'보험' 검색 1회로 대부분을 받고, 분류별 상품명 목록(38회)과 맞춰 빠진 상품만 이름으로 다시 검색한다."""
+    found = _lotte_search(client, "보험")
+    names = {}
+    for issale in ("Y", "N"):
+        for lc, mc in [("01", f"{i:02d}") for i in range(1, 12)] + [("02", "01")] + \
+                      [("03", f"{i:02d}") for i in range(1, 7)] + [("04", "01")]:
+            h = _lotte_post(client, {"task": f"gostep2{'issale' if issale == 'Y' else 'isnotsale'}",
+                                     "lcode": lc, "mcode": mc, "issale": issale})
+            for n in re.findall(r"step3\('[^']*','[^']*','[^']*'\);[^>]*>\s*<span>([^<]*)</span>", h):
+                names[html.unescape(n).strip()] = issale
+    have = {html.unescape(r[2]).strip() for r in found}
+    missing = [n for n in names if n not in have]
+    log(f"롯데손해보험: 검색 {len(found)}개 버전 · 분류 목록 상품 {len(names)}개 중 누락 {len(missing)}개 재검색")
+    for n in missing:
+        found += [r for r in _lotte_search(client, n) if html.unescape(r[2]).strip() == n]
+    rows = []
+    for on, line, name, st, en, cells in found:
+        docs = {}
+        for href, label in _LT_DOC.findall(cells):
+            kind = "terms" if label.startswith("약관") else "method" if "사업방법" in label else \
+                "summary" if "요약" in label else None
+            if kind and kind not in docs:
+                docs[kind] = {"url": LOTTE + href}
+        end = ymd(en.strip())
+        rows.append({
+            "insurer_id": "insurer-007", "product_code": None, "product_name": html.unescape(name).strip(),
+            "line": line.strip(), "category": line.strip(),
+            "sale_start": ymd(st.strip()), "sale_end": end, "on_sale": on and end is None, "docs": docs,
+        })
+    log(f"롯데손해보험: {len(rows)}개 버전")
+    return rows
+
+
+# --------------------------------------------------------------------------- 한화생명
+HWLIFE = "https://www.hanwhalife.com"
+_HWL = HWLIFE + "/main/disclosure/goods/goodslist/"
+
+
+def hanwhalife(client: PoliteClient, log) -> list[dict]:
+    """판매/판매중지 × 상품구분(약 18개) → 상품 목록 → 상품별 판매기간(getList3). 체크포인트로 이어 받는다.
+    원문 PDF 서버(file.hanwhalife.com)는 robots.txt 가 전체를 금지하므로 문서 링크는 저장하지 않는다."""
+    ck = Checkpoint("hanwhalife")
+    throttled = False
+
+    def call(path: str, flag: str, **kw) -> dict:
+        f = {"PType": "1", "sellFlag": flag, "goodsType": "", "sellType": "", "goodsIndex": "", "schText": "",
+             "__MENU_ID": "DF_GDGL000_P10000" if flag == "Y" else "DF_GDGL000_P20000", **kw}
+        _, _, b = client.request(_HWL + path, data=_form(f), headers={**FORM_HDR, "X-Requested-With": "XMLHttpRequest",
+                                                                       "Referer": _HWL + "DF_GDGL000_P10000.do"})
+        if not b.strip():
+            raise Throttled(f"빈 응답: {path}")
+        d = json.loads(b.decode("utf-8"))
+        if (d.get("status") or {}).get("code") not in (None, "0000"):
+            raise Throttled(f"{path}: {d.get('status')}")
+        return d
+
+    total = 0
+    try:
+        for flag in ("Y", "N"):
+            cats = ck.data.setdefault("cats", {}).get(flag) or call("getList.do", flag).get("list1") or []
+            ck.data["cats"][flag] = cats
+            for c in cats:
+                ckey = f"{flag}:{c['SELL_TYPE']}:{c['GOODS_TYPE']}"
+                prods = ck.data.setdefault("prods", {}).get(ckey)
+                if prods is None:
+                    prods = call("getList2.do", flag, sellType=c["SELL_TYPE"], goodsType=c["GOODS_TYPE"]).get("list2") or []
+                    ck.data["prods"][ckey] = prods
+                total += len(prods)
+                for p in prods:
+                    key = f"{flag}:{p['IDX']}"
+                    if key in ck.items:
+                        continue
+                    lst = call("getList3.do", flag, sellType=c["SELL_TYPE"], goodsType=c["GOODS_TYPE"],
+                               goodsIndex=str(p["IDX"])).get("list3") or []
+                    ck.put(key, {"line": f"{c['SELL_TYPE_NM']} {c['GOODS_TYPE_NM']}", "name": p["GOODS_NAME"],
+                                 "list": [[v.get("SELL_START_DT"), v.get("SELL_END_DT")] for v in lst]})
+                    if len(ck.items) % 200 == 0:
+                        log(f"한화생명: {len(ck.items)}개 상품")
+    except STOP_ERRORS as e:
+        throttled = True
+        log(f"한화생명: 요청 제한/장애 감지 — 여기서 멈추고 다음 실행에서 이어감 ({e})")
+    ck.save()
+    rows = []
+    for key, it in ck.items.items():
+        for st, en in it["list"]:
+            end = ymd(en)
+            rows.append({
+                "insurer_id": "insurer-014", "product_code": key.split(":", 1)[1], "product_name": it["name"].strip(),
+                "line": it["line"], "category": it["line"], "sale_start": ymd(st), "sale_end": end,
+                "on_sale": key.startswith("Y:") and end is None, "docs": {},
+            })
+    partial = throttled or len(ck.items) < total
+    RUN_NOTES["insurer-014"] = {"partial": partial, "products_done": len(ck.items),
+                                **({"note": f"상품 {len(ck.items)}/{total}개 수집, 체크포인트로 이어 받는 중"} if partial else {})}
+    log(f"한화생명: {len(rows)}개 버전{' (부분)' if partial else ''}")
+    return rows
+
+
+# --------------------------------------------------------------------------- 교보생명
+KYOBO = "https://www.kyobo.com"
+_KYOBO_LINE = {"PAMS01": "교육보험", "PAMS02": "연금보험", "PAMS03": "저축보험", "PAMS04": "보장성보험",
+               "PAMS05": "기업보험", "PAMS06": "통신판매전용", "PAMS07": "방카슈랑스전용", "PAMS08": "퇴직연금",
+               "PAMS09": "퇴직보험", "PAMS10": "온라인보험"}
+_KYOBO_SUB = {"PAMS02": {"01": "적격", "02": "비적격", "03": "계약인수", "04": "기타"},
+              "PAMS04": {"01": "재해상해", "02": "암/건강", "03": "종신/정기", "04": "중도부가특약/기타"},
+              "PAMS05": {"01": "보장", "02": "저축", "03": "연금"}}
+
+
+def _kyobo_call(client: PoliteClient, path: str, payload: dict) -> dict:
+    res = client.post_json(KYOBO + path, payload, timeout=120,
+                           headers={"Referer": KYOBO + "/dgt/web/product-official/all-product/search"})
+    if (res.get("header") or {}).get("code") != "SUCCESS":
+        raise Throttled(f"{path}: {res.get('header')}")
+    return res.get("body") or {}
+
+
+def kyobo(client: PoliteClient, log) -> list[dict]:
+    """전체 상품 목록 1회(판매·판매중지) + 상품별 판매기간·문서(약 1,100회). 체크포인트로 이어 받는다."""
+    body = _kyobo_call(client, "/dtc/product-official/find-allProductSearch", {
+        "dgtPdtAtrDvCd": "M", "dgtPdtAtrLclCd": "", "dgtPdtAtrMclCd": "99", "dgtPdtAtrSmclCd": "99", "saleYn": "",
+        "dgtMseAddiPsYn": "", "searchTxt": "", "currentPage": 1, "pagePerSize": 9999, "pageNumber": 10,
+        "deviceDv": "pc"})
+    products = body.get("list") or []
+    if body.get("listCnt") and len(products) < body["listCnt"]:
+        log(f"교보생명: 목록 {len(products)}/{body['listCnt']}개만 받음")
+    ck = Checkpoint("kyobo")
+    throttled = False
+    try:
+        for p in products:
+            key = str(p["dgtPdtAtrSeqtId"])
+            if key in ck.items:
+                continue
+            d = _kyobo_call(client, "/dtc/product-official/find-allProductSearchDetail", {"dgtPdtPdSeqtId": p["dgtPdtAtrSeqtId"]})
+            files = d.get("list2") or []
+            vers = []
+            for i, v in enumerate(d.get("list") or []):
+                f = files[i] if i < len(files) else {}
+                vers.append([v.get("saleStDt"), v.get("saleEdDt"), f.get("temp01"), f.get("temp02"), f.get("temp03")])
+            ck.put(key, vers)
+            if len(ck.items) % 200 == 0:
+                log(f"교보생명: {len(ck.items)}/{len(products)}개 상품")
+    except STOP_ERRORS as e:
+        throttled = True
+        log(f"교보생명: 요청 제한/장애 감지 — 여기서 멈추고 다음 실행에서 이어감 ({e})")
+    ck.save()
+
+    def link(name):
+        # 한글 파일명을 그대로 둔다(카탈로그 27% 절약). 받을 때 download_spec 이, 화면에서는 브라우저가 UTF-8로 인코딩
+        return {"url": KYOBO + "/file/ajax/download?fName=/dtc/pdf/mm/" + name}
+
+    rows = []
+    for p in products:
+        vers = ck.items.get(str(p["dgtPdtAtrSeqtId"]))
+        if vers is None:
+            continue
+        mcl = p.get("dgtPdtAtrMclCd") or ""
+        sub = _KYOBO_SUB.get(mcl, {}).get(p.get("dgtPdtAtrSmclCd") or "")
+        for st, en, t1, t2, t3 in vers:
+            docs = {}
+            if t2:
+                docs["terms"] = link(t2)
+            if t3:
+                docs["method"] = link(t3)
+            if t1 and mcl not in ("PAMS08", "PAMS09"):     # 퇴직연금·퇴직보험의 첫 칸은 요약서가 아니라 계약서
+                docs["summary"] = link(t1)
+            end = ymd(en)
+            rows.append({
+                "insurer_id": "insurer-015", "product_code": str(p["dgtPdtAtrSeqtId"]),   # dgtPdtCd 는 서로 다른 상품이 함께 쓰는 경우가 많다
+                "product_name": (p.get("dgtPdtAtrNm") or "").strip(),
+                "line": _KYOBO_LINE.get(mcl, "기타"), "category": f"{_KYOBO_LINE.get(mcl, '기타')}{f'({sub})' if sub else ''}",
+                "sale_start": ymd(st), "sale_end": end, "on_sale": p.get("saleYn") == "Y" and end is None, "docs": docs,
+            })
+    partial = throttled or len(ck.items) < len(products)
+    RUN_NOTES["insurer-015"] = {"partial": partial, "products_done": len(ck.items),
+                                **({"note": f"상품 {len(ck.items)}/{len(products)}개 수집, 체크포인트로 이어 받는 중"} if partial else {})}
+    log(f"교보생명: {len(rows)}개 버전{' (부분)' if partial else ''}")
+    return rows
+
+
+# 문서 GET 경로를 줄여 저장할 때 붙일 호스트(카탈로그의 "base")
+BASES = {
+    "insurer-001": "https://www.samsungfire.com",
+    "insurer-002": HI,
+    "insurer-004": KB,
+    "insurer-005": "https://www.meritzfire.com",
+    "insurer-007": LOTTE,
+    "insurer-008": HKFIRE,
+    "insurer-014": HWLIFE,
+    "insurer-015": KYOBO,
+}
+
+ADAPTERS = {
+    "insurer-001": samsungfire,
+    "insurer-002": hicoins,
+    "insurer-004": kbinsure,
+    "insurer-005": meritzfire,
+    "insurer-007": lotteins,
+    "insurer-008": heungkukfire,
+    "insurer-014": hanwhalife,
+    "insurer-015": kyobo,
+}
+
+
+def resolve_doc(client: PoliteClient, doc: dict) -> dict:
+    """받기 직전에 실제 주소를 물어야 하는 문서(현대해상 첨부 id)를 GET/POST 형식으로 바꾼다."""
+    if doc.get("hi_apnfl"):
+        return _hi_resolve(client, doc["hi_apnfl"])
+    return doc
+
+
+def download_spec(doc: dict) -> tuple[str, bytes | None, dict]:
+    """docs 항목 → (url, POST body, headers)."""
+    url = urllib.parse.quote(doc["url"], safe=":/?&=%()[]~#+,;@!$'*")   # 한글 등 비ASCII만 UTF-8 로 인코딩
+    if doc.get("form"):
+        body = urllib.parse.urlencode(doc["form"]).encode("utf-8")
+        return url, body, {"Content-Type": "application/x-www-form-urlencoded"}
+    return url, None, {}

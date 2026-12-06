@@ -1,0 +1,348 @@
+{
+ "schema": "letsinsu.terms_summary.v1",
+ "updated_at": "2026-12-06T09:55:07+00:00",
+ "totals": {
+  "insurers_collected": 7,
+  "insurers_blocked": 4,
+  "insurers_in_progress": 1,
+  "insurers_pending": 20,
+  "versions": 50587,
+  "products": 17153,
+  "fetched_terms": 90,
+  "date_searchable": 50512,
+  "undated_versions": 7,
+  "invalid_periods": 68
+ },
+ "insurers": {
+  "insurer-001": {
+   "insurer": "삼성화재",
+   "status": "collected",
+   "collected_at": "2026-12-06T02:14:01+00:00",
+   "versions": 9629,
+   "products": 2910,
+   "on_sale": 321,
+   "with_terms_pdf": 9629,
+   "fetched_terms": 62,
+   "date_searchable": 9620,
+   "undated_versions": 2,
+   "invalid_periods": 7,
+   "earliest_sale_start": "1962-12-31",
+   "latest_sale_start": "2026-11-25",
+   "topics": {
+    "상해·질병": 4739,
+    "자동차·운전자": 2019,
+    "기타": 1216,
+    "연금·저축": 651,
+    "실손의료비": 521,
+    "화재·재물": 458,
+    "암·3대진단": 139,
+    "배상책임": 85,
+    "치아": 72,
+    "치매·간병": 56,
+    "종신·정기": 50
+   },
+   "file": "data/terms/insurer-001.json"
+  },
+  "insurer-002": {
+   "insurer": "현대해상",
+   "status": "collected",
+   "collected_at": "2026-12-06T06:24:09+00:00",
+   "versions": 6977,
+   "products": 3359,
+   "on_sale": 215,
+   "with_terms_pdf": 6974,
+   "fetched_terms": 5,
+   "date_searchable": 6948,
+   "undated_versions": 2,
+   "invalid_periods": 27,
+   "earliest_sale_start": "1970-01-01",
+   "latest_sale_start": "2026-11-30",
+   "topics": {
+    "기타": 2037,
+    "상해·질병": 2021,
+    "자동차·운전자": 1429,
+    "연금·저축": 579,
+    "화재·재물": 378,
+    "암·3대진단": 362,
+    "실손의료비": 347,
+    "치매·간병": 204,
+    "치아": 81,
+    "배상책임": 46,
+    "종신·정기": 44
+   },
+   "file": "data/terms/insurer-002.json"
+  },
+  "insurer-003": {
+   "insurer": "DB손해보험",
+   "status": "blocked",
+   "reason": "robots.txt 가 공시실 경로 수집을 금지",
+   "official_url": "https://www.idbins.com/FWMAIV1534.do"
+  },
+  "insurer-004": {
+   "insurer": "KB손해보험",
+   "status": "collected",
+   "collected_at": "2026-12-06T07:33:54+00:00",
+   "versions": 10605,
+   "products": 4091,
+   "on_sale": 377,
+   "with_terms_pdf": 10605,
+   "fetched_terms": 5,
+   "date_searchable": 10603,
+   "undated_versions": 0,
+   "invalid_periods": 2,
+   "earliest_sale_start": "1994-06-20",
+   "latest_sale_start": "2026-12-11",
+   "topics": {
+    "상해·질병": 5407,
+    "자동차·운전자": 2473,
+    "기타": 961,
+    "연금·저축": 740,
+    "실손의료비": 583,
+    "암·3대진단": 455,
+    "화재·재물": 416,
+    "치매·간병": 183,
+    "치아": 107,
+    "종신·정기": 84,
+    "배상책임": 60
+   },
+   "file": "data/terms/insurer-004.json"
+  },
+  "insurer-005": {
+   "insurer": "메리츠화재",
+   "status": "in_progress",
+   "official_url": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do#!/"
+  },
+  "insurer-006": {
+   "insurer": "한화손해보험",
+   "status": "blocked",
+   "reason": "공시 화면 본문을 난독화 스크립트로 내려보내 브라우저에서 복호화하고(접근 통제 우회 금지), robots.txt 가 허용 목록 밖 경로(목록 요청 포함)를 모두 금지",
+   "official_url": "https://www.hwgeneralins.com/notice/ir/product-ing01.do"
+  },
+  "insurer-007": {
+   "insurer": "롯데손해보험",
+   "status": "collected",
+   "collected_at": "2026-12-06T06:23:46+00:00",
+   "versions": 4457,
+   "products": 1801,
+   "on_sale": 153,
+   "with_terms_pdf": 4456,
+   "fetched_terms": 5,
+   "date_searchable": 4437,
+   "undated_versions": 0,
+   "invalid_periods": 20,
+   "earliest_sale_start": "1963-11-06",
+   "latest_sale_start": "2026-11-23",
+   "topics": {
+    "기타": 1279,
+    "상해·질병": 1040,
+    "자동차·운전자": 1034,
+    "실손의료비": 366,
+    "연금·저축": 348,
+    "화재·재물": 216,
+    "암·3대진단": 152,
+    "치매·간병": 76,
+    "배상책임": 31,
+    "치아": 30
+   },
+   "file": "data/terms/insurer-007.json"
+  },
+  "insurer-008": {
+   "insurer": "흥국화재",
+   "status": "collected",
+   "collected_at": "2026-12-06T02:27:16+00:00",
+   "versions": 3863,
+   "products": 2326,
+   "on_sale": 111,
+   "with_terms_pdf": 3863,
+   "fetched_terms": 7,
+   "date_searchable": 3859,
+   "undated_versions": 0,
+   "invalid_periods": 4,
+   "earliest_sale_start": "1990-04-01",
+   "latest_sale_start": "2026-11-12",
+   "topics": {
+    "상해·질병": 2273,
+    "자동차·운전자": 1111,
+    "실손의료비": 432,
+    "기타": 410,
+    "화재·재물": 321,
+    "연금·저축": 261,
+    "암·3대진단": 144,
+    "치매·간병": 79,
+    "치아": 49,
+    "배상책임": 13,
+    "종신·정기": 11
+   },
+   "file": "data/terms/insurer-008.json"
+  },
+  "insurer-009": {
+   "insurer": "MG손해보험",
+   "status": "adapter_pending",
+   "official_url": "https://www.mggeneralins.com/PB031210DM.scp?menuId=MN0803006"
+  },
+  "insurer-010": {
+   "insurer": "NH손해보험",
+   "status": "adapter_pending",
+   "official_url": "https://www.nhfire.co.kr/announce/productAnnounce/retrieveInsuranceProductsAnnounce.nhfire"
+  },
+  "insurer-011": {
+   "insurer": "AIG손해보험",
+   "status": "adapter_pending",
+   "official_url": "https://www.aig.co.kr/wo/dpwot001.html?menuId=MS702"
+  },
+  "insurer-012": {
+   "insurer": "하나손해보험",
+   "status": "adapter_pending",
+   "official_url": "https://www.hanainsure.co.kr/w/disclosure/product/saleProduct"
+  },
+  "insurer-013": {
+   "insurer": "삼성생명",
+   "status": "blocked",
+   "reason": "목록 요청 파라미터를 브라우저에서 암호화해 전송(접근 통제 우회 금지)",
+   "official_url": "https://www.samsunglife.com/individual/products/disclosure/sales/PDO-PRPRI010110M"
+  },
+  "insurer-014": {
+   "insurer": "한화생명",
+   "status": "collected",
+   "collected_at": "2026-12-06T06:53:08+00:00",
+   "versions": 6805,
+   "products": 1536,
+   "on_sale": 106,
+   "with_terms_pdf": 0,
+   "fetched_terms": 0,
+   "date_searchable": 6800,
+   "undated_versions": 0,
+   "invalid_periods": 5,
+   "earliest_sale_start": "1969-05-19",
+   "latest_sale_start": "2026-11-23",
+   "topics": {
+    "연금·저축": 2399,
+    "기타": 1780,
+    "상해·질병": 1122,
+    "종신·정기": 1028,
+    "암·3대진단": 716,
+    "실손의료비": 237,
+    "치매·간병": 78,
+    "화재·재물": 55,
+    "치아": 26
+   },
+   "file": "data/terms/insurer-014.json",
+   "docs_blocked": "원문 PDF 서버(file.hanwhalife.com)의 robots.txt 가 전체 수집을 금지"
+  },
+  "insurer-015": {
+   "insurer": "교보생명",
+   "status": "collected",
+   "collected_at": "2026-12-06T06:56:51+00:00",
+   "versions": 8251,
+   "products": 1130,
+   "on_sale": 211,
+   "with_terms_pdf": 8106,
+   "fetched_terms": 6,
+   "date_searchable": 8245,
+   "undated_versions": 3,
+   "invalid_periods": 3,
+   "earliest_sale_start": "1979-02-19",
+   "latest_sale_start": "2026-12-01",
+   "topics": {
+    "연금·저축": 2642,
+    "상해·질병": 2568,
+    "종신·정기": 2152,
+    "암·3대진단": 1959,
+    "기타": 928,
+    "치매·간병": 162,
+    "실손의료비": 145,
+    "치아": 32,
+    "화재·재물": 30,
+    "자동차·운전자": 3
+   },
+   "file": "data/terms/insurer-015.json"
+  },
+  "insurer-016": {
+   "insurer": "농협생명",
+   "status": "adapter_pending",
+   "official_url": "https://www.nhlife.co.kr/ho/on/HOON0004M00.nhl"
+  },
+  "insurer-017": {
+   "insurer": "메트라이프생명",
+   "status": "adapter_pending",
+   "official_url": "https://brand.metlife.co.kr/pn/paReal/insuProductDisclMain.do"
+  },
+  "insurer-018": {
+   "insurer": "KDB생명",
+   "status": "adapter_pending",
+   "official_url": "https://www.kdblife.co.kr/ajax.do?scrId=HDLMA002M02P"
+  },
+  "insurer-019": {
+   "insurer": "DB생명",
+   "status": "adapter_pending",
+   "official_url": "https://www.idblife.com/notice/product/sale"
+  },
+  "insurer-020": {
+   "insurer": "흥국생명",
+   "status": "adapter_pending",
+   "official_url": "https://www.heungkuklife.co.kr/front/public/saleProduct.do?searchFlgSale=Y"
+  },
+  "insurer-021": {
+   "insurer": "동양생명",
+   "status": "adapter_pending",
+   "official_url": "https://pbano.myangel.co.kr/paging/WE_AC_WEPAAP020100L"
+  },
+  "insurer-022": {
+   "insurer": "미래에셋생명",
+   "status": "adapter_pending",
+   "official_url": "https://life.miraeasset.com/micro/disclosure/product/PC-HO-080301-000000.do"
+  },
+  "insurer-023": {
+   "insurer": "라이나생명",
+   "status": "adapter_pending",
+   "official_url": "https://www.lina.co.kr/disclosure/product-public-announcement/product-on-sales?key=0"
+  },
+  "insurer-024": {
+   "insurer": "푸본현대생명",
+   "status": "blocked",
+   "reason": "robots.txt 가 사이트 전체 수집을 금지",
+   "official_url": "https://www.fubonhyundai.com/#CUSI150102010101"
+  },
+  "insurer-025": {
+   "insurer": "신한라이프",
+   "status": "adapter_pending",
+   "official_url": "https://www.shinhanlife.co.kr/hp/cdhi0030.do"
+  },
+  "insurer-026": {
+   "insurer": "ABL생명",
+   "status": "adapter_pending",
+   "official_url": "https://www.abllife.co.kr/st/pban/prdtPban/whlPrdt/whlPrdt1/whlPrdt11?page=index"
+  },
+  "insurer-027": {
+   "insurer": "iM라이프생명",
+   "status": "adapter_pending",
+   "official_url": "https://www.dgbfnlife.com/BA/BA_A020.do"
+  },
+  "insurer-028": {
+   "insurer": "KB라이프생명",
+   "status": "adapter_pending",
+   "official_url": "https://www.kblife.co.kr/customer-common/productList.do"
+  },
+  "insurer-029": {
+   "insurer": "IBK연금보험",
+   "status": "adapter_pending",
+   "official_url": "https://www.ibki.co.kr/process/HP_PBANO_PDT_SP_INDV"
+  },
+  "insurer-030": {
+   "insurer": "처브라이프",
+   "status": "adapter_pending",
+   "official_url": "https://www.chubblife.co.kr/front/official/sale/listSale.do"
+  },
+  "insurer-031": {
+   "insurer": "하나생명",
+   "status": "adapter_pending",
+   "official_url": "https://www.hanalife.co.kr/anm/product/allProduct.do?status=on"
+  },
+  "insurer-032": {
+   "insurer": "카디프생명",
+   "status": "adapter_pending",
+   "official_url": "https://www.cardif.co.kr/disclosure/papag101.do"
+  }
+ },
+ "http_last_run": null
+}
