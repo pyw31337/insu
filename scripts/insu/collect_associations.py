@@ -67,6 +67,10 @@ KLIA_BOARDS = [
     ("8", "자료실", "자료", 1),
 ]
 
+# 소비자용 피드에 의미 없는 운영 공고는 뺀다
+LOW_VALUE = ("입찰", "공고", "용역", "채용", "모집", "시험장", "IT인프라", "제안입찰",
+             "업무협약", "MOU", "기부", "워크숍", "세미나")
+
 KIDI_BOARDS = [
     ("/user/nd11592.do", "보도자료", "보도자료", 2),
     ("/user/nd29455.do", "공지사항", "공지", 1),
@@ -80,8 +84,8 @@ KIRI_LISTS = [
     ("7", "CEO Report"),
 ]
 
-INSURANCE_HINTS = ("보험", "실손", "보장", "보험금", "분쟁", "암", "치매", "간병", "자동차",
-                   "연금", "보험사기", "계약", "특약", "약관", "치아", "어린이", "펫", "민원")
+INSURANCE_HINTS = ("보험", "실손", "보장", "보험금", "보험료", "보험사기", "분쟁", "암", "치매",
+                   "간병", "자동차", "연금", "특약", "약관", "치아", "펫", "민원")
 
 
 def log(msg: str) -> None:
@@ -281,6 +285,8 @@ def main() -> int:
         n = 0
         for row in rows:
             if not row.get("title") or len(row["title"]) < 4:
+                continue
+            if category in ("공지", "자료") and any(k in row["title"] for k in LOW_VALUE):
                 continue
             items.append({
                 "id": f"{agency_key}:{row.get('url', '')[-48:]}",

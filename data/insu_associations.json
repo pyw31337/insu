@@ -1,26 +1,26 @@
 {
  "schema": "letsinsu.associations.v1",
- "updated_at": "2026-12-06T21:31:52+00:00",
+ "updated_at": "2026-12-06T21:37:09+00:00",
  "counts": {
-  "items": 400,
+  "items": 365,
   "by_agency": {
-   "금융감독원": 207,
-   "보험개발원": 30,
+   "금융감독원": 206,
    "보험연구원": 20,
-   "생명보험협회": 128,
+   "생명보험협회": 104,
+   "보험개발원": 20,
    "생명보험협회 소비자포털": 15
   },
   "by_category": {
-   "보도자료": 46,
-   "공지": 45,
+   "보도자료": 45,
    "연구·통계": 20,
+   "공지": 12,
    "소비자안내": 60,
    "분쟁·판례": 119,
    "업계동향": 40,
    "공시": 16,
    "통계": 21,
    "보험사기": 3,
-   "자료": 30
+   "자료": 29
   },
   "sources_ok": 22,
   "sources_error": 0
@@ -31,7 +31,7 @@
    "agency_key": "fss",
    "board": "보도자료",
    "url": "https://www.fss.or.kr/fss/bbs/B0000188/list.do?menuNo=200218",
-   "items": 6,
+   "items": 5,
    "status": "ok",
    "error": null
   },
@@ -112,7 +112,7 @@
    "agency_key": "klia",
    "board": "공지사항",
    "url": "https://www.klia.or.kr/board/1/list.do",
-   "items": 48,
+   "items": 25,
    "status": "ok",
    "error": null
   },
@@ -148,7 +148,7 @@
    "agency_key": "klia",
    "board": "자료실",
    "url": "https://www.klia.or.kr/board/8/list.do",
-   "items": 30,
+   "items": 29,
    "status": "ok",
    "error": null
   },
@@ -175,7 +175,7 @@
    "agency_key": "kidi",
    "board": "공지사항",
    "url": "https://www.kidi.or.kr/user/nd29455.do",
-   "items": 20,
+   "items": 0,
    "status": "ok",
    "error": null
   },
@@ -241,17 +241,6 @@
  ],
  "items": [
   {
-   "id": "fss:8/view.do?nttId=250326&menuNo=200218&pageIndex=1",
-   "agency": "금융감독원",
-   "agency_key": "fss",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "FSS 어린이 금융스쿨 8기 참가자를 모집합니다",
-   "published_at": "2026-12-04",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250326&menuNo=200218&pageIndex=1",
-   "department": "금융교육국"
-  },
-  {
    "id": "fss:8/view.do?nttId=250317&menuNo=200218&pageIndex=1",
    "agency": "금융감독원",
    "agency_key": "fss",
@@ -274,17 +263,6 @@
    "department": "연금감독실"
   },
   {
-   "id": "kidi:or.kr/user/nd29455.do?mode=View&boardNo=00072637",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "보험수리 작업시간 책정 도급용역 입찰 공고",
-   "published_at": "2026-12-03",
-   "url": "https://www.kidi.or.kr/user/nd29455.do?mode=View&boardNo=00072637",
-   "department": null
-  },
-  {
    "id": "fss:8/view.do?nttId=250114&menuNo=200218&pageIndex=3",
    "agency": "금융감독원",
    "agency_key": "fss",
@@ -294,17 +272,6 @@
    "published_at": "2026-12-01",
    "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250114&menuNo=200218&pageIndex=3",
    "department": "연금감독실"
-  },
-  {
-   "id": "kidi:or.kr/user/nd29455.do?mode=View&boardNo=00072627",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "재난안전의무보험 콜센터 운영 용역 계약 제안입찰 공고",
-   "published_at": "2026-12-01",
-   "url": "https://www.kidi.or.kr/user/nd29455.do?mode=View&boardNo=00072627",
-   "department": null
   },
   {
    "id": "kiri:cId=909439&catId=4&searchCon=&searchWord=&page=1",
@@ -351,50 +318,6 @@
    "department": "보험검사2국"
   },
   {
-   "id": "klia:oard/1/view.do?boardNo=123855&boardMngNo=1&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "입찰공고 신도림 상설시험장 원상복구 및 집기 이전",
-   "published_at": "2026-11-26",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123855&boardMngNo=1&seq=1",
-   "department": null
-  },
-  {
-   "id": "kidi:or.kr/user/nd29455.do?mode=View&boardNo=00072602",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "[정정]IT인프라 교체 및 업그레이드 용역 입찰 공고",
-   "published_at": "2026-11-26",
-   "url": "https://www.kidi.or.kr/user/nd29455.do?mode=View&boardNo=00072602",
-   "department": null
-  },
-  {
-   "id": "klia:oard/1/view.do?boardNo=123854&boardMngNo=1&seq=2",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "재입찰공고 종로 상설시험장(6층) IBT 구축 금융리스",
-   "published_at": "2026-11-23",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123854&boardMngNo=1&seq=2",
-   "department": null
-  },
-  {
-   "id": "kidi:or.kr/user/nd29455.do?mode=View&boardNo=00072593",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "개인정보보호 배상책임보험 가입 공개입찰 공고",
-   "published_at": "2026-11-23",
-   "url": "https://www.kidi.or.kr/user/nd29455.do?mode=View&boardNo=00072593",
-   "department": null
-  },
-  {
    "id": "klia:oard/1/view.do?boardNo=123853&boardMngNo=1&seq=3",
    "agency": "생명보험협회",
    "agency_key": "klia",
@@ -417,28 +340,6 @@
    "department": null
   },
   {
-   "id": "kidi:or.kr/user/nd29455.do?mode=View&boardNo=00072585",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "실손24 홍보를 위한 포스터 등 제작 배포사업 입찰공고",
-   "published_at": "2026-11-20",
-   "url": "https://www.kidi.or.kr/user/nd29455.do?mode=View&boardNo=00072585",
-   "department": null
-  },
-  {
-   "id": "klia:oard/1/view.do?boardNo=123852&boardMngNo=1&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "입찰공고 종로 상설시험장(6층) IBT 구축 금융리스",
-   "published_at": "2026-11-16",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123852&boardMngNo=1&seq=1",
-   "department": null
-  },
-  {
    "id": "fss:5/view.do?nttId=249833&menuNo=200204&pageIndex=1",
    "agency": "금융감독원",
    "agency_key": "fss",
@@ -448,17 +349,6 @@
    "published_at": "2026-11-13",
    "url": "https://www.fss.or.kr/fss/bbs/B0000175/view.do?nttId=249833&menuNo=200204&pageIndex=1",
    "department": "금융사기대응단"
-  },
-  {
-   "id": "klia:oard/1/view.do?boardNo=123851&boardMngNo=1&seq=4",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "입찰공고 협회 본사이전에 따른 인테리어 설계·시공 및 원상복구 공사",
-   "published_at": "2026-11-11",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123851&boardMngNo=1&seq=4",
-   "department": null
   },
   {
    "id": "klia:oard/2/view.do?boardNo=123850&boardMngNo=2&seq=1",
@@ -648,17 +538,6 @@
    "department": null
   },
   {
-   "id": "klia:oard/1/view.do?boardNo=123834&boardMngNo=1&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "입찰공고 침해사고 예방을 위한 보안시스템 도입",
-   "published_at": "2026-11-05",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123834&boardMngNo=1&seq=1",
-   "department": null
-  },
-  {
    "id": "klia:oard/1/view.do?boardNo=123833&boardMngNo=1&seq=1",
    "agency": "생명보험협회",
    "agency_key": "klia",
@@ -736,28 +615,6 @@
    "department": null
   },
   {
-   "id": "klia:oard/1/view.do?boardNo=123830&boardMngNo=1&seq=2",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "입찰공고 보험가입조회(상속인조회) 시스템 개편",
-   "published_at": "2026-10-27",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123830&boardMngNo=1&seq=2",
-   "department": null
-  },
-  {
-   "id": "klia:oard/1/view.do?boardNo=123829&boardMngNo=1&seq=2",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "입찰공고 Spring Framework 취약점 조치 계약",
-   "published_at": "2026-10-27",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123829&boardMngNo=1&seq=2",
-   "department": null
-  },
-  {
    "id": "klia:oard/2/view.do?boardNo=123828&boardMngNo=2&seq=1",
    "agency": "생명보험협회",
    "agency_key": "klia",
@@ -778,39 +635,6 @@
    "published_at": "2026-10-22",
    "url": "https://www.fss.or.kr/fss/bbs/B0000175/view.do?nttId=243305&menuNo=200204&pageIndex=1",
    "department": "가상자산조사국"
-  },
-  {
-   "id": "klia:oard/1/view.do?boardNo=123827&boardMngNo=1&seq=2",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "입찰공고 종로 상설시험장(기독교연합회관 6층) IBT 구축",
-   "published_at": "2026-10-14",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123827&boardMngNo=1&seq=2",
-   "department": null
-  },
-  {
-   "id": "kidi:or.kr/user/nd29455.do?mode=View&boardNo=00072416",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "실손24 시스템 전자서명 솔루션 도입 사업 입찰 공고",
-   "published_at": "2026-10-13",
-   "url": "https://www.kidi.or.kr/user/nd29455.do?mode=View&boardNo=00072416",
-   "department": null
-  },
-  {
-   "id": "kidi:or.kr/user/nd29455.do?mode=View&boardNo=00072412",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "상해위험분석 시스템 레포팅 툴 도입 입찰 재공고",
-   "published_at": "2026-10-12",
-   "url": "https://www.kidi.or.kr/user/nd29455.do?mode=View&boardNo=00072412",
-   "department": null
   },
   {
    "id": "klia:oard/3/view.do?boardNo=123824&boardMngNo=3&seq=1",
@@ -989,39 +813,6 @@
    "department": null
   },
   {
-   "id": "kidi:or.kr/user/nd29455.do?mode=View&boardNo=00072382",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "상해위험분석 시스템 레포팅 툴 도입 입찰 공고",
-   "published_at": "2026-10-06",
-   "url": "https://www.kidi.or.kr/user/nd29455.do?mode=View&boardNo=00072382",
-   "department": null
-  },
-  {
-   "id": "kidi:or.kr/user/nd29455.do?mode=View&boardNo=00072375",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "전자금융거래 배상책임보험 가입 공개입찰 공고",
-   "published_at": "2026-10-02",
-   "url": "https://www.kidi.or.kr/user/nd29455.do?mode=View&boardNo=00072375",
-   "department": null
-  },
-  {
-   "id": "kidi:or.kr/user/nd29455.do?mode=View&boardNo=00072373",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "2026년 6차 실손보험 청구 전산화 시스템 구축 확산사업」참여기관 모집공고",
-   "published_at": "2026-10-01",
-   "url": "https://www.kidi.or.kr/user/nd29455.do?mode=View&boardNo=00072373",
-   "department": null
-  },
-  {
    "id": "kiri:cId=882439&catId=7&searchCon=&searchWord=&page=1",
    "agency": "보험연구원",
    "agency_key": "kiri",
@@ -1041,17 +832,6 @@
    "title": "[권호 : 2026-03] 해약환급금준비금 이슈와 과제",
    "published_at": "2026-10-01",
    "url": "https://www.kiri.or.kr/report/reportList.do?docId=873439&catId=7&searchCon=&searchWord=&page=1",
-   "department": null
-  },
-  {
-   "id": "klia:oard/1/view.do?boardNo=123790&boardMngNo=1&seq=3",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "[안내] 금융채권자조정위원회 예산·회계 담당 신규 사무직원 채용 공고",
-   "published_at": "2026-09-28",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123790&boardMngNo=1&seq=3",
    "department": null
   },
   {
@@ -1132,17 +912,6 @@
    "department": "보험상품분쟁1국"
   },
   {
-   "id": "klia:oard/1/view.do?boardNo=123788&boardMngNo=1&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "입찰공고 금융보험 학교 방문교육 기념품 제작",
-   "published_at": "2026-09-11",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123788&boardMngNo=1&seq=1",
-   "department": null
-  },
-  {
    "id": "klia:oard/3/view.do?boardNo=123787&boardMngNo=3&seq=1",
    "agency": "생명보험협회",
    "agency_key": "klia",
@@ -1220,28 +989,6 @@
    "department": null
   },
   {
-   "id": "klia:oard/1/view.do?boardNo=123771&boardMngNo=1&seq=2",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "입찰공고 숨은보험금 환급 활성화 위한 홍보 업체 선정",
-   "published_at": "2026-08-14",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123771&boardMngNo=1&seq=2",
-   "department": null
-  },
-  {
-   "id": "klia:oard/1/view.do?boardNo=123770&boardMngNo=1&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "입찰공고 광고심의 시스템 개편 입찰공고",
-   "published_at": "2026-08-14",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123770&boardMngNo=1&seq=1",
-   "department": null
-  },
-  {
    "id": "klia:oard/2/view.do?boardNo=123769&boardMngNo=2&seq=1",
    "agency": "생명보험협회",
    "agency_key": "klia",
@@ -1262,17 +1009,6 @@
    "published_at": "2026-08-10",
    "url": "https://www.fss.or.kr/fss/bbs/B0000175/view.do?nttId=221716&menuNo=200204&pageIndex=1",
    "department": "금융사기대응단"
-  },
-  {
-   "id": "klia:oard/1/view.do?boardNo=123756&boardMngNo=1&seq=2",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "입찰재공고 협회 망연계시스템 업그레이드",
-   "published_at": "2026-08-06",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123756&boardMngNo=1&seq=2",
-   "department": null
   },
   {
    "id": "fss:5/view.do?nttId=220585&menuNo=200204&pageIndex=1",
@@ -1363,17 +1099,6 @@
    "department": "소비자권익보호국"
   },
   {
-   "id": "klia:oard/1/view.do?boardNo=123755&boardMngNo=1&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "입찰공고 협회 망연계시스템 업그레이드",
-   "published_at": "2026-07-24",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123755&boardMngNo=1&seq=1",
-   "department": null
-  },
-  {
    "id": "fss:5/view.do?nttId=219298&menuNo=200204&pageIndex=1",
    "agency": "금융감독원",
    "agency_key": "fss",
@@ -1394,17 +1119,6 @@
    "published_at": "2026-07-20",
    "url": "https://www.fss.or.kr/fss/bbs/B0000186/view.do?nttId=219272&menuNo=200200&pageIndex=1",
    "department": "소비자소통국"
-  },
-  {
-   "id": "klia:oard/1/view.do?boardNo=123754&boardMngNo=1&seq=2",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "입찰공고 2026년 Golden Fellow 인증패, 감사패 제작 및 발송",
-   "published_at": "2026-07-13",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123754&boardMngNo=1&seq=2",
-   "department": null
   },
   {
    "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072052",
@@ -1561,17 +1275,6 @@
    "department": "여신금융감독국"
   },
   {
-   "id": "klia:oard/1/view.do?boardNo=123735&boardMngNo=1&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "입찰재공고 민원관리시스템 금융리스",
-   "published_at": "2026-06-17",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123735&boardMngNo=1&seq=1",
-   "department": null
-  },
-  {
    "id": "fss:5/view.do?nttId=218363&menuNo=200143&pageIndex=1",
    "agency": "금융감독원",
    "agency_key": "fss",
@@ -1581,17 +1284,6 @@
    "published_at": "2026-06-15",
    "url": "https://www.fss.or.kr/fss/bbs/B0000115/view.do?nttId=218363&menuNo=200143&pageIndex=1",
    "department": "보험상품분쟁1국"
-  },
-  {
-   "id": "klia:oard/1/view.do?boardNo=123734&boardMngNo=1&seq=6",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "입찰공고 민원관리시스템 금융리스",
-   "published_at": "2026-06-11",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123734&boardMngNo=1&seq=6",
-   "department": null
   },
   {
    "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00071875",
@@ -1649,17 +1341,6 @@
    "department": "은행리스크감독국"
   },
   {
-   "id": "klia:oard/1/view.do?boardNo=123718&boardMngNo=1&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "입찰재공고 우수인증설계사 ID카드, 인증서, 리플렛 제작 및 발송",
-   "published_at": "2026-05-28",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123718&boardMngNo=1&seq=1",
-   "department": null
-  },
-  {
    "id": "fss:0/view.do?nttId=217927&menuNo=201193&pageIndex=1",
    "agency": "금융감독원",
    "agency_key": "fss",
@@ -1680,17 +1361,6 @@
    "published_at": "2026-05-20",
    "url": "https://www.fss.or.kr/fss/bbs/B0000390/view.do?nttId=217926&menuNo=201193&pageIndex=1",
    "department": "소비자권익보호국"
-  },
-  {
-   "id": "klia:oard/1/view.do?boardNo=123717&boardMngNo=1&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "입찰공고 우수인증설계사 ID카드, 인증서, 리플렛 제작 및 발송",
-   "published_at": "2026-05-18",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123717&boardMngNo=1&seq=1",
-   "department": null
   },
   {
    "id": "fss:5/view.do?nttId=217722&menuNo=200204&pageIndex=2",
@@ -1726,17 +1396,6 @@
    "department": null
   },
   {
-   "id": "klia:oard/1/view.do?boardNo=123690&boardMngNo=1&seq=2",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "입찰공고 제10회 Golden Fellow 인증식 행사대행 입찰실시",
-   "published_at": "2026-05-06",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123690&boardMngNo=1&seq=2",
-   "department": null
-  },
-  {
    "id": "klia:oard/2/view.do?boardNo=123689&boardMngNo=2&seq=2",
    "agency": "생명보험협회",
    "agency_key": "klia",
@@ -1745,17 +1404,6 @@
    "title": "[보도자료] 생명-손해보험업계 공동, 쪽방촌 주민에게 에너지 비용 1억원 지원",
    "published_at": "2026-04-29",
    "url": "https://www.klia.or.kr/board/2/view.do?boardNo=123689&boardMngNo=2&seq=2",
-   "department": null
-  },
-  {
-   "id": "klia:oard/1/view.do?boardNo=123686&boardMngNo=1&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "2026년도 금융감독원 금융소비자리포터 모집",
-   "published_at": "2026-04-27",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123686&boardMngNo=1&seq=1",
    "department": null
   },
   {
@@ -1768,17 +1416,6 @@
    "published_at": "2026-04-20",
    "url": "https://www.fss.or.kr/fss/bbs/B0000175/view.do?nttId=217328&menuNo=200204&pageIndex=2",
    "department": "금융사기대응단"
-  },
-  {
-   "id": "klia:oard/1/view.do?boardNo=123680&boardMngNo=1&seq=4",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "입찰공고 협회 인터넷 가상 PC(VDI) OS 업그레이드 관련 업체 계약",
-   "published_at": "2026-04-20",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123680&boardMngNo=1&seq=4",
-   "department": null
   },
   {
    "id": "fss:5/view.do?nttId=217215&menuNo=200204&pageIndex=2",
@@ -1834,17 +1471,6 @@
    "published_at": "2026-03-27",
    "url": "https://www.fss.or.kr/fss/bbs/B0000175/view.do?nttId=216588&menuNo=200204&pageIndex=2",
    "department": "서민금융보호국"
-  },
-  {
-   "id": "klia:oard/1/view.do?boardNo=123662&boardMngNo=1&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "공지사항",
-   "category": "공지",
-   "title": "입찰공고 2026년 전자금융기반시설 취약점 점검 용역",
-   "published_at": "2026-03-25",
-   "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123662&boardMngNo=1&seq=1",
-   "department": null
   },
   {
    "id": "fss:5/view.do?nttId=214966&menuNo=200204&pageIndex=2",
@@ -3847,17 +3473,6 @@
    "published_at": "2018-12-06",
    "url": "https://www.fss.or.kr/fss/bbs/B0000174/view.do?nttId=19310&menuNo=200671&pageIndex=1",
    "department": "분쟁조정1국"
-  },
-  {
-   "id": "klia:oard/8/view.do?boardNo=121728&boardMngNo=8&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "자료실",
-   "category": "자료",
-   "title": "181119_IFRS 17 주요 이슈별 실무적용 사례 세미나 자료",
-   "published_at": "2018-11-26",
-   "url": "https://www.klia.or.kr/board/8/view.do?boardNo=121728&boardMngNo=8&seq=1",
-   "department": null
   },
   {
    "id": "fss:74/view.do?nttId=19309&menuNo=200671&pageIndex=1",
