@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T03:38:34+00:00",
+ "updated_at": "2026-12-06T21:47:46+00:00",
  "runs": [
   {
    "at": "2026-12-06T03:38:34+00:00",
@@ -59,6 +59,87 @@
      "ok": true,
      "code": 0,
      "seconds": 0,
+     "tail": [
+      " \"errors\": [],",
+      " \"warnings\": []",
+      "}"
+     ]
+    }
+   ],
+   "ok": true
+  },
+  {
+   "at": "2026-12-06T21:47:46+00:00",
+   "budget": 5,
+   "before": {
+    "documents": 862,
+    "with_product": 589,
+    "by_insurer_docs": 32,
+    "products": 5701,
+    "versions": 20788,
+    "doc_links": 56079,
+    "product_insurers": 25,
+    "association_items": 355
+   },
+   "after": {
+    "documents": 867,
+    "with_product": 594,
+    "by_insurer_docs": 32,
+    "products": 5701,
+    "versions": 20788,
+    "doc_links": 56079,
+    "product_insurers": 25,
+    "association_items": 355
+   },
+   "delta": {
+    "documents": 5,
+    "with_product": 5,
+    "by_insurer_docs": 0,
+    "products": 0,
+    "versions": 0,
+    "doc_links": 0,
+    "product_insurers": 0,
+    "association_items": 0
+   },
+   "steps": [
+    {
+     "step": "원본 수집·텍스트 추출",
+     "ok": true,
+     "code": 0,
+     "seconds": 49,
+     "tail": [
+      "후보 55012건 (이미 받은 URL 803건)",
+      "선택 5건 · 보험사 5곳 · {'policy_terms': 5}",
+      "{\"requested\": 5, \"ok\": 5, \"known_urls\": 808, \"unique_docs\": 597, \"seconds\": 48}"
+     ]
+    },
+    {
+     "step": "협회·감독당국 콘텐츠 수집",
+     "ok": true,
+     "code": 0,
+     "seconds": 89,
+     "tail": [
+      "  보험연구원 · CEO Report: 10건",
+      "[손해보험협회] 2개 호스트 접속 실패/차단 기록",
+      "{\"items\": 355, \"by_agency\": {\"금융감독원\": 196, \"보험연구원\": 20, \"생명보험협회\": 104, \"보험개발원\": 20, \"생명보험협회 소비자포털\": 15}, \"by_category\": {\"보도자료\": 45, \"연구·통계\": 20, \"공지\": 12, \"소비자안내\": 60, \"업계동향\": 40, \"공시\": 16, \"분쟁·판례\": 109, \"통계\": 21, \"보험사기\": 3, \"자료\": 29}, \"sources_ok\": 22, \"sources_error\": 0}"
+     ]
+    },
+    {
+     "step": "색인 재구축",
+     "ok": true,
+     "code": 0,
+     "seconds": 3,
+     "tail": [
+      "kinds: {\"unclassified\": 10, \"product_summary\": 458, \"policy_terms\": 509, \"business_method\": 95, \"sale_disclosure\": 247}",
+      "by_insurer: {\"ABL생명\": 10, \"AIG손해보험\": 49, \"DB생명\": 6, \"DB손해보험\": 75, \"IBK연금보험\": 7, \"KB라이프생명\": 13, \"KB손해보험\": 115, \"KDB생명\": 16, \"MG손해보험\": 8, \"NH손해보험\": 66, \"iM라이프생명\": 18, \"교보생명\": 28, \"농협생명\": 18, \"동양생명\": 16, \"라이나생명\": 10, \"롯데손해보험\": 58, \"메리츠화재\": 1, \"메트라이프생명\": 18, \"미래에셋생명\": 12, \"삼성생명\": 22, \"삼성화재\": 54, \"신한라이프\": 50, \"처브라이프\": 16, \"카디프생명\": 13, \"푸본현대생명\": 20, \"하나생명\": 9, \"하나손해보험\": 6, \"한화생명\": 61, \"한화손해보험\": 1, \"현대해상\": 14, \"흥국생명\": 12, \"흥국화재\": 45}",
+      "+5 새 문서 · 색인 867건 → /workspace/repos/insu/data/insu_document_index.json"
+     ]
+    },
+    {
+     "step": "정합성 검사",
+     "ok": true,
+     "code": 0,
+     "seconds": 1,
      "tail": [
       " \"errors\": [],",
       " \"warnings\": []",
