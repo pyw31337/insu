@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>가입일별 약관 찾기 — 렛츠인슈</title>
+<meta name="description" content="보험사 공시 상품을 판매기간별로 찾아 가입일에 적용되던 약관 원문을 확인합니다.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/lds-v2.css">
+<link rel="stylesheet" href="css/insu.css">
+<style>
+.terms-page{max-width:1080px;margin:0 auto;padding:40px 24px 80px}.terms-head{margin-bottom:28px}.terms-head h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:10px 0}.terms-head p,.terms-note{color:var(--ink-3);line-height:1.65}.terms-stats{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 24px}.terms-stat{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fff}.terms-stat b{display:block;font-size:20px}.terms-controls{display:grid;grid-template-columns:minmax(170px,1fr) minmax(220px,2fr) minmax(160px,1fr);gap:10px;margin:18px 0 10px}.terms-controls input,.terms-controls select{min-width:0;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit}.terms-list{display:grid;gap:12px;margin-top:20px}.terms-card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px}.terms-card h2{font-size:17px;margin:0 0 5px}.terms-meta{color:var(--ink-3);font-size:13px;margin-bottom:12px}.terms-period{border-top:1px solid var(--line);padding:11px 0;display:grid;grid-template-columns:minmax(190px,1fr) 2fr auto;gap:12px;align-items:center;font-size:14px}.terms-period.is-match{background:#f2f8f5;margin:0 -8px;padding:11px 8px}.terms-period__date{font-weight:600}.terms-period__docs{display:flex;gap:12px;flex-wrap:wrap}.terms-period__docs a,.terms-period__docs button,.terms-expand,.terms-more{border:0;background:none;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}.terms-expand{margin-top:8px}.terms-more{margin-top:20px;padding:10px 14px;border:1px solid var(--line);border-radius:9px;text-decoration:none}.terms-status{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:14px}.terms-status a{color:var(--accent)}.terms-empty{padding:28px 12px;text-align:center;color:var(--ink-3)}.terms-warn{color:#8a5200}.terms-back{color:var(--accent)}
+@media(max-width:700px){.terms-page{padding:28px 16px 60px}.terms-controls{grid-template-columns:1fr}.terms-period{grid-template-columns:1fr;gap:5px}.terms-period__docs{margin-top:3px}}
+</style>
+</head>
+<body>
+<main class="terms-page">
+  <a class="terms-back" href="index.html">← 렛츠인슈 홈</a>
+  <header class="terms-head">
+    <div class="eyebrow">Terms · 보험사 공시 카탈로그</div>
+    <h1>가입한 날짜의<br>약관 원문 찾기</h1>
+    <p>같은 상품도 판매기간에 따라 약관이 바뀝니다. 보험사 공시실의 상품·판매기간 목록에서 가입일에 해당하는 버전을 찾고 공식 원문을 엽니다.</p>
+  </header>
+  <div class="terms-stats" id="summaryStats" aria-live="polite"></div>
+  <div class="terms-controls">
+    <select id="insurer" aria-label="보험사"></select>
+    <input id="query" type="search" placeholder="상품명 검색 — 실손, 암, 운전자" aria-label="상품명 검색">
+    <input id="date" type="date" aria-label="가입일">
+  </div>
+  <div id="qualityNote" class="terms-note" aria-live="polite"></div>
+  <div id="sourceStatus" aria-label="보험사별 수집 상태"></div>
+  <section id="results" class="terms-list" aria-live="polite"></section>
+  <button id="more" class="terms-more" hidden>더 보기</button>
+  <p class="terms-note" style="margin-top:30px">가입일 검색은 시작일과 종료일이 검증된 판매기간만 매칭합니다. 날짜가 빠지거나 공시 날짜가 서로 맞지 않는 행은 검색 결과에서 제외하며, 각 보험사 공식 공시실에서 확인할 수 있게 남깁니다. 이 자료는 보장 여부나 보험금 지급을 판정하지 않습니다.</p>
+</main>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return '';const d=new Date(s+'T00:00:00Z');return Number.isNaN(d.valueOf())?'':new Intl.DateTimeFormat('ko-KR',{timeZone:'UTC',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)};
+const state={summary:null,catalog:null,open:new Set(),limit:20};
+function stat(label,value){return `<div class="terms-stat"><span>${esc(label)}</span><b>${Number(value||0).toLocaleString('ko-KR')}</b></div>`}
+function safeHref(url){try{const u=new URL(url,location.href);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}}
+function docControl(cat,v,k){const d=v.docs?.[k];if(!d)return '';const label={terms:'약관',method:'사업방법서',summary:'상품요약서'}[k];if(typeof d==='string'){const href=safeHref((cat.base||'')+d);return href?`<a href="${esc(href)}" target="_blank" rel="noopener">${label} ↗</a>`:''}if(d.form&&d.url)return `<button type="button" data-doc="${esc(JSON.stringify(d))}">${label} ↗</button>`;const href=safeHref(d.url?new URL(d.url,cat.base||location.href).href:cat.source);return href?`<a href="${esc(href)}" target="_blank" rel="noopener">${label}(공시실) ↗</a>`:''}
+function submitDoc(d){const u=safeHref(d.url);if(!u)return;const f=document.createElement('form');f.method='POST';f.action=u;f.target='_blank';f.rel='noopener';for(const [k,v] of Object.entries(d.form||{})){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.append(i)}document.body.append(f);f.submit();f.remove()}
+function covers(v,date){if(!v.sale_start||v.sale_start==='0000-00-00'||!/^\d{4}-\d{2}-\d{2}$/.test(v.sale_start))return false;if(v.sale_end&&(!/^\d{4}-\d{2}-\d{2}$/.test(v.sale_end)||v.sale_end<v.sale_start))return false;if(!v.sale_end&&!v.on_sale)return false;return v.sale_start<=date&&(!v.sale_end||v.sale_end>=date)}
+function renderStatus(){const ins=state.summary?.insurers||{};$('#sourceStatus').innerHTML=Object.entries(ins).filter(([,v])=>v.status!=='collected').map(([,v])=>`<div class="terms-status"><b>${esc(v.insurer)}</b> · ${esc(v.status==='blocked'?'자동 수집 중단':v.status==='in_progress'?'수집 진행 중':'수집 어댑터 준비 중')} — ${esc(v.reason||v.note||'현재 카탈로그 없음')} ${v.official_url?`<a href="${esc(safeHref(v.official_url))}" target="_blank" rel="noopener">공식 공시실 ↗</a>`:''}</div>`).join('')}
+function render(){const cat=state.catalog;if(!cat){$('#results').innerHTML='<div class="terms-empty">보험사를 선택하면 카탈로그를 불러옵니다.</div>';return}const q=$('#query').value.trim().toLocaleLowerCase('ko');const day=$('#date').value;const groups=new Map();for(const v of cat.versions||[]){const name=v.product_name||'';if(q&&!name.toLocaleLowerCase('ko').includes(q))continue;const key=(v.product_code||name)+(v.variant?'~'+v.variant:'');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(v)}let list=[...groups.entries()].map(([key,vs])=>{vs.sort((a,b)=>(b.sale_start||'').localeCompare(a.sale_start||''));return {key,vs,hit:day?vs.find(v=>covers(v,day)):null}});if(day)list=list.filter(g=>g.hit);list.sort((a,b)=>(b.hit?1:0)-(a.hit?1:0)||(b.vs[0].sale_start||'').localeCompare(a.vs[0].sale_start||''));const missing=Number(state.summary.insurers[$('#insurer').value]?.undated_versions||0),invalid=Number(state.summary.insurers[$('#insurer').value]?.invalid_periods||0);$('#qualityNote').innerHTML=`${esc(cat.insurer)} · 상품 ${list.length.toLocaleString()}종 · 판매기간 ${list.reduce((n,g)=>n+g.vs.length,0).toLocaleString()}개${day?' · 가입일에 판매 중인 검증된 버전만 표시':''} · 날짜 미상 ${missing.toLocaleString()}건 / 기간 오류 ${invalid.toLocaleString()}건은 가입일 매칭에서 제외`;const shown=list.slice(0,state.limit);$('#results').innerHTML=shown.map(g=>{const v0=g.vs[0],idx=g.hit?g.vs.indexOf(g.hit):0,opened=state.open.has(g.key);let items=opened?g.vs:g.vs.slice(Math.max(0,idx-1),idx+3);return `<article class="terms-card"><h2>${esc(v0.product_name||'상품명 미상')}</h2><div class="terms-meta">${esc([v0.line,v0.category].filter(Boolean).join(' · ')||'분류 미상')} · 버전 ${g.vs.length}개${v0.on_sale?' · 판매 중':''}</div>${items.map(v=>{const invalid=!covers(v,v.sale_start||'');const start=fmt(v.sale_start),end=fmt(v.sale_end);const period=invalid?'판매기간 확인 필요':`${start||'판매 시작일 미상'} ~ ${end|| (v.on_sale?'현재(판매중)':'판매 종료일 미상')}`;return `<div class="terms-period ${g.hit===v?'is-match':''}"><span class="terms-period__date">${esc(period)}${g.hit===v?' · 가입일 해당':''}</span><span>${esc(v.topics?.join(' · ')||v.category||'')}</span><span class="terms-period__docs">${['terms','method','summary'].map(k=>docControl(cat,v,k)).join('')||`<a href="${esc(safeHref(cat.source))}" target="_blank" rel="noopener">공식 공시실 ↗</a>`}</span></div>`}).join('')}${g.vs.length>items.length?`<button class="terms-expand" data-expand="${esc(g.key)}">${opened?'접기':`판매기간 ${g.vs.length}개 모두 보기`}</button>`:''}</article>`}).join('')||'<div class="terms-empty">조건에 맞는 상품이 없습니다. 가입일을 지우거나 상품명을 바꿔 보세요.</div>';$('#more').hidden=list.length<=state.limit;document.querySelectorAll('[data-expand]').forEach(b=>b.onclick=()=>{const k=b.dataset.expand;state.open.has(k)?state.open.delete(k):state.open.add(k);render()});document.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>submitDoc(JSON.parse(b.dataset.doc)))}
+async function loadCatalog(){const id=$('#insurer').value;state.open.clear();state.limit=20;state.catalog=null;render();if(!id)return;const r=await fetch(`data/terms/${encodeURIComponent(id)}.json`);if(!r.ok){$('#results').innerHTML='<div class="terms-empty">카탈로그를 불러오지 못했습니다. 이전 화면 결과는 보존되며, 잠시 후 다시 시도해 주세요.</div>';return}state.catalog=await r.json();render()}
+async function init(){try{const r=await fetch('data/terms/summary.json',{cache:'no-cache'});if(!r.ok)throw Error('summary unavailable');state.summary=await r.json();const t=state.summary.totals;$('#summaryStats').innerHTML=stat('보험사 수집',t.insurers_collected)+stat('상품',t.products)+stat('판매기간 버전',t.versions)+stat('가입일 매칭 가능',t.date_searchable);const rows=Object.entries(state.summary.insurers).filter(([,v])=>v.status==='collected');$('#insurer').innerHTML=rows.map(([id,v])=>`<option value="${esc(id)}">${esc(v.insurer)} · ${Number(v.versions).toLocaleString()}개</option>`).join('');renderStatus();$('#insurer').addEventListener('change',loadCatalog);$('#query').addEventListener('input',render);$('#date').addEventListener('change',render);$('#more').addEventListener('click',()=>{state.limit+=20;render()});await loadCatalog()}catch{$('#results').innerHTML='<div class="terms-empty">약관 카탈로그 요약을 읽지 못했습니다. 다시 불러와 주세요.</div>'}}
+init();
+</script>
+</body>
+</html>
