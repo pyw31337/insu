@@ -26,7 +26,7 @@ python3 scripts/insu/pull_archive.py --via-raw  # git 없이 raw URL 로
 ```
 
 - 수집 정책: 초기 1회 `--backfill` 대량, 이후 일일은 **신규·갱신·변경분만 증분**.
-- 현재(2026-12-07): 색인 **1,392건** · 32개사 · 상품 5,701 · 판매기간 20,788 · 원문 링크 56,079.
+- 현재(2026-12-07): 색인 **1,504건** · 32개사 · 상품 5,701 · 판매기간 20,788 · 원문 링크 56,079 · 아카이브 텍스트 1,512개.
 - 한국 IP 전용 원천(손해보험협회·보험다모아)은 맥에서 `scripts/insu/collect_kr_local.py` — [docs/MAC_COLLECTOR_HANDOFF.md](docs/MAC_COLLECTOR_HANDOFF.md).
 
 
