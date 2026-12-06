@@ -1,11 +1,11 @@
 {
  "schema": "letsinsu.collection_stats.v1",
- "updated_at": "2026-12-06T03:47:09+00:00",
+ "updated_at": "2026-12-06T03:48:34+00:00",
  "documents": {
   "documents": 644,
   "with_insurer": 644,
   "text_extracted": 644,
-  "low_value": 10,
+  "low_value": 11,
   "with_product": 371,
   "total_text_chars": 24671260,
   "kinds": {

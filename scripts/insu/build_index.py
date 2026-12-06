@@ -134,6 +134,11 @@ def main() -> int:
                                                 d.get("product_name") or "",
                                                 d.get("sale_start") or ""))
     providers = load(DATA / "provider_catalog.json", {}).get("providers") or []
+    # 차단·안내 페이지만 담긴 짧은 문서는 색인 품질을 위해 제외 표시
+    for d in docs.values():
+        t = (d.get("title") or "") + " " + (d.get("file_name") or "")
+        if (d.get("text_chars") or 0) < 800 and any(k in t for k in ("해외 접속 제한", "접속이 제한", "Access Denied", "페이지를 찾을 수", "오류 안내")):
+            d["low_value"] = True
     fixed = fill_insurer_from_text(docs, providers)
     if fixed:
         rows = sorted(docs.values(), key=lambda d: (1 if not d.get("insurer") else 0,
