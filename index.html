@@ -50,7 +50,7 @@
         <h1 class="display">내 보험이<br>이 사고를 <span class="accent">보상</span>할까?</h1>
         <p class="lead hero__lead">
           약관 조항과 판결, 금감원 분쟁조정 안내를 한 번에 대조해 <strong>청구 전에 근거를 확인</strong>합니다.
-          공시 문서 <b id="leadDocs">273</b>건 · 금감원 안내 <b id="leadFss">319</b>건 · 판례·의안 <b id="leadLaw">68</b>건.
+          공시 원문 <b id="leadDocs">641</b>건 · 상품 <b id="leadProducts">4,355</b>건 · 금감원 안내 <b id="leadFss">319</b>건 · 판례·의안 <b id="leadLaw">68</b>건.
         </p>
 
         <form class="searchbar" id="heroSearch" onsubmit="return false" role="search">
@@ -301,6 +301,30 @@
     </div>
     <div class="doc-more"><button class="btn btn--ghost btn--sm" id="docMore">더 보기</button></div>
 
+    <div class="block-label" style="margin-top:52px">
+      <div class="block-label__t">보험사별 상품 · 판매기간 · 약관 원문</div>
+      <span class="caption" id="prodStamp">—</span>
+    </div>
+    <p class="body-sm" id="prodIntro" style="margin:8px 0 16px;color:var(--ink-3);max-width:720px">
+      보험사 공시실이 공개한 상품 전체를 판매개시일 기준으로 정리했습니다. 상품을 누르면 <b>판매기간(개정일)별 보험약관·상품요약서·사업방법서</b> 원문 링크가 펼쳐집니다.
+    </p>
+    <div class="archive-bar">
+      <select id="prodInsurer" aria-label="상품을 볼 보험사"></select>
+      <select id="prodGroup" aria-label="상품 분류 필터"></select>
+      <select id="prodStatus" aria-label="판매 상태 필터">
+        <option value="">판매중+판매중지</option>
+        <option value="판매중">판매중</option>
+        <option value="판매중지">판매중지</option>
+      </select>
+      <input id="prodQ" type="text" placeholder="상품명 검색 — 예: 실손, 암, 운전자" aria-label="상품명 검색">
+    </div>
+    <div class="archive-meta">
+      <span>상품 <b class="num" id="prodCount">0</b>건 · 판매기간 <b class="num" id="prodVersions">0</b>건 · 원문 링크 <b class="num" id="prodDocs">0</b>건</span>
+      <span id="prodSourceNote">—</span>
+    </div>
+    <div class="prod-list" id="prodBody"></div>
+    <div class="doc-more"><button class="btn btn--ghost btn--sm" id="prodMore">더 보기</button></div>
+
     <div class="block-label" style="margin-top:44px">
       <div class="block-label__t">32개 보험사 공시실 바로가기</div>
       <span class="caption">각 사 공식 공시실 원문</span>
@@ -493,7 +517,9 @@ const S = {
   insurer: null, gen: '3', scenario: null, tab: 'prec',
   docQuery: '', docInsurer: '', docKind: '', docLimit: 12,
   fssQuery: '', fssTopic: '전체', fssLimit: 12,
-  trafficCase: null, checked: new Set(), claimOverride: null
+  trafficCase: null, checked: new Set(), claimOverride: null,
+  prodIndex: null, prod: null, prodInsurer: 'insurer-001', prodQuery: '',
+  prodGroup: '', prodStatus: '', prodLimit: 20, prodOpen: new Set()
 };
 
 const $ = s => document.querySelector(s);
@@ -508,7 +534,8 @@ async function loadAll(){
     catalog:'data/provider_catalog.json', logos:'data/insurer_logos.json',
     docs:'data/insu_document_index.json', intel:'data/insu_live_intel.json',
     matrix:'data/claim_examination_matrix.json', curated:'data/policy_terms_db.json',
-    traffic:'data/traffic_accident_cases_db.json', analytics:'data/integrated_insu_analytics.json'
+    traffic:'data/traffic_accident_cases_db.json', analytics:'data/integrated_insu_analytics.json',
+    prodIndex:'data/insu_products_index.json', stats:'data/insu_collection_stats.json'
   };
   const entries = await Promise.all(Object.entries(files).map(async ([k, u]) => {
     try { const r = await fetch(u, {cache:'no-cache'}); return [k, r.ok ? await r.json() : null]; }
@@ -526,6 +553,8 @@ async function loadAll(){
   S.traffic = (D.traffic?.scenarios) || [];
   S.analytics = D.analytics || null;
   S.intelCounts = D.intel?.counts || {};
+  S.prodIndex = D.prodIndex || null;
+  S.stats = D.stats || null;
 
   S.insurer = S.providers[0]?.id || null;
   S.scenario = S.scenarios[0]?.rule_id || null;
@@ -1317,11 +1346,14 @@ function renderStats(){
   const fssNow = c.fss_live_notices || S.notices.length;
   const law = (c.law_crosslinked_precedents || S.precs.length) + (c.law_crosslinked_bills || S.bills.length);
   $('#leadDocs').textContent = docs.toLocaleString();
+  const pc = (S.prodIndex?.counts || {});
+  if ($('#leadProducts')) $('#leadProducts').textContent = (pc.products || 0).toLocaleString();
   $('#leadFss').textContent = fssCollected.toLocaleString();
   $('#leadLaw').textContent = law.toLocaleString();
   $('#stDocs').textContent = docs.toLocaleString();
   const insWith = new Set(S.docs.map(d => d.insurer).filter(Boolean)).size;
-  $('#stDocsNote').textContent = `${S.providers.length}개사 중 ${insWith}개사 공시문서 텍스트 색인`;
+  const pIns = (S.prodIndex?.counts || {}).insurers || 0;
+  $('#stDocsNote').textContent = `${S.providers.length}개사 중 ${insWith}개사 텍스트 · ${pIns}개사 상품 ${(pc.products||0).toLocaleString()}건`;
   $('#stFss').textContent = fssCollected.toLocaleString();
   $('#stFssNote').textContent = `중복 ${c.fss_duplicates_removed || 33}건 정리 후 ${fssNow}건 · 게시일 ${c.fss_with_date || 0}건 확인`;
   $('#stLaw').textContent = law.toLocaleString();
@@ -1335,12 +1367,122 @@ function renderStats(){
   $('#fssStamp').innerHTML = `수집 ${fssCollected}건 · 중복 ${c.fss_duplicates_removed || 33}건 정리<br>게시일 확인 ${c.fss_with_date || 0}건`;
 }
 
+
+/* ---------------------------------------------------------------- 상품·판매기간·약관 탐색 */
+const DOC_LABEL = { policy_terms:'약관', product_summary:'상품요약서', business_method:'사업방법서', product_description:'상품설명서' };
+const DOC_ORDER = ['policy_terms','product_summary','business_method','product_description'];
+
+function prodRows(){ return (S.prod?.products) || []; }
+function fmtPeriod(v){
+  const a = v.sale_start ? v.sale_start.replaceAll('-', '.') : '—';
+  const b = v.sale_end ? v.sale_end.replaceAll('-', '.') : '판매중';
+  return `${a} ~ ${b}`;
+}
+function latestVersion(p){
+  return [...(p.versions || [])].sort((x,y) => (y.sale_start || '').localeCompare(x.sale_start || ''))[0] || null;
+}
+function docPills(version, limit){
+  if (!version) return '';
+  const docs = [...(version.docs || [])].sort((a,b) => DOC_ORDER.indexOf(a.kind) - DOC_ORDER.indexOf(b.kind));
+  const shown = docs.slice(0, limit || 3);
+  const rest = docs.length - shown.length;
+  return shown.map(d => `<a class="doc-pill" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(DOC_LABEL[d.kind] || d.kind)} ↗</a>`).join('')
+    + (rest > 0 ? `<span class="doc-pill doc-pill--muted">+${rest}</span>` : '');
+}
+function renderProdInsurers(){
+  const sel = $('#prodInsurer');
+  const rows = (S.prodIndex?.insurers || []).slice().sort((a,b) => b.products - a.products || a.insurer.localeCompare(b.insurer,'ko'));
+  sel.innerHTML = rows.map(r => `<option value="${esc(r.id)}">${esc(r.insurer)} · 상품 ${r.products} · 판매기간 ${r.versions}</option>`).join('');
+  if (rows.some(r => r.id === S.prodInsurer)) sel.value = S.prodInsurer;
+  else if (rows[0]) S.prodInsurer = rows[0].id;
+  const c = S.prodIndex?.counts || {};
+  $('#prodStamp').innerHTML = `수집 ${(c.products||0).toLocaleString()}개 상품 · 판매기간 ${(c.versions||0).toLocaleString()}건<br>원문 링크 ${(c.documents||0).toLocaleString()}건`;
+}
+function renderProdGroups(){
+  const groups = [...new Set(prodRows().map(p => p.group).filter(Boolean))].sort();
+  $('#prodGroup').innerHTML = `<option value="">전체 분류</option>` + groups.map(g => `<option value="${esc(g)}">${esc(g)}</option>`).join('');
+}
+function filteredProducts(){
+  const q = S.prodQuery.trim().toLowerCase();
+  return prodRows().filter(p => {
+    if (S.prodGroup && p.group !== S.prodGroup) return false;
+    if (S.prodStatus && !(p.versions || []).some(v => v.status === S.prodStatus)) return false;
+    if (q && !(p.name || '').toLowerCase().includes(q) && !(p.kind || '').toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a,b) => {
+    const av = latestVersion(a), bv = latestVersion(b);
+    return (bv?.sale_start || '').localeCompare(av?.sale_start || '') || (a.name || '').localeCompare(b.name || '', 'ko');
+  });
+}
+function renderProducts(){
+  const body = $('#prodBody');
+  if (!S.prod){ body.innerHTML = `<div class="doc-empty">상품 데이터를 불러오지 못했습니다.</div>`; $('#prodCount').textContent='0'; return; }
+  const rows = filteredProducts();
+  const versions = rows.reduce((n,p) => n + ((p.versions||[]).length), 0);
+  const docs = rows.reduce((n,p) => n + (p.versions||[]).reduce((m,v) => m + ((v.docs||[]).length), 0), 0);
+  $('#prodCount').textContent = rows.length.toLocaleString();
+  $('#prodVersions').textContent = versions.toLocaleString();
+  $('#prodDocs').textContent = docs.toLocaleString();
+  $('#prodSourceNote').textContent = (S.prod.sources || []).join(' · ').slice(0, 90);
+  const view = rows.slice(0, S.prodLimit);
+  body.innerHTML = view.length ? view.map(p => {
+    const latest = latestVersion(p);
+    const n = (p.versions || []).length;
+    const open = S.prodOpen.has(p.code);
+    const status = latest?.status || '';
+    return `<article class="prod-row${open ? ' is-open' : ''}" data-code="${esc(p.code)}">
+      <div class="prod-head" role="button" tabindex="0" aria-expanded="${open}">
+        <span class="prod-id">
+          <span class="prod-name">${esc(p.name || '(상품명 미상)')}</span>
+          <span class="prod-meta">${esc([p.group, p.kind, status, n > 1 ? `판매기간 ${n}개` : ''].filter(Boolean).join(' · '))}</span>
+        </span>
+        <span class="prod-period">${esc(latest ? fmtPeriod({...latest, sale_end: latest.status === '판매중' ? null : latest.sale_end}) : '—')}</span>
+        <span class="prod-docs" data-stop="1">${docPills(latest, 2)}</span>
+      </div>
+      ${open ? `<div class="prod-versions">${(p.versions||[]).slice().sort((a,b)=>(b.sale_start||'').localeCompare(a.sale_start||'')).map(v => `
+        <div class="ver-row">
+          <div class="ver-period">${esc(fmtPeriod({...v, sale_end: v.status === '판매중' ? null : v.sale_end}))}<div class="prod-meta">${esc(v.status || '')}</div></div>
+          <div class="ver-docs">${docPills(v, 4) || '<span class="prod-meta">문서 링크 없음</span>'}</div>
+        </div>`).join('')}</div>` : ''}
+    </article>`;
+  }).join('') : `<div class="doc-empty">조건에 맞는 상품이 없습니다.</div>`;
+  $('#prodMore').style.display = rows.length > S.prodLimit ? 'inline-flex' : 'none';
+}
+async function loadInsurerProducts(id){
+  S.prodOpen = new Set();
+  $('#prodBody').innerHTML = `<div class="doc-empty">불러오는 중…</div>`;
+  try {
+    const r = await fetch(`data/insu_products/${id}.json`, {cache:'no-cache'});
+    S.prod = r.ok ? await r.json() : null;
+  } catch { S.prod = null; }
+  renderProdGroups();
+  renderProducts();
+}
+
 /* ---------------------------------------------------------------- bind */
 function bind(){
   $('#docQ').oninput = e => { S.docQuery = e.target.value; S.docLimit = 12; renderDocs(); };
   $('#docInsurer').onchange = e => { S.docInsurer = e.target.value; S.docLimit = 12; renderDocs(); };
   $('#docKind').onchange = e => { S.docKind = e.target.value; S.docLimit = 12; renderDocs(); };
   $('#docMore').onclick = () => { S.docLimit += 24; renderDocs(); };
+  $('#prodInsurer').onchange = e => { S.prodInsurer = e.target.value; S.prodLimit = 20; loadInsurerProducts(S.prodInsurer); };
+  $('#prodGroup').onchange = e => { S.prodGroup = e.target.value; S.prodLimit = 20; renderProducts(); };
+  $('#prodStatus').onchange = e => { S.prodStatus = e.target.value; S.prodLimit = 20; renderProducts(); };
+  $('#prodQ').oninput = e => { S.prodQuery = e.target.value; S.prodLimit = 20; renderProducts(); };
+  $('#prodMore').onclick = () => { S.prodLimit += 20; renderProducts(); };
+  $('#prodBody').addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.prod-head')) { e.preventDefault(); e.target.closest('.prod-head').click(); }
+  });
+  $('#prodBody').addEventListener('click', e => {
+    const a = e.target.closest('a.doc-pill');
+    if (a) return;
+    const head = e.target.closest('.prod-head');
+    if (!head) return;
+    const code = head.closest('.prod-row')?.dataset.code;
+    if (!code) return;
+    if (S.prodOpen.has(code)) S.prodOpen.delete(code); else S.prodOpen.add(code);
+    renderProducts();
+  });
   $('#fssQ').oninput = e => { S.fssQuery = e.target.value; S.fssLimit = 12; renderFss(); };
   $('#fssMore').onclick = () => { S.fssLimit += 20; renderFss(); };
 
@@ -1389,6 +1531,8 @@ function bind(){
   renderRulings();
   renderDocFilters();
   renderDocs();
+  renderProdInsurers();
+  loadInsurerProducts(S.prodInsurer);
   renderProviderLinks();
   renderTraffic();
   renderFssChips();

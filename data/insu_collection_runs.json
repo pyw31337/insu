@@ -1,0 +1,72 @@
+{
+ "updated_at": "2026-12-06T03:38:34+00:00",
+ "runs": [
+  {
+   "at": "2026-12-06T03:38:34+00:00",
+   "budget": 5,
+   "before": {
+    "documents": 641,
+    "with_product": 368,
+    "by_insurer_docs": 30,
+    "products": 4355,
+    "versions": 13548,
+    "doc_links": 35673,
+    "product_insurers": 22
+   },
+   "after": {
+    "documents": 644,
+    "with_product": 371,
+    "by_insurer_docs": 30,
+    "products": 4355,
+    "versions": 13548,
+    "doc_links": 35673,
+    "product_insurers": 22
+   },
+   "delta": {
+    "documents": 3,
+    "with_product": 3,
+    "by_insurer_docs": 0,
+    "products": 0,
+    "versions": 0,
+    "doc_links": 0,
+    "product_insurers": 0
+   },
+   "steps": [
+    {
+     "step": "원본 수집·텍스트 추출",
+     "ok": true,
+     "code": 0,
+     "seconds": 37,
+     "tail": [
+      "후보 35043건 (이미 받은 URL 574건)",
+      "선택 5건 · 보험사 5곳 · {'policy_terms': 2, 'product_summary': 3}",
+      "{\"requested\": 5, \"ok\": 5, \"known_urls\": 579, \"unique_docs\": 374, \"seconds\": 36}"
+     ]
+    },
+    {
+     "step": "색인 재구축",
+     "ok": true,
+     "code": 0,
+     "seconds": 1,
+     "tail": [
+      "kinds: {\"policy_terms\": 322, \"sale_disclosure\": 247, \"product_summary\": 422, \"business_method\": 95, \"unclassified\": 10}",
+      "by_insurer: {\"미상\": 43, \"ABL생명\": 10, \"DB생명\": 6, \"DB손해보험\": 74, \"IBK연금보험\": 7, \"KB라이프생명\": 13, \"KB손해보험\": 1, \"KDB생명\": 16, \"MG손해보험\": 8, \"NH손해보험\": 23, \"iM라이프생명\": 18, \"교보생명\": 28, \"농협생명\": 18, \"동양생명\": 16, \"라이나생명\": 10, \"메리츠화재\": 1, \"메트라이프생명\": 18, \"미래에셋생명\": 12, \"삼성생명\": 22, \"삼성화재\": 53, \"신한라이프\": 50, \"처브라이프\": 16, \"카디프생명\": 13, \"푸본현대생명\": 20, \"하나생명\": 9, \"하나손해보험\": 6, \"한화생명\": 61, \"한화손해보험\": 1, \"현대해상\": 14, \"흥국생명\": 12, \"흥국화재\": 45}",
+      "+3 새 문서 · 색인 644건 → /workspace/repos/insu/data/insu_document_index.json"
+     ]
+    },
+    {
+     "step": "정합성 검사",
+     "ok": true,
+     "code": 0,
+     "seconds": 0,
+     "tail": [
+      " \"errors\": [],",
+      " \"warnings\": []",
+      "}"
+     ]
+    }
+   ],
+   "ok": true
+  }
+ ]
+}

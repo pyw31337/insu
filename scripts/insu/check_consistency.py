@@ -78,6 +78,33 @@ for d in documents[:1000]:
         errors.append("document row missing sha256/text_chars")
         break
 
+# 상품·판매기간 카탈로그 (data/insu_products_index.json + data/insu_products/*.json)
+pindex = load("insu_products_index.json")
+pcounts = pindex.get("counts") or {}
+if not pindex:
+    errors.append("missing product catalog: insu_products_index.json")
+else:
+    if pcounts.get("products", 0) < 1000:
+        errors.append(f"product catalog too small: {pcounts.get('products')}")
+    pdir = DATA / "insu_products"
+    for row in pindex.get("insurers") or []:
+        f = pdir / f"{row['id']}.json"
+        if not f.exists():
+            errors.append(f"product file missing: {row['id']}")
+            continue
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"bad product json {row['id']}: {e}")
+            continue
+        c = d.get("counts") or {}
+        if c.get("products") != row.get("products") or c.get("versions") != row.get("versions"):
+            errors.append(f"product count mismatch {row['id']}: index={row.get('products')}/{row.get('versions')} file={c.get('products')}/{c.get('versions')}")
+        for p in (d.get("products") or [])[:50]:
+            if not p.get("versions"):
+                errors.append(f"product without versions: {row['id']} {p.get('name')}")
+                break
+
 intel = load("insu_live_intel.json")
 counts = intel.get("counts") or {}
 notices = intel.get("fss_notices") or []
@@ -104,6 +131,10 @@ print(json.dumps({
     "logos_collected": collected,
     "logos_fallback": len(lrows) - collected,
     "documents": len(documents),
+    "products": pcounts.get("products", 0),
+    "product_versions": pcounts.get("versions", 0),
+    "product_doc_links": pcounts.get("documents", 0),
+    "product_insurers": pcounts.get("insurers", 0),
     "fss_notices": len(notices),
     "precedents": len(law.get("precedents") or []),
     "bills": len(law.get("bills") or []),

@@ -458,3 +458,44 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
   .logo-tile__plate img { max-width: 44px; }
   .hero h1, .display { font-size: 30px; }
 }
+
+/* ---------------------------------------------------------------- 상품·판매기간·약관 탐색 */
+.prod-list { border-top: 1px solid var(--line); }
+.prod-row { border-bottom: 1px solid var(--line-soft); }
+.prod-row.is-open { background: #fcfcfd; }
+.prod-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) 190px 200px;
+  gap: 18px; align-items: center; width: 100%; text-align: left;
+  padding: 14px 6px; background: none; border: 0; cursor: pointer;
+}
+.prod-head:hover .prod-name { color: var(--accent); }
+.prod-id { min-width: 0; }
+.prod-name { display: block; font-size: 13.5px; font-weight: 600; letter-spacing: -.012em; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.prod-meta { display: block; font-size: 11px; color: var(--ink-3); margin-top: 3px; }
+.prod-period { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.prod-docs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.doc-pill {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 11.5px; line-height: 1; padding: 6px 8px; border: 1px solid var(--line);
+  border-radius: 6px; color: var(--ink-2); background: var(--surface); white-space: nowrap;
+}
+.doc-pill:hover { border-color: var(--ink); color: var(--ink); }
+.doc-pill--muted { color: var(--ink-3); background: var(--muted); }
+.prod-versions { display: grid; gap: 0; padding: 0 6px 12px 18px; }
+.ver-row {
+  display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 16px;
+  padding: 10px 0; border-top: 1px dashed var(--line-soft);
+}
+.ver-period { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ver-docs { display: flex; gap: 6px; flex-wrap: wrap; }
+@media (max-width: 900px) {
+  .prod-head { grid-template-columns: minmax(0,1fr) auto; gap: 10px; }
+  .prod-period { grid-column: 1 / -1; order: 3; }
+  .prod-docs { justify-content: flex-end; }
+  .ver-row { grid-template-columns: 1fr; gap: 6px; }
+}
+@media (max-width: 560px) {
+  .prod-head { grid-template-columns: 1fr; }
+  .prod-docs { justify-content: flex-start; }
+  .prod-name { white-space: normal; }
+}

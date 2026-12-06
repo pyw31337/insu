@@ -1,0 +1,342 @@
+{
+ "schema": "letsinsu.products_index.v1",
+ "updated_at": "2026-12-06T11:54:00+09:00",
+ "counts": {
+  "insurers": 22,
+  "products": 4355,
+  "versions": 13548,
+  "documents": 35673
+ },
+ "insurers": [
+  {
+   "id": "insurer-001",
+   "insurer": "삼성화재",
+   "products": 2910,
+   "versions": 9638,
+   "documents": 27491,
+   "sale_status": {
+    "판매중": 325,
+    "판매중지": 9313
+   },
+   "sources": [
+    "삼성화재 상품공시실"
+   ]
+  },
+  {
+   "id": "insurer-003",
+   "insurer": "DB손해보험",
+   "products": 226,
+   "versions": 2559,
+   "documents": 6831,
+   "sale_status": {
+    "판매중": 225,
+    "판매중지": 2334
+   },
+   "sources": [
+    "DB손해보험 상품목록 및 기초서류(보험약관)"
+   ]
+  },
+  {
+   "id": "insurer-013",
+   "insurer": "삼성생명",
+   "products": 99,
+   "versions": 111,
+   "documents": 111,
+   "sale_status": {
+    "판매중": 111,
+    "판매중지": 0
+   },
+   "sources": [
+    "생명보험협회 공시실 상품비교공시"
+   ]
+  },
+  {
+   "id": "insurer-014",
+   "insurer": "한화생명",
+   "products": 61,
+   "versions": 61,
+   "documents": 61,
+   "sale_status": {
+    "판매중": 61,
+    "판매중지": 0
+   },
+   "sources": [
+    "생명보험협회 공시실 상품비교공시"
+   ]
+  },
+  {
+   "id": "insurer-015",
+   "insurer": "교보생명",
+   "products": 104,
+   "versions": 108,
+   "documents": 108,
+   "sale_status": {
+    "판매중": 108,
+    "판매중지": 0
+   },
+   "sources": [
+    "생명보험협회 공시실 상품비교공시"
+   ]
+  },
+  {
+   "id": "insurer-016",
+   "insurer": "농협생명",
+   "products": 58,
+   "versions": 67,
+   "documents": 67,
+   "sale_status": {
+    "판매중": 67,
+    "판매중지": 0
+   },
+   "sources": [
+    "생명보험협회 공시실 상품비교공시"
+   ]
+  },
+  {
+   "id": "insurer-017",
+   "insurer": "메트라이프생명",
+   "products": 76,
+   "versions": 78,
+   "documents": 78,
+   "sale_status": {
+    "판매중": 78,
+    "판매중지": 0
+   },
+   "sources": [
+    "생명보험협회 공시실 상품비교공시"
+   ]
+  },
+  {
+   "id": "insurer-018",
+   "insurer": "KDB생명",
+   "products": 39,
+   "versions": 40,
+   "documents": 40,
+   "sale_status": {
+    "판매중": 40,
+    "판매중지": 0
+   },
+   "sources": [
+    "생명보험협회 공시실 상품비교공시"
+   ]
+  },
+  {
+   "id": "insurer-019",
+   "insurer": "DB생명",
+   "products": 103,
+   "versions": 109,
+   "documents": 109,
+   "sale_status": {
+    "판매중": 109,
+    "판매중지": 0
+   },
+   "sources": [
+    "생명보험협회 공시실 상품비교공시"
+   ]
+  },
+  {
+   "id": "insurer-020",
+   "insurer": "흥국생명",
+   "products": 85,
+   "versions": 97,
+   "documents": 97,
+   "sale_status": {
+    "판매중": 97,
+    "판매중지": 0
+   },
+   "sources": [
+    "생명보험협회 공시실 상품비교공시"
+   ]
+  },
+  {
+   "id": "insurer-021",
+   "insurer": "동양생명",
+   "products": 57,
+   "versions": 61,
+   "documents": 61,
+   "sale_status": {
+    "판매중": 61,
+    "판매중지": 0
+   },
+   "sources": [
+    "생명보험협회 공시실 상품비교공시"
+   ]
+  },
+  {
+   "id": "insurer-022",
+   "insurer": "미래에셋생명",
+   "products": 34,
+   "versions": 40,
+   "documents": 40,
+   "sale_status": {
+    "판매중": 40,
+    "판매중지": 0
+   },
+   "sources": [
+    "생명보험협회 공시실 상품비교공시"
+   ]
+  },
+  {
+   "id": "insurer-023",
+   "insurer": "라이나생명",
+   "products": 100,
+   "versions": 137,
+   "documents": 137,
+   "sale_status": {
+    "판매중": 137,
+    "판매중지": 0
+   },
+   "sources": [
+    "생명보험협회 공시실 상품비교공시"
+   ]
+  },
+  {
+   "id": "insurer-024",
+   "insurer": "푸본현대생명",
+   "products": 67,
+   "versions": 75,
+   "documents": 75,
+   "sale_status": {
+    "판매중": 75,
+    "판매중지": 0
+   },
+   "sources": [
+    "생명보험협회 공시실 상품비교공시"
+   ]
+  },
+  {
+   "id": "insurer-025",
+   "insurer": "신한라이프",
+   "products": 79,
+   "versions": 88,
+   "documents": 88,
+   "sale_status": {
+    "판매중": 88,
+    "판매중지": 0
+   },
+   "sources": [
+    "생명보험협회 공시실 상품비교공시"
+   ]
+  },
+  {
+   "id": "insurer-026",
+   "insurer": "ABL생명",
+   "products": 67,
+   "versions": 72,
+   "documents": 72,
+   "sale_status": {
+    "판매중": 72,
+    "판매중지": 0
+   },
+   "sources": [
+    "생명보험협회 공시실 상품비교공시"
+   ]
+  },
+  {
+   "id": "insurer-027",
+   "insurer": "iM라이프생명",
+   "products": 20,
+   "versions": 21,
+   "documents": 21,
+   "sale_status": {
+    "판매중": 21,
+    "판매중지": 0
+   },
+   "sources": [
+    "생명보험협회 공시실 상품비교공시"
+   ]
+  },
+  {
+   "id": "insurer-028",
+   "insurer": "KB라이프생명",
+   "products": 98,
+   "versions": 106,
+   "documents": 106,
+   "sale_status": {
+    "판매중": 106,
+    "판매중지": 0
+   },
+   "sources": [
+    "생명보험협회 공시실 상품비교공시"
+   ]
+  },
+  {
+   "id": "insurer-029",
+   "insurer": "IBK연금보험",
+   "products": 6,
+   "versions": 6,
+   "documents": 6,
+   "sale_status": {
+    "판매중": 6,
+    "판매중지": 0
+   },
+   "sources": [
+    "생명보험협회 공시실 상품비교공시"
+   ]
+  },
+  {
+   "id": "insurer-030",
+   "insurer": "처브라이프",
+   "products": 22,
+   "versions": 25,
+   "documents": 25,
+   "sale_status": {
+    "판매중": 25,
+    "판매중지": 0
+   },
+   "sources": [
+    "생명보험협회 공시실 상품비교공시"
+   ]
+  },
+  {
+   "id": "insurer-031",
+   "insurer": "하나생명",
+   "products": 33,
+   "versions": 37,
+   "documents": 37,
+   "sale_status": {
+    "판매중": 37,
+    "판매중지": 0
+   },
+   "sources": [
+    "생명보험협회 공시실 상품비교공시"
+   ]
+  },
+  {
+   "id": "insurer-032",
+   "insurer": "카디프생명",
+   "products": 11,
+   "versions": 12,
+   "documents": 12,
+   "sale_status": {
+    "판매중": 12,
+    "판매중지": 0
+   },
+   "sources": [
+    "생명보험협회 공시실 상품비교공시"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "삼성화재 상품공시실",
+   "url": "https://www.samsungfire.com/vh/page/VH.REIF0011.do",
+   "kind": "상품공시 API"
+  },
+  {
+   "name": "DB손해보험 상품목록 및 기초서류",
+   "url": "https://www.idbins.com/FWMAIV1534.do",
+   "kind": "3단계 상품검색 API"
+  },
+  {
+   "name": "생명보험협회 공시실 상품비교공시",
+   "url": "https://pub.insure.or.kr/compareDis/prodCompare/assurance/listNew.do",
+   "kind": "상품비교 목록"
+  },
+  {
+   "name": "생명보험협회 소비자포털 표준약관",
+   "url": "https://consumer.insure.or.kr/info/standardTerms/list.do",
+   "kind": "표준약관 아카이브"
+  }
+ ]
+}

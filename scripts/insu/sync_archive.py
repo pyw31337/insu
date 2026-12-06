@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""추출 텍스트를 insu-archive 브랜치로 올린다(원문 추적용).
+
+- main 에는 경량 색인만 두고, 텍스트 원본은 insu-archive:insu/document_text/<sha>.txt 로 보관한다.
+- 이미 있는 파일은 건너뛴다(멱등). 새 파일만 커밋·푸시한다.
+- raw PDF(수십 MB)는 올리지 않는다 — 텍스트와 해시만 남긴다.
+
+사용
+    python3 scripts/insu/sync_archive.py            # 새 텍스트 업로드
+    python3 scripts/insu/sync_archive.py --dry-run
+"""
+from __future__ import annotations
+
+import argparse
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+TEXT_DIR = ROOT / "data" / "insu" / "document_text"
+BRANCH = "insu-archive"
+
+
+def run(cmd, cwd=None, check=True):
+    p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    if check and p.returncode != 0:
+        print(p.stdout[-2000:], p.stderr[-2000:])
+        raise SystemExit(f"failed: {' '.join(cmd)}")
+    return p
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+    if not TEXT_DIR.exists():
+        print("no text dir")
+        return 0
+    run(["git", "fetch", "origin", BRANCH, "--depth=1"], cwd=ROOT, check=False)
+    tmp = Path(tempfile.mkdtemp(prefix="insu-arch-"))
+    wt = tmp / "arch"
+    run(["git", "worktree", "add", "--detach", str(wt), f"origin/{BRANCH}"], cwd=ROOT)
+    try:
+        dest = wt / "insu" / "document_text"
+        dest.mkdir(parents=True, exist_ok=True)
+        local = {p.name for p in TEXT_DIR.glob("*.txt")}
+        have = {p.name for p in dest.glob("*.txt")}
+        new = sorted(local - have)
+        print(f"로컬 {len(local)} · 보관 {len(have)} · 새 파일 {len(new)}")
+        if not new:
+            return 0
+        for name in new:
+            shutil.copy2(TEXT_DIR / name, dest / name)
+        if args.dry_run:
+            print("dry-run: 커밋하지 않음")
+            return 0
+        run(["git", "config", "user.name", "letsinsu-bot"], cwd=wt)
+        run(["git", "config", "user.email", "bot@users.noreply.github.com"], cwd=wt)
+        run(["git", "add", "insu/document_text"], cwd=wt)
+        run(["git", "-c", "user.name=letsinsu-bot", "-c", "user.email=bot@users.noreply.github.com",
+             "commit", "-qm", f"insu archive: +{len(new)} document texts"], cwd=wt)
+        for attempt in range(3):
+            p = run(["git", "push", "origin", f"HEAD:{BRANCH}"], cwd=wt, check=False)
+            if p.returncode == 0:
+                print(f"푸시 완료: +{len(new)} 텍스트")
+                return 0
+            print(f"푸시 재시도 {attempt+1}: {p.stderr.strip()[:160]}")
+            run(["git", "pull", "--rebase", "-X", "theirs", "origin", BRANCH], cwd=wt, check=False)
+        print("푸시 실패 — 다음 실행에서 재시도")
+        return 1
+    finally:
+        run(["git", "worktree", "remove", "--force", str(wt)], cwd=ROOT, check=False)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

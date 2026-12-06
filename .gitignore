@@ -3,3 +3,8 @@ work/
 # Python
 __pycache__/
 *.pyc
+# 수집 원본 PDF·추출 텍스트(텍스트는 insu-archive 브랜치에 보관)
+data/insu/raw_documents/
+data/insu/document_text/
+data/insu/new_documents.json
+data/insu/source_cache/

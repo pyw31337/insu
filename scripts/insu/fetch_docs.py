@@ -1,0 +1,319 @@
+#!/usr/bin/env python3
+"""상품 카탈로그의 원본 PDF를 내려받아 텍스트를 추출한다 (로컬 우선, RULE #79).
+
+- 원본 PDF는 data/insu/raw_documents/ 에만 두고 git 에는 올리지 않는다.
+- 추출 텍스트는 data/insu/document_text/<sha256>.txt 로 저장하며, 파이프라인이
+  insu-archive 브랜치로 올린다.
+- 이미 받은 URL 은 checkpoint 로 건너뛴다(멱등·재개 가능).
+- 예산(문서 수·용량)을 지키고, 보험사별로 고르게 배분한다.
+
+사용
+    python3 scripts/insu/fetch_docs.py --budget 600
+    python3 scripts/insu/fetch_docs.py --insurer insurer-001 --budget 100
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
+from pathlib import Path
+
+import requests
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "data"
+PRODUCTS_DIR = DATA / "insu_products"
+TEXT_DIR = DATA / "insu" / "document_text"
+RAW_DIR = DATA / "insu" / "raw_documents"
+CHECKPOINT = DATA / "insu" / "document_checkpoint.json"
+NEW_DOCS = DATA / "insu" / "new_documents.json"
+
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+KIND_LABEL = {"policy_terms": "보험약관", "business_method": "사업방법서",
+              "product_summary": "상품요약서", "product_description": "상품설명서"}
+KIND_WEIGHT = {"policy_terms": 120, "product_summary": 70, "business_method": 30,
+               "product_description": 10}
+MAX_BYTES = 40_000_000
+MAX_TEXT = 150_000
+
+_lock = threading.Lock()
+
+
+def log(msg: str) -> None:
+    print(msg, flush=True)
+
+
+def load_json(p: Path, default):
+    if not p.exists():
+        return default
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return default
+
+
+def year_of(date: str | None) -> int:
+    try:
+        return int((date or "")[:4]) or 0
+    except ValueError:
+        return 0
+
+
+def build_candidates(checkpoint: dict, only_insurer: str | None) -> list[dict]:
+    index = load_json(DATA / "insu_products_index.json", {})
+    rows = index.get("insurers") or []
+    candidates: list[dict] = []
+    for row in rows:
+        iid = row["id"]
+        if only_insurer and iid != only_insurer:
+            continue
+        f = PRODUCTS_DIR / f"{iid}.json"
+        if not f.exists():
+            continue
+        d = load_json(f, {})
+        insurer = d.get("insurer")
+        known = sum(1 for _ in (TEXT_DIR.glob("*.txt"))) if False else None
+        for p in d.get("products") or []:
+            for v in p.get("versions") or []:
+                for doc in v.get("docs") or []:
+                    url = doc.get("url")
+                    if not url:
+                        continue
+                    if url in checkpoint:
+                        continue
+                    kind = doc.get("kind") or "unknown"
+                    score = KIND_WEIGHT.get(kind, 20)
+                    score += min(max(year_of(v.get("sale_start")) - 2000, 0), 30)
+                    if v.get("status") == "판매중":
+                        score += 8
+                    candidates.append({
+                        "url": url, "insurer_id": iid, "insurer": insurer,
+                        "product_name": p.get("display_name") or p.get("name"),
+                        "product_code": p.get("code"), "product_group": p.get("group"),
+                        "product_kind": p.get("kind"), "doc_kind": kind,
+                        "sale_start": v.get("sale_start"), "sale_end": v.get("sale_end"),
+                        "version_status": v.get("status"), "source": p.get("source"),
+                        "score": score,
+                    })
+        for doc in d.get("documents") or []:
+            url = doc.get("url")
+            if not url or url in checkpoint:
+                continue
+            candidates.append({
+                "url": url, "insurer_id": iid, "insurer": insurer,
+                "product_name": doc.get("label") or "보험사 공시 문서",
+                "product_code": None, "product_group": None, "product_kind": None,
+                "doc_kind": doc.get("kind") or "unknown",
+                "sale_start": None, "sale_end": None, "version_status": None,
+                "source": doc.get("source"), "score": KIND_WEIGHT.get(doc.get("kind"), 20),
+            })
+    return candidates
+
+
+# 보험사별·문서종류별 수집 상한 (약관은 용량이 커서 상한을 따로 둔다)
+QUOTA_BIG = {"policy_terms": 30, "product_summary": 90, "business_method": 0, "product_description": 0}
+QUOTA_MID = {"policy_terms": 60, "product_summary": 45, "business_method": 0, "product_description": 0}
+QUOTA_DEFAULT = {"policy_terms": 6, "product_summary": 22, "business_method": 0, "product_description": 0}
+BIG = {"insurer-001", "insurer-003"}
+
+
+def pick(candidates: list[dict], budget: int, per_insurer_cap: int) -> list[dict]:
+    """보험사별 상한 안에서 점수순으로 뽑되, 라운드로빈으로 모든 보험사가 먼저 채워지게 한다."""
+    by_ins: dict[str, list[dict]] = {}
+    for c in candidates:
+        by_ins.setdefault(c["insurer_id"], []).append(c)
+    for v in by_ins.values():
+        v.sort(key=lambda c: -c["score"])
+    order = sorted(by_ins, key=lambda i: -by_ins[i][0]["score"] if by_ins[i] else 0)
+    chosen: list[dict] = []
+    used: dict[tuple, int] = {}
+    count_by: dict[str, int] = {}
+    while len(chosen) < budget:
+        progressed = False
+        for iid in order:
+            if len(chosen) >= budget:
+                break
+            quota = QUOTA_MID if iid == "insurer-003" else (QUOTA_BIG if iid in BIG else QUOTA_DEFAULT)
+            if count_by.get(iid, 0) >= per_insurer_cap:
+                continue
+            pool = by_ins[iid]
+            while pool:
+                c = pool.pop(0)
+                kind = c["doc_kind"]
+                if used.get((iid, kind), 0) >= quota.get(kind, 0):
+                    continue
+                chosen.append(c)
+                used[(iid, kind)] = used.get((iid, kind), 0) + 1
+                count_by[iid] = count_by.get(iid, 0) + 1
+                progressed = True
+                break
+        if not progressed:
+            break
+    kinds: dict[str, int] = {}
+    for c in chosen:
+        kinds[c["doc_kind"]] = kinds.get(c["doc_kind"], 0) + 1
+    log(f"선택 {len(chosen)}건 · 보험사 {len(count_by)}곳 · {kinds}")
+    return chosen
+
+
+def extract_pdf_text(blob: bytes) -> tuple[str, str]:
+    import io
+
+    try:
+        from pypdf import PdfReader
+        reader = PdfReader(io.BytesIO(blob))
+        parts = []
+        for page in reader.pages:
+            parts.append(page.extract_text() or "")
+            if sum(len(x) for x in parts) > MAX_TEXT:
+                break
+        text = "\n".join(parts)
+        if len(text.strip()) >= 80:
+            return text[:MAX_TEXT], "pdf_text"
+    except Exception:  # noqa: BLE001
+        pass
+    return "", "pdf_no_text_layer"
+
+
+def visible_html(blob: bytes) -> str:
+    import html as htmlmod
+
+    s = blob.decode("utf-8", "ignore")
+    if s.lstrip()[:1] not in "<!{":  # 텍스트 파일
+        return s[:MAX_TEXT]
+    s = re.sub(r"<script[\s\S]*?</script>|<style[\s\S]*?</style>", " ", s, flags=re.I)
+    s = re.sub(r"<[^>]+>", " ", s)
+    return re.sub(r"\s+", " ", htmlmod.unescape(s)).strip()[:MAX_TEXT]
+
+
+def filename_from_headers(resp: requests.Response, url: str) -> str:
+    cd = resp.headers.get("content-disposition") or ""
+    m = re.search(r"filename\*\s*=\s*[^']*'[^']*'([^;]+)", cd)
+    if not m:
+        m = re.search(r'filename="?([^";]+)"?', cd)
+    name = m.group(1).strip() if m else ""
+    from urllib.parse import unquote
+    name = unquote(name)
+    if not name:
+        name = unquote(url.split("?")[0].rstrip("/").split("/")[-1])
+    return name[:180]
+
+
+def fetch_one(s: requests.Session, cand: dict) -> dict:
+    url = cand["url"]
+    try:
+        r = s.get(url, timeout=120, stream=True, headers={"Referer": cand.get("source_url") or ""})
+        if r.status_code != 200:
+            return {**cand, "status": "http_error", "http": r.status_code}
+        buf = bytearray()
+        for chunk in r.iter_content(65536):
+            buf.extend(chunk)
+            if len(buf) > MAX_BYTES:
+                return {**cand, "status": "too_large", "bytes": len(buf)}
+        blob = bytes(buf)
+        name = filename_from_headers(r, url)
+        sha = hashlib.sha256(blob).hexdigest()
+        is_pdf = blob[:5] == b"%PDF-"
+        if is_pdf:
+            text, method = extract_pdf_text(blob)
+        else:
+            text, method = visible_html(blob), "html_text"
+        low = len(text.strip()) < 400 or bool(re.search(
+            r"doesn't work properly|Access Denied|403 Forbidden|페이지를 찾을 수|서비스 접근 제한", text[:800], re.I))
+        RAW_DIR.mkdir(parents=True, exist_ok=True)
+        (RAW_DIR / f"{sha}.bin").write_bytes(blob)
+        TEXT_DIR.mkdir(parents=True, exist_ok=True)
+        if text.strip():
+            (TEXT_DIR / f"{sha}.txt").write_text(text, encoding="utf-8")
+        return {**cand, "status": "ok", "sha256": sha, "bytes": len(blob), "filename": name,
+                "format": "pdf" if is_pdf else "html", "extractor": method,
+                "text_chars": len(text), "low_value": low, "truncated": len(text) >= MAX_TEXT,
+                "content_type": r.headers.get("content-type", "")}
+    except Exception as e:  # noqa: BLE001
+        return {**cand, "status": "error", "error": str(e)[:200]}
+
+
+def save_state(checkpoint: dict, docs: list[dict]) -> None:
+    uniq = {d["sha256"]: d for d in docs}
+    CHECKPOINT.write_text(json.dumps(checkpoint, ensure_ascii=False), encoding="utf-8")
+    NEW_DOCS.write_text(json.dumps({"updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                    "documents": list(uniq.values())}, ensure_ascii=False) + "\n",
+                        encoding="utf-8")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--budget", type=int, default=int(os.environ.get("INSU_DOC_BUDGET", "600")))
+    ap.add_argument("--per-insurer", type=int, default=int(os.environ.get("INSU_PER_INSURER", "90")))
+    ap.add_argument("--insurer", default=None)
+    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--kinds", default=os.environ.get("INSU_KINDS", ""), help="쉼표 구분 문서종류만 수집")
+    args = ap.parse_args()
+
+    checkpoint = load_json(CHECKPOINT, {})
+    prev_new = load_json(NEW_DOCS, {"documents": []})
+    candidates = build_candidates(checkpoint, args.insurer)
+    if args.kinds:
+        keep = {k.strip() for k in args.kinds.split(",") if k.strip()}
+        candidates = [c for c in candidates if c["doc_kind"] in keep]
+    log(f"후보 {len(candidates)}건 (이미 받은 URL {len(checkpoint)}건)")
+    if not candidates:
+        return 0
+    chosen = pick(candidates, args.budget, args.per_insurer)
+    s = requests.Session()
+    s.headers.update({"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"})
+    docs = list(prev_new.get("documents") or [])
+    ok = 0
+    t0 = time.time()
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        futures = {pool.submit(fetch_one, s, c): c for c in chosen}
+        for i, fut in enumerate(as_completed(futures), 1):
+            res = fut.result()
+            with _lock:
+                checkpoint[res["url"]] = {
+                    "sha256": res.get("sha256"), "status": res["status"],
+                    "bytes": res.get("bytes"), "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                    "error": res.get("error") or res.get("http"),
+                }
+                if res["status"] == "ok" and res.get("sha256"):
+                    ok += 1
+                    docs.append({
+                        "sha256": res["sha256"], "title": res.get("filename") or "",
+                        "insurer_id": res["insurer_id"], "insurer": res["insurer"],
+                        "product_name": res.get("product_name"), "product_code": res.get("product_code"),
+                        "product_group": res.get("product_group"), "product_kind": res.get("product_kind"),
+                        "doc_kind": res.get("doc_kind"), "sale_start": res.get("sale_start"),
+                        "sale_end": res.get("sale_end"), "version_status": res.get("version_status"),
+                        "source_url": res["url"], "source_system": res.get("source"),
+                        "format": res.get("format"), "extractor": res.get("extractor"),
+                        "text_chars": res.get("text_chars"), "low_value": res.get("low_value"),
+                        "bytes": res.get("bytes"),
+                        "indexed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                    })
+            if i % 10 == 0:
+                save_state(checkpoint, docs)
+                log(f"  {i}/{len(chosen)} · 저장 {ok} · {int(time.time()-t0)}s")
+    # sha 중복 제거(같은 파일이 여러 상품에 걸릴 수 있음)
+    uniq: dict[str, dict] = {}
+    for d in docs:
+        uniq.setdefault(d["sha256"], d)
+    NEW_DOCS.write_text(json.dumps({"updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                    "documents": list(uniq.values())}, ensure_ascii=False, indent=1) + "\n",
+                        encoding="utf-8")
+    CHECKPOINT.write_text(json.dumps(checkpoint, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    stats = {"requested": len(chosen), "ok": ok, "known_urls": len(checkpoint),
+             "unique_docs": len(uniq), "seconds": int(time.time() - t0)}
+    log(json.dumps(stats, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
