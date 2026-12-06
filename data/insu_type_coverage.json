@@ -1,10 +1,10 @@
 {
  "schema": "letsinsu.type_coverage.v1",
- "updated_at": "2026-12-06T23:28:34+00:00",
+ "updated_at": "2026-12-06T23:48:20+00:00",
  "counts": {
   "categories": 16,
   "products": 5701,
-  "documents": 1504
+  "documents": 1532
  },
  "categories": [
   {
@@ -826,7 +826,7 @@
    "short": "운전자",
    "products": 294,
    "versions": 724,
-   "documents": 30,
+   "documents": 33,
    "insurers": [
     {
      "insurer": "삼성화재",
@@ -994,6 +994,36 @@
    ],
    "doc_samples": [
     {
+     "insurer": "롯데손해보험",
+     "title": "let:click 운전자보험 · 보험약관 · 2025-09-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/f525b37acf2bd7ff432c7e63bd590facfdf922e389bff8812c89ac032aa60c0f.txt",
+     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/13_20250901_yak.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-06T23:46:32+00:00"
+    },
+    {
+     "insurer": "롯데손해보험",
+     "title": "let:click 운전자보험 · 보험약관 · 2025-06-30",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/437ab0fdba857b7be660833901a02b35c35e3d71ebc26f3e47ed947403c4cc69.txt",
+     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/13_20250630_yak.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-06T23:45:41+00:00"
+    },
+    {
+     "insurer": "롯데손해보험",
+     "title": "let:click 운전자보험 · 보험약관 · 2025-04-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9cd2f3894f4e48597e8b057d9b9b1951ffbcc4ff0c1061240cfd990ee3cf7511.txt",
+     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/13_20250401_yak.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-06T23:44:50+00:00"
+    },
+    {
      "insurer": "DB손해보험",
      "title": "프로미 탄 만큼 내는 운전자보험 · 보험약관 · 2026-07-01",
      "kind": "policy_terms",
@@ -1042,36 +1072,6 @@
      "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/20260701_%ED%94%84%EB%A1%9C%EB%AF%B8%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%20%EC%9A%B4%EC%A0%84%EC%9E%90%EB%B3%B4%ED%97%98%28CM%29_%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80.pdf",
      "text_chars": 150000,
      "indexed_at": "2026-12-06T22:41:57+00:00"
-    },
-    {
-     "insurer": "롯데손해보험",
-     "title": "(무) 운전자보험(2604) · 보험약관 · 2026-07-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/86dc7fce8ff52f78c774cc5d6fce42997e15f78f6a4c86a55bbc0eacae9b5fb0.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/cm_driver_yak.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-06T22:41:51+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 다이렉트운전자보험2109 · 보험약관 · 2022-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/22771f6121bdea32731b2aff6716266a6bd532607ec208f7f780008f0905cde7.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=132359&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 142326,
-     "indexed_at": "2026-12-06T22:41:21+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "운전자보험Ⅱ · 보험약관 · 2025-05-21",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4b40b65313d429699b4b434fc5b1a51a24bb8519cd64c97bcde480179e2fb2c8.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/20030_0_20250521_file1.pdf",
-     "text_chars": 18668,
-     "indexed_at": "2026-12-06T22:39:48+00:00"
     }
    ]
   },
@@ -1081,7 +1081,7 @@
    "short": "암",
    "products": 299,
    "versions": 498,
-   "documents": 85,
+   "documents": 88,
    "insurers": [
     {
      "insurer": "AIG손해보험",
@@ -1322,6 +1322,36 @@
    "doc_samples": [
     {
      "insurer": "라이나생명",
+     "title": "무배당 라이나초간편암보험(갱신형) · 상품요약서 · 2026-04-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/564f26392ec991e18c11c370e82678632d7fcbe1969eed860ba271ee52edd054.txt",
+     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=23873&seq=12",
+     "text_chars": 15042,
+     "indexed_at": "2026-12-06T23:45:53+00:00"
+    },
+    {
+     "insurer": "라이나생명",
+     "title": "무배당첫날부터암보험(갱신형) · 상품요약서 · 2026-04-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8392df47de393412f8865360f8ffced50eae17d8a8ce40b8804e34e52519ac7f.txt",
+     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=33400&seq=9",
+     "text_chars": 13490,
+     "indexed_at": "2026-12-06T23:45:04+00:00"
+    },
+    {
+     "insurer": "라이나생명",
+     "title": "(무)THE간편한첫날부터라이나암보험(갱신형) · 상품요약서 · 2026-09-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3aa16e8827e4429f2139459bdd6e586dc11a66b4ed8654fbb7497cafe8392eb0.txt",
+     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=36049&seq=9",
+     "text_chars": 15312,
+     "indexed_at": "2026-12-06T23:43:51+00:00"
+    },
+    {
+     "insurer": "라이나생명",
      "title": "ZERO 걱정없는 암보험 무배당/갱신형(2601) · 상품요약서 · 2026-01-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
@@ -1369,36 +1399,6 @@
      "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=40339&seq=22",
      "text_chars": 119455,
      "indexed_at": "2026-12-06T22:34:59+00:00"
-    },
-    {
-     "insurer": "DB생명",
-     "title": "(무)AI 라이프케어 암보험(2605)(3종:표준체) · 상품요약서 · 2026-08-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/279c9423e94edafee4a7e1c58b16c56753fe378902a51b76e0b2696537f7084e.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=45497&seq=3",
-     "text_chars": 11246,
-     "indexed_at": "2026-12-06T22:22:42+00:00"
-    },
-    {
-     "insurer": "교보생명",
-     "title": "교보간편암보험 [D2408](무배당,갱신형) · 상품요약서",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3dc240bde7108ebc85e2209d76c756f3efdaded58ad6ffee7a21f7c1f61fdebf.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=39815&seq=2",
-     "text_chars": 465,
-     "indexed_at": "2026-12-06T22:22:35+00:00"
-    },
-    {
-     "insurer": "교보생명",
-     "title": "교보간편암보험 [D2408](무배당,갱신형) · 상품요약서 · 2025-04-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b55f32e8f1dafa58338632151dea96370242d0af94a8665d5f1a17ff67e31710.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=39814&seq=4",
-     "text_chars": 115937,
-     "indexed_at": "2026-12-06T22:22:35+00:00"
     }
    ]
   },
@@ -2010,7 +2010,7 @@
    "short": "종신·정기",
    "products": 609,
    "versions": 633,
-   "documents": 182,
+   "documents": 183,
    "insurers": [
     {
      "insurer": "DB생명",
@@ -2238,6 +2238,16 @@
    ],
    "doc_samples": [
     {
+     "insurer": "흥국생명",
+     "title": "(무)흥국생명 해탈다비종신보험(해약환급금미지급형V2) · 상품요약서 · 2025-08-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/f9bacfde09afddc906a2f980a608267f1b1b455f863846de78494170e13586e1.txt",
+     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=42789&seq=3",
+     "text_chars": 11411,
+     "indexed_at": "2026-12-06T23:45:48+00:00"
+    },
+    {
      "insurer": "DB생명",
      "title": "(무)e로운 장해Plus정기보험(2601) · 상품요약서 · 2026-08-01",
      "kind": "product_summary",
@@ -2306,16 +2316,6 @@
      "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=39145&seq=8",
      "text_chars": 116008,
      "indexed_at": "2026-12-06T23:12:19+00:00"
-    },
-    {
-     "insurer": "삼성생명",
-     "title": "삼성 내리사랑정기보험(2501)(무배당,순수보장형) · 상품요약서 · 2025-01-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a7e8aa9c2b137ad54e4c3df7cb30ae17c1092410cf61040d850a4c02293ce563.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=40924&seq=4",
-     "text_chars": 15771,
-     "indexed_at": "2026-12-06T23:09:16+00:00"
     }
    ]
   },
@@ -2863,7 +2863,7 @@
    "short": "치아",
    "products": 85,
    "versions": 195,
-   "documents": 39,
+   "documents": 40,
    "insurers": [
     {
      "insurer": "삼성화재",
@@ -3063,6 +3063,16 @@
    ],
    "doc_samples": [
     {
+     "insurer": "삼성화재",
+     "title": "무배당 삼성화재 치아보험 덴탈파트너(2601.11)(자동갱신형) · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4b9ee1cc2f03fc70f8b4b301bd6f804cf2e461e38649420d75ef062957b48693.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB211110_0_20260701_file1.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-06T23:44:26+00:00"
+    },
+    {
      "insurer": "DB손해보험",
      "title": "무배당 프로미라이프 다이렉트 참좋은치아사랑보험2607(CM) · 보험약관 · 2026-07-01",
      "kind": "policy_terms",
@@ -3131,16 +3141,6 @@
      "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=477887&fileSeq=1&fileType=&fileGb=&viewType=",
      "text_chars": 108789,
      "indexed_at": "2026-12-06T23:10:21+00:00"
-    },
-    {
-     "insurer": "롯데손해보험",
-     "title": "(무) let:care 치아보험(2604) · 보험약관 · 2026-07-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/543e4c077730f3205dfcdc2ab1d46826acdcc36f8f224b473919bf978f4ebcf9.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/teeth_yak.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-06T23:03:32+00:00"
     }
    ]
   },
@@ -3150,7 +3150,7 @@
    "short": "치매·간병",
    "products": 124,
    "versions": 210,
-   "documents": 48,
+   "documents": 55,
    "insurers": [
     {
      "insurer": "삼성화재",
@@ -3374,6 +3374,76 @@
    ],
    "doc_samples": [
     {
+     "insurer": "KB손해보험",
+     "title": "힘이되는 상해보험(舊 힘이되는 간병보험)(신규계약 판매중지) · 보험약관 · 2025-09-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/0e02af750c543a39d158c640a3bbb019dc61cbee6fefd0ab4bdd2f6a34c2e10f.txt",
+     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20250901_15116_1.pdf",
+     "text_chars": 116515,
+     "indexed_at": "2026-12-06T23:46:35+00:00"
+    },
+    {
+     "insurer": "AIG손해보험",
+     "title": "무배당 AIG 더 든든한 간병보험(2종(일반심사형)) · 보험약관 · 2025-01-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/197c9dccf89a161fd8ae83d36655487b9e58e01664abdf238c9ae3df2051c5b1.txt",
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=336892&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 144028,
+     "indexed_at": "2026-12-06T23:46:20+00:00"
+    },
+    {
+     "insurer": "KB손해보험",
+     "title": "힘이되는 상해보험(舊 힘이되는 간병보험)(신규계약 판매중지) · 보험약관 · 2025-06-30",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/5341f8ab4bee2d0a2bbc725d26dc712bc3733e5323f4a25d9b2d4521c1a0f969.txt",
+     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20250630_15116_1.pdf",
+     "text_chars": 116518,
+     "indexed_at": "2026-12-06T23:45:45+00:00"
+    },
+    {
+     "insurer": "AIG손해보험",
+     "title": "무배당 AIG 더 든든한 간병보험(1종(간편심사형)) · 보험약관 · 2025-09-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/42c594d5e12d0436d61ae8d998ae0bf11ea5fc9d74e25b1b287fa6e20bcdf478.txt",
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=413506&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 145771,
+     "indexed_at": "2026-12-06T23:45:09+00:00"
+    },
+    {
+     "insurer": "KB손해보험",
+     "title": "힘이되는 상해보험(舊 힘이되는 간병보험)(신규계약 판매중지) · 보험약관 · 2025-04-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/e1349d2bd617e5b9c7470118fd7f638018c07ecf5efe46be182890c0fa59e036.txt",
+     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20250401_15116_1.pdf",
+     "text_chars": 114997,
+     "indexed_at": "2026-12-06T23:44:55+00:00"
+    },
+    {
+     "insurer": "KB손해보험",
+     "title": "힘이되는 상해보험(舊 힘이되는 간병보험)(신규계약 판매중지) · 보험약관 · 2025-01-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/e2e9cbed5b95707faa38c2e53c27739d415d35350333c81c3890b000184e2ab7.txt",
+     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20250101_15116_1.pdf",
+     "text_chars": 114654,
+     "indexed_at": "2026-12-06T23:43:51+00:00"
+    },
+    {
+     "insurer": "삼성화재",
+     "title": "간병인 및 간호간병통합서비스 사용일당 가입조건 변경 제도성 특별약관 · 보험약관 · 2026-08-18",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/56a7ed9d6ea42831ba0f08500eec9e815314e6b1701af4014892f8beddac8019.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/JD5583_0_20260818_file1.pdf",
+     "text_chars": 1166,
+     "indexed_at": "2026-12-06T23:43:14+00:00"
+    },
+    {
      "insurer": "AIG손해보험",
      "title": "무배당 AIG 더 든든한 간병보험(1종(간편심사형)) · 보험약관 · 2025-04-01",
      "kind": "policy_terms",
@@ -3382,76 +3452,6 @@
      "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=358408&fileSeq=1&fileType=&fileGb=&viewType=",
      "text_chars": 144300,
      "indexed_at": "2026-12-06T23:28:02+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 더 든든한 간병보험(1종(간편심사형)) · 보험약관 · 2025-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8cdca2477107b94d26e306aaebab726c1213ea15f3b3452d091c509d70c979cc.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=336887&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 144217,
-     "indexed_at": "2026-12-06T23:27:27+00:00"
-    },
-    {
-     "insurer": "롯데손해보험",
-     "title": "(무) let:care 치매간병보험(2605) · 보험약관 · 2026-05-18",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4e98d4be2e5ef64f2ff81e1002a2c79b66e34b58578baa02206e1dc9731b40a3.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/chigan_2605_yak.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-06T23:27:19+00:00"
-    },
-    {
-     "insurer": "롯데손해보험",
-     "title": "(무) 간병보험(2604) · 보험약관 · 2026-04-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/5505f702edfca0228145eb888ebe12ae53d6bc2460bb126ce977268db7261579.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/CM_ganbyeong_yakgwan.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-06T23:22:20+00:00"
-    },
-    {
-     "insurer": "롯데손해보험",
-     "title": "(무) 간병보험(2604) · 보험약관 · 2026-07-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/93637650620c431c87f79aba851df3cfa7b557ee8d37cd7321d39c44aa4506b2.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/CM_N_CARE_YAK.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-06T23:22:12+00:00"
-    },
-    {
-     "insurer": "DB손해보험",
-     "title": "무배당 프로미라이프 참좋은더보장간병보험2607(TM) · 보험약관 · 2026-07-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/e6fa0cc5ecd5f5af4ee436c957ae7b9f3011129477662f31afdfb3c665d48572.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31124%2803%29_20260701.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-06T23:22:08+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 더 든든한 간병보험2601(2종(일반심사형)) · 보험약관 · 2026-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/e06675016244b36614e10005b7f9e18df996680268547724a1a295d463116bd5.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=425529&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 146030,
-     "indexed_at": "2026-12-06T23:20:56+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 더 든든한 간병보험2601(1종(간편심사형)) · 보험약관 · 2026-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/73b6701f05d16cbfa6f4d5f90cb91d8d5cda8a4003ef9714ed3296e86b6c9cdc.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=425533&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 146443,
-     "indexed_at": "2026-12-06T23:20:38+00:00"
     }
    ]
   },
@@ -3461,7 +3461,7 @@
    "short": "연금·저축",
    "products": 627,
    "versions": 1065,
-   "documents": 97,
+   "documents": 102,
    "insurers": [
     {
      "insurer": "삼성화재",
@@ -3693,6 +3693,56 @@
    ],
    "doc_samples": [
     {
+     "insurer": "교보생명",
+     "title": "교보하이브리드연금보험 PLUS [B](무배당,적립형) · 상품요약서",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c9918adb3a46065f1ef5a4cf91fcc0b4760c8dbf76afd5cb1d2322ca4798d495.txt",
+     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=40121&seq=6",
+     "text_chars": 42256,
+     "indexed_at": "2026-12-06T23:46:09+00:00"
+    },
+    {
+     "insurer": "삼성생명",
+     "title": "삼성 파워즉시연금보험(2601)(무배당) [거치형, 상속연금형] · 상품요약서",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/138b78acf5d45024c2c87ad5f5979b202baf6ec0f73941a0470203396bf36d58.txt",
+     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=43992&seq=4",
+     "text_chars": 21323,
+     "indexed_at": "2026-12-06T23:45:58+00:00"
+    },
+    {
+     "insurer": "교보생명",
+     "title": "교보하이브리드연금보험 (무배당,거치형) · 상품요약서",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c5c8204421c123b201ee9448c5c7c263f5cc355e1c12f016797ebe91a76b57bc.txt",
+     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=35089&seq=42",
+     "text_chars": 35511,
+     "indexed_at": "2026-12-06T23:45:15+00:00"
+    },
+    {
+     "insurer": "삼성생명",
+     "title": "삼성 파워즉시연금보험(2601)(무배당) [즉시형, 상속연금형] · 상품요약서",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/22129f92ed883b633544e2ade1d9b9b1ce55c39179eaa61e1bdb520b9029561e.txt",
+     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=13924&seq=16",
+     "text_chars": 21376,
+     "indexed_at": "2026-12-06T23:45:09+00:00"
+    },
+    {
+     "insurer": "교보생명",
+     "title": "교보하이브리드연금보험 [B](무배당,거치형) · 상품요약서",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/6c1647a1fd74e07c7449b1adfe05e14ed6008d4bb14a9ee4265c2353ea01a4b7.txt",
+     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=35084&seq=42",
+     "text_chars": 35040,
+     "indexed_at": "2026-12-06T23:44:07+00:00"
+    },
+    {
      "insurer": "삼성생명",
      "title": "삼성 행복플러스 연금보험(2601)(보증형, 무배당) · 상품요약서",
      "kind": "product_summary",
@@ -3721,56 +3771,6 @@
      "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=45194&seq=1",
      "text_chars": 26770,
      "indexed_at": "2026-12-06T23:27:14+00:00"
-    },
-    {
-     "insurer": "신한라이프",
-     "title": "신한ONE더라이프연금보험(무배당) · 상품요약서",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/7dee605f03645365b107f0b6cb46543f8ef62df41f6c21efe20622be5c7aba46.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=40545&seq=6",
-     "text_chars": 16402,
-     "indexed_at": "2026-12-06T23:25:53+00:00"
-    },
-    {
-     "insurer": "신한라이프",
-     "title": "신한슈퍼SOL연금보험(무배당)(기본형) · 상품요약서",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/ee65c8554d0e20ab3868c4c289ca43d51e21c7bf4a9200fd04a06a94be9b9974.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=37771&seq=6",
-     "text_chars": 23705,
-     "indexed_at": "2026-12-06T23:25:16+00:00"
-    },
-    {
-     "insurer": "신한라이프",
-     "title": "SOL메이트하이브리드연금보험(무배당)(기본형) · 상품요약서",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/cf43628301740b0559d261ecd942484a16839aaf4645f00c51fe41c1aae2a70e.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=44910&seq=11",
-     "text_chars": 17975,
-     "indexed_at": "2026-12-06T23:22:29+00:00"
-    },
-    {
-     "insurer": "푸본현대생명",
-     "title": "MAX 저축보험 무배당(법인)(2404) · 상품요약서",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/efbb7a025daec656defc7e15dd915efb96101aea2fcb21328ffa806c24aa7b58.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=13803&seq=11",
-     "text_chars": 12729,
-     "indexed_at": "2026-12-06T23:21:23+00:00"
-    },
-    {
-     "insurer": "메트라이프생명",
-     "title": "무배당 오로지 연금을 위한 달러연금보험(보증비용부과형)_보증형 · 상품요약서",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2d51dcde6200a2a27011623a465d0b11f40a61470084ab87d8923f97578db23f.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=45281&seq=2",
-     "text_chars": 19436,
-     "indexed_at": "2026-12-06T23:21:19+00:00"
     }
    ]
   },
@@ -4043,7 +4043,7 @@
    "short": "펫 ",
    "products": 75,
    "versions": 297,
-   "documents": 30,
+   "documents": 37,
    "insurers": [
     {
      "insurer": "삼성화재",
@@ -4207,6 +4207,76 @@
    ],
    "doc_samples": [
     {
+     "insurer": "삼성화재",
+     "title": "무배당 삼성화재 펫보험 위풍댕댕(2601.9) · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/78fa7f40da997078cc2bc3c725142a9f4de00db5bf2c484ca5c128c39c00ff1d.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB316090_0_20260701_file1.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-06T23:46:42+00:00"
+    },
+    {
+     "insurer": "롯데손해보험",
+     "title": "let:safe 펫보험 · 보험약관 · 2025-01-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/f6e18cf97821a9a33ef1f4baf0c7f655beec1b4a99554f00ccdc96438f7b6b48.txt",
+     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/12_20250101_yak.pdf",
+     "text_chars": 67860,
+     "indexed_at": "2026-12-06T23:46:31+00:00"
+    },
+    {
+     "insurer": "삼성화재",
+     "title": "무배당 삼성화재 펫보험 의기냥냥(2601.2) · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/43352a7213428799fd71c70af6f50fac8e2c81d92dc1afef506ef589a4054d3c.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB432020_0_20260701_file1.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-06T23:46:01+00:00"
+    },
+    {
+     "insurer": "삼성화재",
+     "title": "무배당 삼성화재 다이렉트 착한펫보험(강아지)(2601.6) · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8a4c42d274d98187ee1c9be28967111ada276f8b59effdc710fd6a98341c9d91.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB320090_0_20260701_file1.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-06T23:45:06+00:00"
+    },
+    {
+     "insurer": "DB손해보험",
+     "title": "무배당 프로미라이프 다이렉트 펫블리 반려묘보험2610(CM)(재가입용) · 보험약관 · 2026-10-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/7de2519c5338744dfbd1b387aad1e14f7a3b1d435f1ed8943d341f90743ea7a4.txt",
+     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31220%2801%29_20261001.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-06T23:45:00+00:00"
+    },
+    {
+     "insurer": "DB손해보험",
+     "title": "무배당 프로미라이프 다이렉트 펫블리 반려묘보험2610(CM) · 보험약관 · 2026-10-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/603662a2abec297f5dcbdc6733e3ddd07e1eac844547bf7f62f7bdc3a4d1b989.txt",
+     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31121%2809%29_20261001.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-06T23:44:26+00:00"
+    },
+    {
+     "insurer": "DB손해보험",
+     "title": "무배당 프로미라이프 다이렉트 펫블리 반려묘보험2607(CM) · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3b68dfc93a5515121cd36f78b303520e4542dde925a0f2130cfd26e3bc50f96b.txt",
+     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31121%2808%29_20260701.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-06T23:43:29+00:00"
+    },
+    {
      "insurer": "DB손해보험",
      "title": "무배당 프로미라이프 다이렉트 펫블리 반려견보험2610(PM) · 보험약관 · 2026-10-01",
      "kind": "policy_terms",
@@ -4215,76 +4285,6 @@
      "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31120%2810%29_20261001.pdf",
      "text_chars": 150000,
      "indexed_at": "2026-12-06T23:28:18+00:00"
-    },
-    {
-     "insurer": "DB손해보험",
-     "title": "무배당 프로미라이프 다이렉트 펫블리 반려견 의료비보험2610(CM)(재가입용) · 보험약관 · 2026-10-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/0a0e918bf433839a72f694f6f9e3f9d869e6c7c5e667a9152a517a6f0a6ab83d.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31216%2801%29_20261001.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-06T23:25:07+00:00"
-    },
-    {
-     "insurer": "DB손해보험",
-     "title": "무배당 프로미라이프 더간단 펫블리 반려견보험2610 · 보험약관 · 2026-10-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3f19bc964f740924626eaf791e115db0368a852d1808d002ec80dfce6e401bae.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31094%2813%29_20261001.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-06T23:17:32+00:00"
-    },
-    {
-     "insurer": "DB손해보험",
-     "title": "무배당 프로미라이프 더간단 펫블리 반려묘보험2610 · 보험약관 · 2026-10-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/6fff82eda7b7b04c94a8b61f8a9ca8294f544812d48a39513d5daf788884cd5c.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31097%2813%29_20261001.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-06T23:16:09+00:00"
-    },
-    {
-     "insurer": "DB손해보험",
-     "title": "무배당 프로미라이프 펫블리 반려묘보험2610(재가입용) · 보험약관 · 2026-10-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/397f5c486026665f340992841f645444bca4ac72bb331024db6e19373247ed15.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31218%2801%29_20261001.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-06T23:12:39+00:00"
-    },
-    {
-     "insurer": "DB손해보험",
-     "title": "무배당 프로미라이프 펫블리 반려견보험2610 · 보험약관 · 2026-10-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/264176696ad0b46aa0b0d91920e088ddf87d5c5b37f955784ccb7f5b8dc3c3c2.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31049%2818%29_20261001.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-06T23:12:38+00:00"
-    },
-    {
-     "insurer": "DB손해보험",
-     "title": "무배당 프로미라이프 펫블리 반려묘보험2610 · 보험약관 · 2026-10-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a668bb4bdeaf8f5ea9ab4ca2fbe1fa16813b4fd5a8d7e909126fb645299eb431.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31065%2815%29_20261001.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-06T23:11:00+00:00"
-    },
-    {
-     "insurer": "DB손해보험",
-     "title": "무배당 프로미라이프 펫블리 반려견 의료비보험2610(재가입용) · 보험약관 · 2026-10-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/ce34187232e11f4da9171fe1f107769f118520c7be7f97d20070db03e8879b32.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31214%2801%29_20261001.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-06T23:08:36+00:00"
     }
    ]
   },
@@ -4294,7 +4294,7 @@
    "short": "화재·재물",
    "products": 2087,
    "versions": 5568,
-   "documents": 65,
+   "documents": 69,
    "insurers": [
     {
      "insurer": "삼성화재",
@@ -4463,6 +4463,46 @@
    "doc_samples": [
     {
      "insurer": "삼성화재",
+     "title": "무배당 삼성화재 펫보험 위풍댕댕(2601.9) · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/78fa7f40da997078cc2bc3c725142a9f4de00db5bf2c484ca5c128c39c00ff1d.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB316090_0_20260701_file1.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-06T23:46:42+00:00"
+    },
+    {
+     "insurer": "삼성화재",
+     "title": "무배당 삼성화재 펫보험 의기냥냥(2601.2) · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/43352a7213428799fd71c70af6f50fac8e2c81d92dc1afef506ef589a4054d3c.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB432020_0_20260701_file1.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-06T23:46:01+00:00"
+    },
+    {
+     "insurer": "삼성화재",
+     "title": "무배당 삼성화재 다이렉트 착한펫보험(강아지)(2601.6) · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8a4c42d274d98187ee1c9be28967111ada276f8b59effdc710fd6a98341c9d91.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB320090_0_20260701_file1.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-06T23:45:06+00:00"
+    },
+    {
+     "insurer": "삼성화재",
+     "title": "무배당 삼성화재 치아보험 덴탈파트너(2601.11)(자동갱신형) · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4b9ee1cc2f03fc70f8b4b301bd6f804cf2e461e38649420d75ef062957b48693.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB211110_0_20260701_file1.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-06T23:44:26+00:00"
+    },
+    {
+     "insurer": "삼성화재",
      "title": "무배당 삼성화재 건강보험 THE FIT 내돈내삼1640(2610.1)(납입면제형) · 보험약관 · 2026-10-12",
      "kind": "policy_terms",
      "kind_label": "약관",
@@ -4500,46 +4540,6 @@
      "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/mul_yak.pdf",
      "text_chars": 150000,
      "indexed_at": "2026-12-06T23:26:48+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "KB간편가입아파트화재보험(실손형) · 보험약관 · 2025-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/424ce440fd7315fef74184851bb3661364fcd1370c84671acc652aacec01ff7b.txt",
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20250101_10108_1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-06T23:26:46+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성화재 건강보험 THE FIT 내돈내삼1640(2610.1)(납입면제,해약환급금 미지급형Ⅱ) · 보험약관 · 2026-10-12",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/05e083d20e11ecfdfb7f91ffa949f08cdb03d4c6de7012bea993ad72d020015c.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB394080_0_20261012_file1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-06T23:26:29+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성화재 다이렉트 AI맞춤보장보험(2601.5)(자동갱신형) · 보험약관 · 2026-10-14",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/f07f62031004123becb41e32050926c6c8aa1570c5ff392034bb8b8202039d14.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB217160_0_20261014_file1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-06T23:26:08+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "KB주택화재보험(II) · 보험약관 · 2025-09-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/685081aa8a06ee2bb578a8dae0a88a69b1a51df901bc02c5dcc6de2a645bd1b9.txt",
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20250901_10106_1.pdf",
-     "text_chars": 143865,
-     "indexed_at": "2026-12-06T23:25:04+00:00"
     }
    ]
   }

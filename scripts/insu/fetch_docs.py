@@ -283,6 +283,8 @@ def fetch_one(s: requests.Session, cand: dict) -> dict:
         blob = bytes(buf)
         name = filename_from_headers(r, url)
         content_type = r.headers.get("content-type", "")
+        etag = r.headers.get("etag")
+        last_modified = r.headers.get("last-modified")
     except requests.exceptions.SSLError:
         # 일부 보험사(AIG 등)는 파이썬 TLS 핸드셰이크를 끊는다 — curl로 대신 받는다
         blob, name, content_type = curl_download(url)
@@ -320,6 +322,37 @@ def save_state(checkpoint: dict, docs: list[dict]) -> None:
                         encoding="utf-8")
 
 
+def recheck_changed(s: requests.Session, checkpoint: dict, limit: int) -> int:
+    """이미 받은 문서 중 원본이 바뀐 것(ETag/Last-Modified 변경)을 찾아 재수집 대상으로 되돌린다.
+
+    URL 이 같아도 개정 약관으로 파일이 갱신되는 경우를 잡기 위한 것이다(증분 수집의 '갱신·변경').
+    변경이 확인된 URL 은 체크포인트에서 지워 다음 수집에서 다시 받는다. 가짜 판정은 하지 않는다.
+    """
+    if limit <= 0:
+        return 0
+    rows = [(u, v) for u, v in checkpoint.items()
+            if v.get("status") == "ok" and (v.get("etag") or v.get("last_modified"))]
+    rows.sort(key=lambda kv: kv[1].get("at") or "")
+    changed = checked = 0
+    for url, meta in rows[:limit]:
+        headers = {}
+        if meta.get("etag"):
+            headers["If-None-Match"] = meta["etag"]
+        if meta.get("last_modified"):
+            headers["If-Modified-Since"] = meta["last_modified"]
+        try:
+            r = s.head(url, timeout=30, allow_redirects=True, headers=headers)
+        except Exception:  # noqa: BLE001
+            continue
+        checked += 1
+        if r.status_code == 200:
+            changed += 1
+            checkpoint.pop(url, None)
+        time.sleep(0.1)
+    log(f"[recheck] 확인 {checked}건 · 변경 {changed}건(다음 수집에서 재다운로드)")
+    return changed
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--budget", type=int, default=int(os.environ.get("INSU_DOC_BUDGET", "600")))
@@ -327,6 +360,8 @@ def main() -> int:
     ap.add_argument("--insurer", default=None)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--kinds", default=os.environ.get("INSU_KINDS", ""), help="쉼표 구분 문서종류만 수집")
+    ap.add_argument("--recheck", type=int, default=0,
+                    help="이미 받은 문서 중 N건을 HEAD 로 재확인해 바뀐 것만 재수집(기본 0)")
     ap.add_argument("--backfill", action="store_true",
                     help="초기 대량 모드: 종류별 할당량 4배·보험사당 상한 4배로 최대한 끌어모은다")
     args = ap.parse_args()
@@ -349,6 +384,8 @@ def main() -> int:
     chosen = pick(candidates, args.budget, cap, scale)
     s = requests.Session()
     s.headers.update({"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"})
+    if args.recheck:
+        recheck_changed(s, checkpoint, args.recheck)
     docs = list(prev_new.get("documents") or [])
     ok = 0
     t0 = time.time()
@@ -360,6 +397,7 @@ def main() -> int:
                 checkpoint[res["url"]] = {
                     "sha256": res.get("sha256"), "status": res["status"],
                     "bytes": res.get("bytes"), "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                    "etag": res.get("etag"), "last_modified": res.get("last_modified"),
                     "error": res.get("error") or res.get("http"),
                 }
                 if res["status"] == "ok" and res.get("sha256"):

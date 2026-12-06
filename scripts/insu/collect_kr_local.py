@@ -485,7 +485,7 @@ def refresh_products_index(dry_run: bool) -> None:
 # ---------------------------------------------------------------- 파이프라인 연결
 def run_pipeline(args) -> int:
     steps = [
-        ["fetch_docs.py", "--backfill" if args.backfill else "--incremental"],
+        ["fetch_docs.py", "--backfill", "--recheck", "40"] if args.backfill else ["fetch_docs.py", "--recheck", "40"],
         ["build_index.py"],
         ["build_type_coverage.py"],
         ["sync_archive.py"],

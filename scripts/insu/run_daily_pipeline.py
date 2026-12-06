@@ -87,6 +87,8 @@ def main() -> int:
     ap.add_argument("--skip-archive", action="store_true")
     ap.add_argument("--backfill", action="store_true",
                     help="초기 대량 수집 1회: 할당량 4배·보험사 상한 4배로 미수집 문서를 최대한 받는다")
+    ap.add_argument("--recheck", type=int, default=40,
+                    help="이미 받은 문서 N건을 HEAD 로 재확인해 바뀐 것만 재수집(0이면 끔)")
     ap.add_argument("--publish", action="store_true", help="data/ 변경을 main 에 커밋·푸시(Pages 배포)")
     args = ap.parse_args()
 
@@ -94,7 +96,8 @@ def main() -> int:
     steps = []
     if not args.skip_harvest:
         steps.append(step("카탈로그 수집", [sys.executable, "-u", "scripts/insu/harvest.py"], timeout=1800))
-    fetch_cmd = [sys.executable, "-u", "scripts/insu/fetch_docs.py", "--budget", str(args.budget)]
+    fetch_cmd = [sys.executable, "-u", "scripts/insu/fetch_docs.py", "--budget", str(args.budget),
+                 "--recheck", str(args.recheck)]
     if args.backfill:
         fetch_cmd.append("--backfill")
     steps.append(step("원본 수집·텍스트 추출", fetch_cmd, timeout=2400))
