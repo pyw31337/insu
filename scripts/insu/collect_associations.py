@@ -114,7 +114,10 @@ def clean(s: str) -> str:
     s = re.sub(r"<[^>]+>", " ", s or "")
     s = s.replace("&lsquo;", "‘").replace("&rsquo;", "’").replace("&amp;", "&")
     s = s.replace("&quot;", '"').replace("&#39;", "'").replace("&middot;", "·")
+    s = s.replace("&#40;", "(").replace("&#41;", ")").replace("&#37;", "%")
     s = re.sub(r"&[a-zA-Z]+;", " ", s)
+    s = re.sub(r"\s+N\s*-->\s*$", "", s)
+    s = re.sub(r"\s*-->\s*$", "", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -303,10 +306,10 @@ def main() -> int:
     for board, menu, label, category, pages in FSS_BOARDS:
         try:
             rows = fss_rows(s, board, menu)
-            if board == "B0000188":  # 감독원 보도자료는 보험 관련 제목만 남긴다
+            if board in ("B0000188", "B0000390"):  # 보도자료·분쟁조정결정례는 보험 관련 제목만
                 before = len(rows)
                 rows = [r for r in rows if any(k in r["title"] for k in INSURANCE_HINTS)]
-                log(f"  [필터] 보도자료 {before}→{len(rows)}건 (보험 관련)")
+                log(f"  [필터] {label} {before}→{len(rows)}건 (보험 관련)")
             add("금융감독원", "fss", label, category, rows, f"{FSS}/fss/bbs/{board}/list.do?menuNo={menu}")
         except Exception as e:  # noqa: BLE001
             add("금융감독원", "fss", label, category, [], f"{FSS}/fss/bbs/{board}/list.do?menuNo={menu}", False, str(e)[:120])

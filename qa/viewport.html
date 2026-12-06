@@ -18,9 +18,10 @@
 const q = new URLSearchParams(location.search);
 const w = Number(q.get('w') || 768);
 const h = Number(q.get('h') || 900);
+const to = q.get('to');
 const f = document.getElementById('f');
 f.width = w; f.height = h; f.src = '../index.html';
-document.getElementById('lbl').textContent = 'width ' + w + ' / height ' + h;
+document.getElementById('lbl').textContent = 'width ' + w + ' / height ' + h + (to ? ' / #' + to : '');
 let tries = 0;
 const timer = setInterval(() => {
   tries++;
@@ -37,6 +38,7 @@ const timer = setInterval(() => {
     const m = `ready=${ready} overflow=${over}px cards=${cards} live=${live} docs=${docs}`;
     document.getElementById('msg').textContent = m + (wide.length ? ' wide=' + wide.join(' | ') : '');
     document.title = `${w}:${over}px:${ready ? 'R' : '-'}:${cards}`;
+    if (ready && to && !window.__jumped) { window.__jumped = 1; setTimeout(() => { try { f.contentWindow.location.hash = '#' + to; } catch(e) {} }, 400); }
     if (ready || tries > 60) clearInterval(timer);
   } catch (e) {
     document.getElementById('msg').textContent = 'err ' + e;
