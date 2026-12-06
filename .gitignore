@@ -1,0 +1,5 @@
+# 로컬 QA 산출물(스크린샷·임시 서버)
+work/
+# Python
+__pycache__/
+*.pyc

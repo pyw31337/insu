@@ -1,26 +1,37 @@
 {
   "schema": "letsinsu.integrated_analytics.v1",
-  "generated_at": "2026-12-06T08:46:32.527159+09:00",
+  "generated_at": "2026-12-06T09:41:05.959357+09:00",
   "totals": {
     "insurers_catalog": 32,
-    "official_policy_docs": 0,
-    "fss_advisories": 319,
-    "linked_precedents": 29,
+    "official_policy_docs": 273,
+    "fss_advisories": 286,
+    "linked_precedents": 28,
     "linked_bills": 40,
     "curated_claim_terms": 16
   },
   "insurer_sectors": {
     "기타": 32
   },
-  "top_documented_insurers": {},
+  "top_documented_insurers": {
+    "DB손해보험": 46,
+    "흥국화재": 45,
+    "한화생명": 43,
+    "기타": 43,
+    "신한라이프": 29,
+    "NH손해보험": 23,
+    "현대해상": 14,
+    "MG손해보험": 8,
+    "하나손해보험": 6,
+    "카디프생명": 2
+  },
   "coverage_analytics": [
     {
       "theme_id": "indemnity_medical",
       "label": "실손의료비(1~4세대)",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 0,
-        "fss_advisories": 106,
+        "official_policy_docs": 168,
+        "fss_advisories": 95,
         "court_precedents": 0,
         "assembly_bills": 0,
         "curated_claim_guides": 6
@@ -37,9 +48,9 @@
           "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=249919&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=1"
         },
         {
-          "title": "국민건강보험공단-금융감독원, 비급여 적정 관리 등을 위한 업무협약(MOU) 체결",
+          "title": "의료계,플랫폼 협력으로 “실손24” 연계율 제고 나선다.",
           "date": null,
-          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218951&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=4"
+          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=232597&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=1"
         }
       ],
       "sample_precedents": []
@@ -49,7 +60,7 @@
       "label": "3대진단비(암·뇌·심장)",
       "risk_level": "보통(상시점검)",
       "counts": {
-        "official_policy_docs": 0,
+        "official_policy_docs": 51,
         "fss_advisories": 2,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -82,6 +93,11 @@
       },
       "sample_fss_alerts": [
         {
+          "title": "금융분쟁조정위원회, 채권형 랩 상품 운용시 선관주의, 충실의무를 위반한 증권사의 손해배상책임 인정",
+          "date": null,
+          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218954&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=1"
+        },
+        {
           "title": "금융소비자 보호 및 실손보험금 누수 방지를 위해 체외충격파 치료 분쟁조정기준을 마련하였습니다.",
           "date": null,
           "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218809&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=1"
@@ -90,11 +106,6 @@
           "title": "AI 시대 진화하는 보험사기, 범정부 공조로 국민들의 보험금 누수 막아낸다.",
           "date": null,
           "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218180&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=5"
-        },
-        {
-          "title": "주요 분쟁사례로 알아보는 소비자 유의사항- 겨울철 자주 발생하는 보험 분쟁 (누수, 화재 등) 관련 -",
-          "date": null,
-          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=208169&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=10"
         }
       ],
       "sample_precedents": []
@@ -104,8 +115,8 @@
       "label": "자동차·운전자",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 0,
-        "fss_advisories": 17,
+        "official_policy_docs": 68,
+        "fss_advisories": 16,
         "court_precedents": 0,
         "assembly_bills": 0,
         "curated_claim_guides": 1
@@ -134,7 +145,7 @@
       "label": "치매·간병·고령",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 0,
+        "official_policy_docs": 93,
         "fss_advisories": 5,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -164,13 +175,18 @@
       "label": "생명·재해·후유장해",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 0,
-        "fss_advisories": 12,
+        "official_policy_docs": 8,
+        "fss_advisories": 11,
         "court_precedents": 0,
         "assembly_bills": 0,
         "curated_claim_guides": 2
       },
       "sample_fss_alerts": [
+        {
+          "title": "금융분쟁조정위원회, 일반교통사고로 자동차손해배상보장법에서정한 상해(1~3등급)를 입힌 경우 형사합의금 지급 결정",
+          "date": null,
+          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217793&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=1"
+        },
         {
           "title": "정부, 전국 요양시설 종신보험 가입실태 전수조사 실시 및 관리 강화",
           "date": null,
@@ -180,11 +196,6 @@
           "title": "최근 민원사례로 알아보는 종신보험 가입시 유의사항",
           "date": null,
           "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217278&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=7"
-        },
-        {
-          "title": "'26.1.2일 전 생보사에서 사망보험금 유동화 상품 출시",
-          "date": null,
-          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=208321&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=10"
         }
       ],
       "sample_precedents": []

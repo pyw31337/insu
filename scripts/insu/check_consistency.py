@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""렛츠인슈 v2 정합성 검사(배포 전 게이트).
+
+- 32개 보험사 카탈로그 / 로고 매니페스트 / 공시문서 색인 / 금감원·판례 연결의 **실측 건수** 확인
+- 로고 파일이 실제 이미지인지(PIL 디코딩) 확인
+- index.html 이 참조하는 자산·데이터 파일이 저장소에 있는지 확인
+하나라도 어긋나면 종료코드 1.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "data"
+errors: list[str] = []
+warn: list[str] = []
+
+
+def load(name: str):
+    p = DATA / name
+    if not p.exists():
+        errors.append(f"missing data file: {name}")
+        return {}
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"invalid json {name}: {e}")
+        return {}
+
+
+catalog = load("provider_catalog.json")
+providers = catalog.get("providers") or []
+if len(providers) != 32:
+    errors.append(f"provider_catalog: expected 32 providers, got {len(providers)}")
+ids = {p["id"] for p in providers}
+
+logos = load("insurer_logos.json")
+lrows = logos.get("insurers") or []
+if len(lrows) != len(providers):
+    errors.append(f"insurer_logos: expected {len(providers)} rows, got {len(lrows)}")
+collected = 0
+for r in lrows:
+    if r.get("file"):
+        f = ROOT / r["file"]
+        if not f.exists():
+            errors.append(f"logo missing on disk: {r['file']}")
+            continue
+        try:
+            with Image.open(f) as im:
+                im.verify()
+            collected += 1
+        except Exception:  # noqa: BLE001
+            if f.suffix == ".svg":
+                txt = f.read_text(encoding="utf-8", errors="ignore")
+                if "<svg" in txt.lower():
+                    collected += 1
+                else:
+                    errors.append(f"invalid svg: {r['file']}")
+            else:
+                errors.append(f"invalid image: {r['file']}")
+    else:
+        if not r.get("fallback_reason"):
+            warn.append(f"no logo & no reason: {r['id']} {r.get('insurer')}")
+if logos.get("collected") != collected:
+    errors.append(f"manifest collected={logos.get('collected')} but valid files={collected}")
+
+docs = load("insu_document_index.json")
+documents = docs.get("documents") or []
+if len(documents) < 200:
+    errors.append(f"document index too small: {len(documents)} (0건 회귀 의심)")
+for d in documents[:1000]:
+    if not d.get("sha256") or not d.get("text_chars"):
+        errors.append("document row missing sha256/text_chars")
+        break
+
+intel = load("insu_live_intel.json")
+counts = intel.get("counts") or {}
+notices = intel.get("fss_notices") or []
+if counts.get("fss_live_notices") and len(notices) != counts["fss_live_notices"]:
+    errors.append(f"fss count mismatch: counts={counts.get('fss_live_notices')} list={len(notices)}")
+law = intel.get("law_crosslinks") or {}
+if not law.get("precedents"):
+    errors.append("no law precedents linked")
+
+matrix = load("claim_examination_matrix.json")
+scen = matrix.get("claim_scenarios") or []
+if len(scen) != 16:
+    warn.append(f"claim scenarios: {len(scen)} (expected 16)")
+
+html = (ROOT / "index.html").read_text(encoding="utf-8")
+for ref in set(re.findall(r'(?:href|src)="(?!https?:|#|mailto:)([^"]+)"', html)):
+    if ref.startswith("data:") or ref == "" or "${" in ref:
+        continue
+    if not (ROOT / ref).exists():
+        errors.append(f"index.html references missing file: {ref}")
+
+print(json.dumps({
+    "providers": len(providers),
+    "logos_collected": collected,
+    "logos_fallback": len(lrows) - collected,
+    "documents": len(documents),
+    "fss_notices": len(notices),
+    "precedents": len(law.get("precedents") or []),
+    "bills": len(law.get("bills") or []),
+    "claim_scenarios": len(scen),
+    "errors": errors,
+    "warnings": warn,
+}, ensure_ascii=False, indent=1))
+sys.exit(1 if errors else 0)

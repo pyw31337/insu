@@ -90,10 +90,34 @@ def sync_provider_docs() -> tuple[list[dict], list[dict]]:
     providers: list[dict] = []
     docs: list[dict] = []
 
-    for _name, _dest in (("provider_catalog.json", "provider_catalog.json"), ("document_index.json", "insu_document_index.json")):
-        _remote = _news_insu_json(_name)
-        if _remote:
-            (DATA / _dest).write_text(json.dumps(_remote, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    def _doc_count(payload) -> int:
+        if not isinstance(payload, dict):
+            return 0
+        return len(payload.get("documents") or []) or int(payload.get("count") or 0)
+
+    # 보험사 카탈로그는 원장 그대로 동기화
+    _remote_catalog = _news_insu_json("provider_catalog.json")
+    if _remote_catalog:
+        (DATA / "provider_catalog.json").write_text(
+            json.dumps(_remote_catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+
+    # 문서 색인은 **0건으로 덮어쓰지 않는다**(2026-12 색인 소실 사고의 원인).
+    # 로컬 색인이 있으면 그대로 유지하고, 비어 있을 때만 원격 색인을 받는다.
+    _index_path = DATA / "insu_document_index.json"
+    _local_index = None
+    if _index_path.exists():
+        try:
+            _local_index = json.loads(_index_path.read_text(encoding="utf-8"))
+        except Exception:
+            _local_index = None
+    _remote_index = _news_insu_json("document_index.json")
+    if _doc_count(_local_index) > 0:
+        print(f"[keep] 문서 색인 {_doc_count(_local_index)}건 유지 (원격 {_doc_count(_remote_index)}건)")
+    elif _doc_count(_remote_index) > 0:
+        _index_path.write_text(json.dumps(_remote_index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    else:
+        print("[warn] 문서 색인이 비어 있고 원격에도 문서가 없습니다 — rebuild_document_index.py 로 복구하세요")
     prov_file = nb_insu / "provider_catalog.json"
     if not prov_file.exists():
         prov_file = DATA / "provider_catalog.json"
@@ -106,24 +130,22 @@ def sync_provider_docs() -> tuple[list[dict], list[dict]]:
         )
 
     doc_file = nb_insu / "document_index.json"
-    if not doc_file.exists():
+    from_nb = doc_file.exists() and _doc_count(json.loads(doc_file.read_text(encoding="utf-8"))) > 0
+    if not from_nb:
         doc_file = DATA / "insu_document_index.json"
     if doc_file.exists():
         ddata = json.loads(doc_file.read_text(encoding="utf-8"))
         raw_docs = ddata.get("documents") or []
-        for row in raw_docs:
-            docs.append({
-                "sha256": row.get("sha256"),
-                "format": row.get("format"),
-                "text_chars": row.get("text_chars", 0),
-                "document_kinds": row.get("document_kinds") or [],
-                "date_candidates": (row.get("date_candidates") or [])[:5],
-                "indexed_at": row.get("indexed_at"),
-            })
-        (DATA / "insu_document_index.json").write_text(
-            json.dumps({"updated_at": datetime.now(KST).isoformat(), "count": len(docs), "documents": docs}, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
+        docs = raw_docs  # 필드(제목·보험사·원문 URL)를 그대로 보존한다
+        if from_nb and raw_docs:
+            # 원격(아카이브) 색인만 이 서비스 색인으로 옮긴다. 로컬 색인은 덮어쓰지 않는다.
+            (DATA / "insu_document_index.json").write_text(
+                json.dumps(
+                    {"updated_at": datetime.now(KST).isoformat(), "count": len(raw_docs), "documents": raw_docs},
+                    ensure_ascii=False, indent=2,
+                ) + "\n",
+                encoding="utf-8",
+            )
     return providers, docs
 
 

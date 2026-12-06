@@ -1,0 +1,1744 @@
+{
+  "schema": "letsinsu.insurer_logos.v1",
+  "updated_at": "2026-12-06T00:21:59.258025+00:00",
+  "total_insurers": 32,
+  "collected": 27,
+  "missing": [
+    "insurer-014",
+    "insurer-018",
+    "insurer-020",
+    "insurer-024",
+    "insurer-027"
+  ],
+  "policy": "공식 홈페이지 og:image·apple-touch-icon·rel=icon·favicon.ico 우선, 미확보 시에만 위키미디어 커먼즈. 핫링크 없음(로컬 번들).",
+  "insurers": [
+    {
+      "id": "insurer-001",
+      "insurer": "삼성화재",
+      "homepage": "https://www.samsungfire.com/vh/page/VH.REIF0011.do",
+      "collected_at": "2026-12-06T00:02:54.208190+00:00",
+      "source": "http://www.samsungfire.com/images/samsungfire_brand.png",
+      "source_kind": "og:image",
+      "file": "assets/logos/insurer-001.png",
+      "format": "png",
+      "width": 390,
+      "height": 114,
+      "bytes": 5698,
+      "sha256": "149993b123f3f25dbbf8549f2937dd1a8ad61ea058cbdfa66ff83c8f65950bef",
+      "candidates": [
+        {
+          "url": "http://www.samsungfire.com/images/samsungfire_brand.png",
+          "kind": "og:image",
+          "declared_px": 0,
+          "format": "png",
+          "width": 1200,
+          "height": 630,
+          "bytes": 21751,
+          "score": 70
+        },
+        {
+          "url": "https://www.samsungfire.com/favicon.ico",
+          "kind": "favicon.ico",
+          "declared_px": 0,
+          "format": "bmp",
+          "width": 1,
+          "height": 1,
+          "bytes": 60,
+          "score": -214.0
+        }
+      ],
+      "fallback_reason": null,
+      "brand_color": "#1428A0"
+    },
+    {
+      "id": "insurer-002",
+      "insurer": "현대해상",
+      "homepage": "https://www.hi.co.kr/serviceAction.do?menuId=100932",
+      "collected_at": "2026-12-06T00:01:09.768664+00:00",
+      "source": "https://www.hi.co.kr/images/common/mobile_Hyundai_BI.jpg",
+      "source_kind": "og:image",
+      "file": "assets/logos/insurer-002.png",
+      "format": "png",
+      "width": 96,
+      "height": 96,
+      "bytes": 5174,
+      "sha256": "aa586f716399e5a5a5db2b5166350fc67eeaa2aa33ba1b5776f5c51bb769ff61",
+      "candidates": [
+        {
+          "url": "https://www.hi.co.kr/favicon.ico",
+          "kind": "favicon.ico",
+          "declared_px": 0,
+          "format": "png",
+          "width": 27,
+          "height": 28,
+          "bytes": 536,
+          "score": -218.9
+        },
+        {
+          "url": "https://www.hi.co.kr/assets/images/favicon.ico",
+          "kind": "icon",
+          "declared_px": 0,
+          "format": "png",
+          "width": 16,
+          "height": 16,
+          "bytes": 208,
+          "score": -193.4
+        },
+        {
+          "url": "https://www.hi.co.kr/assets/images/favicon/apple-icon-57x57.png",
+          "kind": "apple-touch-icon",
+          "declared_px": 57,
+          "format": "png",
+          "width": 57,
+          "height": 57,
+          "bytes": 344,
+          "score": 18.3
+        },
+        {
+          "url": "https://www.hi.co.kr/assets/images/favicon/apple-icon-60x60.png",
+          "kind": "apple-touch-icon",
+          "declared_px": 60,
+          "format": "png",
+          "width": 60,
+          "height": 60,
+          "bytes": 387,
+          "score": 18.4
+        },
+        {
+          "url": "https://www.hi.co.kr/assets/images/favicon/apple-icon-72x72.png",
+          "kind": "apple-touch-icon",
+          "declared_px": 72,
+          "format": "png",
+          "width": 72,
+          "height": 72,
+          "bytes": 462,
+          "score": 18.9
+        },
+        {
+          "url": "https://www.hi.co.kr/assets/images/favicon/apple-icon-76x76.png",
+          "kind": "apple-touch-icon",
+          "declared_px": 76,
+          "format": "png",
+          "width": 76,
+          "height": 76,
+          "bytes": 490,
+          "score": 19.0
+        },
+        {
+          "url": "https://www.hi.co.kr/assets/images/favicon/apple-icon-114x114.png",
+          "kind": "apple-touch-icon",
+          "declared_px": 114,
+          "format": "png",
+          "width": 114,
+          "height": 114,
+          "bytes": 656,
+          "score": 23.6
+        },
+        {
+          "url": "https://www.hi.co.kr/assets/images/favicon/apple-icon-120x120.png",
+          "kind": "apple-touch-icon",
+          "declared_px": 120,
+          "format": "png",
+          "width": 120,
+          "height": 120,
+          "bytes": 671,
+          "score": 23.8
+        },
+        {
+          "url": "https://www.hi.co.kr/assets/images/favicon/apple-icon-144x144.png",
+          "kind": "apple-touch-icon",
+          "declared_px": 144,
+          "format": "png",
+          "width": 144,
+          "height": 144,
+          "bytes": 819,
+          "score": 54.8
+        },
+        {
+          "url": "https://www.hi.co.kr/assets/images/favicon/apple-icon-152x152.png",
+          "kind": "apple-touch-icon",
+          "declared_px": 152,
+          "format": "png",
+          "width": 152,
+          "height": 152,
+          "bytes": 872,
+          "score": 55.1
+        },
+        {
+          "url": "https://www.hi.co.kr/assets/images/favicon/apple-icon-180x180.png",
+          "kind": "apple-touch-icon",
+          "declared_px": 180,
+          "format": "png",
+          "width": 180,
+          "height": 180,
+          "bytes": 973,
+          "score": 56.2
+        },
+        {
+          "url": "https://www.hi.co.kr/assets/images/favicon/android-icon-192x192.png",
+          "kind": "icon",
+          "declared_px": 192,
+          "format": "png",
+          "width": 192,
+          "height": 192,
+          "bytes": 987,
+          "score": 46.7
+        },
+        {
+          "url": "https://www.hi.co.kr/assets/images/favicon/favicon-16x16.png",
+          "kind": "icon",
+          "declared_px": 16,
+          "format": "png",
+          "width": 16,
+          "height": 16,
+          "bytes": 208,
+          "score": -193.4
+        },
+        {
+          "url": "https://www.hi.co.kr/assets/images/favicon/favicon-32x32.png",
+          "kind": "icon",
+          "declared_px": 32,
+          "format": "png",
+          "width": 32,
+          "height": 32,
+          "bytes": 315,
+          "score": -192.7
+        },
+        {
+          "url": "https://www.hi.co.kr/assets/images/favicon/favicon-96x96.png",
+          "kind": "icon",
+          "declared_px": 96,
+          "format": "png",
+          "width": 96,
+          "height": 96,
+          "bytes": 589,
+          "score": 12.8
+        },
+        {
+          "url": "https://www.hi.co.kr/images/common/mobile_Hyundai_BI.jpg",
+          "kind": "og:image",
+          "declared_px": 0,
+          "format": "jpeg",
+          "width": 270,
+          "height": 270,
+          "bytes": 10555,
+          "score": 66.8
+        }
+      ],
+      "fallback_reason": null,
+      "brand_color": "#F37321"
+    },
+    {
+      "id": "insurer-003",
+      "insurer": "DB손해보험",
+      "homepage": "https://www.idbins.com/FWMAIV1534.do",
+      "collected_at": "2026-12-06T00:01:23.527355+00:00",
+      "source": "https://www.idbins.com/pcweb/images/logo_1200x1200.png",
+      "source_kind": "og:image",
+      "file": "assets/logos/insurer-003.png",
+      "format": "png",
+      "width": 870,
+      "height": 249,
+      "bytes": 84162,
+      "sha256": "609aaffc4bc157ff99844300a9831ac00ee9596d33761f209062bf7959ce46b1",
+      "candidates": [
+        {
+          "url": "https://www.idbins.com/favicon.ico",
+          "kind": "favicon.ico",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.idbins.com/pcweb/images/common/favicon.ico",
+          "kind": "icon",
+          "declared_px": 0,
+          "format": "ico",
+          "width": 16,
+          "height": 16,
+          "bytes": 1150,
+          "score": -163.4
+        },
+        {
+          "url": "https://www.idbins.com/pcweb/images/logo_1200x1200.png",
+          "kind": "og:image",
+          "declared_px": 0,
+          "format": "png",
+          "width": 1200,
+          "height": 1200,
+          "bytes": 95203,
+          "score": 76
+        }
+      ],
+      "fallback_reason": null,
+      "brand_color": "#00723F"
+    },
+    {
+      "id": "insurer-004",
+      "insurer": "KB손해보험",
+      "homepage": "https://www.kbinsure.co.kr/CG802030001.ec",
+      "collected_at": "2026-12-06T00:01:26.407784+00:00",
+      "source": "https://www.kbinsure.co.kr/extrnl/image/common/kakao_ci_800.png",
+      "source_kind": "og:image",
+      "file": "assets/logos/insurer-004.png",
+      "format": "png",
+      "width": 358,
+      "height": 258,
+      "bytes": 38076,
+      "sha256": "a981d86bb75a8c6c54d498c299a5a6265456ecb2554e2a1015df3be3f46ba072",
+      "candidates": [
+        {
+          "url": "data:;base64:;iVBORw0KGgo=",
+          "kind": "icon",
+          "declared_px": 0,
+          "error": "InvalidSchema: No connection adapters were found for 'data:;base64:;iVBORw0"
+        },
+        {
+          "url": "https://www.kbinsure.co.kr/favicon.ico",
+          "kind": "favicon.ico",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.kbinsure.co.kr/extrnl/image/favicon/favicon.ico",
+          "kind": "icon",
+          "declared_px": 0,
+          "format": "ico",
+          "width": 256,
+          "height": 256,
+          "bytes": 31755,
+          "score": 46.2
+        },
+        {
+          "url": "https://www.kbinsure.co.kr/extrnl/image/common/kakao_ci_800.png",
+          "kind": "og:image",
+          "declared_px": 0,
+          "format": "png",
+          "width": 800,
+          "height": 800,
+          "bytes": 43996,
+          "score": 76
+        }
+      ],
+      "fallback_reason": null,
+      "brand_color": "#F5A600"
+    },
+    {
+      "id": "insurer-005",
+      "insurer": "메리츠화재",
+      "homepage": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do#!/",
+      "collected_at": "2026-12-06T00:01:29.495857+00:00",
+      "source": "https://www.meritzfire.com/common/images/meritz_favicon.ico",
+      "source_kind": "icon",
+      "file": "assets/logos/insurer-005.png",
+      "format": "png",
+      "width": 38,
+      "height": 25,
+      "bytes": 481,
+      "sha256": "faf31754526eb61fd76327ab4437856a4c11f6019bbf30ff45c1d5793a6486cb",
+      "candidates": [
+        {
+          "url": "https://www.meritzfire.com/favicon.ico",
+          "kind": "favicon.ico",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 38826
+        },
+        {
+          "url": "https://www.meritzfire.com/common/images/meritz_favicon.ico",
+          "kind": "icon",
+          "declared_px": 0,
+          "format": "ico",
+          "width": 48,
+          "height": 48,
+          "bytes": 25214,
+          "score": 37.9
+        }
+      ],
+      "fallback_reason": null,
+      "brand_color": "#E60012"
+    },
+    {
+      "id": "insurer-006",
+      "insurer": "한화손해보험",
+      "homepage": "https://www.hwgeneralins.com/notice/ir/product-ing01.do",
+      "collected_at": "2026-12-06T00:01:31.230376+00:00",
+      "source": "https://www.hwgeneralins.com/upload/images/logo_share.png",
+      "source_kind": "og:image",
+      "file": "assets/logos/insurer-006.png",
+      "format": "png",
+      "width": 600,
+      "height": 203,
+      "bytes": 28793,
+      "sha256": "a84b977d617ff12870df15a3d0a2c49be200fbad40c06e08f660b9a177d67c40",
+      "candidates": [
+        {
+          "url": "https://www.hwgeneralins.com/images/common/favi.ico",
+          "kind": "icon",
+          "declared_px": 0,
+          "format": "ico",
+          "width": 16,
+          "height": 16,
+          "bytes": 1150,
+          "score": -163.4
+        },
+        {
+          "url": "https://www.hwgeneralins.com/upload/images/logo_share.png",
+          "kind": "og:image",
+          "declared_px": 0,
+          "format": "png",
+          "width": 800,
+          "height": 400,
+          "bytes": 29911,
+          "score": 70
+        },
+        {
+          "url": "https://www.hwgeneralins.com/favicon.ico",
+          "kind": "favicon.ico",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        }
+      ],
+      "fallback_reason": null,
+      "brand_color": "#F58220"
+    },
+    {
+      "id": "insurer-007",
+      "insurer": "롯데손해보험",
+      "homepage": "https://www.lotteins.co.kr/web/C/D/H/cdh190.jsp",
+      "collected_at": "2026-12-06T00:07:34.662730+00:00",
+      "source": "https://www.lotteins.co.kr/web/C/images/main/let_sublogo.png",
+      "source_kind": "img",
+      "file": "assets/logos/insurer-007.png",
+      "format": "png",
+      "width": 75,
+      "height": 40,
+      "bytes": 1211,
+      "sha256": "6b28394327310eed4e6977a502ae065226b1f976dc2ca1b0183193327a664faf",
+      "candidates": [
+        {
+          "url": "https://www.lotteins.co.kr/favicon.ico",
+          "kind": "favicon.ico",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.lotteins.co.kr/apple-touch-icon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.lotteins.co.kr/images/favicon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.lotteins.co.kr/img/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.lotteins.co.kr/common/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.lotteins.co.kr/resources/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.lotteins.co.kr/web/C/images/main/let_sublogo.png",
+          "kind": "img",
+          "declared_px": 0,
+          "format": "png",
+          "width": 78,
+          "height": 46,
+          "bytes": 2067,
+          "score": 33.1
+        },
+        {
+          "url": "https://www.lotteins.co.kr/web/C/images/main/footer_logo.png",
+          "kind": "img",
+          "declared_px": 0,
+          "format": "png",
+          "width": 114,
+          "height": 23,
+          "bytes": 1917,
+          "score": -5.4
+        }
+      ],
+      "fallback_reason": null,
+      "brand_color": "#E4002B"
+    },
+    {
+      "id": "insurer-008",
+      "insurer": "흥국화재",
+      "homepage": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
+      "collected_at": "2026-12-06T00:02:59.898406+00:00",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/d/da/%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC_%EB%A1%9C%EA%B3%A0.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "source_kind": "wikimedia",
+      "file": "assets/logos/insurer-008.svg",
+      "format": "svg",
+      "width": null,
+      "height": null,
+      "bytes": 11133,
+      "sha256": "8b9d2f0e1cd111590415ab6cd92bfda24bb4123f8f0c97abd303689505af1f3d",
+      "candidates": [],
+      "fallback_reason": "homepage fetch failed: ConnectTimeout: HTTPSConnectionPool(host='www.heungkukfire.co.kr', port=443)",
+      "brand_color": "#2F1F66"
+    },
+    {
+      "id": "insurer-009",
+      "insurer": "MG손해보험",
+      "homepage": "https://www.mggeneralins.com/PB031210DM.scp?menuId=MN0803006",
+      "collected_at": "2026-12-06T00:21:44.787748+00:00",
+      "source": "https://m.yebyeol.co.kr/webdocs/resources/images/common/sm/img_mg.png",
+      "source_kind": "og:image",
+      "file": "assets/logos/insurer-009.png",
+      "format": "png",
+      "width": 197,
+      "height": 49,
+      "bytes": 5162,
+      "sha256": "3a8eab227369cba1d3ccb3309acd4f63ffb88deb3c9109f69754864ad82771ba",
+      "candidates": [
+        {
+          "url": "https://www.yebyeol.co.kr/favicon.ico",
+          "kind": "icon",
+          "declared_px": 0,
+          "format": "ico",
+          "width": 48,
+          "height": 48,
+          "bytes": 9662,
+          "score": 37.9
+        },
+        {
+          "url": "https://m.yebyeol.co.kr/webdocs/resources/images/common/sm/img_mg.png",
+          "kind": "og:image",
+          "declared_px": 0,
+          "format": "png",
+          "width": 1000,
+          "height": 505,
+          "bytes": 250689,
+          "score": 70
+        },
+        {
+          "url": "https://www.mggeneralins.com/favicon.ico",
+          "kind": "favicon.ico",
+          "declared_px": 0,
+          "format": "ico",
+          "width": 48,
+          "height": 48,
+          "bytes": 9662,
+          "score": 17.9
+        },
+        {
+          "url": "https://www.mggeneralins.com/apple-touch-icon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.mggeneralins.com/images/favicon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.mggeneralins.com/img/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.mggeneralins.com/common/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.mggeneralins.com/resources/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        }
+      ],
+      "fallback_reason": null,
+      "brand_color": "#0067B1"
+    },
+    {
+      "id": "insurer-010",
+      "insurer": "NH손해보험",
+      "homepage": "https://www.nhfire.co.kr/announce/productAnnounce/retrieveInsuranceProductsAnnounce.nhfire",
+      "collected_at": "2026-12-06T00:20:33.240255+00:00",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/4/46/%EB%86%8D%ED%98%91_%EB%A1%9C%EA%B3%A0.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "source_kind": "same-brand-symbol",
+      "file": "assets/logos/insurer-010.png",
+      "format": "png",
+      "width": 1024,
+      "height": 327,
+      "bytes": 50921,
+      "sha256": "1840e43ce4e37ee6092651e380d64fd6d6f2eb4d2c4f04d3403a593bb31da2b7",
+      "candidates": [],
+      "fallback_reason": "동일 NH 브랜드 심벌(insurer-016) 사용 — 공식 사이트가 로고 자원을 제공하지 않음",
+      "brand_color": "#00A651"
+    },
+    {
+      "id": "insurer-011",
+      "insurer": "AIG손해보험",
+      "homepage": "https://www.aig.co.kr/wo/dpwot001.html?menuId=MS702",
+      "collected_at": "2026-12-06T00:03:52.442344+00:00",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/4/4d/AIG-Logo-Official_S_square.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "source_kind": "wikimedia",
+      "file": "assets/logos/insurer-011.png",
+      "format": "png",
+      "width": 1024,
+      "height": 490,
+      "bytes": 77109,
+      "sha256": "4d76014370e7e6a0ac68c20c658fd32c25bc6b0b7e27df51300729558657ae3f",
+      "candidates": [],
+      "fallback_reason": "homepage fetch failed: ConnectionError: HTTPSConnectionPool(host='www.aig.co.kr', port=443): Max ret",
+      "brand_color": "#0C2340"
+    },
+    {
+      "id": "insurer-012",
+      "insurer": "하나손해보험",
+      "homepage": "https://www.hanainsure.co.kr/w/disclosure/product/saleProduct",
+      "collected_at": "2026-12-06T00:16:03.177941+00:00",
+      "source": "http://web.archive.org/web/20261014142655im_/https://www.hanainsure.co.kr/static/resources/favicon.ico",
+      "source_kind": "wayback",
+      "file": "assets/logos/insurer-012.png",
+      "format": "png",
+      "width": 256,
+      "height": 256,
+      "bytes": 3613,
+      "sha256": "0b127fe1802a585bcc314029fe4727fcb30457f721ecf7c50b3fd5f7293dc040",
+      "candidates": [
+        {
+          "url": "https://www.hanainsure.co.kr/images/favicon.ico",
+          "kind": "icon",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 13495
+        },
+        {
+          "url": "https://www.hanainsure.co.kr/images/img_logo.png",
+          "kind": "img",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 13495
+        },
+        {
+          "url": "https://www.hanainsure.co.kr/favicon.ico",
+          "kind": "favicon.ico",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 13495
+        },
+        {
+          "url": "https://www.hanainsure.co.kr/apple-touch-icon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 13495
+        },
+        {
+          "url": "https://www.hanainsure.co.kr/images/favicon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 13495
+        },
+        {
+          "url": "https://www.hanainsure.co.kr/img/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 13495
+        },
+        {
+          "url": "https://www.hanainsure.co.kr/common/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 13495
+        },
+        {
+          "url": "https://www.hanainsure.co.kr/resources/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 13495
+        },
+        {
+          "url": "https://www.hanainsure.co.kr/w/disclosure/product/images/favicon.ico",
+          "kind": "icon",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 13495
+        },
+        {
+          "url": "https://www.hanainsure.co.kr/w/disclosure/product/images/img_logo.png",
+          "kind": "img",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 13495
+        },
+        {
+          "url": "http://web.archive.org/web/20261014142655im_/https://www.hanainsure.co.kr/static/resources/favicon.ico",
+          "kind": "wayback:icon",
+          "declared_px": 0,
+          "width": 256,
+          "height": 256,
+          "score": 46.2
+        },
+        {
+          "url": "http://web.archive.org/web/20261014142655im_/https://www.hanainsure.co.kr/static/resources/web/img/img_logo.png",
+          "kind": "wayback:img",
+          "declared_px": 0,
+          "width": 170,
+          "height": 50,
+          "score": -3.2
+        },
+        {
+          "url": "http://web.archive.org/web/20261014142655im_/https://www.hanainsure.co.kr/static/resources/web/img/img_logo2.png",
+          "kind": "wayback:img",
+          "declared_px": 0,
+          "width": 170,
+          "height": 50,
+          "score": -3.2
+        }
+      ],
+      "fallback_reason": null,
+      "brand_color": "#00857E"
+    },
+    {
+      "id": "insurer-013",
+      "insurer": "삼성생명",
+      "homepage": "https://www.samsunglife.com/individual/products/disclosure/sales/PDO-PRPRI010110M",
+      "collected_at": "2026-12-06T00:07:51.302630+00:00",
+      "source": "https://www.samsunglife.com/samsunglife_ci.png",
+      "source_kind": "icon",
+      "file": "assets/logos/insurer-013.png",
+      "format": "png",
+      "width": 176,
+      "height": 53,
+      "bytes": 2636,
+      "sha256": "de24228b52404c1b2510185b8a4412a0054f8eb57bd24d3e3dd29e2372a8707a",
+      "candidates": [
+        {
+          "url": "https://www.samsunglife.com/samsunglife_ci.png",
+          "kind": "icon",
+          "declared_px": 0,
+          "format": "png",
+          "width": 200,
+          "height": 200,
+          "bytes": 3717,
+          "score": 44.0
+        },
+        {
+          "url": "https://www.samsunglife.com/favicon.ico",
+          "kind": "favicon.ico",
+          "declared_px": 0,
+          "format": "ico",
+          "width": 32,
+          "height": 32,
+          "bytes": 4286,
+          "score": 17.3
+        },
+        {
+          "url": "https://www.samsunglife.com/apple-touch-icon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.samsunglife.com/images/favicon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.samsunglife.com/img/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.samsunglife.com/common/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.samsunglife.com/resources/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        }
+      ],
+      "fallback_reason": null,
+      "brand_color": "#1428A0"
+    },
+    {
+      "id": "insurer-014",
+      "insurer": "한화생명",
+      "homepage": "https://www.hanwhalife.com//main/disclosure/goods/disclosurenotice/DF_GDDN000_P10000.do?MENU_ID1=DF_GDGL000",
+      "collected_at": "2026-12-06T00:07:56.094213+00:00",
+      "source": null,
+      "source_kind": null,
+      "file": null,
+      "format": "svg",
+      "width": null,
+      "height": null,
+      "bytes": null,
+      "sha256": null,
+      "candidates": [],
+      "fallback_reason": "공식 홈페이지가 해외 IP 접속을 차단하고, 위키미디어에는 기업 로고가 없음(구단 로고만) — 모노그램 대체",
+      "brand_color": "#F37321"
+    },
+    {
+      "id": "insurer-015",
+      "insurer": "교보생명",
+      "homepage": "https://www.kyobo.com/",
+      "collected_at": "2026-12-06T00:34:11.091713+00:00",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/4/41/Kyobo_Logo.svg",
+      "source_kind": "curated",
+      "file": "assets/logos/insurer-015.svg",
+      "format": "svg",
+      "width": null,
+      "height": null,
+      "bytes": 41629,
+      "sha256": "9633ea6cc3144c9a64e7b40e0bc8be213aeee765c3d1d96743e1335904d44852",
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Kyobo_Logo.svg",
+          "kind": "curated",
+          "format": "svg"
+        }
+      ],
+      "fallback_reason": "homepage fetch failed: HTTP 403"
+    },
+    {
+      "id": "insurer-016",
+      "insurer": "농협생명",
+      "homepage": "https://www.nhlife.co.kr/ho/on/HOON0004M00.nhl",
+      "collected_at": "2026-12-06T00:04:58.777665+00:00",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/4/46/%EB%86%8D%ED%98%91_%EB%A1%9C%EA%B3%A0.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "source_kind": "wikimedia",
+      "file": "assets/logos/insurer-016.png",
+      "format": "png",
+      "width": 1024,
+      "height": 327,
+      "bytes": 50921,
+      "sha256": "1840e43ce4e37ee6092651e380d64fd6d6f2eb4d2c4f04d3403a593bb31da2b7",
+      "candidates": [],
+      "fallback_reason": "homepage fetch failed: ConnectTimeout: HTTPSConnectionPool(host='www.nhlife.co.kr', port=443): Max ",
+      "brand_color": "#00A651"
+    },
+    {
+      "id": "insurer-017",
+      "insurer": "메트라이프생명",
+      "homepage": "https://brand.metlife.co.kr/",
+      "collected_at": "2026-12-06T00:33:38.432064+00:00",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/7/70/MetLife_Logo.svg",
+      "source_kind": "curated",
+      "file": "assets/logos/insurer-017.svg",
+      "format": "svg",
+      "width": null,
+      "height": null,
+      "bytes": 6269,
+      "sha256": "db714bf6769ac6461f77d669dd4b25ce5aeb5af805f0176b87da0fce2cf1aa1f",
+      "candidates": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/MetLife_Logo.svg",
+          "kind": "curated",
+          "format": "svg"
+        }
+      ],
+      "fallback_reason": "homepage fetch failed: TooManyRedirects: Exceeded 30 redirects."
+    },
+    {
+      "id": "insurer-018",
+      "insurer": "KDB생명",
+      "homepage": "https://www.kdblife.co.kr/ajax.do?scrId=HDLMA002M02P",
+      "collected_at": "2026-12-06T00:21:54.720048+00:00",
+      "source": null,
+      "source_kind": null,
+      "file": null,
+      "format": "png",
+      "width": null,
+      "height": null,
+      "bytes": null,
+      "sha256": null,
+      "candidates": [
+        {
+          "url": "inline:data-uri:0",
+          "kind": "img",
+          "declared_px": 0,
+          "data": "data:image/png;base64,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",
+          "format": "png",
+          "width": 400,
+          "height": 156,
+          "bytes": 10237,
+          "score": 6.0
+        },
+        {
+          "url": "https://www.kdblife.co.kr/favicon.ico",
+          "kind": "favicon.ico",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 21554
+        },
+        {
+          "url": "https://www.kdblife.co.kr/apple-touch-icon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 21554
+        },
+        {
+          "url": "https://www.kdblife.co.kr/images/favicon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 21554
+        },
+        {
+          "url": "https://www.kdblife.co.kr/img/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 21554
+        },
+        {
+          "url": "https://www.kdblife.co.kr/common/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 21554
+        },
+        {
+          "url": "https://www.kdblife.co.kr/resources/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 21554
+        }
+      ],
+      "fallback_reason": "공식 홈페이지가 로고 이미지를 내려주지 않고(자바스크립트 화면) 위키미디어에도 해당 기업 로고가 없음 — 모노그램 대체",
+      "brand_color": "#002F6C"
+    },
+    {
+      "id": "insurer-019",
+      "insurer": "DB생명",
+      "homepage": "https://www.idblife.com/notice/product/sale",
+      "collected_at": "2026-12-06T00:19:49.460170+00:00",
+      "source": "https://www.google.com/s2/favicons?domain=idblife.com&sz=256",
+      "source_kind": "curated",
+      "file": "assets/logos/insurer-019.png",
+      "format": "png",
+      "width": 256,
+      "height": 256,
+      "bytes": 14552,
+      "sha256": "f1b781c917e143a5534aaf7453e0d6f3ef7fdd85fb18713431e2d3506bd4d1c9",
+      "candidates": [
+        {
+          "url": "https://www.google.com/s2/favicons?domain=idblife.com&sz=256",
+          "kind": "curated",
+          "format": "png"
+        }
+      ],
+      "fallback_reason": "homepage fetch failed: ConnectionError: HTTPSConnectionPool(host='www.idblife.com', port=443): Max r",
+      "brand_color": "#00723F"
+    },
+    {
+      "id": "insurer-020",
+      "insurer": "흥국생명",
+      "homepage": "https://www.heungkuklife.co.kr/front/public/saleProduct.do?searchFlgSale=Y",
+      "collected_at": "2026-12-06T00:16:32.844173+00:00",
+      "source": null,
+      "source_kind": null,
+      "file": null,
+      "format": "png",
+      "width": null,
+      "height": null,
+      "bytes": null,
+      "sha256": null,
+      "candidates": [],
+      "fallback_reason": "공식 홈페이지가 해외 IP 접속을 차단(geo-block)하고 위키미디어에도 기업 로고가 없음 — 모노그램 대체",
+      "brand_color": "#E60012"
+    },
+    {
+      "id": "insurer-021",
+      "insurer": "동양생명",
+      "homepage": "https://pbano.myangel.co.kr/paging/WE_AC_WEPAAP020100L",
+      "collected_at": "2026-12-06T00:09:57.090545+00:00",
+      "source": "https://pbano.myangel.co.kr/favicon.ico",
+      "source_kind": "favicon.ico",
+      "file": "assets/logos/insurer-021.png",
+      "format": "png",
+      "width": 246,
+      "height": 245,
+      "bytes": 20642,
+      "sha256": "4eba788405eb6afd7fb0220e112fc0c91cf80b124c5fc745c88b0174f7ae487c",
+      "candidates": [
+        {
+          "url": "https://pbano.myangel.co.kr/favicon.ico",
+          "kind": "favicon.ico",
+          "declared_px": 0,
+          "format": "ico",
+          "width": 256,
+          "height": 256,
+          "bytes": 121671,
+          "score": 26.2
+        },
+        {
+          "url": "https://pbano.myangel.co.kr/apple-touch-icon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://pbano.myangel.co.kr/images/favicon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://pbano.myangel.co.kr/img/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://pbano.myangel.co.kr/common/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://pbano.myangel.co.kr/resources/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        }
+      ],
+      "fallback_reason": null,
+      "brand_color": "#0057A8"
+    },
+    {
+      "id": "insurer-022",
+      "insurer": "미래에셋생명",
+      "homepage": "https://life.miraeasset.com/micro/disclosure/product/PC-HO-080301-000000.do",
+      "collected_at": "2026-12-06T00:16:38.231545+00:00",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/d/d1/%EB%AF%B8%EB%9E%98%EC%97%90%EC%85%8B%EC%83%9D%EB%AA%85-%EA%B8%B0%EB%B3%B8%ED%98%95_full_color.jpg",
+      "source_kind": "curated",
+      "file": "assets/logos/insurer-022.png",
+      "format": "png",
+      "width": 1024,
+      "height": 361,
+      "bytes": 129696,
+      "sha256": "9dca1d734af5fb52d98eacf1b9675a910a20478a516c6a2ab34a792783b3b498",
+      "candidates": [
+        {
+          "url": "https://life.miraeasset.com/favicon.ico",
+          "kind": "favicon.ico",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 6486
+        },
+        {
+          "url": "https://life.miraeasset.com/apple-touch-icon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 6486
+        },
+        {
+          "url": "https://life.miraeasset.com/images/favicon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 6486
+        },
+        {
+          "url": "https://life.miraeasset.com/img/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 6486
+        },
+        {
+          "url": "https://life.miraeasset.com/common/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 6486
+        },
+        {
+          "url": "https://life.miraeasset.com/resources/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 6486
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/%EB%AF%B8%EB%9E%98%EC%97%90%EC%85%8B%EC%83%9D%EB%AA%85-%EA%B8%B0%EB%B3%B8%ED%98%95_full_color.jpg",
+          "kind": "curated",
+          "format": "jpeg"
+        }
+      ],
+      "fallback_reason": null,
+      "brand_color": "#002F6C"
+    },
+    {
+      "id": "insurer-023",
+      "insurer": "라이나생명",
+      "homepage": "https://www.lina.co.kr/disclosure/product-public-announcement/product-on-sales?key=0",
+      "collected_at": "2026-12-06T00:10:05.887775+00:00",
+      "source": "http://www.lina.co.kr/cms/upload/opengraph_thumbNew.png",
+      "source_kind": "og:image",
+      "file": "assets/logos/insurer-023.png",
+      "format": "png",
+      "width": 674,
+      "height": 188,
+      "bytes": 20010,
+      "sha256": "8a7342ab9d291e22c91ffebe3cc5314ec7dd1c03bfb0d4ddeb6beba95b27d378",
+      "candidates": [
+        {
+          "url": "https://www.lina.co.kr/favicon.ico",
+          "kind": "icon",
+          "declared_px": 0,
+          "format": "bmp",
+          "width": 32,
+          "height": 32,
+          "bytes": 3126,
+          "score": 37.3
+        },
+        {
+          "url": "http://www.lina.co.kr/cms/upload/opengraph_thumbNew.png",
+          "kind": "og:image",
+          "declared_px": 0,
+          "format": "png",
+          "width": 800,
+          "height": 800,
+          "bytes": 23527,
+          "score": 76
+        },
+        {
+          "url": "https://www.lina.co.kr/apple-touch-icon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.lina.co.kr/images/favicon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.lina.co.kr/img/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.lina.co.kr/common/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        },
+        {
+          "url": "https://www.lina.co.kr/resources/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "HTTP 404"
+        }
+      ],
+      "fallback_reason": null,
+      "brand_color": "#E4002B"
+    },
+    {
+      "id": "insurer-024",
+      "insurer": "푸본현대생명",
+      "homepage": "https://www.fubonhyundai.com/#CUSI150102010101",
+      "collected_at": "2026-12-06T00:16:42.293409+00:00",
+      "source": null,
+      "source_kind": null,
+      "file": null,
+      "format": null,
+      "width": null,
+      "height": null,
+      "bytes": null,
+      "sha256": null,
+      "candidates": [
+        {
+          "url": "https://www.google.com/s2/favicons?domain=www.fubonhyundai.com&sz=128",
+          "kind": "google-favicon",
+          "error": "HTTP 404"
+        }
+      ],
+      "fallback_reason": "wikimedia: no match",
+      "brand_color": "#00539B"
+    },
+    {
+      "id": "insurer-025",
+      "insurer": "신한라이프",
+      "homepage": "https://www.shinhanlife.co.kr/hp/cdhi0030.do",
+      "collected_at": "2026-12-06T00:11:13.488992+00:00",
+      "source": "https://www.shinhanlife.co.kr/resources/images/fav/icon_1024.png",
+      "source_kind": "apple-touch-icon",
+      "file": "assets/logos/insurer-025.png",
+      "format": "png",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 27625,
+      "sha256": "c99dfedb26bbe79856e5300d929dbb0da301e2d3b59addfe8b2cbf14626201b7",
+      "candidates": [
+        {
+          "url": "https://www.shinhanlife.co.kr/resources/images/fav/icon_72.png",
+          "kind": "apple-touch-icon",
+          "declared_px": 0,
+          "format": "png",
+          "width": 72,
+          "height": 72,
+          "bytes": 3202,
+          "score": 48.9
+        },
+        {
+          "url": "https://www.shinhanlife.co.kr/resources/images/fav/icon_96.png",
+          "kind": "apple-touch-icon",
+          "declared_px": 96,
+          "format": "png",
+          "width": 96,
+          "height": 96,
+          "bytes": 3338,
+          "score": 52.8
+        },
+        {
+          "url": "https://www.shinhanlife.co.kr/resources/images/fav/icon_144.png",
+          "kind": "apple-touch-icon",
+          "declared_px": 144,
+          "format": "png",
+          "width": 144,
+          "height": 144,
+          "bytes": 4487,
+          "score": 54.8
+        },
+        {
+          "url": "https://www.shinhanlife.co.kr/resources/images/fav/icon_192.png",
+          "kind": "apple-touch-icon",
+          "declared_px": 192,
+          "format": "png",
+          "width": 192,
+          "height": 192,
+          "bytes": 5470,
+          "score": 56.7
+        },
+        {
+          "url": "https://www.shinhanlife.co.kr/resources/images/fav/icon_310.png",
+          "kind": "apple-touch-icon",
+          "declared_px": 310,
+          "format": "png",
+          "width": 310,
+          "height": 310,
+          "bytes": 9101,
+          "score": 61.4
+        },
+        {
+          "url": "https://www.shinhanlife.co.kr/resources/images/fav/icon_1024.png",
+          "kind": "apple-touch-icon",
+          "declared_px": 1024,
+          "format": "png",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 30859,
+          "score": 69
+        },
+        {
+          "url": "https://www.shinhanlife.co.kr/resources/images/fav/favicon_ci_shinhan_30.svg",
+          "kind": "icon",
+          "declared_px": 0,
+          "format": "svg",
+          "width": null,
+          "height": null,
+          "bytes": 1409,
+          "score": 60
+        },
+        {
+          "url": "https://www.shinhanlife.co.kr/resources/images/cdh/common/logo_square.png",
+          "kind": "og:image",
+          "declared_px": 0,
+          "format": "png",
+          "width": 7631,
+          "height": 1276,
+          "bytes": 59374,
+          "score": 30
+        },
+        {
+          "url": "https://www.shinhanlife.co.kr/resources/images/smart/main/ico_refresh_logo_w.png",
+          "kind": "img",
+          "declared_px": 0,
+          "format": "png",
+          "width": 614,
+          "height": 141,
+          "bytes": 29577,
+          "score": 10
+        },
+        {
+          "url": "https://www.shinhanlife.co.kr/resources/images/cdh/common/footer_sh_logo.svg",
+          "kind": "img",
+          "declared_px": 0,
+          "format": "svg",
+          "width": null,
+          "height": null,
+          "bytes": 10214,
+          "score": 60
+        },
+        {
+          "url": "https://www.shinhanlife.co.kr/resources/images/cdh/common/footer_wa_logo_261022.png",
+          "kind": "img",
+          "declared_px": 0,
+          "format": "png",
+          "width": 509,
+          "height": 348,
+          "bytes": 45203,
+          "score": 50
+        },
+        {
+          "url": "https://www.shinhanlife.co.kr/resources/images/cdh/common/footer_aw_logo1.png",
+          "kind": "img",
+          "declared_px": 0,
+          "format": "png",
+          "width": 39,
+          "height": 26,
+          "bytes": 2826,
+          "score": 31.6
+        },
+        {
+          "url": "https://www.shinhanlife.co.kr/resources/images/cdh/common/footer_aw_logo3.png",
+          "kind": "img",
+          "declared_px": 0,
+          "format": "png",
+          "width": 55,
+          "height": 26,
+          "bytes": 3813,
+          "score": 32.2
+        },
+        {
+          "url": "https://www.shinhanlife.co.kr/favicon.ico",
+          "kind": "favicon.ico",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 6836
+        },
+        {
+          "url": "https://www.shinhanlife.co.kr/apple-touch-icon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 3580
+        },
+        {
+          "url": "https://www.shinhanlife.co.kr/images/favicon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 3580
+        }
+      ],
+      "fallback_reason": null,
+      "brand_color": "#0046FF"
+    },
+    {
+      "id": "insurer-026",
+      "insurer": "ABL생명",
+      "homepage": "https://www.abllife.co.kr/st/pban/prdtPban/whlPrdt/whlPrdt1/whlPrdt11?page=index",
+      "collected_at": "2026-12-06T00:17:43.202207+00:00",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/9/98/Compound_Logo_BlackWhite.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "source_kind": "wikimedia",
+      "file": "assets/logos/insurer-026.png",
+      "format": "png",
+      "width": 1024,
+      "height": 302,
+      "bytes": 14463,
+      "sha256": "101b6413d09bbd8fe383c469b4ccfef4ea46496930511840a6a3f366e7b0625a",
+      "candidates": [
+        {
+          "url": "https://www.abllife.co.kr/favicon.ico",
+          "kind": "favicon.ico",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 1479
+        },
+        {
+          "url": "https://www.abllife.co.kr/apple-touch-icon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 1479
+        },
+        {
+          "url": "https://www.abllife.co.kr/images/favicon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 1479
+        },
+        {
+          "url": "https://www.abllife.co.kr/img/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 1479
+        },
+        {
+          "url": "https://www.abllife.co.kr/common/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 1479
+        },
+        {
+          "url": "https://www.abllife.co.kr/resources/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 1479
+        }
+      ],
+      "fallback_reason": null,
+      "brand_color": "#1C1C1C"
+    },
+    {
+      "id": "insurer-027",
+      "insurer": "iM라이프생명",
+      "homepage": "https://www.dgbfnlife.com/BA/BA_A020.do",
+      "collected_at": "2026-12-06T00:11:31.100069+00:00",
+      "source": null,
+      "source_kind": null,
+      "file": null,
+      "format": "svg",
+      "width": null,
+      "height": null,
+      "bytes": null,
+      "sha256": null,
+      "candidates": [],
+      "fallback_reason": "공식 홈페이지가 해외 IP 접속을 차단하고, 위키미디어에는 기업 로고가 없음(구단 로고만) — 모노그램 대체",
+      "brand_color": "#005EB8"
+    },
+    {
+      "id": "insurer-028",
+      "insurer": "KB라이프생명",
+      "homepage": "https://www.kblife.co.kr/",
+      "collected_at": "2026-12-06T00:36:37.408352+00:00",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/d/d4/KB_logo.svg",
+      "source_kind": "curated",
+      "file": "assets/logos/insurer-028.svg",
+      "format": "svg",
+      "width": null,
+      "height": null,
+      "bytes": 4827,
+      "sha256": "460821fd138b8651115fb24a874fd7b32440210aa77bbb775a3861fee2a3ba23",
+      "candidates": [
+        {
+          "url": "https://www.kblife.co.kr/favicon.ico",
+          "kind": "favicon.ico",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 2821
+        },
+        {
+          "url": "https://www.kblife.co.kr/apple-touch-icon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 2821
+        },
+        {
+          "url": "https://www.kblife.co.kr/images/favicon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 2821
+        },
+        {
+          "url": "https://www.kblife.co.kr/img/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 2821
+        },
+        {
+          "url": "https://www.kblife.co.kr/common/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 2821
+        },
+        {
+          "url": "https://www.kblife.co.kr/resources/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 2821
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/KB_logo.svg",
+          "kind": "curated",
+          "format": "svg"
+        }
+      ],
+      "fallback_reason": null,
+      "note": "KB금융 그룹 심벌(계열 공통)"
+    },
+    {
+      "id": "insurer-029",
+      "insurer": "IBK연금보험",
+      "homepage": "https://www.ibki.co.kr/process/HP_PBANO_PDT_SP_INDV",
+      "collected_at": "2026-12-06T00:17:51.336651+00:00",
+      "source": "inline:data-uri:0",
+      "source_kind": "img",
+      "file": "assets/logos/insurer-029.png",
+      "format": "png",
+      "width": 960,
+      "height": 226,
+      "bytes": 20567,
+      "sha256": "ff5f2b17bfcf74605a6dd386bb137d057a318c8c0ef25befcdc98d608fd61baf",
+      "candidates": [
+        {
+          "url": "inline:data-uri:0",
+          "kind": "img",
+          "declared_px": 0,
+          "data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA8wAAADuCAYAAADspI7OAABQmklEQVR42u3dd3wUdd4H8M9vNptOGh1CB6kqFrqiKKKikGyAqNggCdg99TxPvedELGc9z3pKyCbYNYE0EU5BEAsoIoIC0ntvqaTvfJ8/QA49MbObna2f9+vFvZ7nZXZm9ju/nZ3Pznd+o0QERERERERERPRrGktARERERERExMBMRERERERExMBMRERERERExMBMRERERERExMBMRERERERExMBMRERERERExMBMRERERERE5AtCWIJfK6l1yPbyOhypcQAAIkM0tIoMQdeYUKUp1oeIiIiIiIiBOUhUN+j4eHuFFG4rx5d7j2FnRf3v/l1EiCbnt4rA5R2jkdQlBv2ahzM+ExERERERBTAlIkH5xktqHfLCqsP4909HcPTE1WRn9EkIw4TusZjQPRZ9ExieiYiIiIiIGJj9nACYufaoPLxs/8m266bqkxCG1O5xmNA9Fn0SwhieiYiIiIiIGJj9S0mtQ25csAsfb68wbR19E8IxoXssUnvEonc8wzMREREREREDs4/bUVEvVxZvw88ltR5bZ7/m4SfbthmeiYiIiIiIGJh9zsHqBhmevxUbPBiWf+uXe56v6RHH8ExERERERMTA7H01DsHwOVvku4PVPrNNDM9EREREREQMzF53++d75fU1R3x2+8460bZ9fc84dIkJZXgmIiIiIiJiYDbfl3uPyUX5W+EP71BTwOhOzXDnWc0xqmMzxeRMRERERETEwGwKATAod7NPtWIb1SMuDHecmYCMPgmIsmrMzkRERERERAzM7jNvR4Vc9dF2v34PrSND8PB5rXBrvwQVamFuJiIiIiIiYmB2g7Ef75CPtpUHxHvpEG3F/w1ohbTe8SqEF5yJiIiIiIgYmF11qLpB2uWsR4MeWO/tzObhyBzRHoPbRDI1ExERERERmUwLxDc1Z0t5wIVlAPjpSA2Gzt6CWxbvkfI6XTh8iYiIiIiIGJidMntzWcDuMAGQufYo+r23EXO3VzA0ExERERERmSTgWrIP1zRI2+z1AXmF+ffc2DMOM0a0VxEhGkczERERERGRGwVcypq9uTxowjIAvL2hFBfM2Spbyup4tZmIiIiIiIiB+fTyArgd+3RWHqrGuR9uQt7mMoZmIiIiIiIiBub/dai6Qb7Yeywod2R5nY5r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",
+          "format": "png",
+          "width": 972,
+          "height": 238,
+          "bytes": 20691,
+          "score": 10
+        },
+        {
+          "url": "https://www.ibki.co.kr/favicon.ico",
+          "kind": "favicon.ico",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 31474
+        },
+        {
+          "url": "https://www.ibki.co.kr/apple-touch-icon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 31474
+        },
+        {
+          "url": "https://www.ibki.co.kr/images/favicon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 31474
+        },
+        {
+          "url": "https://www.ibki.co.kr/img/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 31474
+        },
+        {
+          "url": "https://www.ibki.co.kr/common/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 31474
+        },
+        {
+          "url": "https://www.ibki.co.kr/resources/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 31474
+        }
+      ],
+      "fallback_reason": null,
+      "brand_color": "#00539B"
+    },
+    {
+      "id": "insurer-030",
+      "insurer": "처브라이프",
+      "homepage": "https://www.chubblife.co.kr/front/official/sale/listSale.do",
+      "collected_at": "2026-12-06T00:21:20.246323+00:00",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/4/48/Chubb-Limited-logo.svg",
+      "source_kind": "curated",
+      "file": "assets/logos/insurer-030.svg",
+      "format": "svg",
+      "width": null,
+      "height": null,
+      "bytes": 9058,
+      "sha256": "ba7f661a30ea800303e703be78f074a74413834c0c0a8d5ad640a89d085db1ad",
+      "candidates": [
+        {
+          "url": "https://www.chubblife.co.kr",
+          "kind": "og:image",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 5547
+        },
+        {
+          "url": "https://www.chubblife.co.kr/favicon.ico",
+          "kind": "favicon.ico",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 5547
+        },
+        {
+          "url": "https://www.chubblife.co.kr/apple-touch-icon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 5547
+        },
+        {
+          "url": "https://www.chubblife.co.kr/images/favicon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 5547
+        },
+        {
+          "url": "https://www.chubblife.co.kr/img/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 5547
+        },
+        {
+          "url": "https://www.chubblife.co.kr/common/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 5547
+        },
+        {
+          "url": "https://www.chubblife.co.kr/resources/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 5547
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Chubb-Limited-logo.svg",
+          "kind": "curated",
+          "format": "svg"
+        }
+      ],
+      "fallback_reason": null,
+      "brand_color": "#00286B"
+    },
+    {
+      "id": "insurer-031",
+      "insurer": "하나생명",
+      "homepage": "https://www.hanalife.co.kr/anm/product/allProduct.do?status=on",
+      "collected_at": "2026-12-06T00:17:54.947647+00:00",
+      "source": "https://www.google.com/s2/favicons?domain=www.hanalife.co.kr&sz=128",
+      "source_kind": "google-favicon",
+      "file": "assets/logos/insurer-031.png",
+      "format": "png",
+      "width": 96,
+      "height": 88,
+      "bytes": 2473,
+      "sha256": "c428e8a3084aaab3c5a39e373893609d45da55bb596e6359e101bca95cca259f",
+      "candidates": [
+        {
+          "url": "https://www.google.com/s2/favicons?domain=www.hanalife.co.kr&sz=128",
+          "kind": "google-favicon",
+          "format": "png",
+          "width": 128,
+          "height": 128
+        }
+      ],
+      "fallback_reason": "wikimedia: no match",
+      "brand_color": "#00857E"
+    },
+    {
+      "id": "insurer-032",
+      "insurer": "카디프생명",
+      "homepage": "https://www.cardif.co.kr/disclosure/papag101.do",
+      "collected_at": "2026-12-06T00:13:05.923316+00:00",
+      "source": "https://www.cardif.co.kr/favicon.ico",
+      "source_kind": "favicon.ico",
+      "file": "assets/logos/insurer-032.png",
+      "format": "png",
+      "width": 48,
+      "height": 48,
+      "bytes": 2280,
+      "sha256": "9795ec778438a557a1d334a8a789f428c103e1a4a11990336d4e01606e875d5a",
+      "candidates": [
+        {
+          "url": "https://www.cardif.co.kr/img/common/icon_bnp_logo.png",
+          "kind": "img",
+          "declared_px": 0,
+          "format": "png",
+          "width": 741,
+          "height": 108,
+          "bytes": 27791,
+          "score": 10
+        },
+        {
+          "url": "https://www.cardif.co.kr/favicon.ico",
+          "kind": "favicon.ico",
+          "declared_px": 0,
+          "format": "ico",
+          "width": 48,
+          "height": 48,
+          "bytes": 15406,
+          "score": 17.9
+        },
+        {
+          "url": "https://www.cardif.co.kr/apple-touch-icon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 2561
+        },
+        {
+          "url": "https://www.cardif.co.kr/images/favicon.png",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 2561
+        },
+        {
+          "url": "https://www.cardif.co.kr/img/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 2561
+        },
+        {
+          "url": "https://www.cardif.co.kr/common/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 2561
+        },
+        {
+          "url": "https://www.cardif.co.kr/resources/images/favicon.ico",
+          "kind": "probe",
+          "declared_px": 0,
+          "error": "not_image",
+          "bytes": 2561
+        }
+      ],
+      "fallback_reason": null,
+      "brand_color": "#00843D"
+    }
+  ],
+  "monogram_note": "미확보 보험사는 브랜드 컬러 모노그램으로 표시합니다(가짜 로고를 만들지 않음)."
+}

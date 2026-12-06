@@ -22,7 +22,14 @@ intel_counts = intel.get("counts") or {}
 
 fss_count = int(intel_counts.get("fss_live_notices") or 0)
 providers_count = int(intel_counts.get("insurers_catalog") or 0)
+# 문서 수는 색인 파일 자체에서 센다(원장 단일 소스). intel counts 가 낡았을 수 있다.
 docs_count = int(intel_counts.get("official_policy_docs") or 0)
+if docs_path.exists():
+    try:
+        _idx = json.loads(docs_path.read_text(encoding="utf-8"))
+        docs_count = len(_idx.get("documents") or []) or int(_idx.get("count") or 0)
+    except (OSError, json.JSONDecodeError):
+        pass
 law_prec_count = int(intel_counts.get("law_crosslinked_precedents") or 0)
 law_bills_count = int(intel_counts.get("law_crosslinked_bills") or 0)
 
