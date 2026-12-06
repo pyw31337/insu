@@ -56,16 +56,21 @@ python3 scripts/insu/pull_archive.py --via-raw  # git 없이 raw URL 로
 ### 일일 원본 수집 (2026-12 신설)
 
 ```bash
-python3 scripts/insu/run_daily_pipeline.py --budget 150 --publish
+python3 scripts/insu/run_daily_pipeline.py --budget 150 --publish   # 일일 증분
+python3 scripts/insu/run_daily_pipeline.py --backfill --budget 1200  # 초기 1회 대량
 ```
 
 | 단계 | 스크립트 | 하는 일 |
 |---|---|---|
 | 1 | `scripts/insu/harvest.py` | 상품·판매기간·문서 링크 카탈로그 수집 → `data/insu_products_index.json`, `data/insu_products/{insurer_id}.json` |
-| 2 | `scripts/insu/fetch_docs.py` | 미수집 PDF 내려받기(체크포인트·예산) → `data/insu/document_text/<sha>.txt` |
-| 3 | `scripts/insu/build_index.py` | 기존 색인 + 새 문서 병합 → `data/insu_document_index.json`, `data/insu_collection_stats.json` |
-| 4 | `scripts/insu/sync_archive.py` | 새 텍스트를 `insu-archive` 브랜치로 푸시 |
-| 5 | `scripts/insu/check_consistency.py` | 배포 전 정합성 게이트(Pages 배포 실패 방지) |
+| 2 | `scripts/insu/fetch_docs.py` | 미수집 PDF 내려받기(체크포인트·예산) → `data/insu/document_text/<sha>.txt` · `--backfill` 은 할당량 4배. 빈약 보종(어린이·뇌심장·치아·펫) 우선 점수 |
+| 3 | `scripts/insu/build_index.py` | 기존 색인 + 새 문서 병합 → `data/insu_document_index.json`(`text_path`·`archive_raw_url` 포함), `data/insu_collection_stats.json` |
+| 4 | `scripts/insu/build_type_coverage.py` | 새 문서를 16보종 탐색 화면 데이터 `data/insu_type_coverage.json` 에 반영 |
+| 5 | `scripts/insu/sync_archive.py` | 새 텍스트를 `insu-archive` 브랜치로 푸시 후 원격 재검증(색인 누락 0) |
+| 6 | `scripts/insu/check_consistency.py` | 배포 전 정합성 게이트(Pages 배포 실패 방지) |
+
+- 이후 일일 실행은 **증분**: `document_checkpoint.json` 의 URL·해시와 대조해 이미 받은 문서는 건너뛰고 신규·갱신분만 수집한다.
+- 다른 에이전트가 원문을 받을 때: `python3 scripts/insu/pull_archive.py` (`--verify` / `--via-raw`).
 
 수집 원천(공개, 로그인·캡차 없음)
 
@@ -75,7 +80,8 @@ python3 scripts/insu/run_daily_pipeline.py --budget 150 --publish
 - **생명보험협회 공시실 상품비교공시** `pub.insure.or.kr` — 생보 18개사 상품 1,181개, 판매일자별 상품요약서(`FileDown.do`).
 - **생명보험협회 소비자포털 표준약관** `consumer.insure.or.kr/info/standardTerms/list.do` — 개정일별 표준약관 PDF.
 - **막힌 원천(기록)**: 손해보험협회 공시실 `kpub.knia.or.kr`, 보험다모아 `e-insmarket.or.kr`은 해외 IP에서 접속이
-  타임아웃된다(2026-12-06 실측). 우회하지 않고, 손보사는 각 사 공시실에서 직접 수집한다.
+  타임아웃된다(2026-12-06 실측). 우회하지 않고, **한국 IP 맥에서** `scripts/insu/collect_kr_local.py` 로 수집한다
+  ([docs/MAC_COLLECTOR_HANDOFF.md](docs/MAC_COLLECTOR_HANDOFF.md), 설치 `bash scripts/insu/install_mac_launchagent.sh`).
 
 ### 기존 파이프라인
 
