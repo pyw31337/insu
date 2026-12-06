@@ -121,8 +121,10 @@ def build_candidates(checkpoint: dict, only_insurer: str | None) -> list[dict]:
 # 보험사별·문서종류별 수집 상한 (약관은 용량이 커서 상한을 따로 둔다)
 QUOTA_BIG = {"policy_terms": 30, "product_summary": 90, "business_method": 0, "product_description": 0}
 QUOTA_MID = {"policy_terms": 60, "product_summary": 45, "business_method": 0, "product_description": 0}
+QUOTA_THIN = {"policy_terms": 45, "product_summary": 40, "business_method": 6, "product_description": 2}
 QUOTA_DEFAULT = {"policy_terms": 6, "product_summary": 22, "business_method": 0, "product_description": 0}
 BIG = {"insurer-001", "insurer-003"}
+THIN = {"insurer-004", "insurer-007", "insurer-011"}
 
 
 def pick(candidates: list[dict], budget: int, per_insurer_cap: int) -> list[dict]:
@@ -141,7 +143,9 @@ def pick(candidates: list[dict], budget: int, per_insurer_cap: int) -> list[dict
         for iid in order:
             if len(chosen) >= budget:
                 break
-            quota = QUOTA_MID if iid == "insurer-003" else (QUOTA_BIG if iid in BIG else QUOTA_DEFAULT)
+            quota = (QUOTA_MID if iid == "insurer-003" else
+                     QUOTA_THIN if iid in THIN else
+                     QUOTA_BIG if iid in BIG else QUOTA_DEFAULT)
             if count_by.get(iid, 0) >= per_insurer_cap:
                 continue
             pool = by_ins[iid]
@@ -207,6 +211,23 @@ def filename_from_headers(resp: requests.Response, url: str) -> str:
     return name[:180]
 
 
+def curl_download(url: str) -> tuple[bytes | None, str, str]:
+    """파이썬 TLS를 거부하는 호스트용 curl 다운로드. (bytes, filename, content_type)"""
+    import subprocess
+    from urllib.parse import unquote
+    try:
+        p = subprocess.run(["curl", "-s", "-L", "--max-time", "240", "-A", UA,
+                            "-H", "Referer: https://www.aig.co.kr/", url],
+                           capture_output=True, timeout=300)
+        blob = p.stdout or b""
+        if not blob or len(blob) > MAX_BYTES:
+            return None, "", ""
+        name = unquote(url.split("?")[0].rstrip("/").split("/")[-1]) or "document"
+        return blob, name[:180], "application/pdf" if blob[:5] == b"%PDF-" else ""
+    except Exception:  # noqa: BLE001
+        return None, "", ""
+
+
 def fetch_one(s: requests.Session, cand: dict) -> dict:
     url = cand["url"]
     try:
@@ -220,6 +241,15 @@ def fetch_one(s: requests.Session, cand: dict) -> dict:
                 return {**cand, "status": "too_large", "bytes": len(buf)}
         blob = bytes(buf)
         name = filename_from_headers(r, url)
+        content_type = r.headers.get("content-type", "")
+    except requests.exceptions.SSLError:
+        # 일부 보험사(AIG 등)는 파이썬 TLS 핸드셰이크를 끊는다 — curl로 대신 받는다
+        blob, name, content_type = curl_download(url)
+        if blob is None:
+            return {**cand, "status": "error", "error": "tls_blocked"}
+    except Exception as e:  # noqa: BLE001
+        return {**cand, "status": "error", "error": str(e)[:200]}
+    try:
         sha = hashlib.sha256(blob).hexdigest()
         is_pdf = blob[:5] == b"%PDF-"
         if is_pdf:
@@ -236,7 +266,7 @@ def fetch_one(s: requests.Session, cand: dict) -> dict:
         return {**cand, "status": "ok", "sha256": sha, "bytes": len(blob), "filename": name,
                 "format": "pdf" if is_pdf else "html", "extractor": method,
                 "text_chars": len(text), "low_value": low, "truncated": len(text) >= MAX_TEXT,
-                "content_type": r.headers.get("content-type", "")}
+                "content_type": content_type}
     except Exception as e:  # noqa: BLE001
         return {**cand, "status": "error", "error": str(e)[:200]}
 

@@ -62,6 +62,7 @@ def snapshot() -> dict:
             return {}
     idx = load("insu_document_index.json")
     prod = load("insu_products_index.json")
+    assoc = load("insu_associations.json")
     return {
         "documents": (idx.get("counts") or {}).get("documents", 0),
         "with_product": (idx.get("counts") or {}).get("with_product", 0),
@@ -70,6 +71,7 @@ def snapshot() -> dict:
         "versions": (prod.get("counts") or {}).get("versions", 0),
         "doc_links": (prod.get("counts") or {}).get("documents", 0),
         "product_insurers": (prod.get("counts") or {}).get("insurers", 0),
+        "association_items": (assoc.get("counts") or {}).get("items", 0),
     }
 
 
@@ -87,6 +89,8 @@ def main() -> int:
         steps.append(step("카탈로그 수집", [sys.executable, "-u", "scripts/insu/harvest.py"], timeout=1800))
     steps.append(step("원본 수집·텍스트 추출",
                       [sys.executable, "-u", "scripts/insu/fetch_docs.py", "--budget", str(args.budget)], timeout=2400))
+    steps.append(step("협회·감독당국 콘텐츠 수집",
+                      [sys.executable, "-u", "scripts/insu/collect_associations.py"], timeout=1200))
     steps.append(step("색인 재구축", [sys.executable, "scripts/insu/build_index.py"], timeout=600))
     if not args.skip_archive:
         steps.append(step("아카이브 텍스트 업로드",

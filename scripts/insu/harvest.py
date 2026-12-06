@@ -508,6 +508,296 @@ def harvest_html_links(s: requests.Session) -> dict:
     return {"source": "보험사 공시 페이지 HTML 링크", "targets": out}
 
 
+# ---------------------------------------------------------------- KB손해보험
+KB_BASE = "https://www.kbinsure.co.kr"
+KB_LIST_FIELDS = ("devonTargetRow", "devonOrderBy", "gubun", "goodsNm", "onsaleYn", "bojongNo",
+                  "bojongSeq", "search_onsale_yn", "search_bojong_no", "search_gubun", "search_goods_nm")
+KB_KIND_BY_ALT = (("보험약관", "policy_terms"), ("약관", "policy_terms"),
+                  ("사업방법서", "business_method"), ("상품요약서", "product_summary"),
+                  ("상품설명서", "product_description"), ("설명서", "product_description"))
+
+
+def _kb_form(**kw) -> dict:
+    d = {k: "" for k in KB_LIST_FIELDS}
+    d["devonTargetRow"] = "1"
+    d.update(kw)
+    return d
+
+
+def harvest_kbins(s: requests.Session) -> dict:
+    """KB손해보험 상품목록(약관) — 10건 단위 목록 POST + 상품별 판매기간·약관/사업방법서/상품요약서 PDF."""
+    s.get(f"{KB_BASE}/CG802030001.ec", timeout=40)
+    list_path = CACHE / "kbins_products.json"
+    detail_path = CACHE / "kbins_detail.json"
+    if list_path.exists():
+        rows = json.loads(list_path.read_text(encoding="utf-8"))
+    else:
+        rows, seen, page = [], set(), 1
+        while page <= 200:
+            r = s.post(f"{KB_BASE}/CG802030001.ec",
+                       data=_kb_form(devonTargetRow=str(1 + (page - 1) * 10)), timeout=45)
+            r.encoding = "euc-kr"
+            found = re.findall(r"detail\('(\d+)','(\d+)','(\d+)'\)[^>]*>([^<]*)<", r.text)
+            new = [f for f in found if f[0] not in seen]
+            if not new:
+                break
+            for code, gubun, seq, name in new:
+                seen.add(code)
+                rows.append({"code": code, "gubun": gubun, "seq": seq,
+                             "name": re.sub(r"\s+", " ", name).strip()})
+            page += 1
+            time.sleep(0.05)
+        list_path.write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
+    log(f"[KB손보] 상품 {len(rows)}개")
+
+    detail: dict = json.loads(detail_path.read_text(encoding="utf-8")) if detail_path.exists() else {}
+    for i, row in enumerate(rows, 1):
+        if row["code"] in detail:
+            continue
+        try:
+            r = s.post(f"{KB_BASE}/CG802030002.ec",
+                       data=_kb_form(gubun=row["gubun"], bojongNo=row["code"], bojongSeq=row["seq"]),
+                       timeout=45)
+            r.encoding = "euc-kr"
+            detail[row["code"]] = r.text
+        except Exception as e:  # noqa: BLE001
+            log(f"[KB손보] {row['name']} 상세 실패: {e}")
+            continue
+        if i % 20 == 0 or i == len(rows):
+            detail_path.write_text(json.dumps(detail, ensure_ascii=False), encoding="utf-8")
+            log(f"  {i}/{len(rows)} 상세 수집")
+            time.sleep(0.05)
+
+    products = []
+    for row in rows:
+        h = detail.get(row["code"]) or ""
+        if not h:
+            continue
+        title = re.search(r'<td class="tit">(.*?)</td>', h, re.S)
+        name = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", title.group(1))).strip() if title else row["name"]
+        group = ""
+        m = re.match(r"\[(.*?)\]\s*(.*)", name)
+        if m:
+            group, name = m.group(1), m.group(2)
+        versions = []
+        for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", h, re.S):
+            dates = re.findall(r'<td class="vfont_s02">(\d{8})</td>', tr)
+            if not dates:
+                continue
+            docs = []
+            for m2 in re.finditer(r'fileNm=([^"]+\.pdf)"[\s\S]{0,300}?alt="([^"]*)"', tr):
+                fn, alt = m2.group(1), m2.group(2)
+                kind = next((k for word, k in KB_KIND_BY_ALT if word in alt), None)
+                if not kind:
+                    continue
+                docs.append({"kind": kind, "url": f"{KB_BASE}/CG802030003.ec?fileNm={fn}"})
+            if not docs:
+                continue
+            start, end = ymd(dates[0]), (ymd(dates[1]) if len(dates) > 1 else None)
+            if end and end >= "9999-01-01":
+                end = None
+            versions.append({"sale_start": start, "sale_end": end,
+                             "status": "판매중" if end is None else "판매중지", "docs": docs})
+        if not versions:
+            continue
+        uniq = {}
+        for v in versions:
+            key = (v["sale_start"], tuple(sorted(d["url"] for d in v["docs"])))
+            uniq[key] = v
+        versions = sorted(uniq.values(), key=lambda v: v["sale_start"] or "")
+        products.append({"code": f"kbins:{row['code']}", "name": name or row["name"],
+                         "group": group, "kind": group, "channel": "", "versions": versions})
+    log(f"[KB손보] 문서 있는 상품 {len(products)}개 / 판매기간 {sum(len(p['versions']) for p in products)}건")
+    return {
+        "source": "KB손해보험 상품목록(약관)",
+        "source_url": f"{KB_BASE}/CG802030001.ec",
+        "insurer_id": "insurer-004",
+        "insurer": "KB손해보험",
+        "products": products,
+    }
+
+
+# ---------------------------------------------------------------- 롯데손해보험
+LOTTE_BASE = "https://www.lotteins.co.kr"
+LOTTE_DOC_KIND = (("SB", "business_method"), ("YOYAK", "product_summary"), ("YAK", "policy_terms"))
+
+
+def _lotte_post(s: requests.Session, **kw) -> str:
+    data = {"ops_tc": "dfi.c.d.g.cmd.Cdg079Cmd", "task": "", "rtnUri": "/web/C/D/H/cdh190_result.jsp",
+            "lcode": "", "mcode": "", "scode": "", "startdate": "", "issale": "Y", "srcPrdNm": ""}
+    data.update(kw)
+    r = s.post(f"{LOTTE_BASE}/CChannelSvl", data=data, timeout=45)
+    r.encoding = "euc-kr"
+    return r.text
+
+
+def harvest_lotte(s: requests.Session) -> dict:
+    """롯데손해보험 상품목록 — 상품군(step2) → 상품(step3) → 판매기간(step4) 4단계 POST."""
+    page = s.get(f"{LOTTE_BASE}/web/C/D/H/cdh190.jsp", timeout=45)
+    page.encoding = "euc-kr"
+    cats = []
+    for lcode, mcode, _i, _g, label in re.findall(
+            r"step2\('(\d+)','(\d+)',\s*(\d+),\s*(\d+)\);?\"?>\s*([^<]+)</a>", page.text):
+        cats.append((lcode, mcode, label.strip()))
+    cats = list(dict.fromkeys(cats))
+    log(f"[롯데손보] 상품군 {len(cats)}개")
+    state_path = CACHE / "lotte_products.json"
+    state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {"cats": [], "products": {}}
+    # 이전 실행에서 step4 문서 파싱이 실패한 빈 버전은 버리고 다시 받는다
+    for p in state["products"].values():
+        p["versions"] = [v for v in p.get("versions") or [] if v.get("docs")]
+    done_labels = set(state["cats"])
+    done = {f"{l}:{m}" for l, m, label in cats if label in done_labels}
+
+    for lcode, mcode, label in cats:
+        cat_key = f"{lcode}:{mcode}"
+        has_rows = any(p["lcode"] == lcode and p["mcode"] == mcode for p in state["products"].values())
+        if cat_key in done and has_rows:
+            continue
+        for issale, task2 in (("Y", "gostep2issale"), ("N", "gostep2isnotsale")):
+            h = _lotte_post(s, task=task2, lcode=lcode, mcode=mcode, issale=issale)
+            found = re.findall(
+                    r"step3\('(\d+)','(\d+)','(\d+)'\);?[^>]*>\s*<span>([^<]+)</span>", h)
+            # 판매중지 상품은 한 상품군에 1,000건을 넘어 최신 40건까지만 본다(일일 실행 시간 상한)
+            cap = None if issale == "Y" else 40
+            for _l, _m, scode, pname in (found[:cap] if cap else found):
+                key = f"{issale}|{lcode}|{mcode}|{scode}"
+                p = state["products"].setdefault(key, {
+                    "lcode": lcode, "mcode": mcode, "scode": scode, "issale": issale,
+                    "name": re.sub(r"\s+", " ", pname).strip(), "group": label, "versions": []})
+                if p["versions"]:
+                    continue
+                try:
+                    h3 = _lotte_post(s, task="gostep3issale" if issale == "Y" else "gostep3isnotsale",
+                                     lcode=lcode, mcode=mcode, scode=scode, issale=issale)
+                except Exception as e:  # noqa: BLE001
+                    log(f"[롯데손보] {p['name']} 판매기간 실패: {e}")
+                    continue
+                periods = re.findall(r"step4\('\d+','\d+','\d+','(\d{8})'\)", h3)
+                for start in sorted(set(periods), reverse=True)[:6]:
+                    try:
+                        h4 = _lotte_post(s, task="gostep4issale" if issale == "Y" else "gostep4isnotsale",
+                                         lcode=lcode, mcode=mcode, scode=scode, startdate=start, issale=issale)
+                    except Exception as e:  # noqa: BLE001
+                        log(f"[롯데손보] {p['name']} {start} 문서 실패: {e}")
+                        continue
+                    docs = []
+                    for href, title in re.findall(
+                            r"href=(/upload/[^\s'\"<>]+\.pdf)[^>]*title='([^']*)'", h4):
+                        kind = next((k for word, k in (("사업방법서", "business_method"),
+                                                       ("상품요약서", "product_summary"),
+                                                       ("약관", "policy_terms"),
+                                                       ("설명서", "product_description")) if word in title), None)
+                        if not kind:
+                            base = href.rsplit("/", 1)[-1].upper()
+                            kind = next((k for word, k in LOTTE_DOC_KIND if word in base), None)
+                        if not kind:
+                            continue
+                        docs.append({"kind": kind, "url": urljoin(LOTTE_BASE, href)})
+                    if not docs:
+                        continue
+                    p["versions"].append({
+                        "sale_start": ymd(start), "sale_end": None,
+                        "status": "판매중" if issale == "Y" and start == max(periods) else "판매중지",
+                        "docs": docs})
+                    time.sleep(0.05)
+        got = sum(1 for p in state["products"].values()
+                  if p["lcode"] == lcode and p["mcode"] == mcode and p["versions"])
+        if got:
+            done.add(cat_key)
+        state["cats"] = sorted(done_labels | {label for l, m, label in cats if f"{l}:{m}" in done})
+        state_path.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
+        log(f"[롯데손보] {label} · 문서 확보 상품 {got}개")
+
+    products = []
+    for key, p in state["products"].items():
+        if not p["versions"]:
+            continue
+        products.append({"code": f"lotte:{p['scode']}", "name": p["name"], "group": p["group"],
+                         "kind": p["group"], "channel": "",
+                         "versions": sorted(p["versions"], key=lambda v: v["sale_start"] or "")})
+    log(f"[롯데손보] 문서 있는 상품 {len(products)}개 / 판매기간 {sum(len(p['versions']) for p in products)}건")
+    return {
+        "source": "롯데손해보험 상품목록",
+        "source_url": f"{LOTTE_BASE}/web/C/D/H/cdh190.jsp",
+        "insurer_id": "insurer-007",
+        "insurer": "롯데손해보험",
+        "products": products,
+    }
+
+
+# ---------------------------------------------------------------- AIG손해보험
+AIG_BASE = "https://www.aig.co.kr"
+AIG_KIND_FIELDS = (("clauFileId", "clauFileSeqn", "policy_terms"),
+                   ("bzMthdFileId", "bzMthdFileSeqn", "business_method"),
+                   ("prodSmryFileId", "prodSmryFileSeqn", "product_summary"),
+                   ("prodMadcFileNm", "prodMadcFileSeqn", "product_description"))
+
+
+def _curl_json(url: str, payload: dict) -> dict | None:
+    """AIG는 파이썬 TLS 핸드셰이크를 끊어(SSLZeroReturnError) curl로 호출한다."""
+    import subprocess
+    try:
+        p = subprocess.run(["curl", "-s", "--max-time", "60", "-A", UA, "-H",
+                            "Content-Type: application/json;charset=UTF-8",
+                            "-H", f"Referer: {AIG_BASE}/wo/dpwot001.html?menuId=MS702",
+                            "-X", "POST", "--data-binary", json.dumps(payload), url],
+                           capture_output=True, text=True, timeout=90)
+        return json.loads(p.stdout)
+    except Exception as e:  # noqa: BLE001
+        log(f"[AIG] 호출 실패: {e}")
+        return None
+
+
+def harvest_aig(s: requests.Session) -> dict:  # noqa: ARG001
+    rows: list[dict] = []
+    for use_yn in ("Y", "N"):
+        d = _curl_json(f"{AIG_BASE}/bomservice.do", {
+            "header": {"txCode": "DPWOS002"},
+            "payload": {"useYn": use_yn, "pancLrgCfcd": "01", "pancMdimCfcd": "", "prodCd": "", "pdnm": ""}})
+        got = ((d or {}).get("payload") or {}).get("prodDisclosureList") or []
+        log(f"[AIG] useYn={use_yn} 공시 행 {len(got)}건")
+        rows += got
+    products: dict[str, dict] = {}
+    for row in rows:
+        code = (row.get("prodCd") or "").strip()
+        name = (row.get("pdnm") or "").strip()
+        if not code or not name:
+            continue
+        p = products.setdefault(code, {"code": f"aig:{code}", "name": name,
+                                       "group": (row.get("mclfNm") or "").strip(),
+                                       "kind": (row.get("pancMdimCfcd") or "").strip(),
+                                       "channel": "", "versions": []})
+        docs = []
+        for idf, seqf, kind in AIG_KIND_FIELDS:
+            fid, seq = row.get(idf), row.get(seqf)
+            if not fid or str(fid) in ("0", "None"):
+                continue
+            docs.append({"kind": kind,
+                         "url": f"{AIG_BASE}/downLoadFiles.do?fileId={fid}&fileSeq={seq or 1}&fileType=&fileGb=&viewType="})
+        if not docs:
+            continue
+        start = ymd((row.get("stDt") or "")[:10])
+        end = ymd((row.get("endt") or "")[:10])
+        p["versions"].append({"sale_start": start, "sale_end": end,
+                              "status": "판매중" if (row.get("useYn") == "Y" and not end) else "판매중지",
+                              "docs": docs})
+    for p in products.values():
+        uniq = {}
+        for v in p["versions"]:
+            uniq[(v["sale_start"], tuple(sorted(d["url"] for d in v["docs"])))] = v
+        p["versions"] = sorted(uniq.values(), key=lambda v: v["sale_start"] or "")
+    out = [p for p in products.values() if p["versions"]]
+    log(f"[AIG] 상품 {len(out)}개 / 판매기간 {sum(len(p['versions']) for p in out)}건")
+    return {
+        "source": "AIG손해보험 상품공시 API",
+        "source_url": f"{AIG_BASE}/wo/dpwot001.html?menuId=MS702",
+        "insurer_id": "insurer-011",
+        "insurer": "AIG손해보험",
+        "products": out,
+    }
+
+
 # ---------------------------------------------------------------- 병합/저장
 INSURERS = {}
 
@@ -549,7 +839,7 @@ def strip_member_prefix(product_name: str, member: str) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", default="", help="쉼표 구분: samsungfire,dbins,klia_pub,klia_standards,html")
+    ap.add_argument("--only", default="", help="쉼표 구분: samsungfire,dbins,klia_pub,klia_standards,html,kbins,lotte,aig")
     ap.add_argument("--reuse-cache", action="store_true", help="원천 캐시가 있으면 재수집 생략")
     args = ap.parse_args()
     wanted = {x.strip() for x in args.only.split(",") if x.strip()}
@@ -577,6 +867,12 @@ def main() -> int:
         results["klia_standards"] = cached("klia_standards", lambda: harvest_klia_standards(s))
     if not wanted or "html" in wanted:
         results["html"] = cached("html_links", lambda: harvest_html_links(s))
+    if not wanted or "kbins" in wanted:
+        results["kbins"] = cached("kbins", lambda: harvest_kbins(s))
+    if not wanted or "lotte" in wanted:
+        results["lotte"] = cached("lotte", lambda: harvest_lotte(s))
+    if not wanted or "aig" in wanted:
+        results["aig"] = cached("aig", lambda: harvest_aig(s))
 
     catalog = load_catalog()
     by_insurer: dict[str, dict] = {}
@@ -596,6 +892,16 @@ def main() -> int:
     # DB손보
     if "dbins" in results:
         d = results["dbins"]
+        b = bucket(d["insurer_id"], d["insurer"])
+        b["sources"].add(d["source"])
+        for p in d["products"]:
+            b["products"].append({**p, "source": d["source"]})
+
+    # KB손보·롯데손보·AIG손해보험 (2026-12-07 추가 수집 경로)
+    for key in ("kbins", "lotte", "aig"):
+        if key not in results:
+            continue
+        d = results[key]
         b = bucket(d["insurer_id"], d["insurer"])
         b["sources"].add(d["source"])
         for p in d["products"]:
@@ -689,6 +995,9 @@ def main() -> int:
         "sources": [
             {"name": "삼성화재 상품공시실", "url": "https://www.samsungfire.com/vh/page/VH.REIF0011.do", "kind": "상품공시 API"},
             {"name": "DB손해보험 상품목록 및 기초서류", "url": "https://www.idbins.com/FWMAIV1534.do", "kind": "3단계 상품검색 API"},
+            {"name": "KB손해보험 상품목록(약관)", "url": "https://www.kbinsure.co.kr/CG802030001.ec", "kind": "상품목록·기초서류 POST"},
+            {"name": "롯데손해보험 상품목록", "url": "https://www.lotteins.co.kr/web/C/D/H/cdh190.jsp", "kind": "4단계 상품검색 POST"},
+            {"name": "AIG손해보험 상품공시 API", "url": "https://www.aig.co.kr/wo/dpwot001.html?menuId=MS702", "kind": "bomservice JSON API"},
             {"name": "생명보험협회 공시실 상품비교공시", "url": KLIA_HOST + "/compareDis/prodCompare/assurance/listNew.do", "kind": "상품비교 목록"},
             {"name": "생명보험협회 소비자포털 표준약관", "url": "https://consumer.insure.or.kr/info/standardTerms/list.do", "kind": "표준약관 아카이브"},
         ],

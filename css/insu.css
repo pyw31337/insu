@@ -368,6 +368,108 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .modal__body .doc { white-space: pre-wrap; font-size: 13px; line-height: 1.75; color: var(--ink); background: var(--canvas); border: 1px solid var(--line-soft); border-radius: var(--r-12); padding: 16px; }
 .modal__foot { display: flex; gap: 8px; justify-content: flex-end; padding: 14px 22px; border-top: 1px solid var(--line); }
 
+/* ---------------------------------------------------------------- 전 보종 탐색 */
+.type-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line); border-left: 1px solid var(--line-soft);
+}
+.type-card {
+  display: flex; flex-direction: column; gap: 8px; text-align: left;
+  padding: 18px 18px 16px; border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft);
+  min-height: 126px; transition: background-color .14s ease;
+}
+.type-card:hover { background: var(--canvas); }
+.type-card.is-active { background: var(--accent-soft); }
+.type-card__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.type-card__ico { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--muted); color: var(--ink-2); }
+.type-card__ico .ico { width: 16px; height: 16px; }
+.type-card.is-active .type-card__ico { background: #fff; color: var(--accent); }
+.type-card__short { font-size: 11px; font-weight: 600; color: var(--ink-3); letter-spacing: .02em; }
+.type-card__name { font-size: 14.5px; font-weight: 600; letter-spacing: -.016em; line-height: 1.35; }
+.type-card__meta { font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; margin-top: auto; }
+.type-card__meta b { color: var(--ink-2); font-weight: 600; }
+.type-detail { border-top: 1px solid var(--line-strong); margin-top: 34px; padding-top: 26px; }
+.type-detail__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.type-detail__t { font-size: 24px; font-weight: 700; letter-spacing: -.03em; }
+.type-detail__d { font-size: 13.5px; color: var(--ink-2); margin-top: 6px; max-width: 720px; line-height: 1.6; }
+.type-detail__badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.type-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 26px; border-top: 1px solid var(--line-soft); }
+.type-col { padding: 18px 22px 8px 0; border-right: 1px solid var(--line-soft); min-width: 0; }
+.type-col:last-child { border-right: 0; padding-right: 0; }
+.type-col:nth-child(2), .type-col:nth-child(3) { padding-left: 22px; }
+.type-col__h { font-size: 11.5px; font-weight: 600; color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 12px; }
+.type-item { padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
+.type-item:last-child { border-bottom: 0; }
+.type-item__t { font-size: 13.5px; font-weight: 600; letter-spacing: -.012em; }
+.type-item__d { font-size: 12.5px; color: var(--ink-2); line-height: 1.58; margin-top: 3px; }
+.type-subs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 18px; }
+.type-sub { font-size: 11.5px; color: var(--ink-2); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 5px 10px; background: var(--surface); }
+.type-drill { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin-top: 26px; border-top: 1px solid var(--line); }
+.type-drill__col { padding-top: 16px; min-width: 0; }
+.type-drill__h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.type-drill__h b { font-size: 13px; font-weight: 600; }
+.type-drill__h span { font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.type-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line-soft); }
+.type-row:last-child { border-bottom: 0; }
+.type-row__ins { font-size: 11px; color: var(--ink-3); }
+.type-row__t { font-size: 12.5px; font-weight: 600; letter-spacing: -.012em; line-height: 1.4; }
+.type-row__m { font-size: 11px; color: var(--ink-3); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.type-row__acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.type-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+.type-empty { padding: 18px 0; font-size: 12.5px; color: var(--ink-3); }
+
+/* ---------------------------------------------------------------- 협회 라이브 */
+.live-layout { display: grid; grid-template-columns: minmax(0, 1fr) 316px; gap: 52px; align-items: start; }
+.live-toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.live-toolbar input { flex: 1; min-width: 180px; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-8); font-size: 13px; background: var(--surface); }
+.live-toolbar select { height: 36px; border: 1px solid var(--line); border-radius: var(--r-8); background: var(--surface); font-size: 12.5px; padding: 0 10px; max-width: 180px; }
+.live-item { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 14px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--line-soft); }
+.live-item:last-child { border-bottom: 0; }
+.live-item__d { font-size: 11.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.live-item__t { font-size: 13.5px; font-weight: 600; letter-spacing: -.012em; line-height: 1.45; }
+.live-item__t a:hover { color: var(--accent); }
+.live-item__m { display: flex; align-items: center; gap: 7px; margin-top: 4px; flex-wrap: wrap; }
+.agency { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 5px; font-size: 10.5px; font-weight: 600; letter-spacing: -.004em; white-space: nowrap; background: var(--muted); color: var(--ink-2); }
+.agency--fss { background: var(--accent-soft); color: var(--accent-deep); }
+.agency--klia { background: var(--positive-soft); color: var(--positive); }
+.agency--kidi { background: var(--caution-soft); color: var(--caution); }
+.agency--kiri { background: #eef2f7; color: #3d4c63; }
+.live-side { border-left: 1px solid var(--line); padding-left: 24px; }
+.live-side__t { font-size: 11.5px; font-weight: 600; color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 10px; }
+.live-side .dl-rows > div { padding: 9px 0; }
+.live-side .dk { font-size: 12px; }
+.live-side .dv { font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.newdoc { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+.newdoc:last-child { border-bottom: 0; }
+.newdoc__k { font-size: 10px; color: var(--ink-3); width: 44px; flex: none; padding-top: 2px; }
+.newdoc__t { font-size: 12.5px; line-height: 1.45; color: var(--ink); font-weight: 500; }
+.newdoc__m { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+
+/* ---------------------------------------------------------------- responsive: new blocks */
+@media (max-width: 1240px) {
+  .nav { gap: 18px; }
+  .nav__link { font-size: 13.5px; }
+  .topbar__inner { gap: 18px; }
+}
+@media (max-width: 1120px) {
+  .type-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .live-layout { grid-template-columns: 1fr; gap: 32px; }
+  .live-side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 24px; }
+}
+@media (max-width: 900px) {
+  .type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .type-cols { grid-template-columns: 1fr; }
+  .type-col { border-right: 0; border-bottom: 1px solid var(--line-soft); padding: 16px 0 12px; }
+  .type-col:nth-child(2), .type-col:nth-child(3) { padding-left: 0; }
+  .type-drill { grid-template-columns: 1fr; gap: 0; }
+  .live-item { grid-template-columns: 1fr; gap: 3px; }
+  .live-item__d { order: -1; }
+}
+@media (max-width: 420px) {
+  .type-grid { grid-template-columns: 1fr; }
+  .type-card { min-height: 0; }
+}
+
 /* ---------------------------------------------------------------- footer */
 .footer__grid { grid-template-columns: 1.5fr repeat(3, 1fr); }
 
