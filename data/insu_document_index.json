@@ -1,24 +1,23 @@
 {
 "schema": "letsinsu.document_index.v3",
-"updated_at": "2026-12-06T03:38:34+00:00",
+"updated_at": "2026-12-06T03:47:09+00:00",
 "source": "insu-archive:insu/document_text",
 "count": 644,
 "counts": {
 "documents": 644,
-"with_insurer": 601,
+"with_insurer": 644,
 "text_extracted": 644,
 "low_value": 10,
 "with_product": 371,
 "total_text_chars": 24671260,
 "kinds": {
-"policy_terms": 322,
-"sale_disclosure": 247,
+"unclassified": 10,
 "product_summary": 422,
+"policy_terms": 322,
 "business_method": 95,
-"unclassified": 10
+"sale_disclosure": 247
 },
 "by_insurer": {
-"미상": 43,
 "ABL생명": 10,
 "DB생명": 6,
 "DB손해보험": 74,
@@ -27,7 +26,7 @@
 "KB손해보험": 1,
 "KDB생명": 16,
 "MG손해보험": 8,
-"NH손해보험": 23,
+"NH손해보험": 66,
 "iM라이프생명": 18,
 "교보생명": 28,
 "농협생명": 18,
@@ -52,910 +51,6 @@
 }
 },
 "documents": [
-{
-"sha256": "050dd1c44d84831f19edae7bfa64935726d3e05442ac0b5da9414cf52ca5c27d",
-"title": "정기경영공시",
-"format": "html_text",
-"text_chars": 11476,
-"snippet": "정기경영공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/050dd1c44d84831f19edae7bfa64935726d3e05442ac0b5da9414cf52ca5c27d.txt",
-"indexed_at": "2026-12-06T00:38:01.865046+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "1420ed7086d39af3f750acaf13719c83da98cf4bff8f104f65d7c310c1e3c775",
-"title": "공시이용안내",
-"format": "html_text",
-"text_chars": 13092,
-"snippet": "공시이용안내 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"product_summary",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/1420ed7086d39af3f750acaf13719c83da98cf4bff8f104f65d7c310c1e3c775.txt",
-"indexed_at": "2026-12-06T00:38:01.904469+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "208d32b36b8011e46f47aa84f63747bafb392b2472fc0d89689b087c5c7f6f3a",
-"title": "적용이율공시",
-"format": "html_text",
-"text_chars": 56981,
-"snippet": "적용이율공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/208d32b36b8011e46f47aa84f63747bafb392b2472fc0d89689b087c5c7f6f3a.txt",
-"indexed_at": "2026-12-06T00:38:01.942981+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "2261f5008bb8147c4eaeeeb684bcc5b4764a5219497531b77cc23b5e17ddfae4",
-"title": "가격공시",
-"format": "html_text",
-"text_chars": 12598,
-"snippet": "가격공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2261f5008bb8147c4eaeeeb684bcc5b4764a5219497531b77cc23b5e17ddfae4.txt",
-"indexed_at": "2026-12-06T00:38:01.950411+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "24ad6e58411c438b09bde6a87e011479b157607e81c372d33a80afed3ad7f9b9",
-"title": "모집수수료율공시",
-"format": "html_text",
-"text_chars": 16763,
-"snippet": "모집수수료율공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/24ad6e58411c438b09bde6a87e011479b157607e81c372d33a80afed3ad7f9b9.txt",
-"indexed_at": "2026-12-06T00:38:01.972162+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "24c3d0db9a4520135b1931c286604532887a471c0b6aa9056933c823917284cf",
-"title": "홈페이지이용약관",
-"format": "html_text",
-"text_chars": 15703,
-"snippet": "홈페이지이용약관 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/24c3d0db9a4520135b1931c286604532887a471c0b6aa9056933c823917284cf.txt",
-"indexed_at": "2026-12-06T00:38:01.979202+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "25e85cae3a62e02c49101bc82aa72d7f7ea052a2202fde621fa799cd1196cd1b",
-"title": "정기경영공시",
-"format": "html_text",
-"text_chars": 11476,
-"snippet": "정기경영공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/25e85cae3a62e02c49101bc82aa72d7f7ea052a2202fde621fa799cd1196cd1b.txt",
-"indexed_at": "2026-12-06T00:38:01.982643+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "2c27a0f5b53250333071a76ac42ae0e1e6f6d8f976e9335f42399e51605aeabe",
-"title": "정기경영공시",
-"format": "html_text",
-"text_chars": 11476,
-"snippet": "정기경영공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2c27a0f5b53250333071a76ac42ae0e1e6f6d8f976e9335f42399e51605aeabe.txt",
-"indexed_at": "2026-12-06T00:38:02.001487+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "309a070612ab494b07ad22a0cfdae26bff086a3e7aed0b13cd9bb0e2509f7dec",
-"title": "가격공시",
-"format": "html_text",
-"text_chars": 12598,
-"snippet": "가격공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/309a070612ab494b07ad22a0cfdae26bff086a3e7aed0b13cd9bb0e2509f7dec.txt",
-"indexed_at": "2026-12-06T00:38:02.023710+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "389ed9c448edc40f9413d090eb67aa6171175776c2a354c9151495a9e1981e0f",
-"title": "재무공시",
-"format": "html_text",
-"text_chars": 10257,
-"snippet": "재무공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/389ed9c448edc40f9413d090eb67aa6171175776c2a354c9151495a9e1981e0f.txt",
-"indexed_at": "2026-12-06T00:38:02.051855+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "3b7a88db7da2e3e5e2aaa4c99f0b12453dd61ec7e3e7f46906fe25b80b7297e9",
-"title": "재무공시",
-"format": "html_text",
-"text_chars": 10257,
-"snippet": "재무공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3b7a88db7da2e3e5e2aaa4c99f0b12453dd61ec7e3e7f46906fe25b80b7297e9.txt",
-"indexed_at": "2026-12-06T00:38:02.057721+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "3d9a6de24d2440423062dc7bac8e29aa640bd819b62764b1e431eeff34b6aa7f",
-"title": "가격공시",
-"format": "html_text",
-"text_chars": 12598,
-"snippet": "가격공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3d9a6de24d2440423062dc7bac8e29aa640bd819b62764b1e431eeff34b6aa7f.txt",
-"indexed_at": "2026-12-06T00:38:02.064217+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "3ebdc997e15f78679e81251e80a0e19e5869b98b12b875a055012200b5d092aa",
-"title": "공시이용안내",
-"format": "html_text",
-"text_chars": 13092,
-"snippet": "공시이용안내 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"product_summary",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3ebdc997e15f78679e81251e80a0e19e5869b98b12b875a055012200b5d092aa.txt",
-"indexed_at": "2026-12-06T00:38:02.067382+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "4d30e79b146802f1a049e787cb0440f320ccc9ece54d5aad774ee0aee59f3a54",
-"title": "정기경영공시",
-"format": "html_text",
-"text_chars": 11476,
-"snippet": "정기경영공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4d30e79b146802f1a049e787cb0440f320ccc9ece54d5aad774ee0aee59f3a54.txt",
-"indexed_at": "2026-12-06T00:38:02.119274+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "4f4af584867d03d857e2b010fbf6173ae058b52ebe00ca306cd49fc6dccea794",
-"title": "정기경영공시",
-"format": "html_text",
-"text_chars": 11476,
-"snippet": "정기경영공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4f4af584867d03d857e2b010fbf6173ae058b52ebe00ca306cd49fc6dccea794.txt",
-"indexed_at": "2026-12-06T00:38:02.122576+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "50219163777fb9b58d2452d8aff1d985fdcd1954ea40f65b31cbc5ab30423d1d",
-"title": "보험상품공시-판매상품",
-"format": "html_text",
-"text_chars": 10458,
-"snippet": "보험상품공시-판매상품 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"product_summary",
-"business_method",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/50219163777fb9b58d2452d8aff1d985fdcd1954ea40f65b31cbc5ab30423d1d.txt",
-"indexed_at": "2026-12-06T00:38:02.130834+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "525befa24f9bc4d86ca95170f8c612672251470d04c607e51014bfff42ab37c2",
-"title": "적용이율공시",
-"format": "html_text",
-"text_chars": 56981,
-"snippet": "적용이율공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/525befa24f9bc4d86ca95170f8c612672251470d04c607e51014bfff42ab37c2.txt",
-"indexed_at": "2026-12-06T00:38:02.140931+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "585e44c80aa1386764853eaad4cc33f588ec1faf71a9d0bf769a50210dfa05f7",
-"title": "보험상품공시-판매상품",
-"format": "html_text",
-"text_chars": 10458,
-"snippet": "보험상품공시-판매상품 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"product_summary",
-"business_method",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/585e44c80aa1386764853eaad4cc33f588ec1faf71a9d0bf769a50210dfa05f7.txt",
-"indexed_at": "2026-12-06T00:38:02.183600+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "5e2bebefe7843282e39e38190ddb41a653ad5980761a5fcb4f57e2abc55cf621",
-"title": "공시이용안내",
-"format": "html_text",
-"text_chars": 13092,
-"snippet": "공시이용안내 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"product_summary",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/5e2bebefe7843282e39e38190ddb41a653ad5980761a5fcb4f57e2abc55cf621.txt",
-"indexed_at": "2026-12-06T00:38:02.210686+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "63d26b20e63f30552368fdc8b0ad105afd65485877622337d91021ca660cd4fd",
-"title": "지배구조공시",
-"format": "html_text",
-"text_chars": 10700,
-"snippet": "지배구조공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [
-"2026-03-30",
-"2026-04-08",
-"2026-04-29",
-"2026-07-02",
-"2026-08-04"
-],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/63d26b20e63f30552368fdc8b0ad105afd65485877622337d91021ca660cd4fd.txt",
-"indexed_at": "2026-12-06T00:38:02.220259+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "71f741b5e9745446e7e0874306c4d186f3f9b52186f0b2bbeb28efc5d594ee00",
-"title": "공시이용안내",
-"format": "html_text",
-"text_chars": 13092,
-"snippet": "공시이용안내 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"product_summary",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/71f741b5e9745446e7e0874306c4d186f3f9b52186f0b2bbeb28efc5d594ee00.txt",
-"indexed_at": "2026-12-06T00:38:02.262045+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "8ef3e32b2103e4b63f0ff6d5f0011c6821e71cfb9d045f59e1319fe26e8cedc1",
-"title": "지배구조공시",
-"format": "html_text",
-"text_chars": 10700,
-"snippet": "지배구조공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [
-"2026-03-30",
-"2026-04-08",
-"2026-04-29",
-"2026-07-02",
-"2026-08-04"
-],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8ef3e32b2103e4b63f0ff6d5f0011c6821e71cfb9d045f59e1319fe26e8cedc1.txt",
-"indexed_at": "2026-12-06T00:38:02.358146+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "9396a9692f60620c9c815a6c3438b61eab0f63df82280ac37ea988f9038b43b4",
-"title": "지배구조공시",
-"format": "html_text",
-"text_chars": 10700,
-"snippet": "지배구조공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [
-"2026-03-30",
-"2026-04-08",
-"2026-04-29",
-"2026-07-02",
-"2026-08-04"
-],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9396a9692f60620c9c815a6c3438b61eab0f63df82280ac37ea988f9038b43b4.txt",
-"indexed_at": "2026-12-06T00:38:02.383146+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "94244b4de0701eee3fcfe360dce3c2a54692f34c3c5f726d4a7432e1014c4c56",
-"title": "로그인",
-"format": "html_text",
-"text_chars": 40239,
-"snippet": "로그인 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인실",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/94244b4de0701eee3fcfe360dce3c2a54692f34c3c5f726d4a7432e1014c4c56.txt",
-"indexed_at": "2026-12-06T00:38:02.395204+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "958c83c56a69c4a22877dbb85946094371e17b4e81a7da469f44e72d179685dd",
-"title": "가격공시",
-"format": "html_text",
-"text_chars": 12598,
-"snippet": "가격공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/958c83c56a69c4a22877dbb85946094371e17b4e81a7da469f44e72d179685dd.txt",
-"indexed_at": "2026-12-06T00:38:02.398840+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "9bb3059080c7554187b296b625e662b7733cba75416681bf5e29d69c858926df",
-"title": "정기경영공시",
-"format": "html_text",
-"text_chars": 11476,
-"snippet": "정기경영공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9bb3059080c7554187b296b625e662b7733cba75416681bf5e29d69c858926df.txt",
-"indexed_at": "2026-12-06T00:38:02.419886+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "a0959d7c8b0e405c68d4411eeea7cf9b38d38ff8df6e50735e1304c4da49917c",
-"title": "수시경영공시",
-"format": "html_text",
-"text_chars": 10735,
-"snippet": "수시경영공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [
-"2026-04-23",
-"2026-04-29",
-"2026-05-28",
-"2026-06-25",
-"2026-06-30",
-"2026-07-24",
-"2026-10-14"
-],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a0959d7c8b0e405c68d4411eeea7cf9b38d38ff8df6e50735e1304c4da49917c.txt",
-"indexed_at": "2026-12-06T00:38:02.432796+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "a62e87931e8487a2ede297d13a7dc1f7d6fe6d0e0a3fc2b18ae524af9c8bd8da",
-"title": "재무공시",
-"format": "html_text",
-"text_chars": 10257,
-"snippet": "재무공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a62e87931e8487a2ede297d13a7dc1f7d6fe6d0e0a3fc2b18ae524af9c8bd8da.txt",
-"indexed_at": "2026-12-06T00:38:02.454935+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "b104de8a076c9ee51df5610d182ecdb5b1a51ef7834f7f2a89330564ab5c08eb",
-"title": "홈페이지이용약관",
-"format": "html_text",
-"text_chars": 15703,
-"snippet": "홈페이지이용약관 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b104de8a076c9ee51df5610d182ecdb5b1a51ef7834f7f2a89330564ab5c08eb.txt",
-"indexed_at": "2026-12-06T00:38:02.507650+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "b218c3eb8d3f2e7bba8115e4f1c996fca69fdb2aaa08c9621534bc802a09d15a",
-"title": "로그인",
-"format": "html_text",
-"text_chars": 40239,
-"snippet": "로그인 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인실",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b218c3eb8d3f2e7bba8115e4f1c996fca69fdb2aaa08c9621534bc802a09d15a.txt",
-"indexed_at": "2026-12-06T00:38:02.512643+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "b8b5639974b20f917d200cf8b559375adcd6a54719f9bd50cc156eb18c73ec32",
-"title": "민원건수공시",
-"format": "html_text",
-"text_chars": 70387,
-"snippet": "민원건수공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 --> 다이렉트 보장분석 --> 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 다펫할인(펫보험)신청",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [
-"2015.1",
-"2015.1.1",
-"2015.10.1",
-"2015.12.31",
-"2015.2",
-"2015.3",
-"2015.3.31",
-"2015.4",
-"2015.4.1",
-"2015.6.30",
-"2015.7.1",
-"2015.9.30",
-"2016.01.01",
-"2016.03.31",
-"2016.04.01",
-"2016.06.30",
-"2016.07.01",
-"2016.09.30",
-"2016.1",
-"2016.10.01",
-"2016.12.31",
-"2016.2",
-"2017.01.01",
-"2017.03.31",
-"2017.04.01",
-"2017.06.30",
-"2017.07.01",
-"2017.09.30",
-"2017.10.01",
-"2017.12.31",
-"2018.01.01",
-"2018.03.31",
-"2018.04.01",
-"2018.06.30",
-"2018.07.01",
-"2018.09.30",
-"2018.10.01",
-"2018.12.31",
-"2019.01.01",
-"2019.03.31"
-],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b8b5639974b20f917d200cf8b559375adcd6a54719f9bd50cc156eb18c73ec32.txt",
-"indexed_at": "2026-12-06T00:38:02.535402+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "bae23664b9fd809948666f766fdb379a38b9525fb30dea989a0698852c797ae9",
-"title": "모집수수료율공시",
-"format": "html_text",
-"text_chars": 16763,
-"snippet": "모집수수료율공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/bae23664b9fd809948666f766fdb379a38b9525fb30dea989a0698852c797ae9.txt",
-"indexed_at": "2026-12-06T00:38:02.546396+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "bf1dec17da22a67270c5d88b5247694e52310747ce1198a6bf1348732e0f902d",
-"title": "수시경영공시",
-"format": "html_text",
-"text_chars": 10735,
-"snippet": "수시경영공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [
-"2026-04-23",
-"2026-04-29",
-"2026-05-28",
-"2026-06-25",
-"2026-06-30",
-"2026-07-24",
-"2026-10-14"
-],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/bf1dec17da22a67270c5d88b5247694e52310747ce1198a6bf1348732e0f902d.txt",
-"indexed_at": "2026-12-06T00:38:02.556987+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "bfbf8682617b513cb1ff7c488992675f109af736a73a732cdd1ad94fc6e33149",
-"title": "가격공시",
-"format": "html_text",
-"text_chars": 12598,
-"snippet": "가격공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/bfbf8682617b513cb1ff7c488992675f109af736a73a732cdd1ad94fc6e33149.txt",
-"indexed_at": "2026-12-06T00:38:02.563632+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "c20c2a00ad83a466f72be310ae1f130c92c6ff9e0ad004fd4dad5012cab23d25",
-"title": "대출기준금리공시",
-"format": "html_text",
-"text_chars": 11535,
-"snippet": "대출기준금리공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c20c2a00ad83a466f72be310ae1f130c92c6ff9e0ad004fd4dad5012cab23d25.txt",
-"indexed_at": "2026-12-06T00:38:02.585111+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "c6a72d9fa698c5746e88d0730b0d674cd92d7f9fb9b586ecefed2352b29a970e",
-"title": "대출기준금리공시",
-"format": "html_text",
-"text_chars": 11535,
-"snippet": "대출기준금리공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c6a72d9fa698c5746e88d0730b0d674cd92d7f9fb9b586ecefed2352b29a970e.txt",
-"indexed_at": "2026-12-06T00:38:02.599267+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "c8b4c2b92d8bf8e175d5178513ff6ccd0905a67a417a7d90b202e326cba29ece",
-"title": "홈페이지이용약관",
-"format": "html_text",
-"text_chars": 15703,
-"snippet": "홈페이지이용약관 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c8b4c2b92d8bf8e175d5178513ff6ccd0905a67a417a7d90b202e326cba29ece.txt",
-"indexed_at": "2026-12-06T00:38:02.611436+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "c99f1e03b407d07fce70b880a2a36548f981ca2e67da244fe10a69ef65d3ec78",
-"title": "가격공시",
-"format": "html_text",
-"text_chars": 12598,
-"snippet": "가격공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c99f1e03b407d07fce70b880a2a36548f981ca2e67da244fe10a69ef65d3ec78.txt",
-"indexed_at": "2026-12-06T00:38:02.617774+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "cad284b6195dcde5e1fe55015ca059625192ed377c617fbd78e24903b40cacfe",
-"title": "보험상품공시-판매상품",
-"format": "html_text",
-"text_chars": 10458,
-"snippet": "보험상품공시-판매상품 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"product_summary",
-"business_method",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/cad284b6195dcde5e1fe55015ca059625192ed377c617fbd78e24903b40cacfe.txt",
-"indexed_at": "2026-12-06T00:38:02.620715+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "d75d474077641e5dfa7a3986ae672836d18efd262a9c809fdad6f99965301cb4",
-"title": "공시이용안내",
-"format": "html_text",
-"text_chars": 13092,
-"snippet": "공시이용안내 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"product_summary",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d75d474077641e5dfa7a3986ae672836d18efd262a9c809fdad6f99965301cb4.txt",
-"indexed_at": "2026-12-06T00:38:02.648755+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "ed5cc4ffbab69e60d952fe03638e8ced5c29d79f916439cb6f2a133e0c91cd5a",
-"title": "로그인",
-"format": "html_text",
-"text_chars": 40239,
-"snippet": "로그인 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인실",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/ed5cc4ffbab69e60d952fe03638e8ced5c29d79f916439cb6f2a133e0c91cd5a.txt",
-"indexed_at": "2026-12-06T00:38:02.716196+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "f7295039d30f7b959b7570766a24f29a0cddd1844c6222f9b52d419cd6a86d8d",
-"title": "로그인",
-"format": "html_text",
-"text_chars": 40239,
-"snippet": "로그인 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인실",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/f7295039d30f7b959b7570766a24f29a0cddd1844c6222f9b52d419cd6a86d8d.txt",
-"indexed_at": "2026-12-06T00:38:02.740257+00:00",
-"origin": "legacy-archive"
-},
-{
-"sha256": "fdab2da25a6160b6a4de5a04eeb5f4790bff522e6f5990b74ad2263515fca387",
-"title": "공시이용안내",
-"format": "html_text",
-"text_chars": 13092,
-"snippet": "공시이용안내 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
-"low_value": false,
-"document_kinds": [
-"policy_terms",
-"product_summary",
-"sale_disclosure"
-],
-"date_candidates": [],
-"insurer_id": null,
-"insurer": null,
-"source_url": null,
-"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/fdab2da25a6160b6a4de5a04eeb5f4790bff522e6f5990b74ad2263515fca387.txt",
-"indexed_at": "2026-12-06T00:38:02.762868+00:00",
-"origin": "legacy-archive"
-},
 {
 "sha256": "72f27abe398c1e6ed634b53113cd3ed446883e82ef50bb9795ec1057b58309f1",
 "title": "해외 접속 제한 안내 해외에서 접속하신 경우 한시적으로 접속을 제한하고 있습니다. 최근 뉴스 등을 통해 보도…",
@@ -5216,6 +4311,910 @@
 "source_url": "https://www.nhfire.co.kr/fpsProtection/fpsprotectionComplAnnounce.nhfire",
 "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/feeb96b67c428559adba22a42038e296776ff7d9d807e5d4c6291e80c8a8f917.txt",
 "indexed_at": "2026-12-06T00:38:02.777253+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "050dd1c44d84831f19edae7bfa64935726d3e05442ac0b5da9414cf52ca5c27d",
+"title": "정기경영공시",
+"format": "html_text",
+"text_chars": 11476,
+"snippet": "정기경영공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/050dd1c44d84831f19edae7bfa64935726d3e05442ac0b5da9414cf52ca5c27d.txt",
+"indexed_at": "2026-12-06T00:38:01.865046+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "1420ed7086d39af3f750acaf13719c83da98cf4bff8f104f65d7c310c1e3c775",
+"title": "공시이용안내",
+"format": "html_text",
+"text_chars": 13092,
+"snippet": "공시이용안내 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"product_summary",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/1420ed7086d39af3f750acaf13719c83da98cf4bff8f104f65d7c310c1e3c775.txt",
+"indexed_at": "2026-12-06T00:38:01.904469+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "208d32b36b8011e46f47aa84f63747bafb392b2472fc0d89689b087c5c7f6f3a",
+"title": "적용이율공시",
+"format": "html_text",
+"text_chars": 56981,
+"snippet": "적용이율공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/208d32b36b8011e46f47aa84f63747bafb392b2472fc0d89689b087c5c7f6f3a.txt",
+"indexed_at": "2026-12-06T00:38:01.942981+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "2261f5008bb8147c4eaeeeb684bcc5b4764a5219497531b77cc23b5e17ddfae4",
+"title": "가격공시",
+"format": "html_text",
+"text_chars": 12598,
+"snippet": "가격공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2261f5008bb8147c4eaeeeb684bcc5b4764a5219497531b77cc23b5e17ddfae4.txt",
+"indexed_at": "2026-12-06T00:38:01.950411+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "24ad6e58411c438b09bde6a87e011479b157607e81c372d33a80afed3ad7f9b9",
+"title": "모집수수료율공시",
+"format": "html_text",
+"text_chars": 16763,
+"snippet": "모집수수료율공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/24ad6e58411c438b09bde6a87e011479b157607e81c372d33a80afed3ad7f9b9.txt",
+"indexed_at": "2026-12-06T00:38:01.972162+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "24c3d0db9a4520135b1931c286604532887a471c0b6aa9056933c823917284cf",
+"title": "홈페이지이용약관",
+"format": "html_text",
+"text_chars": 15703,
+"snippet": "홈페이지이용약관 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/24c3d0db9a4520135b1931c286604532887a471c0b6aa9056933c823917284cf.txt",
+"indexed_at": "2026-12-06T00:38:01.979202+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "25e85cae3a62e02c49101bc82aa72d7f7ea052a2202fde621fa799cd1196cd1b",
+"title": "정기경영공시",
+"format": "html_text",
+"text_chars": 11476,
+"snippet": "정기경영공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/25e85cae3a62e02c49101bc82aa72d7f7ea052a2202fde621fa799cd1196cd1b.txt",
+"indexed_at": "2026-12-06T00:38:01.982643+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "2c27a0f5b53250333071a76ac42ae0e1e6f6d8f976e9335f42399e51605aeabe",
+"title": "정기경영공시",
+"format": "html_text",
+"text_chars": 11476,
+"snippet": "정기경영공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2c27a0f5b53250333071a76ac42ae0e1e6f6d8f976e9335f42399e51605aeabe.txt",
+"indexed_at": "2026-12-06T00:38:02.001487+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "309a070612ab494b07ad22a0cfdae26bff086a3e7aed0b13cd9bb0e2509f7dec",
+"title": "가격공시",
+"format": "html_text",
+"text_chars": 12598,
+"snippet": "가격공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/309a070612ab494b07ad22a0cfdae26bff086a3e7aed0b13cd9bb0e2509f7dec.txt",
+"indexed_at": "2026-12-06T00:38:02.023710+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "389ed9c448edc40f9413d090eb67aa6171175776c2a354c9151495a9e1981e0f",
+"title": "재무공시",
+"format": "html_text",
+"text_chars": 10257,
+"snippet": "재무공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/389ed9c448edc40f9413d090eb67aa6171175776c2a354c9151495a9e1981e0f.txt",
+"indexed_at": "2026-12-06T00:38:02.051855+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "3b7a88db7da2e3e5e2aaa4c99f0b12453dd61ec7e3e7f46906fe25b80b7297e9",
+"title": "재무공시",
+"format": "html_text",
+"text_chars": 10257,
+"snippet": "재무공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3b7a88db7da2e3e5e2aaa4c99f0b12453dd61ec7e3e7f46906fe25b80b7297e9.txt",
+"indexed_at": "2026-12-06T00:38:02.057721+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "3d9a6de24d2440423062dc7bac8e29aa640bd819b62764b1e431eeff34b6aa7f",
+"title": "가격공시",
+"format": "html_text",
+"text_chars": 12598,
+"snippet": "가격공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3d9a6de24d2440423062dc7bac8e29aa640bd819b62764b1e431eeff34b6aa7f.txt",
+"indexed_at": "2026-12-06T00:38:02.064217+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "3ebdc997e15f78679e81251e80a0e19e5869b98b12b875a055012200b5d092aa",
+"title": "공시이용안내",
+"format": "html_text",
+"text_chars": 13092,
+"snippet": "공시이용안내 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"product_summary",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3ebdc997e15f78679e81251e80a0e19e5869b98b12b875a055012200b5d092aa.txt",
+"indexed_at": "2026-12-06T00:38:02.067382+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "4d30e79b146802f1a049e787cb0440f320ccc9ece54d5aad774ee0aee59f3a54",
+"title": "정기경영공시",
+"format": "html_text",
+"text_chars": 11476,
+"snippet": "정기경영공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4d30e79b146802f1a049e787cb0440f320ccc9ece54d5aad774ee0aee59f3a54.txt",
+"indexed_at": "2026-12-06T00:38:02.119274+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "4f4af584867d03d857e2b010fbf6173ae058b52ebe00ca306cd49fc6dccea794",
+"title": "정기경영공시",
+"format": "html_text",
+"text_chars": 11476,
+"snippet": "정기경영공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4f4af584867d03d857e2b010fbf6173ae058b52ebe00ca306cd49fc6dccea794.txt",
+"indexed_at": "2026-12-06T00:38:02.122576+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "50219163777fb9b58d2452d8aff1d985fdcd1954ea40f65b31cbc5ab30423d1d",
+"title": "보험상품공시-판매상품",
+"format": "html_text",
+"text_chars": 10458,
+"snippet": "보험상품공시-판매상품 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"product_summary",
+"business_method",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/50219163777fb9b58d2452d8aff1d985fdcd1954ea40f65b31cbc5ab30423d1d.txt",
+"indexed_at": "2026-12-06T00:38:02.130834+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "525befa24f9bc4d86ca95170f8c612672251470d04c607e51014bfff42ab37c2",
+"title": "적용이율공시",
+"format": "html_text",
+"text_chars": 56981,
+"snippet": "적용이율공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/525befa24f9bc4d86ca95170f8c612672251470d04c607e51014bfff42ab37c2.txt",
+"indexed_at": "2026-12-06T00:38:02.140931+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "585e44c80aa1386764853eaad4cc33f588ec1faf71a9d0bf769a50210dfa05f7",
+"title": "보험상품공시-판매상품",
+"format": "html_text",
+"text_chars": 10458,
+"snippet": "보험상품공시-판매상품 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"product_summary",
+"business_method",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/585e44c80aa1386764853eaad4cc33f588ec1faf71a9d0bf769a50210dfa05f7.txt",
+"indexed_at": "2026-12-06T00:38:02.183600+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "5e2bebefe7843282e39e38190ddb41a653ad5980761a5fcb4f57e2abc55cf621",
+"title": "공시이용안내",
+"format": "html_text",
+"text_chars": 13092,
+"snippet": "공시이용안내 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"product_summary",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/5e2bebefe7843282e39e38190ddb41a653ad5980761a5fcb4f57e2abc55cf621.txt",
+"indexed_at": "2026-12-06T00:38:02.210686+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "63d26b20e63f30552368fdc8b0ad105afd65485877622337d91021ca660cd4fd",
+"title": "지배구조공시",
+"format": "html_text",
+"text_chars": 10700,
+"snippet": "지배구조공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [
+"2026-03-30",
+"2026-04-08",
+"2026-04-29",
+"2026-07-02",
+"2026-08-04"
+],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/63d26b20e63f30552368fdc8b0ad105afd65485877622337d91021ca660cd4fd.txt",
+"indexed_at": "2026-12-06T00:38:02.220259+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "71f741b5e9745446e7e0874306c4d186f3f9b52186f0b2bbeb28efc5d594ee00",
+"title": "공시이용안내",
+"format": "html_text",
+"text_chars": 13092,
+"snippet": "공시이용안내 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"product_summary",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/71f741b5e9745446e7e0874306c4d186f3f9b52186f0b2bbeb28efc5d594ee00.txt",
+"indexed_at": "2026-12-06T00:38:02.262045+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "8ef3e32b2103e4b63f0ff6d5f0011c6821e71cfb9d045f59e1319fe26e8cedc1",
+"title": "지배구조공시",
+"format": "html_text",
+"text_chars": 10700,
+"snippet": "지배구조공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [
+"2026-03-30",
+"2026-04-08",
+"2026-04-29",
+"2026-07-02",
+"2026-08-04"
+],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8ef3e32b2103e4b63f0ff6d5f0011c6821e71cfb9d045f59e1319fe26e8cedc1.txt",
+"indexed_at": "2026-12-06T00:38:02.358146+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "9396a9692f60620c9c815a6c3438b61eab0f63df82280ac37ea988f9038b43b4",
+"title": "지배구조공시",
+"format": "html_text",
+"text_chars": 10700,
+"snippet": "지배구조공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [
+"2026-03-30",
+"2026-04-08",
+"2026-04-29",
+"2026-07-02",
+"2026-08-04"
+],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9396a9692f60620c9c815a6c3438b61eab0f63df82280ac37ea988f9038b43b4.txt",
+"indexed_at": "2026-12-06T00:38:02.383146+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "94244b4de0701eee3fcfe360dce3c2a54692f34c3c5f726d4a7432e1014c4c56",
+"title": "로그인",
+"format": "html_text",
+"text_chars": 40239,
+"snippet": "로그인 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인실",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/94244b4de0701eee3fcfe360dce3c2a54692f34c3c5f726d4a7432e1014c4c56.txt",
+"indexed_at": "2026-12-06T00:38:02.395204+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "958c83c56a69c4a22877dbb85946094371e17b4e81a7da469f44e72d179685dd",
+"title": "가격공시",
+"format": "html_text",
+"text_chars": 12598,
+"snippet": "가격공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/958c83c56a69c4a22877dbb85946094371e17b4e81a7da469f44e72d179685dd.txt",
+"indexed_at": "2026-12-06T00:38:02.398840+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "9bb3059080c7554187b296b625e662b7733cba75416681bf5e29d69c858926df",
+"title": "정기경영공시",
+"format": "html_text",
+"text_chars": 11476,
+"snippet": "정기경영공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9bb3059080c7554187b296b625e662b7733cba75416681bf5e29d69c858926df.txt",
+"indexed_at": "2026-12-06T00:38:02.419886+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "a0959d7c8b0e405c68d4411eeea7cf9b38d38ff8df6e50735e1304c4da49917c",
+"title": "수시경영공시",
+"format": "html_text",
+"text_chars": 10735,
+"snippet": "수시경영공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [
+"2026-04-23",
+"2026-04-29",
+"2026-05-28",
+"2026-06-25",
+"2026-06-30",
+"2026-07-24",
+"2026-10-14"
+],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a0959d7c8b0e405c68d4411eeea7cf9b38d38ff8df6e50735e1304c4da49917c.txt",
+"indexed_at": "2026-12-06T00:38:02.432796+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "a62e87931e8487a2ede297d13a7dc1f7d6fe6d0e0a3fc2b18ae524af9c8bd8da",
+"title": "재무공시",
+"format": "html_text",
+"text_chars": 10257,
+"snippet": "재무공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a62e87931e8487a2ede297d13a7dc1f7d6fe6d0e0a3fc2b18ae524af9c8bd8da.txt",
+"indexed_at": "2026-12-06T00:38:02.454935+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "b104de8a076c9ee51df5610d182ecdb5b1a51ef7834f7f2a89330564ab5c08eb",
+"title": "홈페이지이용약관",
+"format": "html_text",
+"text_chars": 15703,
+"snippet": "홈페이지이용약관 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b104de8a076c9ee51df5610d182ecdb5b1a51ef7834f7f2a89330564ab5c08eb.txt",
+"indexed_at": "2026-12-06T00:38:02.507650+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "b218c3eb8d3f2e7bba8115e4f1c996fca69fdb2aaa08c9621534bc802a09d15a",
+"title": "로그인",
+"format": "html_text",
+"text_chars": 40239,
+"snippet": "로그인 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인실",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b218c3eb8d3f2e7bba8115e4f1c996fca69fdb2aaa08c9621534bc802a09d15a.txt",
+"indexed_at": "2026-12-06T00:38:02.512643+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "b8b5639974b20f917d200cf8b559375adcd6a54719f9bd50cc156eb18c73ec32",
+"title": "민원건수공시",
+"format": "html_text",
+"text_chars": 70387,
+"snippet": "민원건수공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 --> 다이렉트 보장분석 --> 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 다펫할인(펫보험)신청",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [
+"2015.1",
+"2015.1.1",
+"2015.10.1",
+"2015.12.31",
+"2015.2",
+"2015.3",
+"2015.3.31",
+"2015.4",
+"2015.4.1",
+"2015.6.30",
+"2015.7.1",
+"2015.9.30",
+"2016.01.01",
+"2016.03.31",
+"2016.04.01",
+"2016.06.30",
+"2016.07.01",
+"2016.09.30",
+"2016.1",
+"2016.10.01",
+"2016.12.31",
+"2016.2",
+"2017.01.01",
+"2017.03.31",
+"2017.04.01",
+"2017.06.30",
+"2017.07.01",
+"2017.09.30",
+"2017.10.01",
+"2017.12.31",
+"2018.01.01",
+"2018.03.31",
+"2018.04.01",
+"2018.06.30",
+"2018.07.01",
+"2018.09.30",
+"2018.10.01",
+"2018.12.31",
+"2019.01.01",
+"2019.03.31"
+],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b8b5639974b20f917d200cf8b559375adcd6a54719f9bd50cc156eb18c73ec32.txt",
+"indexed_at": "2026-12-06T00:38:02.535402+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "bae23664b9fd809948666f766fdb379a38b9525fb30dea989a0698852c797ae9",
+"title": "모집수수료율공시",
+"format": "html_text",
+"text_chars": 16763,
+"snippet": "모집수수료율공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/bae23664b9fd809948666f766fdb379a38b9525fb30dea989a0698852c797ae9.txt",
+"indexed_at": "2026-12-06T00:38:02.546396+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "bf1dec17da22a67270c5d88b5247694e52310747ce1198a6bf1348732e0f902d",
+"title": "수시경영공시",
+"format": "html_text",
+"text_chars": 10735,
+"snippet": "수시경영공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [
+"2026-04-23",
+"2026-04-29",
+"2026-05-28",
+"2026-06-25",
+"2026-06-30",
+"2026-07-24",
+"2026-10-14"
+],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/bf1dec17da22a67270c5d88b5247694e52310747ce1198a6bf1348732e0f902d.txt",
+"indexed_at": "2026-12-06T00:38:02.556987+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "bfbf8682617b513cb1ff7c488992675f109af736a73a732cdd1ad94fc6e33149",
+"title": "가격공시",
+"format": "html_text",
+"text_chars": 12598,
+"snippet": "가격공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/bfbf8682617b513cb1ff7c488992675f109af736a73a732cdd1ad94fc6e33149.txt",
+"indexed_at": "2026-12-06T00:38:02.563632+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "c20c2a00ad83a466f72be310ae1f130c92c6ff9e0ad004fd4dad5012cab23d25",
+"title": "대출기준금리공시",
+"format": "html_text",
+"text_chars": 11535,
+"snippet": "대출기준금리공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c20c2a00ad83a466f72be310ae1f130c92c6ff9e0ad004fd4dad5012cab23d25.txt",
+"indexed_at": "2026-12-06T00:38:02.585111+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "c6a72d9fa698c5746e88d0730b0d674cd92d7f9fb9b586ecefed2352b29a970e",
+"title": "대출기준금리공시",
+"format": "html_text",
+"text_chars": 11535,
+"snippet": "대출기준금리공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c6a72d9fa698c5746e88d0730b0d674cd92d7f9fb9b586ecefed2352b29a970e.txt",
+"indexed_at": "2026-12-06T00:38:02.599267+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "c8b4c2b92d8bf8e175d5178513ff6ccd0905a67a417a7d90b202e326cba29ece",
+"title": "홈페이지이용약관",
+"format": "html_text",
+"text_chars": 15703,
+"snippet": "홈페이지이용약관 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c8b4c2b92d8bf8e175d5178513ff6ccd0905a67a417a7d90b202e326cba29ece.txt",
+"indexed_at": "2026-12-06T00:38:02.611436+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "c99f1e03b407d07fce70b880a2a36548f981ca2e67da244fe10a69ef65d3ec78",
+"title": "가격공시",
+"format": "html_text",
+"text_chars": 12598,
+"snippet": "가격공시 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c99f1e03b407d07fce70b880a2a36548f981ca2e67da244fe10a69ef65d3ec78.txt",
+"indexed_at": "2026-12-06T00:38:02.617774+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "cad284b6195dcde5e1fe55015ca059625192ed377c617fbd78e24903b40cacfe",
+"title": "보험상품공시-판매상품",
+"format": "html_text",
+"text_chars": 10458,
+"snippet": "보험상품공시-판매상품 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"product_summary",
+"business_method",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/cad284b6195dcde5e1fe55015ca059625192ed377c617fbd78e24903b40cacfe.txt",
+"indexed_at": "2026-12-06T00:38:02.620715+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "d75d474077641e5dfa7a3986ae672836d18efd262a9c809fdad6f99965301cb4",
+"title": "공시이용안내",
+"format": "html_text",
+"text_chars": 13092,
+"snippet": "공시이용안내 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"product_summary",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d75d474077641e5dfa7a3986ae672836d18efd262a9c809fdad6f99965301cb4.txt",
+"indexed_at": "2026-12-06T00:38:02.648755+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "ed5cc4ffbab69e60d952fe03638e8ced5c29d79f916439cb6f2a133e0c91cd5a",
+"title": "로그인",
+"format": "html_text",
+"text_chars": 40239,
+"snippet": "로그인 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인실",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/ed5cc4ffbab69e60d952fe03638e8ced5c29d79f916439cb6f2a133e0c91cd5a.txt",
+"indexed_at": "2026-12-06T00:38:02.716196+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "f7295039d30f7b959b7570766a24f29a0cddd1844c6222f9b52d419cd6a86d8d",
+"title": "로그인",
+"format": "html_text",
+"text_chars": 40239,
+"snippet": "로그인 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 개인실",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/f7295039d30f7b959b7570766a24f29a0cddd1844c6222f9b52d419cd6a86d8d.txt",
+"indexed_at": "2026-12-06T00:38:02.740257+00:00",
+"origin": "legacy-archive"
+},
+{
+"sha256": "fdab2da25a6160b6a4de5a04eeb5f4790bff522e6f5990b74ad2263515fca387",
+"title": "공시이용안내",
+"format": "html_text",
+"text_chars": 13092,
+"snippet": "공시이용안내 | NH농협손해보험 본문으로 바로가기 하단 전체메뉴로 바로가기 웹접근성 이용안내 바로가기 다이렉트 보장분석 보험상담 --> 공시정보 회사소개 사회공헌 --> FOREIGN 농협FC 소비자보호센터 로그인 회원가입 --> 온라인창구 마이페이지 내 계약관리 개인정보/우편물수령방법변경 수신동의설정 상담현황 이벤트현황 본인정보 이용제공 현황조회 인터넷전자서명 --> 계약조회 보험계약조회 보험료납입내역조회 실효계약부활보험료조회 --> 안내장발송내역 금리연동형저축성보험공시 TM계약녹취듣기신청 완전판매모니터링 4세대실손비급여할인·할증조회 재가입대상 계약조회(신청, 청약) 계약변경 계약변경서비스안내 자동이체신청/변경 자녀등록(태아확정) 다자녀할인(어린이보험)신청 실손자동갱신불원(해지)신청 자동송금계좌등록/변경 ",
+"low_value": false,
+"document_kinds": [
+"policy_terms",
+"product_summary",
+"sale_disclosure"
+],
+"date_candidates": [],
+"insurer_id": "insurer-010",
+"insurer": "NH손해보험",
+"source_url": null,
+"text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/fdab2da25a6160b6a4de5a04eeb5f4790bff522e6f5990b74ad2263515fca387.txt",
+"indexed_at": "2026-12-06T00:38:02.762868+00:00",
 "origin": "legacy-archive"
 },
 {

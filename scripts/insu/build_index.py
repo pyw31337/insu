@@ -42,6 +42,36 @@ def clean_title(s: str) -> str:
     return re.sub(r"\s+", " ", s or "").strip()
 
 
+ALIASES = {"NH농협손해보험": "NH손해보험", "농협손해보험": "NH손해보험", "NH농협생명": "농협생명",
+           "신한라이프생명": "신한라이프", "BNP파리바카디프생명": "카디프생명", "iM라이프": "iM라이프생명",
+           "교보라이프플래닛생명": "교보생명"}
+
+
+def fill_insurer_from_text(docs: dict, providers: list[dict]) -> int:
+    """보험사 귀속이 비어 있는 문서를 제목·요약의 보험사명으로 복원한다(별칭 포함)."""
+    by_name = {p["insurer"]: p for p in providers}
+    fixed = 0
+    for d in docs.values():
+        if d.get("insurer"):
+            continue
+        hay = " ".join([d.get("title") or "", d.get("file_name") or "", (d.get("snippet") or "")[:600]])
+        hit = None
+        for alias, real in ALIASES.items():
+            if alias in hay:
+                hit = by_name.get(real)
+                break
+        if not hit:
+            for name, p in sorted(by_name.items(), key=lambda kv: -len(kv[0])):
+                if name in hay:
+                    hit = p
+                    break
+        if hit:
+            d["insurer"] = hit["insurer"]
+            d["insurer_id"] = hit["id"]
+            fixed += 1
+    return fixed
+
+
 def main() -> int:
     existing = load(INDEX, {})
     old_docs = existing.get("documents") or []
@@ -99,7 +129,17 @@ def main() -> int:
             docs[sha] = entry
             added += 1
 
-    rows = sorted(docs.values(), key=lambda d: (d.get("insurer") or "", d.get("product_name") or "", d.get("sale_start") or ""))
+    rows = sorted(docs.values(), key=lambda d: (1 if not d.get("insurer") else 0,
+                                                d.get("insurer") or "",
+                                                d.get("product_name") or "",
+                                                d.get("sale_start") or ""))
+    providers = load(DATA / "provider_catalog.json", {}).get("providers") or []
+    fixed = fill_insurer_from_text(docs, providers)
+    if fixed:
+        rows = sorted(docs.values(), key=lambda d: (1 if not d.get("insurer") else 0,
+                                                    d.get("insurer") or "",
+                                                    d.get("product_name") or "",
+                                                    d.get("sale_start") or ""))
     kinds = Counter()
     for d in rows:
         for k in d.get("document_kinds") or []:
@@ -125,7 +165,6 @@ def main() -> int:
     INDEX.write_text(json.dumps(payload, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
 
     products = load(DATA / "insu_products_index.json", {})
-    providers = load(DATA / "provider_catalog.json", {}).get("providers") or []
     covered = {d.get("insurer_id") for d in rows if d.get("insurer_id")}
     stats = {
         "schema": "letsinsu.collection_stats.v1",

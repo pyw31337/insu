@@ -1,22 +1,21 @@
 {
  "schema": "letsinsu.collection_stats.v1",
- "updated_at": "2026-12-06T03:38:34+00:00",
+ "updated_at": "2026-12-06T03:47:09+00:00",
  "documents": {
   "documents": 644,
-  "with_insurer": 601,
+  "with_insurer": 644,
   "text_extracted": 644,
   "low_value": 10,
   "with_product": 371,
   "total_text_chars": 24671260,
   "kinds": {
-   "policy_terms": 322,
-   "sale_disclosure": 247,
+   "unclassified": 10,
    "product_summary": 422,
+   "policy_terms": 322,
    "business_method": 95,
-   "unclassified": 10
+   "sale_disclosure": 247
   },
   "by_insurer": {
-   "미상": 43,
    "ABL생명": 10,
    "DB생명": 6,
    "DB손해보험": 74,
@@ -25,7 +24,7 @@
    "KB손해보험": 1,
    "KDB생명": 16,
    "MG손해보험": 8,
-   "NH손해보험": 23,
+   "NH손해보험": 66,
    "iM라이프생명": 18,
    "교보생명": 28,
    "농협생명": 18,
@@ -62,7 +61,7 @@
   "AIG손해보험",
   "롯데손해보험"
  ],
- "new_in_this_build": 3,
+ "new_in_this_build": 0,
  "sources": [
   {
    "name": "삼성화재 상품공시실",

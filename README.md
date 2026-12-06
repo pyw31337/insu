@@ -16,7 +16,7 @@
 | Market | 보험사별 확보 문서, 문서 종류 구성, 최근 12개월 판례·의안, 공시 커버리지 | `insu_document_index.json` |
 | Timeline | 실손 1~5세대 변천(2009.09~2026.01) | 세대 표준 구조 |
 | Rulings | 핵심 법리 카드(2024나44829, 2022다216688, 2023다250746, 2017다285109 등) | 법제처 확인 사건번호 |
-| Archive | 공시 원문 검색(보험사·종류 필터) + 32개 공시실 딥링크 | `insu_document_index.json` |
+| Archive | 공시 원문 검색(보험사·종류 필터) + **보험사별 상품·판매기간(개정일)별 약관·요약서·사업방법서 원문 링크** + 32개 공시실 딥링크 | `insu_document_index.json`, `insu_products_index.json`, `insu_products/*.json` |
 | Calculator | 교통사고 과실비율·합의금 간이 추정 | `traffic_accident_cases_db.json` |
 | FSS | 금감원 보도·분쟁 안내(중복 정리·게시일·주제 필터) | `insu_live_intel.json` |
 
@@ -29,8 +29,34 @@
 
 ## 데이터 파이프라인
 
+### 일일 원본 수집 (2026-12 신설)
+
 ```bash
-python3 scripts/insu/rebuild_document_index.py --from-archive   # 공시 텍스트 → 색인(273건)
+python3 scripts/insu/run_daily_pipeline.py --budget 150 --publish
+```
+
+| 단계 | 스크립트 | 하는 일 |
+|---|---|---|
+| 1 | `scripts/insu/harvest.py` | 상품·판매기간·문서 링크 카탈로그 수집 → `data/insu_products_index.json`, `data/insu_products/{insurer_id}.json` |
+| 2 | `scripts/insu/fetch_docs.py` | 미수집 PDF 내려받기(체크포인트·예산) → `data/insu/document_text/<sha>.txt` |
+| 3 | `scripts/insu/build_index.py` | 기존 색인 + 새 문서 병합 → `data/insu_document_index.json`, `data/insu_collection_stats.json` |
+| 4 | `scripts/insu/sync_archive.py` | 새 텍스트를 `insu-archive` 브랜치로 푸시 |
+| 5 | `scripts/insu/check_consistency.py` | 배포 전 정합성 게이트(Pages 배포 실패 방지) |
+
+수집 원천(공개, 로그인·캡차 없음)
+
+- **삼성화재 상품공시실** `POST /vh/data/VH.HDIF0103.do` — 판매중+판매중지 전 상품 2,910개·판매기간 9,638건,
+  판매기간별 보험약관(file1)·사업방법서(file2)·상품요약서(file3).
+- **DB손해보험 상품목록 및 기초서류** `/insuPcPbanFindProductStep2~4_AX.do` — 상품 226개·판매기간 2,559건·기초서류 3종.
+- **생명보험협회 공시실 상품비교공시** `pub.insure.or.kr` — 생보 18개사 상품 1,181개, 판매일자별 상품요약서(`FileDown.do`).
+- **생명보험협회 소비자포털 표준약관** `consumer.insure.or.kr/info/standardTerms/list.do` — 개정일별 표준약관 PDF.
+- **막힌 원천(기록)**: 손해보험협회 공시실 `kpub.knia.or.kr`, 보험다모아 `e-insmarket.or.kr`은 해외 IP에서 접속이
+  타임아웃된다(2026-12-06 실측). 우회하지 않고, 손보사는 각 사 공시실에서 직접 수집한다.
+
+### 기존 파이프라인
+
+```bash
+python3 scripts/insu/rebuild_document_index.py --from-archive   # 공시 텍스트 → 색인
 python3 scripts/insu/enrich_fss_dates.py                        # 금감원 게시일·담당부서 보강·중복 정리
 python3 scripts/collect_korean_insu_live.py                     # 금감원·카탈로그·렛츠로 교차연결
 python3 scripts/build_integrated_insu_analytics.py
