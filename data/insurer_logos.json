@@ -1184,7 +1184,7 @@
           "error": "HTTP 404"
         }
       ],
-      "fallback_reason": "wikimedia: no match",
+      "fallback_reason": "공식 홈페이지 접속 불가(연결 시간초과·해외 IP 차단), 위키미디어·웨이백에도 로고 없음 — 모노그램 대체",
       "brand_color": "#00539B"
     },
     {
