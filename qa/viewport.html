@@ -28,24 +28,27 @@
 const out = {};
 function measure(){
   const frames = [...document.querySelectorAll('iframe')];
+  let allReady = true;
   frames.forEach(f => {
     try {
       const d = f.contentDocument, w = d.documentElement;
       const over = w.scrollWidth - w.clientWidth;
       const ready = d.documentElement.classList.contains('is-ready');
+      if (!ready) allReady = false;
       const cards = d.querySelectorAll('[data-type]').length;
       const live = d.querySelectorAll('.live-item').length;
       const wide = [...d.querySelectorAll('*')].filter(el => el.getBoundingClientRect().width > w.clientWidth + 1 && getComputedStyle(el).position !== 'fixed').slice(0,4).map(el => el.tagName + '.' + (el.className||'').toString().slice(0,40));
-      out[f.title] = {overflowPx: over, ready, typeCards: cards, liveItems: live, wide};
+      out[f.title] = {overflowPx: over, ready, typeCards: cards, liveItems: live, lead: (d.querySelector('#leadDocs')?.textContent||''), wide};
       const el = document.getElementById('m' + f.title);
-      if (el) el.textContent = `overflow ${over}px · 보종카드 ${cards} · 라이브 ${live} · ${ready ? 'ready' : 'not ready'}`;
+      if (el) el.textContent = `overflow ${over}px · 보종카드 ${cards} · 라이브 ${live} · 문서 ${d.querySelector('#leadDocs')?.textContent||'-'} · ${ready ? 'ready' : 'not ready'}`;
     } catch(e){ out[f.title] = {error: String(e)}; }
   });
   document.getElementById('report').textContent = JSON.stringify(out, null, 1);
-  document.title = '측정완료 ' + Object.entries(out).map(([k,v]) => k + ':' + (v.overflowPx ?? 'err')).join(' ');
+  document.title = '측정 ' + Object.entries(out).map(([k,v]) => k + ':' + (v.overflowPx ?? 'err')).join(' ') + (allReady ? ' READY' : ' ...');
+  return allReady;
 }
-window.addEventListener('load', () => setTimeout(measure, 3500));
-setTimeout(measure, 9000);
+let n = 0;
+const timer = setInterval(() => { n++; if (measure() || n > 40) clearInterval(timer); }, 1000);
 </script>
 </body>
 </html>
