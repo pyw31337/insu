@@ -393,8 +393,14 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
   .footer__grid { grid-template-columns: 1fr 1fr; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .nav { display: none; }
+  .doc-table .col-hide { display: none; }
+  .topbar__inner { gap: 12px; }
+  .topbar__spacer { flex: 1; }
+}
+
+@media (max-width: 760px) {
   .topbar__inner { gap: 12px; }
   .topbar__tools .search-trigger span { display: none; }
   .hero { padding-top: 34px; }
