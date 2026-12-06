@@ -470,6 +470,14 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
   .type-card { min-height: 0; }
 }
 
+@media (max-width: 760px) {
+  #typeStamp, #liveStamp { text-align: left !important; }
+  .type-detail__head { align-items: flex-start; }
+  .doc-table { table-layout: fixed; }
+  .doc-table td .cell-title, .doc-table td .cell-sub { white-space: normal; overflow-wrap: anywhere; }
+  .doc-table th, .doc-table td { padding-right: 8px; }
+}
+
 /* ---------------------------------------------------------------- footer */
 .footer__grid { grid-template-columns: 1.5fr repeat(3, 1fr); }
 
