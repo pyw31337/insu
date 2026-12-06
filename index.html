@@ -491,8 +491,8 @@ const S = {
   providers: [], logos: {}, docs: [], notices: [], precs: [], bills: [],
   scenarios: [], curated: [], traffic: [], analytics: null,
   insurer: null, gen: '3', scenario: null, tab: 'prec',
-  docQuery: '', docInsurer: '', docKind: '', docLimit: 24,
-  fssQuery: '', fssTopic: '전체', fssLimit: 20,
+  docQuery: '', docInsurer: '', docKind: '', docLimit: 12,
+  fssQuery: '', fssTopic: '전체', fssLimit: 12,
   trafficCase: null, checked: new Set(), claimOverride: null
 };
 
@@ -602,9 +602,10 @@ function renderHeroChips(){
     ['누수 배상책임', 'liability_water_leak_preservation'],
     ['실손 5세대', null]
   ];
-  $('#heroChips').innerHTML = tabs.map(([label, id]) =>
-    `<button class="chip" data-hero="${id || 'gen5'}">${label}<span class="chip-num">${id ? (scenOf(id)?.evidence?.precedents?.length || 0) : '제도'}</span></button>`
-  ).join('');
+  $('#heroChips').innerHTML = tabs.map(([label, id]) => {
+    const n = id ? (scenOf(id)?.evidence?.precedents?.length || 0) : 0;
+    return `<button class="chip" data-hero="${id || 'gen5'}">${label}<span class="chip-num">${id ? (n ? '판례 ' + n : '기준') : '제도'}</span></button>`;
+  }).join('');
   $$('[data-hero]').forEach(b => b.onclick = () => {
     const id = b.dataset.hero;
     if (id === 'gen5'){ S.gen = '5'; renderGenerations(); renderHeroCard(); renderSummary(); renderJudge(); document.querySelector('#timeline').scrollIntoView({behavior:'smooth'}); return; }
@@ -1247,7 +1248,7 @@ function renderFssChips(){
   const counts = { '전체': S.notices.length };
   S.notices.forEach(n => { const k = fssTopicOf(n); counts[k] = (counts[k]||0)+1; });
   $('#fssChips').innerHTML = FSS_TOPICS.map(k => `<button class="chip ${S.fssTopic===k?'is-active':''}" data-fss="${k}">${k}<span class="chip-num">${counts[k]||0}</span></button>`).join('');
-  $$('[data-fss]').forEach(b => b.onclick = () => { S.fssTopic = b.dataset.fss; S.fssLimit = 20; renderFssChips(); renderFss(); });
+  $$('[data-fss]').forEach(b => b.onclick = () => { S.fssTopic = b.dataset.fss; S.fssLimit = 12; renderFssChips(); renderFss(); });
 }
 function renderFss(){
   const q = S.fssQuery.trim().toLowerCase();
@@ -1275,7 +1276,7 @@ function renderFss(){
 function buildSearchIndex(){
   const items = [];
   S.scenarios.forEach(s => items.push({ k:'사고', t: s.issue_name, m: String(s.category), act: () => { S.scenario = s.rule_id; renderScenarios(); renderIssue(); renderTabs(); renderEvidence(); renderJudge(); location.hash = '#workbench'; } }));
-  S.docs.forEach(d => items.push({ k:'약관', t: `${d.insurer || '미상'} · ${d.title || ''}`, m: `${(d.document_kinds||[]).map(x=>KIND_LABEL[x]||x)[0] || ''}`, snippet: d.snippet || '', act: () => { S.docQuery = (d.title||'').slice(0,12); $('#docQ').value = S.docQuery; S.docLimit = 24; renderDocs(); location.hash = '#archive'; } }));
+  S.docs.forEach(d => items.push({ k:'약관', t: `${d.insurer || '미상'} · ${d.title || ''}`, m: `${(d.document_kinds||[]).map(x=>KIND_LABEL[x]||x)[0] || ''}`, snippet: d.snippet || '', act: () => { S.docQuery = (d.title||'').slice(0,12); $('#docQ').value = S.docQuery; S.docLimit = 12; renderDocs(); location.hash = '#archive'; } }));
   S.providers.forEach(p => items.push({ k:'보험사', t: p.insurer, m: '공시실', act: () => { S.insurer = p.id; renderInsurers(); renderSummary(); renderHeroCard(); location.hash = '#myins'; } }));
   S.notices.slice(0, 400).forEach(n => items.push({ k:'금감원', t: n.title, m: n.published_at || '', act: () => { $('#fssQ').value = n.title.slice(0,10); S.fssQuery = $('#fssQ').value; renderFss(); location.hash = '#fss'; } }));
   S.precs.forEach(p => items.push({ k:'판례', t: `${p.case_number} ${p.case_name}`, m: p.court, act: () => window.open(p.official_url, '_blank') }));
@@ -1336,12 +1337,12 @@ function renderStats(){
 
 /* ---------------------------------------------------------------- bind */
 function bind(){
-  $('#docQ').oninput = e => { S.docQuery = e.target.value; S.docLimit = 24; renderDocs(); };
-  $('#docInsurer').onchange = e => { S.docInsurer = e.target.value; S.docLimit = 24; renderDocs(); };
-  $('#docKind').onchange = e => { S.docKind = e.target.value; S.docLimit = 24; renderDocs(); };
-  $('#docMore').onclick = () => { S.docLimit += 30; renderDocs(); };
-  $('#fssQ').oninput = e => { S.fssQuery = e.target.value; S.fssLimit = 20; renderFss(); };
-  $('#fssMore').onclick = () => { S.fssLimit += 30; renderFss(); };
+  $('#docQ').oninput = e => { S.docQuery = e.target.value; S.docLimit = 12; renderDocs(); };
+  $('#docInsurer').onchange = e => { S.docInsurer = e.target.value; S.docLimit = 12; renderDocs(); };
+  $('#docKind').onchange = e => { S.docKind = e.target.value; S.docLimit = 12; renderDocs(); };
+  $('#docMore').onclick = () => { S.docLimit += 24; renderDocs(); };
+  $('#fssQ').oninput = e => { S.fssQuery = e.target.value; S.fssLimit = 12; renderFss(); };
+  $('#fssMore').onclick = () => { S.fssLimit += 20; renderFss(); };
 
   const q = $('#q');
   q.oninput = e => renderSearchResults(e.target.value);
