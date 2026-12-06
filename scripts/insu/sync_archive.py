@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import subprocess
 import sys
@@ -20,7 +21,23 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 TEXT_DIR = ROOT / "data" / "insu" / "document_text"
+INDEX = ROOT / "data" / "insu_document_index.json"
 BRANCH = "insu-archive"
+# 주의: /tmp 가 작은 tmpfs 인 환경(128MB)에서는 worktree 복사가 디스크 부족으로 실패한다.
+# 저장소 안 work/ (gitignore) 아래에 작업 트리를 만들어 쓴다.
+WORK_PARENT = ROOT / "work"
+
+
+def index_missing(have: set[str]) -> tuple[int, int]:
+    """색인 문서 중 아카이브에 텍스트가 없는 건수와, 로컬에는 있는(복구 가능한) 건수."""
+    try:
+        docs = json.loads(INDEX.read_text(encoding="utf-8")).get("documents") or []
+    except Exception:  # noqa: BLE001
+        return 0, 0
+    shas = {d["sha256"] for d in docs if d.get("sha256")}
+    miss = shas - have
+    local = {p.stem for p in TEXT_DIR.glob("*.txt")}
+    return len(miss), len(miss & local)
 
 
 def run(cmd, cwd=None, check=True):
@@ -39,8 +56,12 @@ def main() -> int:
         print("no text dir")
         return 0
     run(["git", "fetch", "origin", BRANCH, "--depth=1"], cwd=ROOT, check=False)
-    tmp = Path(tempfile.mkdtemp(prefix="insu-arch-"))
+    WORK_PARENT.mkdir(parents=True, exist_ok=True)
+    tmp = Path(tempfile.mkdtemp(prefix="insu-arch-", dir=WORK_PARENT))
     wt = tmp / "arch"
+    if wt.exists():
+        run(["git", "worktree", "remove", "--force", str(wt)], cwd=ROOT, check=False)
+        shutil.rmtree(wt, ignore_errors=True)
     run(["git", "worktree", "add", "--detach", str(wt), f"origin/{BRANCH}"], cwd=ROOT)
     try:
         dest = wt / "insu" / "document_text"
@@ -48,7 +69,9 @@ def main() -> int:
         local = {p.name for p in TEXT_DIR.glob("*.txt")}
         have = {p.name for p in dest.glob("*.txt")}
         new = sorted(local - have)
-        print(f"로컬 {len(local)} · 보관 {len(have)} · 새 파일 {len(new)}")
+        miss, recoverable = index_missing(have)
+        print(f"로컬 {len(local)} · 보관 {len(have)} · 새 파일 {len(new)} · "
+              f"색인 문서 중 아카이브 누락 {miss}건(로컬 복구 가능 {recoverable}건)")
         if not new:
             return 0
         for name in new:

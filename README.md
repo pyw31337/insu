@@ -6,6 +6,30 @@
 - 라이브: https://pyw31337.github.io/insu/
 - 디자인: **LDS v2** (라이트 전용, Pretendard Variable, 1px 헤어라인, 12컬럼 1200px, 좌표 계산 SVG 차트)
 
+## 📍 다른 에이전트를 위한 데이터 위치 (먼저 읽기)
+
+`main` 에는 **경량 색인·카탈로그**만 있고, **약관 원문 텍스트는 `insu-archive` 브랜치**에 있습니다
+(`.gitignore` 가 `data/insu/document_text/` 를 제외). 원문을 못 찾았던 이유가 이것입니다.
+
+| 무엇 | 어디 |
+|---|---|
+| 문서 색인(보험사·상품·판매기간·종류·`text_path`·`archive_raw_url`) | `data/insu_document_index.json` |
+| 보험사별 상품·판매기간·약관/요약서/사업방법서 **원문 링크** | `data/insu_products_index.json`, `data/insu_products/{insurer_id}.json` |
+| 16보종 실측 커버리지(탐색 화면) | `data/insu_type_coverage.json` |
+| 협회·감독당국 보도·공지·분쟁례 | `data/insu_associations.json` |
+| 원문 텍스트 | `insu-archive` 브랜치 `insu/document_text/<sha256>.txt` (색인의 `archive_raw_url`) |
+
+```bash
+python3 scripts/insu/pull_archive.py            # 원문 텍스트를 로컬로 동기화
+python3 scripts/insu/pull_archive.py --verify   # 색인 ↔ 로컬 대조(missing: 0 확인)
+python3 scripts/insu/pull_archive.py --via-raw  # git 없이 raw URL 로
+```
+
+- 수집 정책: 초기 1회 `--backfill` 대량, 이후 일일은 **신규·갱신·변경분만 증분**.
+- 현재(2026-12-07): 색인 **1,392건** · 32개사 · 상품 5,701 · 판매기간 20,788 · 원문 링크 56,079.
+- 한국 IP 전용 원천(손해보험협회·보험다모아)은 맥에서 `scripts/insu/collect_kr_local.py` — [docs/MAC_COLLECTOR_HANDOFF.md](docs/MAC_COLLECTOR_HANDOFF.md).
+
+
 ## 화면 구성
 
 | 구역 | 내용 | 데이터 |

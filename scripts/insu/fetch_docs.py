@@ -51,6 +51,37 @@ def log(msg: str) -> None:
     print(msg, flush=True)
 
 
+# ---------------------------------------------------------------- 보종 우선순위(빈약 보종 먼저)
+def type_weights() -> tuple[list[tuple[str, list[str]]], dict[str, int]]:
+    """(카테고리, 키워드) 목록과 카테고리별 현재 색인 문서 수.
+
+    문서가 0~3건인 보종(어린이·뇌심장·치아·펫 등)이 먼저 채워지도록 점수를 준다.
+    수치는 data/insu_type_coverage.json 의 실측값이다(가짜 수치 금지).
+    """
+    cats = load_json(DATA / "all_insurance_categories_db.json", {}).get("categories") or []
+    tc = load_json(DATA / "insu_type_coverage.json", {}).get("categories") or []
+    doc_by_id = {c.get("id"): int(c.get("documents") or 0) for c in tc}
+    pairs: list[tuple[str, list[str]]] = []
+    ids: dict[str, int] = {}
+    for c in cats:
+        keys = [k for k in (c.get("keywords") or []) if k] or [c.get("name") or ""]
+        pairs.append((c["id"], keys))
+        ids[c["id"]] = doc_by_id.get(c["id"], 0)
+    return pairs, ids
+
+
+def type_boost(name: str, group: str, kind: str, pairs, docs_by_type: dict[str, int]) -> int:
+    hay = f"{name or ''} {group or ''} {kind or ''}"
+    best = 0
+    for cid, keys in pairs:
+        if not any(k in hay for k in keys):
+            continue
+        n = docs_by_type.get(cid, 0)
+        w = 400 if n == 0 else 300 if n < 5 else 200 if n < 15 else 120 if n < 50 else 0
+        best = max(best, w)
+    return best
+
+
 def load_json(p: Path, default):
     if not p.exists():
         return default
@@ -70,6 +101,7 @@ def year_of(date: str | None) -> int:
 def build_candidates(checkpoint: dict, only_insurer: str | None) -> list[dict]:
     index = load_json(DATA / "insu_products_index.json", {})
     rows = index.get("insurers") or []
+    pairs, docs_by_type = type_weights()
     candidates: list[dict] = []
     for row in rows:
         iid = row["id"]
@@ -94,6 +126,8 @@ def build_candidates(checkpoint: dict, only_insurer: str | None) -> list[dict]:
                     score += min(max(year_of(v.get("sale_start")) - 2000, 0), 30)
                     if v.get("status") == "판매중":
                         score += 8
+                    score += type_boost(p.get("display_name") or p.get("name"),
+                                        p.get("group"), p.get("kind"), pairs, docs_by_type)
                     candidates.append({
                         "url": url, "insurer_id": iid, "insurer": insurer,
                         "product_name": p.get("display_name") or p.get("name"),
@@ -113,7 +147,9 @@ def build_candidates(checkpoint: dict, only_insurer: str | None) -> list[dict]:
                 "product_code": None, "product_group": None, "product_kind": None,
                 "doc_kind": doc.get("kind") or "unknown",
                 "sale_start": None, "sale_end": None, "version_status": None,
-                "source": doc.get("source"), "score": KIND_WEIGHT.get(doc.get("kind"), 20),
+                "source": doc.get("source"),
+                "score": KIND_WEIGHT.get(doc.get("kind"), 20) + type_boost(
+                    doc.get("label"), None, None, pairs, docs_by_type),
             })
     return candidates
 
@@ -127,8 +163,11 @@ BIG = {"insurer-001", "insurer-003"}
 THIN = {"insurer-004", "insurer-007", "insurer-011"}
 
 
-def pick(candidates: list[dict], budget: int, per_insurer_cap: int) -> list[dict]:
-    """보험사별 상한 안에서 점수순으로 뽑되, 라운드로빈으로 모든 보험사가 먼저 채워지게 한다."""
+def pick(candidates: list[dict], budget: int, per_insurer_cap: int, scale: int = 1) -> list[dict]:
+    """보험사별 상한 안에서 점수순으로 뽑되, 라운드로빈으로 모든 보험사가 먼저 채워지게 한다.
+
+    scale 은 --backfill(초기 대량 수집)에서 종류별 할당량을 늘리는 배수다.
+    """
     by_ins: dict[str, list[dict]] = {}
     for c in candidates:
         by_ins.setdefault(c["insurer_id"], []).append(c)
@@ -146,6 +185,8 @@ def pick(candidates: list[dict], budget: int, per_insurer_cap: int) -> list[dict
             quota = (QUOTA_MID if iid == "insurer-003" else
                      QUOTA_THIN if iid in THIN else
                      QUOTA_BIG if iid in BIG else QUOTA_DEFAULT)
+            if scale > 1:
+                quota = {k: v * scale for k, v in quota.items()}
             if count_by.get(iid, 0) >= per_insurer_cap:
                 continue
             pool = by_ins[iid]
@@ -286,6 +327,8 @@ def main() -> int:
     ap.add_argument("--insurer", default=None)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--kinds", default=os.environ.get("INSU_KINDS", ""), help="쉼표 구분 문서종류만 수집")
+    ap.add_argument("--backfill", action="store_true",
+                    help="초기 대량 모드: 종류별 할당량 4배·보험사당 상한 4배로 최대한 끌어모은다")
     args = ap.parse_args()
 
     checkpoint = load_json(CHECKPOINT, {})
@@ -294,10 +337,16 @@ def main() -> int:
     if args.kinds:
         keep = {k.strip() for k in args.kinds.split(",") if k.strip()}
         candidates = [c for c in candidates if c["doc_kind"] in keep]
-    log(f"후보 {len(candidates)}건 (이미 받은 URL {len(checkpoint)}건)")
+    # 기본(일일) 실행은 증분: 체크포인트에 있는 URL 은 이미 후보에서 빠져 있다.
+    # --backfill 은 아직 한 번도 안 받은 것을 할당량 제한 없이 넓게 가져간다.
+    mode = "backfill" if args.backfill else "incremental"
+    log(f"[{mode}] 후보 {len(candidates)}건 (이미 받은 URL {len(checkpoint)}건)")
     if not candidates:
+        log("새로 받을 문서 없음 — 증분 수집 종료")
         return 0
-    chosen = pick(candidates, args.budget, args.per_insurer)
+    scale = 4 if args.backfill else 1
+    cap = args.per_insurer * (4 if args.backfill else 1)
+    chosen = pick(candidates, args.budget, cap, scale)
     s = requests.Session()
     s.headers.update({"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"})
     docs = list(prev_new.get("documents") or [])

@@ -1,6 +1,20 @@
 # DEVELOPER ECOSYSTEM AGENTS MASTER DIRECTIVE
 # (모든 에이전트 공통 필수 준수 지침 — Codex, Claude, Gemini, Antigravity)
 
+## 📍 렛츠인슈 데이터 위치 (다른 에이전트 필독 — 2026-12-07)
+
+약관 원문을 "못 찾겠다"는 문제는 `main` 브랜치에 원문 텍스트가 없기 때문입니다
+(저장소 용량 때문에 `.gitignore` 로 `data/insu/document_text/` 제외, 텍스트는 `insu-archive` 브랜치 전용).
+
+- `main`: `data/insu_document_index.json`(색인, 각 항목에 `text_path`·`archive_raw_url`),
+  `data/insu_products_index.json` · `data/insu_products/{insurer_id}.json`(상품·판매기간·약관 원문 링크),
+  `data/insu_type_coverage.json`(16보종 실측), `data/insu_associations.json`, `data/insu_collection_stats.json`.
+- 원문 텍스트: `insu-archive` 브랜치 `insu/document_text/<sha256>.txt` →
+  `python3 scripts/insu/pull_archive.py` (또는 `--via-raw`) 로 로컬 동기화, `--verify` 로 누락 대조.
+- 수집 정책: 초기 1회 `--backfill` 대량, 이후 일일은 체크포인트 대조로 **신규·갱신·변경분만 증분**.
+- 한국 IP 전용 원천(손해보험협회·보험다모아·일부 손보사 공시실)은 맥에서
+  `scripts/insu/collect_kr_local.py` (설치 `bash scripts/insu/install_mac_launchagent.sh`) — `docs/MAC_COLLECTOR_HANDOFF.md`.
+
 이 문서는 `/Users/pyw31337/Developer` 산하 모든 프로젝트(뉴스보드, 렛츠피플, 렛츠인슈, 렛츠로, 렛츠에셋, 렛츠아트, 렛츠 허브, 라임리 등)에서 작업하는 모든 AI 에이전트가 공유하는 **최상위 영구 운영 원칙**입니다. 모든 에이전트는 예외 없이 본 지침을 준수해야 합니다.
 
 ---

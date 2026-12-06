@@ -802,6 +802,40 @@ def harvest_aig(s: requests.Session) -> dict:  # noqa: ARG001
 INSURERS = {}
 
 
+KR_SOURCE_PREFIX = "KR-local"
+
+
+def merge_kr_local_extras(iid: str, products: list[dict], new_docs: list[dict]) -> tuple[list[dict], list[dict]]:
+    """기존 보험사 파일의 KR-local(맥 수집) 산출물을 새 수집 결과에 병합한다.
+
+    클라우드 파이프라인은 자기 원천만으로 파일을 새로 쓰기 때문에, 맥이 추가한 상품·문서가
+    사라질 수 있다. KR-local 로 표시된 항목만 이어붙이고, 같은 상품코드·같은 문서 URL 은 중복하지 않는다.
+    """
+    path = OUT_DIR / f"{iid}.json"
+    if not path.exists():
+        return products, new_docs
+    try:
+        old = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return products, new_docs
+    keys = {(p.get("code"), p.get("name")) for p in products}
+    for p in old.get("products") or []:
+        if not str(p.get("source") or "").startswith(KR_SOURCE_PREFIX):
+            continue
+        if (p.get("code"), p.get("name")) in keys:
+            continue
+        if not p.get("versions"):
+            continue
+        products.append(p)
+        keys.add((p.get("code"), p.get("name")))
+    have = {d.get("url") for d in new_docs}
+    for d in old.get("documents") or []:
+        if str(d.get("source") or "").startswith(KR_SOURCE_PREFIX) and d.get("url") not in have:
+            new_docs.append(d)
+            have.add(d.get("url"))
+    return products, new_docs
+
+
 def load_catalog() -> dict:
     p = DATA / "provider_catalog.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"providers": []}
@@ -959,6 +993,9 @@ def main() -> int:
             p.setdefault("kind", "")
             p["versions"] = [v for v in p.get("versions", []) if v.get("docs")]
         products = [p for p in products if p["versions"]]
+        # 맥(한국 IP)에서 수집한 KR-local 산출물을 클라우드 재수집이 덮어써 지우지 않도록 병합한다(2026-12-07).
+        products, extra_docs = merge_kr_local_extras(iid, products, b.get("documents") or [])
+        b["documents"] = extra_docs
         docs = sum(len(v["docs"]) for p in products for v in p["versions"]) + len(b.get("documents") or [])
         meta = {
             "schema": "letsinsu.products.v1",

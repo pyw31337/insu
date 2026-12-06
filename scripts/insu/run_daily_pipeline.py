@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 """렛츠인슈 일일 원본 수집 파이프라인 (단일 실행).
 
-순서: 상품·약관 카탈로그 수집 → 원본 PDF 내려받기·텍스트 추출 → 색인 재구축
-      → insu-archive 텍스트 업로드 → 정합성 검사 → 실행 기록
+순서: 상품·약관 카탈로그 수집 → 원본 PDF 내려받기·텍스트 추출 → 협회·감독당국 콘텐츠
+      → 색인 재구축 → 보종별 커버리지 재계산 → insu-archive 텍스트 업로드
+      → 정합성 검사 → 실행 기록
 
 - 로컬 우선(RULE #79): PDF는 로컬에만, 텍스트는 archive 브랜치, main에는 경량 색인.
+- 초기 1회는 --backfill 로 최대한 많이 받고, 이후 일일 실행은 증분(신규·갱신·변경분만)
+  이다. fetch_docs.py 가 체크포인트(URL·해시)로 이미 받은 문서를 건너뛴다.
 - 실패해도 다음 단계로 넘어가며, 마지막에 요약 JSON 한 줄을 남긴다(스케줄러가 판정에 사용).
 - 검사(정합성) 실패 시 종료코드 1.
 
 사용
-    python3 scripts/insu/run_daily_pipeline.py
+    python3 scripts/insu/run_daily_pipeline.py                  # 일일 증분
+    python3 scripts/insu/run_daily_pipeline.py --backfill --budget 1200   # 초기 대량 1회
     python3 scripts/insu/run_daily_pipeline.py --budget 120 --skip-harvest
 """
 from __future__ import annotations
@@ -67,6 +71,7 @@ def snapshot() -> dict:
         "documents": (idx.get("counts") or {}).get("documents", 0),
         "with_product": (idx.get("counts") or {}).get("with_product", 0),
         "by_insurer_docs": len([k for k in ((idx.get("counts") or {}).get("by_insurer") or {}) if k != "미상"]),
+        "type_coverage_docs": sum(c.get("documents", 0) for c in (load("insu_type_coverage.json").get("categories") or [])),
         "products": (prod.get("counts") or {}).get("products", 0),
         "versions": (prod.get("counts") or {}).get("versions", 0),
         "doc_links": (prod.get("counts") or {}).get("documents", 0),
@@ -80,6 +85,8 @@ def main() -> int:
     ap.add_argument("--budget", type=int, default=int(os.environ.get("INSU_DOC_BUDGET", "150")))
     ap.add_argument("--skip-harvest", action="store_true")
     ap.add_argument("--skip-archive", action="store_true")
+    ap.add_argument("--backfill", action="store_true",
+                    help="초기 대량 수집 1회: 할당량 4배·보험사 상한 4배로 미수집 문서를 최대한 받는다")
     ap.add_argument("--publish", action="store_true", help="data/ 변경을 main 에 커밋·푸시(Pages 배포)")
     args = ap.parse_args()
 
@@ -87,11 +94,17 @@ def main() -> int:
     steps = []
     if not args.skip_harvest:
         steps.append(step("카탈로그 수집", [sys.executable, "-u", "scripts/insu/harvest.py"], timeout=1800))
-    steps.append(step("원본 수집·텍스트 추출",
-                      [sys.executable, "-u", "scripts/insu/fetch_docs.py", "--budget", str(args.budget)], timeout=2400))
+    fetch_cmd = [sys.executable, "-u", "scripts/insu/fetch_docs.py", "--budget", str(args.budget)]
+    if args.backfill:
+        fetch_cmd.append("--backfill")
+    steps.append(step("원본 수집·텍스트 추출", fetch_cmd, timeout=2400))
     steps.append(step("협회·감독당국 콘텐츠 수집",
                       [sys.executable, "-u", "scripts/insu/collect_associations.py"], timeout=1200))
     steps.append(step("색인 재구축", [sys.executable, "scripts/insu/build_index.py"], timeout=600))
+    # 새로 색인된 문서가 16개 보종 탐색 화면(data/insu_type_coverage.json)에 매일 반영되도록
+    # build_index 뒤에 반드시 실행한다(색인·상품 카탈로그를 읽어 실측 계산).
+    steps.append(step("보종별 커버리지 재계산",
+                      [sys.executable, "-u", "scripts/insu/build_type_coverage.py"], timeout=600))
     if not args.skip_archive:
         steps.append(step("아카이브 텍스트 업로드",
                           [sys.executable, "scripts/insu/sync_archive.py"], timeout=900))

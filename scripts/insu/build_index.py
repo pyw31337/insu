@@ -154,6 +154,14 @@ def main() -> int:
         "schema": "letsinsu.document_index.v3",
         "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source": "insu-archive:insu/document_text",
+        "archive": {
+            "branch": "insu-archive",
+            "path_template": "insu/document_text/{sha256}.txt",
+            "base_raw_url": ARCHIVE_RAW,
+            "pull_command": "python3 scripts/insu/pull_archive.py",
+            "note": "main 에는 텍스트가 없다(.gitignore). 원문은 위 pull_command 또는 "
+                    "새 항목의 text_url/archive_raw_url 로 바로 읽는다.",
+        },
         "count": len(rows),
         "counts": {
             "documents": len(rows),
@@ -167,6 +175,11 @@ def main() -> int:
         },
         "documents": rows,
     }
+    # 다른 에이전트가 git 없이도 원문을 찾도록 문서별 경로·raw URL 을 명시한다.
+    for d in rows:
+        sha = d.get("sha256")
+        d["text_path"] = f"insu/document_text/{sha}.txt"
+        d["archive_raw_url"] = f"{ARCHIVE_RAW}/{sha}.txt"
     INDEX.write_text(json.dumps(payload, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
 
     products = load(DATA / "insu_products_index.json", {})
