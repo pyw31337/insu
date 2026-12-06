@@ -1458,7 +1458,7 @@ function renderTypes(){
     </button>`;
   }).join('');
   const totalP = (S.coverage?.categories || []).reduce((a,c)=>a+c.products,0);
-  $('#typeStamp').innerHTML = `보종 ${S.cats.length}종 · 매칭 상품 ${totalP.toLocaleString()}건<br>공시문서 ${(S.docs.length||0).toLocaleString()}건에서 매칭`;
+  $('#typeStamp').innerHTML = `보종 ${S.cats.length}종 · 보종별 매칭 상품 합계 ${totalP.toLocaleString()}건(중복 포함)<br>공시문서 ${(S.docs.length||0).toLocaleString()}건에서 매칭`;
   $$('[data-type]').forEach(b => b.onclick = () => { S.type = b.dataset.type; renderTypes(); document.querySelector('#typeDetail').scrollIntoView({behavior:'smooth', block:'start'}); });
   renderTypeDetail();
 }
@@ -1553,7 +1553,8 @@ function renderLive(){
     $('#liveCat').dataset.filled = '1';
   }
   const upd = S.assoc?.updated_at ? new Date(S.assoc.updated_at) : null;
-  const updTxt = upd ? upd.toLocaleString('ko-KR', {month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit'}) : '—';
+  const pad = n => String(n).padStart(2,'0');
+  const updTxt = upd ? `${upd.getFullYear()}.${pad(upd.getMonth()+1)}.${pad(upd.getDate())} ${pad(upd.getHours())}:${pad(upd.getMinutes())}` : '—';
   $('#liveStamp').innerHTML = `수집 ${items.length}건 · 출처 ${(S.assoc?.sources || []).filter(x=>x.status==='ok').length}개 게시판<br>갱신 ${esc(updTxt)}`;
 
   const rows = liveFiltered();

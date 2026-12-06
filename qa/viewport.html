@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>렛츠인슈 뷰포트 점검</title>
+<style>
+  body{margin:0;background:#eef1f5;font:12px/1.4 -apple-system,sans-serif;color:#111}
+  .wrap{padding:10px;display:flex;flex-direction:column;gap:10px}
+  .case{background:#fff;border:1px solid #cfd6df}
+  .head{padding:6px 10px;font-weight:600;border-bottom:1px solid #e5e7eb;display:flex;gap:12px;align-items:center}
+  .head span{font-weight:400;color:#4b5563}
+  iframe{display:block;border:0;background:#fff}
+  #report{padding:10px;background:#111;color:#9ae6b4;font-family:ui-monospace,monospace;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="case" data-w="1440"><div class="head">데스크톱 1440<span id="m1440">측정 전</span></div>
+    <iframe src="../index.html" width="1440" height="820" title="1440"></iframe></div>
+  <div class="case" data-w="768"><div class="head">태블릿 768<span id="m768">측정 전</span></div>
+    <iframe src="../index.html" width="768" height="820" title="768"></iframe></div>
+  <div class="case" data-w="320"><div class="head">모바일 320<span id="m320">측정 전</span></div>
+    <iframe src="../index.html" width="320" height="780" title="320"></iframe></div>
+  <div id="report">측정 중…</div>
+</div>
+<script>
+const out = {};
+function measure(){
+  const frames = [...document.querySelectorAll('iframe')];
+  frames.forEach(f => {
+    try {
+      const d = f.contentDocument, w = d.documentElement;
+      const over = w.scrollWidth - w.clientWidth;
+      const ready = d.documentElement.classList.contains('is-ready');
+      const cards = d.querySelectorAll('[data-type]').length;
+      const live = d.querySelectorAll('.live-item').length;
+      const wide = [...d.querySelectorAll('*')].filter(el => el.getBoundingClientRect().width > w.clientWidth + 1 && getComputedStyle(el).position !== 'fixed').slice(0,4).map(el => el.tagName + '.' + (el.className||'').toString().slice(0,40));
+      out[f.title] = {overflowPx: over, ready, typeCards: cards, liveItems: live, wide};
+      const el = document.getElementById('m' + f.title);
+      if (el) el.textContent = `overflow ${over}px · 보종카드 ${cards} · 라이브 ${live} · ${ready ? 'ready' : 'not ready'}`;
+    } catch(e){ out[f.title] = {error: String(e)}; }
+  });
+  document.getElementById('report').textContent = JSON.stringify(out, null, 1);
+  document.title = '측정완료 ' + Object.entries(out).map(([k,v]) => k + ':' + (v.overflowPx ?? 'err')).join(' ');
+}
+window.addEventListener('load', () => setTimeout(measure, 3500));
+setTimeout(measure, 9000);
+</script>
+</body>
+</html>

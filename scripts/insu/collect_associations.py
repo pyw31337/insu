@@ -297,6 +297,10 @@ def main() -> int:
     for board, menu, label, category, pages in FSS_BOARDS:
         try:
             rows = fss_rows(s, board, menu)
+            if board == "B0000188":  # 감독원 보도자료는 보험 관련 제목만 남긴다
+                before = len(rows)
+                rows = [r for r in rows if any(k in r["title"] for k in INSURANCE_HINTS)]
+                log(f"  [필터] 보도자료 {before}→{len(rows)}건 (보험 관련)")
             add("금융감독원", "fss", label, category, rows, f"{FSS}/fss/bbs/{board}/list.do?menuNo={menu}")
         except Exception as e:  # noqa: BLE001
             add("금융감독원", "fss", label, category, [], f"{FSS}/fss/bbs/{board}/list.do?menuNo={menu}", False, str(e)[:120])
