@@ -43,7 +43,7 @@ python3 scripts/insu/pull_archive.py --via-raw  # git 없이 raw URL 로
 | 상품 상세 | `product.html?k=` | 상품 요약·공시 스펙, **가입시기(판매기간)별 약관·사업방법서·상품요약서 원문**, 유사 상품 | `data/site/product/<key>.json` |
 | 스펙 비교 | `compare.html?c=&ids=` | 같은 보종 2~4개 상품을 판매상태·가입연령·판매기간·문서·감액/면책으로 나란히 비교(미확보 표시) | 위 두 파일 |
 | 지급분쟁 사례 | `cases.html` | 금감원 조정결정례·분쟁조정사례·법원 판결에서 뽑은 지급 거절/인정 지점(원문 발췌), 유형·출처 필터 | `data/vendor/insurance_disputes_db.json` ← 렛츠로(`pyw31337/law`) |
-| 순위·통계 | `rankings.html` | 생명보험협회 보험금 지급공시(부지급률·청구이후 해지율·지급기간), 공시 카탈로그 기준 보험사·보종 순위 | `data/vendor/klia_payout_disclosure.json`, `data/site/list/all.json` |
+| 순위·통계 | `rankings.html` | 생명보험협회 보험금 지급공시(부지급률·청구이후 해지율·지급기간), **판매실적 순위**(생보 신계약 건수·초회보험료·보험종류 / 손보 종목별 보험료), 공시 카탈로그 기준 보험사·보종 순위 | `data/vendor/klia_payout_disclosure.json`, `data/site/rankings_products.json`, `data/site/list/all.json` |
 | 협회·소식 | `news.html` | 금감원·생명보험협회·보험연구원·보험개발원 보도·공지·분쟁 안내 | `data/insu_associations.json` |
 | 가입일별 약관 | `terms.html` | 보험사별 판매기간 카탈로그에서 가입일에 적용되던 약관 찾기 | `data/terms/` |
 | 청구 판정 | `claim.html` | 기존 청구 판정 워크벤치·판례·과실 계산기·공시 원문 검색 | 기존 색인·판정 데이터 |
