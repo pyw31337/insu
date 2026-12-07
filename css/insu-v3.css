@@ -879,3 +879,5 @@ body.no-scroll { overflow: hidden; }
   .status-row { grid-template-columns: 1fr; gap: 4px; }
   .status-row--head { display: none; }
 }
+.rk-row--void { color: var(--ink-3); font-size: 11.5px; }
+.rk-row--void .rk-name { font-weight: 500; color: var(--ink-2); }

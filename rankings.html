@@ -125,7 +125,9 @@
 
   function paint() {
     // 지급 지표
-    const rows = [...state.payout.rows].filter((r) => r.insurer !== "합계").sort((a, b) => a.no_pay_rate - b.no_pay_rate);
+    const all = [...state.payout.rows].filter((r) => r.insurer !== "합계");
+    const inactive = all.filter((r) => r.no_pay_rate === 0 && r.fast_pay_ratio === 0);
+    const rows = all.filter((r) => !(r.no_pay_rate === 0 && r.fast_pay_ratio === 0)).sort((a, b) => a.no_pay_rate - b.no_pay_rate);
     const max = Math.max(...rows.map((r) => r.no_pay_rate), 3);
     $("#payoutTable").innerHTML = `
       <div class="rk-row rk-row--head"><span>순위</span><span>보험사</span><span>부지급률</span><span class="rk-hide">청구이후 해지율</span><span class="rk-hide">신속지급 비율</span><span class="rk-hide">지급 평균</span></div>
@@ -138,6 +140,7 @@
           <span class="rk-hide">${r.fast_pay_ratio.toFixed(1)}%</span>
           <span class="rk-hide">${r.fast_pay_days.toFixed(2)}일</span>
         </div>`).join("")}
+      ${inactive.length ? `<div class="rk-row rk-row--void"><span></span><span class="rk-name">${inactive.map((r) => esc(r.insurer)).join(", ")}</span><span class="rk-val" style="grid-column: span 4">해당 기간 청구·지급 실적이 없어 비율이 0으로 표시됩니다(순위 제외).</span></div>` : ""}
       <div class="rk-row rk-row--total"><span></span><span class="rk-name">전체 합계</span><span class="rk-val"><b>${(state.payout.rows.find((x) => x.insurer === "합계") || { no_pay_rate: 0 }).no_pay_rate.toFixed(2)}<small>%</small></b></span><span class="rk-hide">${(state.payout.rows.find((x) => x.insurer === "합계") || { cancel_after_claim: 0 }).cancel_after_claim.toFixed(2)}%</span><span class="rk-hide">${(state.payout.rows.find((x) => x.insurer === "합계") || { fast_pay_ratio: 0 }).fast_pay_ratio.toFixed(1)}%</span><span class="rk-hide">${(state.payout.rows.find((x) => x.insurer === "합계") || { fast_pay_days: 0 }).fast_pay_days.toFixed(2)}일</span></div>`;
 
     // 카탈로그
