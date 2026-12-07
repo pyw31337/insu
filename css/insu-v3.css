@@ -916,3 +916,7 @@ body.no-scroll { overflow: hidden; }
   .pd-head__actions { flex-wrap: wrap; }
   .pd-head__actions .btn-v3 { flex: 1 1 auto; }
 }
+@media (max-width: 640px) {
+  .pd-head__main { align-items: stretch; }
+  .pd-head__main > div { width: 100%; }
+}
