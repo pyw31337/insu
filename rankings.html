@@ -170,7 +170,7 @@
     box.innerHTML = `
       <div class="rank-head">
         <h2>많이 가입한 상품 — 판매실적 순위</h2>
-        <p>${esc(src.name)} <b>${esc(period)}</b>. ${esc(isNL ? "종목별 보험료(원수보험료)를 억원으로 환산" : active.id === "premium_total" ? "계약 첫 해에 들어온 보험료(초회보험료)를 원천 백만원에서 억원으로 환산" : "원천 표의 신계약 건수")}입니다. ${isNL ? `보험사 ${(non.companies || []).length}곳` : `보험사 ${life.companies.length}곳`}.</p>
+        <p>${esc(src.name)} <b>${esc(period)}</b>. ${esc(isNL ? "종목별 보험료(원수보험료)를 억원으로 환산한 값" : active.id === "premium_total" ? "계약 첫 해에 들어온 보험료(초회보험료)를 원천 백만원에서 억원으로 환산한 값" : "원천 표의 신계약 건수")}입니다. ${isNL ? `보험사 ${(non.companies || []).length}곳` : `보험사 ${life.companies.length}곳`}.</p>
       </div>
       <div class="seg rank-tabs" role="group">
         ${tabs.map((t) => `<button type="button" data-stab="${t.id}" class="${t.id === active.id ? "is-on" : ""}">${t.label}</button>`).join("")}
