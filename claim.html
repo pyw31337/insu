@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208a">
 <link rel="stylesheet" href="css/insu.css">
 <link rel="stylesheet" href="css/lds-controls.css">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261208e">
 
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -920,8 +921,9 @@ function renderJudge(){
     S.checked.has(i) ? S.checked.delete(i) : S.checked.add(i);
     renderJudge();
   });
-  $('#btnClaim').onclick = () => openDraft('claim');
-  $('#btnDefense').onclick = () => openDraft('defense');
+  const _bc = $('#btnClaim'), _bd = $('#btnDefense');
+  if (_bc) _bc.onclick = () => openDraft('claim');
+  if (_bd) _bd.onclick = () => openDraft('defense');
 }
 
 /* ---------------------------------------------------------------- 초안 모달 */
