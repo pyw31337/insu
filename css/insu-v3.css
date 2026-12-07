@@ -967,3 +967,6 @@ body.no-scroll { overflow: hidden; }
   .hero-search input { font-size: 14.5px; }
   .hero-search button { padding: 0 14px; }
 }
+
+/* hidden 속성이 display 규칙에 덮이지 않게 */
+[hidden] { display: none !important; }
