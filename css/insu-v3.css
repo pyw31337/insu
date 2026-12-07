@@ -920,3 +920,16 @@ body.no-scroll { overflow: hidden; }
   .pd-head__main { align-items: stretch; }
   .pd-head__main > div { width: 100%; }
 }
+
+/* 판매실적 순위 — 4열(순위·이름·값·비중), 5열(순위·이름·종류·값·비중) */
+.rk-row--sales { grid-template-columns: 54px minmax(0, 1fr) minmax(150px, 260px) 84px; }
+.rk-row--sales5 { grid-template-columns: 54px minmax(0, 1.1fr) minmax(96px, .8fr) minmax(120px, 200px) 84px; }
+.rank-subhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 28px 0 6px; padding-top: 18px; border-top: 1px solid var(--line-soft); }
+.rank-subhead b { font-size: 15px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
+.rank-subhead span { font-size: 11.5px; color: var(--ink-3); }
+@media (max-width: 700px) {
+  .rk-row--sales { grid-template-columns: 34px minmax(0, 1fr) minmax(120px, 1fr); }
+  .rk-row--sales > span:last-child { display: none; }
+  .rk-row--sales5 { grid-template-columns: 34px minmax(0, 1fr) minmax(120px, 1fr); }
+  .rk-row--sales5 > span:nth-child(3), .rk-row--sales5 > span:last-child { display: none; }
+}

@@ -32,18 +32,20 @@
   initHeader("rankings");
   const app = $("#app");
   const params = new URLSearchParams(location.search);
-  const state = { tab: params.get("tab") || "products", rows: [], payout: null };
+  const state = { tab: params.get("tab") || "products", rows: [], payout: null, sales: null, stab: "contracts_personal" };
 
   const CAT_LABEL = { auto: "자동차", indemnity_health: "실손", cancer: "암", comprehensive_health: "종합건강", life_term: "종신", annuity_saving: "연금·저축", fire_property: "화재·재물", driver: "운전자", critical_illness: "3대진단", brain_heart: "뇌·심장", child_fetal: "어린이·태아", dental: "치아", dementia_care: "치매·간병", travel_leisure: "여행·레저", pet_insurance: "반려동물", civil_liability: "배상책임", other: "기타", all: "전체" };
 
   async function boot() {
     try {
-      const [all, payout] = await Promise.all([
+      const [all, payout, sales] = await Promise.all([
         fetchJSON("data/site/list/all.json"),
         fetchJSON("data/vendor/klia_payout_disclosure.json").catch(() => fetchJSON("https://pyw31337.github.io/law/data/klia_payout_disclosure.json")),
+        fetchJSON("data/site/rankings_products.json").catch(() => null),
       ]);
       state.rows = all;
       state.payout = payout;
+      state.sales = sales;
       renderShell();
       paint();
     } catch (e) {
@@ -81,6 +83,8 @@
           </div>
         </div>
 
+        <div class="rank-sec" id="salesSec"></div>
+
         <div class="rank-sec">
           <div class="rank-head">
             <h2>공시 카탈로그 순위</h2>
@@ -96,18 +100,11 @@
 
         <div class="rank-sec">
           <div class="rank-head">
-            <h2>판매실적 순위를 만들지 않은 이유</h2>
-            <p>「많이 가입하는 상품」은 공개된 기계판독 자료가 없습니다. 있는 것과 없는 것을 나눠 적습니다.</p>
+            <h2>판매실적 — 무엇이 공개되고 무엇이 없는가</h2>
+            <p>협회 집계표는 <b>보종(상품종류) 단위</b>까지만 공개합니다. 상품 한 개씩의 계약건수는 공개 자료가 없어 만들지 않았습니다.</p>
           </div>
-          <div class="status-table">
-            <div class="status-row status-row--head"><span>출처</span><span>공개되는 것</span><span>상태</span></div>
-            <div class="status-row"><span>보험다모아</span><span>보험료 비교(자동차·실손·암 등), 상품 검색</span><span class="st st--no">판매량 순위 없음</span></div>
-            <div class="status-row"><span>생명보험협회 공시실</span><span>불완전판매율·유지율·청구이후 해지율·보험금 지급기간</span><span class="st st--ok">수집 완료(위 표)</span></div>
-            <div class="status-row"><span>손해보험협회 공시실</span><span>상품별 기초서류·판매실적</span><span class="st st--no">해외 IP 차단(한국 IP 수집기 필요)</span></div>
-            <div class="status-row"><span>각 보험사 실적공시</span><span>상품별 초회보험료·계약건수</span><span class="st st--no">개별 홈페이지 차단·형식 제각각</span></div>
-            <div class="status-row"><span>금융감독원 보험통계</span><span>회사별 수입보험료·계약 규모</span><span class="st st--ing">다음 수집 대상</span></div>
-          </div>
-          <p class="rank-foot">「가입자 수 순위」를 추정해 채우면 사실과 달라집니다. 대신 회사별 <b>지급률·지급기간</b>과 <b>공시 상품 구성</b>으로 판단 근거를 제공하고, 한국 IP 수집기(<code>docs/MAC_COLLECTOR_HANDOFF.md</code>)가 붙는 시점에 판매실적 순위를 추가합니다.</p>
+          <div class="status-table" id="salesStatus"></div>
+          <p class="rank-foot">숫자는 협회 통계연보·손해보험통계 원본 표에서 단위만 맞춰 옮겼습니다. 추정·보간으로 빈칸을 채우지 않았고, 수집하지 못한 원천은 이유와 함께 아래에 적었습니다.</p>
         </div>
       </section>`;
     $$("[data-tab]").forEach((b) => b.addEventListener("click", () => {
@@ -118,12 +115,77 @@
     $$("[data-tab]").forEach((x) => x.classList.toggle("is-on", x.dataset.tab === state.tab));
   }
 
+  function paintSales() {
+    const box = $("#salesSec");
+    const s = state.sales;
+    if (!s || !s.life) {
+      box.innerHTML = `<div class="rank-head"><h2>많이 가입한 상품 — 판매실적 순위</h2><p>판매실적 자료를 준비 중입니다. 협회 통계 연동이 끝나면 이 자리에 표시됩니다.</p></div>`;
+      $("#salesStatus").innerHTML = statusRows();
+      return;
+    }
+    const life = s.life;
+    const tabs = [
+      { id: "contracts_personal", label: "신계약 건수" },
+      { id: "premium_total", label: "초회보험료" },
+      { id: "class", label: "보험종류별" },
+    ];
+    const active = tabs.find((t) => t.id === state.stab) || tabs[0];
+    let body = "";
+    if (active.id === "class") {
+      const cls = life.class_totals || [];
+      const mx = Math.max(...cls.map((c) => c.value), 1);
+      const tops = life.per_company_top || [];
+      body = `
+        <div class="rk-row rk-row--sales rk-row--head"><span></span><span>보험종류</span><span>신계약 건수</span><span>비중</span></div>
+        ${cls.map((c) => `<div class="rk-row rk-row--sales"><span></span><span class="rk-name">${esc(c.name)}</span><span class="rk-val"><b>${fmtNum(c.value)}<small>건</small></b>${bar(c.value, mx)}</span><span>${c.share}%</span></div>`).join("")}
+        <div class="rank-subhead"><b>보험사별 최다판매 보험종류</b><span>신계약 건수 기준 · ${esc(life.period.label)}</span></div>
+        <div class="rk-row rk-row--sales5 rk-row--head"><span>순위</span><span>보험사</span><span>최다 보험종류</span><span>건수</span><span>해당 비중</span></div>
+        ${tops.map((t, i) => `<div class="rk-row rk-row--sales5"><span class="rk-no">${i + 1}</span><span class="rk-name">${esc(t.insurer)}</span><span>${esc(t.class)}</span><span class="rk-val"><b>${fmtNum(t.value)}<small>건</small></b></span><span>${t.share}%</span></div>`).join("")}`;
+    } else {
+      const rk = life.rankings[active.id];
+      const rows = (rk && rk.rows) || [];
+      const mx = Math.max(...rows.map((r) => r.value), 1);
+      const isPrem = active.id === "premium_total";
+      body = `
+        <div class="rk-row rk-row--sales rk-row--head"><span>순위</span><span>보험사</span><span>${isPrem ? "초회보험료(억원)" : "신계약 건수"}</span><span>비중</span></div>
+        ${rows.map((r, i) => `<div class="rk-row rk-row--sales"><span class="rk-no">${i + 1}</span><span class="rk-name">${esc(r.insurer)}</span><span class="rk-val"><b>${fmtNum(isPrem ? r.value / 100 : r.value)}${isPrem ? "<small>억</small>" : "<small>건</small>"}</b>${bar(r.value, mx)}</span><span>${r.share}%</span></div>`).join("")}
+        <div class="rk-row rk-row--sales rk-row--total"><span></span><span class="rk-name">${rk.sample}개사 합계</span><span class="rk-val"><b>${fmtNum(isPrem ? rk.sum / 100 : rk.sum)}${isPrem ? "<small>억</small>" : "<small>건</small>"}</b></span><span>100%</span></div>`;
+    }
+    box.innerHTML = `
+      <div class="rank-head">
+        <h2>많이 가입한 상품 — 판매실적 순위</h2>
+        <p>${esc(life.source.name)} <b>${esc(life.period.label)}</b>. ${esc(active.id === "premium_total" ? "계약 첫 해에 들어온 보험료(초회보험료)를 원천 백만원에서 억원으로 환산" : "원천 표의 신계약 건수")}입니다. 보험사 ${life.companies.length}곳.</p>
+      </div>
+      <div class="seg rank-tabs" role="group">
+        ${tabs.map((t) => `<button type="button" data-stab="${t.id}" class="${t.id === active.id ? "is-on" : ""}">${t.label}</button>`).join("")}
+      </div>
+      <div class="rank-table">${body}</div>
+      <div class="rank-note">
+        <a class="doc-btn" href="${esc(life.source.url)}" target="_blank" rel="noopener">협회 통계 원문 ↗</a>
+        <span>${esc(life.source.note || "")} 보험종류 단위 집계이며, 개별 상품의 계약건수는 공개되지 않습니다.</span>
+      </div>`;
+    $$("[data-stab]").forEach((b) => b.addEventListener("click", () => {
+      state.stab = b.dataset.stab;
+      paintSales();
+    }));
+    $("#salesStatus").innerHTML = statusRows();
+  }
+
+  function statusRows() {
+    const st = (state.sales && state.sales.status) || [];
+    const cls = (s) => s === "ok" ? "st st--ok" : s === "collecting" ? "st st--ing" : "st st--no";
+    const txt = (s) => s === "ok" ? "수집 완료" : s === "collecting" ? "수집 중" : "공개 안 됨";
+    return `<div class="status-row status-row--head"><span>지표</span><span>출처</span><span>상태</span></div>` +
+      st.map((x) => `<div class="status-row"><span>${esc(x.indicator)}</span><span>${esc(x.source || "")}${x.reason ? ` — ${esc(x.reason)}` : x.period ? ` (${esc(x.period)})` : ""}</span><span class="${cls(x.state)}">${txt(x.state)}</span></div>`).join("");
+  }
+
   function bar(v, max) {
     const w = Math.max(2, Math.round((v / max) * 100));
     return `<span class="rk-bar"><i style="width:${w}%"></i></span>`;
   }
 
   function paint() {
+    paintSales();
     // 지급 지표
     const all = [...state.payout.rows].filter((r) => r.insurer !== "합계");
     const inactive = all.filter((r) => r.no_pay_rate === 0 && r.fast_pay_ratio === 0);

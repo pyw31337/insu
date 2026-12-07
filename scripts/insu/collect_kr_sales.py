@@ -31,7 +31,8 @@ BASE = "https://www.knia.or.kr"
 KST = timezone(timedelta(hours=9))
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
-CODES = ["SZ001", "SZ004", "SZ005", "SZ006"]
+# 보고서 코드는 해마다 바뀐다(2026년 현재 GT1xx). 화면이 주는 목록을 그대로 따라간다.
+MAX_REPORTS = 24
 
 
 def log(m: str) -> None:
@@ -99,31 +100,33 @@ def main() -> int:
                 log(f"  reportList {yymm}/{grp} 실패: {type(e).__name__}")
                 continue
             rows = (data or {}).get("result") or []
-            reports[grp] = [{"cd": x.get("rptdocCd"), "nm": x.get("rptdocNm")} for x in rows]
-            log(f"  {yymm} grp{grp}: 보고서 {len(rows)}종")
-        if any(reports.get(g) for g in ("01", "02")):
+            if rows:
+                reports[grp] = [{"cd": x.get("rptdocCd"), "nm": x.get("rptdocNm")} for x in rows]
+                log(f"  {yymm} grp{grp}: 보고서 {len(rows)}종")
+        if reports.get("02") or reports.get("01"):
             used = yymm
             break
 
     tables, missing = {}, []
     RAW.mkdir(parents=True, exist_ok=True)
-    available = {x["cd"]: x["nm"] for g in reports.values() for x in g if x.get("cd")}
-    for code in CODES:
-        if available and code not in available:
-            missing.append({"code": code, "reason": "보고서 목록에 없음"})
-            continue
-        try:
-            r = s.get(BASE + "/data/gistat/download/table",
-                      params={"stdYymm": used, "rptdocCd": code}, timeout=90)
-            r.raise_for_status()
-        except Exception as e:  # noqa: BLE001
-            missing.append({"code": code, "reason": f"{type(e).__name__}: {str(e)[:100]}"})
-            continue
-        (RAW / f"knia_{code}_{used}.html").write_text(r.text, encoding="utf-8")
-        parsed = parse_tables(r.text)
-        tables[code] = {"title": available.get(code, code), "url": r.url,
-                        "bytes": len(r.content), "tables": parsed}
-        log(f"  {code} {available.get(code,'')}: 표 {len(parsed)}개 · {len(r.content):,}B")
+    for grp, items in reports.items():
+        for item in items[:MAX_REPORTS]:
+            code = item.get("cd")
+            if not code:
+                continue
+            try:
+                r = s.get(BASE + "/data/gistat/download/table",
+                          params={"stdYymm": used, "rptdocCd": code}, timeout=90)
+                r.raise_for_status()
+            except Exception as e:  # noqa: BLE001
+                missing.append({"code": code, "name": item.get("nm"),
+                                "reason": f"{type(e).__name__}: {str(e)[:100]}"})
+                continue
+            (RAW / f"knia_{code}_{used}.html").write_text(r.text, encoding="utf-8")
+            parsed = parse_tables(r.text)
+            tables[code] = {"title": item.get("nm") or code, "group": grp, "url": r.url,
+                            "bytes": len(r.content), "tables": parsed}
+            log(f"  {code} {item.get('nm','')}: 표 {len(parsed)}개 · {len(r.content):,}B")
 
     data = {
         "schema": "letsinsu.knia_sales_stats.v1",
