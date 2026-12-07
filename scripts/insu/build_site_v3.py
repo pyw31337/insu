@@ -69,6 +69,8 @@ def classify(name: str, group: str = "", kind: str = "", insurer: str = "") -> s
         return "dental"
     if any(k in n for k in ("치매", "간병", "요양")):
         return "dementia_care"
+    if any(k in n for k in ("화재", "재물", "주택", "아파트", "가재도구", "도난", "풍수해", "홍수", "지진")):
+        return "fire_property"
     if any(k in n for k in ("실손", "의료비")):
         return "indemnity_health"
     if any(k in n for k in ("종신", "정기보험", "사망보험")):
@@ -89,8 +91,6 @@ def classify(name: str, group: str = "", kind: str = "", insurer: str = "") -> s
         return "child_fetal"
     if any(k in n for k in ("누수", "일상생활", "일배책", "배상책임", "시설소유자", "가스사고")):
         return "civil_liability"
-    if any(k in n for k in ("화재", "재물", "주택", "아파트", "가재도구", "도난", "풍수해", "홍수")):
-        return "fire_property"
     return None
 
 TAG_RULES = [

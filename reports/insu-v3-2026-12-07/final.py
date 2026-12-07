@@ -3,10 +3,10 @@ from http.server import HTTPServer, SimpleHTTPRequestHandler
 from playwright.async_api import async_playwright
 root=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(root)
-BASE=os.environ.get("AUDIT_BASE","http://127.0.0.1:8798"); OUT="reports/insu-v3-2026-12-07"
+BASE=os.environ.get("AUDIT_BASE","http://127.0.0.1:8799"); OUT="reports/insu-v3-2026-12-07"
 if not os.environ.get("AUDIT_NO_SERVE"):
     h=functools.partial(SimpleHTTPRequestHandler,directory=os.getcwd())
-    srv=HTTPServer(("127.0.0.1",8798),h); threading.Thread(target=srv.serve_forever,daemon=True).start()
+    srv=HTTPServer(("127.0.0.1",8799),h); threading.Thread(target=srv.serve_forever,daemon=True).start()
 PAGES=[("home","index.html"),("category","products.html?c=cancer"),("product","product.html?k=f982d7167797f7"),("compare","compare.html?c=cancer"),("news","news.html")]
 async def main():
     result=[]
