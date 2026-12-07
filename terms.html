@@ -75,7 +75,7 @@ async function loadCatalog(){const id=$('#insurer').value;state.open.clear();sta
 async function init(){try{const r=await fetch('data/terms/summary.json',{cache:'no-cache'});if(!r.ok)throw Error('summary unavailable');state.summary=await r.json();const t=state.summary.totals;$('#summaryStats').innerHTML=stat('보험사 수집',t.insurers_collected)+stat('상품',t.products)+stat('판매기간 버전',t.versions)+stat('가입일 매칭 가능',t.date_searchable);const rows=Object.entries(state.summary.insurers).filter(([,v])=>v.status==='collected');$('#insurer').innerHTML=rows.map(([id,v])=>`<option value="${esc(id)}">${esc(v.insurer)} · ${Number(v.versions).toLocaleString()}개</option>`).join('');renderStatus();$('#insurer').addEventListener('change',loadCatalog);$('#query').addEventListener('input',render);$('#date').addEventListener('change',render);$('#more').addEventListener('click',()=>{state.limit+=20;render()});await loadCatalog()}catch{$('#results').innerHTML='<div class="terms-empty">약관 카탈로그 요약을 읽지 못했습니다. 다시 불러와 주세요.</div>'}}
 init();
 </script>
-<script src="js/v3.js"></script>
+<script src="js/v3.js?v=20261208"></script>
 <script>window.LI && window.LI.initHeader("terms");</script>
 <script src="js/lds-controls.js"></script>
 </body>
