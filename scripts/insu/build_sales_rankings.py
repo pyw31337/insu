@@ -299,8 +299,8 @@ def main() -> int:
         payload["status"].append({"indicator": "생명보험 판매실적", "state": "missing",
                                   "reason": "data/vendor/klia_sales_stats.json 없음"})
 
-    cands = sorted((DATA / "insu" / "kr_raw").glob("knia_SZ175_*.html"))
-    raw175 = cands[-1] if cands else DATA / "insu" / "kr_raw" / "knia_SZ175_202609.html"
+    cands = sorted((DATA / "vendor" / "knia_raw").glob("knia_SZ175_*.html"))
+    raw175 = cands[-1] if cands else DATA / "vendor" / "knia_raw" / "knia_SZ175_202609.html"
     grid175, cap175 = load_knia_grid(raw175) if knia.get("tables") else (None, "")
     if grid175:
         payload["nonlife"] = build_nonlife(knia, grid175, insurers, cap175)

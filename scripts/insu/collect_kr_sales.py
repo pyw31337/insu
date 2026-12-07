@@ -26,7 +26,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "vendor" / "knia_sales_stats.json"
-RAW = ROOT / "data" / "insu" / "kr_raw"
+RAW = ROOT / "data" / "vendor" / "knia_raw"
 BASE = "https://www.knia.or.kr"
 KST = timezone(timedelta(hours=9))
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
@@ -128,6 +128,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--std-yymm", default="")
     ap.add_argument("--months", default="3", help="최신 후보 월을 몇 개까지 시도할지")
+    ap.add_argument("--push", action="store_true",
+                    help="수집 후 data/vendor 를 커밋·푸시해 사이트 데이터까지 갱신(기본은 로컬 저장만)")
     args = ap.parse_args()
 
     s = requests.Session()
@@ -202,6 +204,24 @@ def main() -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     log(f"[KNIAS] 저장: {OUT.relative_to(ROOT)} · 기준 {used} · 표 {len(tables)}종")
+
+    if args.push and tables:
+        import subprocess
+        cmds = [
+            ["git", "-C", str(ROOT), "pull", "--rebase", "--autostash", "-q"],
+            ["git", "-C", str(ROOT), "add", "data/vendor/knia_sales_stats.json", "data/vendor/knia_raw"],
+            ["git", "-C", str(ROOT), "-c", "user.name=letsinsu-mac",
+             "-c", "user.email=mac@pyw31337.local", "commit", "-q", "-m",
+             f"data(insu): 손해보험협회 판매실적 갱신 {used}"],
+            ["git", "-C", str(ROOT), "push", "-q", "origin", "HEAD:main"],
+        ]
+        for cmd in cmds:
+            r = subprocess.run(cmd, capture_output=True, text=True)
+            if r.returncode != 0 and "nothing to commit" not in (r.stdout + r.stderr):
+                log(f"! git 실패({cmd[3] if len(cmd) > 3 else cmd[-1]}): {(r.stderr or r.stdout)[:160]}")
+                break
+        else:
+            log("[KNIAS] data/vendor 커밋·푸시 완료")
     return 0
 
 

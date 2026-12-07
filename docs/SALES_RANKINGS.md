@@ -13,7 +13,7 @@
 | 손보 종목별 | 자동차·화재·책임·상해·질병 등 14개 종목, 회사별 최다 종목 | SZ175 | 같음 | 억원 |
 
 - 생보: `data/vendor/klia_sales_stats.json` → `scripts/insu/collect_sales_stats.py` (클라우드에서 매일 수집)
-- 손보: `data/vendor/knia_sales_stats.json` + 원본 HTML `data/insu/kr_raw/knia_SZ175_202603.html` → `scripts/insu/collect_kr_sales.py` (한국 IP 전용, 맥에서만)
+- 손보: `data/vendor/knia_sales_stats.json` + 원본 HTML `data/vendor/knia_raw/knia_SZ175_*.html` → `scripts/insu/collect_kr_sales.py` (한국 IP 전용, 맥에서만)
 - 순위 JSON: `data/site/rankings_products.json` → `scripts/insu/build_sales_rankings.py`
 
 ## 2. 공개되지 않아 만들지 않은 것
@@ -29,7 +29,7 @@
 | 주체 | 실행 | 하는 일 |
 |---|---|---|
 | 클라우드(피클) | 매일 `run_daily_pipeline.py` | `collect_sales_stats.py` → KLIA 통계연보(Ⅲ-1·Ⅳ-2) 수집 → `build_sales_rankings.py` 로 순위 재생성 |
-| 맥(한국 IP) | 매일 09:20 `collect_kr_local.py --pipeline` | `collect_kr_sales.py` 로 손보협회 통계(보고서 목록 → SZ175 등) 수집 |
+| 맥(한국 IP) | 매일 09:20 `collect_kr_local.py --pipeline` | `collect_kr_sales.py` 로 손보협회 통계(보고서 목록 → SZ175 등) 수집. `--push` 를 주면 `data/vendor` 를 커밋·푸시해 사이트 데이터까지 갱신(기본은 로컬 저장만) |
 
 - 손해보험협회(`www.knia.or.kr`·`kpub.knia.or.kr`)와 보험다모아는 해외 IP에서 TCP 연결이 끊깁니다(2026-12-06 실측). 그래서 손보 쪽만 맥이 담당합니다.
 - 손보협회 화면의 보고서 코드는 해마다 바뀝니다(2026년: `GT171~GT174`, 분기: `SZ171·SZ172·SZ173·SZ175·SZ176·SZ178`). `collect_kr_sales.py` 는 화면이 주는 목록(`/data/gistat/reportList`)을 먼저 읽고 그 코드로 표를 받습니다.
