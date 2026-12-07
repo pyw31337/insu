@@ -980,3 +980,7 @@ body.no-scroll { overflow: hidden; }
   .claim-head__grid { grid-template-columns: 1fr; }
   .claim-head__aside { order: -1; }
 }
+
+/* 청구 판정 — 공통 검색 상자 아이콘 크기 고정(구 마크업의 큰 svg 방지) */
+.hero-search > svg { width: 19px; height: 19px; flex: none; }
+.claim-head .hero-search { margin-top: 20px; }

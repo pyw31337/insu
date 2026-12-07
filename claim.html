@@ -1446,14 +1446,14 @@ function renderTypeDetail(){
       <a class="btn btn--ghost btn--sm" href="#live">협회 최신 안내</a>
     </div>`;
   const kw = (c.keywords || [])[0] || c.name;
-  $('#typeToProd').onclick = () => {
+  const _g_typeToProd=$('#typeToProd'); if (_g_typeToProd) _g_typeToProd.onclick = () => {
     S.prodQuery = kw; S.prodLimit = 20;
     const firstIns = cv.samples[0]?.insurer_id;
     if (firstIns){ S.prodInsurer = firstIns; $('#prodInsurer').value = firstIns; loadInsurerProducts(firstIns); }
     $('#prodQ').value = kw;
     location.hash = '#archive';
   };
-  $('#typeToDocs').onclick = () => {
+  const _g_typeToDocs=$('#typeToDocs'); if (_g_typeToDocs) _g_typeToDocs.onclick = () => {
     S.docQuery = kw; S.docLimit = 12; $('#docQ').value = kw; renderDocs(); location.hash = '#archive';
   };
 }
@@ -1624,12 +1624,12 @@ function bind(){
   $('#docQ').oninput = e => { S.docQuery = e.target.value; S.docLimit = 12; renderDocs(); };
   $('#docInsurer').onchange = e => { S.docInsurer = e.target.value; S.docLimit = 12; renderDocs(); };
   $('#docKind').onchange = e => { S.docKind = e.target.value; S.docLimit = 12; renderDocs(); };
-  $('#docMore').onclick = () => { S.docLimit += 24; renderDocs(); };
+  const _g_docMore=$('#docMore'); if (_g_docMore) _g_docMore.onclick = () => { S.docLimit += 24; renderDocs(); };
   $('#prodInsurer').onchange = e => { S.prodInsurer = e.target.value; S.prodLimit = 20; loadInsurerProducts(S.prodInsurer); };
   $('#prodGroup').onchange = e => { S.prodGroup = e.target.value; S.prodLimit = 20; renderProducts(); };
   $('#prodStatus').onchange = e => { S.prodStatus = e.target.value; S.prodLimit = 20; renderProducts(); };
   $('#prodQ').oninput = e => { S.prodQuery = e.target.value; S.prodLimit = 20; renderProducts(); };
-  $('#prodMore').onclick = () => { S.prodLimit += 20; renderProducts(); };
+  const _g_prodMore=$('#prodMore'); if (_g_prodMore) _g_prodMore.onclick = () => { S.prodLimit += 20; renderProducts(); };
   $('#prodBody').addEventListener('keydown', e => {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.prod-head')) { e.preventDefault(); e.target.closest('.prod-head').click(); }
   });
@@ -1644,10 +1644,10 @@ function bind(){
     renderProducts();
   });
   $('#fssQ').oninput = e => { S.fssQuery = e.target.value; S.fssLimit = 12; renderFss(); };
-  $('#fssMore').onclick = () => { S.fssLimit += 20; renderFss(); };
+  const _g_fssMore=$('#fssMore'); if (_g_fssMore) _g_fssMore.onclick = () => { S.fssLimit += 20; renderFss(); };
   $('#liveQ').oninput = e => { S.liveQuery = e.target.value; S.liveLimit = 12; renderLive(); };
   $('#liveCat').onchange = e => { S.liveCat = e.target.value; S.liveLimit = 12; renderLive(); };
-  $('#liveMore').onclick = () => { S.liveLimit += 20; renderLive(); };
+  const _g_liveMore=$('#liveMore'); if (_g_liveMore) _g_liveMore.onclick = () => { S.liveLimit += 20; renderLive(); };
 
   const q = $('#q');
   q.oninput = e => renderSearchResults(e.target.value);
@@ -1657,7 +1657,7 @@ function bind(){
     if (e.key === 'Escape'){ $('#searchResults').classList.remove('is-open'); q.blur(); }
   };
   $('#heroSearch').onsubmit = e => { e.preventDefault(); const first = $('#searchResults .sr-item'); if (first) first.click(); };
-  $('#searchTrigger').onclick = () => { q.focus(); q.scrollIntoView({block:'center', behavior:'smooth'}); };
+  const _g_searchTrigger=$('#searchTrigger'); if (_g_searchTrigger) _g_searchTrigger.onclick = () => { q.focus(); q.scrollIntoView({block:'center', behavior:'smooth'}); };
   document.addEventListener('keydown', e => {
     if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA'){ e.preventDefault(); q.focus(); }
     if (e.key === 'Escape') closeModal();
@@ -1667,7 +1667,7 @@ function bind(){
     if (e.target.closest('[data-close]')) closeModal();
   });
   ['#faultRange','#income','#inDays','#outDays'].forEach(sel => $(sel).addEventListener('input', renderCalc));
-  $('#copyBtn').onclick = async () => {
+  const _g_copyBtn=$('#copyBtn'); if (_g_copyBtn) _g_copyBtn.onclick = async () => {
     try { await navigator.clipboard.writeText(lastModalText); $('#copyBtn').textContent = '복사됨'; setTimeout(()=>$('#copyBtn').textContent='본문 복사', 1400); }
     catch { $('#copyBtn').textContent = '복사 실패'; }
   };
