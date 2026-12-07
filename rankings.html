@@ -192,7 +192,7 @@
     const cls = (s) => s === "ok" ? "st st--ok" : s === "collecting" ? "st st--ing" : "st st--no";
     const txt = (s) => s === "ok" ? "수집 완료" : s === "collecting" ? "수집 중" : "공개 안 됨";
     return `<div class="status-row status-row--head"><span>지표</span><span>출처</span><span>상태</span></div>` +
-      st.map((x) => `<div class="status-row"><span>${esc(x.indicator)}</span><span>${esc(x.source || "")}${x.reason ? ` — ${esc(x.reason)}` : x.period ? ` (${esc(x.period)})` : ""}</span><span class="${cls(x.state)}">${txt(x.state)}</span></div>`).join("");
+      st.map((x) => `<div class="status-row"><span>${esc(x.indicator)}</span><span>${esc(x.source || "")}${x.reason ? ` — ${esc(x.reason)}` : x.period ? ` · ${esc(x.period)}` : ""}</span><span class="${cls(x.state)}">${txt(x.state)}</span></div>`).join("");
   }
 
   function bar(v, max) {
