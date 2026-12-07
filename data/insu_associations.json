@@ -1,17 +1,17 @@
 {
  "schema": "letsinsu.associations.v1",
- "updated_at": "2026-12-06T23:05:01+00:00",
+ "updated_at": "2026-12-07T22:25:25+00:00",
  "counts": {
-  "items": 355,
+  "items": 353,
   "by_agency": {
-   "금융감독원": 196,
+   "금융감독원": 194,
+   "보험개발원": 20,
    "보험연구원": 20,
    "생명보험협회": 104,
-   "보험개발원": 20,
    "생명보험협회 소비자포털": 15
   },
   "by_category": {
-   "보도자료": 45,
+   "보도자료": 43,
    "연구·통계": 20,
    "공지": 12,
    "소비자안내": 60,
@@ -31,7 +31,7 @@
    "agency_key": "fss",
    "board": "보도자료",
    "url": "https://www.fss.or.kr/fss/bbs/B0000188/list.do?menuNo=200218",
-   "items": 5,
+   "items": 3,
    "status": "ok",
    "error": null
   },
@@ -241,14 +241,36 @@
  ],
  "items": [
   {
-   "id": "fss:8/view.do?nttId=250317&menuNo=200218&pageIndex=1",
+   "id": "fss:8/view.do?nttId=250359&menuNo=200218&pageIndex=1",
+   "agency": "금융감독원",
+   "agency_key": "fss",
+   "board": "보도자료",
+   "category": "보도자료",
+   "title": "보험약관, 내가 가입한 것만 담아 얇아지고 쉬워집니다.",
+   "published_at": "2026-12-07",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250359&menuNo=200218&pageIndex=1",
+   "department": "보험상품분쟁1국/보험감독국/보험상품분쟁2국"
+  },
+  {
+   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072650",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보도자료",
+   "category": "보도자료",
+   "title": "보험개발원, 사랑의 연탄 배달 봉사로 지역사회에 온기 전해",
+   "published_at": "2026-12-07",
+   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072650",
+   "department": null
+  },
+  {
+   "id": "fss:8/view.do?nttId=250317&menuNo=200218&pageIndex=2",
    "agency": "금융감독원",
    "agency_key": "fss",
    "board": "보도자료",
    "category": "보도자료",
    "title": "실손보험 백서 정책 토론회 개최",
    "published_at": "2026-12-03",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250317&menuNo=200218&pageIndex=1",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250317&menuNo=200218&pageIndex=2",
    "department": "보험상품분쟁2국"
   },
   {
@@ -260,17 +282,6 @@
    "title": "퇴직연금 IRP, 개설방식에 따라 수수료가 달라질 수 있습니다",
    "published_at": "2026-12-03",
    "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250314&menuNo=200218&pageIndex=2",
-   "department": "연금감독실"
-  },
-  {
-   "id": "fss:8/view.do?nttId=250114&menuNo=200218&pageIndex=3",
-   "agency": "금융감독원",
-   "agency_key": "fss",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "몰라서 못 찾은 퇴직연금, 아직 1,710억원 남아 있습니다",
-   "published_at": "2026-12-01",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250114&menuNo=200218&pageIndex=3",
    "department": "연금감독실"
   },
   {
@@ -294,28 +305,6 @@
    "published_at": "2026-12-01",
    "url": "https://www.kiri.or.kr/report/reportList.do?docId=908989&catId=4&searchCon=&searchWord=&page=1",
    "department": null
-  },
-  {
-   "id": "fss:8/view.do?nttId=250092&menuNo=200218&pageIndex=3",
-   "agency": "금융감독원",
-   "agency_key": "fss",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "보험 광고에 대한 금융소비자보호법 위반 제재 조치 및 유의사항 안내",
-   "published_at": "2026-11-30",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250092&menuNo=200218&pageIndex=3",
-   "department": "보험검사3국"
-  },
-  {
-   "id": "fss:8/view.do?nttId=250089&menuNo=200218&pageIndex=3",
-   "agency": "금융감독원",
-   "agency_key": "fss",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "전세 계약이 조기 종료되었다면 보험료도 환급받으세요",
-   "published_at": "2026-11-30",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250089&menuNo=200218&pageIndex=3",
-   "department": "보험검사2국"
   },
   {
    "id": "klia:oard/1/view.do?boardNo=123853&boardMngNo=1&seq=3",
@@ -1262,17 +1251,6 @@
    "published_at": "2026-06-15",
    "url": "https://www.fss.or.kr/fss/bbs/B0000115/view.do?nttId=218363&menuNo=200143&pageIndex=1",
    "department": "보험상품분쟁1국"
-  },
-  {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00071875",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "보험개발원, 한국토요타자동차와 업무협약(MOU) 체결",
-   "published_at": "2026-06-02",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00071875",
-   "department": null
   },
   {
    "id": "klia:oard/2/view.do?boardNo=123768&boardMngNo=2&seq=1",

@@ -12619,5 +12619,1220 @@
   "etag": null,
   "last_modified": null,
   "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=257838&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": null,
+  "status": "error",
+  "bytes": null,
+  "at": "2026-12-07T22:05:57+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": "tls_blocked"
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=45496&seq=3": {
+  "sha256": "279c9423e94edafee4a7e1c58b16c56753fe378902a51b76e0b2696537f7084e",
+  "status": "ok",
+  "bytes": 239786,
+  "at": "2026-12-07T22:05:58+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=27937&seq=9": {
+  "sha256": "d06adb88895dd53ec59a15776faa684b80e45e60cf2cc9a842a4b89465e9f2db",
+  "status": "ok",
+  "bytes": 887264,
+  "at": "2026-12-07T22:06:03+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=34504&seq=10": {
+  "sha256": "3c214c9c11b4e066a0b8ca17f2e0428847d4aa64760de6a3246aef55bd7edcf2",
+  "status": "ok",
+  "bytes": 376362,
+  "at": "2026-12-07T22:06:07+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=22559&seq=12": {
+  "sha256": "67112a68581fb3d315baebe2f69423246d6d93a604c7780a34853975f0ddf325",
+  "status": "ok",
+  "bytes": 181530,
+  "at": "2026-12-07T22:06:08+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/12_20250401_yak.pdf": {
+  "sha256": "831c0e8495c23d5ff52ead76f4b8679cb4cf285f261ba7e3f98b17cd5bd49d2c",
+  "status": "ok",
+  "bytes": 615084,
+  "at": "2026-12-07T22:06:10+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20250101_15506_1.pdf": {
+  "sha256": "45588a4ed1f9e995bb9cfa0cee4480f451b0b424371ed6cd6819bfdae5a733b9",
+  "status": "ok",
+  "bytes": 1046352,
+  "at": "2026-12-07T22:06:10+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=41902&seq=2": {
+  "sha256": "61c8d68d34f1f96e5e99a0d3d68bf3137720e897a79af752a19482d012085909",
+  "status": "ok",
+  "bytes": 82725,
+  "at": "2026-12-07T22:06:12+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=33778&seq=12": {
+  "sha256": "bd59f849233ce33984bf73b246d18c0ac275a9cef52922a90e493268f0e5a54e",
+  "status": "ok",
+  "bytes": 34060,
+  "at": "2026-12-07T22:06:13+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=40967&seq=3": {
+  "sha256": "48e7dcd3b3fa26a0b325d54eaf8bdb01384c4cd7c8bcd2d0d6f1d79d5acbdcb1",
+  "status": "ok",
+  "bytes": 145647,
+  "at": "2026-12-07T22:06:16+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=14008&seq=18": {
+  "sha256": "5cb8aa97f1e63f9a3cff98f874bd6efafdec6c2ffff574a0ca2c9a891f8b6242",
+  "status": "ok",
+  "bytes": 397519,
+  "at": "2026-12-07T22:06:17+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=27972&seq=6": {
+  "sha256": "c9d758593f63a6be3e445b29893f34784a7c66e90256789e4ccbd045655945e6",
+  "status": "ok",
+  "bytes": 314848,
+  "at": "2026-12-07T22:06:22+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=39949&seq=4": {
+  "sha256": "faaa81e83ea8595c2c0be22fe9228efc8ca9bca010e33aacc0df0f42a88f4404",
+  "status": "ok",
+  "bytes": 285138,
+  "at": "2026-12-07T22:06:25+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=45977&seq=1": {
+  "sha256": "27e314a57c93bf0935164f2ccc13f7eeabfa3cc7232f46eaa91cc20936abffbd",
+  "status": "ok",
+  "bytes": 9332866,
+  "at": "2026-12-07T22:06:37+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/ZPB212100_0_20260701_file1.pdf": {
+  "sha256": "0e457bd3c4706d3b6d004579e7f47079b4d569836aea37f7037e8eeb99769096",
+  "status": "ok",
+  "bytes": 3053667,
+  "at": "2026-12-07T22:06:37+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=39146&seq=8": {
+  "sha256": "6f0c79138414968a489c3c4181ded50a6773aa5909b6bf5ec7f70273a8bbe664",
+  "status": "ok",
+  "bytes": 1331927,
+  "at": "2026-12-07T22:06:47+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31215%2801%29_20261001.pdf": {
+  "sha256": "ce34187232e11f4da9171fe1f107769f118520c7be7f97d20070db03e8879b32",
+  "status": "ok",
+  "bytes": 3569116,
+  "at": "2026-12-07T22:06:55+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=45495&seq=3": {
+  "sha256": "279c9423e94edafee4a7e1c58b16c56753fe378902a51b76e0b2696537f7084e",
+  "status": "ok",
+  "bytes": 239786,
+  "at": "2026-12-07T22:06:59+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=45978&seq=1": {
+  "sha256": "2b1d9f1f4a6c43d2ce7b138283c66c8c4f185ba57647fa3523d7cf69fe479d16",
+  "status": "ok",
+  "bytes": 86361,
+  "at": "2026-12-07T22:07:00+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/ZPB331070_0_20260701_file1.pdf": {
+  "sha256": "77558d5f35956fda389736534e9e15f99d502bfe1351cfa67558735e7cb7be1f",
+  "status": "ok",
+  "bytes": 2930337,
+  "at": "2026-12-07T22:07:05+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=42223&seq=5": {
+  "sha256": "91d937278ea7c7b4879692f92d282a5e0844ebca9e02dbf0f6a9dc4a366903b9",
+  "status": "ok",
+  "bytes": 344280,
+  "at": "2026-12-07T22:07:09+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20250401_15506_1.pdf": {
+  "sha256": "d57b7952d3e3ed6320c9e5363c47010b29f0b2f8a75780dd6ba3bce0cf9d9a26",
+  "status": "ok",
+  "bytes": 1050055,
+  "at": "2026-12-07T22:07:10+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=14393&seq=14": {
+  "sha256": "069c00b18d7b0d294545bd4f7b398d5ac3610e40b9d7c258018e5e2e438a12b3",
+  "status": "ok",
+  "bytes": 211573,
+  "at": "2026-12-07T22:07:11+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=38861&seq=4": {
+  "sha256": "3434dd1c3efd66d014542ffeff365f4d638cef88b31d9a7a4c69400da61a9815",
+  "status": "ok",
+  "bytes": 83109,
+  "at": "2026-12-07T22:07:12+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=37829&seq=5": {
+  "sha256": "5827368e9489556c5186bfd9363151e5d9db54c4721c7026ccb122fea5f475d5",
+  "status": "ok",
+  "bytes": 108439,
+  "at": "2026-12-07T22:07:16+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=44452&seq=3": {
+  "sha256": "c38316fbd32bf1b0d8ae0f00f34c0bcc6ba8c362a4a972abac3e8dc1573a9be5",
+  "status": "ok",
+  "bytes": 32311,
+  "at": "2026-12-07T22:07:16+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=13695&seq=12": {
+  "sha256": "76611a4d26f805ab8cdc070ca43150dc0c0f66fcb4ee5d497cad1e3394ab114a",
+  "status": "ok",
+  "bytes": 11277431,
+  "at": "2026-12-07T22:07:21+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=34745&seq=24": {
+  "sha256": "97d210a30b2b1c768f42fdf3f6c269d825c3e6dd3841330933c9010b80f2e785",
+  "status": "ok",
+  "bytes": 742234,
+  "at": "2026-12-07T22:07:22+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=46705&seq=1": {
+  "sha256": "cb6bdb1864605b7fdeac4a35729b75ce9ce63e07280308bbda964819d25c7688",
+  "status": "ok",
+  "bytes": 171707,
+  "at": "2026-12-07T22:07:23+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=257841&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "a7de77dc5625d11cd406a6b7d8f65a992a6a34255331abd4c2046ccde64f5a88",
+  "status": "ok",
+  "bytes": 5141944,
+  "at": "2026-12-07T22:07:25+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31050%2818%29_20261001.pdf": {
+  "sha256": "264176696ad0b46aa0b0d91920e088ddf87d5c5b37f955784ccb7f5b8dc3c3c2",
+  "status": "ok",
+  "bytes": 7300441,
+  "at": "2026-12-07T22:07:33+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/13_20240101_yak.pdf": {
+  "sha256": "a1eb3aec072f70bb7c009c5f824092b2958d3b27617b544f1afe2b6b4832b910",
+  "status": "ok",
+  "bytes": 3169455,
+  "at": "2026-12-07T22:07:40+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=45354&seq=3": {
+  "sha256": "176af5a5d4d6ea97a41499ca14880dea7baf9d478e83993f8328603173d9c0bb",
+  "status": "ok",
+  "bytes": 309205,
+  "at": "2026-12-07T22:07:46+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=23928&seq=12": {
+  "sha256": "47da10502d96a07cd6386b7ba6b0a03e9ede03fa02355c7ea2fc8b845b094203",
+  "status": "ok",
+  "bytes": 791025,
+  "at": "2026-12-07T22:07:53+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20250630_15506_1.pdf": {
+  "sha256": "3cd4101214acb662793ae3203c1b95cc29974aab48b02ee3a5a382b74961319a",
+  "status": "ok",
+  "bytes": 1052999,
+  "at": "2026-12-07T22:07:54+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=36407&seq=5": {
+  "sha256": "8df7a0dab03e5e56044a02a0e5e8cd12cade42e9e2f9d632629fc1c9fba7dd6a",
+  "status": "ok",
+  "bytes": 242520,
+  "at": "2026-12-07T22:07:56+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=42224&seq=5": {
+  "sha256": "99702bee0ae54acce340e5892e7442754e2efd908aa99124bfeeae4d3247470f",
+  "status": "ok",
+  "bytes": 325443,
+  "at": "2026-12-07T22:07:57+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31219%2801%29_20261001.pdf": {
+  "sha256": "397f5c486026665f340992841f645444bca4ac72bb331024db6e19373247ed15",
+  "status": "ok",
+  "bytes": 3570424,
+  "at": "2026-12-07T22:07:57+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/ZPY006010_0_20260701_file1.pdf": {
+  "sha256": "1c5f230a07b6b44baef13078d8d53c24f60bf5a6d0a49b5ba2a960d813761418",
+  "status": "ok",
+  "bytes": 1944483,
+  "at": "2026-12-07T22:08:00+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=13344&seq=16": {
+  "sha256": "7c63e7cf576b578d9099a4394ebd91e28c52560bf5fbef1bf30fbf4eda48f57a",
+  "status": "ok",
+  "bytes": 124103,
+  "at": "2026-12-07T22:08:01+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=45336&seq=2": {
+  "sha256": "8f4fe7ce5fe0794dc34cf21b963f0df6b488ee0314ed57df4c484f6e02f9f8ce",
+  "status": "ok",
+  "bytes": 32662,
+  "at": "2026-12-07T22:08:01+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=38891&seq=4": {
+  "sha256": "9b1438a35d044a47e4745380a7c2fc2c70b74f023fc5046e1ab3d950d02c1688",
+  "status": "ok",
+  "bytes": 163778,
+  "at": "2026-12-07T22:08:02+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=46699&seq=1": {
+  "sha256": "cb6bdb1864605b7fdeac4a35729b75ce9ce63e07280308bbda964819d25c7688",
+  "status": "ok",
+  "bytes": 171707,
+  "at": "2026-12-07T22:08:05+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=34739&seq=23": {
+  "sha256": "87badd2d267fbbe5452155012e0536c1f626bd6d392ee63fc0763b9c0bc8f4f0",
+  "status": "ok",
+  "bytes": 754325,
+  "at": "2026-12-07T22:08:05+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=257881&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "a13b2f9b687cfaa94f82a25bf44fd9341e24922484f39a299573b25acd2ea4d1",
+  "status": "ok",
+  "bytes": 5042830,
+  "at": "2026-12-07T22:08:07+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/13_20240401_yak.pdf": {
+  "sha256": "ab318e42bac93ea278143000d9eec9d5e664f874d1063591fcd02061946e53e1",
+  "status": "ok",
+  "bytes": 3269004,
+  "at": "2026-12-07T22:08:23+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=45355&seq=3": {
+  "sha256": "176af5a5d4d6ea97a41499ca14880dea7baf9d478e83993f8328603173d9c0bb",
+  "status": "ok",
+  "bytes": 309205,
+  "at": "2026-12-07T22:08:30+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20250901_15506_1.pdf": {
+  "sha256": "d074fbdd68320cd6e465c0690c9ef07f6a04f71962cffd392ad88fcd6ab090e6",
+  "status": "ok",
+  "bytes": 1052951,
+  "at": "2026-12-07T22:08:37+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/ZPY007010_0_20260701_file1.pdf": {
+  "sha256": "dbfc64964c96ca7de98b5732ad32dbcf4bc1a538bed6f88684affb83c516e35b",
+  "status": "ok",
+  "bytes": 1964230,
+  "at": "2026-12-07T22:08:37+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=36047&seq=6": {
+  "sha256": "8935cc169ec9c8f05c87365d571c7f3765aabe21aaa7c8a217ff5b39191b9d3f",
+  "status": "ok",
+  "bytes": 921608,
+  "at": "2026-12-07T22:08:37+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=13942&seq=13": {
+  "sha256": "c4ad1e4c7d989270414e5999237f4dc3689629be95f2d940e9bd5f0dca433587",
+  "status": "ok",
+  "bytes": 270922,
+  "at": "2026-12-07T22:08:39+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=37830&seq=2": {
+  "sha256": "ecee68a969a362e1a3c7d86d074167079f60f2a0f14516e50633c0b2eaeacea7",
+  "status": "ok",
+  "bytes": 22839,
+  "at": "2026-12-07T22:08:40+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=39424&seq=8": {
+  "sha256": "b05f276266f7ca0525cbb5ebdaf4c6a20441e969c0dea7b7a72e89b91b66076d",
+  "status": "ok",
+  "bytes": 264654,
+  "at": "2026-12-07T22:08:41+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=45338&seq=2": {
+  "sha256": "0cb61bd26390386da60fa7eadf57cacc11c6bcd9b0ced1620eed431971607b7f",
+  "status": "ok",
+  "bytes": 32434,
+  "at": "2026-12-07T22:08:41+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31066%2815%29_20261001.pdf": {
+  "sha256": "a668bb4bdeaf8f5ea9ab4ca2fbe1fa16813b4fd5a8d7e909126fb645299eb431",
+  "status": "ok",
+  "bytes": 4050764,
+  "at": "2026-12-07T22:08:46+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=257887&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "beb876e548ab2984dc449a39e9c4d650a71b5a25b91facdba798d5d34b99d9ee",
+  "status": "ok",
+  "bytes": 5045882,
+  "at": "2026-12-07T22:08:47+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=33.250401_단기이륜차운전자.pdf": {
+  "sha256": "4372f072c81e00ae2ce4b0971c0fe7cd277b879f33050840d6899712eb52a89f",
+  "status": "ok",
+  "bytes": 43818,
+  "at": "2026-12-07T22:08:47+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=43080&seq=4": {
+  "sha256": "9828705a6b377d50302b0d000396b015dca5d70257d213e0213d1d040acb007d",
+  "status": "ok",
+  "bytes": 1131421,
+  "at": "2026-12-07T22:08:50+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=43736&seq=3": {
+  "sha256": "b131ab2e57a478420c62a659673dc1aee9bcb335ac6557ddaeee99adedbffd23",
+  "status": "ok",
+  "bytes": 259123,
+  "at": "2026-12-07T22:08:54+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/13_20240725_yak.pdf": {
+  "sha256": "fa10a6f7ca865e23ee309a0fba8ef4069af8a9f8234457eb6e112d4cdc607ace",
+  "status": "ok",
+  "bytes": 3294170,
+  "at": "2026-12-07T22:09:00+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=27935&seq=10": {
+  "sha256": "d06adb88895dd53ec59a15776faa684b80e45e60cf2cc9a842a4b89465e9f2db",
+  "status": "ok",
+  "bytes": 887264,
+  "at": "2026-12-07T22:09:00+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=36279&seq=5": {
+  "sha256": "9daa9950fa51468f178f616337a5ece797ad213cc7a8be0abf82eb031f434dc9",
+  "status": "ok",
+  "bytes": 247473,
+  "at": "2026-12-07T22:09:04+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=40119&seq=6": {
+  "sha256": "4d28de3efc86032c3cf20b499d945b990af66c289c33191976ac7803a9651c89",
+  "status": "ok",
+  "bytes": 463704,
+  "at": "2026-12-07T22:09:14+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=15212&seq=7": {
+  "sha256": "1057d365c440fbd38253cc2c44a345eb6c984f68069d294a2c4157966bfd3a15",
+  "status": "ok",
+  "bytes": 23607,
+  "at": "2026-12-07T22:09:15+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=43078&seq=5": {
+  "sha256": "109bb22625732c802def08b78c808a381c09f22b9e3e2dd1deb09b76dca6b2d6",
+  "status": "ok",
+  "bytes": 480632,
+  "at": "2026-12-07T22:09:15+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/ZPY008010_0_20260701_file1.pdf": {
+  "sha256": "455fb7bbe57635899c2e2f20d6cd1c38fec15b5412783e9fbd036d20c59cad8d",
+  "status": "ok",
+  "bytes": 1890418,
+  "at": "2026-12-07T22:09:15+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=45340&seq=3": {
+  "sha256": "5fc9370cbdb090b0eeac63be0742642a274170919a43fcd87d227206dca3e18d",
+  "status": "ok",
+  "bytes": 32657,
+  "at": "2026-12-07T22:09:16+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=278434&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "7c9e4787d6ad701ee475ed9059b460d25ed040563c35c9817f3d0649d0cd613f",
+  "status": "ok",
+  "bytes": 4934999,
+  "at": "2026-12-07T22:09:20+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/12_20240101_yak.pdf": {
+  "sha256": "236544572220210954c1e88a5db4d956a835bbec52ddf93054db878b35eb3a86",
+  "status": "ok",
+  "bytes": 1607447,
+  "at": "2026-12-07T22:09:25+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20240101_14171_1.pdf": {
+  "sha256": "e1c3c87ab8b53dec8148837a270f438b38648a2f4786426175aba69eca4e8923",
+  "status": "ok",
+  "bytes": 7129316,
+  "at": "2026-12-07T22:09:42+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=43755&seq=5": {
+  "sha256": "424f6e1242115bf4f116c5700f57e76d63189ca211a930e47484bcc0a2cfefb9",
+  "status": "ok",
+  "bytes": 378514,
+  "at": "2026-12-07T22:09:53+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31095%2813%29_20261001.pdf": {
+  "sha256": "3f19bc964f740924626eaf791e115db0368a852d1808d002ec80dfce6e401bae",
+  "status": "ok",
+  "bytes": 6369795,
+  "at": "2026-12-07T22:09:54+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/ZPY009010_0_20260701_file1.pdf": {
+  "sha256": "da0896f67142d0de4bdb88ec9d56be2060691f108d70a0ebef563defbddcf2f6",
+  "status": "ok",
+  "bytes": 1904068,
+  "at": "2026-12-07T22:09:55+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=46097&seq=2": {
+  "sha256": "53756092820ed401ce80951f9bd5b0d10ce9f972d757abf1cf3a2d07608e7956",
+  "status": "ok",
+  "bytes": 349403,
+  "at": "2026-12-07T22:09:58+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=36277&seq=5": {
+  "sha256": "9daa9950fa51468f178f616337a5ece797ad213cc7a8be0abf82eb031f434dc9",
+  "status": "ok",
+  "bytes": 247473,
+  "at": "2026-12-07T22:09:58+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=318590&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "87345729c37dcae8f13526a39f221189687a0bc7bbf0a4c47768442e349ede8e",
+  "status": "ok",
+  "bytes": 7125180,
+  "at": "2026-12-07T22:09:58+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31098%2813%29_20261001.pdf": {
+  "sha256": "6fff82eda7b7b04c94a8b61f8a9ca8294f544812d48a39513d5daf788884cd5c",
+  "status": "ok",
+  "bytes": 3505313,
+  "at": "2026-12-07T22:09:58+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=40928&seq=2": {
+  "sha256": "eef36a89c4a05420c00b182100dffa1924feb8be18772aa847d29f0fc8885119",
+  "status": "ok",
+  "bytes": 25357,
+  "at": "2026-12-07T22:09:59+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=44162&seq=5": {
+  "sha256": "f977699f681cca079877407b4895a814033ab1dab39d9be8b84f85edba365118",
+  "status": "ok",
+  "bytes": 31473,
+  "at": "2026-12-07T22:09:59+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/12_20240401_yak.pdf": {
+  "sha256": "017b762673d50b0c36402e68b9f54042fea53c8bf09304a3a8df0ce429ce0861",
+  "status": "ok",
+  "bytes": 1608057,
+  "at": "2026-12-07T22:10:02+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/CA00901001_20230101.pdf": {
+  "sha256": "0d2519aee71a095ee01b54718feed2db7d5134a8018601b309813cce0cd17a03",
+  "status": "ok",
+  "bytes": 138646,
+  "at": "2026-12-07T22:12:03+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=41772&seq=10": {
+  "sha256": "a8f9055ad976f2844a696db007f5f7da03f273283996920d6f8ce8a9bf4f249c",
+  "status": "ok",
+  "bytes": 444199,
+  "at": "2026-12-07T22:12:06+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20240401_14171_1.pdf": {
+  "sha256": "553a7386264659155aefe6e11f1e69dd51f1198758cbaeaae032bb67d9e6bc16",
+  "status": "ok",
+  "bytes": 432575,
+  "at": "2026-12-07T22:12:09+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=46660&seq=1": {
+  "sha256": "f4aa552f35cec484f48b7b95f655be2831e602857fa872aa1ad29a87cf293794",
+  "status": "ok",
+  "bytes": 267739,
+  "at": "2026-12-07T22:12:09+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=36283&seq=7": {
+  "sha256": "362aecfb1faf8353cd47939f02d9ca61d27e699ec65b6dd86726c11923f122e6",
+  "status": "ok",
+  "bytes": 268448,
+  "at": "2026-12-07T22:12:11+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=39645&seq=5": {
+  "sha256": "e3c389731240f4a264221f0a8cc3209ff856ef471f8bad601c919a05607fce4f",
+  "status": "ok",
+  "bytes": 32315,
+  "at": "2026-12-07T22:12:12+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=40968&seq=1": {
+  "sha256": "eae2392bb04f30c0911d70a8382dfdda643e023f197af92e7619c405562f0fce",
+  "status": "ok",
+  "bytes": 23817,
+  "at": "2026-12-07T22:12:13+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31245%2800%29_20260701.pdf": {
+  "sha256": null,
+  "status": "error",
+  "bytes": null,
+  "at": "2026-12-07T22:12:13+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": "'utf-8' codec can't encode character '\\udfb6' in position 29845: surrogates not allowed"
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=20054&seq=18": {
+  "sha256": "68d0bfe40ddee9d2df96ce2f06b6979a7f5a57633141c669f493b25f7a236182",
+  "status": "ok",
+  "bytes": 1738475,
+  "at": "2026-12-07T22:12:14+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=34741&seq=23": {
+  "sha256": "5dbd721aa38650fd669ebb99e0ae0b44c4d3b44d3410b31003e8fb651cc18e47",
+  "status": "ok",
+  "bytes": 742247,
+  "at": "2026-12-07T22:12:17+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/KR1565P_0_20250401_file1.pdf": {
+  "sha256": "c6b4f4c28752244dcf277bde280c3e131b33ee6db423ce7cc1aa57ea6296e59e",
+  "status": "ok",
+  "bytes": 1980995,
+  "at": "2026-12-07T22:12:19+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=278435&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "25f1b2f5fbde5f5a40530f9ced39260656065125b6c778d1fb3bfb5dca5c419d",
+  "status": "ok",
+  "bytes": 4938550,
+  "at": "2026-12-07T22:12:25+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20240601_14171_1.pdf": {
+  "sha256": "cac370ec0a747eb41fbb01fc15ceb42d39ccb9d75cdfe90da4c81e40ddf140c9",
+  "status": "ok",
+  "bytes": 432531,
+  "at": "2026-12-07T22:12:26+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=20153&seq=13": {
+  "sha256": "a7c3fed0e59645d96980d8ef18964a048701a58dce15682974fd9f73f556bcc0",
+  "status": "ok",
+  "bytes": 276332,
+  "at": "2026-12-07T22:12:31+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=41182&seq=4": {
+  "sha256": "24a77995ab61faaccad7554b5132703333e7abe53232393b62814235354c9f7c",
+  "status": "ok",
+  "bytes": 252512,
+  "at": "2026-12-07T22:12:36+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=38486&seq=16": {
+  "sha256": "1b7d99cb2901c8f86cfc3a15dbeb005a1c39a6edf18c57c6248a6913dbc049f0",
+  "status": "ok",
+  "bytes": 427290,
+  "at": "2026-12-07T22:12:39+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=13936&seq=16": {
+  "sha256": "34d71e9eb3c299c2751094552006ff6bdde39cf287f178dc57e8077634f499be",
+  "status": "ok",
+  "bytes": 238576,
+  "at": "2026-12-07T22:12:39+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=44450&seq=3": {
+  "sha256": "a91d4b401bc849c161bd64c0feee67a8134736a3b608487ece2dfa6c8bd655f1",
+  "status": "ok",
+  "bytes": 32310,
+  "at": "2026-12-07T22:12:40+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=34743&seq=23": {
+  "sha256": "5dbd721aa38650fd669ebb99e0ae0b44c4d3b44d3410b31003e8fb651cc18e47",
+  "status": "ok",
+  "bytes": 742247,
+  "at": "2026-12-07T22:12:50+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/KR1536P_0_20260101_file1.pdf": {
+  "sha256": "0320b2ff55c518bd52fd584d06c295ad3d31b19147ff030e3531a1a5fd1c147e",
+  "status": "ok",
+  "bytes": 3282390,
+  "at": "2026-12-07T22:12:54+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=278436&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "3c24f3947f7b654558c1af10edf4acc858ea4564cbb2300fec1dee9e3e8b1a97",
+  "status": "ok",
+  "bytes": 4906282,
+  "at": "2026-12-07T22:12:55+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20240101_14178_1.pdf": {
+  "sha256": "01e85c2a4e3a6a9bd4e013e8b28c4f25fe79b7aab984f75305f5ef1c6c30deef",
+  "status": "ok",
+  "bytes": 4651386,
+  "at": "2026-12-07T22:13:16+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/20260801_New%20%ED%94%84%EB%A1%9C%EB%AF%B8%20%EB%B0%98%EB%A0%A4%EB%8F%99%EB%AC%BC%EB%B3%B4%ED%97%98_%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80%28%EC%9D%B8%EC%87%84%ED%8F%BC%29.pdf": {
+  "sha256": "db865aed73e156c0e20093fcea07699eb0372fb1af4d4d1d1e257c294481c77e",
+  "status": "ok",
+  "bytes": 2360302,
+  "at": "2026-12-07T22:13:19+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/20260101_%ED%8E%AB%EB%B8%94%EB%A6%AC%20%EB%B0%98%EB%A0%A4%EB%8F%99%EB%AC%BC%EB%B3%B4%ED%97%98%20%EB%9D%BC%EC%9D%B4%ED%8A%B8%28Lite%29_%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80%28%EC%9D%B8%EC%87%84%ED%8F%BC%29.pdf": {
+  "sha256": "a957cb904aa8eba8314e1f7e859a204471de4ba9a6d9bc6f6fd25572ee7c0b49",
+  "status": "ok",
+  "bytes": 1129166,
+  "at": "2026-12-07T22:13:19+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=46491&seq=1": {
+  "sha256": "e5c2c4fdea167422132c5fa26e934bcc69c1dc22ac85ec6626c3bbc0084ea204",
+  "status": "ok",
+  "bytes": 258567,
+  "at": "2026-12-07T22:13:23+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=20151&seq=14": {
+  "sha256": "a7c3fed0e59645d96980d8ef18964a048701a58dce15682974fd9f73f556bcc0",
+  "status": "ok",
+  "bytes": 276332,
+  "at": "2026-12-07T22:13:25+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/13_20230101_yak.pdf": {
+  "sha256": "1deee09ad5f9b161399ffa9bd8e076f248a8594e0c7c91a591bb9511c397e53b",
+  "status": "ok",
+  "bytes": 3128158,
+  "at": "2026-12-07T22:13:26+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/KR1535P_0_20260101_file1.pdf": {
+  "sha256": "9e7db708c0310daa7c857b7d70c445252ace81a668f2863cce8606fdc7503bd7",
+  "status": "ok",
+  "bytes": 3278169,
+  "at": "2026-12-07T22:13:29+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=278437&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "d679f8e6c520f66d0913bcdeee87efec0488403738766b96918a6373e87fa5bb",
+  "status": "ok",
+  "bytes": 5028860,
+  "at": "2026-12-07T22:13:30+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/13_20230401_yak.pdf": {
+  "sha256": "50f759a3ce6f23fe4818ffb83a1a4bfdaa127a58266b4b99cc26ce7b070729f4",
+  "status": "ok",
+  "bytes": 3318249,
+  "at": "2026-12-07T22:13:37+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20240401_14178_1.pdf": {
+  "sha256": "05fb3638e07ebeb68be1af09c07d43c8c1505e6c36156d4d827275b35102c58e",
+  "status": "ok",
+  "bytes": 367084,
+  "at": "2026-12-07T22:18:24+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/20260101_%ED%94%84%EB%A1%9C%EB%AF%B8%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%20%EB%B0%98%EB%A0%A4%EB%8F%99%EB%AC%BC%EB%B3%B4%ED%97%98%28CM%29_%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80%28%EC%9D%B8%EC%87%84%ED%8F%BC%29.pdf": {
+  "sha256": "8fd1b47ff3c87c9bacc54df2cfb50bc2bafd7180e408508407d22313a9d8a7c1",
+  "status": "ok",
+  "bytes": 925398,
+  "at": "2026-12-07T22:18:27+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=284516&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "c3369c4320f582b03da420a5ec981e0bd10b74cad0657fa7ee1cb05b2f6be9a0",
+  "status": "ok",
+  "bytes": 5952691,
+  "at": "2026-12-07T22:18:46+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/ZPB039300_0_20260101_file1.pdf": {
+  "sha256": "47ed6922c1c702dfda99fd9857135ab93039bc85b3f916924c05fcd8f2aaf187",
+  "status": "ok",
+  "bytes": 4450655,
+  "at": "2026-12-07T22:18:48+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/13_20230414_yak.pdf": {
+  "sha256": "50f759a3ce6f23fe4818ffb83a1a4bfdaa127a58266b4b99cc26ce7b070729f4",
+  "status": "ok",
+  "bytes": 3318249,
+  "at": "2026-12-07T22:18:49+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=44372&seq=4": {
+  "sha256": "4a5b52dce8ca12dc34c4feb6d6570a396bf2eb5eaa8d7ad19f40abfc996af07b",
+  "status": "ok",
+  "bytes": 232357,
+  "at": "2026-12-07T22:22:51+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=13684&seq=14": {
+  "sha256": "0d93be08303158b9711a2dd44e917be6528913bc48de6cdc4776c9a101ae2e6f",
+  "status": "ok",
+  "bytes": 1050372,
+  "at": "2026-12-07T22:22:57+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=43994&seq=4": {
+  "sha256": "34d71e9eb3c299c2751094552006ff6bdde39cf287f178dc57e8077634f499be",
+  "status": "ok",
+  "bytes": 238576,
+  "at": "2026-12-07T22:22:59+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=39132&seq=6": {
+  "sha256": "1d74a46017e5513f4bec9039cf17f1614a294e5c8efa6f2ed9570e865a3190e6",
+  "status": "ok",
+  "bytes": 696578,
+  "at": "2026-12-07T22:23:09+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20240101_15506_1.pdf": {
+  "sha256": "8b6bb09a3a2f844a21570ad201ff74e82b1a597f7c3646f1ffe5ba743d554ece",
+  "status": "ok",
+  "bytes": 1048858,
+  "at": "2026-12-07T22:23:09+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=39647&seq=5": {
+  "sha256": "1bdbe05a9ffa4f4952a83fe53f6a2cd441ecc1bb4f5cfc67c3c7b93c4f19a381",
+  "status": "ok",
+  "bytes": 32291,
+  "at": "2026-12-07T22:23:10+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=42318&seq=5": {
+  "sha256": "cefbd774fa869287c74722c3a8a2450fe4da8e221ae5cf6d04094eb8b96ab79a",
+  "status": "ok",
+  "bytes": 125272,
+  "at": "2026-12-07T22:23:10+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/20260101_%ED%94%84%EB%A1%9C%EB%AF%B8%20%EB%A7%B9%EA%B2%AC%EB%B0%B0%EC%83%81%EC%B1%85%EC%9E%84%EB%B3%B4%ED%97%98_%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80.pdf": {
+  "sha256": "dc3b27ffec8e7a10e797c390aa60f44d9a16979ae3df1020ae9a56313e3c6774",
+  "status": "ok",
+  "bytes": 1029200,
+  "at": "2026-12-07T22:23:13+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=293552&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "82cb31fe4d96914d5401d73c67101e2674d062b8208f8c67d0c76d7d91ca746b",
+  "status": "ok",
+  "bytes": 6002127,
+  "at": "2026-12-07T22:23:30+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/ZPB211110_0_20260101_file1.pdf": {
+  "sha256": "5c380cf698612464c62c11f0ef2330b3f5be04bb2c8dfeb9224294d4c8ea3db1",
+  "status": "ok",
+  "bytes": 3287141,
+  "at": "2026-12-07T22:23:36+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/car4005_20210801.pdf": {
+  "sha256": "aa88003056414ebd0d828afe188e1bb98e3ac2807b464266c9a29eae8fc7a2c4",
+  "status": "ok",
+  "bytes": 139073,
+  "at": "2026-12-07T22:23:39+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/20260101_%ED%94%84%EB%A1%9C%EB%AF%B8%20%EB%B0%98%EB%A0%A4%EB%8F%99%EB%AC%BC%EB%B0%B0%EC%83%81%EC%B1%85%EC%9E%84%EB%B3%B4%ED%97%98%E2%85%A1_%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80.pdf": {
+  "sha256": "497711d2f00f10ce70ef179c2a6859f3789a51bf97775ebbafcfaa7ddd1660cf",
+  "status": "ok",
+  "bytes": 930780,
+  "at": "2026-12-07T22:23:41+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=44371&seq=4": {
+  "sha256": "4a5b52dce8ca12dc34c4feb6d6570a396bf2eb5eaa8d7ad19f40abfc996af07b",
+  "status": "ok",
+  "bytes": 232357,
+  "at": "2026-12-07T22:23:43+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20240401_15506_1.pdf": {
+  "sha256": "6cbca005850471db5241874b7310ff6d5f0371bb1ab041c59f08d01ebedba396",
+  "status": "ok",
+  "bytes": 1049263,
+  "at": "2026-12-07T22:23:45+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=24457&seq=11": {
+  "sha256": "5048628119227fede80c53b526ea9c9761743ea45cc86a1674e39053406ad601",
+  "status": "ok",
+  "bytes": 247774,
+  "at": "2026-12-07T22:23:46+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/13_20220901_yak.pdf": {
+  "sha256": "58eeebe96f99da29b4ace35f47a3328341a6b0d4398bfd545d7592b08f3cc50f",
+  "status": "ok",
+  "bytes": 2883138,
+  "at": "2026-12-07T22:23:46+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/ZPB368030_0_20260101_file1.pdf": {
+  "sha256": "d4ce35c6140446bf68ec8a296c426ab270809d12748eacce7d7012c3573ecf88",
+  "status": "ok",
+  "bytes": 3519414,
+  "at": "2026-12-07T22:23:49+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=39130&seq=6": {
+  "sha256": "1d74a46017e5513f4bec9039cf17f1614a294e5c8efa6f2ed9570e865a3190e6",
+  "status": "ok",
+  "bytes": 696578,
+  "at": "2026-12-07T22:23:50+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=316478&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "9db6c7c6b20b145b4b111290d583ca94d5ed64573229a67cd31f54dda50b5bad",
+  "status": "ok",
+  "bytes": 7119846,
+  "at": "2026-12-07T22:23:52+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=45658&seq=2": {
+  "sha256": "76d9f2407043061a80532f92249a19839875779f40710c4199071127948aff10",
+  "status": "ok",
+  "bytes": 5793692,
+  "at": "2026-12-07T22:23:55+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
  }
 }
