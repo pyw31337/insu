@@ -1,0 +1,320 @@
+{
+ "schema": "letsinsu.insurer_cases.v1",
+ "updated_at": "2026-12-08T00:40:00+09:00",
+ "method": "법원 판결·언론 보도에서 보험사 실명이 확인되는 사건만 모았습니다. 금감원 결정문·분쟁조정사례는 원문이 보험사명을 ●●로 비공개하므로 이 목록에서 제외했습니다. 각 항목은 판결 법원·사건번호(또는 선고 시기)와 보도 원문 링크를 함께 표기하며, 요지는 원문에 적힌 사실만 압축했습니다.",
+ "notice": "개별 사건의 최종 법적 판단을 대신하지 않습니다. 항소·확정 여부를 항목별로 표기했습니다.",
+ "counts": {
+  "cases": 14,
+  "insurers": 13
+ },
+ "cases": [
+  {
+   "id": "ins-court-01",
+   "insurer": [
+    "삼성화재"
+   ],
+   "insurer_ids": [
+    "insurer-001"
+   ],
+   "category": "자동차",
+   "type": "일부지급",
+   "title": "의료자문 근거로 보험금을 줄여 지급했다가 법원에서 10배 지급 판결",
+   "court": "서울중앙지방법원",
+   "case_no": "(1심) 2024년 4월 선고, 2025년 7월 항소 취하",
+   "decided": "2024-04",
+   "summary": "자동차상해보험 가입자가 후유장해 진단을 받고 보험금을 청구했으나, 보험사는 자문의 의견을 근거로 노동능력상실률을 9.48%로 보아 2,655만 원만 지급했습니다. 법원은 신체감정 결과(29%)를 받아들여 2억 5,092만 원과 지연손해금을 지급하라고 판결했고, 보험사는 항소를 취하했습니다.",
+   "outcome": "원고 승소",
+   "source_name": "로리더",
+   "source_url": "https://www.lawleader.co.kr/news/articleView.html?idxno=16773",
+   "published": "2025-08-13"
+  },
+  {
+   "id": "ins-court-02",
+   "insurer": [
+    "삼성화재"
+   ],
+   "insurer_ids": [
+    "insurer-001"
+   ],
+   "category": "상해·질병",
+   "type": "부지급",
+   "title": "미추(꼬리뼈) 제거 후 후유장해 '뚜렷한 기형' 기준 미달이라며 지급 거절",
+   "court": "서울중앙지방법원",
+   "case_no": "2023가소2148766 (2심 2024. 7. 12. 선고)",
+   "decided": "2024-07",
+   "summary": "미추 골절 후 제거술을 받은 가입자가 후유장해보험금을 청구했으나, 보험사는 장해분류표의 '각 변형 70도 이상' 기준을 충족하지 못한다며 지급을 거부했습니다. 법원은 미추가 제거돼 각도 측정이 불가능한 상태를 더 중한 장해로 보아 1·2심 모두 보험금 지급을 명했습니다.",
+   "outcome": "원고 승소",
+   "source_name": "lawpipl(보험전문 변호사 사례 해설)",
+   "source_url": "http://www.lawpipl.com/2025/04/defectoftailbone-distinctdeformityontailbone.html",
+   "published": "2025-05-06"
+  },
+  {
+   "id": "ins-court-03",
+   "insurer": [
+    "현대해상"
+   ],
+   "insurer_ids": [
+    "insurer-002"
+   ],
+   "category": "상해·질병",
+   "type": "부지급",
+   "title": "빵조각 기도 흡입 사망을 '질병사'라며 상해사망보험금 지급 거부",
+   "court": "창원지방법원",
+   "case_no": "2023가단103775 (2025. 8. 21. 선고, 항소심 계속)",
+   "decided": "2025-08",
+   "summary": "뇌경색 등을 앓던 피보험자가 요양병원에서 빵을 먹다 기도가 막혀 사망했는데, 보험사는 사망진단서의 '병사' 기재를 근거로 상해사망보험금 지급을 거부했습니다. 법원은 음식물 흡입이 질병의 전형적 경과와 무관한 우연한 사고라며 1억 7,000만 원 지급을 판결했고, 보험사는 항소했습니다.",
+   "outcome": "원고 승소(항소심 계속)",
+   "source_name": "lawpipl",
+   "source_url": "http://www.lawpipl.com/2025/10/hyundaiinsuranceco-lostitsrefusaltopaydeathinsurancebenefit.html",
+   "published": "2025-10-13"
+  },
+  {
+   "id": "ins-court-04",
+   "insurer": [
+    "현대해상"
+   ],
+   "insurer_ids": [
+    "insurer-002"
+   ],
+   "category": "실손",
+   "type": "부지급(인정)",
+   "title": "민간자격 치료사의 놀이치료 실손보험금 부지급 — 법원이 보험사 손을 들어줌",
+   "court": "서울중앙지방법원",
+   "case_no": "2025. 4. 9. 선고",
+   "decided": "2025-04",
+   "summary": "발달지연 아동의 놀이치료를 민간자격 치료사가 진행한 경우 실손보험금을 지급하지 않겠다는 보험사의 결정에 대해, 법원은 의료법상 의료행위 주체가 아니라는 이유를 받아들여 보험사가 지급 의무가 없다고 판결했습니다.",
+   "outcome": "보험사 승소",
+   "source_name": "이투데이",
+   "source_url": "https://www.etoday.co.kr/news/view/2460627",
+   "published": "2025-04-09"
+  },
+  {
+   "id": "ins-court-05",
+   "insurer": [
+    "메리츠화재"
+   ],
+   "insurer_ids": [
+    "insurer-005"
+   ],
+   "category": "암·진단비",
+   "type": "일부지급",
+   "title": "점막고유층까지 침범한 점막내암종을 '유사암'으로 보고 차액 미지급",
+   "court": "서울중앙지방법원",
+   "case_no": "민사211단독 (1심 확정)",
+   "decided": "2025-02",
+   "summary": "대장 점막내암종 진단을 받은 가입자에게 보험사는 '제자리암(유사암)'에 해당한다며 1,325만 원만 지급했습니다. 법원은 점막고유층을 침범한 종양은 제자리암이 아니고 일반암에 해당한다며 차액 2,225만 원을 추가 지급하라고 판결했고, 항소 없이 확정됐습니다.",
+   "outcome": "원고 승소",
+   "source_name": "lawpipl",
+   "source_url": "http://www.lawpipl.com/2025/02/mucosalaminapropriaepithelium-malignantneoplasminsurancebenefit.html",
+   "published": "2025-02-22"
+  },
+  {
+   "id": "ins-court-06",
+   "insurer": [
+    "메리츠화재",
+    "한화생명",
+    "현대해상",
+    "DB손해보험"
+   ],
+   "insurer_ids": [
+    "insurer-005",
+    "insurer-014",
+    "insurer-002",
+    "insurer-003"
+   ],
+   "category": "암·진단비",
+   "type": "부지급",
+   "title": "무증상 열공성 뇌경색은 '뇌경색증'이 아니라며 진단비 지급 거절",
+   "court": "창원지방법원",
+   "case_no": "민사4단독 (2025. 2. 확인, 보험사 항소)",
+   "decided": "2025-02",
+   "summary": "가입자가 MRI와 신경학적 검사로 뇌경색증(I63) 진단을 받고 진단비를 청구했으나, 보험사들은 오래된 열공성 뇌경색은 뇌경색증 진단이 될 수 없다며 지급을 거부했습니다. 법원은 약관에 다의적으로 해석될 경우 고객에게 유리하게 풀어야 한다며 4개 보험사의 지급 의무를 인정했습니다.",
+   "outcome": "원고 승소",
+   "source_name": "로리더",
+   "source_url": "https://www.lawleader.co.kr/news/articleView.html?idxno=15378",
+   "published": "2025-02-10"
+  },
+  {
+   "id": "ins-court-07",
+   "insurer": [
+    "DB손해보험"
+   ],
+   "insurer_ids": [
+    "insurer-003"
+   ],
+   "category": "상해·질병",
+   "type": "부지급",
+   "title": "선원 면책약관·직업변경 통지의무를 내세워 상해사망보험금 거절",
+   "court": "부산지방법원 동부지원",
+   "case_no": "민사5단독",
+   "decided": "2024-10",
+   "summary": "경비원으로 가입한 뒤 선원으로 배를 타다 사망한 사건에서, 보험사는 선원 면책약관과 직업변경 통지의무 위반을 이유로 지급을 거부했습니다. 법원은 청약서 자필서명이 망인의 필적과 다르고 면책·통지약관 설명이 입증되지 않았다며 1억 5,000만 원 지급을 판결했습니다.",
+   "outcome": "원고 승소",
+   "source_name": "로리더",
+   "source_url": "https://www.lawleader.co.kr/news/articleView.html?idxno=14268",
+   "published": "2024-10-14"
+  },
+  {
+   "id": "ins-court-08",
+   "insurer": [
+    "DB손해보험"
+   ],
+   "insurer_ids": [
+    "insurer-003"
+   ],
+   "category": "암·진단비",
+   "type": "지급거절(인정)",
+   "title": "갑상선 결절 고주파 절제술 보험금 집단소송 — 법원이 보험사 손을 들어줌",
+   "court": "서울중앙지방법원",
+   "case_no": "민사합의47부 (2026. 1. 8. 확인)",
+   "decided": "2026-01",
+   "summary": "갑상선 결절로 고주파 절제술을 받은 26명이 총 4억 5,700만 원의 보험금을 청구했으나, 법원은 절제술의 '치료 필요성'이 인정되지 않는다며 원고 패소 판결했습니다. 재판부는 시술 결절 크기가 대부분 2㎝ 미만이고 조직검사 요건도 충족하지 못했다고 봤습니다.",
+   "outcome": "원고 패소",
+   "source_name": "파이낸셜뉴스(뉴스1)",
+   "source_url": "https://www.fnnews.com/news/202601080800193697",
+   "published": "2026-01-08"
+  },
+  {
+   "id": "ins-court-09",
+   "insurer": [
+    "KB손해보험"
+   ],
+   "insurer_ids": [
+    "insurer-004"
+   ],
+   "category": "상해·질병",
+   "type": "부지급",
+   "title": "치매·우울증 상태의 추락사를 '자살 면책'이라며 지급 거절",
+   "court": "서울중앙지방법원",
+   "case_no": "제211민사단독 (확정)",
+   "decided": "2025-07",
+   "summary": "치매와 우울증을 겪던 피보험자가 자택 베란다에서 추락해 사망했고, 보험사는 자살·고의 자해에 해당한다며 면책을 주장했습니다. 법원은 약관의 '심신상실로 자유로운 의사결정을 할 수 없는 상태' 예외 조항을 적용해 유족에게 보험금을 지급하라고 판결했고, 항소 없이 확정됐습니다.",
+   "outcome": "원고 승소",
+   "source_name": "로리더",
+   "source_url": "https://www.lawleader.co.kr/news/articleView.html?idxno=16517",
+   "published": "2025-07-07"
+  },
+  {
+   "id": "ins-court-10",
+   "insurer": [
+    "KB손해보험"
+   ],
+   "insurer_ids": [
+    "insurer-004"
+   ],
+   "category": "자동차",
+   "type": "부지급",
+   "title": "오토바이 사고에 직업변경 통지의무 위반을 들어 보험금 삭감",
+   "court": "창원지방법원 진주지원",
+   "case_no": "1심 2024. 12. 선고 · 2심 항소기각",
+   "decided": "2025-07",
+   "summary": "학생에서 헬스트레이너로 직업이 바뀐 사실을 알리지 않았다며 보험사가 보험금 지급을 거절했습니다. 법원은 보험사가 해지권 행사기간(1개월) 안에 계약을 해지하지 않았고, 직업 변경과 이륜차 사고는 무관하다며 1억 949만 원 지급을 명했습니다.",
+   "outcome": "원고 승소",
+   "source_name": "로리더",
+   "source_url": "https://www.lawleader.co.kr/news/articleView.html?idxno=16685",
+   "published": "2025-07-28"
+  },
+  {
+   "id": "ins-court-11",
+   "insurer": [
+    "교보생명"
+   ],
+   "insurer_ids": [
+    "insurer-015"
+   ],
+   "category": "암·진단비",
+   "type": "부지급",
+   "title": "요양병원 입원을 '암 치료 목적 아니다'라며 암입원급여금 거절",
+   "court": "의정부지방법원(남양주시법원 1심)",
+   "case_no": "소액2단독 1심 · 2심 2022. 12. 1. (확정)",
+   "decided": "2022-12",
+   "summary": "암 수술 뒤 요양병원에 입원해 항암 관련 치료를 받은 가입자가 암입원급여금을 청구했으나, 보험사는 수술·방사선·항암약물치료만이 '암 치료를 직접 목적으로 하는 입원'이라며 거부했습니다. 법원은 환자가 치료방법을 선택할 수 있고 입원 필요성도 인정된다며 1·2심 모두 2,880만 원 지급을 판결했습니다.",
+   "outcome": "원고 승소",
+   "source_name": "로리더",
+   "source_url": "https://www.lawleader.co.kr/news/articleView.html?idxno=10155",
+   "published": "2023-02-14"
+  },
+  {
+   "id": "ins-court-12",
+   "insurer": [
+    "농협손해보험"
+   ],
+   "insurer_ids": [
+    "insurer-010"
+   ],
+   "category": "기타",
+   "type": "부지급",
+   "title": "농작물재해보험 피해면적 산정 다툼 — 실제 재배면적 기준 지급 판결",
+   "court": "대전지방법원 논산지원",
+   "case_no": "민사1단독",
+   "decided": "2025-11",
+   "summary": "폭염으로 방울토마토를 폐기한 영농조합이 보험금을 청구했으나, 보험사는 보험가입 면적을 기준으로 산정해야 한다며 지급을 거부했습니다. 법원은 피해작물 재배면적은 실제 재배 면적을 뜻한다며 5,152만 원 지급을 판결했습니다.",
+   "outcome": "원고 승소",
+   "source_name": "lawpipl",
+   "source_url": "http://www.lawpipl.com/2025/11/areaofdamagedcropscultivationincropaccidentinsurance-insurancebenefitbasedonactualcultivationarea.html",
+   "published": "2025-11-24"
+  },
+  {
+   "id": "ins-court-13",
+   "insurer": [
+    "메리츠화재",
+    "롯데손해보험"
+   ],
+   "insurer_ids": [
+    "insurer-005",
+    "insurer-007"
+   ],
+   "category": "상해·질병",
+   "type": "판결",
+   "title": "대법원, 1심에서 받아들여진 보험사 항변은 항소심에서 배척돼도 지연손해금 이율 제한",
+   "court": "대법원",
+   "case_no": "2023다263025 (2023. 11. 2. 선고)",
+   "decided": "2023-11",
+   "summary": "보험금 소송에서 채무자인 보험사의 항변이 제1심에서 받아들여졌다가 항소심에서 배척된 경우, 항소심 선고일까지는 소송촉진법상 높은 지연손해금 이율을 적용할 수 없다고 본 전원합의체 판단입니다(피고 메리츠화재·롯데손해보험 등).",
+   "outcome": "일부 파기",
+   "source_name": "국가법령정보센터",
+   "source_url": "https://www.law.go.kr/LSW/precInfoP.do?mode=0&precSeq=239495",
+   "published": "2023-11-02"
+  },
+  {
+   "id": "ins-court-14",
+   "insurer": [
+    "메리츠화재",
+    "현대해상",
+    "KB손해보험",
+    "한화손해보험",
+    "교보생명",
+    "흥국화재",
+    "DB손해보험",
+    "삼성생명",
+    "삼성화재",
+    "롯데손해보험",
+    "MG손해보험"
+   ],
+   "insurer_ids": [
+    "insurer-005",
+    "insurer-002",
+    "insurer-004",
+    "insurer-006",
+    "insurer-015",
+    "insurer-008",
+    "insurer-003",
+    "insurer-013",
+    "insurer-001",
+    "insurer-007",
+    "insurer-009"
+   ],
+   "category": "실손",
+   "type": "지급거절(인정)",
+   "title": "백내장 다초점 인공수정체 수술 '6시간 입원' 미충족 — 11개 보험사 승소",
+   "court": "서울중앙지방법원",
+   "case_no": "제15민사부 (2024. 7. 17. 선고, 항소심 계류)",
+   "decided": "2024-07",
+   "summary": "백내장 수술 뒤 입원의료비를 청구한 89명에 대해 법원은 다초점 인공수정체 사용만으로 보상 제외는 아니라고 봤지만, 진료기록상 6시간 이상 입원 치료가 확인되지 않아 청구를 기각했습니다. 여러 보험사가 공동 피고로 소송에 참여한 사건입니다.",
+   "outcome": "원고 패소",
+   "source_name": "로리더",
+   "source_url": "https://www.lawleader.co.kr/news/articleView.html?idxno=14317",
+   "published": "2024-10-18"
+  }
+ ]
+}

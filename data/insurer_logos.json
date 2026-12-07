@@ -1,6 +1,6 @@
 {
  "schema": "letsinsu.insurer_logos.v1",
- "updated_at": "2026-12-07T14:22:33.717447+00:00",
+ "updated_at": "2026-12-07T15:33:22+00:00",
  "total_insurers": 32,
  "collected": 32,
  "missing": [],
@@ -320,15 +320,15 @@
    "id": "insurer-005",
    "insurer": "메리츠화재",
    "homepage": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do#!/",
-   "collected_at": "2026-12-06T00:01:29.495857+00:00",
-   "source": "https://www.meritzfire.com/common/images/meritz_favicon.ico",
-   "source_kind": "icon",
+   "collected_at": "2026-12-07T15:33:22+00:00",
+   "source": "https://www.meritzfire.com/default/images/common/logo.gif",
+   "source_kind": "official-header-logo",
    "file": "assets/logos/insurer-005.png",
    "format": "png",
-   "width": 38,
-   "height": 25,
-   "bytes": 481,
-   "sha256": "faf31754526eb61fd76327ab4437856a4c11f6019bbf30ff45c1d5793a6486cb",
+   "width": 211,
+   "height": 31,
+   "bytes": 3949,
+   "sha256": "1ebc790f99cd78018b845c7efd2a1c885d6e83d1c9eefebddc72262ead414468",
    "candidates": [
     {
      "url": "https://www.meritzfire.com/favicon.ico",
@@ -349,7 +349,8 @@
     }
    ],
    "fallback_reason": null,
-   "brand_color": "#E60012"
+   "brand_color": "#E60012",
+   "note": "메리츠화재 공식 사이트 헤더 로고(GIF 211×31)를 PNG로 변환. 기존 파비콘(38×25) 대체."
   },
   {
    "id": "insurer-006",
@@ -1495,15 +1496,15 @@
    "id": "insurer-028",
    "insurer": "KB라이프생명",
    "homepage": "https://www.kblife.co.kr/",
-   "collected_at": "2026-12-06T00:36:37.408352+00:00",
-   "source": "https://upload.wikimedia.org/wikipedia/commons/d/d4/KB_logo.svg",
-   "source_kind": "curated",
-   "file": "assets/logos/insurer-028.svg",
-   "format": "svg",
-   "width": null,
-   "height": null,
-   "bytes": 4827,
-   "sha256": "460821fd138b8651115fb24a874fd7b32440210aa77bbb775a3861fee2a3ba23",
+   "collected_at": "2026-12-07T15:33:22+00:00",
+   "source": "https://www.kblife.co.kr/res/pc/img/com/img_logo.png",
+   "source_kind": "official-header-logo(렌더 캡처)",
+   "file": "assets/logos/insurer-028.png",
+   "format": "png",
+   "width": 150,
+   "height": 26,
+   "bytes": 7457,
+   "sha256": "2d8537a51fa3fe1b641659331ba3a816657b8e66ea8ff760ea3fd35908d10390",
    "candidates": [
     {
      "url": "https://www.kblife.co.kr/favicon.ico",
@@ -1554,7 +1555,7 @@
     }
    ],
    "fallback_reason": null,
-   "note": "KB금융 그룹 심벌(계열 공통)"
+   "note": "KB라이프생명 공식 사이트 헤더 워드마크(원본 자산 직접 다운로드는 WAF 차단 → 공식 페이지 렌더 캡처 150×26). 기존 KB그룹 공통 심벌 대체."
   },
   {
    "id": "insurer-029",

@@ -1,6 +1,6 @@
 {
  "schema": "letsinsu.logos.v1",
- "updated_at": "2026-12-07T14:22:33.717447+00:00",
+ "updated_at": "2026-12-07T15:33:22+00:00",
  "policy": "각 보험사 공식 사이트·공식 브랜드 페이지의 자원만 내려 저장(핫링크 금지). 파일과 출처를 함께 기록.",
  "logos": [
   {
@@ -60,13 +60,13 @@
    "insurer": "메리츠화재",
    "file": "assets/logos/insurer-005.png",
    "format": "png",
-   "width": 38,
-   "height": 25,
-   "source": "https://www.meritzfire.com/common/images/meritz_favicon.ico",
-   "source_kind": "icon",
-   "collected_at": "2026-12-06T00:01:29.495857+00:00",
-   "verified_at": null,
-   "note": null
+   "width": 211,
+   "height": 31,
+   "source": "https://www.meritzfire.com/default/images/common/logo.gif",
+   "source_kind": "official-header-logo",
+   "collected_at": "2026-12-07T15:33:22+00:00",
+   "verified_at": "2026-12-07T15:33:22+00:00",
+   "note": "공식 사이트 헤더 로고 → PNG 변환(고해상도)."
   },
   {
    "id": "insurer-006",
@@ -357,15 +357,15 @@
   {
    "id": "insurer-028",
    "insurer": "KB라이프생명",
-   "file": "assets/logos/insurer-028.svg",
-   "format": "svg",
-   "width": null,
-   "height": null,
-   "source": "https://upload.wikimedia.org/wikipedia/commons/d/d4/KB_logo.svg",
-   "source_kind": "curated",
-   "collected_at": "2026-12-06T00:36:37.408352+00:00",
-   "verified_at": null,
-   "note": "KB금융 그룹 심벌(계열 공통)"
+   "file": "assets/logos/insurer-028.png",
+   "format": "png",
+   "width": 150,
+   "height": 26,
+   "source": "https://www.kblife.co.kr/res/pc/img/com/img_logo.png",
+   "source_kind": "official-header-logo(렌더 캡처)",
+   "collected_at": "2026-12-07T15:33:22+00:00",
+   "verified_at": "2026-12-07T15:33:22+00:00",
+   "note": "공식 사이트 헤더 워드마크. 원본 PNG 직접 다운로드 WAF 차단 → 렌더 캡처 150×26."
   },
   {
    "id": "insurer-029",

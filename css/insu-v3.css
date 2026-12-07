@@ -920,3 +920,35 @@ body.no-scroll { overflow: hidden; }
   .pd-head__main { align-items: stretch; }
   .pd-head__main > div { width: 100%; }
 }
+
+/* 판매실적 순위 — 4열(순위·이름·값·비중), 5열(순위·이름·종류·값·비중) */
+.rk-row--sales { grid-template-columns: 54px minmax(0, 1fr) minmax(150px, 260px) 84px; }
+.rk-row--sales5 { grid-template-columns: 54px minmax(0, 1.1fr) minmax(96px, .8fr) minmax(120px, 200px) 84px; }
+.rank-subhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 28px 0 6px; padding-top: 18px; border-top: 1px solid var(--line-soft); }
+.rank-subhead b { font-size: 15px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
+.rank-subhead span { font-size: 11.5px; color: var(--ink-3); }
+@media (max-width: 700px) {
+  .rk-row--sales { grid-template-columns: 34px minmax(0, 1fr) minmax(120px, 1fr); }
+  .rk-row--sales > span:last-child { display: none; }
+  .rk-row--sales5 { grid-template-columns: 34px minmax(0, 1fr) minmax(120px, 1fr); }
+  .rk-row--sales5 > span:nth-child(3), .rk-row--sales5 > span:last-child { display: none; }
+}
+
+/* 지급분쟁 — 보험사별(실명 확인) 섹션 */
+.case-ins-sec { margin: 8px 0 34px; }
+.case-ins-head { padding: 0 0 14px; border-bottom: 1px solid var(--line); }
+.case-ins-head h2 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.case-ins-head p { margin-top: 8px; font-size: 13px; line-height: 1.65; color: var(--ink-2); max-width: 74ch; }
+.case-ins-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 0 18px; }
+.case-ins-list { display: grid; gap: 0; }
+.case-ins-row { padding: 20px 2px; border-bottom: 1px solid var(--line-soft); }
+.case-ins-row__top { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--ink-3); }
+.case-ins-name { font-size: 13px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+.case-ins-date { margin-left: auto; font-variant-numeric: tabular-nums; }
+.case-ins-row__title { margin-top: 8px; font-size: 15.5px; font-weight: 650; line-height: 1.45; letter-spacing: -.01em; color: var(--ink); }
+.case-ins-row__sum { margin-top: 8px; font-size: 13px; line-height: 1.75; color: var(--ink-2); max-width: 82ch; }
+.case-ins-row__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; font-size: 11.5px; color: var(--ink-3); }
+@media (max-width: 700px) {
+  .case-ins-head h2 { font-size: 19px; }
+  .case-ins-row__title { font-size: 14.5px; }
+}
