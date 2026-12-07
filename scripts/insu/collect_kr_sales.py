@@ -89,9 +89,11 @@ def main() -> int:
             candidates.append(f"{y}{m:02d}")
 
     reports: dict[str, list] = {}
-    used = None
+    used: dict[str, str] = {}
     for yymm in candidates:
         for grp in ("02", "01"):
+            if grp in used:
+                continue
             try:
                 r = s.get(BASE + "/data/gistat/reportList",
                           params={"year": yymm[:4], "stdYymm": yymm, "rptdocGrpCd": grp}, timeout=40)
@@ -102,36 +104,38 @@ def main() -> int:
             rows = (data or {}).get("result") or []
             if rows:
                 reports[grp] = [{"cd": x.get("rptdocCd"), "nm": x.get("rptdocNm")} for x in rows]
+                used[grp] = yymm
                 log(f"  {yymm} grp{grp}: 보고서 {len(rows)}종")
-        if reports.get("02") or reports.get("01"):
-            used = yymm
+        if len(used) == 2:
             break
 
     tables, missing = {}, []
     RAW.mkdir(parents=True, exist_ok=True)
     for grp, items in reports.items():
+        yymm = used.get(grp)
         for item in items[:MAX_REPORTS]:
             code = item.get("cd")
             if not code:
                 continue
             try:
                 r = s.get(BASE + "/data/gistat/download/table",
-                          params={"stdYymm": used, "rptdocCd": code}, timeout=90)
+                          params={"stdYymm": yymm, "rptdocCd": code}, timeout=90)
                 r.raise_for_status()
             except Exception as e:  # noqa: BLE001
                 missing.append({"code": code, "name": item.get("nm"),
                                 "reason": f"{type(e).__name__}: {str(e)[:100]}"})
                 continue
-            (RAW / f"knia_{code}_{used}.html").write_text(r.text, encoding="utf-8")
+            (RAW / f"knia_{code}_{yymm}.html").write_text(r.text, encoding="utf-8")
             parsed = parse_tables(r.text)
-            tables[code] = {"title": item.get("nm") or code, "group": grp, "url": r.url,
-                            "bytes": len(r.content), "tables": parsed}
-            log(f"  {code} {item.get('nm','')}: 표 {len(parsed)}개 · {len(r.content):,}B")
+            tables[code] = {"title": item.get("nm") or code, "group": grp, "std_yymm": yymm,
+                            "url": r.url, "bytes": len(r.content), "tables": parsed}
+            log(f"  [{grp}] {code} {item.get('nm','')}: 표 {len(parsed)}개 · {len(r.content):,}B")
 
     data = {
         "schema": "letsinsu.knia_sales_stats.v1",
         "collected_at": datetime.now(KST).isoformat(timespec="seconds"),
-        "std_yymm": used,
+        "std_yymm": used.get("02") or used.get("01"),
+        "periods": used,
         "source": {"name": "손해보험협회 손해보험통계(금융통계월보 손해보험편)",
                    "url": BASE + "/data/gistat/statistics-monthly02?rptdocGrpCd=02",
                    "agency": "손해보험협회"},

@@ -47,7 +47,7 @@
   ];
   const SRC = [["전체", ""], ["금감원 결정", "fss_decision"], ["분쟁조정사례", "fss_case"], ["법원 판결", "court"]];
   const OUTCOME_CLASS = { "지급": "is-pay", "부지급": "is-deny", "각하·기각": "is-dismiss", "판단": "is-neutral", "판결": "is-neutral" };
-  const state = { data: null, cat: "", src: "", q: "", outcome: "", limit: 40, open: new Set() };
+  const state = { data: null, insData: null, cat: "", src: "", q: "", outcome: "", limit: 40, open: new Set(), ins: "" };
 
   function paragraphs(text, max = 190) {
     const t = String(text || "").replace(/\s+/g, " ").trim();
@@ -78,6 +78,7 @@
         data = await fetchJSON("https://pyw31337.github.io/law/data/insurance_disputes_db.json");
       }
       state.data = data;
+      try { state.insData = await fetchJSON("data/vendor/insurer_cases.json?v=20261208"); } catch (e) { state.insData = null; }
       renderShell();
       const params = new URLSearchParams(location.search);
       if (params.get("c")) state.cat = params.get("c");
@@ -87,6 +88,7 @@
       applyCounts();
       renderSummary();
       paint();
+      paintInsurer();
     } catch (e) {
       app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:70px"><b>사례 데이터를 불러오지 못했습니다</b><span>잠시 후 새로고침해 주세요.</span></div></div>';
     }
@@ -130,6 +132,16 @@
       </div>
 
       <section class="container case-wrap">
+        <section class="case-ins-sec" id="insSec" hidden>
+          <div class="case-ins-head">
+            <h2>보험사별 사례 — 실명이 확인된 건</h2>
+            <p>법원 판결과 보도에서 <b>보험사 이름이 확인되는</b> 사건만 보험사별로 묶었습니다. 금감원 결정문은 원문이 보험사명을 ●●로 비공개해 여기에 넣지 않았습니다.</p>
+          </div>
+          <div class="case-ins-chips" id="insChips"></div>
+          <div class="case-ins-list" id="insList"></div>
+          <div class="case-notice" id="insNotice"></div>
+        </section>
+
         <div class="case-sum" id="caseSum"></div>
         <div class="list-meta"><span id="resultMeta">—</span><span>행을 누르면 원문 발췌가 열립니다</span></div>
         <div class="case-list" id="list"></div>
@@ -154,6 +166,40 @@
     }));
     $("#moreBtn").addEventListener("click", () => { state.limit += 40; paint(); });
     document.title = "지급분쟁 사례 — 렛츠인슈";
+  }
+
+  function paintInsurer() {
+    const d = state.insData;
+    if (!d || !(d.cases || []).length) return;
+    $("#insSec").hidden = false;
+    const counts = {};
+    d.cases.forEach((c) => c.insurer.forEach((n) => { counts[n] = (counts[n] || 0) + 1; }));
+    const names = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko"));
+    $("#insChips").innerHTML =
+      `<button type="button" class="ins-chip ${state.ins ? "" : "is-on"}" data-ins="">전체 <span>${fmtNum(d.cases.length)}</span></button>` +
+      names.map(([n, v]) => `<button type="button" class="ins-chip ${state.ins === n ? "is-on" : ""}" data-ins="${esc(n)}">${esc(n)} <span>${v}</span></button>`).join("");
+    const rows = d.cases.filter((c) => !state.ins || c.insurer.includes(state.ins));
+    $("#insList").innerHTML = rows.map((c) => `
+      <article class="case-ins-row">
+        <div class="case-ins-row__top">
+          <span class="case-ins-name">${c.insurer.map(esc).join(" · ")}</span>
+          <span class="out-chip ${OUTCOME_CLASS[c.outcome] || "is-neutral"}">${esc(c.outcome || c.type)}</span>
+          <span class="case-ins-date">${esc(fmtDate(c.decided) || c.decided || "")}</span>
+        </div>
+        <div class="case-ins-row__title">${esc(c.title)}</div>
+        <p class="case-ins-row__sum">${esc(c.summary)}</p>
+        <div class="case-ins-row__meta">
+          ${c.court ? `<span>${esc(c.court)}</span>` : ""}
+          ${c.case_no ? `<span>${esc(c.case_no)}</span>` : ""}
+          <span>${esc(c.category)} · ${esc(c.type)}</span>
+          <a class="doc-btn" href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(c.source_name)} 원문 ↗</a>
+        </div>
+      </article>`).join("");
+    $("#insNotice").innerHTML = `<b>기준·한계</b><p>${esc(d.method)} ${esc(d.notice)} 각 항목의 판결 법원·사건번호와 보도 원문 링크를 그대로 붙였으니, 세부 사실은 원문에서 확인하세요.</p>`;
+    $$("[data-ins]").forEach((b) => b.addEventListener("click", () => {
+      state.ins = b.dataset.ins;
+      paintInsurer();
+    }));
   }
 
   function applyCounts() {
