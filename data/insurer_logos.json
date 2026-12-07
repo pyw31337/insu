@@ -2,11 +2,8 @@
  "schema": "letsinsu.insurer_logos.v1",
  "updated_at": "2026-12-07T14:22:33.717447+00:00",
  "total_insurers": 32,
- "collected": 30,
- "missing": [
-  "insurer-024",
-  "insurer-027"
- ],
+ "collected": 32,
+ "missing": [],
  "policy": "공식 홈페이지 og:image·apple-touch-icon·rel=icon·favicon.ico 우선, 미확보 시에만 위키미디어 커먼즈. 핫링크 없음(로컬 번들).",
  "insurers": [
   {

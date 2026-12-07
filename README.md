@@ -42,6 +42,8 @@ python3 scripts/insu/pull_archive.py --via-raw  # git 없이 raw URL 로
 | 상품 탐색 | `products.html` | 16보종 목록 → 보종별 상품 리스트(보험사·판매상태·검색·정렬, 비교 담기) | `data/site/list/<category>.json` |
 | 상품 상세 | `product.html?k=` | 상품 요약·공시 스펙, **가입시기(판매기간)별 약관·사업방법서·상품요약서 원문**, 유사 상품 | `data/site/product/<key>.json` |
 | 스펙 비교 | `compare.html?c=&ids=` | 같은 보종 2~4개 상품을 판매상태·가입연령·판매기간·문서·감액/면책으로 나란히 비교(미확보 표시) | 위 두 파일 |
+| 지급분쟁 사례 | `cases.html` | 금감원 조정결정례·분쟁조정사례·법원 판결에서 뽑은 지급 거절/인정 지점(원문 발췌), 유형·출처 필터 | `data/vendor/insurance_disputes_db.json` ← 렛츠로(`pyw31337/law`) |
+| 순위·통계 | `rankings.html` | 생명보험협회 보험금 지급공시(부지급률·청구이후 해지율·지급기간), 공시 카탈로그 기준 보험사·보종 순위 | `data/vendor/klia_payout_disclosure.json`, `data/site/list/all.json` |
 | 협회·소식 | `news.html` | 금감원·생명보험협회·보험연구원·보험개발원 보도·공지·분쟁 안내 | `data/insu_associations.json` |
 | 가입일별 약관 | `terms.html` | 보험사별 판매기간 카탈로그에서 가입일에 적용되던 약관 찾기 | `data/terms/` |
 | 청구 판정 | `claim.html` | 기존 청구 판정 워크벤치·판례·과실 계산기·공시 원문 검색 | 기존 색인·판정 데이터 |
@@ -107,6 +109,7 @@ python3 scripts/insu/check_consistency.py                       # 배포 전 정
 
 - 공시 원문 텍스트는 `insu-archive` 브랜치 `insu/document_text/*.txt`에 있습니다(저장소 용량 때문에 API 브랜치 분리).
 - `sync_provider_docs()`는 **색인을 0건으로 덮어쓰지 않습니다**(2026-12 색인 소실 사고 재발 방지).
+- 지급분쟁 데이터는 렛츠로 저장소의 `scripts/insurance/collect_insurance_disputes.py` 가 금감원 목록·HWP 결정문·법원 판례 아카이브에서 증분 수집해 `data/insurance_disputes_db.json` 으로 게시하고, 렛츠인슈가 미러로 받아 씁니다. 조정결정서의 보험사명은 원문이 ●●·◎◎로 비공개라 보험사별로 나누지 않습니다.
 - 로고는 공식 홈페이지(og:image·apple-touch-icon·rel=icon·페이지 내 CI) → 위키미디어/웨이백 → 모노그램 순으로 확보하며,
   파일과 출처·미확보 사유를 `data/insurer_logos.json`에 기록합니다. 핫링크는 쓰지 않습니다.
 

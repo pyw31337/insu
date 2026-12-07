@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-12-08 (Asia/Seoul)",
+  "method": "GitHub Pages 라이브 화면을 브라우저에서 열고, 같은 출처 iframe(320/390/768/1024/1440px)으로 각 페이지를 로드해 행·카드 내부 형제 요소 rect 교차와 가로 스크롤을 실측",
+  "results": {
+    "products.html?c=indemnity_health": {"widths": [320,390,768,1024,1440], "rows": 28, "overlaps": 0, "overflow": 0, "hScroll": [false,false,false,false,false]},
+    "products.html?c=all": {"widths": [320,390,768,1024,1440], "rows": 30, "overlaps": 0, "overflow": 0, "hScroll": [false,false,false,false,false]},
+    "products.html?c=cancer": {"widths": [320,390,768,1024,1440], "rows": 30, "overlaps": 0, "overflow": 0, "hScroll": [false,false,false,false,false]},
+    "cases.html": {"widths": [320,390,768,1024,1440], "rows": 40, "overlaps": 0, "overflow": 0, "hScroll": [false,false,false,false,false]},
+    "rankings.html": {"widths": [320,390,768,1024,1440], "overlaps": 0, "overflow": 0, "hScroll": [false,false,false,false,false]},
+    "product.html": {"widths": [320,390,768,1024,1440], "overlaps": 0, "overflow": 0, "hScroll": [false,false,false,false,false], "firstScreen": "390·320에서 약관 다운로드 바가 스크롤 없이 보임(docBar top 435~464px)"},
+    "index.html": {"hScroll_320": false, "hScroll_390": false, "hScroll_1440": false},
+    "compare.html": {"hScroll_320": false, "hScroll_390": false, "hScroll_1440": false},
+    "terms.html": {"hScroll_320": false, "hScroll_390": false, "hScroll_1440": false},
+    "news.html": {"hScroll_320": false, "hScroll_390": false, "hScroll_1440": false},
+    "claim.html": {"hScroll_320": false, "hScroll_390": false, "hScroll_1440": false}
+  },
+  "logos": {"providers": 32, "files": 32, "fallback": 0, "replaced": ["insurer-014 한화생명", "insurer-018 KDB생명", "insurer-020 흥국생명", "insurer-021 동양생명", "insurer-024 푸본현대생명", "insurer-027 iM라이프생명"], "manifest": "assets/logos/manifest.json", "qa_page": "qa/logos.html"},
+  "consistency_check": "scripts/insu/check_consistency.py — errors [], warnings [], logos_collected 32/32"
+}
