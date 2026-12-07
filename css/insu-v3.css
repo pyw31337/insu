@@ -793,3 +793,54 @@ body.no-scroll { overflow: hidden; }
   .product-row__logo .logo, .product-row__logo img, .product-row__logo .logo-fallback { width: 52px; height: 30px; }
   .pd-head__logo .logo, .pd-head__logo img, .pd-head__logo .logo-fallback { width: 92px; height: 42px; }
 }
+
+/* ------------------------------------------------------------------ 지급분쟁 사례 */
+.page-head__side-note { flex: none; min-width: 210px; border-top: 1px solid var(--ink); padding-top: 12px; }
+.note-line { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid var(--line-soft); font-size: 12px; color: var(--ink-3); }
+.note-line b { color: var(--ink); font-weight: 600; }
+.case-cats { display: flex; gap: 7px; overflow-x: auto; padding: 10px 0 2px; scrollbar-width: thin; }
+.case-cats .ins-chip span { color: var(--ink-3); }
+.case-wrap { padding-top: 8px; padding-bottom: 90px; }
+.case-list { border-top: 1px solid var(--ink); }
+.case-row { border-bottom: 1px solid var(--line); }
+.case-row__head {
+  display: grid; grid-template-columns: 92px minmax(0, 1fr) 96px 74px 18px; gap: 14px; align-items: center;
+  width: 100%; text-align: left; padding: 15px 4px; background: none;
+}
+.case-row__head:hover { background: #fcfcfd; }
+.case-row__date { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.case-row__body { min-width: 0; }
+.case-row__title { display: block; font-size: 14.5px; font-weight: 640; letter-spacing: -.015em; line-height: 1.42; word-break: keep-all;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.case-row__meta { display: block; margin-top: 4px; font-size: 11px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.case-row__cat { font-size: 11.5px; color: var(--ink-2); }
+.out-chip { font-size: 10.5px; font-weight: 650; padding: 3px 7px; border-radius: 999px; text-align: center; white-space: nowrap; }
+.out-chip.is-pay { background: var(--positive-soft); color: var(--positive); }
+.out-chip.is-deny { background: var(--negative-soft, #fdecec); color: var(--negative, #b42318); }
+.out-chip.is-dismiss { background: var(--muted); color: var(--ink-3); }
+.out-chip.is-neutral { background: var(--accent-soft); color: var(--accent); }
+.case-row__chev { width: 16px; height: 16px; color: var(--ink-3); transition: transform .16s ease; }
+.case-row.is-open .case-row__chev { transform: rotate(180deg); }
+.case-detail { padding: 4px 4px 24px 110px; max-width: 880px; }
+.case-block { margin-top: 16px; }
+.case-block__h { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--ink-3); margin-bottom: 7px; }
+.case-legal { font-size: 12px; line-height: 1.7; color: var(--ink-2); word-break: keep-all; }
+.case-links { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+.case-links .doc-btn { height: 30px; }
+.case-insurer { font-size: 11px; color: var(--ink-3); line-height: 1.5; }
+.case-notice { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); }
+.case-notice b { font-size: 12px; letter-spacing: .04em; color: var(--ink-3); }
+.case-notice p { margin-top: 8px; font-size: 12.5px; line-height: 1.75; color: var(--ink-2); word-break: keep-all; max-width: 70ch; }
+@media (max-width: 900px) {
+  .page-head__side-note { display: none; }
+  .case-row__head { grid-template-columns: minmax(0, 1fr) 74px 18px; gap: 10px; }
+  .case-row__date, .case-row__cat { display: none; }
+  .case-detail { padding-left: 0; }
+}
+
+/* 상세 — 지급분쟁 사례 연결 카드 */
+.pd-case-link { display: block; margin-top: 14px; border-color: var(--line); }
+.pd-case-link .pd-card__title { margin-bottom: 6px; }
+.pd-case-link b { display: block; font-size: 14px; letter-spacing: -.015em; }
+.pd-case-link span { display: block; margin-top: 5px; font-size: 11.5px; line-height: 1.6; color: var(--ink-3); }
+.pd-case-link:hover { border-color: var(--ink-3); }

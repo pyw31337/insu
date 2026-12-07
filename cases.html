@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>지급분쟁 사례 — 렛츠인슈</title>
+<meta name="description" content="금융감독원 금융분쟁조정위원회 조정결정례·분쟁조정사례와 법원 판결에서 보험금 지급이 끊긴 지점을 원문 그대로 모았습니다.">
+<link rel="stylesheet" href="css/lds-v2.css">
+<link rel="stylesheet" href="css/insu-v3.css">
+
+<!-- brand:brand-2026-12-07 -->
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="./favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="렛츠인슈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="지급분쟁 사례 — 렛츠인슈">
+<meta property="og:description" content="금융분쟁조정위원회 조정결정례·분쟁조정사례·법원 판결에서 보험금 지급이 끊긴 지점을 원문 그대로 모았습니다.">
+<meta property="og:url" content="https://pyw31337.github.io/insu/cases.html">
+<meta property="og:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- /brand:brand-2026-12-07 -->
+</head>
+<body data-page="cases">
+<div id="site-header"></div>
+<main id="app"></main>
+<div id="site-footer"></div>
+<script src="js/v3.js"></script>
+<script>
+(function () {
+  const { $, $$, esc, fmtDate, fmtNum, fetchJSON, icon, initHeader } = window.LI;
+  initHeader("cases");
+
+  const app = $("#app");
+  const CATS = [
+    ["전체", ""], ["실손", "실손"], ["암·진단비", "암·진단비"], ["간병·치매", "간병·치매"],
+    ["자동차", "자동차"], ["화재·배상책임", "화재·배상책임"], ["종신·연금", "종신·연금"],
+    ["상해·질병", "상해·질병"], ["기타", "기타"],
+  ];
+  const SRC = [["전체", ""], ["금감원 결정", "fss_decision"], ["분쟁조정사례", "fss_case"], ["법원 판결", "court"]];
+  const OUTCOME_CLASS = { "지급": "is-pay", "부지급": "is-deny", "각하·기각": "is-dismiss", "판단": "is-neutral", "판결": "is-neutral" };
+  const state = { data: null, cat: "", src: "", q: "", outcome: "", limit: 40, open: new Set() };
+
+  function paragraphs(text, max = 190) {
+    const t = String(text || "").replace(/\s+/g, " ").trim();
+    if (!t) return [];
+    const parts = t.split(/(?<=[.?!])\s+/);
+    const out = [];
+    let buf = [];
+    let n = 0;
+    for (const s of parts) {
+      if (buf.length >= 2 || n + s.length > max) { if (buf.length) out.push(buf.join(" ")); buf = []; n = 0; }
+      buf.push(s); n += s.length + 1;
+    }
+    if (buf.length) out.push(buf.join(" "));
+    return out;
+  }
+  function prose(text) {
+    return paragraphs(text).map((p) => `<p>${esc(p)}</p>`).join("");
+  }
+  const outcomeChip = (o) => `<span class="out-chip ${OUTCOME_CLASS[o] || "is-neutral"}">${esc(o || "—")}</span>`;
+  const srcLabel = (s) => ({ fss_decision: "금감원 결정", fss_case: "분쟁조정사례", court: "법원 판결" }[s] || s);
+
+  async function boot() {
+    try {
+      let data;
+      try {
+        data = await fetchJSON("https://pyw31337.github.io/law/data/insurance_disputes_db.json");
+      } catch (e) {
+        data = await fetchJSON("data/vendor/insurance_disputes_db.json");
+      }
+      state.data = data;
+      renderShell();
+      const params = new URLSearchParams(location.search);
+      if (params.get("c")) state.cat = params.get("c");
+      if (params.get("src")) state.src = params.get("src");
+      if (params.get("q")) { state.q = params.get("q"); $("#q").value = state.q; }
+      if (location.hash) state.open.add(location.hash.slice(1));
+      paint();
+      applyCounts();
+    } catch (e) {
+      app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:70px"><b>사례 데이터를 불러오지 못했습니다</b><span>잠시 후 새로고침해 주세요.</span></div></div>';
+    }
+  }
+
+  function renderShell() {
+    const d = state.data;
+    app.innerHTML = `
+      <section class="container page-head">
+        <div class="page-head__top">
+          <div>
+            <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>지급분쟁 사례</span></div>
+            <h1>보험금이<br>끊긴 지점</h1>
+            <p class="page-head__desc">금융분쟁조정위원회의 조정결정서, 금감원 분쟁조정사례, 법원 판결에서 <b>왜 지급이 거절됐고 무엇이 인정됐는지</b> 원문 문구 그대로 모았습니다. 보험사가 약관을 어떻게 읽는지 먼저 보는 것이 가입 전 확인의 지름길입니다.</p>
+            <div class="page-head__stats">
+              <div class="page-head__stat"><b>${fmtNum(d.counts.total || d.cases.length)}</b>수집 사례</div>
+              <div class="page-head__stat"><b>${fmtNum(d.counts.fss_decision || 0)}</b>금감원 결정</div>
+              <div class="page-head__stat"><b>${fmtNum(d.counts.fss_case || 0)}</b>분쟁조정사례</div>
+              <div class="page-head__stat"><b>${fmtNum(d.counts.court || 0)}</b>법원 판결</div>
+            </div>
+          </div>
+          <div class="page-head__side-note">
+            <div class="note-line"><span>기준일</span><b>${esc(fmtDate(d.as_of) || d.as_of || "—")}</b></div>
+            <div class="note-line"><span>수집</span><b>렛츠로 → 렛츠인슈</b></div>
+            <div class="note-line"><span>원칙</span><b>원문 발췌·출처 링크</b></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <div class="container">
+          <div class="toolbar__row">
+            <label class="toolbar__search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+              <input id="q" type="search" placeholder="사례 검색 — 고지의무, 도수치료, 간병, 자동차" aria-label="사례 검색">
+            </label>
+            <div class="seg" role="group" aria-label="출처">${SRC.map(([l, v]) => `<button type="button" data-src="${v}" class="${state.src === v ? "is-on" : ""}">${l}</button>`).join("")}</div>
+          </div>
+          <div class="case-cats" id="cats"></div>
+        </div>
+      </div>
+
+      <section class="container case-wrap">
+        <div class="list-meta"><span id="resultMeta">—</span><span>행을 누르면 원문 발췌가 열립니다</span></div>
+        <div class="case-list" id="list"></div>
+        <div class="load-more" id="moreWrap" hidden><button class="btn-v3 btn-v3--ghost" id="moreBtn" type="button">더 보기</button></div>
+        <div class="case-notice">
+          <b>읽는 법</b>
+          <p>금융분쟁조정위원회 결정문은 당사자·보험사 이름을 원문에서 ●●·◎◎로 비공개 처리합니다. 그래서 이 목록은 <b>보험사별이 아니라 보증 유형·쟁점별</b>로 묶었습니다. 결과 표기(지급·부지급·각하)는 결정문 주문 문구에서 기계적으로 뽑은 것이고, 개별 사건의 최종 법적 판단을 대신하지 않습니다. 결정문 원문(HWP)과 법원 판결 원문은 각 사례에서 바로 열 수 있습니다.</p>
+        </div>
+      </section>`;
+    $("#q").addEventListener("input", (e) => { state.q = e.target.value; state.limit = 40; paint(); });
+    $$("[data-src]").forEach((b) => b.addEventListener("click", () => {
+      state.src = b.dataset.src; state.limit = 40;
+      $$("[data-src]").forEach((x) => x.classList.toggle("is-on", x === b));
+      paint();
+    }));
+    $("#moreBtn").addEventListener("click", () => { state.limit += 40; paint(); });
+    document.title = "지급분쟁 사례 — 렛츠인슈";
+  }
+
+  function applyCounts() {
+    const counts = {};
+    state.data.cases.forEach((c) => { counts[c.category] = (counts[c.category] || 0) + 1; });
+    $("#cats").innerHTML = CATS.map(([label, v]) =>
+      `<button type="button" class="ins-chip ${state.cat === v ? "is-on" : ""}" data-cat="${v}">${label} <span>${fmtNum(v ? counts[v] || 0 : state.data.cases.length)}</span></button>`).join("");
+    $$("[data-cat]").forEach((b) => b.addEventListener("click", () => {
+      state.cat = b.dataset.cat; state.limit = 40;
+      $$("[data-cat]").forEach((x) => x.classList.toggle("is-on", x === b));
+      paint();
+    }));
+  }
+
+  function filtered() {
+    const q = state.q.trim().toLowerCase();
+    return state.data.cases.filter((c) => {
+      if (state.cat && c.category !== state.cat) return false;
+      if (state.src && c.source !== state.src) return false;
+      if (q && !(`${c.title} ${(c.tags || []).join(" ")} ${c.summary} ${c.issue} ${c.court || ""} ${c.case_no || ""}`.toLowerCase().includes(q))) return false;
+      return true;
+    });
+  }
+
+  function paint() {
+    const rows = filtered();
+    $("#resultMeta").innerHTML = `<b>${fmtNum(rows.length)}</b>건${state.cat ? ` · ${esc(state.cat)}` : ""}${state.src ? ` · ${srcLabel(state.src)}` : ""}`;
+    const shown = rows.slice(0, state.limit);
+    $("#list").innerHTML = shown.length ? shown.map((c) => {
+      const open = state.open.has(c.id);
+      return `<article class="case-row ${open ? "is-open" : ""}" id="${esc(c.id)}">
+        <button class="case-row__head" type="button" data-open="${esc(c.id)}" aria-expanded="${open}">
+          <span class="case-row__date">${esc(fmtDate(c.date) || c.date || "—")}</span>
+          <span class="case-row__body">
+            <span class="case-row__title">${esc(c.title)}</span>
+            <span class="case-row__meta">${esc(srcLabel(c.source))}${c.court ? ` · ${esc(c.court)}` : ""}${c.case_no ? ` · ${esc(c.case_no)}` : ""}${(c.tags || []).length ? ` · ${(c.tags || []).slice(0, 3).map(esc).join(" · ")}` : ""}</span>
+          </span>
+          <span class="case-row__cat">${esc(c.category)}</span>
+          ${outcomeChip(c.outcome)}
+          <svg class="case-row__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        ${open ? `<div class="case-detail">
+          ${c.order ? `<div class="case-block"><div class="case-block__h">주문(결정 요지)</div><div class="pd-prose">${prose(c.order)}</div></div>` : ""}
+          ${c.summary ? `<div class="case-block"><div class="case-block__h">${c.source === "court" ? "판시사항" : "사실관계"}</div><div class="pd-prose">${prose(c.summary)}</div></div>` : ""}
+          ${c.issue ? `<div class="case-block"><div class="case-block__h">쟁점</div><div class="pd-prose">${prose(c.issue)}</div></div>` : ""}
+          ${c.ruling ? `<div class="case-block"><div class="case-block__h">${c.source === "court" ? "판단 요지" : "위원회 판단"}</div><div class="pd-prose">${prose(c.ruling)}</div></div>` : ""}
+          ${c.legal_basis ? `<div class="case-block"><div class="case-block__h">참조 법령</div><p class="case-legal">${esc(c.legal_basis)}</p></div>` : ""}
+          <div class="case-links">
+            ${c.url ? `<a class="doc-btn" href="${esc(c.url)}" target="_blank" rel="noopener">원문 보기 ↗</a>` : ""}
+            ${c.attachment_url ? `<a class="doc-btn" href="${esc(c.attachment_url)}" target="_blank" rel="noopener">결정문·사례 원문(${esc((c.attachment_name || "파일").split(".").pop().toUpperCase())}) ↓</a>` : ""}
+            <span class="case-insurer">${esc(c.insurer ? `보험사: ${c.insurer}` : (c.insurer_note || "보험사 귀속 미상"))}</span>
+          </div>
+        </div>` : ""}
+      </article>`;
+    }).join("") : '<div class="empty-v3"><b>조건에 맞는 사례가 없습니다</b><span>유형이나 검색어를 바꿔 보세요.</span></div>';
+    $("#moreWrap").hidden = rows.length <= state.limit;
+    $("#moreBtn").textContent = `${fmtNum(Math.max(0, Math.min(40, rows.length - state.limit)))}건 더 보기`;
+    $$("[data-open]").forEach((b) => b.addEventListener("click", () => {
+      const id = b.dataset.open;
+      if (state.open.has(id)) state.open.delete(id); else state.open.add(id);
+      paint();
+      if (state.open.has(id)) $(`#${CSS.escape(id)}`)?.scrollIntoView({ block: "start", behavior: "smooth" });
+    }));
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

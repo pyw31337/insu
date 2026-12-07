@@ -47,7 +47,12 @@
   const key = params.get("k") || "";
   const DOC_LABEL = { t: "약관", m: "사업방법서", s: "상품요약서", p: "상품설명서" };
   const DOC_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M14 3H6v18h12V7l-4-4Z"/><path d="M14 3v4h4"/></svg>';
-  const state = { detail: null, meta: null, cat: null, peers: [], showAllPeriods: false, picked: new Set() };
+  const state = { detail: null, meta: null, cat: null, peers: [], showAllPeriods: false, picked: new Set(), caseCount: null, caseCat: "" };
+  const CASE_CAT = {
+    indemnity_health: "실손", cancer: "암·진단비", critical_illness: "암·진단비", brain_heart: "암·진단비",
+    dementia_care: "간병·치매", auto: "자동차", auto_driver: "자동차", fire_property: "화재·배상책임",
+    civil_liability: "화재·배상책임", life_term: "종신·연금", annuity_saving: "종신·연금",
+  };
   const todayISO = window.LI.todayISO;
 
   function ageText(age) { return age && age.length ? `만 ${age[0]}~${age[1]}세` : "미확보"; }
@@ -155,12 +160,33 @@
         peers = peerList(rows, detail);
       } catch (e) { /* 목록이 없어도 상세는 표시 */ }
       state.peers = peers;
+      state.caseCat = CASE_CAT[detail.c] || "";
+      loadCaseCount();
       state.picked = new Set(JSON.parse(sessionStorage.getItem("insu.picked") || "[]").filter((k) => k !== key).slice(0, 3));
       render();
       document.title = `${detail.n} — 렛츠인슈`;
     } catch (e) {
       app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:70px"><b>상품 정보를 불러오지 못했습니다</b><span>주소가 올바른지 확인하거나 <a class="link-quiet" href="products.html">상품 탐색</a>에서 다시 찾아 주세요.</span></div></div>';
     }
+  }
+
+  async function loadCaseCount() {
+    if (!state.caseCat) return;
+    try {
+      let data;
+      try {
+        data = await fetchJSON("https://pyw31337.github.io/law/data/insurance_disputes_db.json");
+      } catch (e) {
+        data = await fetchJSON("data/vendor/insurance_disputes_db.json");
+      }
+      state.caseCount = (data.cases || []).filter((c) => c.category === state.caseCat).length;
+      const el = $("#caseLink");
+      if (el) {
+        el.querySelector("b").textContent = `${state.caseCat} 사례 ${state.caseCount}건`;
+        el.setAttribute("href", `cases.html?c=${encodeURIComponent(state.caseCat)}`);
+        el.hidden = false;
+      }
+    } catch (e) { /* 사례 링크는 없어도 상세는 표시 */ }
   }
 
   function render() {
@@ -284,6 +310,11 @@
               <button class="btn-v3" type="button" id="asideCompare">유사 상품 ${state.peers.length}개와 비교</button>
               <div class="pd-card__note">같은 보종·다른 보험사 상품을 자동으로 골랐습니다. 비교 화면에서 바꿀 수 있습니다.</div>
             </div>
+            <a class="pd-card pd-case-link" id="caseLink" href="cases.html" hidden>
+              <div class="pd-card__title">지급분쟁 사례</div>
+              <b>${esc(state.caseCat || "")} 사례 확인</b>
+              <span>금감원 결정·법원 판결에서 이 보종의 지급 거절·인정 지점을 봅니다.</span>
+            </a>
             <div class="pd-card">
               <div class="pd-card__title">공시 원문 바로가기</div>
               ${lT ? `<a class="side-doc" href="${esc(lT.url)}" target="_blank" rel="noopener">약관 · ${periodLabel(lT.period)} ↗</a>` : ""}
