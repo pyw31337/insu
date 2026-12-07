@@ -952,3 +952,14 @@ body.no-scroll { overflow: hidden; }
   .case-ins-head h2 { font-size: 19px; }
   .case-ins-row__title { font-size: 14.5px; }
 }
+
+/* 320px 대응 — 히어로 검색 폼과 탭 세그먼트가 뷰포트를 밀어내지 않게 */
+.hero-search { width: 100%; max-width: 640px; box-sizing: border-box; min-width: 0; }
+.hero-v3__grid > * { min-width: 0; }
+@media (max-width: 560px) {
+  .seg { flex-wrap: wrap; height: auto; }
+  .seg button { flex: 1 1 auto; height: 36px; }
+  .rank-tabs { width: 100%; }
+  .hero-search input { font-size: 14.5px; }
+  .hero-search button { padding: 0 14px; }
+}
