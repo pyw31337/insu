@@ -32,14 +32,15 @@ _BULLET = re.compile(r"^\s*(?:◆|■|●|○|◎|▶|▷|※|\*|·|•|[-–—
 
 def _join_broken_words(text: str) -> str:
     def repl(m):
-        prev, tok = m.group(1), m.group(2)
+        tok = m.group(1)
         if len(tok) <= 2 and tok in _ENDINGS:
-            return prev + tok
+            return tok
         if len(tok) == 3 and tok in ("니다.", "습니다", "합니다", "됩니다", "입니다"):
-            return prev + tok
-        return m.group(0)
-    for _ in range(2):
-        text = re.sub(r"([가-힣]) ([가-힣]{2,3})(?=[\s.,?!)%]|$)", repl, text)
+            return tok
+        return " " + tok
+    # 앞 글자를 소비하지 않는 lookbehind — 연속된 후보를 모두 검사한다.
+    for _ in range(3):
+        text = re.sub(r"(?<=[가-힣]) ([가-힣]{2,3})(?=[\s.,?!)%]|$)", repl, text)
     return text
 
 def normalize(text: str) -> str:
