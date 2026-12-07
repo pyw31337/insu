@@ -1,0 +1,461 @@
+{
+ "schema": "letsinsu.kr_sales_probe.v1",
+ "probed_at": "2026-12-08T00:15:46+09:00",
+ "pages": [
+  {
+   "url": "https://kpub.knia.or.kr/",
+   "note": "",
+   "status": 200,
+   "title": "",
+   "links": [],
+   "tables": [],
+   "error": null,
+   "bytes": 69
+  },
+  {
+   "url": "https://www.knia.or.kr/",
+   "note": "",
+   "status": 200,
+   "title": "손해보험협회",
+   "links": [
+    {
+     "label": "보험다모아",
+     "href": "https://www.e-insmarket.or.kr/intro.knia"
+    },
+    {
+     "label": "소비자정보·통합공시",
+     "href": "https://consumer.knia.or.kr/disclosure.do"
+    },
+    {
+     "label": "장애인ㆍ장기기증자 보험가입 차별 신고센터 안내",
+     "href": "https://www.knia.or.kr/report/report-discriminate"
+    },
+    {
+     "label": "배타적사용권 부여상품",
+     "href": "https://www.knia.or.kr/report/new-review/new-review01"
+    },
+    {
+     "label": "실손보험 선택형 할인특약/계약 전환 할인 안내",
+     "href": "https://www.knia.or.kr/consumer/inscho"
+    },
+    {
+     "label": "경영공시",
+     "href": "https://kpub.knia.or.kr/managementDisc/guide/managementInf.do"
+    },
+    {
+     "label": "지배구조공시",
+     "href": "https://kpub.knia.or.kr/etcDisc/governance/governanceInf.do"
+    },
+    {
+     "label": "상품비교공시",
+     "href": "https://kpub.knia.or.kr/productDisc/guide/productInf.do"
+    },
+    {
+     "label": "자동차보험공시",
+     "href": "https://kpub.knia.or.kr/carInsuranceDisc/product/carProductInf.do"
+    },
+    {
+     "label": "방카모집수수료율공시",
+     "href": "https://kpub.knia.or.kr/etcDisc/banca/bancaInfo.do"
+    },
+    {
+     "label": "법인대리점공시",
+     "href": "https://kpub.knia.or.kr/etcDisc/corporation/corporationInf.do"
+    },
+    {
+     "label": "대출금리비교공시",
+     "href": "https://kpub.knia.or.kr/etcDisc/loan/nonPublicLoan.do"
+    },
+    {
+     "label": "기타공시",
+     "href": "https://kpub.knia.or.kr/etcDisc/disputesuit/disputesuitList.do"
+    },
+    {
+     "label": "손해보험통계",
+     "href": "https://www.knia.or.kr/data/gistat/statistics-monthly02?rptdocGrpCd=02"
+    },
+    {
+     "label": "금융통계월보(손해보험편)",
+     "href": "https://www.knia.or.kr/data/gistat/statistics-monthly02?rptdocGrpCd=02"
+    },
+    {
+     "label": "분기별 손해보험통계",
+     "href": "https://www.knia.or.kr/data/gistat/statistics-monthly01?rptdocGrpCd=01"
+    },
+    {
+     "label": "보험다모아",
+     "href": "https://e-insmarket.or.kr/intro.knia"
+    },
+    {
+     "label": "공시실",
+     "href": "https://kpub.knia.or.kr/index.jsp"
+    },
+    {
+     "label": "[입찰공고] 판매위탁리스크 측정 지원 시스템 구축",
+     "href": "https://www.knia.or.kr/data/notice/content?index=88781"
+    },
+    {
+     "label": "[안내] 초기 실손보험 가입자 대상 「선택형 할인특약」 및 「계약전환 할인」 제도 시행",
+     "href": "https://www.knia.or.kr/data/notice/content?index=88773"
+    }
+   ],
+   "tables": [],
+   "error": null,
+   "bytes": 150069
+  },
+  {
+   "url": "https://www.e-insmarket.or.kr/",
+   "note": "",
+   "status": 200,
+   "title": "온라인 보험슈퍼마켓",
+   "links": [
+    {
+     "label": "온라인보험슈퍼마켓 보험다모아",
+     "href": "https://www.e-insmarket.or.kr/"
+    },
+    {
+     "label": "보험다모아란 무엇인가요?",
+     "href": "https://www.e-insmarket.or.kr/ciminfo/CIMInfo.knia"
+    },
+    {
+     "label": "보험다모아란?",
+     "href": "https://www.e-insmarket.or.kr/ciminfo/CIMInfo.knia"
+    },
+    {
+     "label": "보험상품정보",
+     "href": "https://www.e-insmarket.or.kr/aimt/AinsIntro.knia"
+    },
+    {
+     "label": "실손의료보험(5세대) 비교",
+     "href": "https://www.e-insmarket.or.kr/mins/minsInsList.knia?prdtSmlClsCd=G004"
+    },
+    {
+     "label": "유병력자실손의료보험료 비교",
+     "href": "https://www.e-insmarket.or.kr/mins/minsInsList.knia?prdtSmlClsCd=G002"
+    },
+    {
+     "label": "실손의료보험 계약전환 간편계산기 (1, 2, 3세대 - 4세대 비교)",
+     "href": "https://www.e-insmarket.or.kr/mins/minsInsCal.knia"
+    },
+    {
+     "label": "어린이/태아 보험료 비교",
+     "href": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C005"
+    },
+    {
+     "label": "암 보험료 비교",
+     "href": "https://www.e-insmarket.or.kr/cancerIns/cancerInsList.knia"
+    },
+    {
+     "label": "반려동물(강아지) 보험료 비교",
+     "href": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C015"
+    },
+    {
+     "label": "반려동물(고양이) 보험료 비교",
+     "href": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C016"
+    },
+    {
+     "label": "자동차보험(갱신) : 20년 초과차량은 왜 보험료 비교조회가 안되나요?",
+     "href": "http://www.e-insmarket.or.kr/faq/faqList.knia?faqSeqNo=42"
+    },
+    {
+     "label": "자동차보험(갱신) : 보험다모아에서 조회되는보험료는 각 사 홈페이지를 통해 조회되는 보험료와 일치하나요?",
+     "href": "http://www.e-insmarket.or.kr/faq/faqList.knia?faqSeqNo=38"
+    },
+    {
+     "label": "암보험 선택시 보장범위지수가 높은 상품을 선택하면 되나요?",
+     "href": "http://www.e-insmarket.or.kr/faq/faqList.knia?faqSeqNo=34"
+    },
+    {
+     "label": "[안내] 실손의료보험 5세대 상품 출시",
+     "href": "https://www.e-insmarket.or.kr/ntc/ntcList.knia?action=view&bltnSeqNo=100659&page=1"
+    },
+    {
+     "label": "[안내] 반려동물보험 보험료 비교 서비스 오픈",
+     "href": "https://www.e-insmarket.or.kr/ntc/ntcList.knia?action=view&bltnSeqNo=100656&page=1"
+    },
+    {
+     "label": "보험소비자의 이해도 제고를 위한 변액보험 표준 상품설명 동영상",
+     "href": "https://www.e-insmarket.or.kr/ntc/ntcList.knia?action=view&bltnSeqNo=100649&page=1"
+    },
+    {
+     "label": "금융상품통합비교공시 금융상품한눈에",
+     "href": "http://finlife.fss.or.kr"
+    },
+    {
+     "label": "손해보험협회 공시실",
+     "href": "http://kpub.knia.or.kr"
+    },
+    {
+     "label": "생명보험협회 공시실",
+     "href": "https://pub.insure.or.kr"
+    }
+   ],
+   "tables": [],
+   "error": null,
+   "bytes": 47094
+  },
+  {
+   "url": "https://consumer.knia.or.kr/",
+   "note": "",
+   "status": 200,
+   "title": "손해보험협회 소비자 포털 서비스",
+   "links": [],
+   "tables": [],
+   "error": null,
+   "bytes": 2347
+  },
+  {
+   "url": "https://www.knia.or.kr/data/gistat/statistics-monthly02?rptdocGrpCd=02",
+   "note": "",
+   "status": 200,
+   "title": "금융통계월보(손해보험편)",
+   "links": [
+    {
+     "label": "보험다모아",
+     "href": "https://www.e-insmarket.or.kr/intro.knia"
+    },
+    {
+     "label": "소비자정보·통합공시",
+     "href": "https://consumer.knia.or.kr/disclosure.do"
+    },
+    {
+     "label": "장애인ㆍ장기기증자 보험가입 차별 신고센터 안내",
+     "href": "https://www.knia.or.kr/report/report-discriminate"
+    },
+    {
+     "label": "배타적사용권 부여상품",
+     "href": "https://www.knia.or.kr/report/new-review/new-review01"
+    },
+    {
+     "label": "실손보험 선택형 할인특약/계약 전환 할인 안내",
+     "href": "https://www.knia.or.kr/consumer/inscho"
+    },
+    {
+     "label": "경영공시",
+     "href": "https://kpub.knia.or.kr/managementDisc/guide/managementInf.do"
+    },
+    {
+     "label": "지배구조공시",
+     "href": "https://kpub.knia.or.kr/etcDisc/governance/governanceInf.do"
+    },
+    {
+     "label": "상품비교공시",
+     "href": "https://kpub.knia.or.kr/productDisc/guide/productInf.do"
+    },
+    {
+     "label": "자동차보험공시",
+     "href": "https://kpub.knia.or.kr/carInsuranceDisc/product/carProductInf.do"
+    },
+    {
+     "label": "방카모집수수료율공시",
+     "href": "https://kpub.knia.or.kr/etcDisc/banca/bancaInfo.do"
+    },
+    {
+     "label": "법인대리점공시",
+     "href": "https://kpub.knia.or.kr/etcDisc/corporation/corporationInf.do"
+    },
+    {
+     "label": "대출금리비교공시",
+     "href": "https://kpub.knia.or.kr/etcDisc/loan/nonPublicLoan.do"
+    },
+    {
+     "label": "기타공시",
+     "href": "https://kpub.knia.or.kr/etcDisc/disputesuit/disputesuitList.do"
+    },
+    {
+     "label": "손해보험통계",
+     "href": "https://www.knia.or.kr/data/gistat/statistics-monthly02?rptdocGrpCd=02"
+    },
+    {
+     "label": "금융통계월보(손해보험편)",
+     "href": "https://www.knia.or.kr/data/gistat/statistics-monthly02?rptdocGrpCd=02"
+    },
+    {
+     "label": "분기별 손해보험통계",
+     "href": "https://www.knia.or.kr/data/gistat/statistics-monthly01?rptdocGrpCd=01"
+    }
+   ],
+   "tables": [],
+   "error": null,
+   "bytes": 156255
+  },
+  {
+   "url": "https://www.knia.or.kr/data/gistat/statistics-monthly01?rptdocGrpCd=01",
+   "note": "",
+   "status": 200,
+   "title": "분기별 손해보험통계",
+   "links": [
+    {
+     "label": "보험다모아",
+     "href": "https://www.e-insmarket.or.kr/intro.knia"
+    },
+    {
+     "label": "소비자정보·통합공시",
+     "href": "https://consumer.knia.or.kr/disclosure.do"
+    },
+    {
+     "label": "장애인ㆍ장기기증자 보험가입 차별 신고센터 안내",
+     "href": "https://www.knia.or.kr/report/report-discriminate"
+    },
+    {
+     "label": "배타적사용권 부여상품",
+     "href": "https://www.knia.or.kr/report/new-review/new-review01"
+    },
+    {
+     "label": "실손보험 선택형 할인특약/계약 전환 할인 안내",
+     "href": "https://www.knia.or.kr/consumer/inscho"
+    },
+    {
+     "label": "경영공시",
+     "href": "https://kpub.knia.or.kr/managementDisc/guide/managementInf.do"
+    },
+    {
+     "label": "지배구조공시",
+     "href": "https://kpub.knia.or.kr/etcDisc/governance/governanceInf.do"
+    },
+    {
+     "label": "상품비교공시",
+     "href": "https://kpub.knia.or.kr/productDisc/guide/productInf.do"
+    },
+    {
+     "label": "자동차보험공시",
+     "href": "https://kpub.knia.or.kr/carInsuranceDisc/product/carProductInf.do"
+    },
+    {
+     "label": "방카모집수수료율공시",
+     "href": "https://kpub.knia.or.kr/etcDisc/banca/bancaInfo.do"
+    },
+    {
+     "label": "법인대리점공시",
+     "href": "https://kpub.knia.or.kr/etcDisc/corporation/corporationInf.do"
+    },
+    {
+     "label": "대출금리비교공시",
+     "href": "https://kpub.knia.or.kr/etcDisc/loan/nonPublicLoan.do"
+    },
+    {
+     "label": "기타공시",
+     "href": "https://kpub.knia.or.kr/etcDisc/disputesuit/disputesuitList.do"
+    },
+    {
+     "label": "손해보험통계",
+     "href": "https://www.knia.or.kr/data/gistat/statistics-monthly02?rptdocGrpCd=02"
+    },
+    {
+     "label": "금융통계월보(손해보험편)",
+     "href": "https://www.knia.or.kr/data/gistat/statistics-monthly02?rptdocGrpCd=02"
+    },
+    {
+     "label": "분기별 손해보험통계",
+     "href": "https://www.knia.or.kr/data/gistat/statistics-monthly01?rptdocGrpCd=01"
+    }
+   ],
+   "tables": [],
+   "error": null,
+   "bytes": 156484
+  },
+  {
+   "url": "https://www.knia.or.kr/data/notice/content?index=88781",
+   "note": "",
+   "status": 200,
+   "title": "공지사항",
+   "links": [
+    {
+     "label": "보험다모아",
+     "href": "https://www.e-insmarket.or.kr/intro.knia"
+    },
+    {
+     "label": "소비자정보·통합공시",
+     "href": "https://consumer.knia.or.kr/disclosure.do"
+    },
+    {
+     "label": "장애인ㆍ장기기증자 보험가입 차별 신고센터 안내",
+     "href": "https://www.knia.or.kr/report/report-discriminate"
+    },
+    {
+     "label": "배타적사용권 부여상품",
+     "href": "https://www.knia.or.kr/report/new-review/new-review01"
+    },
+    {
+     "label": "실손보험 선택형 할인특약/계약 전환 할인 안내",
+     "href": "https://www.knia.or.kr/consumer/inscho"
+    },
+    {
+     "label": "경영공시",
+     "href": "https://kpub.knia.or.kr/managementDisc/guide/managementInf.do"
+    },
+    {
+     "label": "지배구조공시",
+     "href": "https://kpub.knia.or.kr/etcDisc/governance/governanceInf.do"
+    },
+    {
+     "label": "상품비교공시",
+     "href": "https://kpub.knia.or.kr/productDisc/guide/productInf.do"
+    },
+    {
+     "label": "자동차보험공시",
+     "href": "https://kpub.knia.or.kr/carInsuranceDisc/product/carProductInf.do"
+    },
+    {
+     "label": "방카모집수수료율공시",
+     "href": "https://kpub.knia.or.kr/etcDisc/banca/bancaInfo.do"
+    },
+    {
+     "label": "법인대리점공시",
+     "href": "https://kpub.knia.or.kr/etcDisc/corporation/corporationInf.do"
+    },
+    {
+     "label": "대출금리비교공시",
+     "href": "https://kpub.knia.or.kr/etcDisc/loan/nonPublicLoan.do"
+    },
+    {
+     "label": "기타공시",
+     "href": "https://kpub.knia.or.kr/etcDisc/disputesuit/disputesuitList.do"
+    },
+    {
+     "label": "손해보험통계",
+     "href": "https://www.knia.or.kr/data/gistat/statistics-monthly02?rptdocGrpCd=02"
+    },
+    {
+     "label": "금융통계월보(손해보험편)",
+     "href": "https://www.knia.or.kr/data/gistat/statistics-monthly02?rptdocGrpCd=02"
+    },
+    {
+     "label": "분기별 손해보험통계",
+     "href": "https://www.knia.or.kr/data/gistat/statistics-monthly01?rptdocGrpCd=01"
+    },
+    {
+     "label": "1. [입찰공고] 판매위탁리스크 측정 지원 시스템 구축.hwp",
+     "href": "https://www.knia.or.kr/file/download/91VFM8FgUwOgDPEQ83dilw=="
+    },
+    {
+     "label": "2. [입찰서류] 판매위탁리스크 측정 지원 시스템 구축.hwp",
+     "href": "https://www.knia.or.kr/file/download/rek1swglv8cbXsTzDQACFw=="
+    },
+    {
+     "label": "[안내] 초기 실손보험 가입자 대상 「선택형 할인특약」 및 「계약전환 할인」 제도 시행",
+     "href": "https://www.knia.or.kr/data/notice/content?index=88773"
+    }
+   ],
+   "tables": [
+    {
+     "caption": "등록일, 조회, 제목, 내용, 첨부파일을 확인 할 수 있는 공지사항 상세화면",
+     "head": [
+      "등록일",
+      "조회",
+      "제목",
+      "내용",
+      "첨부"
+     ],
+     "rows": 4
+    }
+   ],
+   "error": null,
+   "bytes": 173388
+  }
+ ],
+ "summary": {
+  "ok": 7,
+  "blocked": []
+ }
+}
