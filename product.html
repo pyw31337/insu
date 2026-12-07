@@ -217,6 +217,10 @@
               ${(d.codes || []).length && (d.codes[0] || "").length < 26 ? `<span>· 코드 ${esc(d.codes.slice(0, 2).join(", "))}${d.codes.length > 2 ? ` 외 ${d.codes.length - 2}` : ""}</span>` : ""}
               ${statusBadge(d.status)}
             </div>
+            ${(() => {
+                const other = (state.meta.insurers || []).find((x) => x.id !== d.i && x.name.replace(/\s/g, "").length > 3 && d.n.replace(/\s/g, "").includes(x.name.replace(/\s/g, "")));
+                return other ? `<div class="pd-attr-note">상품명에 표기된 보험사는 <b>${esc(other.name)}</b>인데, 공시 수집 귀속은 <b>${esc(d.in)}</b>입니다. 공시 원문에서 판매사를 확인하세요.</div>` : "";
+              })()}
             ${(d.variants || []).length ? `<div class="pd-variants">같은 상품의 다른 유형 ${d.variants.length + 1}개 — ${esc(d.variants.slice(0, 2).join(" / "))}${d.variants.length > 2 ? " 외" : ""}</div>` : ""}
           </div>
           <div class="pd-head__actions">

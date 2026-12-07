@@ -904,3 +904,4 @@ body.no-scroll { overflow: hidden; }
   .sum-cat { grid-area: cat; } .sum-n { grid-area: n; } .sum-go { grid-area: go; }
   .sum-split { grid-area: split; } .sum-tags { grid-area: tags; }
 }
+.pd-attr-note { margin-top: 8px; font-size: 11.5px; line-height: 1.55; color: #7a4a06; background: var(--caution-soft); border-radius: 8px; padding: 7px 10px; word-break: keep-all; }
