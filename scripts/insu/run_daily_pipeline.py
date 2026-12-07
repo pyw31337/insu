@@ -103,6 +103,8 @@ def main() -> int:
     steps.append(step("원본 수집·텍스트 추출", fetch_cmd, timeout=2400))
     steps.append(step("협회·감독당국 콘텐츠 수집",
                       [sys.executable, "-u", "scripts/insu/collect_associations.py"], timeout=1200))
+    steps.append(step("판매실적 통계 수집(생명보험협회)",
+                      [sys.executable, "-u", "scripts/insu/collect_sales_stats.py"], timeout=600))
     steps.append(step("색인 재구축", [sys.executable, "scripts/insu/build_index.py"], timeout=600))
     # 새로 색인된 문서가 16개 보종 탐색 화면(data/insu_type_coverage.json)에 매일 반영되도록
     # build_index 뒤에 반드시 실행한다(색인·상품 카탈로그를 읽어 실측 계산).
@@ -111,6 +113,8 @@ def main() -> int:
     # v3 화면(data/site)도 같은 원천에서 매일 다시 만든다. 원문 텍스트가 있는 로컬(맥)에서만 실행한다.
     steps.append(step("v3 사이트 데이터 재생성",
                       [sys.executable, "-u", "scripts/insu/build_site_v3.py"], timeout=1200))
+    steps.append(step("판매실적 순위 데이터 재생성",
+                      [sys.executable, "-u", "scripts/insu/build_sales_rankings.py"], timeout=600))
     if not args.skip_archive:
         steps.append(step("아카이브 텍스트 업로드",
                           [sys.executable, "scripts/insu/sync_archive.py"], timeout=900))

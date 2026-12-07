@@ -486,6 +486,7 @@ def refresh_products_index(dry_run: bool) -> None:
 def run_pipeline(args) -> int:
     steps = [
         ["fetch_docs.py", "--backfill", "--recheck", "40"] if args.backfill else ["fetch_docs.py", "--recheck", "40"],
+        ["collect_kr_sales.py", "--months", "6"],   # 손해보험협회 종목별 보험료(한국 IP 전용)
         ["build_index.py"],
         ["build_type_coverage.py"],
         ["sync_archive.py"],
