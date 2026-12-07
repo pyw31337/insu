@@ -773,3 +773,23 @@ body.no-scroll { overflow: hidden; }
   .doc-dl small { font-size: 10px; }
   .doc-dl--all { grid-column: 1 / -1; }
 }
+
+/* 로고 박스 — 워드마크도 읽히게 가로형 박스(정사각 심벌은 가운데) */
+.product-row { grid-template-columns: 64px minmax(0, 1fr) minmax(196px, 268px) 24px; }
+.product-row__logo .logo, .product-row__logo img, .product-row__logo .logo-fallback { width: 64px; height: 36px; }
+.ins-chip .logo, .ins-chip img, .ins-chip .logo-fallback { width: 30px; height: 18px; border: 0; }
+.featured-row .logo, .featured-row img, .featured-row .logo-fallback { width: 54px; height: 28px; }
+.hero-figure__row .logo, .hero-figure__row img, .hero-figure__row .logo-fallback { width: 46px; height: 24px; }
+.search-hit .logo, .search-hit img, .search-hit .logo-fallback { width: 34px; height: 20px; }
+.pd-head__logo .logo, .pd-head__logo img, .pd-head__logo .logo-fallback { width: 110px; height: 48px; border-radius: 10px; }
+.pd-mini .logo, .pd-mini img, .pd-mini .logo-fallback { width: 42px; height: 24px; }
+.cmp-prod .logo, .cmp-prod img, .cmp-prod .logo-fallback { width: 50px; height: 26px; }
+@media (max-width: 1080px) {
+  .product-row { grid-template-columns: 56px minmax(0, 1fr) minmax(168px, 214px) 22px; }
+  .product-row__logo .logo, .product-row__logo img, .product-row__logo .logo-fallback { width: 56px; height: 32px; }
+}
+@media (max-width: 640px) {
+  .product-row { grid-template-columns: 52px minmax(0, 1fr) 24px; }
+  .product-row__logo .logo, .product-row__logo img, .product-row__logo .logo-fallback { width: 52px; height: 30px; }
+  .pd-head__logo .logo, .pd-head__logo img, .pd-head__logo .logo-fallback { width: 92px; height: 42px; }
+}
