@@ -73,6 +73,26 @@
     return st === "판매중" ? '<span class="badge-v3 badge-v3--on"><span class="dot-live"></span>판매중</span>'
       : `<span class="badge-v3 badge-v3--off">${esc(st || "상태 미상")}</span>`;
   }
+  function parasHTML(paras, cls = "", id = "") {
+    if (!paras || !paras.length) return "";
+    return `<div class="pd-prose ${cls}"${id ? ` id="${id}"` : ""}>${paras.map((x) => `<p>${esc(x)}</p>`).join("")}</div>`;
+  }
+  function docDownloadBar(d, lT, lM, lS) {
+    const items = [
+      ["t", "약관", lT],
+      ["m", "사업방법서", lM],
+      ["s", "상품요약서", lS],
+    ].filter(([, , v]) => v && v.url);
+    if (!items.length) return "";
+    return `<div class="pd-docs" id="docBar">
+      <div class="pd-docs__lead"><b>약관·기초서류 받기</b><span>가입일이 속한 판매기간 원문 PDF</span></div>
+      <div class="pd-docs__list">
+        ${items.map(([, label, v]) => `<a class="doc-dl" href="${esc(v.url)}" target="_blank" rel="noopener" download>
+          ${DOC_ICON}<span><b>${label}</b><small>${periodLabel(v.period)}</small></span><em>PDF ↓</em></a>`).join("")}
+        <a class="doc-dl doc-dl--all" href="#periods"><span><b>가입일별 전체 약관</b><small>판매기간 ${d.versions.length}개</small></span><em>→</em></a>
+      </div>
+    </div>`;
+  }
   function docButton(url, label, more) {
     return `<a class="doc-btn${more ? " doc-btn--more" : ""}" href="${esc(url)}" target="_blank" rel="noopener" title="${esc(label)} PDF 열기 · 다운로드">${DOC_ICON}${esc(label)} ↗</a>`;
   }
@@ -178,6 +198,7 @@
             ${lT || lS ? `<a class="btn-v3 btn-v3--sm" href="${esc((lT || lS).url)}" target="_blank" rel="noopener">최신 원문 열기</a>` : ""}
           </div>
         </div>
+        ${docDownloadBar(d, lT, lM, lS)}
         <div class="pd-stats">
           <div class="pd-stat"><div class="pd-stat__k">최근 판매 개시</div><div class="pd-stat__v">${fmtSaleDate(d.versions[0]?.s) || "—"}</div></div>
           <div class="pd-stat"><div class="pd-stat__k">판매기간</div><div class="pd-stat__v">${fmtNum(d.versions.length)}<small>개</small></div></div>
@@ -189,10 +210,10 @@
       <section class="container pd-layout">
         <div>
           <div class="pd-block">
-            <div class="pd-block__head"><h2>상품 요약</h2><span>${d.excerpt ? "상품요약서 발췌" : "요약서 텍스트 미색인"}</span></div>
-            ${d.excerpt ? `<p class="pd-excerpt is-clamped" id="excerpt">${esc(d.excerpt)}</p>
-              <button class="link-arrow" type="button" id="moreExcerpt" style="margin-top:10px">전문 보기
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>`
+            <div class="pd-block__head"><h2>상품 요약</h2><span>${d.excerpt ? "상품요약서 발췌 · 문장 단위로 끊어 읽기" : "요약서 텍스트 미색인"}</span></div>
+            ${d.excerpt ? `${parasHTML(d.excerpt_paras && d.excerpt_paras.length ? d.excerpt_paras : [d.excerpt_norm || d.excerpt], "is-clamped", "excerpt")}
+              ${(d.excerpt_paras || []).length > 3 ? `<button class="link-arrow" type="button" id="moreExcerpt" style="margin-top:12px">전문 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>` : ""}`
               : `<div class="pd-facts">
                   <div><span>판매 상태</span><b>${esc(d.status || "—")}${d.versions[0]?.s ? ` · ${startText(d.versions[0].s)}` : ""}</b></div>
                   <div><span>공시 분류</span><b>${esc([d.group, d.kind].filter(Boolean).join(" · ") || "미확보")}</b></div>
@@ -200,11 +221,11 @@
                   <div><span>공시 문서</span><b>약관 ${docs.t} · 사업방법서 ${docs.m} · 요약서 ${docs.s}</b></div>
                 </div>
                 <p class="pd-facts__note">상품요약서 텍스트가 아직 색인되지 않아 문장 요약 대신 공시 정보를 정리했습니다. 가입시기별 약관 원문은 아래에서 바로 열 수 있습니다.</p>`}
-            ${d.caveat ? `<div class="pd-caveat"><b>공시 원문에서 확인된 감액·면책 문구</b>${esc(d.caveat)}</div>` : ""}
+            ${d.caveat ? `<div class="pd-caveat"><b>공시 원문에서 확인된 감액·면책 문구</b><div class="pd-prose pd-prose--small">${(d.caveat_paras && d.caveat_paras.length ? d.caveat_paras : [d.caveat]).map((x) => `<p>${esc(x)}</p>`).join("")}</div></div>` : ""}
             <div class="pd-tags">${tags.map((t) => `<span class="badge-v3 badge-v3--line">${esc(t)}</span>`).join("")}</div>
           </div>
 
-          <div class="pd-block">
+          <div class="pd-block" id="periods">
             <div class="pd-block__head"><h2>가입시기별 약관</h2><span>판매기간 ${fmtNum(d.versions.length)}개 · 가입일의 기간을 찾으세요</span></div>
             <p style="font-size:12.5px;color:var(--ink-3);margin-bottom:14px">같은 상품도 판매기간이 바뀌면 약관이 개정됩니다. 가입일이 포함된 기간의 약관·사업방법서·상품요약서 원문을 보험사 공시실에서 바로 엽니다. 공시실이 세션을 요구해 파일이 열리지 않으면 ‘공시 원문 바로가기’의 공시실 링크를 이용하세요.</p>
             ${renderVersions(d)}

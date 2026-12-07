@@ -277,8 +277,10 @@
             <span>비교에 담기</span>
           </div>
         </div>
-        <div class="product-row__tags">${(p.tags || []).slice(0, 4).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-        <div class="product-row__status">${statusBadge(p.st)}<div class="product-row__docs">${esc(docs.join(" · "))}</div></div>
+        <div class="product-row__side">
+          <div class="product-row__tags">${(p.tags || []).slice(0, 3).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+          <div class="product-row__status">${statusBadge(p.st)}<div class="product-row__docs">${esc(docs.join(" · "))}</div></div>
+        </div>
         <div class="product-row__pick">
           <button type="button" class="pick ${on ? "is-on" : ""}" data-pick="${esc(p.k)}" aria-label="비교 담기" aria-pressed="${on}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>

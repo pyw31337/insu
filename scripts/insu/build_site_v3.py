@@ -17,9 +17,14 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import sys
 from collections import Counter, defaultdict
+
 from datetime import date, datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from text_layout import normalize as _typo_norm, to_paragraphs as _typo_paras  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
@@ -316,6 +321,9 @@ def main() -> int:
             "variants": sorted(n for n in g["names"] if n and n != g["n"])[:8],
             "codes": g["codes"], "status": status, "tags": tags,
             "age": age, "age_kind": age_kind, "excerpt": excerpt, "caveat": caveat,
+            "excerpt_norm": _typo_norm(excerpt) if excerpt else "",
+            "excerpt_paras": _typo_paras(excerpt) if excerpt else [],
+            "caveat_paras": _typo_paras(caveat) if caveat else [],
             "versions": [
                 {"s": v["s"], "e": v["e"], "st": v["st"],
                  "docs": {
