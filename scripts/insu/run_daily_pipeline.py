@@ -108,6 +108,9 @@ def main() -> int:
     # build_index 뒤에 반드시 실행한다(색인·상품 카탈로그를 읽어 실측 계산).
     steps.append(step("보종별 커버리지 재계산",
                       [sys.executable, "-u", "scripts/insu/build_type_coverage.py"], timeout=600))
+    # v3 화면(data/site)도 같은 원천에서 매일 다시 만든다. 원문 텍스트가 있는 로컬(맥)에서만 실행한다.
+    steps.append(step("v3 사이트 데이터 재생성",
+                      [sys.executable, "-u", "scripts/insu/build_site_v3.py"], timeout=1200))
     if not args.skip_archive:
         steps.append(step("아카이브 텍스트 업로드",
                           [sys.executable, "scripts/insu/sync_archive.py"], timeout=900))

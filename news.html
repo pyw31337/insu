@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>협회·감독당국 소식 — 렛츠인슈</title>
+<meta name="description" content="금융감독원·생명보험협회·보험연구원·보험개발원의 보도자료, 공지, 분쟁·판례, 소비자 안내를 게시일 순으로 모았습니다.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/lds-v2.css">
+<link rel="stylesheet" href="css/insu-v3.css">
+</head>
+<body data-page="news">
+<div id="site-header"></div>
+<main id="app"><div class="container"><div class="loading-block">소식을 불러오는 중…</div></div></main>
+<div id="site-footer"></div>
+<script src="js/v3.js"></script>
+<script>
+(function () {
+  const { $, $$, esc, fmtDate, fmtNum, fetchJSON, initHeader } = window.LI;
+  initHeader("news");
+  const app = $("#app");
+  const state = { data: null, agency: "", category: "", q: "", limit: 40 };
+
+  async function boot() {
+    try {
+      state.data = await fetchJSON("data/insu_associations.json");
+      render();
+    } catch (e) {
+      app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:80px"><b>소식을 불러오지 못했습니다</b><span>잠시 후 새로고침해 주세요.</span></div></div>';
+    }
+  }
+
+  function render() {
+    const items = (state.data.items || []).slice().sort((a, b) => (b.published_at || "").localeCompare(a.published_at || ""));
+    const counts = state.data.counts || {};
+    const agencies = Object.entries(counts.by_agency || {}).sort((a, b) => b[1] - a[1]);
+    const cats = Object.entries(counts.by_category || {}).sort((a, b) => b[1] - a[1]);
+    const filtered = items.filter((n) =>
+      (!state.agency || n.agency === state.agency) &&
+      (!state.category || n.category === state.category) &&
+      (!state.q || (n.title || "").toLowerCase().includes(state.q.toLowerCase())));
+    const shown = filtered.slice(0, state.limit);
+
+    app.innerHTML = `
+      <section class="container page-head">
+        <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>협회·소식</span></div>
+        <h1>약관 밖에서<br>바뀌는 것</h1>
+        <p class="page-head__desc">금융감독원·생명보험협회·보험연구원·보험개발원이 공개한 보도자료, 공지, 분쟁·판례, 소비자 안내입니다. 게시일이 확인된 항목만 날짜 순으로 보여줍니다.</p>
+        <div class="page-head__stats">
+          <div class="page-head__stat"><b>${fmtNum(counts.items)}</b>수집 항목</div>
+          <div class="page-head__stat"><b>${fmtNum(Object.keys(counts.by_agency || {}).length)}</b>기관</div>
+          <div class="page-head__stat"><b>${fmtNum(counts.items ? items.filter((n) => n.category === "분쟁·판례").length : 0)}</b>분쟁·판례</div>
+          <div class="page-head__stat"><b>${fmtNum((state.data.blocked || []).length)}</b>접속 제한 원천</div>
+        </div>
+      </section>
+
+      <section class="container" style="padding-top:10px;padding-bottom:90px">
+        <div class="news-filters">
+          <button type="button" data-agency="" class="${state.agency === "" ? "is-on" : ""}">전체 기관</button>
+          ${agencies.map(([a, n]) => `<button type="button" data-agency="${esc(a)}" class="${state.agency === a ? "is-on" : ""}">${esc(a)} <span style="opacity:.55">${n}</span></button>`).join("")}
+        </div>
+        <div class="news-filters" style="padding-top:0">
+          <button type="button" data-cat="" class="${state.category === "" ? "is-on" : ""}">전체 분류</button>
+          ${cats.map(([c, n]) => `<button type="button" data-cat="${esc(c)}" class="${state.category === c ? "is-on" : ""}">${esc(c)} <span style="opacity:.55">${n}</span></button>`).join("")}
+          <label class="toolbar__search" style="max-width:280px;margin-left:auto">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+            <input id="newsQ" type="search" placeholder="제목 검색" value="${esc(state.q)}" aria-label="소식 제목 검색">
+          </label>
+        </div>
+        <div class="list-meta"><span id="newsCount"><b>${fmtNum(filtered.length)}</b>건${state.q ? ` · ‘${esc(state.q)}’` : ""}</span><span>${state.q ? "" : "게시일 최신순"}</span></div>
+        <div class="news-list" id="newsList"></div>
+        <div class="load-more"><button class="btn-v3 btn-v3--ghost" type="button" id="more" ${filtered.length <= state.limit ? "hidden" : ""}>더 보기</button></div>
+        ${(state.data.blocked || []).length ? `<div class="cmp-note" style="border-top:1px solid var(--line);padding-top:14px;margin-top:24px">
+          <b style="color:var(--ink-2)">수집이 막힌 원천</b> — ${state.data.blocked.map((b) => `${esc(b.agency)}(${esc(b.status || "접속 제한")})`).join(", ")}. 해외 IP에서 접속이 제한되어, 한국 IP 수집기로 받은 결과만 반영합니다.
+        </div>` : ""}
+      </section>`;
+
+    $$("[data-agency]").forEach((b) => b.addEventListener("click", () => { state.agency = b.dataset.agency; state.limit = 40; render(); }));
+    $$("[data-cat]").forEach((b) => b.addEventListener("click", () => { state.category = b.dataset.cat; state.limit = 40; render(); }));
+    $("#newsQ").addEventListener("input", (e) => { state.q = e.target.value; state.limit = 40; paintList(); });
+    $("#more")?.addEventListener("click", () => { state.limit += 40; paintList(); });
+    paintList();
+  }
+
+  function filteredNow() {
+    return (state.data.items || []).slice()
+      .sort((a, b) => (b.published_at || "").localeCompare(a.published_at || ""))
+      .filter((n) =>
+        (!state.agency || n.agency === state.agency) &&
+        (!state.category || n.category === state.category) &&
+        (!state.q || (n.title || "").toLowerCase().includes(state.q.toLowerCase())));
+  }
+
+  function paintList() {
+    const list = filteredNow();
+    $("#newsList").innerHTML = list.slice(0, state.limit).map((n) => `
+      <a class="news-row" href="${esc(n.url)}" target="_blank" rel="noopener">
+        <span class="news-row__date">${fmtDate(n.published_at) || "날짜 미상"}</span>
+        <span class="news-row__agency">${esc(n.agency)}</span>
+        <span class="news-row__title">${esc(n.title)}${n.board && n.board !== n.category ? `<span style="color:var(--ink-3);font-weight:400"> · ${esc(n.board)}</span>` : ""}</span>
+        <span class="news-row__dept">${esc(n.department || n.category || "")}</span>
+      </a>`).join("") || '<div class="empty-v3"><b>조건에 맞는 소식이 없습니다</b><span>기관이나 분류를 바꿔 보세요.</span></div>';
+    $("#newsCount").innerHTML = `<b>${fmtNum(list.length)}</b>건${state.q ? ` · ‘${esc(state.q)}’` : ""}`;
+    const more = $("#more");
+    if (more) more.hidden = list.length <= state.limit;
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

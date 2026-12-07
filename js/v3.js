@@ -1,0 +1,280 @@
+/* 렛츠인슈 v3 공통 스크립트 — 헤더·검색·데이터 캐시·포맷터 */
+(function () {
+  "use strict";
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+  const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
+
+  const fmtDate = (v) => {
+    if (!v || !/^\d{4}-\d{2}-\d{2}/.test(v)) return "";
+    const [y, m, d] = v.slice(0, 10).split("-");
+    return `${y}.${m}.${d}`;
+  };
+  const fmtNum = (n) => Number(n || 0).toLocaleString("ko-KR");
+  const fmtSaleDate = (v) => {
+    const d = fmtDate(v);
+    if (!d) return "";
+    return String(v).slice(0, 10) > todayISO ? `${d} 예정` : d;
+  };
+  const today = new Date();
+  const todayISO = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+
+  const store = new Map();
+  async function fetchJSON(url, retry = 1) {
+    if (store.has(url)) return store.get(url);
+    const p = (async () => {
+      let lastError;
+      for (let attempt = 0; attempt <= retry; attempt += 1) {
+        try {
+          const r = await fetch(url, { cache: "no-cache" });
+          if (!r.ok) throw new Error(`${url} ${r.status}`);
+          return await r.json();
+        } catch (e) {
+          lastError = e;
+          if (attempt < retry) await new Promise((res) => setTimeout(res, 180));
+        }
+      }
+      throw lastError;
+    })();
+    store.set(url, p);
+    try {
+      return await p;
+    } catch (e) {
+      store.delete(url);
+      throw e;
+    }
+  }
+
+  const ICONS = {
+    indemnity_health: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.2-7-10.2A4 4 0 0 1 12 7a4 4 0 0 1 7 3.8C19 16.8 12 21 12 21Z"/><path d="M8.5 13h2l1-2.2 1.6 3.6 1-1.4h1.9"/></svg>',
+    critical_illness: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 14.6 9l6 .9-4.3 4.2 1 6-5.3-2.8L6.7 20l1-6L3.4 9.9 9.4 9 12 3.5Z"/></svg>',
+    civil_liability: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 12 4l8 5.5V20H4V9.5Z"/><path d="M9.5 20v-5.5h5V20"/><path d="M7 12h1.5M15.5 12H17"/></svg>',
+    auto_driver: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16.5V12l2-5h10l2 5v4.5"/><path d="M4 16.5h16"/><circle cx="7.5" cy="17.5" r="1.6"/><circle cx="16.5" cy="17.5" r="1.6"/><path d="M7.5 7.5h9"/></svg>',
+    cancer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3.5M12 17.5V21M3 12h3.5M17.5 12H21M5.6 5.6l2.5 2.5M15.9 15.9l2.5 2.5M18.4 5.6l-2.5 2.5M8.1 15.9l-2.5 2.5"/></svg>',
+    brain_heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5a3 3 0 0 0-5.5 1.7A3 3 0 0 0 5 12.2a3 3 0 0 0 1.6 4.5A3 3 0 0 0 12 19V5.5Z"/><path d="M12 5.5a3 3 0 0 1 5.5 1.7 3 3 0 0 1 1.5 5 3 3 0 0 1-1.6 4.5A3 3 0 0 1 12 19"/><path d="M12 11.5h2.2L15 9.8l-1.4 3.4 1 1.3"/></svg>',
+    comprehensive_health: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.4-7.5-10.6V6.2L12 3.5l7.5 2.7v4.2C19.5 16.6 12 21 12 21Z"/><path d="M12 8.5v6M9 11.5h6"/></svg>',
+    life_term: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5c4.5-2.4 7-5.7 7-9.5V6.5L12 3.5 5 6.5v4.5c0 3.8 2.5 7.1 7 9.5Z"/><path d="M9.5 12h5M12 9.5v5"/></svg>',
+    child_fetal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9 11h.01M15 11h.01M9 15c1.6 1.4 4.4 1.4 6 0"/><path d="M12 4v2"/></svg>',
+    auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 13 2-6h14l2 6v4H3v-4Z"/><path d="M3 13h18"/><circle cx="7" cy="17" r="1.4"/><circle cx="17" cy="17" r="1.4"/></svg>',
+    dental: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5c-2 0-3 1.5-3 4 0 4.6 1.6 9.5 4 9.5 1.3 0 1.5-2.2 2-4 .4-1.4 1-2 2-2s1.6.6 2 2c.5 1.8.7 4 2 4 2.4 0 4-4.9 4-9.5 0-2.5-1-4-3-4-1.6 0-2.8.8-5 .8s-3.4-.8-5-.8Z"/></svg>',
+    dementia_care: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20.5V18a3 3 0 0 1-2-2.8v-1.4A4 4 0 0 1 8.6 10 4 4 0 0 1 16 8.5a3.6 3.6 0 0 1 1.5 6.9V18a2.5 2.5 0 0 1-2.5 2.5H9Z"/><path d="M11 9.5v2.2M14 12.5h1.5"/></svg>',
+    annuity_saving: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16"/><path d="M6 19.5V12M10 19.5V8M14 19.5v-5M18 19.5V5"/><path d="m5 8 5-4 4 3 5-3"/></svg>',
+    travel_leisure: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 13 18-7-5 15-4-6-9-2Z"/><path d="m12 15 3-4"/></svg>',
+    pet_insurance: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="9" r="1.8"/><circle cx="12" cy="6.5" r="1.8"/><circle cx="17" cy="9" r="1.8"/><path d="M12 12c-2.6 0-4.5 2-4.5 4.2 0 1.6 1.2 2.6 2.7 2.6.9 0 1.3-.4 1.8-.4s.9.4 1.8.4c1.5 0 2.7-1 2.7-2.6C16.5 14 14.6 12 12 12Z"/></svg>',
+    fire_property: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c3 3.6 5.5 6.1 5.5 9.4A5.5 5.5 0 0 1 12 18.4a5.5 5.5 0 0 1-5.5-5.5c0-2 1.2-3.6 2.5-5.2.6 1.2 1.3 1.9 2 2.3.4-2.4.9-4.2 1-6.5Z"/></svg>',
+    other: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12h7M12 8.5v7"/></svg>',
+  };
+  const icon = (id) => ICONS[id] || ICONS.other;
+
+  function logoHTML(ins, cls = "") {
+    const name = esc(ins?.name || ins?.in || "");
+    const src = ins?.logo ? esc(ins.logo) : "";
+    if (src) {
+      return `<span class="logo ${cls}" style="display:inline-block;position:relative"><img class="logo-img ${cls}" src="${src}" alt="${name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-grid'"><span class="logo-fallback ${cls}" style="display:none">${name.slice(0, 4)}</span></span>`;
+    }
+    return `<span class="logo-fallback ${cls}">${name.slice(0, 4)}</span>`;
+  }
+
+  const NAV = [
+    ["home", "index.html", "홈"],
+    ["products", "products.html", "상품 탐색"],
+    ["compare", "compare.html", "스펙 비교"],
+    ["news", "news.html", "협회·소식"],
+    ["terms", "terms.html", "가입일별 약관"],
+    ["claim", "claim.html", "청구 판정"],
+  ];
+
+  function headerHTML(page) {
+    const links = NAV.map(([key, href, label]) =>
+      `<a href="${href}"${key === page ? ' class="is-active" aria-current="page"' : ""}>${label}</a>`).join("");
+    const mobile = NAV.map(([key, href, label]) =>
+      `<a href="${href}">${label}<span>${key === page ? "현재" : ""}</span></a>`).join("");
+    return `
+<header class="site-header">
+  <div class="container site-header__in">
+    <a class="brand" href="index.html" aria-label="렛츠인슈 홈">
+      <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-3.5 7-9V5.6L12 2.8 5 5.6V12c0 5.5 7 9 7 9Z"/><path d="m9 11.4 2 2 4-4.4"/></svg></span>
+      <span class="brand__word">렛츠인슈</span>
+      <span class="brand__beta">BETA</span>
+    </a>
+    <nav class="site-nav" aria-label="주 메뉴">${links}</nav>
+    <div class="header-tools">
+      <button class="icon-btn" type="button" data-search-open aria-label="상품 검색 열기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" data-nav-toggle>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" data-mobile-menu><div class="container">${mobile}</div></div>
+</header>
+<div class="search-overlay" data-search-overlay aria-hidden="true">
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="상품 검색">
+    <div class="search-panel__bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input type="search" placeholder="상품명 또는 보험사 — 실손, 암, 운전자, 치아" aria-label="상품 검색" data-search-input>
+      <kbd>ESC</kbd>
+    </div>
+    <div class="search-results" data-search-results></div>
+    <div class="search-foot"><span>공시 카탈로그 전체 상품에서 찾습니다.</span><span data-search-count></span></div>
+  </div>
+</div>`;
+  }
+
+  function footerHTML() {
+    return `
+<footer class="site-footer">
+  <div class="container site-footer__in">
+    <div>
+      <div class="site-footer__brand">렛츠인슈 — 가입 전에, 공시 원문으로.</div>
+      <p>32개 생·손보사 공시실의 상품·판매기간·약관·상품요약서·사업방법서 원문을 연결합니다. 화면의 숫자는 수집·색인된 실측값이며, 보장 여부나 보험금 지급을 판정하지 않습니다. 보험금 지급은 보험사 심사와 약관에 따릅니다.</p>
+    </div>
+    <div class="site-footer__links">
+      <a href="products.html">상품 탐색</a>
+      <a href="compare.html">스펙 비교</a>
+      <a href="terms.html">가입일별 약관</a>
+      <a href="news.html">협회·소식</a>
+      <a href="claim.html">청구 판정</a>
+    </div>
+  </div>
+</footer>`;
+  }
+
+  let allIndex = null;
+  async function ensureIndex() {
+    if (allIndex) return allIndex;
+    allIndex = await fetchJSON("data/site/list/all.json");
+    return allIndex;
+  }
+
+  function initSearch() {
+    const overlay = $("[data-search-overlay]");
+    if (!overlay) return;
+    const input = $("[data-search-input]", overlay);
+    const results = $("[data-search-results]", overlay);
+    const count = $("[data-search-count]", overlay);
+    let timer = 0;
+
+    const close = () => {
+      overlay.classList.remove("is-open");
+      overlay.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("no-scroll");
+      if (document.activeElement && overlay.contains(document.activeElement)) document.activeElement.blur();
+    };
+    const open = async () => {
+      overlay.classList.add("is-open");
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.classList.add("no-scroll");
+      input.focus();
+      input.select();
+      if (!results.dataset.ready) {
+        results.innerHTML = '<div class="search-empty">공시 카탈로그를 불러오는 중…</div>';
+        try {
+          await ensureIndex();
+          results.dataset.ready = "1";
+          count.textContent = `전체 ${fmtNum(allIndex.length)}개 상품`;
+          render("");
+        } catch (e) {
+          results.innerHTML = '<div class="search-empty">검색 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</div>';
+        }
+      }
+    };
+    const render = (q) => {
+      if (!allIndex) return;
+      const query = q.trim().toLowerCase();
+      let rows = allIndex;
+      if (query) {
+        rows = allIndex.filter((p) => (p.n + " " + p.in).toLowerCase().includes(query));
+        rows = rows.slice(0, 40);
+      } else {
+        rows = [...allIndex].filter((p) => p.st === "판매중").slice(0, 10);
+      }
+      if (!rows.length) {
+        results.innerHTML = `<div class="search-empty">‘${esc(q)}’에 맞는 상품이 없습니다.<br>보험사 이름이나 보종 키워드로 다시 찾아보세요.</div>`;
+        return;
+      }
+      results.innerHTML = rows.map((p) => `
+        <a class="search-hit" href="product.html?k=${esc(p.k)}">
+          ${logoHTML({ name: p.in, logo: insLogos[p.i] })}
+          <span class="search-hit__body">
+            <span class="search-hit__name">${esc(p.n)}</span>
+            <span class="search-hit__meta">${esc(p.in)} · ${fmtSaleDate(p.d) || "판매일 미상"} · ${p.st || "상태 미상"}</span>
+          </span>
+          <span class="search-hit__cat">${esc(catLabel(p.c))}</span>
+        </a>`).join("");
+      count.textContent = query ? `${fmtNum(rows.length)}개 결과` : `전체 ${fmtNum(allIndex.length)}개 상품`;
+    };
+    const catNames = {};
+    const insLogos = {};
+    const catMapReady = async () => {
+      try {
+        const [cats, meta] = await Promise.all([fetchJSON("data/site/cats.json"), fetchJSON("data/site/meta.json")]);
+        cats.forEach((c) => (catNames[c.id] = c.short || c.name));
+        meta.insurers.forEach((x) => { if (x.logo) insLogos[x.id] = x.logo; });
+      } catch (e) { /* 라벨은 기본값 */ }
+    };
+    catLabel = (id) => catNames[id] || (id === "other" ? "기타" : id);
+
+    $$("[data-search-open]").forEach((b) => b.addEventListener("click", open));
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
+    input.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (!overlay.contains(document.activeElement)) return;
+        render(input.value);
+      }, 130);
+    });
+    overlay.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+        e.preventDefault();
+        open();
+      }
+    });
+    catMapReady();
+  }
+
+  let catLabel = (id) => id;
+
+  function initHeader(page) {
+    const mount = $("#site-header");
+    if (mount) mount.innerHTML = headerHTML(page);
+    const foot = $("#site-footer");
+    if (foot) foot.innerHTML = footerHTML();
+    const toggle = $("[data-nav-toggle]");
+    const menu = $("[data-mobile-menu]");
+    if (toggle && menu) {
+      toggle.addEventListener("click", () => {
+        const on = menu.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", String(on));
+      });
+    }
+    initSearch();
+  }
+
+  function lockPicker(root) {
+    $$(".select-v3", root).forEach((el) => {
+      const btn = $(".select-v3__btn", el);
+      const menu = $(".select-v3__menu", el);
+      if (!btn || !menu) return;
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const was = el.classList.contains("is-open");
+        $$(".select-v3").forEach((x) => x.classList.remove("is-open"));
+        if (!was) el.classList.add("is-open");
+      });
+      menu.addEventListener("click", (e) => e.stopPropagation());
+    });
+    document.addEventListener("click", () => $$(".select-v3").forEach((x) => x.classList.remove("is-open")));
+  }
+
+  function productHref(k) { return `product.html?k=${encodeURIComponent(k)}`; }
+
+  window.LI = { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, icon, logoHTML, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id) };
+})();

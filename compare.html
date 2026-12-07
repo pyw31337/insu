@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>스펙 비교 — 렛츠인슈</title>
+<meta name="description" content="같은 보종의 타사 유사 상품을 다나와처럼 판매 상태·가입연령·문서·상품 유형으로 나란히 비교합니다. 확보되지 않은 항목은 미확보로 표시합니다.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/lds-v2.css">
+<link rel="stylesheet" href="css/insu-v3.css">
+</head>
+<body data-page="compare">
+<div id="site-header"></div>
+<main id="app"><div class="container"><div class="loading-block">비교 데이터를 불러오는 중…</div></div></main>
+<div id="site-footer"></div>
+<script src="js/v3.js"></script>
+<script>
+(function () {
+  const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, icon, logoHTML, initHeader, lockPicker } = window.LI;
+  initHeader("compare");
+  const app = $("#app");
+  const params = new URLSearchParams(location.search);
+  const state = {
+    meta: null, cats: [], catId: params.get("c") || (() => { try { return sessionStorage.getItem("insu.pickedCat") || "cancer"; } catch (e) { return "cancer"; } })(),
+    ids: (params.get("ids") || "").split(",").filter(Boolean).slice(0, 4),
+    items: [], list: [], logoMap: {},
+  };
+
+  function ageText(a) { return a && a.length ? `만 ${a[0]}~${a[1]}세` : "미확보"; }
+  function statusBadge(st) { return st === "판매중" ? '<span class="badge-v3 badge-v3--on"><span class="dot-live"></span>판매중</span>' : `<span class="badge-v3 badge-v3--off">${esc(st || "상태 미상")}</span>`; }
+  function docsOf(d, k) { return d.versions.reduce((n, v) => n + ((v.docs || {})[k] || []).length, 0); }
+  function latestDoc(d, kinds) {
+    for (const v of d.versions) for (const k of kinds) { const arr = (v.docs || {})[k]; if (arr && arr.length) return arr[0]; }
+    return null;
+  }
+  function versionRange(d) {
+    const first = d.versions[0];
+    if (!first) return "미확보";
+    return `${fmtSaleDate(first.s) || "—"} 개시`;
+  }
+
+  async function boot() {
+    try {
+      const [meta, cats] = await Promise.all([fetchJSON("data/site/meta.json"), fetchJSON("data/site/cats.json")]);
+      state.meta = meta; state.cats = cats;
+      state.logoMap = Object.fromEntries(meta.insurers.map((x) => [x.id, x]));
+      if (!cats.some((c) => c.id === state.catId) && state.catId !== "other") state.catId = cats[0]?.id || "cancer";
+      await loadList();
+      if (!state.ids.length) {
+        try {
+          const saved = JSON.parse(sessionStorage.getItem("insu.picked") || "[]");
+          if (saved.length) state.ids = saved.slice(0, 4);
+        } catch (e) { /* ignore */ }
+      }
+      if (!state.ids.length) await autoPick();
+      await loadItems();
+      render();
+    } catch (e) {
+      app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:80px"><b>비교 데이터를 불러오지 못했습니다</b><span>잠시 후 새로고침해 주세요.</span></div></div>';
+    }
+  }
+
+  async function loadList() {
+    try { state.list = await fetchJSON(`data/site/list/${encodeURIComponent(state.catId)}.json`); } catch (e) { state.list = []; }
+  }
+  async function loadItems() {
+    const uniq = [...new Set(state.ids)];
+    const out = [];
+    for (const k of uniq) {
+      try { out.push(await fetchJSON(`data/site/product/${encodeURIComponent(k)}.json`)); } catch (e) { /* 없는 키는 제외 */ }
+    }
+    state.items = out;
+    state.ids = out.map((d) => d.k);
+  }
+  function syncUrl() {
+    const q = new URLSearchParams();
+    q.set("c", state.catId);
+    if (state.ids.length) q.set("ids", state.ids.join(","));
+    history.replaceState(null, "", `compare.html?${q}`);
+    try { sessionStorage.setItem("insu.picked", JSON.stringify(state.ids)); sessionStorage.setItem("insu.pickedCat", state.catId); } catch (e) { /* ignore */ }
+  }
+
+  function autoPick() {
+    const tags = new Set();
+    const chosen = [];
+    for (const p of state.list) {
+      if (p.st !== "판매중" || !p.age) continue;
+      const t = (p.tags || [])[0] || "";
+      if (chosen.some((x) => x.i === p.i)) continue;
+      if (tags.has(t) && chosen.length < 3) continue;
+      tags.add(t); chosen.push(p);
+      if (chosen.length >= 4) break;
+    }
+    if (chosen.length < 2) {
+      const insurers = new Set(chosen.map((x) => x.i));
+      for (const p of state.list) {
+        if (chosen.length >= 4) break;
+        if (chosen.some((x) => x.k === p.k) || insurers.has(p.i)) continue;
+        insurers.add(p.i); chosen.push(p);
+      }
+      for (const p of state.list) {
+        if (chosen.length >= 4) break;
+        if (!chosen.some((x) => x.k === p.k)) chosen.push(p);
+      }
+    }
+    state.ids = chosen.map((p) => p.k);
+    return Promise.resolve();
+  }
+
+  function catLabel(id) { const c = state.cats.find((x) => x.id === id); return c ? c.name : (id === "other" ? "기타 상품" : "전체"); }
+
+  function render() {
+    const cat = state.cats.find((c) => c.id === state.catId) || (state.catId === "other" ? { id: "other", name: "기타 상품", products: state.meta?.other_count || 0 } : null);
+    const items = state.items;
+    const rows = items.length;
+    const ageMax = Math.max(0, ...items.map((d) => (d.age ? d.age[1] : 0)));
+    const bestAge = ageMax > 0 ? ageMax : 0;
+
+    app.innerHTML = `
+      <section class="container cmp-head">
+        <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><a href="products.html">상품 탐색</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>스펙 비교</span></div>
+        <h1>나란히 놓고,<br>다른 것만 봅니다</h1>
+        <p>${esc(cat ? cat.name : "보종")}의 유사 상품을 같은 항목으로 비교합니다. 확보되지 않은 값은 비우지 않고 ‘미확보’로 표시합니다.</p>
+      </section>
+
+      <section class="container">
+        <div class="cmp-toolbar">
+          <div class="cmp-toolbar__left">보종
+            <div class="select-v3" id="catBox" style="display:inline-block;margin-left:6px">
+              <button class="select-v3__btn" type="button">${esc(cat ? cat.name : "선택")}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+              <div class="select-v3__menu" style="left:0;right:auto;min-width:240px">
+                ${state.cats.map((c) => `<button type="button" data-cat="${esc(c.id)}" class="${c.id === state.catId ? "is-on" : ""}"><span>${esc(c.name)}</span><span>${fmtNum(c.products)}</span></button>`).join("")}
+                <button type="button" data-cat="other" class="${state.catId === "other" ? "is-on" : ""}"><span>기타 상품</span><span>${fmtNum(state.meta?.other_count || 0)}</span></button>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="autoPick">추천 비교군 자동 선택</button>
+            ${items.length ? `<button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="clearAll">모두 지우기</button>` : ""}
+          </div>
+        </div>
+
+        ${rows < 2 ? `
+        <div class="cmp-empty">
+          <h2>비교할 상품을 2~4개 골라 주세요</h2>
+          <p>같은 보종의 다른 보험사 상품을 고르면 판매 상태·가입연령·문서·유형이 한 표에 정렬됩니다.</p>
+          ${rows === 1 ? `<p style="color:var(--ink-3)">현재 1개 담김 — 아래에서 하나 더 선택하세요.</p>` : ""}
+          <button class="btn-v3" type="button" id="emptyAuto">추천 비교군으로 시작</button>
+        </div>` : `
+        <div class="cmp-hint">좌우로 넘겨 4개 상품을 비교하세요 <span aria-hidden="true">→</span></div>
+        <div class="cmp-scroll">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th scope="col">항목</th>
+                ${items.map((d) => `
+                <th scope="col">
+                  <div class="cmp-prod">
+                    ${logoHTML({ name: d.in, logo: (state.logoMap[d.i] || {}).logo })}
+                    <a class="cmp-prod__name" href="product.html?k=${esc(d.k)}">${esc(d.n)}</a>
+                    <span class="cmp-prod__ins">${esc(d.in)}</span>
+                    <span class="cmp-prod__ins">${statusBadge(d.status)}</span>
+                    <button class="cmp-prod__x" type="button" data-remove="${esc(d.k)}">비교에서 빼기 ×</button>
+                  </div>
+                </th>`).join("")}
+              </tr>
+            </thead>
+            <tbody>
+              ${row("보험사", items, (d) => `<span class="cmp-cell-strong">${esc(d.in)}</span>`, true)}
+              ${row("공시 분류", items, (d) => esc([d.group, d.kind].filter(Boolean).join(" · ") || "미확보"))}
+              ${row("판매 상태", items, (d) => statusBadge(d.status))}
+              ${items.some((d) => d.age)
+                ? row("가입연령", items, (d) => d.age
+                  ? `<span class="cmp-cell-strong">${ageText(d.age)}</span>${d.age[1] === bestAge && items.filter((x) => x.age && x.age[1] === bestAge).length === 1 ? '<span class="cmp-best">상한 최대</span>' : ""}
+                     <div class="cmp-agebar"><i style="left:${d.age[0]}%;width:${Math.max(2, d.age[1] - d.age[0])}%"></i></div>`
+                  : '<span class="cmp-missing">미확보</span>')
+                : `<tr><th scope="row">가입연령</th><td colspan="${items.length}" class="cmp-missing">비교 상품 모두 상품요약서 가입연령이 색인되지 않았습니다. 각 상품 상세의 ‘가입시기별 약관’에서 확인하세요.</td></tr>`}
+              ${row("최근 판매 개시", items, (d) => fmtSaleDate(d.versions[0]?.s) || '<span class="cmp-missing">미확보</span>')}
+              ${row("판매기간", items, (d) => `<span class="cmp-cell-strong">${fmtNum(d.versions.length)}</span>개`)}
+              ${row("상품명 유형", items, (d) => (d.tags || []).length ? d.tags.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="cmp-missing">미확보</span>')}
+              ${row("감액·면책", items, (d) => d.caveat ? `<span class="cmp-quote">${esc(d.caveat)}</span>` : '<span class="cmp-missing">미확보</span>')}
+              ${row("약관", items, (d) => docCell(d, "t", "약관"))}
+              ${row("사업방법서", items, (d) => docCell(d, "m", "사업방법서"))}
+              ${row("상품요약서", items, (d) => docCell(d, "s", "상품요약서"))}
+              ${row("원문 텍스트", items, (d) => (d.summary_docs || []).filter((s) => s.text).length
+                ? `<a class="link-quiet" href="${esc((d.summary_docs.find((s) => s.text) || {}).text)}" target="_blank" rel="noopener">${fmtNum(d.summary_docs.filter((s) => s.text).length)}건 보기</a>`
+                : '<span class="cmp-missing">미확보</span>')}
+              ${row("상세", items, (d) => `<a class="link-arrow" href="product.html?k=${esc(d.k)}">상품 상세
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></a>`)}
+            </tbody>
+          </table>
+        </div>
+        <div class="cmp-legend" style="margin-top:12px">
+          <span><i style="background:#fbfcfe;border:1px solid var(--line)"></i>값이 서로 다른 항목</span>
+          <span><i style="background:var(--positive-soft)"></i>가입연령 최고</span>
+          <span>‘미확보’는 공시 원문에서 해당 값을 찾지 못했다는 뜻입니다.</span>
+        </div>
+        <p class="cmp-note">가입연령은 상품요약서에 적힌 가입나이 표의 최소~최대 범위입니다. 세부 조건(납입기간·형태)에 따라 달라지므로 계약 전 약관과 상품설명서를 확인하세요. 보험료·보장금액·지급률은 공시 카탈로그에 없어 비교하지 않습니다.</p>`}
+
+        <div class="cmp-picker">
+          <h2>${esc(cat ? cat.name : "")}에서 비교할 상품 ${items.length}/4</h2>
+          <p class="cmp-picker__hint">${fmtNum(state.list.length)}개 상품 중 최근 판매 개시순입니다. 체크하면 위 표에 추가됩니다.</p>
+          <div class="cmp-picker__grid" id="pickerGrid"></div>
+          <div class="load-more"><button class="btn-v3 btn-v3--ghost" type="button" id="morePick">상품 더 보기</button></div>
+        </div>
+      </section>`;
+
+    lockPicker(app);
+    $$("[data-cat]").forEach((b) => b.addEventListener("click", async () => {
+      state.catId = b.dataset.cat; state.ids = []; state.items = [];
+      $("#catBox").classList.remove("is-open");
+      await loadList(); await autoPick(); await loadItems(); syncUrl(); render();
+    }));
+    $("#autoPick")?.addEventListener("click", async () => { await autoPick(); await loadItems(); syncUrl(); render(); });
+    $("#emptyAuto")?.addEventListener("click", async () => { await autoPick(); await loadItems(); syncUrl(); render(); });
+    $("#clearAll")?.addEventListener("click", () => { state.ids = []; state.items = []; syncUrl(); render(); });
+    $$("[data-remove]").forEach((b) => b.addEventListener("click", () => {
+      state.ids = state.ids.filter((k) => k !== b.dataset.remove);
+      state.items = state.items.filter((d) => d.k !== b.dataset.remove);
+      syncUrl(); render();
+    }));
+    renderPicker();
+  }
+
+  function row(label, items, fn, strong) {
+    const values = items.map((d) => {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = fn(d);
+      return tmp.textContent.trim();
+    });
+    const diff = new Set(values).size > 1;
+    return `<tr><th scope="row">${esc(label)}</th>${items.map((d) => `<td class="${diff ? "is-diff" : ""}${strong ? " cmp-cell-strong" : ""}">${fn(d)}</td>`).join("")}</tr>`;
+  }
+  function docCell(d, kind, label) {
+    const url = latestDoc(d, [kind]);
+    const n = docsOf(d, kind);
+    if (!url) return '<span class="cmp-missing">미확보</span>';
+    return `<a class="link-quiet" href="${esc(url)}" target="_blank" rel="noopener">${label} ${fmtNum(n)}건</a>`;
+  }
+
+  let pickShown = 40;
+  function renderPicker() {
+    const grid = $("#pickerGrid");
+    if (!grid) return;
+    const rows = state.list.slice(0, pickShown);
+    grid.innerHTML = rows.map((p) => {
+      const on = state.ids.includes(p.k);
+      return `<button class="cmp-option" type="button" data-add="${esc(p.k)}" aria-pressed="${on}">
+        <span class="pick ${on ? "is-on" : ""}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></span>
+        <span class="cmp-option__name">${esc(p.n)}</span>
+        <span class="cmp-option__ins">${esc(p.in)}</span>
+      </button>`;
+    }).join("") || '<div class="empty-v3"><b>상품이 없습니다</b><span>다른 보종을 골라 보세요.</span></div>';
+    $$("[data-add]", grid).forEach((b) => b.addEventListener("click", async () => {
+      const k = b.dataset.add;
+      if (state.ids.includes(k)) {
+        state.ids = state.ids.filter((x) => x !== k);
+        state.items = state.items.filter((d) => d.k !== k);
+      } else {
+        if (state.ids.length >= 4) return;
+        state.ids.push(k);
+        try { state.items.push(await fetchJSON(`data/site/product/${encodeURIComponent(k)}.json`)); } catch (e) { return; }
+      }
+      syncUrl(); render();
+    }));
+    $("#morePick").hidden = state.list.length <= pickShown;
+    $("#morePick").onclick = () => { pickShown += 40; renderPicker(); };
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

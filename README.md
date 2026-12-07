@@ -15,7 +15,8 @@
 |---|---|
 | 문서 색인(보험사·상품·판매기간·종류·`text_path`·`archive_raw_url`) | `data/insu_document_index.json` |
 | 보험사별 상품·판매기간·약관/요약서/사업방법서 **원문 링크** | `data/insu_products_index.json`, `data/insu_products/{insurer_id}.json` |
-| 16보종 실측 커버리지(탐색 화면) | `data/insu_type_coverage.json` |
+| 16보종 실측 커버리지 | `data/insu_type_coverage.json` |
+| v3 화면용 16보종·상품 목록·상품 상세 | `data/site/` (`build_site_v3.py` 로 재생성) |
 | 협회·감독당국 보도·공지·분쟁례 | `data/insu_associations.json` |
 | 원문 텍스트 | `insu-archive` 브랜치 `insu/document_text/<sha256>.txt` (색인의 `archive_raw_url`) |
 
@@ -30,19 +31,28 @@ python3 scripts/insu/pull_archive.py --via-raw  # git 없이 raw URL 로
 - 한국 IP 전용 원천(손해보험협회·보험다모아)은 맥에서 `scripts/insu/collect_kr_local.py` — [docs/MAC_COLLECTOR_HANDOFF.md](docs/MAC_COLLECTOR_HANDOFF.md).
 
 
-## 화면 구성
+## 화면 구성 (v3, 2026-12)
 
-| 구역 | 내용 | 데이터 |
-|---|---|---|
-| Hero | 통합 검색(사고·보험사·문서), 실시간 판정 미리보기 | 색인 실측 건수 |
-| Step 1 | 보험사 32개 로고 선택 + 실손 1~5세대 선택 | `provider_catalog.json`, `insurer_logos.json` |
-| Step 2 | 청구 판정 워크벤치 — 약관 조항·면책 논리·판례·금감원·의안·필요서류·워터폴·초안 모달 | `claim_examination_matrix.json`, `insu_live_intel.json` |
-| Market | 보험사별 확보 문서, 문서 종류 구성, 최근 12개월 판례·의안, 공시 커버리지 | `insu_document_index.json` |
-| Timeline | 실손 1~5세대 변천(2009.09~2026.01) | 세대 표준 구조 |
-| Rulings | 핵심 법리 카드(2024나44829, 2022다216688, 2023다250746, 2017다285109 등) | 법제처 확인 사건번호 |
-| Archive | 공시 원문 검색(보험사·종류 필터) + **보험사별 상품·판매기간(개정일)별 약관·요약서·사업방법서 원문 링크** + 32개 공시실 딥링크 | `insu_document_index.json`, `insu_products_index.json`, `insu_products/*.json` |
-| Calculator | 교통사고 과실비율·합의금 간이 추정 | `traffic_accident_cases_db.json` |
-| FSS | 금감원 보도·분쟁 안내(중복 정리·게시일·주제 필터) | `insu_live_intel.json` |
+메인 한 페이지에 몰려 있던 탐색·판정·원문·협회 소식을 페이지와 메뉴로 분리했습니다.
+`data/site/` 는 `scripts/insu/build_site_v3.py` 가 공시 카탈로그에서 매번 다시 만듭니다.
+
+| 메뉴 | 경로 | 내용 | 데이터 |
+|---|---|---|---|
+| 홈 | `index.html` | 핵심 검색, 16보종 타일, 최근 공시 상품, 협회·감독당국 최신 소식 | `data/site/meta.json`, `data/site/cats.json` |
+| 상품 탐색 | `products.html` | 16보종 목록 → 보종별 상품 리스트(보험사·판매상태·검색·정렬, 비교 담기) | `data/site/list/<category>.json` |
+| 상품 상세 | `product.html?k=` | 상품 요약·공시 스펙, **가입시기(판매기간)별 약관·사업방법서·상품요약서 원문**, 유사 상품 | `data/site/product/<key>.json` |
+| 스펙 비교 | `compare.html?c=&ids=` | 같은 보종 2~4개 상품을 판매상태·가입연령·판매기간·문서·감액/면책으로 나란히 비교(미확보 표시) | 위 두 파일 |
+| 협회·소식 | `news.html` | 금감원·생명보험협회·보험연구원·보험개발원 보도·공지·분쟁 안내 | `data/insu_associations.json` |
+| 가입일별 약관 | `terms.html` | 보험사별 판매기간 카탈로그에서 가입일에 적용되던 약관 찾기 | `data/terms/` |
+| 청구 판정 | `claim.html` | 기존 청구 판정 워크벤치·판례·과실 계산기·공시 원문 검색 | 기존 색인·판정 데이터 |
+
+- 보종 분류는 상품명 키워드 기반입니다. 16보종에 묶이지 않는 상해·단체·특약 상품은 `products.html?c=all` 에서 검색합니다.
+- 상품 상세의 가입연령은 **상품요약서에 적힌 가입나이 표에서 확인된 범위만** 표시하고, 없으면 `미확보`로 둡니다(추정하지 않음).
+- 같은 이름의 판매기간·상품코드 변형은 한 상품으로 묶고, 상세에서 판매기간별 문서와 동일 상품 유형을 함께 보여줍니다.
+
+```bash
+python3 scripts/insu/build_site_v3.py   # data/site/ 재생성 (공시 카탈로그 변경 후)
+```
 
 ## 정직 표기 원칙 (RULE #75)
 

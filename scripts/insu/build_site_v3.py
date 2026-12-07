@@ -1,0 +1,429 @@
+#!/usr/bin/env python3
+"""렛츠인슈 v3 사이트 데이터 빌더.
+
+공시 카탈로그(data/insu_products/*.json)와 공시문서 색인(data/insu_document_index.json)만
+사용해 16보종 → 상품 목록 → 상품 상세 → 비교 화면용 정적 JSON을 만든다.
+모든 숫자·문구는 위 원천에서 센 값/발췌한 문장이며, 없는 값은 만들지 않는다(RULE #75).
+
+출력
+    data/site/meta.json                홈·공통 메타(보종 요약, 보험사, 수집 현황)
+    data/site/cats.json                16보종 + 보조 카테고리
+    data/site/list/<category>.json     보종별 상품 목록(필터·검색·비교 선택용)
+    data/site/list/all.json            전체 상품 검색 인덱스
+    data/site/product/<key>.json       상품 상세(판매기간별 약관 링크, 스펙 발췌)
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from collections import Counter, defaultdict
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "data"
+OUT = DATA / "site"
+
+DOC_LABEL = {"policy_terms": "약관", "business_method": "사업방법서",
+             "product_summary": "상품요약서", "product_description": "상품설명서"}
+DOC_KEY = {"policy_terms": "t", "business_method": "m", "product_summary": "s",
+           "product_description": "p"}
+
+
+def load(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return default
+
+
+def norm_name(value: str) -> str:
+    """상품 그룹핑용 정규화 — 괄호·기호·공백 제거."""
+    s = re.sub(r"\[[^\]]*\]|\([^)]*\)|【[^】]*】", "", value or "")
+    s = re.sub(r"[^0-9A-Za-z가-힣]", "", s)
+    return s.lower()
+
+
+def norm_full(value: str) -> str:
+    """문서 매칭용 정규화 — 괄호 안 유형(간편/일반심사 등)을 보존."""
+    return re.sub(r"[^0-9A-Za-z가-힣]", "", value or "").lower()
+
+
+# ------------------------------------------------------------------ 분류
+def classify(name: str, group: str = "", kind: str = "", insurer: str = "") -> str | None:
+    n = name or ""
+    if insurer:
+        n = n.replace(insurer, " ")
+    if "특별약관" in n or n.rstrip().endswith("특약"):
+        return None
+    if any(k in n for k in ("여행", "레저", "해외", "골프", "등산", "숙박")):
+        return "travel_leisure"
+    if any(k in n for k in ("펫", "반려", "동물")) and "배상" not in n:
+        return "pet_insurance"
+    if "운전자" in n:
+        return "auto_driver"
+    if "자동차" in n or "이륜" in n or group == "자동차":
+        return "auto"
+    if any(k in n for k in ("치아", "치과")):
+        return "dental"
+    if any(k in n for k in ("치매", "간병", "요양")):
+        return "dementia_care"
+    if any(k in n for k in ("실손", "의료비")):
+        return "indemnity_health"
+    if any(k in n for k in ("종신", "정기보험", "사망보험")):
+        return "life_term"
+    if any(k in n for k in ("연금", "저축", "변액", "적립")) or "연금" in (group or ""):
+        return "annuity_saving"
+    if re.search(r"3대\s*(질병|진단)|삼대\s*(질병|진단)|3대보장", n):
+        return "critical_illness"
+    if "암" in n and any(k in n for k in ("뇌", "심장")):
+        return "critical_illness"
+    if "암" in n:
+        return "cancer"
+    if any(k in n for k in ("뇌", "심장", "뇌심")):
+        return "brain_heart"
+    if any(k in n for k in ("건강", "간편", "3N5", "유병", "실버")):
+        return "comprehensive_health"
+    if any(k in n for k in ("어린이", "자녀", "태아", "아동", "육아")):
+        return "child_fetal"
+    if any(k in n for k in ("누수", "일상생활", "일배책", "배상책임", "시설소유자", "가스사고")):
+        return "civil_liability"
+    if any(k in n for k in ("화재", "재물", "주택", "아파트", "가재도구", "도난", "풍수해", "홍수")):
+        return "fire_property"
+    return None
+
+TAG_RULES = [
+    ("무배당", r"무배당"),
+    ("갱신형", r"갱신형"),
+    ("비갱신", r"비갱신"),
+    ("간편심사", r"간편(?:심사|가입|건강|보험|고지)"),
+    ("3N5", r"3\s*N\s*5|3\.10\.5|3-10-5"),
+    ("유병자", r"유병"),
+    ("해약환급금 미지급", r"해약환급금\s*미지급"),
+    ("해약환급금 일부지급", r"해약환급금\s*일부지급"),
+    ("세만기", r"세만기"),
+    ("종합형", r"종합(?:보험|형)"),
+    ("통합형", r"통합"),
+    ("5종수술", r"5종\s*수술|1-5종"),
+    ("태아", r"태아"),
+    ("어린이·자녀", r"어린이|자녀|아동"),
+    ("계약전환", r"계약전환|전환용|재매입"),
+    ("재가입", r"재가입"),
+    ("다이렉트", r"다이렉트"),
+    ("단체", r"단체"),
+    ("착한실손", r"착한실손"),
+]
+
+
+def tags_for(name: str) -> list[str]:
+    found = []
+    for label, pattern in TAG_RULES:
+        if re.search(pattern, name):
+            found.append(label)
+    return found
+
+
+AGE_RE = re.compile(r"(?:만\s*)?(\d{1,2})\s*세\s*(?:~|～|-|∼|부터|이상)?\s*(?:만\s*)?(\d{2,3})\s*세")
+
+
+def age_range(text: str):
+    """상품요약서의 '가입나이·가입연령·가입자격' 문맥에서만 나이 범위를 읽는다.
+    문서 어디에나 있는 보험료 예시 나이를 가입연령으로 오인하지 않기 위함."""
+    if not text:
+        return None
+    pairs = []
+    for m in re.finditer(r"가입\s*(?:나이|연령|자격)|피보험자\s*가입", text):
+        segment = text[m.start(): m.start() + 650]
+        cut = segment.find("◆", 20)
+        if cut > 0:
+            segment = segment[:cut]
+        for a, b in AGE_RE.findall(segment):
+            try:
+                lo, hi = int(a), int(b)
+            except ValueError:
+                continue
+            if 0 <= lo < hi <= 110:
+                pairs.append((lo, hi))
+    if not pairs:
+        return None
+    return [min(p[0] for p in pairs), max(p[1] for p in pairs)]
+
+def clean_text(text: str, limit: int) -> str:
+    text = (text or "").replace("\x00", " ")
+    text = re.sub(r"[ \t]+", " ", text)
+    text = re.sub(r"\s*\n\s*", " ", text)
+    text = re.sub(r"\s{2,}", " ", text).strip()
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    for mark in (". ", "다. ", "? "):
+        idx = cut.rfind(mark)
+        if idx > limit * 0.55:
+            return cut[: idx + len(mark)].strip()
+    return cut.strip() + "…"
+
+
+def caveat_for(text: str):
+    if not text:
+        return ""
+    text = text.replace("\x00", " ")
+    for sentence in re.split(r"(?<=[.다])\s+|\n+", text):
+        sentence = re.sub(r"\s+", " ", sentence).strip()
+        if ("면책" in sentence or "감액" in sentence) and 30 <= len(sentence) <= 320:
+            if "다." in sentence or "지급" in sentence or "경우" in sentence:
+                return clean_text(sentence, 170)
+    return ""
+
+def main() -> int:
+    cats_raw = load(DATA / "all_insurance_categories_db.json", {}).get("categories") or []
+    index = load(DATA / "insu_products_index.json", {})
+    providers = {p["id"]: p for p in load(DATA / "provider_catalog.json", {}).get("providers", [])}
+    logos = {x["id"]: x for x in load(DATA / "insurer_logos.json", {}).get("insurers", [])}
+    docs = [d for d in load(DATA / "insu_document_index.json", {}).get("documents", [])
+            if not d.get("low_value")]
+    stats = load(DATA / "insu_collection_stats.json", {})
+    assoc = load(DATA / "insu_associations.json", {})
+    live = load(DATA / "insu_live_intel.json", {})
+
+    # ---------------------------------------------------------- 문서 매칭
+    docs_by_product: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    docs_by_loose: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    for d in docs:
+        name = d.get("product_name") or d.get("title") or ""
+        docs_by_product[(d.get("insurer_id"), norm_full(name))].append(d)
+        docs_by_loose[(d.get("insurer_id"), norm_name(name))].append(d)
+    text_cache: dict[str, str] = {}
+
+    def doc_text(doc: dict) -> str:
+        path = DATA / "insu" / "document_text" / Path(doc.get("text_path") or "").name
+        k = str(path)
+        if k not in text_cache:
+            try:
+                text_cache[k] = path.read_text(encoding="utf-8", errors="ignore")
+            except Exception:  # noqa: BLE001
+                text_cache[k] = ""
+        return text_cache[k]
+
+    # ---------------------------------------------------------- 상품 그룹
+    groups: dict[tuple[str, str], dict] = {}
+    for row in index.get("insurers") or []:
+        ins_id, ins_name = row["id"], row["insurer"]
+        payload = load(DATA / "insu_products" / f"{ins_id}.json", {})
+        for p in payload.get("products") or []:
+            versions = p.get("versions") or []
+            if not versions:
+                continue
+            key = (ins_id, norm_name(p.get("name") or ""))
+            g = groups.get(key)
+            if not g:
+                g = groups[key] = {
+                    "i": ins_id, "in": ins_name, "n": p.get("name") or "",
+                    "group": p.get("group") or "", "kind": p.get("kind") or "",
+                    "codes": [], "versions": [], "names": set(),
+                }
+            g["names"].add(p.get("name") or "")
+            code = p.get("code")
+            if code and code not in g["codes"]:
+                g["codes"].append(code)
+            for v in versions:
+                docs_v = []
+                for d in v.get("docs") or []:
+                    url = d.get("url") or ""
+                    if url.startswith("http"):
+                        docs_v.append({"k": d.get("kind") or "doc", "u": url})
+                g["versions"].append({
+                    "s": v.get("sale_start") or "", "e": v.get("sale_end") or "",
+                    "st": v.get("status") or "", "d": docs_v,
+                })
+
+    # ---------------------------------------------------------- 보강/산출
+    today = date.today().isoformat()
+    list_out: dict[str, list] = defaultdict(list)
+    cat_counts: dict[str, dict] = defaultdict(lambda: {"products": 0, "insurers": set(), "versions": 0, "docs": 0})
+    products_out: list[dict] = []
+    detail_dir = OUT / "product"
+    detail_dir.mkdir(parents=True, exist_ok=True)
+
+    for (ins_id, _nk), g in groups.items():
+        # 버전 정리(같은 판매기간은 문서 묶음으로 합침) · 최신순
+        periods: dict[tuple, dict] = {}
+        for v in g["versions"]:
+            sig = (v["s"], v["e"], v["st"])
+            row = periods.setdefault(sig, {"s": v["s"], "e": v["e"], "st": v["st"], "d": []})
+            for d in v["d"]:
+                if d["u"] not in [x["u"] for x in row["d"]]:
+                    row["d"].append(d)
+        versions = sorted(periods.values(), key=lambda v: (v["s"] or "", v["e"] or ""), reverse=True)
+        g["versions"] = versions
+        latest = versions[0] if versions else {}
+        status = latest.get("st") or ("판매중" if latest.get("e") in ("", None) and latest.get("s") else "")
+        if not status:
+            status = "판매중" if (latest.get("e") or "") >= today and latest.get("s") else "판매중지"
+        doc_count = Counter()
+        for v in versions:
+            for d in v["d"]:
+                doc_count[d["k"]] += 1
+        matched_docs = docs_by_product.get((ins_id, norm_full(g["n"]))) or []
+        summaries = [d for d in matched_docs if d.get("doc_kind") == "product_summary"]
+        summaries.sort(key=lambda d: d.get("sale_start") or d.get("indexed_at") or "", reverse=True)
+        age = None
+        age_kind = ""
+        excerpt, caveat = "", ""
+        for s in summaries[:4]:
+            text = doc_text(s)
+            if not age and text:
+                age = age_range(text)
+                if age:
+                    age_kind = "요약서"
+            if not excerpt and text:
+                body = text
+                m = re.search(r"◆\s*상품(?:의)?\s*특이사항|◆\s*주요\s*내용|Q\.\s", body)
+                if m and m.start() < 4000:
+                    body = body[m.start():]
+                excerpt = clean_text(body, 620)
+                caveat = caveat_for(text)
+        if not caveat:
+            for s in matched_docs[:3]:
+                text = doc_text(s)
+                caveat = caveat_for(text)
+                if caveat:
+                    break
+        categories = [classify(g["n"], g["group"], g["kind"], g["in"])]
+        category = categories[0]
+        tags = tags_for(g["n"])
+        entry = {
+            "k": "", "i": ins_id, "in": g["in"], "n": g["n"], "c": category or "other",
+            "st": status, "d": latest.get("s") or "", "v": len(versions),
+            "vc": len(g["codes"]), "tags": tags[:6], "age": age or 0,
+            "dc": {"t": doc_count["policy_terms"], "m": doc_count["business_method"], "s": doc_count["product_summary"]},
+            "tx": len(matched_docs),
+        }
+        key_src = f"{ins_id}|{g['n']}"
+        entry["k"] = hashlib.md5(key_src.encode("utf-8")).hexdigest()[:14]
+        products_out.append(entry)
+        list_out[category or "other"].append(entry)
+        if category:
+            cc = cat_counts[category]
+            cc["products"] += 1
+            cc["insurers"].add(ins_id)
+            cc["versions"] += len(versions)
+            cc["docs"] += sum(doc_count.values())
+        # 상세 파일
+        detail = {
+            "k": entry["k"], "i": ins_id, "in": g["in"], "n": g["n"],
+            "c": category or "other", "group": g["group"], "kind": g["kind"],
+            "variants": sorted(n for n in g["names"] if n and n != g["n"])[:8],
+            "codes": g["codes"], "status": status, "tags": tags,
+            "age": age, "age_kind": age_kind, "excerpt": excerpt, "caveat": caveat,
+            "versions": [
+                {"s": v["s"], "e": v["e"], "st": v["st"],
+                 "docs": {
+                     k: [x["u"] for x in v["d"] if DOC_KEY.get(x["k"]) == k]
+                     for k in ("t", "m", "s", "p")
+                     if any(DOC_KEY.get(x["k"]) == k for x in v["d"])
+                 }}
+                for v in versions
+            ],
+            "summary_docs": [
+                {"title": d.get("title"), "kind": DOC_LABEL.get(d.get("doc_kind"), "문서"),
+                 "date": d.get("sale_start") or "", "url": d.get("source_url"),
+                 "text": d.get("archive_raw_url") or d.get("text_url")}
+                for d in matched_docs[:8]
+            ],
+        }
+        (detail_dir / f"{entry['k']}.json").write_text(
+            json.dumps(detail, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    # ---------------------------------------------------------- 목록 정렬
+    status_rank = {"판매중": 0, "판매중지": 1, "": 2}
+
+    def sort_key(p):
+        return (status_rank.get(p["st"], 2), "" if p["d"] else "0000", p["n"])
+
+    for cid, rows in list_out.items():
+        rows.sort(key=lambda p: (status_rank.get(p["st"], 2), -(len(p["d"]) and int(p["d"].replace("-", "") or 0)), p["in"], p["n"]))
+
+    # ---------------------------------------------------------- 카테고리 메타
+    cats_meta = []
+    for c in cats_raw:
+        cc = cat_counts[c["id"]]
+        insurers = Counter(p["in"] for p in list_out.get(c["id"], []))
+        cats_meta.append({
+            "id": c["id"], "name": c["name"], "short": c.get("short") or c["name"],
+            "description": c.get("description") or "",
+            "products": cc["products"], "versions": cc["versions"], "docs": cc["docs"],
+            "insurer_count": len(cc["insurers"]),
+            "insurers": [{"name": k, "products": v} for k, v in insurers.most_common()],
+            "subcategories": [
+                {"name": s.get("name"), "clause": s.get("key_clause") or "",
+                 "topics": [d.get("topic") for d in (s.get("major_disputes") or [])[:2]]}
+                for s in (c.get("subcategories") or [])
+            ],
+        })
+
+    other = list_out.get("other", [])
+    meta = {
+        "schema": "letsinsu.site.v3",
+        "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "counts": {
+            "categories": len(cats_meta),
+            "products": len(products_out),
+            "categorized": len(products_out) - len(other),
+            "versions": sum(p["v"] for p in products_out),
+            "documents": stats.get("documents", {}).get("documents", 0),
+            "indexed_docs": len(docs),
+            "insurers": len({p["i"] for p in products_out}),
+            "providers": len(providers),
+            "association_items": (assoc.get("counts") or {}).get("items", 0),
+        },
+        "categories": cats_meta,
+        "other_count": len(other),
+        "insurers": [],
+        "latest_news": sorted(
+            assoc.get("items") or [],
+            key=lambda x: (x.get("published_at") or ""), reverse=True)[:12],
+        "sources": index.get("sources") or [],
+    }
+    featured = []
+    seen_ins = set()
+    for p in sorted(products_out, key=lambda x: (x["st"] != "판매중", x["d"] or ""), reverse=False):
+        pass
+    for p in sorted([x for x in products_out if x["st"] == "판매중" and x["c"] != "other" and (x["d"] or "") <= date.today().isoformat()],
+                    key=lambda x: (x["d"] or "", x["v"]), reverse=True):
+        if p["i"] in seen_ins:
+            continue
+        seen_ins.add(p["i"])
+        featured.append(p)
+        if len(featured) >= 8:
+            break
+    meta["featured"] = featured
+
+    ins_counter = Counter((p["i"], p["in"]) for p in products_out)
+    meta["insurers"] = [
+        {"id": i, "name": n, "products": c,
+         "logo": (logos.get(i) or {}).get("file") or "",
+         "homepage": (providers.get(i) or {}).get("official_url") or ""}
+        for (i, n), c in ins_counter.most_common()
+    ]
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "list").mkdir(parents=True, exist_ok=True)
+    (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (OUT / "cats.json").write_text(json.dumps(cats_meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    for cid, rows in list_out.items():
+        (OUT / "list" / f"{cid}.json").write_text(
+            json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    all_rows = sorted(products_out, key=lambda p: (status_rank.get(p["st"], 2), p["in"], p["n"]))
+    (OUT / "list" / "all.json").write_text(
+        json.dumps(all_rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    print(f"상품 {len(products_out)} · 분류 {len(products_out) - len(other)} · 기타 {len(other)}")
+    for c in cats_meta:
+        print(f"  {c['name']:<28} 상품 {c['products']:>5} · 보험사 {c['insurer_count']:>2} · 판매기간 {c['versions']:>6}")
+    print("출력:", OUT)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
