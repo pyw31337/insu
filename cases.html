@@ -84,11 +84,13 @@
       if (params.get("c")) state.cat = params.get("c");
       if (params.get("src")) state.src = params.get("src");
       if (params.get("q")) { state.q = params.get("q"); $("#q").value = state.q; }
+      if (params.get("ins")) state.ins = params.get("ins");
       if (location.hash) state.open.add(location.hash.slice(1));
       applyCounts();
       renderSummary();
       paint();
       paintInsurer();
+      if (state.ins) $("#insSec")?.scrollIntoView({ block: "start" });
     } catch (e) {
       app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:70px"><b>사례 데이터를 불러오지 못했습니다</b><span>잠시 후 새로고침해 주세요.</span></div></div>';
     }

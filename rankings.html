@@ -123,24 +123,40 @@
       $("#salesStatus").innerHTML = statusRows();
       return;
     }
-    const life = s.life;
+    const life = s.life, non = s.nonlife;
     const tabs = [
       { id: "contracts_personal", label: "신계약 건수" },
       { id: "premium_total", label: "초회보험료" },
       { id: "class", label: "보험종류별" },
     ];
+    if (non) tabs.push({ id: "nl_total", label: "손보 보험료" }, { id: "nl_class", label: "손보 종목별" });
     const active = tabs.find((t) => t.id === state.stab) || tabs[0];
+    const isNL = active.id.startsWith("nl_");
+    const src = isNL ? non.source : life.source;
+    const period = isNL ? non.period.label : life.period.label;
     let body = "";
-    if (active.id === "class") {
-      const cls = life.class_totals || [];
+    if (active.id === "class" || active.id === "nl_class") {
+      const cls = active.id === "class" ? (life.class_totals || []) : (non.industry_classes || []);
       const mx = Math.max(...cls.map((c) => c.value), 1);
-      const tops = life.per_company_top || [];
+      const unit = active.id === "class" ? "건" : "억원";
+      const tops = active.id === "class"
+        ? (life.per_company_top || []).map((t) => ({ insurer: t.insurer, cls: t.class, value: t.value, share: t.share }))
+        : (non.companies || []).map((c) => ({ insurer: c.name, cls: c.top_class, value: c.top_class_value, share: c.class_share }));
       body = `
-        <div class="rk-row rk-row--sales rk-row--head"><span></span><span>보험종류</span><span>신계약 건수</span><span>비중</span></div>
-        ${cls.map((c) => `<div class="rk-row rk-row--sales"><span></span><span class="rk-name">${esc(c.name)}</span><span class="rk-val"><b>${fmtNum(c.value)}<small>건</small></b>${bar(c.value, mx)}</span><span>${c.share}%</span></div>`).join("")}
-        <div class="rank-subhead"><b>보험사별 최다판매 보험종류</b><span>신계약 건수 기준 · ${esc(life.period.label)}</span></div>
-        <div class="rk-row rk-row--sales5 rk-row--head"><span>순위</span><span>보험사</span><span>최다 보험종류</span><span>건수</span><span>해당 비중</span></div>
-        ${tops.map((t, i) => `<div class="rk-row rk-row--sales5"><span class="rk-no">${i + 1}</span><span class="rk-name">${esc(t.insurer)}</span><span>${esc(t.class)}</span><span class="rk-val"><b>${fmtNum(t.value)}<small>건</small></b></span><span>${t.share}%</span></div>`).join("")}`;
+        <div class="rk-row rk-row--sales rk-row--head"><span></span><span>${active.id === "class" ? "보험종류" : "손해보험 종목"}</span><span>${active.id === "class" ? "신계약 건수" : "보험료"}</span><span>비중</span></div>
+        ${cls.map((c) => `<div class="rk-row rk-row--sales"><span></span><span class="rk-name">${esc(c.name)}</span><span class="rk-val"><b>${fmtNum(c.value)}<small>${unit}</small></b>${bar(c.value, mx)}</span><span>${c.share}%</span></div>`).join("")}
+        <div class="rank-subhead"><b>보험사별 최다 ${active.id === "class" ? "판매 보험종류" : "종목"}</b><span>${esc(period)}</span></div>
+        <div class="rk-row rk-row--sales5 rk-row--head"><span>순위</span><span>보험사</span><span>최다 ${active.id === "class" ? "보험종류" : "종목"}</span><span>값</span><span>해당 비중</span></div>
+        ${tops.map((t, i) => `<div class="rk-row rk-row--sales5"><span class="rk-no">${i + 1}</span><span class="rk-name">${esc(t.insurer)}</span><span>${esc(t.cls)}</span><span class="rk-val"><b>${fmtNum(t.value)}<small>${unit}</small></b></span><span>${t.share == null ? "—" : t.share + "%"}</span></div>`).join("")}`;
+    } else if (active.id === "nl_total") {
+      const rk = non.rankings.total;
+      const rows = rk.rows || [];
+      const mx = Math.max(...rows.map((r) => r.value), 1);
+      body = `
+        <div class="rk-row rk-row--sales rk-row--head"><span>순위</span><span>보험사</span><span>보험료(억원)</span><span>비중</span></div>
+        ${rows.map((r, i) => `<div class="rk-row rk-row--sales"><span class="rk-no">${i + 1}</span><span class="rk-name">${esc(r.insurer)}</span><span class="rk-val"><b>${fmtNum(r.value)}<small>억</small></b>${bar(r.value, mx)}</span><span>${r.share}%</span></div>`).join("")}
+        <div class="rk-row rk-row--sales rk-row--total"><span></span><span class="rk-name">${rk.sample}개사 합계</span><span class="rk-val"><b>${fmtNum(rk.sum)}<small>억</small></b></span><span>100%</span></div>
+        <p class="rank-foot" style="margin-top:14px">일반손해보험(자동차·화재·책임 등)과 장기손해보험(질병·상해·종합)을 합한 보험료입니다. 회사별 일반/장기 분해는 데이터에 함께 담았습니다.</p>`;
     } else {
       const rk = life.rankings[active.id];
       const rows = (rk && rk.rows) || [];
@@ -154,15 +170,15 @@
     box.innerHTML = `
       <div class="rank-head">
         <h2>많이 가입한 상품 — 판매실적 순위</h2>
-        <p>${esc(life.source.name)} <b>${esc(life.period.label)}</b>. ${esc(active.id === "premium_total" ? "계약 첫 해에 들어온 보험료(초회보험료)를 원천 백만원에서 억원으로 환산" : "원천 표의 신계약 건수")}입니다. 보험사 ${life.companies.length}곳.</p>
+        <p>${esc(src.name)} <b>${esc(period)}</b>. ${esc(isNL ? "종목별 보험료(원수보험료)를 억원으로 환산" : active.id === "premium_total" ? "계약 첫 해에 들어온 보험료(초회보험료)를 원천 백만원에서 억원으로 환산" : "원천 표의 신계약 건수")}입니다. ${isNL ? `보험사 ${(non.companies || []).length}곳` : `보험사 ${life.companies.length}곳`}.</p>
       </div>
       <div class="seg rank-tabs" role="group">
         ${tabs.map((t) => `<button type="button" data-stab="${t.id}" class="${t.id === active.id ? "is-on" : ""}">${t.label}</button>`).join("")}
       </div>
       <div class="rank-table">${body}</div>
       <div class="rank-note">
-        <a class="doc-btn" href="${esc(life.source.url)}" target="_blank" rel="noopener">협회 통계 원문 ↗</a>
-        <span>${esc(life.source.note || "")} 보험종류 단위 집계이며, 개별 상품의 계약건수는 공개되지 않습니다.</span>
+        <a class="doc-btn" href="${esc(src.url)}" target="_blank" rel="noopener">협회 통계 원문 ↗</a>
+        <span>${esc(src.note || "")} 보험종류·종목 단위 집계이며, 개별 상품의 계약건수는 공개되지 않습니다.</span>
       </div>`;
     $$("[data-stab]").forEach((b) => b.addEventListener("click", () => {
       state.stab = b.dataset.stab;

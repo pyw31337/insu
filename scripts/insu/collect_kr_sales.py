@@ -43,8 +43,58 @@ def strip_tags(s: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s)).strip()
 
 
+def parse_grid(html: str) -> dict | None:
+    """data-r/data-c 좌표가 있는 표를 열 이름·행 값으로 복원한다(손보협회 통계 표 형식)."""
+    cells = []
+    for m in re.finditer(r"<(t[hd])\b([^>]*)>(.*?)</\1>", html, re.S):
+        attrs, body = m.group(2), m.group(3)
+        r = re.search(r'data-r="(\d+)"', attrs)
+        c = re.search(r'data-c="(\d+)"', attrs)
+        if not (r and c):
+            continue
+        rs = re.search(r'rowspan="(\d+)"', attrs)
+        cs = re.search(r'colspan="(\d+)"', attrs)
+        val = re.search(r'data-value="([^"]*)"', attrs)
+        cells.append({"r": int(r.group(1)), "c": int(c.group(1)),
+                      "rs": int(rs.group(1)) if rs else 1, "cs": int(cs.group(1)) if cs else 1,
+                      "text": strip_tags(body)[:40], "value": val.group(1) if val else None})
+    if not cells:
+        return None
+    grid: dict[tuple[int, int], str] = {}
+    for x in cells:
+        for dr in range(x["rs"]):
+            for dc in range(x["cs"]):
+                grid.setdefault((x["r"] + dr, x["c"] + dc), x["text"])
+    body_rows = sorted({x["r"] for x in cells if x["value"] is not None})
+    if not body_rows:
+        return None
+    first = min(body_rows)
+    head_rows = sorted({x["r"] for x in cells if x["value"] is None and x["c"] > 0 and x["r"] < first})
+    max_c = max(c for _, c in grid)
+    columns = []
+    for c in range(1, max_c + 1):
+        parts, last = [], ""
+        for r in head_rows:
+            t = grid.get((r, c), "")
+            if t and t != last:
+                parts.append(t)
+                last = t
+        columns.append({"c": c, "name": " · ".join(parts)})
+    rows = []
+    for r in body_rows:
+        label = grid.get((r, 0), "")
+        vals = {}
+        for x in cells:
+            if x["r"] == r and x["c"] > 0 and x["value"] is not None:
+                vals[str(x["c"])] = x["value"]
+        if label:
+            rows.append({"label": label, "values": vals})
+    return {"columns": columns, "rows": rows}
+
+
 def parse_tables(html: str) -> list[dict]:
     """<table> 기반 표를 캡션·헤더·행으로 복원한다(TUI grid 는 row 텍스트로 대체)."""
+    grid = parse_grid(html)
     out = []
     for tb in re.findall(r"<table\b.*?</table>", html, re.S | re.I):
         cap = re.search(r"<caption[^>]*>(.*?)</caption>", tb, re.S | re.I)
@@ -56,6 +106,12 @@ def parse_tables(html: str) -> list[dict]:
                 rows.append([strip_tags(c)[:40] for c in cells])
         out.append({"caption": strip_tags(cap.group(1))[:80] if cap else "",
                     "head": head, "rows": rows[:60], "row_count": len(rows)})
+    if grid and out:
+        out[0]["grid"] = grid
+    if not out and grid:
+        out.append({"caption": "(grid)", "head": [c["name"] for c in grid["columns"]],
+                    "rows": [[r["label"]] + [r["values"].get(str(c["c"]), "") for c in grid["columns"]]
+                             for r in grid["rows"]], "row_count": len(grid["rows"]), "grid": grid})
     if not out:
         # TUI grid / div 표: 셀 텍스트를 행 단위로 모은다
         cells = re.findall(r'<div[^>]*class="[^"]*tui-grid-cell-content[^"]*"[^>]*>(.*?)</div>', html, re.S)

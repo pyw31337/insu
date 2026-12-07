@@ -187,6 +187,22 @@
         el.hidden = false;
       }
     } catch (e) { /* 사례 링크는 없어도 상세는 표시 */ }
+    loadInsurerCases();
+  }
+
+  async function loadInsurerCases() {
+    const d = state.detail;
+    if (!d) return;
+    try {
+      const data = await fetchJSON("data/vendor/insurer_cases.json?v=20261208");
+      const mine = (data.cases || []).filter((c) => (c.insurer || []).includes(d.in));
+      const el = $("#insCaseLink");
+      if (el && mine.length) {
+        $("#insCaseTitle").textContent = `${d.in} 사례 ${mine.length}건`;
+        el.setAttribute("href", `cases.html?ins=${encodeURIComponent(d.in)}`);
+        el.hidden = false;
+      }
+    } catch (e) { /* 없으면 표시하지 않음 */ }
   }
 
   function render() {
@@ -318,6 +334,11 @@
               <div class="pd-card__title">지급분쟁 사례</div>
               <b>${esc(state.caseCat || "")} 사례 확인</b>
               <span>금감원 결정·법원 판결에서 이 보종의 지급 거절·인정 지점을 봅니다.</span>
+            </a>
+            <a class="pd-card pd-case-link" id="insCaseLink" href="cases.html" hidden>
+              <div class="pd-card__title">${esc(d.in)} 지급 사례</div>
+              <b id="insCaseTitle">보험사별 사례 보기</b>
+              <span>법원 판결·보도에서 이 보험사 이름이 확인된 사건만 모았습니다.</span>
             </a>
             <div class="pd-card">
               <div class="pd-card__title">공시 원문 바로가기</div>

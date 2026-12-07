@@ -1,11 +1,11 @@
 {
  "schema": "letsinsu.products_index.v1",
- "updated_at": "2026-12-07T05:57:59+09:00",
+ "updated_at": "2026-12-08T00:34:53+09:00",
  "counts": {
   "insurers": 25,
-  "products": 5701,
-  "versions": 20788,
-  "documents": 56079
+  "products": 5696,
+  "versions": 20781,
+  "documents": 56072
  },
  "insurers": [
   {
@@ -82,8 +82,8 @@
    "id": "insurer-013",
    "insurer": "삼성생명",
    "products": 99,
-   "versions": 111,
-   "documents": 111,
+   "versions": 110,
+   "documents": 110,
    "sale_status": {
     "판매중": 111,
     "판매중지": 0
@@ -95,9 +95,9 @@
   {
    "id": "insurer-014",
    "insurer": "한화생명",
-   "products": 61,
-   "versions": 61,
-   "documents": 61,
+   "products": 70,
+   "versions": 71,
+   "documents": 71,
    "sale_status": {
     "판매중": 61,
     "판매중지": 0
@@ -109,9 +109,9 @@
   {
    "id": "insurer-015",
    "insurer": "교보생명",
-   "products": 104,
-   "versions": 108,
-   "documents": 108,
+   "products": 106,
+   "versions": 110,
+   "documents": 110,
    "sale_status": {
     "판매중": 108,
     "판매중지": 0
@@ -123,9 +123,9 @@
   {
    "id": "insurer-016",
    "insurer": "농협생명",
-   "products": 58,
-   "versions": 67,
-   "documents": 67,
+   "products": 50,
+   "versions": 56,
+   "documents": 56,
    "sale_status": {
     "판매중": 67,
     "판매중지": 0
@@ -151,9 +151,9 @@
   {
    "id": "insurer-018",
    "insurer": "KDB생명",
-   "products": 39,
-   "versions": 40,
-   "documents": 40,
+   "products": 37,
+   "versions": 38,
+   "documents": 38,
    "sale_status": {
     "판매중": 40,
     "판매중지": 0
@@ -165,9 +165,9 @@
   {
    "id": "insurer-019",
    "insurer": "DB생명",
-   "products": 103,
-   "versions": 109,
-   "documents": 109,
+   "products": 105,
+   "versions": 110,
+   "documents": 110,
    "sale_status": {
     "판매중": 109,
     "판매중지": 0
@@ -180,8 +180,8 @@
    "id": "insurer-020",
    "insurer": "흥국생명",
    "products": 85,
-   "versions": 97,
-   "documents": 97,
+   "versions": 98,
+   "documents": 98,
    "sale_status": {
     "판매중": 97,
     "판매중지": 0
@@ -208,8 +208,8 @@
    "id": "insurer-022",
    "insurer": "미래에셋생명",
    "products": 34,
-   "versions": 40,
-   "documents": 40,
+   "versions": 41,
+   "documents": 41,
    "sale_status": {
     "판매중": 40,
     "판매중지": 0
@@ -221,9 +221,9 @@
   {
    "id": "insurer-023",
    "insurer": "라이나생명",
-   "products": 100,
-   "versions": 137,
-   "documents": 137,
+   "products": 94,
+   "versions": 127,
+   "documents": 127,
    "sale_status": {
     "판매중": 137,
     "판매중지": 0
@@ -235,9 +235,9 @@
   {
    "id": "insurer-024",
    "insurer": "푸본현대생명",
-   "products": 67,
-   "versions": 75,
-   "documents": 75,
+   "products": 66,
+   "versions": 78,
+   "documents": 78,
    "sale_status": {
     "판매중": 75,
     "판매중지": 0
@@ -249,9 +249,9 @@
   {
    "id": "insurer-025",
    "insurer": "신한라이프",
-   "products": 79,
-   "versions": 88,
-   "documents": 88,
+   "products": 78,
+   "versions": 86,
+   "documents": 86,
    "sale_status": {
     "판매중": 88,
     "판매중지": 0
@@ -263,9 +263,9 @@
   {
    "id": "insurer-026",
    "insurer": "ABL생명",
-   "products": 67,
-   "versions": 72,
-   "documents": 72,
+   "products": 68,
+   "versions": 74,
+   "documents": 74,
    "sale_status": {
     "판매중": 72,
     "판매중지": 0
@@ -278,8 +278,8 @@
    "id": "insurer-027",
    "insurer": "iM라이프생명",
    "products": 20,
-   "versions": 21,
-   "documents": 21,
+   "versions": 20,
+   "documents": 20,
    "sale_status": {
     "판매중": 21,
     "판매중지": 0
@@ -320,8 +320,8 @@
    "id": "insurer-030",
    "insurer": "처브라이프",
    "products": 22,
-   "versions": 25,
-   "documents": 25,
+   "versions": 26,
+   "documents": 26,
    "sale_status": {
     "판매중": 25,
     "판매중지": 0
@@ -334,8 +334,8 @@
    "id": "insurer-031",
    "insurer": "하나생명",
    "products": 33,
-   "versions": 37,
-   "documents": 37,
+   "versions": 36,
+   "documents": 36,
    "sale_status": {
     "판매중": 37,
     "판매중지": 0
@@ -347,7 +347,7 @@
   {
    "id": "insurer-032",
    "insurer": "카디프생명",
-   "products": 11,
+   "products": 10,
    "versions": 12,
    "documents": 12,
    "sale_status": {
