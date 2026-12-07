@@ -84,8 +84,9 @@
       if (params.get("src")) state.src = params.get("src");
       if (params.get("q")) { state.q = params.get("q"); $("#q").value = state.q; }
       if (location.hash) state.open.add(location.hash.slice(1));
-      paint();
       applyCounts();
+      renderSummary();
+      paint();
     } catch (e) {
       app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:70px"><b>사례 데이터를 불러오지 못했습니다</b><span>잠시 후 새로고침해 주세요.</span></div></div>';
     }
@@ -129,6 +130,7 @@
       </div>
 
       <section class="container case-wrap">
+        <div class="case-sum" id="caseSum"></div>
         <div class="list-meta"><span id="resultMeta">—</span><span>행을 누르면 원문 발췌가 열립니다</span></div>
         <div class="case-list" id="list"></div>
         <div class="load-more" id="moreWrap" hidden><button class="btn-v3 btn-v3--ghost" id="moreBtn" type="button">더 보기</button></div>
@@ -174,6 +176,41 @@
       if (q && !(`${c.title} ${(c.tags || []).join(" ")} ${c.summary} ${c.issue} ${c.court || ""} ${c.case_no || ""}`.toLowerCase().includes(q))) return false;
       return true;
     });
+  }
+
+  function renderSummary() {
+    const rows = state.data.cases;
+    const order = ["실손", "암·진단비", "간병·치매", "자동차", "화재·배상책임", "종신·연금", "상해·질병", "기타"];
+    const by = {};
+    rows.forEach((c) => {
+      const k = c.category || "기타";
+      const r = by[k] || (by[k] = { n: 0, pay: 0, deny: 0, tags: {} });
+      r.n++;
+      if (c.outcome === "지급") r.pay++;
+      if (c.outcome === "부지급") r.deny++;
+      (c.tags || []).forEach((t) => { r.tags[t] = (r.tags[t] || 0) + 1; });
+    });
+    const list = order.filter((k) => by[k]).map((k) => {
+      const r = by[k];
+      const top = Object.entries(r.tags).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([t]) => t);
+      return `<button class="sum-row" type="button" data-cat="${k}">
+        <span class="sum-cat">${esc(k)}</span>
+        <span class="sum-n">${fmtNum(r.n)}</span>
+        <span class="sum-split"><i class="s-pay" style="width:${(r.pay / r.n) * 100}%"></i><i class="s-deny" style="width:${(r.deny / r.n) * 100}%"></i></span>
+        <span class="sum-tags">${top.map((t) => `<em>${esc(t)}</em>`).join("") || '<em class="dim">쟁점 표기 없음</em>'}</span>
+        <span class="sum-go">→</span>
+      </button>`;
+    }).join("");
+    $("#caseSum").innerHTML = `
+      <div class="sum-head"><b>유형별 지급 결과</b><span>막대의 진한 부분이 지급 인정, 회색이 부지급입니다. 오른쪽은 그 유형에서 자주 등장한 쟁점.</span></div>
+      <div class="sum-list">${list}</div>`;
+    $$("[data-cat]").forEach((b) => b.addEventListener("click", (e) => {
+      if (e.target.closest("[data-cat]") !== b) return;
+      state.cat = b.dataset.cat; state.limit = 40;
+      $$("[data-cat]").forEach((x) => x.classList.toggle("is-on", x.dataset.cat === state.cat));
+      paint();
+      $("#list").scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
   }
 
   function paint() {
