@@ -83,6 +83,7 @@
     ["products", "products.html", "상품 탐색"],
     ["compare", "compare.html", "스펙 비교"],
     ["cases", "cases.html", "지급분쟁 사례"],
+    ["rankings", "rankings.html", "순위·통계"],
     ["news", "news.html", "협회·소식"],
     ["terms", "terms.html", "가입일별 약관"],
     ["claim", "claim.html", "청구 판정"],
@@ -138,6 +139,7 @@
       <a href="products.html">상품 탐색</a>
       <a href="compare.html">스펙 비교</a>
       <a href="cases.html">지급분쟁 사례</a>
+      <a href="rankings.html">순위·통계</a>
       <a href="terms.html">가입일별 약관</a>
       <a href="news.html">협회·소식</a>
       <a href="claim.html">청구 판정</a>
