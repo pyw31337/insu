@@ -957,9 +957,13 @@ body.no-scroll { overflow: hidden; }
 .hero-search { width: 100%; max-width: 640px; box-sizing: border-box; min-width: 0; }
 .hero-v3__grid > * { min-width: 0; }
 @media (max-width: 560px) {
-  .seg { flex-wrap: wrap; height: auto; }
+  .seg { flex-wrap: wrap; height: auto; max-width: 100%; }
   .seg button { flex: 1 1 auto; height: 36px; }
   .rank-tabs { width: 100%; }
+  .seg.rank-tabs { display: flex; width: 100%; }
+  .rank-tabs button { flex: 0 1 auto; }
+  .page-head__top { flex-direction: column; align-items: stretch; gap: 18px; }
+  .page-head__top > * { min-width: 0; }
   .hero-search input { font-size: 14.5px; }
   .hero-search button { padding: 0 14px; }
 }
