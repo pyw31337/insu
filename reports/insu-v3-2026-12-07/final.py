@@ -1,16 +1,17 @@
-import asyncio, functools, os, threading, json
-from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+import asyncio, functools, os, threading, json, glob
+from http.server import HTTPServer, SimpleHTTPRequestHandler
 from playwright.async_api import async_playwright
 root=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(root)
-h=functools.partial(SimpleHTTPRequestHandler,directory=os.getcwd())
-srv=ThreadingHTTPServer(("127.0.0.1",8791),h); threading.Thread(target=srv.serve_forever,daemon=True).start()
-BASE="http://127.0.0.1:8791"; OUT="reports/insu-v3-2026-12-07"
+BASE=os.environ.get("AUDIT_BASE","http://127.0.0.1:8798"); OUT="reports/insu-v3-2026-12-07"
+if not os.environ.get("AUDIT_NO_SERVE"):
+    h=functools.partial(SimpleHTTPRequestHandler,directory=os.getcwd())
+    srv=HTTPServer(("127.0.0.1",8798),h); threading.Thread(target=srv.serve_forever,daemon=True).start()
 PAGES=[("home","index.html"),("category","products.html?c=cancer"),("product","product.html?k=f982d7167797f7"),("compare","compare.html?c=cancer"),("news","news.html")]
 async def main():
     result=[]
     async with async_playwright() as p:
-        b=await p.chromium.launch()
+        b=await p.chromium.launch(executable_path=glob.glob("/workspace/.cache/ms-playwright/chromium_headless_shell-1217/**/chrome-headless-shell", recursive=True)[0])
         for w,hgt in [(1440,900),(768,1024),(390,844),(320,700)]:
             ctx=await b.new_context(viewport={"width":w,"height":hgt})
             pg=await ctx.new_page(); errs=[]; fails=[]
