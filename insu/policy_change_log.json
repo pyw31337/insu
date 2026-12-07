@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T07:29:52.555067+00:00",
+  "updated_at": "2026-12-07T00:18:40.298137+00:00",
   "latest": {
     "insurer-001": "9609b9d9dfcf276c97f6585fc41734c96a08d39e83b6d06bd18497456d6de624",
     "insurer-002": "82d3f6d046558e12f6ee76ca2a85aee1ab5a8dae9266084a3345bf06488ee0f1",
@@ -28,22 +28,5 @@
     "insurer-030": "92bf84509c38cf671b4d13afea22d465c39cbbf2a19dcfda4ecc4ac23f17edd2",
     "insurer-032": "e983e16fff96c92e6c613b7cff6650da033da531f455df137ed32ee33bb50382"
   },
-  "changes": [
-    {
-      "id": "insurer-007",
-      "kind": "CHANGED",
-      "old_sha256": "b203ce11bfdd91151a472d41d337ed7c4c6523d85cde8adc0ad41bf1323a7378",
-      "new_sha256": "c661f6a1ba50db88ad59c2bbd3c2326c8bff98a9f7e027ad0110e8b80a8e78bb",
-      "detected_at": "2026-12-04T07:29:52.555048+00:00",
-      "source_url": "https://www.lotteins.co.kr/web/C/D/H/cdh190.jsp"
-    },
-    {
-      "id": "insurer-022",
-      "kind": "CHANGED",
-      "old_sha256": "55ecd0d6e0dcba4f90c00140f7b3096c663a12f23bdfdd071a021e76dbf53679",
-      "new_sha256": "e0514feb6bf28f8faa2d986fa6f95777b08ce59623dff4cb7dece888af96c224",
-      "detected_at": "2026-12-04T07:29:52.555061+00:00",
-      "source_url": "https://life.miraeasset.com/micro/disclosure/product/PC-HO-080301-000000.do"
-    }
-  ]
+  "changes": []
 }

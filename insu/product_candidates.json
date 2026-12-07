@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T07:29:52.409940+00:00",
+  "updated_at": "2026-12-07T00:18:40.170371+00:00",
   "providers": [
     {
       "provider_id": "insurer-001",
@@ -13,7 +13,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-04T07:29:32.345972+00:00"
+      "discovered_at": "2026-12-07T00:18:26.175217+00:00"
     },
     {
       "provider_id": "insurer-002",
@@ -312,7 +312,7 @@
           "verified": false
         }
       ],
-      "discovered_at": "2026-12-04T07:29:32.046467+00:00"
+      "discovered_at": "2026-12-07T00:18:26.034000+00:00"
     },
     {
       "provider_id": "insurer-004",
@@ -326,7 +326,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-04T07:29:31.565085+00:00"
+      "discovered_at": "2026-12-07T00:18:25.107508+00:00"
     },
     {
       "provider_id": "insurer-005",
@@ -340,7 +340,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-04T07:29:31.228950+00:00"
+      "discovered_at": "2026-12-07T00:18:24.812107+00:00"
     },
     {
       "provider_id": "insurer-006",
@@ -354,7 +354,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-04T07:29:31.686522+00:00"
+      "discovered_at": "2026-12-07T00:18:25.443170+00:00"
     },
     {
       "provider_id": "insurer-007",
@@ -368,7 +368,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-04T07:29:31.846101+00:00"
+      "discovered_at": "2026-12-07T00:18:25.892977+00:00"
     },
     {
       "provider_id": "insurer-008",
@@ -427,375 +427,13 @@
           "verified": false
         }
       ],
-      "discovered_at": "2026-12-04T07:29:33.075535+00:00"
+      "discovered_at": "2026-12-07T00:18:27.367493+00:00"
     },
     {
       "provider_id": "insurer-010",
       "insurer": "NH손해보험",
       "source_url": "https://www.nhfire.co.kr/announce/productAnnounce/retrieveInsuranceProductsAnnounce.nhfire",
-      "candidate_links": [
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/retrieveInsuranceProductsAnnounce.nhfire",
-          "label": "공시정보",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/mypageOn.nhfire",
-          "label": "내 계약관리",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/cyber/contract/retrieveInterestLinkageList.nhfire",
-          "label": "금리연동형저축성보험공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/loan/retrieveLoanBaseRateAnnounce.nhfire",
-          "label": "대출기준금리 공시",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "공시정보",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/mypageOn.nhfire",
-          "label": "내 계약관리",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/cyber/contract/retrieveInterestLinkageList.nhfire",
-          "label": "금리연동형저축성보험공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/loan/retrieveLoanBaseRateAnnounce.nhfire",
-          "label": "대출기준금리 공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/managementAnnounce/retrievePeriodicManagementAnnounce.nhfire",
-          "label": "경영공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/managementAnnounce/retrievePeriodicManagementAnnounce.nhfire",
-          "label": "정기경영공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/managementAnnounce/retrieveAnytimeManagementAnnounce.nhfire",
-          "label": "수시경영공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/managementAnnounce/retrieveControlStructureAnnounce.nhfire",
-          "label": "지배구조공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/financialAnnounce/retrieveFinancialAnnounce.nhfire",
-          "label": "재무공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/announceServiceGuide.nhfire",
-          "label": "상품공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/announceServiceGuide.nhfire",
-          "label": "상품공시이용안내",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/retrieveInsuranceProductsAnnounce.nhfire",
-          "label": "보험상품공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/applicableInterestRateAnnounce.nhfire",
-          "label": "적용이율공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/retrieveBancassuranceCommissionAnnounce.nhfire",
-          "label": "모집수수료율공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/retrieveAnnounceList.nhfire",
-          "label": "가격공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/fpsProtection/fpsprotectionComplAnnounce.nhfire",
-          "label": "소비자보호 공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/fpsProtection/fpsprotectionComplAnnounce.nhfire",
-          "label": "민원건수 공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/retrieveInsuranceProductsAnnounce.nhfire#allMenuDepth6",
-          "label": "공시실",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/cyber/contract/retrieveInterestLinkageList.nhfire",
-          "label": "금리연동형저축성보험공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/loan/retrieveLoanBaseRateAnnounce.nhfire",
-          "label": "대출기준금리 공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/managementAnnounce/retrievePeriodicManagementAnnounce.nhfire",
-          "label": "경영공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/managementAnnounce/retrievePeriodicManagementAnnounce.nhfire",
-          "label": "정기경영공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/managementAnnounce/retrieveAnytimeManagementAnnounce.nhfire",
-          "label": "수시경영공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/managementAnnounce/retrieveControlStructureAnnounce.nhfire",
-          "label": "지배구조공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/financialAnnounce/retrieveFinancialAnnounce.nhfire",
-          "label": "재무공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/announceServiceGuide.nhfire",
-          "label": "상품공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/announceServiceGuide.nhfire",
-          "label": "공시이용안내",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/retrieveInsuranceProductsAnnounce.nhfire",
-          "label": "보험상품공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/applicableInterestRateAnnounce.nhfire",
-          "label": "적용이율공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/pensionInsuranceSavingsAnnounce.nhfire",
-          "label": "연금저축보험공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/retrieveBancassuranceCommissionAnnounce.nhfire",
-          "label": "모집수수료율공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/medicalIndemnityAnnounce.nhfire",
-          "label": "실손의료비공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/retrieveAnnounceList.nhfire",
-          "label": "가격공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/hpTermsAndConditions/homepageTermsAndConditions.nhfire",
-          "label": "홈페이지이용약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/hpTermsAndConditions/homepageTermsAndConditions.nhfire",
-          "label": "홈페이지이용약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/hpTermsAndConditions/electronicTradingTerms.nhfire",
-          "label": "전자금융거래이용약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/protection/protectionComplAnnounce.nhfire",
-          "label": "민원건수공시",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "경영공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/managementAnnounce/retrievePeriodicManagementAnnounce.nhfire",
-          "label": "정기경영공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/managementAnnounce/retrieveAnytimeManagementAnnounce.nhfire",
-          "label": "수시경영공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/managementAnnounce/retrieveControlStructureAnnounce.nhfire",
-          "label": "지배구조공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/financialAnnounce/retrieveFinancialAnnounce.nhfire",
-          "label": "재무공시",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "상품공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/announceServiceGuide.nhfire",
-          "label": "상품공시이용안내",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/retrieveInsuranceProductsAnnounce.nhfire",
-          "label": "보험상품공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/applicableInterestRateAnnounce.nhfire",
-          "label": "적용이율공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/retrieveBancassuranceCommissionAnnounce.nhfire",
-          "label": "모집수수료율공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/parentalLeaveInsurDiscount.nhfire",
-          "label": "출산육아휴직 보험료 할인 제도성 특별약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/retrieveAnnounceList.nhfire",
-          "label": "가격공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/retrieveInsuranceProductsAnnounce.nhfire#nolink",
-          "label": "공시정보",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/managementAnnounce/retrievePeriodicManagementAnnounce.nhfire",
-          "label": "경영공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/managementAnnounce/retrieveControlStructureAnnounce.nhfire",
-          "label": "지배구조공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/financialAnnounce/retrieveFinancialAnnounce.nhfire",
-          "label": "재무공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/announceServiceGuide.nhfire",
-          "label": "상품공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/retrieveAnnounceList.nhfire",
-          "label": "가격공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/company/bbs/boardDetail.nhfire",
-          "label": "사회공헌공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/cyber/contract/retrieveInterestLinkageList.nhfire",
-          "label": "금리연동형저축성보험공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/managementAnnounce/retrievePeriodicManagementAnnounce.nhfire",
-          "label": "경영공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/productAnnounce/announceServiceGuide.nhfire",
-          "label": "상품공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/retrieveAnnounceList.nhfire",
-          "label": "가격공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/company/bbs/socialServiceList.nhfire",
-          "label": "사회공헌공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/hpTermsAndConditions/homepageTermsAndConditions.nhfire",
-          "label": "홈페이지이용약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/hpTermsAndConditions/homepageTermsAndConditions.nhfire",
-          "label": "이용약관",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "이용약관",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "상품공시",
-          "verified": false
-        },
-        {
-          "url": "javascript:void(0);",
-          "label": "보험가격공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/retrieveAnnounceList.nhfire",
-          "label": "가격공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.nhfire.co.kr/announce/retrieveAnnounceList.nhfire",
-          "label": "가격공시",
-          "verified": false
-        }
-      ],
-      "discovered_at": "2026-12-04T07:29:33.527527+00:00"
+      "error": "HTTP Error 400: Bad Request"
     },
     {
       "provider_id": "insurer-011",
@@ -815,7 +453,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-04T07:29:35.478040+00:00"
+      "discovered_at": "2026-12-07T00:18:27.486237+00:00"
     },
     {
       "provider_id": "insurer-013",
@@ -829,7 +467,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-04T07:29:32.774520+00:00"
+      "discovered_at": "2026-12-07T00:18:26.774508+00:00"
     },
     {
       "provider_id": "insurer-014",
@@ -841,7 +479,15 @@
       "provider_id": "insurer-015",
       "insurer": "교보생명",
       "source_url": "https://www.kyobo.com/dgt/web/product-official/all-product/search",
-      "error": "HTTP Error 403: Forbidden"
+      "candidate_links": [
+        {
+          "url": "https://www.kyobo.com/dgt/web/product-official/all-product/search",
+          "label": "공식 상품·약관 공시 페이지(렌더링 후보)",
+          "verified": false,
+          "kind": "catalog_page"
+        }
+      ],
+      "discovered_at": "2026-12-07T00:18:27.962986+00:00"
     },
     {
       "provider_id": "insurer-016",
@@ -867,7 +513,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-04T07:29:34.191057+00:00"
+      "discovered_at": "2026-12-07T00:18:28.850618+00:00"
     },
     {
       "provider_id": "insurer-019",
@@ -887,7 +533,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-04T07:29:34.276018+00:00"
+      "discovered_at": "2026-12-07T00:18:28.641884+00:00"
     },
     {
       "provider_id": "insurer-021",
@@ -925,7 +571,7 @@
           "verified": false
         }
       ],
-      "discovered_at": "2026-12-04T07:29:36.912567+00:00"
+      "discovered_at": "2026-12-07T00:18:29.142185+00:00"
     },
     {
       "provider_id": "insurer-022",
@@ -939,7 +585,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-04T07:29:34.948105+00:00"
+      "discovered_at": "2026-12-07T00:18:29.634824+00:00"
     },
     {
       "provider_id": "insurer-023",
@@ -953,7 +599,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-04T07:29:36.007600+00:00"
+      "discovered_at": "2026-12-07T00:18:31.200350+00:00"
     },
     {
       "provider_id": "insurer-024",
@@ -1112,7 +758,7 @@
           "verified": false
         }
       ],
-      "discovered_at": "2026-12-04T07:29:39.368360+00:00"
+      "discovered_at": "2026-12-07T00:18:30.863339+00:00"
     },
     {
       "provider_id": "insurer-026",
@@ -1126,7 +772,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-04T07:29:37.230396+00:00"
+      "discovered_at": "2026-12-07T00:18:32.014400+00:00"
     },
     {
       "provider_id": "insurer-027",
@@ -1146,7 +792,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-04T07:29:38.136043+00:00"
+      "discovered_at": "2026-12-07T00:18:32.961463+00:00"
     },
     {
       "provider_id": "insurer-029",
@@ -1160,7 +806,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-04T07:29:38.802867+00:00"
+      "discovered_at": "2026-12-07T00:18:33.501771+00:00"
     },
     {
       "provider_id": "insurer-030",
@@ -1174,7 +820,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-04T07:29:39.679861+00:00"
+      "discovered_at": "2026-12-07T00:18:33.760450+00:00"
     },
     {
       "provider_id": "insurer-031",
@@ -1203,7 +849,7 @@
           "verified": false
         }
       ],
-      "discovered_at": "2026-12-04T07:29:40.444595+00:00"
+      "discovered_at": "2026-12-07T00:18:34.786453+00:00"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "service": "Letsinsu",
-  "measured_at": "2026-12-04T07:29:52.582005+00:00",
+  "measured_at": "2026-12-07T00:18:40.321972+00:00",
   "benchmark": {
     "name": "Sonsain public search benchmark",
     "product_rows": 23605,
@@ -11,14 +11,14 @@
   "current": {
     "directory_reported_providers": 33,
     "official_provider_links": 32,
-    "candidate_links": 191,
+    "candidate_links": 120,
     "raw_documents": 0,
     "text_extracted": 0,
     "structured_policy_groups": 7
   },
   "progress": {
     "provider_link_rate": 0.9697,
-    "candidate_to_benchmark_product_rate": 0.0081,
+    "candidate_to_benchmark_product_rate": 0.0051,
     "raw_doc_to_benchmark_period_rate": 0.0
   },
   "next_stage": "보험사별 JS/API 공시표에서 상품명·판매기간·약관 파일 URL을 추출한 뒤 공식 원문 검증"
