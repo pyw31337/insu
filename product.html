@@ -175,9 +175,9 @@
     try {
       let data;
       try {
-        data = await fetchJSON("https://pyw31337.github.io/law/data/insurance_disputes_db.json");
+        data = await fetchJSON("data/vendor/insurance_disputes_db.json?v=20261208");
       } catch (e) {
-        data = await fetchJSON("data/vendor/insurance_disputes_db.json");
+        data = await fetchJSON("https://pyw31337.github.io/law/data/insurance_disputes_db.json");
       }
       state.caseCount = (data.cases || []).filter((c) => c.category === state.caseCat).length;
       const el = $("#caseLink");
