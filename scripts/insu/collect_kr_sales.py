@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""손해보험협회 판매실적 통계 수집 (한국 IP에서만 실행).
+
+www.knia.or.kr 은 해외 IP 연결이 끊기므로 맥(집 아이맥·회사 맥미니)에서 실행한다.
+화면: /data/gistat/statistics-monthly01?rptdocGrpCd=01 (분기별 손해보험통계)
+      /data/gistat/statistics-monthly02?rptdocGrpCd=02 (금융통계월보 손해보험편)
+데이터: GET /data/gistat/download/table?stdYymm=YYYYMM&rptdocCd=SZxxx  (HTML 표)
+
+수집 대상 보고서(원천 화면의 설명 기준)
+  SZ001 주요지표 / SZ004 종목별 보험료 현황 / SZ005 종목별 원수보험료 현황 / SZ006 사업실적표
+표 구조가 화면마다 달라, 원본 HTML도 함께 보관해 파서를 확정할 수 있게 한다.
+
+출력: data/vendor/knia_sales_stats.json, data/insu/kr_raw/knia_<code>_<stdYymm>.html
+사용: python3 scripts/insu/collect_kr_sales.py [--std-yymm 202609]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+import requests
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "data" / "vendor" / "knia_sales_stats.json"
+RAW = ROOT / "data" / "insu" / "kr_raw"
+BASE = "https://www.knia.or.kr"
+KST = timezone(timedelta(hours=9))
+UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+CODES = ["SZ001", "SZ004", "SZ005", "SZ006"]
+
+
+def log(m: str) -> None:
+    print(m, flush=True)
+
+
+def strip_tags(s: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s)).strip()
+
+
+def parse_tables(html: str) -> list[dict]:
+    """<table> 기반 표를 캡션·헤더·행으로 복원한다(TUI grid 는 row 텍스트로 대체)."""
+    out = []
+    for tb in re.findall(r"<table\b.*?</table>", html, re.S | re.I):
+        cap = re.search(r"<caption[^>]*>(.*?)</caption>", tb, re.S | re.I)
+        head = [strip_tags(x)[:30] for x in re.findall(r"<th[^>]*>(.*?)</th>", tb, re.S | re.I)]
+        rows = []
+        for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", tb, re.S | re.I):
+            cells = re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, re.S | re.I)
+            if any(strip_tags(c) for c in cells):
+                rows.append([strip_tags(c)[:40] for c in cells])
+        out.append({"caption": strip_tags(cap.group(1))[:80] if cap else "",
+                    "head": head, "rows": rows[:60], "row_count": len(rows)})
+    if not out:
+        # TUI grid / div 표: 셀 텍스트를 행 단위로 모은다
+        cells = re.findall(r'<div[^>]*class="[^"]*tui-grid-cell-content[^"]*"[^>]*>(.*?)</div>', html, re.S)
+        if cells:
+            texts = [strip_tags(c)[:40] for c in cells]
+            width = 12
+            out.append({"caption": "(tui grid)", "head": [],
+                        "rows": [texts[i:i + width] for i in range(0, min(len(texts), 240), width)],
+                        "row_count": len(texts) // width})
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--std-yymm", default="")
+    ap.add_argument("--months", default="3", help="최신 후보 월을 몇 개까지 시도할지")
+    args = ap.parse_args()
+
+    s = requests.Session()
+    s.headers.update({"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"})
+    s.get(BASE + "/data/gistat/statistics-monthly02?rptdocGrpCd=02", timeout=40)
+
+    now = datetime.now(KST)
+    candidates = [args.std_yymm] if args.std_yymm else []
+    if not candidates:
+        y, m = now.year, now.month
+        for _ in range(int(args.months) + 2):
+            m -= 1
+            if m == 0:
+                y, m = y - 1, 12
+            candidates.append(f"{y}{m:02d}")
+
+    reports: dict[str, list] = {}
+    used = None
+    for yymm in candidates:
+        for grp in ("02", "01"):
+            try:
+                r = s.get(BASE + "/data/gistat/reportList",
+                          params={"year": yymm[:4], "stdYymm": yymm, "rptdocGrpCd": grp}, timeout=40)
+                data = r.json()
+            except Exception as e:  # noqa: BLE001
+                log(f"  reportList {yymm}/{grp} 실패: {type(e).__name__}")
+                continue
+            rows = (data or {}).get("result") or []
+            reports[grp] = [{"cd": x.get("rptdocCd"), "nm": x.get("rptdocNm")} for x in rows]
+            log(f"  {yymm} grp{grp}: 보고서 {len(rows)}종")
+        if any(reports.get(g) for g in ("01", "02")):
+            used = yymm
+            break
+
+    tables, missing = {}, []
+    RAW.mkdir(parents=True, exist_ok=True)
+    available = {x["cd"]: x["nm"] for g in reports.values() for x in g if x.get("cd")}
+    for code in CODES:
+        if available and code not in available:
+            missing.append({"code": code, "reason": "보고서 목록에 없음"})
+            continue
+        try:
+            r = s.get(BASE + "/data/gistat/download/table",
+                      params={"stdYymm": used, "rptdocCd": code}, timeout=90)
+            r.raise_for_status()
+        except Exception as e:  # noqa: BLE001
+            missing.append({"code": code, "reason": f"{type(e).__name__}: {str(e)[:100]}"})
+            continue
+        (RAW / f"knia_{code}_{used}.html").write_text(r.text, encoding="utf-8")
+        parsed = parse_tables(r.text)
+        tables[code] = {"title": available.get(code, code), "url": r.url,
+                        "bytes": len(r.content), "tables": parsed}
+        log(f"  {code} {available.get(code,'')}: 표 {len(parsed)}개 · {len(r.content):,}B")
+
+    data = {
+        "schema": "letsinsu.knia_sales_stats.v1",
+        "collected_at": datetime.now(KST).isoformat(timespec="seconds"),
+        "std_yymm": used,
+        "source": {"name": "손해보험협회 손해보험통계(금융통계월보 손해보험편)",
+                   "url": BASE + "/data/gistat/statistics-monthly02?rptdocGrpCd=02",
+                   "agency": "손해보험협회"},
+        "reports": reports,
+        "tables": tables,
+        "missing": missing,
+    }
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    log(f"[KNIAS] 저장: {OUT.relative_to(ROOT)} · 기준 {used} · 표 {len(tables)}종")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

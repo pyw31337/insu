@@ -944,14 +944,28 @@ def main() -> int:
     # 생보협회: 보험사별 분배
     if "klia_pub" in results:
         d = results["klia_pub"]
-        # 보험사 라벨이 비어 있는 행은 상품코드 접두(회원코드 3자리)로 복원한다
-        cd_map = {}
+        # 판매사 귀속은 상품코드 앞 3자리(회원코드 L01~L78)가 정본이다.
+        # 목록 HTML 의 보험사 칸은 rowspan 으로 묶여 있어 행이 한 칸씩 밀리면 다른 회사 이름이 붙는다.
+        # 회원코드와 회원명이 일치하는 행만 모아 코드→보험사 표를 만들고(3건 이상 · 다수결),
+        # 표에 있는 코드는 회원명 칸보다 코드를 신뢰한다.
+        cd_votes: dict[str, dict[str, int]] = {}
         for p in d["products"]:
-            if p.get("member") and p.get("member_cd"):
-                cd_map.setdefault(p["member_cd"], p["member"])
+            code = (p.get("code") or "")[:3]
+            if code and (p.get("member_cd") or "") == code and p.get("member"):
+                bucket = cd_votes.setdefault(code, {})
+                bucket[p["member"]] = bucket.get(p["member"], 0) + 1
+        cd_map = {k: max(v.items(), key=lambda kv: kv[1])[0]
+                  for k, v in cd_votes.items() if max(v.values()) >= 3}
+        overridden = 0
         for p in d["products"]:
-            if not p.get("member"):
-                p["member"] = cd_map.get((p.get("code") or "")[:3], "")
+            by_code = cd_map.get((p.get("code") or "")[:3])
+            if by_code and p.get("member") != by_code:
+                overridden += 1
+            if by_code:
+                p["member"] = by_code
+            elif not p.get("member"):
+                p["member"] = ""
+        log(f"[생보협회] 회원코드 기준 귀속 확정 {len(cd_map)}개 · 회원명 칸과 달라 코드로 바로잡은 행 {overridden}개")
         by_member: dict[str, list] = {}
         for p in d["products"]:
             if p.get("member"):

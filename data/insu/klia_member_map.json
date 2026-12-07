@@ -1,0 +1,317 @@
+{
+ "schema": "letsinsu.klia_member_map.v1",
+ "note": "생명보험협회 상품비교공시 상품코드 앞 3자리(회원코드) → 판매 보험사. 회원코드 일치 표본 다수결 + 상품명 접두 교차확인.",
+ "codes": [
+  {
+   "code": "L01",
+   "member": "한화생명",
+   "insurer_id": "insurer-014",
+   "insurer": "한화생명",
+   "votes": 60,
+   "sample": 60,
+   "agreement": 1.0,
+   "conflicting": {
+    "ABL생명": 9,
+    "한화생명": 1
+   },
+   "status": "ok"
+  },
+  {
+   "code": "L02",
+   "member": "ABL생명",
+   "insurer_id": "insurer-026",
+   "insurer": "ABL생명",
+   "votes": 56,
+   "sample": 56,
+   "agreement": 1.0,
+   "conflicting": {
+    "삼성생명": 9,
+    "흥국생명": 1
+   },
+   "status": "ok"
+  },
+  {
+   "code": "L03",
+   "member": "삼성생명",
+   "insurer_id": "insurer-013",
+   "insurer": "삼성생명",
+   "votes": 86,
+   "sample": 86,
+   "agreement": 1.0,
+   "conflicting": {
+    "흥국생명": 7,
+    "교보생명": 2
+   },
+   "status": "ok"
+  },
+  {
+   "code": "L04",
+   "member": "흥국생명",
+   "insurer_id": "insurer-020",
+   "insurer": "흥국생명",
+   "votes": 74,
+   "sample": 74,
+   "agreement": 1.0,
+   "conflicting": {
+    "교보생명": 7,
+    "iM라이프": 1
+   },
+   "status": "ok"
+  },
+  {
+   "code": "L05",
+   "member": "교보생명",
+   "insurer_id": "insurer-015",
+   "insurer": "교보생명",
+   "votes": 89,
+   "sample": 89,
+   "agreement": 1.0,
+   "conflicting": {
+    "iM라이프": 5,
+    "미래에셋생명": 2,
+    "DB생명": 2,
+    "메트라이프생명": 1,
+    "KDB생명": 1
+   },
+   "status": "ok"
+  },
+  {
+   "code": "L11",
+   "member": "신한라이프생명",
+   "insurer_id": "insurer-025",
+   "insurer": "신한라이프",
+   "votes": 62,
+   "sample": 62,
+   "agreement": 1.0,
+   "conflicting": {
+    "처브라이프생명": 4,
+    "하나생명": 5,
+    "NH농협생명": 1,
+    "교보라이프플래닛생명": 1,
+    "푸본현대생명": 1
+   },
+   "status": "ok"
+  },
+  {
+   "code": "L17",
+   "member": "푸본현대생명",
+   "insurer_id": "insurer-024",
+   "insurer": "푸본현대생명",
+   "votes": 57,
+   "sample": 57,
+   "agreement": 1.0,
+   "conflicting": {
+    "라이나생명": 6,
+    "AIA생명": 1,
+    "NH농협생명": 1
+   },
+   "status": "ok"
+  },
+  {
+   "code": "L31",
+   "member": "iM라이프",
+   "insurer_id": "insurer-027",
+   "insurer": "iM라이프생명",
+   "votes": 13,
+   "sample": 13,
+   "agreement": 1.0,
+   "conflicting": {
+    "미래에셋생명": 4,
+    "DB생명": 1,
+    "KDB생명": 1
+   },
+   "status": "ok"
+  },
+  {
+   "code": "L33",
+   "member": "KDB생명",
+   "insurer_id": "insurer-018",
+   "insurer": "KDB생명",
+   "votes": 30,
+   "sample": 30,
+   "agreement": 1.0,
+   "conflicting": {
+    "DB생명": 4
+   },
+   "status": "ok"
+  },
+  {
+   "code": "L34",
+   "member": "미래에셋생명",
+   "insurer_id": "insurer-022",
+   "insurer": "미래에셋생명",
+   "votes": 27,
+   "sample": 27,
+   "agreement": 1.0,
+   "conflicting": {
+    "KDB생명": 4,
+    "DB생명": 2
+   },
+   "status": "ok"
+  },
+  {
+   "code": "L41",
+   "member": "IBK연금보험",
+   "insurer_id": "insurer-029",
+   "insurer": "IBK연금보험",
+   "votes": 4,
+   "sample": 4,
+   "agreement": 1.0,
+   "conflicting": {
+    "NH농협생명": 1
+   },
+   "status": "ok"
+  },
+  {
+   "code": "L42",
+   "member": "NH농협생명",
+   "insurer_id": "insurer-016",
+   "insurer": "농협생명",
+   "votes": 47,
+   "sample": 47,
+   "agreement": 1.0,
+   "conflicting": {
+    "교보라이프플래닛생명": 6
+   },
+   "status": "ok"
+  },
+  {
+   "code": "L43",
+   "member": "교보라이프플래닛생명",
+   "insurer_id": null,
+   "insurer": "교보라이프플래닛생명",
+   "votes": 24,
+   "sample": 24,
+   "agreement": 1.0,
+   "conflicting": {},
+   "status": "unverified",
+   "reason": "표본 부족 또는 카탈로그에 없는 보험사"
+  },
+  {
+   "code": "L51",
+   "member": "라이나생명",
+   "insurer_id": "insurer-023",
+   "insurer": "라이나생명",
+   "votes": 88,
+   "sample": 88,
+   "agreement": 1.0,
+   "conflicting": {
+    "AIA생명": 5,
+    "NH농협생명": 1
+   },
+   "status": "ok"
+  },
+  {
+   "code": "L52",
+   "member": "AIA생명",
+   "insurer_id": null,
+   "insurer": "AIA생명",
+   "votes": 55,
+   "sample": 55,
+   "agreement": 1.0,
+   "conflicting": {
+    "NH농협생명": 4,
+    "교보라이프플래닛생명": 1,
+    "IBK연금보험": 1
+   },
+   "status": "unverified",
+   "reason": "표본 부족 또는 카탈로그에 없는 보험사"
+  },
+  {
+   "code": "L61",
+   "member": "KB라이프생명",
+   "insurer_id": "insurer-028",
+   "insurer": "KB라이프생명",
+   "votes": 84,
+   "sample": 84,
+   "agreement": 1.0,
+   "conflicting": {
+    "신한라이프생명": 9
+   },
+   "status": "ok"
+  },
+  {
+   "code": "L63",
+   "member": "하나생명",
+   "insurer_id": "insurer-031",
+   "insurer": "하나생명",
+   "votes": 23,
+   "sample": 23,
+   "agreement": 1.0,
+   "conflicting": {
+    "푸본현대생명": 3,
+    "BNP파리바카디프생명": 4,
+    "라이나생명": 1
+   },
+   "status": "ok"
+  },
+  {
+   "code": "L71",
+   "member": "DB생명",
+   "insurer_id": "insurer-019",
+   "insurer": "DB생명",
+   "votes": 88,
+   "sample": 88,
+   "agreement": 1.0,
+   "conflicting": {
+    "동양생명": 10,
+    "신한라이프생명": 1
+   },
+   "status": "ok"
+  },
+  {
+   "code": "L72",
+   "member": "메트라이프생명",
+   "insurer_id": "insurer-017",
+   "insurer": "메트라이프생명",
+   "votes": 65,
+   "sample": 65,
+   "agreement": 1.0,
+   "conflicting": {
+    "KB라이프생명": 9
+   },
+   "status": "ok"
+  },
+  {
+   "code": "L74",
+   "member": "동양생명",
+   "insurer_id": "insurer-021",
+   "insurer": "동양생명",
+   "votes": 45,
+   "sample": 45,
+   "agreement": 1.0,
+   "conflicting": {
+    "메트라이프생명": 8,
+    "신한라이프생명": 2
+   },
+   "status": "ok"
+  },
+  {
+   "code": "L77",
+   "member": "처브라이프생명",
+   "insurer_id": "insurer-030",
+   "insurer": "처브라이프",
+   "votes": 16,
+   "sample": 16,
+   "agreement": 1.0,
+   "conflicting": {
+    "하나생명": 3,
+    "BNP파리바카디프생명": 1
+   },
+   "status": "ok"
+  },
+  {
+   "code": "L78",
+   "member": "BNP파리바카디프생명",
+   "insurer_id": "insurer-032",
+   "insurer": "카디프생명",
+   "votes": 5,
+   "sample": 5,
+   "agreement": 1.0,
+   "conflicting": {
+    "푸본현대생명": 4
+   },
+   "status": "ok"
+  }
+ ]
+}
