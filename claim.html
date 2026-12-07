@@ -37,89 +37,32 @@
 </head>
 <body>
 
-<header class="topbar">
-  <div class="container topbar__inner">
-    <a class="brand" href="index.html">
-      <span class="brand__mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.5 8-10V5.6L12 2.5 4 5.6V12c0 6.5 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
-      </span>
-      <span class="brand__word">렛츠인슈</span>
-      <span class="brand__beta">BETA</span>
-    </a>
-    <nav class="nav">
-      <a class="nav__link" href="index.html">홈</a>
-      <a class="nav__link" href="products.html">상품 탐색</a>
-      <a class="nav__link" href="compare.html">스펙 비교</a>
-      <a class="nav__link" href="news.html">협회·소식</a>
-      <a class="nav__link" href="terms.html">가입일별 약관</a>
-      <a class="nav__link" href="#workbench">청구 판정</a>
-      <a class="nav__link" href="#archive">약관 원문</a>
-      <a class="nav__link" href="#rulings">판결·분쟁</a>
-      <a class="nav__link" href="#calc">과실 계산기</a>
-    </nav>
-    <div class="topbar__tools">
-      <button class="search-trigger" id="searchTrigger" aria-label="전체 검색 열기">
-        <svg class="ico ico--sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-        <span>검색</span>
-        <span class="kbd">/</span>
-      </button>
-      <span class="chip" id="insCountChip" style="height:32px;font-size:12px">보험사 32</span>
-    </div>
-  </div>
-</header>
+<div id="site-header"></div>
 
 <main id="top">
 
-  <!-- ============================= HERO ============================= -->
-  <section class="hero">
-    <div class="container hero__grid">
+  <!-- ============================= PAGE HEAD ============================= -->
+  <section class="container page-head claim-head">
+    <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>청구 판정</span></div>
+    <div class="claim-head__grid">
       <div>
-        <div class="hero__eyebrow eyebrow"><span class="dot"></span> 전 보험사 공시 원문 · 협회·감독당국 라이브 · <span id="heroDate">2026.12</span> 기준</div>
-        <h1 class="display">내 보험이<br>이 사고를 <span class="accent">보상</span>할까?</h1>
-        <p class="lead hero__lead">
-          실손부터 암·뇌심장·치매·펫까지 <b id="leadTypes">16</b>개 보종을 탐색하고, 약관 조항과 판결·금감원 분쟁조정 안내를 대조해 <strong>청구 전에 근거를 확인</strong>합니다.
-          공시 원문 <b id="leadDocs">641</b>건 · 상품 <b id="leadProducts">4,355</b>건 · 협회·감독당국 콘텐츠 <b id="leadAssoc">424</b>건.
-        </p>
-
-        <form class="searchbar" id="heroSearch" onsubmit="return false" role="search">
-          <svg class="ico ico--lg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-          <input id="q" type="text" autocomplete="off" placeholder="사고·질병·보험사·보종을 입력하세요 — 예: 도수치료, 치매, 펫, KB손보 약관" aria-label="약관·보종·협회 콘텐츠 검색">
-          <button class="searchbar__go" type="submit">검색</button>
+        <h1>내 보험이<br>이 사고를 <span class="accent">보상</span>할까?</h1>
+        <p class="page-head__desc">실손부터 암·뇌심장·치매·펫까지 <b id="leadTypes">16</b>개 보종을 탐색하고, 약관 조항과 판결·금감원 분쟁조정 안내를 대조해 <strong>청구 전에 근거를 확인</strong>합니다. 공시 원문 <b id="leadDocs">0</b>건 · 상품 <b id="leadProducts">0</b>건 · 협회·감독당국 <b id="leadAssoc">0</b>건 · 판결 <b id="leadLaw">0</b>건 · 금감원 <b id="leadFss">0</b>건.</p>
+        <form class="hero-search" id="heroSearch" onsubmit="return false" role="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" style="color:var(--ink-3);flex:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input id="q" type="text" autocomplete="off" placeholder="사고·질병·보험사·보종을 입력하세요 — 예: 도수치료, 치매, 펫" aria-label="약관·보종·협회 콘텐츠 검색">
+          <button type="submit">검색</button>
           <div class="search-results" id="searchResults"></div>
         </form>
-        <div class="search-scope">
-          <svg class="ico ico--sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-          <span>최근 쟁점 <b>도수치료 10회 주기</b> · <b>백내장 다초점 입원</b> · <b>치매 간병</b> · <b>펫 의료비</b></span>
-        </div>
         <div class="filter-row" id="heroChips"></div>
-      </div>
-
-      <aside class="hero-card" id="heroCard" aria-live="polite"></aside>
-    </div>
-
-    <div class="statband">
-      <div class="container statband__inner">
-        <div class="statband__cell">
-          <div class="statband__k">확보한 보험사 공시문서</div>
-          <div class="statband__v"><span id="stDocs">644</span><small>건</small></div>
-          <div class="statband__note" id="stDocsNote">32개사 공시실 원문 텍스트 색인</div>
-        </div>
-        <div class="statband__cell">
-          <div class="statband__k">보종 탐색</div>
-          <div class="statband__v"><span id="stTypes">16</span><small>종</small></div>
-          <div class="statband__note" id="stTypesNote">실손·암·뇌심장·치매·펫까지 보장 구조와 약관 연결</div>
-        </div>
-        <div class="statband__cell">
-          <div class="statband__k">협회·감독당국 콘텐츠</div>
-          <div class="statband__v"><span id="stAssoc">424</span><small>건</small></div>
-          <div class="statband__note" id="stAssocNote">생보협회·금감원·보험개발원·보험연구원 최신순</div>
-        </div>
-        <div class="statband__cell">
-          <div class="statband__k">상품 카탈로그</div>
-          <div class="statband__v"><span id="stProducts">5,701</span><small>개</small></div>
-          <div class="statband__note" id="stProductsNote">판매기간·약관 원문 링크 포함</div>
+        <div class="page-head__stats">
+          <div class="page-head__stat"><b id="stDocs">0</b>확보한 보험사 공시문서</div>
+          <div class="page-head__stat"><b id="stTypes">0</b>보종 탐색</div>
+          <div class="page-head__stat"><b id="stAssoc">0</b>협회·감독당국 콘텐츠</div>
+          <div class="page-head__stat"><b id="stProducts">0</b>상품 카탈로그</div>
         </div>
       </div>
+      <aside class="claim-head__aside" id="heroCard" aria-live="polite"></aside>
     </div>
   </section>
 
@@ -482,50 +425,7 @@
   </section>
 </main>
 
-<footer class="footer">
-  <div class="container">
-    <div class="footer__grid">
-      <div>
-        <div class="brand" style="margin-bottom:12px">
-          <span class="brand__mark" style="width:26px;height:26px;border-radius:8px">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><path d="M12 22s8-3.5 8-10V5.6L12 2.5 4 5.6V12c0 6.5 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
-          </span>
-          <span class="brand__word" style="font-size:15px">렛츠인슈</span>
-        </div>
-        <p class="caption" style="max-width:300px">16개 보종을 탐색하고, 32개 보험사 공시 원문과 판결·금감원 분쟁조정, 협회·감독당국 최신 안내를 한 화면에서 확인하는 보험 인텔리전스.</p>
-        <p class="micro" style="margin-top:14px">LDS v2.0 · 디자인 시스템 적용 · 라이트 테마</p>
-      </div>
-      <div>
-        <div class="footer__title">기능</div>
-        <a class="footer__link" href="#types">보종 탐색</a>
-        <a class="footer__link" href="#myins">내 보험 고르기</a>
-        <a class="footer__link" href="#workbench">청구 판정</a>
-        <a class="footer__link" href="#live">협회 라이브</a>
-        <a class="footer__link" href="#archive">약관 원문 검색</a>
-        <a class="footer__link" href="#calc">과실·합의금 계산</a>
-      </div>
-      <div>
-        <div class="footer__title">데이터 출처</div>
-        <a class="footer__link" href="https://www.fss.or.kr" target="_blank" rel="noopener">금융감독원</a>
-        <a class="footer__link" href="https://www.klia.or.kr" target="_blank" rel="noopener">생명보험협회</a>
-        <a class="footer__link" href="https://www.kidi.or.kr" target="_blank" rel="noopener">보험개발원</a>
-        <a class="footer__link" href="https://www.kiri.or.kr" target="_blank" rel="noopener">보험연구원</a>
-        <a class="footer__link" href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터</a>
-        <a class="footer__link" href="https://github.com/pyw31337/insu/tree/insu-archive" target="_blank" rel="noopener">공시 원문 아카이브</a>
-      </div>
-      <div>
-        <div class="footer__title">정책</div>
-        <a class="footer__link" href="admin/">데이터 상태</a>
-        <a class="footer__link" href="#market">정확성 원칙</a>
-        <a class="footer__link" href="https://github.com/pyw31337/insu" target="_blank" rel="noopener">소스 저장소</a>
-      </div>
-    </div>
-    <div class="footer__base">
-      <span>화면의 문서 수·판례 수·금감원 건수는 수집·색인된 실측값입니다. 예상 지급액과 합의금은 입력값과 세대 표준 구조로 계산한 참고값이며, 실제 지급·합의는 보험사 심사와 사실관계에 따릅니다. 점유율·지급률·거절률 통계는 확보되지 않아 표시하지 않습니다.</span>
-      <span style="white-space:nowrap">© 2026 Let's Insu · LDS v2.0</span>
-    </div>
-  </div>
-</footer>
+<div id="site-footer"></div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal__backdrop" data-close></div>
@@ -1803,6 +1703,8 @@ function bind(){
   document.documentElement.classList.add('is-ready');
 })();
 </script>
+<script src="js/v3.js?v=20261208"></script>
+<script>window.LI && window.LI.initHeader("claim");</script>
 <script src="js/lds-controls.js"></script>
 </body>
 </html>
