@@ -162,13 +162,16 @@
           </div>
           <div class="case-ins-chips" id="insChips"></div>
           <div class="case-ins-list" id="insList"></div>
-          <div class="case-notice" id="insNotice"></div>
         </section>
 
         <div class="case-sum" id="caseSum"></div>
         <div class="list-meta"><span id="resultMeta">—</span><span>행을 누르면 원문 발췌가 열립니다</span></div>
         <div class="case-list" id="list"></div>
         <div class="load-more" id="moreWrap" hidden><button class="btn-v3 btn-v3--ghost" id="moreBtn" type="button">더 보기</button></div>
+        <details class="case-notice fineprint" id="insNotice" hidden>
+          <summary>기준·한계</summary>
+          <div class="body"></div>
+        </details>
         <div class="case-cross">
           <a class="pd-card pd-case-link" href="rankings.html">
             <div class="pd-card__title">보험사별 지급 지표</div>
@@ -176,10 +179,12 @@
             <span>생명보험협회 공시(2025 하반기) 22개사 지표를 같은 기준으로 정렬했습니다.</span>
           </a>
         </div>
-        <div class="case-notice">
-          <b>읽는 법</b>
+        <details class="case-notice fineprint">
+          <summary>읽는 법</summary>
+          <div class="body">
           <p>금융분쟁조정위원회 결정문은 당사자·보험사 이름을 원문에서 ●●·◎◎로 비공개 처리합니다. 그래서 아래 <b>전체 목록은 보증 유형·쟁점별</b>로 묶고, 보험사 이름이 공개된 사건(법원 판결·보도)만 위 <b>보험사별 사례</b>로 따로 모았습니다. 결과 표기(지급·부지급·각하)는 결정문 주문 문구에서 기계적으로 뽑은 것이고, 개별 사건의 최종 법적 판단을 대신하지 않습니다. 결정문 원문(HWP)과 법원 판결 원문은 각 사례에서 바로 열 수 있습니다.</p>
-        </div>
+          </div>
+        </details>
       </section>`;
     $("#q").addEventListener("input", (e) => { state.q = e.target.value; state.limit = 40; paint(); });
     $$("[data-src]").forEach((b) => b.addEventListener("click", () => {
@@ -218,7 +223,10 @@
           <a class="doc-btn" href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(c.source_name)} 원문 ↗</a>
         </div>
       </article>`).join("");
-    $("#insNotice").innerHTML = `<b>기준·한계</b><p>${esc(d.method)} ${esc(d.notice)} 각 항목의 판결 법원·사건번호와 보도 원문 링크를 그대로 붙였으니, 세부 사실은 원문에서 확인하세요.</p>`;
+    const nb = $("#insNotice");
+    const nbBody = nb && nb.querySelector(".body");
+    if (nbBody) nbBody.innerHTML = `<p>${esc(d.method)} ${esc(d.notice)} 각 항목의 판결 법원·사건번호와 보도 원문 링크를 그대로 붙였으니, 세부 사실은 원문에서 확인하세요.</p>`;
+    if (nb) nb.hidden = false;
     $$("[data-ins]").forEach((b) => b.addEventListener("click", () => {
       state.ins = b.dataset.ins;
       paintInsurer();

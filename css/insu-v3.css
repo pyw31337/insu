@@ -1019,3 +1019,14 @@ body.no-scroll { overflow: hidden; }
 .foot-fold > summary::after { content: "▾"; margin-left: 6px; font-size: 10px; transition: transform .15s; }
 .foot-fold[open] > summary::after { transform: rotate(180deg); }
 .foot-fold > p { margin: 0 0 10px; max-width: 70ch; font-size: 11.5px; line-height: 1.7; color: var(--ink-3); }
+
+/* 근거·한계·읽는 법 — 화면 맨 아래 접이식으로만 */
+.case-notice.fineprint { margin-top: 30px; padding-top: 12px; border-top: 1px solid var(--line); }
+.case-notice.fineprint summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; letter-spacing: .06em; color: var(--ink-3); }
+.case-notice.fineprint summary::-webkit-details-marker { display: none; }
+.case-notice.fineprint summary::after { content: "＋"; font-size: 11px; }
+.case-notice.fineprint[open] summary::after { content: "－"; }
+.case-notice.fineprint .body { margin-top: 8px; }
+.case-notice.fineprint .body p { margin: 0 0 6px; font-size: 12px; line-height: 1.7; color: var(--ink-3); max-width: 74ch; word-break: keep-all; }
+
