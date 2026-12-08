@@ -338,7 +338,7 @@ body.no-scroll { overflow: hidden; }
   background: #fff; font-size: 12.5px; font-weight: 500; color: var(--ink-2);
 }
 .ins-chip:hover { background: var(--canvas, #f7f8fa); }
-.ins-chip img, .ins-chip .logo-fallback { width: 18px; height: 18px; border: 0; border-radius: 4px; object-fit: contain; }
+.ins-chip img, .ins-chip .logo-fallback { width: 18px; height: 18px; border: 0; border-radius: 5px; object-fit: contain; overflow: hidden; }
 .ins-chip span { color: var(--ink-3); font-size: 11px; font-variant-numeric: tabular-nums; }
 /* 선택은 테두리가 아니라 배경을 채운다(LDS v5 §5). 테두리만 진하면 스크롤 중에 안 보인다. */
 .ins-chip.is-on { border-color: var(--ink); background: var(--ink); color: #fff; font-weight: 650; }
@@ -1010,3 +1010,12 @@ body.no-scroll { overflow: hidden; }
 /* 청구 판정 — 공통 검색 상자 아이콘 크기 고정(구 마크업의 큰 svg 방지) */
 .hero-search > svg { width: 19px; height: 19px; flex: none; }
 .claim-head .hero-search { margin-top: 20px; }
+
+
+/* 꼬리말의 출처·한계 안내는 접어 둔다 (LDS v5 §8.2) */
+.foot-fold > summary { display: flex; align-items: center; gap: 6px; min-height: 40px; cursor: pointer; list-style: none;
+  font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
+.foot-fold > summary::-webkit-details-marker { display: none; }
+.foot-fold > summary::after { content: "▾"; margin-left: 6px; font-size: 10px; transition: transform .15s; }
+.foot-fold[open] > summary::after { transform: rotate(180deg); }
+.foot-fold > p { margin: 0 0 10px; max-width: 70ch; font-size: 11.5px; line-height: 1.7; color: var(--ink-3); }

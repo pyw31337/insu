@@ -141,7 +141,10 @@
   <div class="container site-footer__in">
     <div>
       <div class="site-footer__brand">렛츠인슈 — 가입 전에, 공시 원문으로.</div>
-      <p>32개 생·손보사 공시실의 상품·판매기간·약관·상품요약서·사업방법서 원문을 연결합니다. 화면의 숫자는 수집·색인된 실측값이며, 보장 여부나 보험금 지급을 판정하지 않습니다. 보험금 지급은 보험사 심사와 약관에 따릅니다.</p>
+      <details class="foot-fold">
+        <summary>출처와 한계 보기</summary>
+        <p>32개 생·손보사 공시실의 상품·판매기간·약관·상품요약서·사업방법서 원문을 연결합니다. 화면의 숫자는 수집·색인된 실측값이며, 보장 여부나 보험금 지급을 판정하지 않습니다. 보험금 지급은 보험사 심사와 약관에 따릅니다.</p>
+      </details>
     </div>
     <div class="site-footer__links">
       <a href="products.html">상품 탐색</a>

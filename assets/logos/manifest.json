@@ -1,7 +1,7 @@
 {
  "schema": "letsinsu.brand_assets.v2",
- "updated_at": "2026-12-08T11:04:59+09:00",
- "policy": "각 보험사 심볼(정사각 마크)과 로고(가로형)를 분리해 보관한다. 외곽 여백을 트리밍한 뒤 심볼은 128×128 캔버스 82% 점유, 로고는 높이 96 캔버스 64px 기준으로 정규화해 모든 회사가 같은 시각 크기로 보이게 한다. 원본 URL과 수집 경로를 함께 기록한다.",
+ "updated_at": "2026-12-08T11:30:56+09:00",
+ "policy": "각 보험사 심볼(정사각 마크)과 로고(가로형)를 분리해 보관한다. 외곽 여백을 실픽셀 바운딩박스로 트리밍한 뒤 심볼은 128×128 캔버스 82% 점유(모서리 22% 라운드), 로고는 높이 96 캔버스 64px 기준으로 정규화한다. 록업(마크+글자)은 마크만 분리하고, 원본 URL·수집 경로·정규화 방식·남은 한계를 함께 기록한다.",
  "logos": [
   {
    "id": "insurer-001",
@@ -102,11 +102,11 @@
    "logo_size": "320x96",
    "symbol_source": "https://m.lotteins.co.kr/web/C/M/images/common/new_let_logo.png",
    "logo_source": "https://m.lotteins.co.kr/web/C/M/images/common/new_let_logo.png",
-   "note": "원본 로고 SVG가 우측을 잘라내어 심볼로 대체",
+   "note": "워드마크(let:)가 곧 심볼이라 원본 유지; 원본 로고 SVG가 우측을 잘라내어 심볼로 대체",
    "normalized_at": "2026-12-08T10:38:37+09:00",
    "collected_at": "2026-12-06T00:07:34.662730+00:00",
    "source_kind": "img",
-   "symbol_shape": "lockup"
+   "symbol_shape": "mark"
   },
   {
    "id": "insurer-008",
@@ -312,11 +312,11 @@
    "logo_size": "320x96",
    "symbol_source": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfeIIt2sx73EOLZVEvQyib9L6NmEQNPOp_GuyfIKh3fSuHKjSjLtEmwoE&s=10",
    "logo_source": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSZs5dHav25iTJxp3KIdi2FbRkrZ7h9Anv8oGKv8d7vbP0364ziISoHDQ&s=10",
-   "note": null,
+   "note": "록업에서 마크만 분리해 심볼로 사용",
    "normalized_at": "2026-12-08T10:38:37+09:00",
    "collected_at": "2026-12-06T00:09:57.090545+00:00",
    "source_kind": "official-site",
-   "symbol_shape": "lockup"
+   "symbol_shape": "mark"
   },
   {
    "id": "insurer-022",
@@ -402,11 +402,11 @@
    "logo_size": "320x96",
    "symbol_source": "https://play-lh.googleusercontent.com/rhWK9l191ZUiUr3SQgH61A6YYIcsuhtAaLWWNXgkghxHoKSfN7H0DUYCTpvT98cUUs8",
    "logo_source": "https://assets.repress.co.kr/photos/0071efdcc524a6febd2a2ef6b4641688/original.png",
-   "note": null,
+   "note": "록업에서 마크만 분리해 심볼로 사용",
    "normalized_at": "2026-12-08T10:38:37+09:00",
    "collected_at": "2026-12-07T14:00:20.092728+00:00",
    "source_kind": "official-site(wayback 2026-09-19)",
-   "symbol_shape": "lockup"
+   "symbol_shape": "mark"
   },
   {
    "id": "insurer-028",
