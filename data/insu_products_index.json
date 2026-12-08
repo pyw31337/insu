@@ -1,11 +1,11 @@
 {
  "schema": "letsinsu.products_index.v1",
- "updated_at": "2026-12-08T17:44:46+09:00",
+ "updated_at": "2026-12-08T18:12:23+09:00",
  "counts": {
   "insurers": 27,
-  "products": 7844,
-  "versions": 25944,
-  "documents": 69763
+  "products": 8663,
+  "versions": 26763,
+  "documents": 72162
  },
  "insurers": [
   {
@@ -25,9 +25,9 @@
   {
    "id": "insurer-002",
    "insurer": "현대해상",
-   "products": 67,
-   "versions": 1546,
-   "documents": 4291,
+   "products": 886,
+   "versions": 2365,
+   "documents": 6690,
    "sale_status": {
     "판매중": 1523,
     "판매중지": 23
