@@ -1,0 +1,119 @@
+{
+ "hyundai": [
+  {
+   "url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/45da406dcc4fd5f3a1c49446cbe6d0ec.pdf",
+   "status": 200,
+   "ctype": "application/pdf; charset=UTF-8",
+   "len": "1692730",
+   "pdf": true
+  },
+  {
+   "url": "https://www.hi.co.kr/FileActionServlet/download/0/data/202601/45da406dcc4fd5f3a1c49446cbe6d0ec.pdf",
+   "status": 200,
+   "ctype": "application/pdf; charset=UTF-8",
+   "len": "1692730",
+   "pdf": true
+  }
+ ],
+ "heungkuk": [
+  {
+   "type": "1",
+   "file": "1796552054837899.pdf",
+   "name": "무배당 흥Good 실손의료보험(계약재매입용(단독형)_26.11)(갱신형)",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "pdf": false,
+   "disposition": ""
+  },
+  {
+   "type": "1",
+   "file": "1796629343106546.pdf",
+   "name": "무배당 흥Good 실손의료보험(계약재매입용(단독형)_26.11)(갱신형)",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "pdf": false,
+   "disposition": ""
+  },
+  {
+   "type": "1",
+   "file": "1796552054884106.pdf",
+   "name": "무배당 흥Good 실손의료보험(계약재매입용(단독형)_26.11)(갱신형)",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "pdf": false,
+   "disposition": ""
+  },
+  {
+   "type": "1",
+   "file": "1796552023132332.pdf",
+   "name": "무배당 흥Good 실손의료보험(계약재매입용(특약형)_26.11)(갱신형)",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "pdf": false,
+   "disposition": ""
+  },
+  {
+   "type": "3",
+   "file": "1792633587435776.pdf",
+   "name": "자동차 취급업자 종합보험.pdf",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "pdf": false,
+   "disposition": ""
+  },
+  {
+   "type": "3",
+   "file": "1792633424422708.pdf",
+   "name": "흥국+자동차보험+사업방법서+별지 (1).pdf",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "pdf": false,
+   "disposition": ""
+  },
+  {
+   "type": "3",
+   "file": "1792633424425739.pdf",
+   "name": "흥국+자동차보험+상품요약서.pdf",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "pdf": false,
+   "disposition": ""
+  },
+  {
+   "type": "3",
+   "file": "1792633394343144.pdf",
+   "name": "흥국 이륜자동차보험.pdf",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "pdf": false,
+   "disposition": ""
+  }
+ ],
+ "mg": [
+  {
+   "url": "https://www.mggeneralins.com/ihp_nas/atch/upload/ins_prdt_apdfl_info/%28%EB%AC%B4%29%EC%9B%90%EB%8D%94%ED%92%802030%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%98%2825.04%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C202504111101",
+   "status": 404,
+   "ctype": "text/html; charset=UTF-8",
+   "len": null,
+   "pdf": false
+  },
+  {
+   "url": "https://www.mggeneralins.com/atch/upload/ins_prdt_apdfl_info/%28%EB%AC%B4%29%EC%9B%90%EB%8D%94%ED%92%802030%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%98%2825.04%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C20250411110112300.pd",
+   "status": 404,
+   "ctype": "text/html; charset=UTF-8",
+   "len": null,
+   "pdf": false
+  },
+  {
+   "url": "https://www.yebyeol.co.kr/atch/upload/ins_prdt_apdfl_info/%28%EB%AC%B4%29%EC%9B%90%EB%8D%94%ED%92%802030%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%98%2825.04%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C20250411110112300.pdf",
+   "status": 404,
+   "ctype": "text/html; charset=UTF-8",
+   "len": null,
+   "pdf": false
+  },
+  {
+   "url": "http://www.yebyeol.co.kr:8080/ihp_nas/atch/upload/ins_prdt_apdfl_info/%28%EB%AC%B4%29%EC%9B%90%EB%8D%94%ED%92%802030%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%98%2825.04%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C20250411110",
+   "error": "HTTPConnectionPool(host='www.yebyeol.co.kr', port=8080): Max retries exceeded with url: /ihp_nas/atch/upload/ins_prdt_ap"
+  }
+ ]
+}
