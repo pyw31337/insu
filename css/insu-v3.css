@@ -275,7 +275,7 @@ body.no-scroll { overflow: hidden; }
 .cat-index { border-top: 1px solid var(--ink); }
 .cat-index__row {
   display: grid;
-  grid-template-columns: 34px minmax(0,1.4fr) minmax(0,1fr) 120px 30px;
+  grid-template-columns: 34px minmax(0,1.4fr) minmax(0,1fr) 132px 30px;
   gap: 18px; align-items: center; padding: 17px 4px; border-bottom: 1px solid var(--line);
 }
 .cat-index__name, .cat-index__sub { display: block; }
@@ -287,6 +287,7 @@ body.no-scroll { overflow: hidden; }
 .cat-index__count { font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .cat-index__count b { font-weight: 700; color: var(--ink); }
 .cat-index__go { color: var(--ink-3); }
+.cat-index__scope { color: var(--ink-3); font-weight: 600; }
 
 .toolbar {
   position: sticky; top: var(--v3-sticky); z-index: 40;
@@ -992,10 +993,13 @@ body.no-scroll { overflow: hidden; }
 
 /* 청구 판정 페이지 머리 — 공통 페이지헤드 위에 2열 */
 .claim-head__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: clamp(24px, 4vw, 56px); align-items: start; margin-top: 4px; }
+.claim-head__grid > * { min-width: 0; }
 .claim-head__aside { min-width: 0; }
 .page-head__stat b { display: block; font-size: 20px; font-weight: 760; line-height: 1.2; letter-spacing: -.02em; color: var(--ink); }
 @media (max-width: 900px) {
-  .claim-head__grid { grid-template-columns: 1fr; }
+  /* 1fr 은 min-content(검색 input 의 고유 폭 394px)까지 늘어나 390 이하 화면을 넘친다.
+     minmax(0,1fr) 로 트랙을 컨테이너 폭에 묶는다. */
+  .claim-head__grid { grid-template-columns: minmax(0, 1fr); }
   .claim-head__aside { order: -1; }
 }
 
@@ -1027,7 +1031,8 @@ body.no-scroll { overflow: hidden; }
    머리말(.site-header__in)과 본문 컨테이너(.container)는 같은 --gutter(24px)와
    --v3-max(1200px)를 쓴다. 페이지 머리에서 좌우를 0으로 덮어쓰지 않는다
    (padding-block 만). 제목은 폭이 남으면 한 줄이다. */
-.page-head h1, .cmp-head h1, .terms-body h1 { max-width: none; word-break: keep-all; text-wrap: balance; }
+.page-head h1, .cmp-head h1, .terms-body h1 { max-width: none; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+.page-head__desc { overflow-wrap: anywhere; }
 .container.page-head, .container.cmp-head { padding-inline: var(--gutter); }
 @media (max-width: 640px) { .container.page-head, .container.cmp-head { padding-inline: 16px; } }
 

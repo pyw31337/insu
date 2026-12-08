@@ -1,0 +1,381 @@
+(function () {
+  const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, icon, logoHTML, initHeader } = window.LI;
+  initHeader("products");
+  const app = $("#app");
+  // product/<k>.html(정적 페이지, 한 단계 아래)에서는 window.INSU_ROOT="../" 로 사이트 루트를 가리킨다
+  const ROOT = window.INSU_ROOT || "";
+  const params = new URLSearchParams(location.search);
+  const key = window.INSU_PRODUCT_KEY || params.get("k") || params.get("id") || "";
+  const DOC_LABEL = { t: "약관", m: "사업방법서", s: "상품요약서", p: "상품설명서" };
+  const DOC_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M14 3H6v18h12V7l-4-4Z"/><path d="M14 3v4h4"/></svg>';
+  const state = { detail: null, meta: null, cat: null, peers: [], showAllPeriods: false, picked: new Set(), caseCount: null, caseCat: "" };
+  const CASE_CAT = {
+    indemnity_health: "실손", cancer: "암·진단비", critical_illness: "암·진단비", brain_heart: "암·진단비",
+    dementia_care: "간병·치매", auto: "자동차", auto_driver: "자동차", fire_property: "화재·배상책임",
+    civil_liability: "화재·배상책임", life_term: "종신·연금", annuity_saving: "종신·연금",
+  };
+  const todayISO = window.LI.todayISO;
+
+  function ageText(age) { return age && age.length ? `만 ${age[0]}~${age[1]}세` : "미확보"; }
+  function startText(v) {
+    if (!v) return "";
+    const d = String(v).slice(0, 10);
+    return d > window.LI.todayISO ? `${fmtDate(d)} 판매 예정` : `${fmtDate(d)} 개시`;
+  }
+  function docCount(d) { return d.dc.t + d.dc.m + d.dc.s; }
+  function latestDoc(d, kind) {
+    for (const v of d.versions) {
+      const arr = (v.docs || {})[kind];
+      if (arr && arr.length) return { url: arr[0], period: v };
+    }
+    return null;
+  }
+  function periodLabel(v) {
+    if (!v.s) return "판매기간 미상";
+    if (!v.e) return `${fmtSaleDate(v.s)} ~ 현재`;
+    return `${fmtSaleDate(v.s)} ~ ${fmtSaleDate(v.e)}`;
+  }
+  function statusBadge(st) {
+    return st === "판매중" ? '<span class="badge-v3 badge-v3--on"><span class="dot-live"></span>판매중</span>'
+      : `<span class="badge-v3 badge-v3--off">${esc(st || "상태 미상")}</span>`;
+  }
+  function parasHTML(paras, cls = "", id = "") {
+    if (!paras || !paras.length) return "";
+    return `<div class="pd-prose ${cls}"${id ? ` id="${id}"` : ""}>${paras.map((x) => `<p>${esc(x)}</p>`).join("")}</div>`;
+  }
+  function docDownloadBar(d, lT, lM, lS) {
+    const items = [
+      ["t", "약관", lT],
+      ["m", "사업방법서", lM],
+      ["s", "상품요약서", lS],
+    ].filter(([, , v]) => v && v.url);
+    if (!items.length) return "";
+    return `<div class="pd-docs" id="docBar">
+      <div class="pd-docs__lead"><b>약관·기초서류 받기</b><span>가입일이 속한 판매기간 원문 PDF</span></div>
+      <div class="pd-docs__list">
+        ${items.map(([, label, v]) => `<a class="doc-dl" href="${esc(v.url)}" target="_blank" rel="noopener" download>
+          ${DOC_ICON}<span><b>${label}</b><small>${periodLabel(v.period)}</small></span><em>PDF ↓</em></a>`).join("")}
+        <a class="doc-dl doc-dl--all" href="#periods"><span><b>가입일별 전체 약관</b><small>판매기간 ${d.versions.length}개</small></span><em>→</em></a>
+      </div>
+    </div>`;
+  }
+  function docButton(url, label, more) {
+    return `<a class="doc-btn${more ? " doc-btn--more" : ""}" href="${esc(url)}" target="_blank" rel="noopener" title="${esc(label)} PDF 열기 · 다운로드">${DOC_ICON}${esc(label)} ↗</a>`;
+  }
+
+  function renderVersions(d) {
+    const versions = d.versions || [];
+    const shown = state.showAllPeriods ? versions : versions.slice(0, 12);
+    const groups = [];
+    shown.forEach((v) => {
+      const y = (v.s || "").slice(0, 4) || "연도 미상";
+      if (!groups.length || groups[groups.length - 1].year !== y) groups.push({ year: y, rows: [] });
+      groups[groups.length - 1].rows.push(v);
+    });
+    const missingAll = versions.every((v) => !Object.keys(v.docs || {}).length);
+    return `
+      <div class="timeline">
+        ${groups.map((g) => `<div class="tl-year">${esc(g.year)}</div>` + g.rows.map((v) => {
+          const docs = v.docs || {};
+          const order = ["t", "m", "s", "p"].filter((k) => docs[k]?.length);
+          const first = order.slice(0, 3);
+          const rest = order.slice(3);
+          const extra = order.reduce((n, k) => n + docs[k].length - 1, 0);
+          return `<div class="tl-row">
+            <div class="tl-row__period">${periodLabel(v)}<small>${v.st || "상태 미상"}${extra ? ` · 문서 ${extra + order.length}건` : ""}</small></div>
+            <div><span class="badge-v3 ${v.st === "판매중" ? "badge-v3--on" : "badge-v3--off"}">${esc(v.st || "—")}</span></div>
+            <div class="tl-docs">
+              ${first.map((k) => docButton(docs[k][0], DOC_LABEL[k] || k)).join("")}
+              ${extra ? `<button class="doc-btn doc-btn--more" type="button" data-more="${esc(v.s)}|${esc(v.e)}">문서 ${extra + order.length}건</button>` : ""}
+            </div>
+            ${extra ? `<div class="doc-more-list" hidden data-morelist="${esc(v.s)}|${esc(v.e)}">
+              ${order.map((k) => docs[k].map((u, i) => i === 0 ? "" : docButton(u, `${DOC_LABEL[k] || k} ${i + 1}`)).join("")).join("")}
+            </div>` : ""}
+          </div>`;
+        }).join("")).join("")}
+        ${missingAll ? '<div style="padding:18px 0;font-size:12.5px;color:var(--ink-3)">이 상품은 공시 카탈로그에 약관 파일 링크가 없습니다. 아래 공시실 원문에서 확인하세요.</div>' : ""}
+      </div>
+      ${versions.length > shown.length ? `<div style="padding-top:16px"><button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="allPeriods">판매기간 ${fmtNum(versions.length)}개 모두 보기</button></div>` : ""}`;
+  }
+
+  function peerList(rows, self) {
+    const selfTags = new Set(self.tags || []);
+    return rows.filter((p) => p.k !== self.k && p.i !== self.i)
+      .map((p) => ({ p, score: (p.st === "판매중" ? 3 : 0) + (p.tx ? 2 : 0) + (p.tags || []).filter((t) => selfTags.has(t)).length + (p.age ? 1 : 0) }))
+      .sort((a, b) => b.score - a.score || (b.p.d || "").localeCompare(a.p.d || ""))
+      .filter((x, _, arr) => arr.findIndex((y) => y.p.i === x.p.i) === arr.indexOf(x))
+      .slice(0, 3).map((x) => x.p);
+  }
+
+  const IMG = `${location.origin}/insu/og-1200x630.png`;
+  function setMeta(prop, value, attr) {
+    const el = document.querySelector(`meta[${attr || "property"}="${prop}"]`);
+    if (el) el.setAttribute("content", value);
+  }
+  function applyMeta(d, cat) {
+    const title = `${d.n} — 렛츠인슈`;
+    document.title = title;
+    const lead = (d.excerpt || "").replace(/\s+/g, " ").trim();
+    const head = [d.in, cat ? cat.name : "", d.status].filter(Boolean).join(" · ");
+    const desc = (lead
+      ? `${head} — ${lead.slice(0, 110)}${lead.length > 110 ? "…" : ""}`
+      : `${head} — 판매기간별 약관·사업방법서·상품요약서 원문과 보장 스펙을 확인합니다.`).slice(0, 200);
+    const url = `${location.origin}${location.pathname}`;
+    const canon = document.querySelector('link[rel="canonical"]');
+    if (canon) canon.setAttribute("href", url);
+    setMeta("description", desc, "name");
+    setMeta("og:title", title);
+    setMeta("og:description", desc);
+    setMeta("og:url", url);
+    setMeta("og:image", IMG);
+    setMeta("og:image:alt", `${d.n} · ${d.in}`);
+    setMeta("twitter:title", title, "name");
+    setMeta("twitter:description", desc, "name");
+    setMeta("twitter:image", IMG, "name");
+  }
+
+  async function boot() {
+    if (!key) { app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:70px"><b>상품을 선택해 주세요</b><span><a class="link-quiet" href="${ROOT}products.html">상품 탐색으로 이동</a></span></div></div>'; return; }
+    try {
+      const [detail, meta, cats] = await Promise.all([fetchJSON(`${ROOT}data/site/product/${encodeURIComponent(key)}.json`), fetchJSON(`${ROOT}data/site/meta.json`), fetchJSON(`${ROOT}data/site/cats.json`)]);
+      state.detail = detail; state.meta = meta;
+      state.cat = cats.find((c) => c.id === detail.c) || null;
+      const logoMap = Object.fromEntries(meta.insurers.map((x) => [x.id, x]));
+      state.logo = (logoMap[detail.i] || {}).logo || "";
+      state.symbol = (logoMap[detail.i] || {}).symbol;
+      let peers = [];
+      try {
+        const rows = await fetchJSON(`${ROOT}data/site/list/${encodeURIComponent(detail.c)}.json`);
+        peers = peerList(rows, detail);
+      } catch (e) { /* 목록이 없어도 상세는 표시 */ }
+      state.peers = peers;
+      state.caseCat = CASE_CAT[detail.c] || "";
+      loadCaseCount();
+      state.picked = new Set(JSON.parse(sessionStorage.getItem("insu.picked") || "[]").filter((k) => k !== key).slice(0, 3));
+      render();
+      applyMeta(detail, state.cat);
+    } catch (e) {
+      app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:70px"><b>상품 정보를 불러오지 못했습니다</b><span>주소가 올바른지 확인하거나 <a class="link-quiet" href="${ROOT}products.html">상품 탐색</a>에서 다시 찾아 주세요.</span></div></div>';
+    }
+  }
+
+  async function loadCaseCount() {
+    if (!state.caseCat) return;
+    try {
+      let data;
+      try {
+        data = await fetchJSON(`${ROOT}data/vendor/insurance_disputes_db.json?v=20261208`);
+      } catch (e) {
+        data = await fetchJSON("https://pyw31337.github.io/law/data/insurance_disputes_db.json");
+      }
+      state.caseCount = (data.cases || []).filter((c) => c.category === state.caseCat).length;
+      const el = $("#caseLink");
+      if (el) {
+        el.querySelector("b").textContent = `${state.caseCat} 사례 ${state.caseCount}건`;
+        el.setAttribute("href", `${ROOT}cases.html?c=${encodeURIComponent(state.caseCat)}`);
+        el.hidden = false;
+      }
+    } catch (e) { /* 사례 링크는 없어도 상세는 표시 */ }
+    loadInsurerCases();
+  }
+
+  async function loadInsurerCases() {
+    const d = state.detail;
+    if (!d) return;
+    try {
+      const data = await fetchJSON(`${ROOT}data/vendor/insurer_cases.json?v=20261208`);
+      const mine = (data.cases || []).filter((c) => (c.insurer || []).includes(d.in));
+      const el = $("#insCaseLink");
+      if (el && mine.length) {
+        $("#insCaseTitle").textContent = `${d.in} 사례 ${mine.length}건`;
+        el.setAttribute("href", `${ROOT}cases.html?ins=${encodeURIComponent(d.in)}`);
+        el.hidden = false;
+      }
+    } catch (e) { /* 없으면 표시하지 않음 */ }
+  }
+
+  function render() {
+    const d = state.detail, cat = state.cat;
+    const docs = { t: 0, m: 0, s: 0 };
+    d.versions.forEach((v) => Object.entries(v.docs || {}).forEach(([k, arr]) => { if (k in docs) docs[k] += arr.length; }));
+    const lT = latestDoc(d, "t"), lM = latestDoc(d, "m"), lS = latestDoc(d, "s");
+    const tags = d.tags || [];
+    const cmpPeers = state.peers.map((p) => p.k);
+    const cmpAll = [d.k, ...cmpPeers].slice(0, 4);
+
+    app.innerHTML = `
+      <section class="container pd-head">
+        <div class="breadcrumb">
+          <a href="${ROOT}index.html">홈</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
+          <a href="${ROOT}products.html">상품 탐색</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
+          ${cat ? `<a href="${ROOT}products.html?c=${esc(cat.id)}">${esc(cat.name)}</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>` : d.c === "other" ? `<a href="${ROOT}products.html?c=all">기타 상품</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>` : ""}
+          <span>${esc(d.in)}</span>
+        </div>
+        <div class="pd-head__main">
+          <span class="pd-head__logo">${logoHTML({ name: d.in, logo: state.logo, symbol: state.symbol }, "", "logo")}</span>
+          <div style="min-width:0">
+            <h1>${esc(d.n)}</h1>
+            <div class="pd-head__sub">
+              <b style="color:var(--ink)">${esc(d.in)}</b>
+              ${d.group ? `<span>· ${esc(d.group)}</span>` : ""}
+              ${d.kind ? `<span>· ${esc(d.kind)}</span>` : ""}
+              ${(d.codes || []).length && (d.codes[0] || "").length < 26 ? `<span>· 코드 ${esc(d.codes.slice(0, 2).join(", "))}${d.codes.length > 2 ? ` 외 ${d.codes.length - 2}` : ""}</span>` : ""}
+              ${statusBadge(d.status)}
+            </div>
+            ${(() => {
+                const other = (state.meta.insurers || []).find((x) => x.id !== d.i && x.name.replace(/\s/g, "").length > 3 && d.n.replace(/\s/g, "").includes(x.name.replace(/\s/g, "")));
+                return other ? `<div class="pd-attr-note">상품명에 표기된 보험사는 <b>${esc(other.name)}</b>인데, 공시 수집 귀속은 <b>${esc(d.in)}</b>입니다. 공시 원문에서 판매사를 확인하세요.</div>` : "";
+              })()}
+            ${(d.variants || []).length ? `<div class="pd-variants">같은 상품의 다른 유형 ${d.variants.length + 1}개 — ${esc(d.variants.slice(0, 2).join(" / "))}${d.variants.length > 2 ? " 외" : ""}</div>` : ""}
+          </div>
+          <div class="pd-head__actions">
+            <button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="pickBtn">비교 담기</button>
+            ${lT || lS ? `<a class="btn-v3 btn-v3--sm" href="${esc((lT || lS).url)}" target="_blank" rel="noopener">최신 원문 열기</a>` : ""}
+          </div>
+        </div>
+        ${docDownloadBar(d, lT, lM, lS)}
+        <div class="pd-stats">
+          <div class="pd-stat"><div class="pd-stat__k">최근 판매 개시</div><div class="pd-stat__v">${fmtSaleDate(d.versions[0]?.s) || "—"}</div></div>
+          <div class="pd-stat"><div class="pd-stat__k">판매기간</div><div class="pd-stat__v">${fmtNum(d.versions.length)}<small>개</small></div></div>
+          <div class="pd-stat"><div class="pd-stat__k">공시 문서</div><div class="pd-stat__v">${fmtNum(docs.t + docs.m + docs.s)}<small>건</small></div></div>
+          <div class="pd-stat"><div class="pd-stat__k">가입연령</div><div class="pd-stat__v" style="font-size:${d.age ? "20px" : "15px"}">${esc(ageText(d.age))}</div></div>
+        </div>
+      </section>
+
+      <section class="container pd-layout">
+        <div>
+          <div class="pd-block">
+            <div class="pd-block__head"><h2>상품 요약</h2><span>${d.excerpt ? "상품요약서 발췌 · 문장 단위로 끊어 읽기" : "요약서 텍스트 미색인"}</span></div>
+            ${d.excerpt ? `${parasHTML(d.excerpt_paras && d.excerpt_paras.length ? d.excerpt_paras : [d.excerpt_norm || d.excerpt], "is-clamped", "excerpt")}
+              ${(d.excerpt_paras || []).length > 3 ? `<button class="link-arrow" type="button" id="moreExcerpt" style="margin-top:12px">전문 보기
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>` : ""}`
+              : `<div class="pd-facts">
+                  <div><span>판매 상태</span><b>${esc(d.status || "—")}${d.versions[0]?.s ? ` · ${startText(d.versions[0].s)}` : ""}</b></div>
+                  <div><span>공시 분류</span><b>${esc([d.group, d.kind].filter(Boolean).join(" · ") || "미확보")}</b></div>
+                  <div><span>가입연령</span><b>${esc(ageText(d.age))}</b></div>
+                  <div><span>공시 문서</span><b>약관 ${docs.t} · 사업방법서 ${docs.m} · 요약서 ${docs.s}</b></div>
+                </div>
+                <p class="pd-facts__note">상품요약서 텍스트가 아직 색인되지 않아 문장 요약 대신 공시 정보를 정리했습니다. 가입시기별 약관 원문은 아래에서 바로 열 수 있습니다.</p>`}
+            ${d.caveat ? `<div class="pd-caveat"><b>공시 원문에서 확인된 감액·면책 문구</b><div class="pd-prose pd-prose--small">${(d.caveat_paras && d.caveat_paras.length ? d.caveat_paras : [d.caveat]).map((x) => `<p>${esc(x)}</p>`).join("")}</div></div>` : ""}
+            <div class="pd-tags">${tags.map((t) => `<span class="badge-v3 badge-v3--line">${esc(t)}</span>`).join("")}</div>
+          </div>
+
+          <div class="pd-block" id="periods">
+            <div class="pd-block__head"><h2>가입시기별 약관</h2><span>판매기간 ${fmtNum(d.versions.length)}개 · 가입일의 기간을 찾으세요</span></div>
+            <p style="font-size:12.5px;color:var(--ink-3);margin-bottom:14px">같은 상품도 판매기간이 바뀌면 약관이 개정됩니다. 가입일이 포함된 기간의 약관·사업방법서·상품요약서 원문을 보험사 공시실에서 바로 엽니다. 공시실이 세션을 요구해 파일이 열리지 않으면 ‘공시 원문 바로가기’의 공시실 링크를 이용하세요.</p>
+            ${renderVersions(d)}
+          </div>
+
+          <div class="pd-block">
+            <div class="pd-block__head"><h2>보장·가입 스펙</h2><span>확보된 값만 표시 · 미확보는 그대로</span></div>
+            <table class="spec-table">
+              <tbody>
+                <tr><th>보험사</th><td>${esc(d.in)}</td></tr>
+                <tr><th>공시 분류</th><td>${esc([d.group, d.kind].filter(Boolean).join(" · ") || "미확보")}</td></tr>
+                <tr><th>상품 유형</th><td>${tags.length ? tags.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="dim">상품명에서 확인된 유형 없음</span>'}</td></tr>
+                <tr><th>가입연령</th><td>${d.age ? `${esc(ageText(d.age))} <span class="dim">· ${esc(d.age_kind || "공시")} 기재 범위</span>` : '<span class="dim">미확보 — 공시 원문에서 가입연령 표를 찾지 못했습니다</span>'}
+                  ${d.age ? `<div class="spec-bar"><i style="left:${d.age[0]}%;width:${Math.max(2, d.age[1] - d.age[0])}%"></i></div>` : ""}</td></tr>
+                <tr><th>납입기간</th><td>${(d.pay || []).length ? d.pay.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="dim">미확보 — 상품요약서 납입기간 표기를 찾지 못했습니다</span>'}</td></tr>
+                <tr><th>보험기간·만기</th><td>${(d.term || []).length ? d.term.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="dim">미확보 — 상품요약서 보험기간 표기를 찾지 못했습니다</span>'}</td></tr>
+                <tr><th>갱신주기</th><td>${d.renew ? `<span class="cmp-cell-strong">${esc(d.renew)}</span>` : '<span class="dim">미확보 — 상품요약서에 갱신 표기가 없습니다</span>'}</td></tr>
+                <tr><th>판매 상태</th><td>${statusBadge(d.status)}</td></tr>
+                <tr><th>판매기간</th><td>${d.versions.length}개 · ${d.versions[0]?.s ? startText(d.versions[0].s) : "날짜 미상"}</td></tr>
+                <tr><th>공시 문서</th><td>약관 ${docs.t} · 사업방법서 ${docs.m} · 상품요약서 ${docs.s}</td></tr>
+                ${(d.variants || []).length ? `<tr><th>동일 상품 유형</th><td style="font-size:12px;font-weight:500">${esc(d.variants.slice(0, 3).join(" · "))}${d.variants.length > 3 ? ` 외 ${d.variants.length - 3}` : ""}</td></tr>` : ""}
+                <tr><th>상품 코드</th><td class="mono" style="font-size:11.5px;word-break:break-all">${(() => {
+                  const codes = d.codes || [];
+                  if (!codes.length) return "미확보";
+                  if (codes.every((c) => (c || "").length > 28)) return `생명보험협회 표준코드 ${codes.length}건`;
+                  return esc(codes.filter((c) => (c || "").length <= 28).slice(0, 3).join(", ")) + (codes.length > 3 ? ` 외 ${codes.length - 3}` : "");
+                })()}</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pd-block">
+            <div class="pd-block__head"><h2>공시 원문</h2><span>색인된 텍스트 ${fmtNum((d.summary_docs || []).length)}건</span></div>
+            ${(d.summary_docs || []).length ? `<div>${d.summary_docs.map((s) => `
+              <div class="orig-row">
+                <div>
+                  <b>${esc(s.title || "제목 미상")}</b>
+                  <span>${esc(s.kind)}${s.date ? ` · ${fmtDate(s.date)}` : ""}</span>
+                </div>
+                <div class="orig-row__links">
+                  ${s.text ? `<a class="doc-btn" href="${esc(s.text)}" target="_blank" rel="noopener">텍스트 원문</a>` : ""}
+                  ${s.url ? `<a class="doc-btn" href="${esc(s.url)}" target="_blank" rel="noopener">PDF ↗</a>` : ""}
+                </div>
+              </div>`).join("")}</div>` : '<p style="font-size:12.5px;color:var(--ink-3)">이 상품에 연결된 색인 텍스트가 없습니다. 위 판매기간의 PDF나 보험사 공시실 링크에서 확인하세요.</p>'}
+          </div>
+        </div>
+
+        <aside class="pd-aside">
+          <div class="pd-aside__sticky">
+            <div class="pd-card">
+              <div class="pd-card__title">한눈에</div>
+              <dl>
+                <div><dt>보험사</dt><dd>${esc(d.in)}</dd></div>
+                <div><dt>판매 상태</dt><dd>${esc(d.status || "—")}</dd></div>
+                <div><dt>최근 개정</dt><dd>${fmtSaleDate(d.versions[0]?.s) || "—"}</dd></div>
+                <div><dt>가입연령</dt><dd>${esc(ageText(d.age))}</dd></div>
+                <div><dt>문서</dt><dd>${fmtNum(docs.t + docs.m + docs.s)}건</dd></div>
+              </dl>
+              <button class="btn-v3" type="button" id="asideCompare">유사 상품 ${state.peers.length}개와 비교</button>
+              <div class="pd-card__note">같은 보종·다른 보험사 상품을 자동으로 골랐습니다. 비교 화면에서 바꿀 수 있습니다.</div>
+            </div>
+            <a class="pd-card pd-case-link" id="caseLink" href="${ROOT}cases.html" hidden>
+              <div class="pd-card__title">지급분쟁 사례</div>
+              <b>${esc(state.caseCat || "")} 사례 확인</b>
+              <span>금감원 결정·법원 판결에서 이 보종의 지급 거절·인정 지점을 봅니다.</span>
+            </a>
+            <a class="pd-card pd-case-link" id="insCaseLink" href="${ROOT}cases.html" hidden>
+              <div class="pd-card__title">${esc(d.in)} 지급 사례</div>
+              <b id="insCaseTitle">보험사별 사례 보기</b>
+              <span>법원 판결·보도에서 이 보험사 이름이 확인된 사건만 모았습니다.</span>
+            </a>
+            <div class="pd-card">
+              <div class="pd-card__title">공시 원문 바로가기</div>
+              ${lT ? `<a class="side-doc" href="${esc(lT.url)}" target="_blank" rel="noopener">약관 · ${periodLabel(lT.period)} ↗</a>` : ""}
+              ${lM ? `<a class="side-doc" href="${esc(lM.url)}" target="_blank" rel="noopener">사업방법서 · ${periodLabel(lM.period)} ↗</a>` : ""}
+              ${lS ? `<a class="side-doc" href="${esc(lS.url)}" target="_blank" rel="noopener">상품요약서 · ${periodLabel(lS.period)} ↗</a>` : ""}
+              ${!lT && !lM && !lS ? '<div style="font-size:12px;color:var(--ink-3)">공시 파일 링크가 없습니다.</div>' : ""}
+              <a class="side-doc" href="${esc((state.meta.insurers.find((x) => x.id === d.i) || {}).homepage || "#")}" target="_blank" rel="noopener">${esc(d.in)} 공시실 ↗</a>
+            </div>
+            <div class="pd-card">
+              <div class="pd-card__title">같은 보종의 다른 상품</div>
+              ${state.peers.length ? state.peers.map((p) => `
+                <a class="pd-mini" href="${ROOT}product.html?k=${esc(p.k)}">
+                  ${logoHTML(state.meta.insurers.find((x) => x.id === p.i) || { name: p.in })}
+                  <span><span class="pd-mini__name">${esc(p.n)}</span><span class="pd-mini__meta">${esc(p.in)} · ${esc(p.st)}</span></span>
+                </a>`).join("") : '<div style="font-size:12px;color:var(--ink-3)">비교할 다른 보험사 상품이 없습니다.</div>'}
+            </div>
+          </div>
+        </aside>
+      </section>`;
+
+    $("#moreExcerpt")?.addEventListener("click", () => {
+      const el = $("#excerpt");
+      el.classList.toggle("is-clamped");
+      $("#moreExcerpt").childNodes[0].nodeValue = el.classList.contains("is-clamped") ? "전문 보기" : "접기";
+    });
+    $$("[data-more]").forEach((b) => b.addEventListener("click", () => {
+      const list = $(`[data-morelist="${CSS.escape(b.dataset.more)}"]`);
+      if (list) list.hidden = !list.hidden;
+    }));
+    $("#allPeriods")?.addEventListener("click", () => { state.showAllPeriods = true; render(); });
+    $("#pickBtn").addEventListener("click", () => {
+      try {
+        const set = new Set(JSON.parse(sessionStorage.getItem("insu.picked") || "[]"));
+        set.add(d.k);
+        sessionStorage.setItem("insu.picked", JSON.stringify([...set].slice(0, 4)));
+        sessionStorage.setItem("insu.pickedCat", d.c);
+        $("#pickBtn").textContent = "비교에 담았습니다";
+      } catch (e) { /* ignore */ }
+    });
+    $("#asideCompare").addEventListener("click", () => {
+      if (state.peers.length < 1) { location.href = `${ROOT}compare.html?c=${encodeURIComponent(d.c)}&ids=${encodeURIComponent(d.k)}`; return; }
+      location.href = `${ROOT}compare.html?c=${encodeURIComponent(d.c)}&ids=${encodeURIComponent(cmpAll.join(","))}`;
+    });
+  }
+
+  boot();
+})();

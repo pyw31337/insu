@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
 <link rel="stylesheet" href="css/insu.css">
 <link rel="stylesheet" href="css/lds-controls.css">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261208h">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261208i">
 
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -651,7 +651,7 @@ function renderInsurers(){
     </button>`;
   }).join('');
   $$('[data-ins]').forEach(el => el.onclick = () => { S.insurer = el.dataset.ins; renderInsurers(); renderSummary(); renderHeroCard(); renderJudge(); });
-  $('#insCountChip').textContent = `보험사 ${S.providers.length}`;
+  if ($('#insCountChip')) $('#insCountChip').textContent = `보험사 ${S.providers.length}`;
 }
 
 function renderGenerations(){
@@ -1352,7 +1352,7 @@ function renderStats(){
   $('#stDocs').textContent = docs.toLocaleString();
   const insWith = new Set(S.docs.map(d => d.insurer).filter(Boolean)).size;
   const pIns = (S.prodIndex?.counts || {}).insurers || 0;
-  $('#stDocsNote').textContent = `${S.providers.length}개사 중 ${insWith}개사 텍스트 · ${pIns}개사 상품`;
+  if ($('#stDocsNote')) $('#stDocsNote').textContent = `${S.providers.length}개사 중 ${insWith}개사 텍스트 · ${pIns}개사 상품`;
   if ($('#stTypes')) $('#stTypes').textContent = (S.cats.length || 0).toLocaleString();
   if ($('#stTypesNote')) $('#stTypesNote').textContent = `상품 ${(pc.products||0).toLocaleString()}건과 약관 색인을 보종별로 연결`;
   if ($('#stAssoc')) $('#stAssoc').textContent = assocN.toLocaleString();
@@ -1364,9 +1364,9 @@ function renderStats(){
   if ($('#stProductsNote')) $('#stProductsNote').textContent = `판매기간 ${(pc.versions||0).toLocaleString()}건 · 원문 링크 ${(pc.documents||0).toLocaleString()}건`;
   if ($('#stScen')) $('#stScen').textContent = S.scenarios.length;
   if ($('#stScenNote')) $('#stScenNote').textContent = `약관·판례·필요서류가 정리된 쟁점 · 큐레이션 ${S.curated.length}건`;
-  $('#insCountChip').textContent = `보험사 ${S.providers.length}`;
+  if ($('#insCountChip')) $('#insCountChip').textContent = `보험사 ${S.providers.length}`;
   const today = new Date();
-  $('#heroDate').textContent = `${today.getFullYear()}.${String(today.getMonth()+1).padStart(2,'0')}`;
+  if ($('#heroDate')) $('#heroDate').textContent = `${today.getFullYear()}.${String(today.getMonth()+1).padStart(2,'0')}`;
   if ($('#fssStamp')) $('#fssStamp').innerHTML = `수집 ${fssCollected}건 · 중복 ${c.fss_duplicates_removed || 33}건 정리<br>게시일 확인 ${c.fss_with_date || 0}건`;
 }
 
@@ -1706,7 +1706,7 @@ function bind(){
   document.documentElement.classList.add('is-ready');
 })();
 </script>
-<script src="js/v3.js?v=20261208e"></script>
+<script src="js/v3.js?v=20261208g"></script>
 <script>window.LI && window.LI.initHeader("claim");</script>
 <script src="js/lds-controls.js"></script>
 </body>

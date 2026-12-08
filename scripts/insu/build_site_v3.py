@@ -283,6 +283,11 @@ def main() -> int:
     today = date.today().isoformat()
     list_out: dict[str, list] = defaultdict(list)
     cat_counts: dict[str, dict] = defaultdict(lambda: {"products": 0, "insurers": set(), "versions": 0, "docs": 0})
+    # 이 보종 화면이 함께 보여 주는 보종 묶음. 3대 진단비는 이름 그대로 암·뇌·심장을 아우르므로
+    # 카드의 상품 수·원문 수를 세 보종 합집합으로 센다(카드와 보종 화면이 같은 모집단).
+    CAT_SCOPE = {"critical_illness": ("critical_illness", "cancer", "brain_heart")}
+    cat_doc_shas: dict[str, set] = defaultdict(set)
+    matched_all: set[str] = set()
     products_out: list[dict] = []
     detail_dir = OUT / "product"
     detail_dir.mkdir(parents=True, exist_ok=True)
@@ -363,6 +368,9 @@ def main() -> int:
                     break
         categories = [classify(g["n"], g["group"], g["kind"], g["in"])]
         category = categories[0]
+        for _dd in matched_docs:
+            cat_doc_shas[category or "other"].add(_dd["sha256"])
+            matched_all.add(_dd["sha256"])
         tags = tags_for(g["n"])
         spec_score = sum(bool(x) for x in (age, tags, caveat, pay, term, excerpt))
         entry = {
@@ -412,6 +420,31 @@ def main() -> int:
         (detail_dir / f"{entry['k']}.json").write_text(
             json.dumps(detail, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
+    # 색인 문서 중 어느 상품에도 붙지 않은 문서는 상품명으로 보종을 정해 센다
+    for _d in docs:
+        if _d["sha256"] in matched_all:
+            continue
+        _c = classify(_d.get("product_name") or _d.get("title") or "", "", "", _d.get("insurer") or "")
+        if _c:
+            cat_doc_shas[_c].add(_d["sha256"])
+
+    # 보종별 원문 문서 수(고유 문서) · 통합 보종은 범위 안 보종을 합집합으로
+    for _cid in list(cat_counts.keys()) + [c["id"] for c in cats_raw]:
+        _scope = CAT_SCOPE.get(_cid, (_cid,))
+        _shas: set[str] = set()
+        for _m in _scope:
+            _shas |= cat_doc_shas.get(_m, set())
+        cat_counts[_cid]["docs"] = len(_shas)
+        if _cid in CAT_SCOPE:
+            _merged: dict[str, dict] = {}
+            for _m in _scope:
+                for _e in list_out.get(_m, []):
+                    _merged.setdefault(_e["k"], _e)
+            list_out[_cid] = list(_merged.values())
+            cat_counts[_cid]["products"] = len(_merged)
+            cat_counts[_cid]["insurers"] = {e["i"] for e in _merged.values()}
+            cat_counts[_cid]["versions"] = sum(e["v"] for e in _merged.values())
+
     # ---------------------------------------------------------- 목록 정렬
     status_rank = {"판매중": 0, "판매중지": 1, "": 2}
 
@@ -430,6 +463,8 @@ def main() -> int:
             "id": c["id"], "name": c["name"], "short": c.get("short") or c["name"],
             "description": c.get("description") or "",
             "products": cc["products"], "versions": cc["versions"], "docs": cc["docs"],
+            "doc_basis": "고유 원문 문서",
+            **({"scope": "암·뇌·심장 통합"} if c["id"] in CAT_SCOPE else {}),
             "insurer_count": len(cc["insurers"]),
             "insurers": [{"name": k, "products": v} for k, v in insurers.most_common()],
             "subcategories": [
@@ -494,6 +529,14 @@ def main() -> int:
     all_rows = sorted(products_out, key=lambda p: (status_rank.get(p["st"], 2), p["in"], p["n"]))
     (OUT / "list" / "all.json").write_text(
         json.dumps(all_rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    # 상품별 정적 HTML(product/<k>.html) — 공유 카드·크롤러가 읽는 OG 메타를 상품 값으로
+    try:
+        sys.path.insert(0, str(ROOT / "scripts" / "insu"))
+        from build_product_pages import build_pages
+        build_pages()
+    except Exception as e:  # noqa: BLE001
+        print("상품 상세 정적 페이지 생성 실패:", e)
 
     print(f"상품 {len(products_out)} · 분류 {len(products_out) - len(other)} · 기타 {len(other)}")
     for c in cats_meta:

@@ -22,6 +22,8 @@
   const today = new Date();
   const todayISO = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
 
+  // product/<k>.html 처럼 한 단계 아래에서 열리는 페이지는 window.INSU_ROOT="../" 로 사이트 루트를 알려 준다
+  const BASE = window.INSU_ROOT || "";
   const store = new Map();
   async function fetchJSON(url, retry = 1) {
     if (store.has(url)) return store.get(url);
@@ -74,8 +76,10 @@
      한쪽이 없으면 있는 쪽으로, 둘 다 없으면 이니셜로 폴백한다. */
   function logoHTML(ins, cls = "", shape = "symbol") {
     const name = esc(ins?.name || ins?.in || "");
-    const sym = ins?.symbol ? esc(ins.symbol) : "";
-    const lg = ins?.logo ? esc(ins.logo) : "";
+    /* 로고 경로는 사이트 루트 기준 상대경로다 — product/<k>.html(한 단계 아래)에서도 열리도록 BASE를 붙인다 */
+    const rel = (u) => (u && !/^(https?:|data:|\/)/.test(u) ? BASE + u : u);
+    const sym = ins?.symbol ? esc(rel(ins.symbol)) : "";
+    const lg = ins?.logo ? esc(rel(ins.logo)) : "";
     /* chip: 18~20px 자리. 글자와 섞인 록업(워드마크)은 뭉개져서 안 보이므로 이미지를 생략한다. */
     if (shape === "chip" && ins?.symbol_shape === "lockup") return "";
     const pick = shape === "logo" ? (lg || sym) : (sym || lg);
@@ -99,14 +103,14 @@
 
   function headerHTML(page) {
     const links = NAV.map(([key, href, label]) =>
-      `<a href="${href}"${key === page ? ' class="is-active" aria-current="page"' : ""}>${label}</a>`).join("");
+      `<a href="${BASE}${href}"${key === page ? ' class="is-active" aria-current="page"' : ""}>${label}</a>`).join("");
     const mobile = NAV.map(([key, href, label]) =>
-      `<a href="${href}">${label}<span>${key === page ? "현재" : ""}</span></a>`).join("");
+      `<a href="${BASE}${href}">${label}<span>${key === page ? "현재" : ""}</span></a>`).join("");
     return `
 <header class="site-header">
   <div class="container site-header__in">
-    <a class="brand" href="index.html" aria-label="렛츠인슈 홈">
-      <img class="brand__sym" src="favicon-64.png" alt="" width="22" height="22" decoding="async">
+    <a class="brand" href="${BASE}index.html" aria-label="렛츠인슈 홈">
+      <img class="brand__sym" src="${BASE}favicon-64.png" alt="" width="22" height="22" decoding="async">
       <span class="brand__word">렛츠인슈</span>
     </a>
     <nav class="site-nav" aria-label="주 메뉴">${links}</nav>
@@ -148,13 +152,13 @@
       </details>
     </div>
     <div class="site-footer__links">
-      <a href="products.html">상품 탐색</a>
-      <a href="compare.html">스펙 비교</a>
-      <a href="cases.html">지급분쟁 사례</a>
-      <a href="rankings.html">순위·통계</a>
-      <a href="terms.html">가입일별 약관</a>
-      <a href="news.html">협회·소식</a>
-      <a href="claim.html">청구 판정</a>
+      <a href="${BASE}products.html">상품 탐색</a>
+      <a href="${BASE}compare.html">스펙 비교</a>
+      <a href="${BASE}cases.html">지급분쟁 사례</a>
+      <a href="${BASE}rankings.html">순위·통계</a>
+      <a href="${BASE}terms.html">가입일별 약관</a>
+      <a href="${BASE}news.html">협회·소식</a>
+      <a href="${BASE}claim.html">청구 판정</a>
     </div>
   </div>
 </footer>`;
@@ -163,7 +167,7 @@
   let allIndex = null;
   async function ensureIndex() {
     if (allIndex) return allIndex;
-    allIndex = await fetchJSON("data/site/list/all.json");
+    allIndex = await fetchJSON(`${BASE}data/site/list/all.json`);
     return allIndex;
   }
 
@@ -228,7 +232,7 @@
     const insLogos = {};
     const catMapReady = async () => {
       try {
-        const [cats, meta] = await Promise.all([fetchJSON("data/site/cats.json"), fetchJSON("data/site/meta.json")]);
+        const [cats, meta] = await Promise.all([fetchJSON(`${BASE}data/site/cats.json`), fetchJSON(`${BASE}data/site/meta.json`)]);
         cats.forEach((c) => (catNames[c.id] = c.short || c.name));
         meta.insurers.forEach((x) => { if (x.logo || x.symbol) insLogos[x.id] = { name: x.name, logo: x.logo, symbol: x.symbol }; });
       } catch (e) { /* 라벨은 기본값 */ }

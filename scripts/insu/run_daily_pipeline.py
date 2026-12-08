@@ -120,7 +120,7 @@ def main() -> int:
                           [sys.executable, "scripts/insu/sync_archive.py"], timeout=900))
     steps.append(step("정합성 검사", [sys.executable, "scripts/insu/check_consistency.py"], timeout=300))
     if args.publish:
-        steps.append(step("배포(main 커밋·푸시)", ["git", "add", "data"], timeout=300))
+        steps.append(step("배포(main 커밋·푸시)", ["git", "add", "data", "product"], timeout=300))
         msg = f"chore(insu): daily harvest {datetime.now(timezone.utc):%Y-%m-%d %H:%M}Z"
         steps.append(step("배포 커밋", ["sh", "-c",
                                         "git diff --cached --quiet || git -c user.name=letsinsu-bot "
