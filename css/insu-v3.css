@@ -812,6 +812,8 @@ body.no-scroll { overflow: hidden; }
 .case-row__body { min-width: 0; }
 .case-row__title { display: block; font-size: 14.5px; font-weight: 640; letter-spacing: -.015em; line-height: 1.42; word-break: keep-all;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.case-row__note { display: block; margin-top: 3px; font-size: 12px; line-height: 1.5; color: var(--ink-2);
+  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 .case-row__meta { display: block; margin-top: 4px; font-size: 11px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .case-row__cat { font-size: 11.5px; color: var(--ink-2); }
 .out-chip { font-size: 10.5px; font-weight: 650; padding: 3px 7px; border-radius: 999px; text-align: center; white-space: nowrap; }
@@ -946,7 +948,8 @@ body.no-scroll { overflow: hidden; }
 .case-ins-name { font-size: 13px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
 .case-ins-date { margin-left: auto; font-variant-numeric: tabular-nums; }
 .case-ins-row__title { margin-top: 8px; font-size: 15.5px; font-weight: 650; line-height: 1.45; letter-spacing: -.01em; color: var(--ink); }
-.case-ins-row__sum { margin-top: 8px; font-size: 13px; line-height: 1.75; color: var(--ink-2); max-width: 82ch; }
+.case-ins-row__sum { margin-top: 8px; font-size: 13px; line-height: 1.7; color: var(--ink-2); max-width: 82ch;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .case-ins-row__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; font-size: 11.5px; color: var(--ink-3); }
 @media (max-width: 700px) {
   .case-ins-head h2 { font-size: 19px; }
