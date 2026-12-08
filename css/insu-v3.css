@@ -1033,3 +1033,7 @@ body.no-scroll { overflow: hidden; }
 
 /* 모바일에서도 헤더 우측 액션([검색][로그인])을 오른쪽 끝에 붙인다 */
 .header-tools { margin-left: auto; }
+
+/* 다크 모드 — 보험사 로고는 투명 PNG(어두운 잉크)라 어두운 배경에서 사라진다.
+   작은 흰 타일 위에 올려 브랜드 색을 유지한 채 보이게 한다. */
+html[data-theme="dark"] .logo-img { background: #F4F4F5; border-radius: 6px; padding: 2px; }
