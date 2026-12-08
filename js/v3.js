@@ -69,9 +69,17 @@
   };
   const icon = (id) => ICONS[id] || ICONS.other;
 
-  function logoHTML(ins, cls = "") {
+  /* 심볼(정사각 마크)과 로고(가로형)를 구분한다(LDS v5 §9.1).
+     작은 자리(칩·목록 뱃지·검색 결과)는 심볼, 넓은 자리(상세·비교 헤더)는 로고.
+     한쪽이 없으면 있는 쪽으로, 둘 다 없으면 이니셜로 폴백한다. */
+  function logoHTML(ins, cls = "", shape = "symbol") {
     const name = esc(ins?.name || ins?.in || "");
-    const src = ins?.logo ? esc(ins.logo) : "";
+    const sym = ins?.symbol ? esc(ins.symbol) : "";
+    const lg = ins?.logo ? esc(ins.logo) : "";
+    /* chip: 18~20px 자리. 글자와 섞인 록업(워드마크)은 뭉개져서 안 보이므로 이미지를 생략한다. */
+    if (shape === "chip" && ins?.symbol_shape === "lockup") return "";
+    const pick = shape === "logo" ? (lg || sym) : (sym || lg);
+    const src = pick || "";
     if (src) {
       return `<span class="logo ${cls}" style="display:inline-block;position:relative"><img class="logo-img ${cls}" src="${src}" alt="${name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-grid'"><span class="logo-fallback ${cls}" style="display:none">${name.slice(0, 4)}</span></span>`;
     }
@@ -203,7 +211,7 @@
       }
       results.innerHTML = rows.map((p) => `
         <a class="search-hit" href="product.html?k=${esc(p.k)}">
-          ${logoHTML({ name: p.in, logo: insLogos[p.i] })}
+          ${logoHTML(insLogos[p.i] || { name: p.in })}
           <span class="search-hit__body">
             <span class="search-hit__name">${esc(p.n)}</span>
             <span class="search-hit__meta">${esc(p.in)} · ${fmtSaleDate(p.d) || "판매일 미상"} · ${p.st || "상태 미상"}</span>
@@ -218,7 +226,7 @@
       try {
         const [cats, meta] = await Promise.all([fetchJSON("data/site/cats.json"), fetchJSON("data/site/meta.json")]);
         cats.forEach((c) => (catNames[c.id] = c.short || c.name));
-        meta.insurers.forEach((x) => { if (x.logo) insLogos[x.id] = x.logo; });
+        meta.insurers.forEach((x) => { if (x.logo || x.symbol) insLogos[x.id] = { name: x.name, logo: x.logo, symbol: x.symbol }; });
       } catch (e) { /* 라벨은 기본값 */ }
     };
     catLabel = (id) => catNames[id] || (id === "other" ? "기타" : id);

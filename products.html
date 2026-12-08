@@ -8,7 +8,7 @@
 <title>상품 탐색 — 렛츠인슈</title>
 <meta name="description" content="16개 보종의 실제 판매 상품을 보험사·판매 상태·키워드로 찾고, 가입시기별 약관과 상품요약서로 바로 이동합니다.">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261208e">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261208f">
 
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -38,7 +38,7 @@
 <div id="site-header"></div>
 <main id="app"></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261208b"></script>
+<script src="js/v3.js?v=20261208c"></script>
 <script>
 (function () {
   const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, icon, logoHTML, initHeader, lockPicker } = window.LI;
@@ -170,7 +170,11 @@
               </div>
             </div>
           </div>
-          <div class="ins-filter" id="insFilter"></div>
+          <div class="ins-filter is-folded" id="insFilter" role="group" aria-label="보험사 필터"></div>
+          <button class="ins-filter__toggle" id="insToggle" type="button" aria-expanded="false" aria-controls="insFilter" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            <span id="insToggleLabel">보험사 전체 보기</span>
+          </button>
         </div>
       </div>
 
@@ -210,21 +214,54 @@
     return notes[cat.id] ? `<div class="cat-note">${notes[cat.id]}</div>` : "";
   }
 
+  /* 보험사 칩은 가로 스크롤 대신 줄바꿈 + 접기(LDS v5 §4).
+     접힌 상태에서 처음 FOLD 개만 보이고, '전체 보기'로 펼친다. 선택된 칩은 배경을 채운다(§5). */
+  const FOLD = window.matchMedia("(max-width: 640px)").matches ? 6 : 10;
+
   function renderFilters() {
     const counts = {};
     state.rows.forEach((p) => { counts[p.in] = (counts[p.in] || 0) + 1; });
     const ins = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-    $("#insFilter").innerHTML = `
-      <button class="ins-chip ${state.insurer === "" ? "is-on" : ""}" type="button" data-ins="">전체 보험사 <span>${fmtNum(state.rows.length)}</span></button>
-      ${ins.map(([name, n]) => {
-        const row = state.rows.find((p) => p.in === name);
-        return `<button class="ins-chip ${state.insurer === name ? "is-on" : ""}" type="button" data-ins="${esc(name)}">${logoHTML({ name, logo: (state.logoMap[row.i] || {}).logo })}${esc(name)} <span>${n}</span></button>`;
-      }).join("")}`;
+    const all = `<button class="ins-chip ${state.insurer === "" ? "is-on" : ""}" type="button" data-ins="">전체 보험사 <span>${fmtNum(state.rows.length)}</span></button>`;
+    const chips = ins.map(([name, n], idx) => {
+      const row = state.rows.find((p) => p.in === name);
+      return `<button class="ins-chip${idx >= FOLD ? " ins-chip--extra" : ""} ${state.insurer === name ? "is-on" : ""}" type="button" data-ins="${esc(name)}" aria-pressed="${state.insurer === name}">${logoHTML(Object.assign({ name }, state.logoMap[row.i] || {}), "", "chip")}${esc(name)} <span>${n}</span></button>`;
+    }).join("");
+    $("#insFilter").innerHTML = all + chips;
+
+    const toggle = $("#insToggle");
+    const stray = ins.length - FOLD;
+    const needFold = stray > 0;
+    toggle.hidden = !needFold;
+    if (needFold) {
+      $("#insToggleLabel").textContent = $("#insFilter").classList.contains("is-folded")
+        ? `보험사 ${ins.length}곳 전체 보기` : "접기";
+      toggle.setAttribute("aria-expanded", String(!$("#insFilter").classList.contains("is-folded")));
+    }
     $$("[data-ins]").forEach((b) => b.addEventListener("click", () => {
       state.insurer = b.dataset.ins; state.shown = PAGE;
-      $$("[data-ins]").forEach((x) => x.classList.toggle("is-on", x === b));
+      $$("[data-ins]").forEach((x) => {
+        const on = x === b;
+        x.classList.toggle("is-on", on);
+        x.setAttribute("aria-pressed", String(on));
+      });
+      /* 접힌 칩을 골랐으면 펼쳐서 어디가 선택됐는지 보이게 한다. */
+      if (b.classList.contains("ins-chip--extra")) {
+        $("#insFilter").classList.remove("is-folded");
+        const t = $("#insToggle"); if (t) { $("#insToggleLabel").textContent = "접기"; t.setAttribute("aria-expanded", "true"); }
+      }
       apply();
     }));
+    if (needFold && !toggle.dataset.bound) {
+      toggle.dataset.bound = "1";
+      toggle.addEventListener("click", () => {
+        const f = $("#insFilter");
+        f.classList.toggle("is-folded");
+        const folded = f.classList.contains("is-folded");
+        $("#insToggleLabel").textContent = folded ? `보험사 ${ins.length}곳 전체 보기` : "접기";
+        toggle.setAttribute("aria-expanded", String(!folded));
+      });
+    }
   }
 
   function apply() {
@@ -261,7 +298,7 @@
       const on = state.picked.has(p.k);
       return `
       <div class="product-row">
-        <a class="product-row__logo" href="product.html?k=${esc(p.k)}" aria-label="${esc(p.n)}">${logoHTML({ name: p.in, logo: (state.logoMap[p.i] || {}).logo })}</a>
+        <a class="product-row__logo" href="product.html?k=${esc(p.k)}" aria-label="${esc(p.n)}">${logoHTML(Object.assign({ name: p.in }, state.logoMap[p.i] || {}))}</a>
         <div class="product-row__main">
           <a class="product-row__name" href="product.html?k=${esc(p.k)}" title="${esc(p.n)}">${esc(p.n)}</a>
           <div class="product-row__meta">
