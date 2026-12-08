@@ -56,6 +56,11 @@ TARGETS: list[tuple[str, str, str]] = [
     # ── 보험다모아
     ("insmarket_home", "https://www.e-insmarket.or.kr/", "보험다모아 홈"),
     ("insmarket_cim", "https://www.e-insmarket.or.kr/ciminfo/CIMInfo.knia", "보험다모아 운영안내"),
+    ("insmarket_mins", "https://www.e-insmarket.or.kr/mins/minsInsList.knia?prdtSmlClsCd=G004", "보험다모아 실손 비교목록"),
+    ("insmarket_guarantee", "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+     "보험다모아 보장성 비교목록"),
+    # ── 흥국화재 첨부 다운로드 함수 정의(파일 URL 조립 규칙 확인)
+    ("heungkuk_commonjs", "https://www.heungkukfire.co.kr/common/js/cyber_common.js", "흥국화재 공통 스크립트"),
 ]
 
 DOC_HINT = re.compile(r"(pdf|hwp|hwpx|download|filedown|fileDown|file_down|attach|atch|\.zip|\.doc)", re.I)
