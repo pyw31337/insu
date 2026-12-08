@@ -2,12 +2,12 @@
 """렛츠인슈 v3 사이트 데이터 빌더.
 
 공시 카탈로그(data/insu_products/*.json)와 공시문서 색인(data/insu_document_index.json)만
-사용해 16보종 → 상품 목록 → 상품 상세 → 비교 화면용 정적 JSON을 만든다.
+사용해 보종 → 상품 목록 → 상품 상세 → 비교 화면용 정적 JSON을 만든다.
 모든 숫자·문구는 위 원천에서 센 값/발췌한 문장이며, 없는 값은 만들지 않는다(RULE #75).
 
 출력
     data/site/meta.json                홈·공통 메타(보종 요약, 보험사, 수집 현황)
-    data/site/cats.json                16보종 + 보조 카테고리
+    data/site/cats.json                보종 카드(암·뇌심장은 3대 진단비로 접힘)
     data/site/list/<category>.json     보종별 상품 목록(필터·검색·비교 선택용)
     data/site/list/all.json            전체 상품 검색 인덱스
     data/site/product/<key>.json       상품 상세(판매기간별 약관 링크, 스펙 발췌)
@@ -57,6 +57,13 @@ def norm_full(value: str) -> str:
 
 
 # ------------------------------------------------------------------ 분류
+# 암·뇌심장은 3대 진단비 안으로 접는다(2026-12-08 사용자 결정).
+# 상품은 한 번만 세고, 세부 보종은 "구획(section)"으로 남겨 3대 진단비 안에서 골라 본다.
+SECTION_MERGE = {"cancer": "critical_illness", "brain_heart": "critical_illness"}
+SECTION_NAME = {"cancer": "암", "brain_heart": "뇌·심장", "critical_illness": "3대 진단"}
+MERGED_SCOPE = {"critical_illness": "암·뇌심장 통합"}
+
+
 def classify(name: str, group: str = "", kind: str = "", insurer: str = "") -> str | None:
     n = name or ""
     if insurer:
@@ -287,6 +294,10 @@ def main() -> int:
     today = date.today().isoformat()
     list_out: dict[str, list] = defaultdict(list)
     cat_counts: dict[str, dict] = defaultdict(lambda: {"products": 0, "insurers": set(), "versions": 0, "docs": 0})
+    cat_docs: dict[str, set] = defaultdict(set)
+    sec_counts: dict[str, dict] = defaultdict(lambda: {"products": 0, "insurers": set(), "versions": 0})
+    sec_docs: dict[str, set] = defaultdict(set)
+    sec_cov_stats: dict[str, dict[str, dict[str, list[int]]]] = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
     products_out: list[dict] = []
     detail_dir = OUT / "product"
     detail_dir.mkdir(parents=True, exist_ok=True)
@@ -365,8 +376,10 @@ def main() -> int:
                 caveat = caveat_for(text)
                 if caveat:
                     break
-        categories = [classify(g["n"], g["group"], g["kind"], g["in"])]
-        category = categories[0]
+        raw_cat = classify(g["n"], g["group"], g["kind"], g["in"])
+        category = SECTION_MERGE.get(raw_cat, raw_cat)
+        # 세부 구획: 3대 진단비로 접히는 암·뇌심장은 자기 이름을 유지한다.
+        section = raw_cat if category == "critical_illness" else None
         tags = tags_for(g["n"])
         # ---- 보장(담보) 정규화: 요약서 표에서 읽은 담보를 표준 축으로 모은다
         cov: dict[str, dict] = {}
@@ -387,6 +400,7 @@ def main() -> int:
         spec_score = sum(bool(x) for x in (age, tags, caveat, pay, term, excerpt))
         entry = {
             "k": "", "i": ins_id, "in": g["in"], "n": g["n"], "c": category or "other",
+            "sec": section or "",
             "st": status, "d": latest.get("s") or "", "v": len(versions),
             "vc": len(g["codes"]), "tags": tags[:8], "age": age or 0,
             "cc": len(cov),
@@ -403,6 +417,15 @@ def main() -> int:
             cc["insurers"].add(ins_id)
             cc["versions"] += len(versions)
             cc["docs"] += sum(doc_count.values())
+            # 카드의 '원문'은 판매기간·문서 링크 수가 아니라 고유 원문(sha) 수로 센다.
+            cat_docs[category].update(d["sha256"] for d in matched_docs if d.get("sha256"))
+        if section:
+            sec_counts[section]["products"] += 1
+            sec_counts[section]["insurers"].add(ins_id)
+            sec_counts[section]["versions"] += len(versions)
+            sec_docs[section].update(d["sha256"] for d in matched_docs if d.get("sha256"))
+            for k, v in cov.items():
+                sec_cov_stats[section][k][v["unit"]].append(v["won"])
         # 상세 파일
         detail = {
             "k": entry["k"], "i": ins_id, "in": g["in"], "n": g["n"],
@@ -447,12 +470,34 @@ def main() -> int:
     # ---------------------------------------------------------- 카테고리 메타
     cats_meta = []
     for c in cats_raw:
-        cc = cat_counts[c["id"]]
-        insurers = Counter(p["in"] for p in list_out.get(c["id"], []))
-        cats_meta.append({
-            "id": c["id"], "name": c["name"], "short": c.get("short") or c["name"],
+        cid = c["id"]
+        if cid in SECTION_MERGE:
+            # 접힌 카드: 카드로는 그리지 않고, 3대 진단비 안의 구획 필터로만 쓴다.
+            sc = sec_counts[cid]
+            insurers = Counter(p["in"] for p in list_out.get(SECTION_MERGE[cid], []) if p.get("sec") == cid)
+            cats_meta.append({
+                "id": cid, "name": c["name"], "short": c.get("short") or c["name"],
+                "description": c.get("description") or "",
+                "products": sc["products"], "versions": sc["versions"],
+                "docs": len(sec_docs[cid]), "doc_basis": "고유 원문 문서",
+                "insurer_count": len(sc["insurers"]),
+                "insurers": [{"name": k, "products": v} for k, v in insurers.most_common()],
+                "subcategories": [
+                    {"name": s.get("name"), "clause": s.get("key_clause") or "",
+                     "topics": [d.get("topic") for d in (s.get("major_disputes") or [])[:2]]}
+                    for s in (c.get("subcategories") or [])
+                ],
+                "hidden": True, "merged_into": SECTION_MERGE[cid],
+                "scope": SECTION_NAME[cid],
+            })
+            continue
+        cc = cat_counts[cid]
+        insurers = Counter(p["in"] for p in list_out.get(cid, []))
+        card = {
+            "id": cid, "name": c["name"], "short": c.get("short") or c["name"],
             "description": c.get("description") or "",
-            "products": cc["products"], "versions": cc["versions"], "docs": cc["docs"],
+            "products": cc["products"], "versions": cc["versions"],
+            "docs": len(cat_docs[cid]), "doc_basis": "고유 원문 문서",
             "insurer_count": len(cc["insurers"]),
             "insurers": [{"name": k, "products": v} for k, v in insurers.most_common()],
             "subcategories": [
@@ -460,14 +505,27 @@ def main() -> int:
                  "topics": [d.get("topic") for d in (s.get("major_disputes") or [])[:2]]}
                 for s in (c.get("subcategories") or [])
             ],
-        })
+        }
+        if cid in MERGED_SCOPE:
+            card["scope"] = MERGED_SCOPE[cid]
+            card["sections"] = [
+                {"id": sid, "name": SECTION_NAME[sid],
+                 "products": sec_counts[sid]["products"], "docs": len(sec_docs[sid]),
+                 "insurer_count": len(sec_counts[sid]["insurers"])}
+                for sid in ("cancer", "brain_heart", "critical_illness")
+                if sec_counts[sid]["products"]
+            ]
+        cats_meta.append(card)
 
+    visible_cats = [c for c in cats_meta if not c.get("hidden")]
     other = list_out.get("other", [])
     meta = {
         "schema": "letsinsu.site.v3",
         "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "counts": {
-            "categories": len(cats_meta),
+            "categories": len(visible_cats),
+            "categories_all": len(cats_meta),
+            "categories_merged": sorted(c["id"] for c in cats_meta if c.get("hidden")),
             "products": len(products_out),
             "categorized": len(products_out) - len(other),
             "versions": sum(p["v"] for p in products_out),
@@ -514,6 +572,13 @@ def main() -> int:
     for cid, rows in list_out.items():
         (OUT / "list" / f"{cid}.json").write_text(
             json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        for merged_id, target in SECTION_MERGE.items():
+            if target != cid:
+                continue
+            # 접기 전 링크(products.html?c=cancer 등)가 깨지지 않도록 구획별 목록을 함께 둔다.
+            (OUT / "list" / f"{merged_id}.json").write_text(
+                json.dumps([p for p in rows if p.get("sec") == merged_id],
+                           ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     all_rows = sorted(products_out, key=lambda p: (status_rank.get(p["st"], 2), p["in"], p["n"]))
     (OUT / "list" / "all.json").write_text(
         json.dumps(all_rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -524,7 +589,8 @@ def main() -> int:
     cov_dir = OUT / "cov"
     cov_dir.mkdir(parents=True, exist_ok=True)
     cov_meta = {}
-    for cid, keys in cov_stats.items():
+
+    def cov_payload(keys):
         payload = {}
         for key, units in keys.items():
             row = {}
@@ -542,10 +608,21 @@ def main() -> int:
                 }
             if row:
                 payload[key] = row
+        return payload
+
+    for cid, keys in cov_stats.items():
+        payload = cov_payload(keys)
         if payload:
             (cov_dir / f"{cid}.json").write_text(
                 json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
             cov_meta[cid] = {k: {u: v["n"] for u, v in uu.items()} for k, uu in payload.items()}
+    # 접힌 구획(암·뇌심장)의 동종 분포도 따로 남긴다 — 접기 전 링크의 비교 화면이 그대로 WORK한다.
+    for sid, keys in sec_cov_stats.items():
+        payload = cov_payload(keys)
+        if payload:
+            (cov_dir / f"{sid}.json").write_text(
+                json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            cov_meta.setdefault(sid, {k: {u: v["n"] for u, v in uu.items()} for k, uu in payload.items()})
     (cov_dir / "meta.json").write_text(
         json.dumps({"schema": "letsinsu.covstats.v1",
                     "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -556,8 +633,8 @@ def main() -> int:
                    ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     print(f"상품 {len(products_out)} · 분류 {len(products_out) - len(other)} · 기타 {len(other)}")
-    for c in cats_meta:
-        print(f"  {c['name']:<28} 상품 {c['products']:>5} · 보험사 {c['insurer_count']:>2} · 판매기간 {c['versions']:>6}")
+    for c in visible_cats:
+        print(f"  {c['name']:<28} 상품 {c['products']:>5} · 보험사 {c['insurer_count']:>2} · 판매기간 {c['versions']:>6} · 원문 {c['docs']:>5}")
     print("출력:", OUT)
     return 0
 

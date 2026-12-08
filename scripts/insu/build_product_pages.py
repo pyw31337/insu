@@ -155,7 +155,12 @@ def subline(d: dict, cat_name: str) -> str:
     return " · ".join(x for x in bits if x)
 
 
-def build_pages() -> int:
+def build_pages(only: set[str] | None = None) -> int:
+    """상품 상세 정적 페이지 생성.
+
+    only 가 주어지면 그 상품 키만 다시 쓰고(다른 페이지·정리는 건드리지 않는다),
+    보종 이동처럼 일부 페이지의 메타만 바뀌었을 때 쓴다.
+    """
     cats = {c["id"]: c.get("name") or "" for c in load(DATA / "cats.json", [])}
     ver = asset_versions()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -167,6 +172,8 @@ def build_pages() -> int:
             continue
         k = d["k"]
         keep.add(f"{k}.html")
+        if only is not None and k not in only:
+            continue
         title, desc = meta_for(d, cats.get(d.get("c"), ""))
         url = f"{SITE}/product/{k}.html"
         alt = f"{d.get('n') or '상품'} · {d.get('in') or ''}".strip(" ·")
@@ -188,16 +195,21 @@ def build_pages() -> int:
             target.write_text(body, encoding="utf-8")
         made += 1
     removed = 0
-    for old in OUT.glob("*.html"):
-        if old.name not in keep:
-            old.unlink()
-            removed += 1
+    if only is None:
+        for old in OUT.glob("*.html"):
+            if old.name not in keep:
+                old.unlink()
+                removed += 1
     print(f"상품 상세 정적 페이지 {made}개 · 정리 {removed}개 → {OUT}")
     return made
 
 
 def main() -> int:
-    build_pages()
+    only = None
+    if "--only" in sys.argv:
+        raw = sys.argv[sys.argv.index("--only") + 1] if len(sys.argv) > sys.argv.index("--only") + 1 else ""
+        only = {x.strip() for x in raw.split(",") if x.strip()}
+    build_pages(only)
     return 0
 
 

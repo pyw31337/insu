@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>상품 탐색 — 렛츠인슈</title>
-<meta name="description" content="16개 보종의 실제 판매 상품을 보험사·판매 상태·키워드로 찾고, 가입시기별 약관과 상품요약서로 바로 이동합니다.">
+<meta name="description" content="14개 보종의 실제 판매 상품을 보험사·판매 상태·키워드로 찾고, 가입시기별 약관과 상품요약서로 바로 이동합니다.">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
 <link rel="stylesheet" href="css/insu-v3.css?v=20261208i">
 
@@ -22,7 +22,7 @@
 <meta property="og:site_name" content="렛츠인슈">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="상품 탐색 — 렛츠인슈">
-<meta property="og:description" content="16개 보종의 실제 판매 상품을 보험사·판매 상태·키워드로 찾고, 가입시기별 약관과 상품요약서로 바로 이동합니다.">
+<meta property="og:description" content="14개 보종의 실제 판매 상품을 보험사·판매 상태·키워드로 찾고, 가입시기별 약관과 상품요약서로 바로 이동합니다.">
 <meta property="og:url" content="https://pyw31337.github.io/insu/">
 <meta property="og:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="상품 탐색 — 렛츠인슈">
-<meta name="twitter:description" content="16개 보종의 실제 판매 상품을 보험사·판매 상태·키워드로 찾고, 가입시기별 약관과 상품요약서로 바로 이동합니다.">
+<meta name="twitter:description" content="14개 보종의 실제 판매 상품을 보험사·판매 상태·키워드로 찾고, 가입시기별 약관과 상품요약서로 바로 이동합니다.">
 <meta name="twitter:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
@@ -46,10 +46,23 @@
   initHeader("products");
 
   const params = new URLSearchParams(location.search);
-  const catId = params.get("c") || "";
   const initialQ = params.get("q") || "";
   const PAGE = 30;
-  const state = { rows: [], filtered: [], shown: PAGE, q: initialQ, status: initialQ ? "전체" : "판매중", insurer: "", sort: "latest", picked: new Set(), cat: null, meta: null, logoMap: {} };
+  /* --- 보종 링크 별칭 (2026-12-08 암·뇌심장 → 3대 진단비 접기)
+     3대 진단비로 접힌 보종은 카드에서 사라졌지만, 접기 전에 공유된 링크(c=cancer, c=brain_heart,
+     c=암, c=뇌심장)는 그 구획으로 바로 열린다. */
+  const SEC_OF_ALIAS = { cancer: "cancer", "암": "cancer", brain_heart: "brain_heart", "뇌심장": "brain_heart", "뇌·심장": "brain_heart", "뇌": "brain_heart" };
+  const MERGED_INTO = { cancer: "critical_illness", brain_heart: "critical_illness" };
+  const wantSec = SEC_OF_ALIAS[(params.get("c") || "").trim()] || "";
+  let catId = wantSec ? MERGED_INTO[wantSec] : (params.get("c") || "");
+  const initialSec = params.get("sec") || wantSec;
+  if (wantSec && catId !== params.get("c")) {
+    const u = new URL(location.href);
+    u.searchParams.set("c", catId);
+    u.searchParams.set("sec", wantSec);
+    history.replaceState(null, "", u.pathname + u.search);
+  }
+  const state = { rows: [], filtered: [], shown: PAGE, q: initialQ, status: initialQ ? "전체" : "판매중", insurer: "", sort: "latest", picked: new Set(), cat: null, meta: null, logoMap: {}, sec: initialSec };
   const app = $("#app");
 
   const fmtRange = (a) => a ? `만 ${a[0]}~${a[1]}세` : "";
@@ -67,7 +80,7 @@
       state.meta = meta;
       state.logoMap = Object.fromEntries(meta.insurers.map((x) => [x.id, x]));
       if (!catId) return renderIndex(cats);
-      state.cat = cats.find((c) => c.id === catId) || (catId === "all" ? { id: "all", name: "전체 상품", short: "전체 상품", description: "16개 보종에 묶이지 않은 상해·단체·특약까지, 공시 카탈로그의 모든 상품을 검색합니다.", products: meta.counts.products, insurer_count: meta.counts.insurers, subcategories: [] } : null);
+      state.cat = cats.find((c) => c.id === catId) || (catId === "all" ? { id: "all", name: "전체 상품", short: "전체 상품", description: "보종에 묶이지 않은 상해·단체·특약까지, 공시 카탈로그의 모든 상품을 검색합니다.", products: meta.counts.products, insurer_count: meta.counts.insurers, subcategories: [] } : null);
       if (!state.cat) {
         history.replaceState(null, "", "products.html");
         return renderIndex(cats);
@@ -75,6 +88,7 @@
       renderShell();
       const rows = await fetchJSON(`data/site/list/${encodeURIComponent(catId)}.json`);
       state.rows = rows;
+      if (state.sec && !(state.cat.sections || []).some((s) => s.id === state.sec)) state.sec = "";
       syncPicked();
       renderFilters();
       apply();
@@ -86,6 +100,7 @@
 
   function renderIndex(cats) {
     document.title = "상품 탐색 — 렛츠인슈";
+    const cards = cats.filter((c) => !c.hidden);
     app.innerHTML = `
       <section class="container page-head">
         <div class="page-head__top">
@@ -102,7 +117,7 @@
       </section>
       <section class="container" style="padding-top:26px;padding-bottom:80px">
         <div class="cat-index">
-          ${cats.map((c, i) => `
+          ${cards.map((c, i) => `
             <a class="cat-index__row" href="products.html?c=${esc(c.id)}">
               <span class="cat-index__idx">${String(i + 1).padStart(2, "0")}</span>
               <span>
@@ -123,6 +138,16 @@
     $("#indexQ").addEventListener("keydown", (e) => {
       if (e.key === "Enter" && e.target.value.trim()) location.href = `products.html?c=all&q=${encodeURIComponent(e.target.value.trim())}`;
     });
+  }
+
+  function secSegHTML(cat) {
+    /* 3대 진단비처럼 여러 보종을 이어 붙인 카드는 안에서 구획(암·뇌·심장·3대)을 골라 본다. */
+    const secs = cat.sections || [];
+    if (secs.length < 2) return "";
+    return `<div class="seg" role="group" aria-label="세부 보종" id="secSeg" title="세부 보종">
+      <button type="button" data-sec="">3대 전체 ${fmtNum(cat.products)}</button>
+      ${secs.map((s) => `<button type="button" data-sec="${esc(s.id)}" title="원문 ${fmtNum(s.docs)}건 · 보험사 ${s.insurer_count}곳">${esc(s.name)} ${fmtNum(s.products)}</button>`).join("")}
+    </div>`;
   }
 
   function renderShell() {
@@ -159,6 +184,7 @@
               <button type="button" data-status="판매중">판매중</button>
               <button type="button" data-status="판매중지">판매중지</button>
             </div>
+            ${secSegHTML(cat)}
             <div class="select-v3" id="sortBox">
               <button class="select-v3__btn" type="button" aria-haspopup="listbox">최근 판매 개시순
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -203,11 +229,25 @@
     $("#goCompare").addEventListener("click", goCompare);
     $("#clearPick").addEventListener("click", () => { state.picked.clear(); syncPicked(); paint(); });
     $$("[data-status]").forEach((b) => b.classList.toggle("is-on", b.dataset.status === state.status));
+    $$("[data-sec]").forEach((b) => {
+      b.classList.toggle("is-on", b.dataset.sec === state.sec);
+      b.addEventListener("click", () => {
+        state.sec = b.dataset.sec; state.shown = PAGE;
+        $$("[data-sec]").forEach((x) => x.classList.toggle("is-on", x === b));
+        /* 구획 선택은 URL에 남겨 공유·새로고침에 살린다. */
+        if (catId) {
+          const u = new URL(location.href);
+          if (state.sec) u.searchParams.set("sec", state.sec); else u.searchParams.delete("sec");
+          history.replaceState(null, "", u.pathname + u.search);
+        }
+        apply();
+      });
+    });
   }
 
   function catNote(cat) {
     const notes = {
-      critical_illness: '3대 진단비는 단독 상품보다 종합건강보험의 특약으로 판매되는 경우가 많습니다. <a href="products.html?c=comprehensive_health">종합건강보험</a>에서도 관련 담보를 확인하세요.',
+      critical_illness: '3대 진단비는 암·뇌·심장을 한 보종으로 묶었습니다. 위 세부 보종에서 <b>암</b>만, <b>뇌·심장</b>만 골라 볼 수 있습니다. 단독 상품보다 종합건강보험의 특약으로 판매되는 경우가 많으니 <a href="products.html?c=comprehensive_health">종합건강보험</a>에서도 관련 담보를 확인하세요.',
       brain_heart: '뇌·심장 담보는 종합건강보험에 묶여 판매되는 경우가 많습니다. <a href="products.html?c=comprehensive_health">종합건강보험</a>도 함께 보세요.',
       civil_liability: '일상생활배상책임은 화재·주택보험의 특약으로 판매되는 경우가 많습니다. <a href="products.html?c=fire_property">화재·재물보험</a>도 함께 보세요.',
       indemnity_health: '실손은 세대(1~5세대)와 계약전환 유형에 따라 약관이 다릅니다. 가입 시기로 상품을 고른 뒤 판매기간별 약관을 확인하세요.',
@@ -271,6 +311,7 @@
       if (state.status === "판매중" && p.st !== "판매중") return false;
       if (state.status === "판매중지" && p.st === "판매중") return false;
       if (state.insurer && p.in !== state.insurer) return false;
+      if (state.sec && p.sec !== state.sec) return false;
       if (q && !(p.n + " " + p.in + " " + (p.tags || []).join(" ")).toLowerCase().includes(q)) return false;
       return true;
     });
@@ -283,7 +324,8 @@
     }[state.sort];
     rows = [...rows].sort(by);
     state.filtered = rows;
-    $("#resultMeta").innerHTML = `<b>${fmtNum(rows.length)}</b>개 상품${state.status === "전체" ? "" : ` · ${state.status === "판매중" ? "판매중" : "판매중지"}`}${state.insurer ? ` · ${esc(state.insurer)}` : ""}`;
+    const secName = (state.cat && (state.cat.sections || []).find((s) => s.id === state.sec) || {}).name || "";
+    $("#resultMeta").innerHTML = `<b>${fmtNum(rows.length)}</b>개 상품${state.status === "전체" ? "" : ` · ${state.status === "판매중" ? "판매중" : "판매중지"}`}${secName ? ` · ${esc(secName)}` : ""}${state.insurer ? ` · ${esc(state.insurer)}` : ""}`;
     $("#pickMeta").textContent = state.picked.size ? `${state.picked.size}개 비교 담김` : "상품을 눌러 상세로, 체크로 비교 담기";
     paint();
   }

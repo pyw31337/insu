@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>렛츠인슈 — 보험은 가입 전에 스펙부터</title>
-<meta name="description" content="32개 생·손보사 공시 원문으로 16개 보종의 상품을 찾고, 판매기간별 약관과 상품요약서를 내려받고, 타사 유사 상품의 스펙을 나란히 비교합니다.">
+<meta name="description" content="32개 생·손보사 공시 원문으로 14개 보종의 상품을 찾고, 판매기간별 약관과 상품요약서를 내려받고, 타사 유사 상품의 스펙을 나란히 비교합니다.">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
 <link rel="stylesheet" href="css/insu-v3.css?v=20261208i">
 
@@ -22,7 +22,7 @@
 <meta property="og:site_name" content="렛츠인슈">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="렛츠인슈 — 보험은 가입 전에 스펙부터">
-<meta property="og:description" content="32개 생·손보사 공시 원문으로 16개 보종의 상품을 찾고, 판매기간별 약관과 상품요약서를 내려받고, 타사 유사 상품의 스펙을 나란히 비교합니다.">
+<meta property="og:description" content="32개 생·손보사 공시 원문으로 14개 보종의 상품을 찾고, 판매기간별 약관과 상품요약서를 내려받고, 타사 유사 상품의 스펙을 나란히 비교합니다.">
 <meta property="og:url" content="https://pyw31337.github.io/insu/">
 <meta property="og:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="렛츠인슈 — 보험은 가입 전에 스펙부터">
-<meta name="twitter:description" content="32개 생·손보사 공시 원문으로 16개 보종의 상품을 찾고, 판매기간별 약관과 상품요약서를 내려받고, 타사 유사 상품의 스펙을 나란히 비교합니다.">
+<meta name="twitter:description" content="32개 생·손보사 공시 원문으로 14개 보종의 상품을 찾고, 판매기간별 약관과 상품요약서를 내려받고, 타사 유사 상품의 스펙을 나란히 비교합니다.">
 <meta name="twitter:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
@@ -46,7 +46,7 @@
         <div class="eyebrow hero-v3__eyebrow"><span class="dot"></span> 공시 원문 · 32개 보험사 · 실측 카탈로그</div>
         <h1>보험은, 가입 전에 <span class="accent">스펙</span>부터.</h1>
         <p class="hero-v3__lead">
-          실손부터 암·뇌심장·치매·펫까지 <b id="heroCats">16</b>개 보종의 실제 판매 상품을 찾고,
+          실손부터 암·뇌심장·치매·펫까지 <b id="heroCats">14</b>개 보종의 실제 판매 상품을 찾고,
           <b>가입시기별 약관</b>과 상품요약서를 내려받고, 타사 유사 상품과 <b>다나와처럼</b> 스펙을 나란히 봅니다.
         </p>
         <form class="hero-search" id="heroForm" role="search">
@@ -57,7 +57,7 @@
         <div class="hero-quick">
           <span>바로 찾기</span>
           <a href="products.html?c=indemnity_health">실손</a>
-          <a href="products.html?c=cancer">암</a>
+          <a href="products.html?c=critical_illness&sec=cancer">암</a>
           <a href="products.html?c=auto_driver">운전자</a>
           <a href="products.html?c=dental">치아</a>
           <a href="products.html?c=pet_insurance">펫</a>
@@ -97,7 +97,7 @@
       <div class="sec-head-v3__text">
         <div class="eyebrow">Browse — 보종</div>
         <h2>내가 필요한 보험은,<br>어느 보종에 있나</h2>
-        <p>16개 보종을 고르면 실제 판매 중이거나 판매된 상품이 보험사·판매기간과 함께 나옵니다. 상품을 누르면 그 상품 하나의 약관과 스펙을, 비교를 누르면 타사 상품과 나란히 볼 수 있습니다.</p>
+        <p>14개 보종을 고르면 실제 판매 중이거나 판매된 상품이 보험사·판매기간과 함께 나옵니다. 상품을 누르면 그 상품 하나의 약관과 스펙을, 비교를 누르면 타사 상품과 나란히 볼 수 있습니다.</p>
       </div>
       <div class="sec-head-v3__side"><a class="link-arrow" href="products.html">보종 전체 보기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></a>
@@ -226,7 +226,7 @@
   });
 
   fetchJSON("data/site/cats.json").then((cats) => {
-    $("#catGrid").innerHTML = cats.map((c, i) => `
+    $("#catGrid").innerHTML = cats.filter((c) => !c.hidden).map((c, i) => `
       <a class="cat-card" href="products.html?c=${esc(c.id)}">
         <span class="cat-card__top">
           <span class="cat-card__icon">${icon(c.id)}</span>
@@ -240,7 +240,7 @@
         </span>
       </a>`).join("") + `
       <div class="cat-all">
-        <p>16개 보종에 묶이지 않은 <b>상해·단체·특약</b> 상품 <b id="otherCount">—</b>개도 검색으로 찾을 수 있습니다.</p>
+        <p>보종에 묶이지 않은 <b>상해·단체·특약</b> 상품 <b id="otherCount">—</b>개도 검색으로 찾을 수 있습니다.</p>
         <a class="link-arrow" href="products.html?c=all">전체 상품 검색
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></a>
       </div>`;
