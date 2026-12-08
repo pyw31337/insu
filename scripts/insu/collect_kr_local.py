@@ -721,11 +721,11 @@ def main() -> int:
             r = harvest_insmarket(s, max_pages)  # 이전 방식(문서 링크 크롤) — 실패 시 0건
             result["blocked"] += r["blocked"]
             result["sources"]["insmarket"] = {"pages": len(r["visited"]), "docs": len(r["docs"])}
-        # 보험다모아에서 찾은 문서는 보험사 귀속이 없으므로 손보 공시 문서함에 넣지 않고 건수만 기록
-        if r["docs"] and not args.dry_run:
-            (DATA / "insu" / "insmarket_docs.json").write_text(
-                json.dumps({"collected_at": kst(), "documents": r["docs"]}, ensure_ascii=False, indent=1) + "\n",
-                encoding="utf-8")
+            # 예전 방식에서 찾은 문서는 보험사 귀속이 없어 문서함에 넣지 않고 별도 기록만 한다
+            if r["docs"] and not args.dry_run:
+                (DATA / "insu" / "insmarket_docs.json").write_text(
+                    json.dumps({"collected_at": kst(), "documents": r["docs"]}, ensure_ascii=False, indent=1) + "\n",
+                    encoding="utf-8")
 
     if not wanted or "insurers" in wanted:
         r = harvest_insurers(s, targets, max_pages)
