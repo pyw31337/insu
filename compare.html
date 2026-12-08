@@ -278,7 +278,7 @@
   }
   function rowOrEmpty(label, items, fn, has) {
     const present = items.filter(has).length;
-    if (!present) return emptyRow(label, items, `${label}은(는) 비교 상품 모두 공시 원문에서 확인되지 않았습니다.`);
+    if (!present) return emptyRow(label, items, `${label} — 비교 상품 모두 공시 원문에서 확인되지 않았습니다.`);
     return row(label, items, fn);
   }
   function coverageCell(d) {
