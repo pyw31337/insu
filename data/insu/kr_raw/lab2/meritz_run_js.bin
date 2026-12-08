@@ -1,0 +1,60 @@
+/*
+ * COPYRIGHT (c) MERITZ Fire Insurance 2015
+ * This software is the proprietary information of MERITZ Fire Insurance.
+ * 
+ * Modeler : 강환기
+ *
+ * Revision History
+ * Author Date       Description
+ * ------ ---------- -----------
+ * 강환기 2015-08-12 First Draft
+ */
+(function(angular, mz) {
+
+	// 모듈 실행
+	mz.run(function() {
+		
+		var strDt = new Date(2021, 9, 16, 22, 0,0);
+		var endDt = new Date(2021, 9, 17, 07, 0,0);
+		
+		var today = new Date();
+		// 시간비교
+		if (eval(today) < eval(endDt) && eval(today) > eval(strDt))  {
+			// url 비교
+			if(location.pathname && ( 
+				location.pathname.startsWith('/compensation')
+				|| location.pathname.startsWith('/customer-center')
+				|| location.pathname.startsWith('/certification-center'))
+			){
+				location.replace("/svcFunCtrl.do");
+				return;
+			}
+		}
+		
+		//메뉴 호출하고 바인딩 되게 처리..
+		//jquery로 호출..
+		$.ajax({
+			url: '/menuList.do',
+			type: 'POST',
+			data: {},
+			success: function(data, status) {
+				mz.menu  = data.list;
+			},
+			error: function() {
+				//404 html 보여준다.
+				location.replace("/error.do");
+			},
+			complete: function() {
+				try {
+					angular.element(document).ready(function() {
+						angular.bootstrap(document, ['app']);
+					});
+				} catch (err) {
+					//error 페이지로 이동
+					location.replace("/error.do");
+				}
+			}
+		});
+	});
+
+})(angular, mz);

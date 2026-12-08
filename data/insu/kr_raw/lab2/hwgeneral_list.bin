@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ko" lang="ko">
+<head>
+<script type="text/javascript">
+    if(location.pathname == '/index.html'){
+        location.href = '/';
+    }
+</script>
+<title>홈페이지 점검중 입니다.</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="Content-Script-Type" content="text/javascript" />
+<meta http-equiv="Content-Style-Type" content="text/css" />
+<meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+<link rel="shortcut icon" type="image/x-icon" href="/images/common/favi.ico" />
+<!-- 공통 css -->
+<link rel="stylesheet" type="text/css" href="/css/common.css" />
+<link rel="stylesheet" type="text/css" href="/css/content_product.css" />
+<!-- script -->
+<script type="text/javascript" src="/js/libs.js"></script>
+<script type="text/javascript" src="/js/common.js"></script>
+<script type="text/javascript" src="/js/common.pro.js"></script>
+</head>
+<body>
+<!-- ## layout : content ## -->
+<div id="content" class="page_system">
+    <div class="mes_system">
+        <p>페이지를 찾을 수 없습니다.<br/>서비스 이용에 불편을 드려 죄송합니다.</p>
+        <p>
+            요청하신 페이지는 접근권한이 없거나, 사용이 중지된 페이지로 존재하지 않습니다.<br/>다시 한번 입력한 주소를 확인하시고 접속해 주시기 바랍니다.<br/>감사합니다.
+            <em class="sub txt_counsel">상담센터 <span>1566-8000</span></em>
+        </p>
+        <div class="btn_area1">
+            <a href="/" class="btn_com c1">메인으로</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
