@@ -187,7 +187,8 @@ def harvest_hyundai(s: requests.Session, limit_products: int | None = None,
             uniq[(v["sale_start"], v["sale_end"], v["status"])] = v
         p["versions"] = sorted(uniq.values(), key=lambda v: (v["sale_start"] or ""))
 
-    # 첸부파일 경로 확인 — "상품마다 가장 최근 판매기간"부터 채운다(실행당 상한, 캐시로 이어감)
+    # 첸부파일 경로 확인 — "모든 상품의 최신 판매기간"을 먼저 한 바퀴 돌고, 그 다음 과거 판매기간으로
+    # 내려간다(업그레이드 2026-12-08: 한 상품의 과거 버전에 몰려 상품 수가 적게 잡히던 문제).
     def _ver_key(v: dict) -> int:
         return int((v.get("sale_start") or "0000-00-00").replace("-", "") or 0)
 
@@ -195,16 +196,27 @@ def harvest_hyundai(s: requests.Session, limit_products: int | None = None,
         products.values(),
         key=lambda p: (0 if any(v["status"] == "판매중" for v in p["versions"]) else 1,
                        -max((_ver_key(v) for v in p["versions"]), default=0)))
+    versions_desc = {p["code"]: sorted(p["versions"], key=_ver_key, reverse=True)
+                     for p in ordered_products}
     queue: list[str] = []
-    for p in ordered_products:
-        for v in sorted(p["versions"], key=_ver_key, reverse=True):
-            for d0 in v["_docs"]:
-                if d0["id"] not in files and d0["id"] not in queue:
+    seen_ids: set[str] = set()
+    depth = 0
+    while True:
+        added_this_round = False
+        for p in ordered_products:
+            vs = versions_desc[p["code"]]
+            if depth >= len(vs):
+                continue
+            added_this_round = True
+            for d0 in vs[depth]["_docs"]:
+                if d0["id"] not in files and d0["id"] not in seen_ids:
                     queue.append(d0["id"])
-    if pending:
-        queue += [x for x in dict.fromkeys(pending) if x not in queue]
+                    seen_ids.add(d0["id"])
+        if not added_this_round:
+            break
+        depth += 1
     todo = queue[:max_resolve]
-    log(f"[현대해상] 파일 경로 확인 대상 {len(todo)}건 (캐시 {len(files)}건, 미확인 {len([x for x in queue if x not in files])})")
+    log(f"[현대해상] 파일 경로 확인 대상 {len(todo)}건 (캐시 {len(files)}건, 미확인 {len(queue)}) · 판매기간 깊이 {depth}")
     done = 0
     for fid in todo:
         try:
