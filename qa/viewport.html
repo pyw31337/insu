@@ -19,9 +19,10 @@ const q = new URLSearchParams(location.search);
 const w = Number(q.get('w') || 768);
 const h = Number(q.get('h') || 900);
 const to = q.get('to');
+const pg = q.get('p') || 'index.html';   // 비교·상품 상세처럼 다른 페이지도 같은 방식으로 잰다
 const f = document.getElementById('f');
-f.width = w; f.height = h; f.src = '../index.html';
-document.getElementById('lbl').textContent = 'width ' + w + ' / height ' + h + (to ? ' / #' + to : '');
+f.width = w; f.height = h; f.src = '../' + pg;
+document.getElementById('lbl').textContent = 'width ' + w + ' / height ' + h + ' / ' + pg + (to ? ' / #' + to : '');
 let tries = 0;
 const timer = setInterval(() => {
   tries++;
