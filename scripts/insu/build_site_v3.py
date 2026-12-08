@@ -194,6 +194,113 @@ def caveat_for(text: str):
                 return clean_text(sentence, 170)
     return ""
 
+def _num(value):
+    """'2.1 %' · '1,150,000 원' 같은 표기에서 숫자만 남긴다(없으면 None)."""
+    if value is None:
+        return None
+    s = str(value).replace(",", "").strip()
+    m = re.match(r"^-?\d+(?:\.\d+)?", s)
+    return float(m.group(0)) if m else None
+
+
+def build_compare_public() -> dict | None:
+    """금감원 상품 비교공시 두 원천(보험다모아 · 생·손보협회)의 실제 수치를 화면용으로 압축.
+
+    원본: data/insu/compare_public/compare_public.json (한국 IP 수집기 collect_compare_public.py)
+    출력: data/site/compare-public.json
+    값이 없는 항목은 만들지 않는다 — 화면은 '미확보'로 표기한다.
+    """
+    src = DATA / "insu" / "compare_public" / "compare_public.json"
+    if not src.exists():
+        return None
+    raw = load(src, {})
+    im = raw.get("insmarket") or {}
+    cats = []
+    for c in im.get("categories") or []:
+        prods = []
+        for p in c.get("products") or []:
+            coverages = [[cv.get("name", ""), cv.get("amount", "")]
+                         for cv in (p.get("coverages") or []) if cv.get("name")][:6]
+            prods.append({"i": p.get("insurer") or "", "n": p.get("name") or "",
+                          "p": p.get("premium"), "a": p.get("age_range") or "",
+                          "x": p.get("price_index"), "c": coverages,
+                          "ch": p.get("channel") or "", "cr": p.get("condition_rates") or {}})
+        prods = [x for x in prods if x["n"]]
+        prods.sort(key=lambda x: (x["p"] is None, x["p"] or 0))
+        if not prods:
+            continue
+        cond = re.sub(r"<[^>]+>", " ", c.get("condition") or "")
+        cond = re.sub(r"\s*[-=]{0,2}>\s*", " ", cond)
+        cond = re.sub(r"\s+", " ", cond).strip(" /·-")
+        cats.append({"k": c.get("key"), "n": c.get("label"), "g": c.get("group"),
+                     "note": c.get("note") or "", "cond": cond,
+                     "t": c.get("total_reported") or c.get("count") or len(prods),
+                     "p": prods})
+    assoc = ((raw.get("assoc") or {}).get("sources") or {})
+
+    def assoc_rows(key: str) -> list[dict]:
+        return (assoc.get(key) or {}).get("rows") or []
+
+    saving = []
+    for key, who in (("klia_saving_summary", "생명보험협회"), ("kpub_saving_summary", "손해보험협회")):
+        for r in assoc_rows(key):
+            saving.append({"i": r.get("insurer") or "", "n": r.get("product") or "",
+                           "k": r.get("keep") or "",
+                           "dr": _num(r.get("disclosure_rate")),
+                           "acc": _num(r.get("accumulated_rate")),
+                           "rr": _num(r.get("return_rate")),
+                           "exp": r.get("expense") or "",
+                           "out": r.get("expected_payout") or "",
+                           "src": who})
+    saving = [x for x in saving if x["n"] and x["dr"] is not None]
+    saving.sort(key=lambda x: (-(x["dr"] or 0), x["i"], x["n"], x["k"]))
+
+    pension = []
+    for c in cats:
+        if not str(c["k"]).startswith("pension"):
+            continue
+        for p in c["p"]:
+            cr = p.get("cr") or {}
+            if not cr.get("공시이율"):
+                continue
+            pension.append({"i": p["i"], "n": p["n"], "k": c["n"],
+                            "dr": _num(cr.get("공시이율")),
+                            "mg": cr.get("최저보증이율") or "",
+                            "keep": cr.get("유지기간(년)") or "",
+                            "prem": cr.get("납입보험료") or "",
+                            "refund": cr.get("해약환급금") or "",
+                            "refund_rate": _num(cr.get("환급률(%)")),
+                            "src": "보험다모아"})
+    pension.sort(key=lambda x: (-(x["dr"] or 0), x["i"]))
+
+    assurance = []
+    for r in assoc_rows("klia_prod_assurance"):
+        assurance.append({"i": r.get("insurer") or "", "n": r.get("product") or "",
+                          "pm": _num(r.get("premium_male")), "pf": _num(r.get("premium_female")),
+                          "dr": _num(r.get("disclosure_rate")), "mg": _num(r.get("min_guarantee_rate")),
+                          "fr": _num(r.get("fixed_rate")), "pi": _num(r.get("price_index")),
+                          "ep": _num(r.get("extra_premium_index")),
+                          "benefit": r.get("benefit") or "", "amt": r.get("coverage_amount") or "",
+                          "rf": r.get("refund_feature") or "", "src": "생명보험협회"})
+
+    payload = {
+        "generated": raw.get("collected_at") or "",
+        "standard": (im.get("standard") or {}),
+        "sources": {
+            "insmarket": {"name": "보험다모아(온라인보험슈퍼마켓)", "url": im.get("source_url") or "https://www.e-insmarket.or.kr/"},
+            "klia": {"name": "생명보험협회 공시실", "url": "https://pub.insure.or.kr/"},
+            "kpub": {"name": "손해보험협회 공시실", "url": "https://kpub.knia.or.kr/"},
+            "fss": {"name": "금융감독원 상품 비교공시",
+                    "url": "https://www.fss.or.kr/main/prc/is/sub/is008.jsp?menuNo=900399"},
+        },
+        "categories": cats,
+        "saving": saving,
+        "pension": pension,
+        "assurance": assurance,
+    }
+    return payload
+
+
 def main() -> int:
     cats_raw = load(DATA / "all_insurance_categories_db.json", {}).get("categories") or []
     index = load(DATA / "insu_products_index.json", {})
@@ -638,6 +745,15 @@ def main() -> int:
     all_rows = sorted(products_out, key=lambda p: (status_rank.get(p["st"], 2), p["in"], p["n"]))
     (OUT / "list" / "all.json").write_text(
         json.dumps(all_rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    # ---------------------------------------------------------- 비교공시 실수치(보험다모아·협회)
+    cmp_public = build_compare_public()
+    if cmp_public:
+        (OUT / "compare-public.json").write_text(
+            json.dumps(cmp_public, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        print(f"비교공시: 보험다모아 {len(cmp_public['categories'])}개 상품군 · "
+              f"저축성 {len(cmp_public['saving'])}행 · 연금 {len(cmp_public['pension'])}행 · "
+              f"보장성 {len(cmp_public['assurance'])}행")
 
     # ---------------------------------------------------------- 보장 비교 통계
     # 같은 보종·같은 표준 담보·같은 단위(총액/일당/회당) 안에서 분포를 만들어 두면

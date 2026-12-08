@@ -87,6 +87,46 @@
 .cmpv-terms th { width: 96px; color: var(--ink-3); font-weight: 600; }
 .cmpv-tag { display: inline-block; background: var(--muted); color: var(--ink-2); font-size: 10.5px; padding: 2px 6px; border-radius: 4px; margin: 0 3px 3px 0; }
 @media (max-width: 900px) { .cmpv-lead { grid-template-columns: 1fr; } }
+
+/* ---------- 비교공시 실수치(보험다모아·생손보협회) ---------- */
+.cp { margin-top: 54px; border-top: 2px solid var(--ink); padding-top: 22px; }
+.cp__head h2 { font-size: 20px; font-weight: 780; letter-spacing: -.03em; }
+.cp__head p { margin-top: 8px; font-size: 13px; color: var(--ink-2); line-height: 1.65; max-width: 720px; }
+.cp__tabs { display: flex; gap: 20px; margin: 20px 0 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.cp__tab { background: none; border: 0; padding: 0 0 10px; font-size: 13.5px; font-weight: 650; color: var(--ink-3); border-bottom: 2px solid transparent; cursor: pointer; letter-spacing: -.01em; }
+.cp__tab.is-on { color: var(--ink); border-bottom-color: var(--ink); }
+.cp__chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 4px; }
+.cp__chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 999px; cursor: pointer; letter-spacing: -.01em; }
+.cp__chip.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.cp__cond { margin: 12px 0 4px; font-size: 11.5px; color: var(--ink-3); line-height: 1.6; }
+.cp__cond b { color: var(--ink-2); font-weight: 650; }
+.cp__row { display: grid; grid-template-columns: 132px minmax(0, 1fr) 92px 84px 76px; gap: 14px; align-items: start; padding: 13px 0; border-bottom: 1px solid var(--line-soft); }
+.cp__row--head { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 10.5px; font-weight: 650; color: var(--ink-3); letter-spacing: .01em; }
+.cp__ins { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.cp__ins .logo, .cp__ins img, .cp__ins .logo-fallback { width: 44px; height: 22px; flex: none; object-fit: contain; display: inline-grid; place-items: center; font-size: 9px; color: var(--ink-3); background: var(--surface); border-radius: 3px; }
+.cp__ins span { font-size: 11.5px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp__name { min-width: 0; }
+.cp__name b { display: block; font-size: 13px; font-weight: 700; letter-spacing: -.02em; line-height: 1.4; }
+.cp__cov { margin-top: 5px; display: grid; gap: 2px; }
+.cp__cov span { font-size: 11px; color: var(--ink-3); line-height: 1.5; overflow: hidden; text-overflow: ellipsis; display: block; }
+.cp__prem { font-size: 15px; font-weight: 780; letter-spacing: -.03em; text-align: right; white-space: nowrap; }
+.cp__prem small { display: block; font-size: 10px; font-weight: 500; color: var(--ink-3); letter-spacing: 0; margin-top: 2px; }
+.cp__meta { font-size: 11.5px; color: var(--ink-2); text-align: right; line-height: 1.5; }
+.cp__idx { font-size: 12px; font-weight: 650; text-align: right; }
+.cp__idx small { display: block; font-size: 10px; font-weight: 500; color: var(--ink-3); }
+.cp__more { margin-top: 16px; }
+.cp__src { margin-top: 16px; font-size: 11.5px; color: var(--ink-3); line-height: 1.7; }
+.cp__src a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
+.cp__none { padding: 26px 0; font-size: 13px; color: var(--ink-3); }
+@media (max-width: 760px) {
+  .cp__row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; }
+  .cp__row--head { display: none; }
+  .cp__ins { grid-column: 1; }
+  .cp__prem { grid-column: 2; grid-row: 1; }
+  .cp__name { grid-column: 1 / -1; }
+  .cp__meta { grid-column: 1; text-align: left; }
+  .cp__idx { grid-column: 2; }
+}
 </style>
 </head>
 <body data-page="compare">
@@ -104,6 +144,7 @@
     meta: null, cats: [], catId: params.get("c") || (() => { try { return sessionStorage.getItem("insu.pickedCat") || "cancer"; } catch (e) { return "cancer"; } })(),
     ids: (params.get("ids") || "").split(",").filter(Boolean).slice(0, 4),
     items: [], list: [], logoMap: {}, covMeta: null, covStats: {},
+    pub: null, cpTab: "premium", cpCat: "", cpShown: 12,
   };
 
   /* ---------------- 숫자·표기 ---------------- */
@@ -181,6 +222,7 @@
       await loadItems();
       await loadCovStats();
       render();
+      loadPublic();
     } catch (e) {
       app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:80px"><b>비교 데이터를 불러오지 못했습니다</b><span>잠시 후 새로고침해 주세요.</span></div></div>';
     }
@@ -331,9 +373,12 @@
           <div class="load-more"><button class="btn-v3 btn-v3--ghost" type="button" id="morePick">상품 더 보기</button></div>
         </div>
         <p class="cmp-note">금액은 각 상품 상품요약서의 <b>기준 가입금액</b>으로 적힌 값입니다. 실제 가입금액은 설계에 따라 달라지므로, 같은 금액이라도 보장 범위·지급 조건이 다를 수 있습니다. ‘동종 상위 %’는 이 보종에서 그 담보 금액이 확인된 상품 ${nPeers ? `최대 ${fmtNum(nPeers)}개` : ""} 중 위치입니다.</p>
-      </section>`;
+      </section>
+
+      <section class="container cp" id="cp" hidden></section>`;
 
     lockPicker(app);
+    renderPublic();
     $$("[data-cat]").forEach((b) => b.addEventListener("click", async () => {
       state.catId = b.dataset.cat; state.ids = []; state.items = [];
       $("#catBox").classList.remove("is-open");
@@ -500,6 +545,108 @@
         ${r("사업방법서", (d) => docCell(d, "m", "사업방법서"))}
       </table>
     </details>`;
+  }
+
+  /* ================= 비교공시 실수치 (보험다모아 · 생손보협회) =================
+     금감원 「상품 비교공시」가 안내하는 두 원천의 실제 수치. 가공 없이 표준조건 그대로
+     보여 주고, 값이 없는 항목은 비워 두지 않고 ‘미확보’로 적는다. */
+  function cpRate(n) { return n == null ? "—" : `${String(Number(n).toFixed(2)).replace(/\.?0+$/, "")}%`; }
+  function cpChips(cats, sel) {
+    return `<div class="cp__chips">${cats.map((c) => `<button type="button" class="cp__chip ${c.k === sel ? "is-on" : ""}" data-cpcat="${esc(c.k)}">${esc(c.n)}<span style="opacity:.55;margin-left:5px">${fmtNum(c.p.length)}</span></button>`).join("")}</div>`;
+  }
+  function cpIns(name) {
+    const hit = Object.values(state.logoMap || {}).find((x) => x.name && (x.name === name || name.includes(x.name) || x.name.includes(name)));
+    return `<div class="cp__ins">${hit ? logoHTML(Object.assign({ name }, hit), "", "logo") : `<span style="font-size:11.5px;color:var(--ink-2);font-weight:600">${esc(name)}</span>`}<span>${esc(name)}</span></div>`;
+  }
+  function renderPublic() {
+    const el = $("#cp");
+    if (!el) return;
+    const p = state.pub;
+    if (!p) { el.hidden = true; return; }
+    el.hidden = false;
+    const cats = p.categories || [];
+    if (!cats.some((c) => c.k === state.cpCat)) state.cpCat = cats[0] ? cats[0].k : "";
+    const tabs = [["premium", `표준조건 보험료 ${cats.reduce((n, c) => n + c.p.length, 0)}개`],
+                  ["saving", `저축성 공시이율·환급금 ${(p.saving || []).length}`],
+                  ["pension", `연금저축 공시이율 ${(p.pension || []).length}`],
+                  ["assurance", `보장성 공시이율·지수 ${(p.assurance || []).length}`]];
+    let body = "", cond = "", more = "";
+
+    if (state.cpTab === "premium") {
+      const cat = cats.find((c) => c.k === state.cpCat) || cats[0];
+      if (cat) {
+        cond = `${esc(cat.n)} · ${esc(cat.note || "")} — <b>${esc(cat.cond || "표준조건")}</b>`;
+        const rows = cat.p.slice(0, state.cpShown);
+        body = `<div class="cp__row cp__row--head"><span>보험사</span><span>상품 · 주요 담보</span><span style="text-align:right">보험료</span><span style="text-align:right">가입연령</span><span style="text-align:right">보험가격지수</span></div>`
+          + rows.map((x) => `<div class="cp__row">
+              ${cpIns(x.i)}
+              <div class="cp__name"><b>${esc(x.n)}</b>
+                ${(x.c || []).length ? `<div class="cp__cov">${x.c.slice(0, 3).map((cv) => `<span>${esc(cv[0])} <b style="color:var(--ink-2);font-weight:650">${esc(cv[1])}</b></span>`).join("")}${x.c.length > 3 ? `<span>외 ${x.c.length - 3}개 담보</span>` : ""}</div>` : '<div class="cp__cov"><span>담보 표기 없음</span></div>'}
+              </div>
+              <div class="cp__prem">${x.p == null ? "미확보" : fmtNum(x.p) + "원"}<small>${esc(cat.note || "")}</small></div>
+              <div class="cp__meta">${x.a ? `만 ${esc(x.a)}세` : "미확보"}${x.ch ? `<small style="display:block;color:var(--ink-3);font-size:10px">${esc(x.ch)}</small>` : ""}</div>
+              <div class="cp__idx">${x.x != null ? `${x.x}<small>100=업계평균</small>` : '<span style="color:var(--ink-3);font-weight:500">미확보</span>'}</div>
+            </div>`).join("");
+        if (cat.p.length > state.cpShown) more = `<button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="cpMore">${fmtNum(cat.p.length - state.cpShown)}개 더 보기</button>`;
+        else if (cat.p.length < (cat.t || 0)) more = `<p class="cp__src" style="margin-top:10px">보험다모아 표기 ${fmtNum(cat.t)}건 중 ${fmtNum(cat.p.length)}건 수집 — 나머지는 표준조건 밖이거나 중복입니다.</p>`;
+      }
+    } else if (state.cpTab === "saving") {
+      const rows = (p.saving || []).slice(0, state.cpShown);
+      cond = "협회 저축성 요약공시 — 유지기간별 <b>공시이율·적립률·사업비·예상 실수령금액</b>";
+      body = `<div class="cp__row cp__row--head"><span>보험사</span><span>상품 · 유지기간</span><span style="text-align:right">공시이율</span><span style="text-align:right">사업비</span><span style="text-align:right">예상 실수령액</span></div>`
+        + rows.map((x) => `<div class="cp__row">
+            ${cpIns(x.i)}
+            <div class="cp__name"><b>${esc(x.n)}</b><div class="cp__cov"><span>${esc(x.k)} 유지 · 적립률 ${x.acc == null ? "미확보" : esc(x.acc) + "%"} · 수익률 ${x.rr == null ? "미확보" : esc(x.rr) + "%"}</span></div></div>
+            <div class="cp__prem" style="font-size:14px">${cpRate(x.dr)}<small>공시이율</small></div>
+            <div class="cp__meta">${x.exp ? `${fmtNum(Number(String(x.exp).replace(/[^\d]/g, "")))}원` : "미확보"}</div>
+            <div class="cp__meta">${x.out ? `${fmtNum(Number(String(x.out).replace(/[^\d]/g, "")))}원` : "미확보"}</div>
+          </div>`).join("");
+      if ((p.saving || []).length > state.cpShown) more = `<button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="cpMore">${fmtNum(p.saving.length - state.cpShown)}개 더 보기</button>`;
+    } else if (state.cpTab === "pension") {
+      const rows = (p.pension || []).slice(0, state.cpShown);
+      cond = "보험다모아 연금상품 표준조건 — <b>공시이율·최저보증이율</b>과 유지기간별 <b>해약환급금·환급률</b>";
+      body = `<div class="cp__row cp__row--head"><span>보험사</span><span>상품 · 조건</span><span style="text-align:right">공시이율</span><span style="text-align:right">해약환급금</span><span style="text-align:right">환급률</span></div>`
+        + rows.map((x) => `<div class="cp__row">
+            ${cpIns(x.i)}
+            <div class="cp__name"><b>${esc(x.n)}</b><div class="cp__cov"><span>최저보증이율 ${esc(x.mg || "미확보")} · ${esc(x.keep || "—")}년 유지 시 납입 ${esc(x.prem || "—")}</span></div></div>
+            <div class="cp__prem" style="font-size:14px">${cpRate(x.dr)}<small>공시이율</small></div>
+            <div class="cp__meta">${esc(x.refund || "미확보")}</div>
+            <div class="cp__idx">${x.refund_rate != null ? `${x.refund_rate}<small>%</small>` : '<span style="color:var(--ink-3);font-weight:500">미확보</span>'}</div>
+          </div>`).join("");
+      if ((p.pension || []).length > state.cpShown) more = `<button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="cpMore">${fmtNum(p.pension.length - state.cpShown)}개 더 보기</button>`;
+    } else {
+      const rows = (p.assurance || []).slice(0, state.cpShown);
+      cond = "생명보험협회 보장성 상품비교공시 — 주계약 기준 <b>남자·여자 보험료</b>, <b>공시이율(금리연동형)/확정이율</b>, <b>보험가격지수</b>";
+      body = `<div class="cp__row cp__row--head"><span>보험사</span><span>상품</span><span style="text-align:right">남자 / 여자</span><span style="text-align:right">공시·확정이율</span><span style="text-align:right">보험가격지수</span></div>`
+        + rows.map((x) => `<div class="cp__row">
+            ${cpIns(x.i)}
+            <div class="cp__name"><b>${esc(x.n)}</b><div class="cp__cov"><span>${esc(String(x.benefit || "").slice(0, 60))}${x.amt ? " · " + esc(x.amt) : ""}</span></div></div>
+            <div class="cp__meta" style="text-align:right;font-size:12px;color:var(--ink)">${x.pm != null ? fmtNum(x.pm) : "—"} / ${x.pf != null ? fmtNum(x.pf) : "—"}</div>
+            <div class="cp__meta" style="text-align:right">${x.dr != null ? cpRate(x.dr) : (x.fr != null ? cpRate(x.fr) : "—")}</div>
+            <div class="cp__idx">${x.pi != null ? x.pi : '<span style="color:var(--ink-3);font-weight:500">미확보</span>'}<small>100=업계평균</small></div>
+          </div>`).join("");
+      if ((p.assurance || []).length > state.cpShown) more = `<button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="cpMore">${fmtNum(p.assurance.length - state.cpShown)}개 더 보기</button>`;
+    }
+
+    el.innerHTML = `
+      <div class="cp__head">
+        <h2>보험료와 공시이율은 실제로 얼마인가</h2>
+        <p>금감원 「상품 비교공시」가 안내하는 두 곳을 직접 읽어 왔습니다. <b>보험다모아</b>는 표준조건에서 상품별 보험료·보장내용을, <b>생·손보협회 공시실</b>은 상품별 공시이율·최저보증이율·유지기간별 해지환급금(적립금)·사업비를 공시합니다. 값이 없는 칸은 채우지 않고 ‘미확보’로 두었습니다.</p>
+      </div>
+      <div class="cp__tabs">${tabs.map(([id, label]) => `<button type="button" class="cp__tab ${state.cpTab === id ? "is-on" : ""}" data-cptab="${id}">${esc(label)}</button>`).join("")}</div>
+      ${state.cpTab === "premium" ? cpChips(cats, state.cpCat) : ""}
+      ${cond ? `<p class="cp__cond">${cond}</p>` : ""}
+      ${body || '<p class="cp__none">이 항목은 아직 수집된 값이 없습니다.</p>'}
+      ${more ? `<div class="cp__more">${more}</div>` : ""}
+      <p class="cp__src">출처: ${state.cpTab === "premium" || state.cpTab === "pension" ? `<a href="${esc(p.sources.insmarket.url)}" target="_blank" rel="noopener">${esc(p.sources.insmarket.name)}</a>` : state.cpTab === "assurance" ? `<a href="${esc(p.sources.klia.url)}" target="_blank" rel="noopener">${esc(p.sources.klia.name)}</a>` : `<a href="${esc(p.sources.klia.url)}" target="_blank" rel="noopener">생명보험협회</a> · <a href="${esc(p.sources.kpub.url)}" target="_blank" rel="noopener">손해보험협회</a>`} · 수집 ${esc((p.generated || "").replace("T", " ").slice(0, 16))} · <a href="${esc(p.sources.fss.url)}" target="_blank" rel="noopener">금감원 상품 비교공시 안내</a><br>비교공시는 표준조건 예시입니다. 실제 가입조건(나이·성별·차량·납입기간)에 따라 달라지므로 가입 전 보험회사에 확인하세요.</p>`;
+    $$("[data-cptab]", el).forEach((b) => b.addEventListener("click", () => { state.cpTab = b.dataset.cptab; state.cpShown = 12; renderPublic(); }));
+    $$("[data-cpcat]", el).forEach((b) => b.addEventListener("click", () => { state.cpCat = b.dataset.cpcat; state.cpShown = 12; renderPublic(); }));
+    $("#cpMore", el)?.addEventListener("click", () => { state.cpShown += 24; renderPublic(); });
+  }
+
+  async function loadPublic() {
+    try { state.pub = await fetchJSON("data/site/compare-public.json"); } catch (e) { state.pub = null; }
+    renderPublic();
   }
 
   let pickShown = 40;

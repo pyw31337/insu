@@ -625,7 +625,7 @@ def main() -> int:
     ap.add_argument("--force-kr", action="store_true", help="국가 확인 생략(테스트 전용)")
     ap.add_argument("--backfill", action="store_true", help="초기 대량: 페이지·문서 상한을 크게")
     ap.add_argument("--max-pages", type=int, default=None)
-    ap.add_argument("--only", default="", help="쉼표 구분: knia,kpub,insmarket,insurers,playwright")
+    ap.add_argument("--only", default="", help="쉼표 구분: knia,kpub,insmarket,compare,insurers,playwright")
     ap.add_argument("--url", action="append", default=[], help="insurer-005=https://... 형식 덮어쓰기")
     ap.add_argument("--pipeline", action="store_true", help="수집 후 fetch_docs→…→check_consistency 실행")
     ap.add_argument("--max-resolve", type=int, default=4000,
@@ -726,6 +726,30 @@ def main() -> int:
                 (DATA / "insu" / "insmarket_docs.json").write_text(
                     json.dumps({"collected_at": kst(), "documents": r["docs"]}, ensure_ascii=False, indent=1) + "\n",
                     encoding="utf-8")
+
+    if not wanted or "compare" in wanted:
+        # 금감원 상품 비교공시 두 원천(보험다모아 표준조건 보험료 · 생손보험협회 공시이율/해지환급금/사업비)
+        try:
+            from collect_compare_public import fetch_assoc as cp_fetch_assoc
+            from collect_compare_public import fetch_insmarket as cp_fetch_insmarket
+            from collect_compare_public import session as cp_session
+            cp_raw = DATA / "insu" / "kr_raw" / "compare_public"
+            cs = cp_session()
+            cp_im = cp_fetch_insmarket(cs, cp_raw, 6)
+            cp_assoc = cp_fetch_assoc(cs, cp_raw)
+            cp_payload = {"collected_at": kst(), "crawler": "collect_kr_local.py:compare",
+                          "insmarket": cp_im, "assoc": cp_assoc}
+            if not args.dry_run:
+                cp_dir = DATA / "insu" / "compare_public"
+                cp_dir.mkdir(parents=True, exist_ok=True)
+                (cp_dir / "compare_public.json").write_text(
+                    json.dumps(cp_payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            result["sources"]["compare"] = {
+                "insmarket": {c["key"]: c.get("count", 0) for c in cp_im["categories"]},
+                "assoc": {k: v.get("count", 0) for k, v in cp_assoc["sources"].items()}}
+        except Exception as e:  # noqa: BLE001
+            result["sources"]["compare"] = {"error": f"{type(e).__name__}: {e}"}
+            log(f"[비교공시] 실패: {type(e).__name__}: {e}")
 
     if not wanted or "insurers" in wanted:
         r = harvest_insurers(s, targets, max_pages)
