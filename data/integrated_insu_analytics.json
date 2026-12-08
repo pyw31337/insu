@@ -1,9 +1,9 @@
 {
   "schema": "letsinsu.integrated_analytics.v1",
-  "generated_at": "2026-12-07T08:52:36.278750+09:00",
+  "generated_at": "2026-12-08T14:58:44.352853+09:00",
   "totals": {
     "insurers_catalog": 32,
-    "official_policy_docs": 1532,
+    "official_policy_docs": 1640,
     "fss_advisories": 319,
     "linked_precedents": 29,
     "linked_bills": 40,
@@ -13,16 +13,16 @@
     "기타": 32
   },
   "top_documented_insurers": {
-    "KB손해보험": 169,
-    "DB손해보험": 122,
-    "삼성화재": 107,
-    "롯데손해보험": 103,
-    "AIG손해보험": 102,
-    "신한라이프": 83,
+    "KB손해보험": 181,
+    "DB손해보험": 127,
+    "삼성화재": 119,
+    "롯데손해보험": 114,
+    "AIG손해보험": 111,
+    "신한라이프": 84,
     "한화생명": 83,
-    "교보생명": 71,
-    "NH손해보험": 66,
-    "삼성생명": 64
+    "교보생명": 78,
+    "삼성생명": 71,
+    "NH손해보험": 66
   },
   "coverage_analytics": [
     {
@@ -50,7 +50,7 @@
         {
           "title": "국민건강보험공단-금융감독원, 비급여 적정 관리 등을 위한 업무협약(MOU) 체결",
           "date": null,
-          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218951&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=4"
+          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218951&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=5"
         }
       ],
       "sample_precedents": []
@@ -60,7 +60,7 @@
       "label": "3대진단비(암·뇌·심장)",
       "risk_level": "보통(상시점검)",
       "counts": {
-        "official_policy_docs": 155,
+        "official_policy_docs": 166,
         "fss_advisories": 2,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -85,7 +85,7 @@
       "label": "일상생활배상책임",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 27,
+        "official_policy_docs": 36,
         "fss_advisories": 6,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -100,7 +100,7 @@
         {
           "title": "AI 시대 진화하는 보험사기, 범정부 공조로 국민들의 보험금 누수 막아낸다.",
           "date": null,
-          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218180&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=5"
+          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218180&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=6"
         },
         {
           "title": "주요 분쟁사례로 알아보는 소비자 유의사항- 겨울철 자주 발생하는 보험 분쟁 (누수, 화재 등) 관련 -",
@@ -115,8 +115,8 @@
       "label": "자동차·운전자",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 156,
-        "fss_advisories": 17,
+        "official_policy_docs": 173,
+        "fss_advisories": 16,
         "court_precedents": 0,
         "assembly_bills": 0,
         "curated_claim_guides": 1
@@ -125,7 +125,7 @@
         {
           "title": "전동킥보드로 사고 내고 음주운전 차량 표적 사고 유발까지... 자동차 보험사기, 이렇게 예방하세요",
           "date": null,
-          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=249905&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=1"
+          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=249905&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=2"
         },
         {
           "title": "사회초년생 청년 운전자가 자동차보험 할인혜택을 쉽게 받을 수 있도록 가입 절차를 개선합니다",
@@ -145,7 +145,7 @@
       "label": "치매·간병·고령",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 224,
+        "official_policy_docs": 235,
         "fss_advisories": 5,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -155,7 +155,7 @@
         {
           "title": "저축성보험, 만기 후에도 최대 3년까지 연금으로 전환할 수 있습니다",
           "date": null,
-          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=249916&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=1"
+          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=249916&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=2"
         },
         {
           "title": "정부, 전국 요양시설 종신보험 가입실태 전수조사 실시 및 관리 강화",
@@ -175,7 +175,7 @@
       "label": "생명·재해·후유장해",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 414,
+        "official_policy_docs": 436,
         "fss_advisories": 12,
         "court_precedents": 0,
         "assembly_bills": 0,
