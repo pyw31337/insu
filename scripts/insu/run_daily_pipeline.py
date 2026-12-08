@@ -89,6 +89,8 @@ def main() -> int:
                     help="초기 대량 수집 1회: 할당량 4배·보험사 상한 4배로 미수집 문서를 최대한 받는다")
     ap.add_argument("--recheck", type=int, default=40,
                     help="이미 받은 문서 N건을 HEAD 로 재확인해 바뀐 것만 재수집(0이면 끔)")
+    ap.add_argument("--coverage-limit", type=int, default=int(os.environ.get("INSU_COVERAGE_BUDGET", "200")),
+                    help="하루에 담보 표를 읽을 신규 요약서 상한(0이면 끔)")
     ap.add_argument("--publish", action="store_true", help="data/ 변경을 main 에 커밋·푸시(Pages 배포)")
     args = ap.parse_args()
 
@@ -106,6 +108,15 @@ def main() -> int:
     steps.append(step("판매실적 통계 수집(생명보험협회)",
                       [sys.executable, "-u", "scripts/insu/collect_sales_stats.py"], timeout=600))
     steps.append(step("색인 재구축", [sys.executable, "scripts/insu/build_index.py"], timeout=600))
+    # 새로 색인된 상품요약서에서 담보 표를 읽어 비교표 표본을 매일 늘린다(2026-12-09).
+    # --once: 이미 처리한 문서는 건너뛰고 새 문서만. 문서마다 제한 시간이 있어 큰 PDF 하나가
+    # 파이프라인 전체를 멈추지 않는다(2026-12-09에 Pool 방식이 그렇게 멈춘 적이 있다).
+    if args.coverage_limit:
+        steps.append(step("보장(담보) 표 추출 — 새 문서",
+                          [sys.executable, "-u", "scripts/insu/extract_coverages_bulk.py",
+                           "--once", "--limit", str(args.coverage_limit),
+                           "--workers", "4", "--doc-timeout", "90"],
+                          timeout=1500))
     # 새로 색인된 문서가 16개 보종 탐색 화면(data/insu_type_coverage.json)에 매일 반영되도록
     # build_index 뒤에 반드시 실행한다(색인·상품 카탈로그를 읽어 실측 계산).
     steps.append(step("보종별 커버리지 재계산",
