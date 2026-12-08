@@ -39,13 +39,7 @@ body.no-scroll { overflow: hidden; }
   background: var(--ink); color: #fff;
 }
 .brand__mark svg { width: 17px; height: 17px; }
-.brand__word { font-size: 17.5px; font-weight: 750; letter-spacing: -0.03em; }
-.brand__beta {
-  font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em;
-  color: var(--accent); background: var(--accent-soft);
-  padding: 2px 5px; border-radius: 4px; transform: translateY(-1px);
-}
-.site-nav { display: flex; align-items: center; gap: 2px; flex: 1; min-width: 0; }
+.brand__word { font-size: 17.5px; font-weight: 750; letter-spacing: -0.03em; }.site-nav { display: flex; align-items: center; gap: 2px; flex: 1; min-width: 0; }
 .site-nav a {
   position: relative; padding: 8px 12px; border-radius: 8px;
   font-size: 14px; font-weight: 500; color: var(--ink-2); white-space: nowrap;
@@ -124,7 +118,7 @@ body.no-scroll { overflow: hidden; }
 .hero-v3__eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; }
 .hero-v3 h1 {
   font-size: clamp(38px, 5vw, 58px); line-height: 1.06; letter-spacing: -0.045em;
-  font-weight: 780; max-width: 640px;
+  font-weight: 780; max-width: none; text-wrap: balance; word-break: keep-all;
 }
 .hero-v3 h1 .accent { color: var(--accent); }
 .hero-v3__lead { margin: 22px 0 0; max-width: 520px; font-size: 16.5px; line-height: 1.66; color: var(--ink-2); }
@@ -270,7 +264,7 @@ body.no-scroll { overflow: hidden; }
 .link-quiet:hover { color: var(--ink); }
 
 /* ------------------------------------------------------------------ category page */
-.page-head { padding: 40px 0 30px; border-bottom: 1px solid var(--line); }
+.page-head { padding-block: 40px 30px; border-bottom: 1px solid var(--line); }
 .page-head__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; }
 .page-head h1 { font-size: clamp(30px, 4vw, 46px); line-height: 1.1; letter-spacing: -.04em; font-weight: 780; margin-top: 16px; }
 .page-head__desc { margin-top: 12px; max-width: 660px; color: var(--ink-2); font-size: 14.5px; line-height: 1.65; }
@@ -480,7 +474,7 @@ body.no-scroll { overflow: hidden; }
 .pd-mini__meta { font-size: 10.5px; color: var(--ink-3); margin-top: 2px; }
 
 /* ------------------------------------------------------------------ compare */
-.cmp-head { padding: 36px 0 24px; border-bottom: 1px solid var(--line); }
+.cmp-head { padding-block: 36px 24px; border-bottom: 1px solid var(--line); }
 .cmp-head h1 { font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -.038em; font-weight: 770; margin-top: 12px; }
 .cmp-head p { margin-top: 8px; color: var(--ink-2); font-size: 14px; }
 .cmp-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 0; flex-wrap: wrap; }
@@ -1031,7 +1025,10 @@ body.no-scroll { overflow: hidden; }
 .case-notice.fineprint .body p { margin: 0 0 6px; font-size: 12px; line-height: 1.7; color: var(--ink-3); max-width: 74ch; word-break: keep-all; }
 
 
-/* 헤더와 본문 컨테이너 좌우선 일치 — 페이지 머리(page-head)도 같은 여백을 쓴다 */
-.container.page-head { padding-inline: var(--gutter); }
-@media (max-width: 640px) { .container.page-head { padding-inline: 16px; } }
-.page-head h1 { max-width: none; word-break: keep-all; }
+/* ── LDS v5.2 §13 수직 레일 ─────────────────────────────────────────────
+   머리말(.site-header__in)과 본문 컨테이너(.container)는 같은 --gutter(24px)와
+   --v3-max(1200px)를 쓴다. 페이지 머리에서 좌우를 0으로 덮어쓰지 않는다
+   (padding-block 만). 제목은 폭이 남으면 한 줄이다. */
+.page-head h1, .cmp-head h1, .terms-body h1 { max-width: none; word-break: keep-all; text-wrap: balance; }
+.container.page-head, .container.cmp-head { padding-inline: var(--gutter); }
+@media (max-width: 640px) { .container.page-head, .container.cmp-head { padding-inline: 16px; } }
