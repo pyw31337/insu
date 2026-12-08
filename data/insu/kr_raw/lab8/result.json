@@ -1,0 +1,258 @@
+{
+ "meritz_app_js": {
+  "status": 200,
+  "bytes": 12179,
+  "endpoints": [
+   "/error.do",
+   "startup.do"
+  ],
+  "product_hits": []
+ },
+ "meritz_comm_common_js": {
+  "status": 200,
+  "bytes": 218224,
+  "endpoints": [],
+  "product_hits": [
+   "var tplUrl = '/default/views/biz/cm/cc/main/lypop_product_intro.tpl';"
+  ]
+ },
+ "meritz_comm_js": {
+  "status": 200,
+  "bytes": 2195,
+  "endpoints": [],
+  "product_hits": [
+   "const productPaths = [",
+   "if (productPaths.some(path => window.location.pathname.startsWith(path))) {"
+  ]
+ },
+ "meritz_core_js": {
+  "status": 200,
+  "bytes": 495,
+  "endpoints": [],
+  "product_hits": []
+ },
+ "hw_biz_common": {
+  "status": 200,
+  "bytes": 70160,
+  "endpoints": [
+   "/cmcom/cert-service.json",
+   "/cmcom/error.json",
+   "/cmcom/fileupload.json",
+   "/cmcom/finSign-service.json",
+   "/cmcom/fincert-service.json",
+   "/cmcom/getEdmsFile.json",
+   "/cmcom/insert-wbctmsrvuslog.json",
+   "/cmcom/naverPayReserveId.do",
+   "/cmcom/only-sign-service.json",
+   "/cmcom/search-json.do",
+   "/cmcom/send-SMS.json",
+   "/cmcom/send-ums.json",
+   "/cmcom/sendEDMS.json",
+   "/cmcom/sign-service.json",
+   "/cmcom/smt-hwpg-apply-upd.json",
+   "/fincert/fin-cert-orginfo.json",
+   "/globalStatiscs/banner-statics.json",
+   "/globalStatiscs/delete-session.json",
+   "/globalStatiscs/event-statics.json",
+   "/totalsearch/ark-trans.do",
+   "/totalsearch/popword.do",
+   "/util/login/login.do"
+  ],
+  "product_paths": [
+   " + escape(encodeURIComponent(customerSummary)); }\r\n    theURL += szCustom;\r\n    window.open(theURL,winName,features);\r\n};\r\n/****************************************************************\r\n * 판매중단상품 팝업\r\n * @param\r\n * @param param\t\t파라메터\r\n * @param callback\t콜백함수\r\n ****************************************************************/\r\nbizCommon.prototype.openStopProduct = function() {\r\n\t$.popup.layer.show(",
+   "/upload/product/"
+  ]
+ },
+ "hw_common": {
+  "status": 200,
+  "bytes": 49758,
+  "endpoints": [],
+  "product_paths": []
+ },
+ "hw_libs": {
+  "status": 200,
+  "bytes": 414793,
+  "endpoints": [],
+  "product_paths": [
+   "}).animate(u,t.duration,t.easing,function(){c.remove(),i()})}});\r\n\r\n\r\n/*\r\n * jQuery Easing v1.3 - http://gsgd.co.uk/sandbox/jquery/easing/\r\n *\r\n * Uses the built in easing capabilities added In jQuery 1.1\r\n * to offer multiple easing options\r\n *\r\n * TERMS OF USE - jQuery Easing\r\n *\r\n * Open source under the BSD License.\r\n *\r\n * Copyright 吏� 2008 George McGinley Smith\r\n * All rights reserved.\r\n *\r\n * Redistribution and use in source and binary forms, with or without modification,\r\n * are permitted provided that the following conditions are met:\r\n *\r\n * Redistributions of source code must retain the above copyright notice, this list of\r\n * conditions and the following disclaimer.\r\n * Redistributions in binary form must reproduce the above copyright notice, this list\r\n * of conditions and the following disclaimer in the documentation and/or other materials\r\n * provided with the distribution.\r\n *\r\n * Neither the name of the author nor the names of contributors may be used to endorse\r\n * or promote products derived from this software without specific prior written permission.\r\n *\r\n * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "
+  ]
+ },
+ "nhfire": {
+  "mode": "chrome",
+  "url": "https://www.nhfire.co.kr/announce/productAnnounce/retrieveInsuranceProductsAnnounce.nhfire",
+  "title": "400 Bad Request",
+  "bytes": 147,
+  "rows": 0,
+  "pdf_links": 0,
+  "text": " 400 Bad Request Request Blocked ",
+  "xhr": []
+ },
+ "hana": {
+  "mode": "chrome",
+  "url": "https://www.hanainsure.co.kr/w/disclosure/product/saleProduct",
+  "error": "Page.goto: Timeout 40000ms exceeded.\nCall log:\n  - navigating to \"https://www.hanainsure.co.kr/w/disclosure/product/saleProduct\", waiting un",
+  "xhr": []
+ },
+ "meritz": {
+  "mode": "chrome",
+  "url": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do#!/",
+  "title": "상품목록 | 메리츠화재 공식 사이트",
+  "bytes": 976772,
+  "rows": 457,
+  "pdf_links": 0,
+  "text": " @charset \"UTF-8\";[ng\\:cloak],[ng-cloak],[data-ng-cloak],[x-ng-cloak],.ng-cloak,.x-ng-cloak,.ng-hide{display:none !important;}ng\\:form{display:block;}.ng-animate-block-transitions{transition:0s all!important;-webkit-transition:0s all!important;}.ng-hide-add-active,.ng-hide-remove{display:block!impor",
+  "xhr": [
+   {
+    "url": "https://www.meritzfire.com/menuList.do",
+    "status": 200,
+    "ctype": "application/json;charset=UTF-8",
+    "method": "POST",
+    "post": "",
+    "len": 176854
+   },
+   {
+    "url": "https://www.meritzfire.com/default/views/comm/uiHeader.tpl?v=1796721415162",
+    "status": 200,
+    "ctype": "application/vnd.groove-tool-template",
+    "method": "GET",
+    "post": ""
+   },
+   {
+    "url": "https://www.meritzfire.com/default/views/comm/uiSnb.tpl?v=1796721415155",
+    "status": 200,
+    "ctype": "application/vnd.groove-tool-template",
+    "method": "GET",
+    "post": ""
+   },
+   {
+    "url": "https://www.meritzfire.com/default/views/biz/ct/td/smtoffrflt/smtfloating.tpl?v=1796721415102",
+    "status": 200,
+    "ctype": "application/vnd.groove-tool-template",
+    "method": "GET",
+    "post": ""
+   },
+   {
+    "url": "https://www.meritzfire.com/default/views/biz/ct/td/smtoffrflt/gurtfloating.tpl?v=1796721415124",
+    "status": 200,
+    "ctype": "application/vnd.groove-tool-template",
+    "method": "GET",
+    "post": ""
+   },
+   {
+    "url": "https://www.meritzfire.com/default/views/comm/uiFooter.tpl?v=1796721415181",
+    "status": 200,
+    "ctype": "application/vnd.groove-tool-template",
+    "method": "GET",
+    "post": ""
+   },
+   {
+    "url": "https://www.meritzfire.com/default/views/comm/loading.tpl?v=1796721415154",
+    "status": 200,
+    "ctype": "application/vnd.groove-tool-template",
+    "method": "GET",
+    "post": ""
+   },
+   {
+    "url": "https://www.meritzfire.com/default/views/biz/cu/ua/pdpban/salPdLst.tpl?v=1796721415153",
+    "status": 200,
+    "ctype": "application/vnd.groove-tool-template",
+    "method": "GET",
+    "post": ""
+   },
+   {
+    "url": "https://www.meritzfire.com/default/views/comm/uiEcrmSnb.tpl?v=1796721416999",
+    "status": 200,
+    "ctype": "application/vnd.groove-tool-template",
+    "method": "GET",
+    "post": ""
+   },
+   {
+    "url": "https://www.meritzfire.com/json.smart?v=1796721415138",
+    "status": 200,
+    "ctype": "application/json;charset=UTF-8",
+    "method": "POST",
+    "post": "{\"header\":{\"encryDivCd\":\"0\",\"globId\":\"\",\"rcvmsgSrvId\":\"f.cg.he.cm.ce.o.bc.CnsTmBc.retrieveTempList\",\"resultRcvmsgSrvId\":\"\",\"esbIntfId\":\"\",\"exsIntfId\":\"\",\"ipv6Addr1\":\"\",\"ipv6Addr2\":\"\",\"teleMsgMacAdr\":\"",
+    "len": 42087
+   },
+   {
+    "url": "https://www.meritzfire.com/default/views/comm/uiEcrmSnbSub.tpl?v=1796721417696",
+    "status": 200,
+    "ctype": "application/vnd.groove-tool-template",
+    "method": "GET",
+    "post": ""
+   },
+   {
+    "url": "https://www.meritzfire.com/json.smart?v=1796721415124",
+    "status": 200,
+    "ctype": "application/json;charset=UTF-8",
+    "method": "POST",
+    "post": "{\"header\":{\"encryDivCd\":\"0\",\"globId\":\"\",\"rcvmsgSrvId\":\"f.cg.he.co.cc.o.bc.CommCdBc.retrieveCommCtrlCdVal\",\"resultRcvmsgSrvId\":\"\",\"esbIntfId\":\"\",\"exsIntfId\":\"\",\"ipv6Addr1\":\"\",\"ipv6Addr2\":\"\",\"teleMsgMac",
+    "len": 1120
+   },
+   {
+    "url": "https://www.meritzfire.com/json.smart?v=1796721415540",
+    "status": 200,
+    "ctype": "application/json;charset=UTF-8",
+    "method": "POST",
+    "post": "{\"header\":{\"encryDivCd\":\"0\",\"globId\":\"\",\"rcvmsgSrvId\":\"f.cg.he.cm.mo.o.bc.MainBnrBc.curtainBnrLst\",\"resultRcvmsgSrvId\":\"\",\"esbIntfId\":\"\",\"exsIntfId\":\"\",\"ipv6Addr1\":\"\",\"ipv6Addr2\":\"\",\"teleMsgMacAdr\":\"\"",
+    "len": 962
+   },
+   {
+    "url": "https://www.meritzfire.com/json.smart?v=1796721417517",
+    "status": 200,
+    "ctype": "application/json;charset=UTF-8",
+    "method": "POST",
+    "post": "{\"header\":{\"encryDivCd\":\"0\",\"globId\":\"\",\"rcvmsgSrvId\":\"f.cg.he.co.cc.o.bc.SessionRouteBc.getCurrentDateTime\",\"resultRcvmsgSrvId\":\"\",\"esbIntfId\":\"\",\"exsIntfId\":\"\",\"ipv6Addr1\":\"\",\"ipv6Addr2\":\"\",\"teleMsg",
+    "len": 1094
+   },
+   {
+    "url": "https://www.meritzfire.com/json.smart?v=1796721417534",
+    "status": 200,
+    "ctype": "application/json;charset=UTF-8",
+    "method": "POST",
+    "post": "{\"header\":{\"encryDivCd\":\"0\",\"globId\":\"\",\"rcvmsgSrvId\":\"f.cg.he.co.cc.o.bc.SessionRouteBc.getSessionUserInfo\",\"resultRcvmsgSrvId\":\"\",\"esbIntfId\":\"\",\"exsIntfId\":\"\",\"ipv6Addr1\":\"\",\"ipv6Addr2\":\"\",\"teleMsg",
+    "len": 967
+   },
+   {
+    "url": "https://www.meritzfire.com/json.smart?v=1796721417549",
+    "status": 200,
+    "ctype": "application/json;charset=UTF-8",
+    "method": "POST",
+    "post": "{\"header\":{\"encryDivCd\":\"0\",\"globId\":\"\",\"rcvmsgSrvId\":\"f.cg.he.co.cc.o.bc.SessionRouteBc.getSessionParam\",\"resultRcvmsgSrvId\":\"\",\"esbIntfId\":\"\",\"exsIntfId\":\"\",\"ipv6Addr1\":\"\",\"ipv6Addr2\":\"\",\"teleMsgMac",
+    "len": 1036
+   },
+   {
+    "url": "https://www.meritzfire.com/json.smart?v=1796721417537",
+    "status": 200,
+    "ctype": "application/json;charset=UTF-8",
+    "method": "POST",
+    "post": "{\"header\":{\"encryDivCd\":\"0\",\"globId\":\"\",\"rcvmsgSrvId\":\"f.cg.he.cm.ce.o.bc.CnsTmBc.retrieveInCall\",\"resultRcvmsgSrvId\":\"\",\"esbIntfId\":\"\",\"exsIntfId\":\"\",\"ipv6Addr1\":\"\",\"ipv6Addr2\":\"\",\"teleMsgMacAdr\":\"\",",
+    "len": 1039
+   },
+   {
+    "url": "https://www.meritzfire.com/json.smart?v=1796721417602",
+    "status": 200,
+    "ctype": "application/json;charset=UTF-8",
+    "method": "POST",
+    "post": "{\"header\":{\"encryDivCd\":\"0\",\"globId\":\"\",\"rcvmsgSrvId\":\"f.cg.he.cm.ce.o.bc.CnsTmBc.retrieveInCall\",\"resultRcvmsgSrvId\":\"\",\"esbIntfId\":\"\",\"exsIntfId\":\"\",\"ipv6Addr1\":\"\",\"ipv6Addr2\":\"\",\"teleMsgMacAdr\":\"\",",
+    "len": 1043
+   },
+   {
+    "url": "https://www.meritzfire.com/json.smart?v=1796721417586",
+    "status": 200,
+    "ctype": "application/json;charset=UTF-8",
+    "method": "POST",
+    "post": "{\"header\":{\"encryDivCd\":\"0\",\"globId\":\"\",\"rcvmsgSrvId\":\"f.cg.he.cm.ce.o.bc.CnsTmBc.retrieveInCall\",\"resultRcvmsgSrvId\":\"\",\"esbIntfId\":\"\",\"exsIntfId\":\"\",\"ipv6Addr1\":\"\",\"ipv6Addr2\":\"\",\"teleMsgMacAdr\":\"\",",
+    "len": 1040
+   },
+   {
+    "url": "https://www.meritzfire.com/json.smart?v=1796721417602",
+    "status": 200,
+    "ctype": "application/json;charset=UTF-8",
+    "method": "POST",
+    "post": "{\"header\":{\"encryDivCd\":\"0\",\"globId\":\"\",\"rcvmsgSrvId\":\"f.cg.he.cm.ce.o.bc.CnsTmBc.retrieveInCall\",\"resultRcvmsgSrvId\":\"\",\"esbIntfId\":\"\",\"exsIntfId\":\"\",\"ipv6Addr1\":\"\",\"ipv6Addr2\":\"\",\"teleMsgMacAdr\":\"\",",
+    "len": 1043
+   }
+  ]
+ }
+}
