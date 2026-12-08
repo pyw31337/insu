@@ -1,0 +1,281 @@
+#!/usr/bin/env node
+/* 렛츠 서비스 배포 전 핵심 동작 스모크 — Playwright.
+ *
+ * 정적 페이지 로드만 보는 검사로는 놓치는 것을 잡는다.
+ *   ① 지도 화면이 빈 화면(카카오 SDK async → LatLng is not a constructor)
+ *   ② ?q= 검색어가 목록에 적용되지 않음
+ *   ③ 헤더에 같은 기능이 두 번(검색 2개·계정 2개)
+ *   ④ 상세 공유 메타(og:title)가 상품 값이 아님
+ *   ⑤ 다크 테마에서 흰 구분선
+ *   ⑥ 첫 카드/목록이 그려지지 않음
+ *
+ * 사용
+ *   node tools/lds-smoke.mjs                                  # 전체
+ *   node tools/lds-smoke.mjs --only cctv,law,cart             # 일부만
+ *   node tools/lds-smoke.mjs --base https://pyw31337.github.io
+ *   node tools/lds-smoke.mjs --cart-hub https://letscart.pages.dev --cart-month-sum 330040 --cart-month-count 9
+ *
+ * 환경
+ *   PLAYWRIGHT      playwright 모듈 경로(없으면 require('playwright'))
+ *   CHROME_PATH     크로미움 실행 파일(없으면 playwright 기본)
+ *   LDS_SMOKE_OUT   결과 폴더(기본 reports/)
+ *
+ * 종료 코드 0 = 모두 통과, 1 = 실패 있음.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+function arg(name, def = '') {
+  const i = process.argv.indexOf(`--${name}`);
+  return i > -1 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : def;
+}
+const BASE = arg('base', 'https://pyw31337.github.io').replace(/\/$/, '');
+const ONLY = arg('only', '').split(',').map((s) => s.trim()).filter(Boolean);
+const OUT_DIR = arg('out', process.env.LDS_SMOKE_OUT || 'reports');
+const CART_HUB = arg('cart-hub', 'https://letscart.pages.dev');
+const CART_SUM = arg('cart-month-sum', '');
+const CART_COUNT = arg('cart-month-count', '');
+const HEADFUL = process.argv.includes('--headed');
+/* Cloudflare Access 뒤의 개인 허브는 세션 쿠키가 있어야 열린다. CI 에서는 시크릿의 쿠키를 넘긴다.
+   쿠키가 없고 Access 로그인 화면이 오면 '실패'가 아니라 '건너뜀'으로 남긴다. */
+const CART_COOKIE = arg('cart-cookie', process.env.CART_ACCESS_COOKIE || '');
+
+let chromium;
+try {
+  ({ chromium } = await import(process.env.PLAYWRIGHT || 'playwright'));
+} catch (e) {
+  console.error('playwright 를 불러오지 못했습니다. PLAYWRIGHT 환경변수로 모듈 경로를 지정하세요.');
+  console.error(String(e && e.message));
+  process.exit(2);
+}
+
+const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+const shotDir = path.join(OUT_DIR, `lds-smoke-${today}`);
+const jsonPath = path.join(OUT_DIR, `lds-smoke-${today}.json`);
+
+/* ── 검사 정의. 각 검사는 { ok, detail } 를 돌려준다. */
+const CHECKS = {
+  cctv: {
+    label: '렛츠뷰 · 지도 CCTV (카카오 SDK async 회귀)',
+    async run(page) {
+      await page.goto(`${BASE}/cctv/`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      await page.waitForTimeout(2000);
+      // 메뉴 → 지도 CCTV
+      await page.evaluate(() => {
+        const t = document.getElementById('app-menu-trigger');
+        if (t) t.click();
+      });
+      await page.waitForTimeout(600);
+      await page.evaluate(() => {
+        const b = document.querySelector('[data-menu-action="map"]');
+        if (b) b.click();
+      });
+      await page.waitForTimeout(5000);
+      const r = await page.evaluate(() => {
+        const el = document.querySelector('#kakao-map');
+        return {
+          kids: el ? el.children.length : -1,
+          hasKakao: typeof window.kakao !== 'undefined' && !!window.kakao.maps,
+          latlng: typeof window.kakao?.maps?.LatLng === 'function',
+          text: (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 120),
+        };
+      });
+      return {
+        ok: r.kids > 0 && r.latlng,
+        detail: `#kakao-map 자식 ${r.kids}개 · kakao.maps ${r.hasKakao ? '있음' : '없음'} · LatLng ${r.latlng ? 'function' : '없음/생성자 아님'}`,
+      };
+    },
+  },
+
+  law: {
+    label: '렛츠로 · cases.html?q= (검색어가 목록에 적용)',
+    async run(page) {
+      await page.goto(`${BASE}/law/cases.html?q=${encodeURIComponent('음주운전')}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      await page.waitForTimeout(4000);
+      const r = await page.evaluate(() => {
+        const t = (document.body.innerText || '').replace(/\s+/g, ' ');
+        const m = t.match(/([\d,]+)\s*건\s*중\s*([\d,]+)\s*건/);
+        return { total: m ? Number(m[1].replace(/,/g, '')) : null, shown: m ? Number(m[2].replace(/,/g, '')) : null, text: t.slice(0, 80) };
+      });
+      const all = 2454; // 전체 목록 기준
+      return {
+        ok: r.total !== null && r.total !== all && r.shown > 0,
+        detail: r.total === null ? '목록 건수 문구를 찾지 못했습니다' : `검색 결과 ${r.total}건 중 ${r.shown}건 표시 (전체 ${all}건과 다름 ${r.total !== all ? 'O' : 'X'})`,
+      };
+    },
+  },
+
+  cart: {
+    label: '렛츠카트 허브 · 헤더 중복 0 · 이번 달 지출',
+    async run(page) {
+      await page.goto(CART_HUB, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      await page.waitForTimeout(4500);
+      const hdr = await page.evaluate(() => {
+        const vis = (el) => {
+          const r = el.getBoundingClientRect();
+          const s = getComputedStyle(el);
+          return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
+        };
+        const head = document.querySelector('header') || document.body;
+        const items = [...head.querySelectorAll('button, a, [role="button"]')].filter(vis).map((el) => {
+          const name = (el.getAttribute('aria-label') || el.innerText || el.title || '').replace(/\s+/g, ' ').trim();
+          const cls = String(el.className || '');
+          return { name, cls: cls.slice(0, 60) };
+        });
+        const search = items.filter((x) => /검색/.test(x.name));
+        const account = items.filter((x) => /^(나|로그인|마이페이지|계정)/.test(x.name) || /계정/.test(x.name));
+        const month = (document.querySelector('#monthBox')?.innerText || '').replace(/\s+/g, ' ').trim();
+        return { search, account, month, loginWall: /cloudflare|access|로그인 필요|Sign in/i.test(document.title + ' ' + document.body.innerText.slice(0, 200)) };
+      });
+      const problems = [];
+      let note = '';
+      let h = hdr;
+      if (hdr.loginWall && !CART_COOKIE) {
+        // Access 뒤 허브는 공개 미러(GitHub Pages /cart/hub/)에서 헤더(SDK 통합 바)만 검사한다
+        await page.goto(`${BASE}/cart/hub/`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+        await page.waitForTimeout(3500);
+        h = await page.evaluate(() => {
+          const vis = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
+          const head = document.querySelector('header') || document.body;
+          const items = [...head.querySelectorAll('button, a, [role="button"]')].filter(vis).map((el) => ({ name: (el.getAttribute('aria-label') || el.innerText || el.title || '').replace(/\s+/g, ' ').trim() }));
+          return {
+            search: items.filter((x) => /검색/.test(x.name)),
+            account: items.filter((x) => /^(나|로그인|마이페이지|계정)/.test(x.name) || /계정/.test(x.name)),
+            month: '',
+            loginWall: false,
+          };
+        });
+        note = ' · 이번 달 금액은 Access 세션(--cart-cookie)이 있어야 확인합니다';
+      }
+      hdr.search = h.search; hdr.account = h.account; hdr.loginWall = h.loginWall;
+      if (hdr.loginWall) problems.push('Cloudflare Access 로그인 화면(쿠키를 넘겼는데도 막힘)');
+      if (hdr.search.length !== 1) problems.push(`검색 버튼 ${hdr.search.length}개`);
+      if (hdr.account.length !== 1) problems.push(`계정 진입 ${hdr.account.length}개`);
+      if ((CART_SUM || CART_COUNT) && hdr.month) {
+        const num = (s) => (s || '').replace(/[^\d]/g, '');
+        if (CART_SUM && !hdr.month.includes(Number(CART_SUM).toLocaleString('ko-KR'))) problems.push(`이번 달 금액이 ${Number(CART_SUM).toLocaleString('ko-KR')}원과 다름`);
+        if (CART_COUNT && !num(hdr.month).includes(String(CART_COUNT))) problems.push(`이번 달 주문 건이 ${CART_COUNT}건과 다름`);
+      }
+      return {
+        ok: problems.length === 0,
+        detail: (problems.length ? problems.join(' · ') : `검색 1개 · 계정 1개 · 카드 "${(hdr.month || '—').slice(0, 60)}"`) + note,
+        extra: { search: hdr.search.map((x) => x.name), account: hdr.account.map((x) => x.name) },
+      };
+    },
+  },
+
+  insu: {
+    label: '렛츠인슈 · 상품 상세 공유 메타(og:title)',
+    async run(page) {
+      const id = arg('insu-id', '0011627821dde7');
+      await page.goto(`${BASE}/insu/product.html?id=${encodeURIComponent(id)}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      await page.waitForTimeout(3500);
+      const r = await page.evaluate(() => ({
+        url: location.pathname + location.search,
+        og: (document.querySelector('meta[property="og:title"]') || {}).content || '',
+        ogUrl: (document.querySelector('meta[property="og:url"]') || {}).content || '',
+        title: document.title,
+        h1: (document.querySelector('h1') || {}).textContent?.trim() || '',
+      }));
+      const ok = /메디플러스/.test(r.og) && /\/product\//.test(r.ogUrl) && !/^상품 상세/.test(r.og);
+      return { ok, detail: `og:title "${r.og}" · og:url ${r.ogUrl} · h1 "${r.h1.slice(0, 30)}" · 최종 ${r.url}` };
+    },
+  },
+
+  asset: {
+    label: '렛츠에셋 · 다크 테마 구분선',
+    async run(page) {
+      await page.goto(`${BASE}/asset/`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      await page.waitForTimeout(4000);
+      const r = await page.evaluate(() => {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        const el = document.querySelector('.sig');
+        const c = el ? getComputedStyle(el).borderTopColor : '';
+        const m = c.match(/\d+/g) || [];
+        return { color: c, rgb: m.slice(0, 3).map(Number), sig: !!el };
+      });
+      const [rr, gg, bb] = r.rgb;
+      const bright = r.rgb.length === 3 && (rr + gg + bb) / 3 > 200;
+      return {
+        ok: r.sig && r.rgb.length === 3 && !bright,
+        detail: `.sig border-top ${r.color}${r.color === 'rgb(58, 58, 63)' ? ' (--rule 토큰과 일치)' : ''}${bright ? ' — 흰색(밝음)' : ''}`,
+      };
+    },
+  },
+
+  music: { label: '렛츠뮤직 · 첫 목록', sel: 'article', min: 3 },
+  art: { label: '렛츠아트 · 첫 카드', sel: 'li, a[href*="artwork"], img', min: 3 },
+  people: { label: '렛츠피플 · 첫 목록', sel: '[class*="item"], article, li', min: 5 },
+  news: { label: '렛츠뉴스 · 첫 기사', sel: 'article, li, a[href*="story"], a[href*="news"]', min: 3 },
+};
+for (const [k, v] of Object.entries(CHECKS)) {
+  if (v.sel && !v.run) {
+    CHECKS[k] = {
+      label: v.label,
+      async run(page) {
+        await page.goto(`${BASE}/${k}/`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+        await page.waitForTimeout(4000);
+        const n = await page.evaluate((sel) => document.querySelectorAll(sel).length, v.sel);
+        return { ok: n >= v.min, detail: `"${v.sel}" ${n}개 (최소 ${v.min})` };
+      },
+    };
+  }
+}
+
+/* ── 실행 */
+const names = (ONLY.length ? ONLY : Object.keys(CHECKS)).filter((n) => CHECKS[n]);
+const browser = await chromium.launch({
+  headless: !HEADFUL,
+  executablePath: process.env.CHROME_PATH || undefined,
+  args: ['--no-sandbox'],
+});
+const results = [];
+for (const name of names) {
+  const def = CHECKS[name];
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'ko-KR', timezoneId: 'Asia/Seoul' });
+  if (name === 'cart' && CART_COOKIE) {
+    const cookieDomain = new URL(CART_HUB).hostname;
+    const pairs = CART_COOKIE.split(';').map((c) => c.trim()).filter(Boolean).map((c) => {
+      const i = c.indexOf('=');
+      return { name: c.slice(0, i), value: c.slice(i + 1), domain: cookieDomain, path: '/' };
+    });
+    if (pairs.length) await ctx.addCookies(pairs);
+  }
+  const page = await ctx.newPage();
+  const consoleErrors = [];
+  page.on('pageerror', (e) => consoleErrors.push(String(e).slice(0, 200)));
+  page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text().slice(0, 200)); });
+  const started = Date.now();
+  let out;
+  try {
+    out = await def.run(page);
+  } catch (e) {
+    out = { ok: false, detail: `예외: ${String(e && e.message).slice(0, 200)}` };
+  }
+  const ms = Date.now() - started;
+  let shot = '';
+  if (!out.ok) {
+    fs.mkdirSync(shotDir, { recursive: true });
+    shot = path.join(shotDir, `${name}.png`);
+    await page.screenshot({ path: shot, fullPage: false }).catch(() => {});
+  }
+  results.push({ name, label: def.label, ok: out.ok, skipped: !!out.skipped, detail: out.detail, extra: out.extra, consoleErrors: consoleErrors.slice(0, 5), screenshot: shot, ms });
+  console.log(`${out.ok ? (out.skipped ? 'SKIP' : 'PASS') : 'FAIL'}  ${name.padEnd(7)} ${def.label}\n        ${out.detail}${consoleErrors.length ? `\n        콘솔 오류 ${consoleErrors.length}: ${consoleErrors[0]}` : ''}`);
+  await ctx.close();
+}
+await browser.close();
+
+const failed = results.filter((r) => !r.ok);
+const skipped = results.filter((r) => r.skipped).length;
+fs.mkdirSync(OUT_DIR, { recursive: true });
+fs.writeFileSync(jsonPath, JSON.stringify({
+  at: new Date().toISOString(),
+  base: BASE,
+  cartHub: CART_HUB,
+  passed: results.length - failed.length - skipped,
+  skipped,
+  failed: failed.length,
+  results,
+}, null, 1) + '\n');
+console.log(`\n${results.length - failed.length - skipped}/${results.length} 통과${skipped ? ` · 건너뜀 ${skipped}` : ''} · 결과 ${jsonPath}${failed.length ? ` · 스크린샷 ${shotDir}` : ''}`);
+process.exit(failed.length ? 1 : 0);
