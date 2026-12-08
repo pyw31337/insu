@@ -556,7 +556,8 @@
   }
   function cpIns(name) {
     const hit = Object.values(state.logoMap || {}).find((x) => x.name && (x.name === name || name.includes(x.name) || x.name.includes(name)));
-    return `<div class="cp__ins">${hit ? logoHTML(Object.assign({ name }, hit), "", "logo") : `<span style="font-size:11.5px;color:var(--ink-2);font-weight:600">${esc(name)}</span>`}<span>${esc(name)}</span></div>`;
+    const txt = `<span style="font-size:11.5px;color:var(--ink-2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name)}</span>`;
+    return `<div class="cp__ins">${hit ? logoHTML(Object.assign({ name }, hit), "", "logo") + txt : txt}</div>`;
   }
   function renderPublic() {
     const el = $("#cp");
@@ -596,7 +597,7 @@
       body = `<div class="cp__row cp__row--head"><span>보험사</span><span>상품 · 유지기간</span><span style="text-align:right">공시이율</span><span style="text-align:right">사업비</span><span style="text-align:right">예상 실수령액</span></div>`
         + rows.map((x) => `<div class="cp__row">
             ${cpIns(x.i)}
-            <div class="cp__name"><b>${esc(x.n)}</b><div class="cp__cov"><span>${esc(x.k)} 유지 · 적립률 ${x.acc == null ? "미확보" : esc(x.acc) + "%"} · 수익률 ${x.rr == null ? "미확보" : esc(x.rr) + "%"}</span></div></div>
+            <div class="cp__name"><b>${esc(x.n)}</b><div class="cp__cov"><span>${esc(x.k)} 유지${x.acc != null ? " · 적립률 " + esc(x.acc) + "%" : ""}${x.rr != null ? " · 수익률 " + esc(x.rr) + "%" : ""}</span></div></div>
             <div class="cp__prem" style="font-size:14px">${cpRate(x.dr)}<small>공시이율</small></div>
             <div class="cp__meta">${x.exp ? `${fmtNum(Number(String(x.exp).replace(/[^\d]/g, "")))}원` : "미확보"}</div>
             <div class="cp__meta">${x.out ? `${fmtNum(Number(String(x.out).replace(/[^\d]/g, "")))}원` : "미확보"}</div>

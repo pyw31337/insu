@@ -439,7 +439,7 @@ def parse_klia_saving_summary(html: str) -> list[dict]:
             continue
         rows.append({
             "insurer": cur["insurer"], "product": cur["product"], "keep": years,
-            "deposit": cells[3], "accumulated_rate": cells[4],
+            "deposit": cells[3], "accumulated_rate": cells[5],
             "disclosure_rate": cells[6], "return_rate": cells[7],
             "expense": cells[8], "risk_premium": cells[9],
             "expected_payout": cells[10] if len(cells) > 10 else "",

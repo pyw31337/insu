@@ -203,6 +203,14 @@ def _num(value):
     return float(m.group(0)) if m else None
 
 
+def _acc(value):
+    """적립률(%)만 인정한다 — '50,000,000 원' 같은 금액이 섞여 들어오면 버린다."""
+    n = _num(value)
+    if n is None or n <= 0 or n > 1000:
+        return None
+    return n
+
+
 def build_compare_public() -> dict | None:
     """금감원 상품 비교공시 두 원천(보험다모아 · 생·손보협회)의 실제 수치를 화면용으로 압축.
 
@@ -247,7 +255,7 @@ def build_compare_public() -> dict | None:
             saving.append({"i": r.get("insurer") or "", "n": r.get("product") or "",
                            "k": r.get("keep") or "",
                            "dr": _num(r.get("disclosure_rate")),
-                           "acc": _num(r.get("accumulated_rate")),
+                           "acc": _acc(r.get("accumulated_rate")),
                            "rr": _num(r.get("return_rate")),
                            "exp": r.get("expense") or "",
                            "out": r.get("expected_payout") or "",
