@@ -518,11 +518,29 @@ def merge_associations(items: list[dict], sources: list[dict], dry_run: bool) ->
 
 
 def refresh_products_index(dry_run: bool) -> None:
-    """data/insu_products/*.json 의 실측 counts 로 인덱스 행을 다시 맞춘다."""
+    """data/insu_products/*.json 의 실측 counts 로 인덱스 행을 다시 맞춘다.
+
+    인덱스에 행이 없는 보험사(이번에 처음 수집한 7개사)는 파일에서 새 행을 만든다."""
     index = load(PRODUCTS_INDEX, {})
     rows = index.get("insurers") or []
+    known = {r.get("id") for r in rows}
+    for path in sorted(PRODUCTS_DIR.glob("insurer-*.json")):
+        iid = path.stem
+        if iid in known:
+            continue
+        d = load(path, {})
+        if not (d.get("counts") or d.get("products")):
+            continue
+        versions = [v for p in d.get("products") or [] for v in (p.get("versions") or [])]
+        rows.append({"id": iid, "insurer": d.get("insurer") or iid,
+                     "products": 0, "versions": 0, "documents": 0,
+                     "sale_status": {st: sum(1 for v in versions if v.get("status") == st)
+                                     for st in ("판매중", "판매중지")},
+                     "sources": d.get("sources") or []})
+        known.add(iid)
     if not rows:
         return
+    rows.sort(key=lambda r: r.get("id") or "")
     total = {"products": 0, "versions": 0, "documents": 0}
     for row in rows:
         d = load(PRODUCTS_DIR / f"{row['id']}.json", {})
@@ -532,6 +550,9 @@ def refresh_products_index(dry_run: bool) -> None:
         row["products"] = int(c.get("products") or row.get("products") or 0)
         row["versions"] = int(c.get("versions") or row.get("versions") or 0)
         row["documents"] = int(c.get("documents") or row.get("documents") or 0)
+        if d.get("sources"):
+            row["sources"] = d["sources"]
+    index["insurers"] = rows
     index["counts"] = {"insurers": len(rows), **total}
     index["updated_at"] = kst()
     if not dry_run:
