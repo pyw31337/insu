@@ -106,7 +106,7 @@
 <header class="site-header">
   <div class="container site-header__in">
     <a class="brand" href="index.html" aria-label="렛츠인슈 홈">
-      <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-3.5 7-9V5.6L12 2.8 5 5.6V12c0 5.5 7 9 7 9Z"/><path d="m9 11.4 2 2 4-4.4"/></svg></span>
+      <img class="brand__sym" src="favicon-64.png" alt="" width="22" height="22" decoding="async">
       <span class="brand__word">렛츠인슈</span>
     </a>
     <nav class="site-nav" aria-label="주 메뉴">${links}</nav>
@@ -114,6 +114,8 @@
       <button class="icon-btn" type="button" data-search-open aria-label="상품 검색 열기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
       </button>
+      <!-- LDS v5.3 §15 — 우측 순서: 검색 → (알림) → 마이페이지 → ☰(맨 끝) -->
+      <div data-lets-account></div>
       <button class="icon-btn nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" data-nav-toggle>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
