@@ -218,7 +218,7 @@
               ${items.filter((d) => (d.term || []).length).length >= 2
                 ? row("보험기간·만기", items, (d) => (d.term || []).length ? d.term.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="cmp-missing">미확보</span>')
                 : (items.some((d) => (d.term || []).length) ? emptyRow("보험기간·만기", items, "일부 상품만 원문에서 확인됨") : "")}
-              ${row("갱신주기", items, (d) => d.renew ? `<span class="cmp-cell-strong">${esc(d.renew)}</span>` : '<span class="cmp-missing">미확보</span>')}
+              ${rowOrEmpty("갱신주기", items, (d) => d.renew ? `<span class="cmp-cell-strong">${esc(d.renew)}</span>` : '<span class="cmp-missing">미확보</span>', (d) => !!d.renew)}
               ${rowOrEmpty("감액·면책", items, (d) => d.caveat ? `<span class="cmp-quote">${esc(d.caveat)}</span>` : '<span class="cmp-missing">미확보</span>', (d) => !!d.caveat)}
               ${rowOrEmpty("상품요약서", items, (d) => docCell(d, "s", "상품요약서"), (d) => docsOf(d, "s") > 0)}
               ${rowOrEmpty("약관", items, (d) => docCell(d, "t", "약관"), (d) => docsOf(d, "t") > 0)}
