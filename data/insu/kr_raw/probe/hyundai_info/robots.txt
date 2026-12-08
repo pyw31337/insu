@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+
+Disallow: /jsp/bin/CL
+Disallow: /jsp/bin/CO
+Disallow: /jsp/bin/CS
+Disallow: /jsp/bin/MY
+Disallow: /Coocon
+Disallow: /META-INF
+Disallow: /product
+Disallow: /solution
+Disallow: /jsp/cache
+Disallow: /jsp/common
+Disallow: /jsp/error
+Disallow: /jsp/layout
+Disallow: /jsp/login
+Disallow: /jsp/main
+Disallow: /jsp/bin
+Disallow: /bin

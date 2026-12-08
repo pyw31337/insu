@@ -1,0 +1,356 @@
+{
+ "schema": "letsinsu.kr_disclosure_probe.v1",
+ "probed_at": "2026-12-08T16:06:14+09:00",
+ "pages": [
+  {
+   "slug": "hyundai_list",
+   "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932",
+   "note": "현대해상 보험상품공시(상품목록)",
+   "at": "2026-12-08T16:06:14+09:00",
+   "robots": {
+    "host": "www.hi.co.kr",
+    "url": "https://www.hi.co.kr/robots.txt",
+    "status": null,
+    "disallow": [],
+    "allowed": null,
+    "error": "('Connection aborted.', ConnectionResetError(54, 'Connection reset by peer'))"
+   },
+   "static": {
+    "mode": "static",
+    "status": 200,
+    "bytes": 997905,
+    "title": "현대해상",
+    "pdf_anchors": 0,
+    "js_onclick_files": 4,
+    "forms": 0
+   }
+  },
+  {
+   "slug": "hyundai_info",
+   "url": "https://www.hi.co.kr/serviceAction.do?menuId=100931",
+   "note": "현대해상 금융상품공시 안내",
+   "at": "2026-12-08T16:06:15+09:00",
+   "robots": {
+    "host": "www.hi.co.kr",
+    "url": "https://www.hi.co.kr/robots.txt",
+    "status": 200,
+    "disallow": [
+     "/jsp/bin/CL",
+     "/jsp/bin/CO",
+     "/jsp/bin/CS",
+     "/jsp/bin/MY",
+     "/Coocon",
+     "/META-INF",
+     "/product",
+     "/solution",
+     "/jsp/cache",
+     "/jsp/common",
+     "/jsp/error",
+     "/jsp/layout",
+     "/jsp/login",
+     "/jsp/main",
+     "/jsp/bin",
+     "/bin"
+    ],
+    "allowed": true
+   },
+   "static": {
+    "mode": "static",
+    "status": 200,
+    "bytes": 983643,
+    "title": "현대해상",
+    "pdf_anchors": 0,
+    "js_onclick_files": 5,
+    "forms": 0
+   }
+  },
+  {
+   "slug": "meritz_list",
+   "url": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do",
+   "note": "메리츠화재 상품목록",
+   "at": "2026-12-08T16:06:16+09:00",
+   "robots": {
+    "host": "www.meritzfire.com",
+    "url": "https://www.meritzfire.com/robots.txt",
+    "status": 200,
+    "disallow": [],
+    "allowed": true
+   },
+   "static": {
+    "mode": "static",
+    "status": 200,
+    "bytes": 42597,
+    "title": "상품목록 | 메리츠화재 공식 사이트",
+    "pdf_anchors": 0,
+    "js_onclick_files": 0,
+    "forms": 0
+   }
+  },
+  {
+   "slug": "hwgeneral_list",
+   "url": "https://www.hwgeneralins.com/notice/ir/product-ing01.do",
+   "note": "한화손보 상품공시실",
+   "at": "2026-12-08T16:06:17+09:00",
+   "robots": {
+    "host": "www.hwgeneralins.com",
+    "url": "https://www.hwgeneralins.com/robots.txt",
+    "status": 200,
+    "disallow": [],
+    "allowed": true
+   },
+   "static": {
+    "mode": "static",
+    "status": 200,
+    "bytes": 250177,
+    "title": "한화손보 - 현재판매상품 | 보험상품공시",
+    "pdf_anchors": 0,
+    "js_onclick_files": 0,
+    "forms": 0
+   }
+  },
+  {
+   "slug": "heungkuk_sale",
+   "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
+   "note": "흥국화재 보험상품공시(판매)",
+   "at": "2026-12-08T16:06:17+09:00",
+   "robots": {
+    "host": "www.heungkukfire.co.kr",
+    "url": "https://www.heungkukfire.co.kr/robots.txt",
+    "status": 200,
+    "disallow": [],
+    "allowed": true
+   },
+   "static": {
+    "mode": "static",
+    "status": 200,
+    "bytes": 290081,
+    "title": "보험상품공시 | 흥국화재",
+    "pdf_anchors": 0,
+    "js_onclick_files": 26,
+    "forms": 5
+   }
+  },
+  {
+   "slug": "mg_list",
+   "url": "https://www.mggeneralins.com/PB031210DM.scp?menuId=MN0803006",
+   "note": "MG손보 상품공시",
+   "at": "2026-12-08T16:06:18+09:00",
+   "robots": {
+    "host": "www.mggeneralins.com",
+    "url": "https://www.mggeneralins.com/robots.txt",
+    "status": 200,
+    "disallow": [],
+    "allowed": true
+   },
+   "static": {
+    "mode": "static",
+    "status": 200,
+    "bytes": 195169,
+    "title": "",
+    "pdf_anchors": 0,
+    "js_onclick_files": 0,
+    "forms": 4
+   }
+  },
+  {
+   "slug": "nhfire_list",
+   "url": "https://www.nhfire.co.kr/announce/productAnnounce/retrieveInsuranceProductsAnnounce.nhfire",
+   "note": "NH농협손보 보험상품공시",
+   "at": "2026-12-08T16:06:19+09:00",
+   "robots": {
+    "host": "www.nhfire.co.kr",
+    "url": "https://www.nhfire.co.kr/robots.txt",
+    "status": 200,
+    "disallow": [],
+    "allowed": true
+   },
+   "static": {
+    "mode": "static",
+    "status": 400,
+    "bytes": 154,
+    "title": "400 Bad Request",
+    "pdf_anchors": 0,
+    "js_onclick_files": 0,
+    "forms": 0
+   }
+  },
+  {
+   "slug": "hana_sale",
+   "url": "https://www.hanainsure.co.kr/w/disclosure/product/saleProduct",
+   "note": "하나손보 판매상품 공시",
+   "at": "2026-12-08T16:06:20+09:00",
+   "robots": {
+    "host": "www.hanainsure.co.kr",
+    "url": "https://www.hanainsure.co.kr/robots.txt",
+    "status": null,
+    "disallow": [],
+    "allowed": null,
+    "error": "HTTPSConnectionPool(host='www.hanainsure.co.kr', port=443): Max retries exceeded with url: /robots.txt (Caused by Connec"
+   },
+   "static": {
+    "mode": "static",
+    "status": null,
+    "bytes": 0,
+    "title": "",
+    "pdf_anchors": 0,
+    "js_onclick_files": 0,
+    "forms": 0,
+    "error": "HTTPSConnectionPool(host='www.hanainsure.co.kr', port=443): Max retries exceeded with url: /w/disclosure/product/saleProduct (Caused by ConnectTimeoutError(<url"
+   }
+  },
+  {
+   "slug": "kpub_home",
+   "url": "https://kpub.knia.or.kr/",
+   "note": "손해보험협회 공시실 홈",
+   "at": "2026-12-08T16:07:20+09:00",
+   "robots": {
+    "host": "kpub.knia.or.kr",
+    "url": "https://kpub.knia.or.kr/robots.txt",
+    "status": 403,
+    "disallow": [],
+    "allowed": null
+   },
+   "static": {
+    "mode": "static",
+    "status": 200,
+    "bytes": 69,
+    "title": "",
+    "pdf_anchors": 0,
+    "js_onclick_files": 0,
+    "forms": 0
+   }
+  },
+  {
+   "slug": "kpub_guarantee",
+   "url": "https://kpub.knia.or.kr/productDisc/longTermGuarantee/longTermGuaranteeInf.do",
+   "note": "협회 보장성보험 비교공시",
+   "at": "2026-12-08T16:07:21+09:00",
+   "robots": {
+    "host": "kpub.knia.or.kr",
+    "url": "https://kpub.knia.or.kr/robots.txt",
+    "status": 403,
+    "disallow": [],
+    "allowed": null
+   },
+   "static": {
+    "mode": "static",
+    "status": 200,
+    "bytes": 335635,
+    "title": "손해보험협회",
+    "pdf_anchors": 0,
+    "js_onclick_files": 0,
+    "forms": 1
+   }
+  },
+  {
+   "slug": "kpub_saving",
+   "url": "https://kpub.knia.or.kr/productDisc/longTermSaving/longTermSavingInf.do",
+   "note": "협회 저축성보험 비교공시",
+   "at": "2026-12-08T16:07:22+09:00",
+   "robots": {
+    "host": "kpub.knia.or.kr",
+    "url": "https://kpub.knia.or.kr/robots.txt",
+    "status": 403,
+    "disallow": [],
+    "allowed": null
+   },
+   "static": {
+    "mode": "static",
+    "status": 200,
+    "bytes": 334482,
+    "title": "손해보험협회",
+    "pdf_anchors": 0,
+    "js_onclick_files": 0,
+    "forms": 1
+   }
+  },
+  {
+   "slug": "kpub_guide",
+   "url": "https://kpub.knia.or.kr/productDisc/guide/productInf.do",
+   "note": "협회 상품비교공시 안내",
+   "at": "2026-12-08T16:07:23+09:00",
+   "robots": {
+    "host": "kpub.knia.or.kr",
+    "url": "https://kpub.knia.or.kr/robots.txt",
+    "status": 403,
+    "disallow": [],
+    "allowed": null
+   },
+   "static": {
+    "mode": "static",
+    "status": 200,
+    "bytes": 334823,
+    "title": "손해보험협회",
+    "pdf_anchors": 0,
+    "js_onclick_files": 0,
+    "forms": 1
+   }
+  },
+  {
+   "slug": "carinfo_law",
+   "url": "https://carinfo.knia.or.kr/lmxsrv/law/icnyLawList.do",
+   "note": "자동차보험 종합포털 약관 목록",
+   "at": "2026-12-08T16:07:23+09:00",
+   "robots": {
+    "host": "carinfo.knia.or.kr",
+    "url": "https://carinfo.knia.or.kr/robots.txt",
+    "status": 404,
+    "disallow": [],
+    "allowed": null
+   },
+   "static": {
+    "mode": "static",
+    "status": 200,
+    "bytes": 17731,
+    "title": "자동차보험 종합포털",
+    "pdf_anchors": 0,
+    "js_onclick_files": 0,
+    "forms": 1
+   }
+  },
+  {
+   "slug": "insmarket_home",
+   "url": "https://www.e-insmarket.or.kr/",
+   "note": "보험다모아 홈",
+   "at": "2026-12-08T16:07:24+09:00",
+   "robots": {
+    "host": "www.e-insmarket.or.kr",
+    "url": "https://www.e-insmarket.or.kr/robots.txt",
+    "status": 403,
+    "disallow": [],
+    "allowed": null
+   },
+   "static": {
+    "mode": "static",
+    "status": 200,
+    "bytes": 47094,
+    "title": "온라인 보험슈퍼마켓",
+    "pdf_anchors": 0,
+    "js_onclick_files": 0,
+    "forms": 5
+   }
+  },
+  {
+   "slug": "insmarket_cim",
+   "url": "https://www.e-insmarket.or.kr/ciminfo/CIMInfo.knia",
+   "note": "보험다모아 운영안내",
+   "at": "2026-12-08T16:07:25+09:00",
+   "robots": {
+    "host": "www.e-insmarket.or.kr",
+    "url": "https://www.e-insmarket.or.kr/robots.txt",
+    "status": 403,
+    "disallow": [],
+    "allowed": null
+   },
+   "static": {
+    "mode": "static",
+    "status": 200,
+    "bytes": 43057,
+    "title": "온라인 보험슈퍼마켓",
+    "pdf_anchors": 0,
+    "js_onclick_files": 0,
+    "forms": 4
+   }
+  }
+ ]
+}
