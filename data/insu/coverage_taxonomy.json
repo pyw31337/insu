@@ -3,97 +3,674 @@
   "updated_at": "2026-12-08",
   "note": "표준 담보 사전 — 상품요약서 표의 담보명을 같은 축으로 모으기 위한 규칙. match 는 담보명(공백 제거)에 대한 정규식이고, 위에서부터 먼저 맞는 규칙을 쓴다. exclude 가 맞으면 그 규칙은 건너뛴다.",
   "families": {
-    "cancer": { "name": "암", "order": 1 },
-    "brain_heart": { "name": "뇌·심장", "order": 2 },
-    "surgery": { "name": "수술", "order": 3 },
-    "hospital": { "name": "입원·통원", "order": 4 },
-    "disability_death": { "name": "장해·사망", "order": 5 },
-    "living": { "name": "생활·배상", "order": 6 },
-    "dental": { "name": "치아", "order": 7 },
-    "care": { "name": "간병·치매", "order": 8 },
-    "indemnity": { "name": "실손", "order": 9 }
+    "cancer": {
+      "name": "암",
+      "order": 1
+    },
+    "brain_heart": {
+      "name": "뇌·심장",
+      "order": 2
+    },
+    "surgery": {
+      "name": "수술",
+      "order": 3
+    },
+    "hospital": {
+      "name": "입원·통원",
+      "order": 4
+    },
+    "disability_death": {
+      "name": "장해·사망",
+      "order": 5
+    },
+    "living": {
+      "name": "생활·배상",
+      "order": 6
+    },
+    "dental": {
+      "name": "치아",
+      "order": 7
+    },
+    "care": {
+      "name": "간병·치매",
+      "order": 8
+    },
+    "indemnity": {
+      "name": "실손",
+      "order": 9
+    }
   },
   "items": [
-    { "key": "cancer_minor", "label": "소액암·유사암 진단비", "family": "cancer", "unit": "won",
-      "match": ["소액암", "유사암", "갑상선암", "기타피부암", "제자리암", "경계성종양", "대장점막내암", "전립선암", "유방암", "초기유방암", "특정갑상선암"],
-      "require": ["진단", "급여금", "자금", "진단비"],
-      "exclude": ["수술", "입원", "치료비", "항암"] },
-    { "key": "cancer_high_cost", "label": "고액·특정암 진단비", "family": "cancer", "unit": "won",
-      "match": ["고액암", "고액치료비", "특정암", "전이암", "림프절전이"],
-      "require": ["진단"], "exclude": ["수술", "입원"] },
-    { "key": "cancer_general", "label": "일반암 진단비", "family": "cancer", "unit": "won",
-      "match": ["암"],
-      "require": ["진단"],
-      "exclude": ["소액암", "유사암", "갑상선암", "기타피부암", "제자리암", "경계성종양", "대장점막내암", "전립선암", "유방암", "고액", "특정암", "전이", "수술", "입원", "치료", "항암", "3대", "산정특례"] },
-    { "key": "cancer_surgery", "label": "암 수술비", "family": "cancer", "unit": "won",
-      "match": ["암"], "require": ["수술"], "exclude": ["항암", "방사선"] },
-    { "key": "cancer_hospital_day", "label": "암 입원일당", "family": "cancer", "unit": "daily",
-      "match": ["암"], "require": ["입원"], "exclude": ["수술", "통원"] },
-    { "key": "cancer_treatment", "label": "항암 치료비(약물·방사선)", "family": "cancer", "unit": "won",
-      "match": ["항암", "방사선", "중입자"], "require": [], "exclude": [] },
-    { "key": "brain_dx", "label": "뇌혈관질환 진단비", "family": "brain_heart", "unit": "won",
-      "match": ["뇌졸중", "뇌출혈", "뇌경색", "뇌혈관"], "require": ["진단"], "exclude": ["수술", "입원", "혈전", "산정특례"] },
-    { "key": "heart_dx", "label": "허혈성심장질환 진단비", "family": "brain_heart", "unit": "won",
-      "match": ["급성심근경색", "심근경색", "허혈성심장", "심혈관질환", "심장질환"], "require": ["진단"],
-      "exclude": ["수술", "입원", "혈전", "산정특례", "부정맥"] },
-    { "key": "ci3_dx", "label": "3대 질병 진단비", "family": "brain_heart", "unit": "won",
-      "match": ["3대질병", "3대질환", "삼대질병", "3대진단"], "require": [], "exclude": ["수술", "입원"] },
-    { "key": "cv_surgery", "label": "뇌·심장 수술비", "family": "brain_heart", "unit": "won",
-      "match": ["뇌혈관", "뇌심", "심장", "순환계", "심혈관"], "require": ["수술"],
-      "exclude": ["암수술", "골절"] },
-    { "key": "cv_hospital_day", "label": "뇌·심장 입원일당", "family": "brain_heart", "unit": "daily",
-      "match": ["뇌혈관", "뇌심", "심장", "순환계", "심혈관"], "require": ["입원"], "exclude": ["수술"] },
-    { "key": "surgery_disease", "label": "질병 수술비", "family": "surgery", "unit": "won",
-      "match": ["질병", "질환"], "require": ["수술"],
-      "exclude": ["암", "뇌", "심장", "순환", "골절", "치아", "치과", "백내장", "용종"] },
-    { "key": "surgery_injury", "label": "재해·상해 수술비", "family": "surgery", "unit": "won",
-      "match": ["재해", "상해"], "require": ["수술"], "exclude": ["골절", "치아", "치과", "화상"] },
-    { "key": "hospital_day_disease", "label": "질병 입원일당", "family": "hospital", "unit": "daily",
-      "match": ["질병", "질환"], "require": ["입원"],
-      "exclude": ["암", "뇌", "심장", "순환", "수술", "요양병원", "중환자실", "간병", "치매"] },
-    { "key": "hospital_day_injury", "label": "재해·상해 입원일당", "family": "hospital", "unit": "daily",
-      "match": ["재해", "상해"], "require": ["입원"], "exclude": ["수술", "중환자실", "간병"] },
-    { "key": "icu_day", "label": "중환자실 입원일당", "family": "hospital", "unit": "daily",
-      "match": ["중환자실"], "require": [], "exclude": [] },
-    { "key": "outpatient_disease", "label": "질병 통원비", "family": "hospital", "unit": "won",
-      "match": ["통원"], "require": [], "exclude": ["암", "치과", "치아"] },
-    { "key": "disability80", "label": "고도 후유장해(80% 이상)", "family": "disability_death", "unit": "won",
-      "match": ["후유장해", "장해"], "require": ["80", "고도"], "exclude": [] },
-    { "key": "disability_general", "label": "후유장해(3~100%)", "family": "disability_death", "unit": "won",
-      "match": ["후유장해", "장해"], "require": ["3%", "장해지급률", "지급률"], "exclude": ["80", "고도", "생활자금"] },
-    { "key": "death_injury", "label": "재해·상해 사망", "family": "disability_death", "unit": "won",
-      "match": ["재해", "상해", "교통"], "require": ["사망"], "exclude": ["질병"] },
-    { "key": "death_disease", "label": "질병 사망", "family": "disability_death", "unit": "won",
-      "match": ["질병"], "require": ["사망"], "exclude": ["재해", "상해"] },
-    { "key": "death_any", "label": "사망보험금", "family": "disability_death", "unit": "won",
-      "match": ["사망"], "require": [], "exclude": ["재해", "상해", "질병", "교통"] },
-    { "key": "fracture_dx", "label": "골절 진단비", "family": "living", "unit": "won",
-      "match": ["골절"], "require": [], "exclude": ["수술", "깁스", "보조기"] },
-    { "key": "fracture_surgery", "label": "골절 수술비", "family": "living", "unit": "won",
-      "match": ["골절"], "require": ["수술"], "exclude": [] },
-    { "key": "burn_dx", "label": "화상 진단비", "family": "living", "unit": "won",
-      "match": ["화상"], "require": [], "exclude": ["수술"] },
-    { "key": "liability_daily", "label": "일상생활 배상책임", "family": "living", "unit": "won",
-      "match": ["배상책임", "일상생활"], "require": [], "exclude": ["화재"] },
-    { "key": "fire_property", "label": "화재·재물 손해", "family": "living", "unit": "won",
-      "match": ["화재", "재물"], "require": [], "exclude": ["배상"] },
-    { "key": "dental_implant", "label": "임플란트", "family": "dental", "unit": "won",
-      "match": ["임플란트"], "require": [], "exclude": [] },
-    { "key": "dental_crown", "label": "크라운 치료", "family": "dental", "unit": "won",
-      "match": ["크라운"], "require": [], "exclude": [] },
-    { "key": "dental_bridge", "label": "브릿지 치료", "family": "dental", "unit": "won",
-      "match": ["브릿지"], "require": [], "exclude": [] },
-    { "key": "dental_conservative", "label": "충전·보존 치료", "family": "dental", "unit": "won",
-      "match": ["충전", "보존치료", "레진", "아말감", "글래스아이노머"], "require": [], "exclude": [] },
-    { "key": "dental_nerve", "label": "신경치료", "family": "dental", "unit": "won",
-      "match": ["신경치료"], "require": [], "exclude": [] },
-    { "key": "care_longterm", "label": "장기요양 급여금", "family": "care", "unit": "won",
-      "match": ["장기요양"], "require": [], "exclude": ["재가", "시설"] },
-    { "key": "dementia_dx", "label": "치매 진단비", "family": "care", "unit": "won",
-      "match": ["치매"], "require": ["진단"], "exclude": ["간병"] },
-    { "key": "care_hospital_day", "label": "간병인 사용 일당", "family": "care", "unit": "daily",
-      "match": ["간병"], "require": [], "exclude": ["진단"] },
-    { "key": "indemnity_limit", "label": "실손 보상한도", "family": "indemnity", "unit": "won",
-      "match": ["보상한도", "실손", "의료비"], "require": [], "exclude": ["자기부담"] }
+    {
+      "key": "cancer_minor",
+      "label": "소액암·유사암 진단비",
+      "family": "cancer",
+      "unit": "won",
+      "match": [
+        "소액암",
+        "유사암",
+        "갑상선암",
+        "기타피부암",
+        "제자리암",
+        "경계성종양",
+        "대장점막내암",
+        "전립선암",
+        "유방암",
+        "초기유방암",
+        "특정갑상선암"
+      ],
+      "require": [
+        "진단",
+        "급여금",
+        "자금",
+        "진단비"
+      ],
+      "exclude": [
+        "수술",
+        "입원",
+        "치료비",
+        "항암"
+      ]
+    },
+    {
+      "key": "cancer_high_cost",
+      "label": "고액·특정암 진단비",
+      "family": "cancer",
+      "unit": "won",
+      "match": [
+        "고액암",
+        "고액치료비",
+        "특정암",
+        "전이암",
+        "림프절전이"
+      ],
+      "require": [
+        "진단"
+      ],
+      "exclude": [
+        "수술",
+        "입원"
+      ]
+    },
+    {
+      "key": "cancer_general",
+      "label": "일반암 진단비",
+      "family": "cancer",
+      "unit": "won",
+      "match": [
+        "암"
+      ],
+      "require": [
+        "진단"
+      ],
+      "exclude": [
+        "소액암",
+        "유사암",
+        "갑상선암",
+        "기타피부암",
+        "제자리암",
+        "경계성종양",
+        "대장점막내암",
+        "전립선암",
+        "유방암",
+        "고액",
+        "특정암",
+        "전이",
+        "수술",
+        "입원",
+        "치료",
+        "항암",
+        "3대",
+        "산정특례",
+        "유방",
+        "여성생식기",
+        "자궁",
+        "난소",
+        "전립선",
+        "남성생식기",
+        "방광",
+        "요관",
+        "신장",
+        "췌장",
+        "담낭",
+        "담도",
+        "폐",
+        "위",
+        "대장",
+        "식도",
+        "갑상선",
+        "혈액",
+        "림프",
+        "피부",
+        "후두",
+        "여성",
+        "생식기"
+      ]
+    },
+    {
+      "key": "cancer_surgery",
+      "label": "암 수술비",
+      "family": "cancer",
+      "unit": "won",
+      "match": [
+        "암"
+      ],
+      "require": [
+        "수술"
+      ],
+      "exclude": [
+        "항암",
+        "방사선"
+      ]
+    },
+    {
+      "key": "cancer_hospital_day",
+      "label": "암 입원일당",
+      "family": "cancer",
+      "unit": "daily",
+      "match": [
+        "암"
+      ],
+      "require": [
+        "입원"
+      ],
+      "exclude": [
+        "수술",
+        "통원"
+      ]
+    },
+    {
+      "key": "cancer_treatment",
+      "label": "항암 치료비(약물·방사선)",
+      "family": "cancer",
+      "unit": "won",
+      "match": [
+        "항암",
+        "방사선",
+        "중입자"
+      ],
+      "require": [],
+      "exclude": []
+    },
+    {
+      "key": "brain_dx",
+      "label": "뇌혈관질환 진단비",
+      "family": "brain_heart",
+      "unit": "won",
+      "match": [
+        "뇌졸중",
+        "뇌출혈",
+        "뇌경색",
+        "뇌혈관"
+      ],
+      "require": [
+        "진단"
+      ],
+      "exclude": [
+        "수술",
+        "입원",
+        "혈전",
+        "산정특례"
+      ]
+    },
+    {
+      "key": "heart_dx",
+      "label": "허혈성심장질환 진단비",
+      "family": "brain_heart",
+      "unit": "won",
+      "match": [
+        "급성심근경색",
+        "심근경색",
+        "허혈성심장",
+        "심혈관질환",
+        "심장질환"
+      ],
+      "require": [
+        "진단"
+      ],
+      "exclude": [
+        "수술",
+        "입원",
+        "혈전",
+        "산정특례",
+        "부정맥"
+      ]
+    },
+    {
+      "key": "ci3_dx",
+      "label": "3대 질병 진단비",
+      "family": "brain_heart",
+      "unit": "won",
+      "match": [
+        "3대질병",
+        "3대질환",
+        "삼대질병",
+        "3대진단"
+      ],
+      "require": [],
+      "exclude": [
+        "수술",
+        "입원"
+      ]
+    },
+    {
+      "key": "cv_surgery",
+      "label": "뇌·심장 수술비",
+      "family": "brain_heart",
+      "unit": "won",
+      "match": [
+        "뇌혈관",
+        "뇌심",
+        "심장",
+        "순환계",
+        "심혈관"
+      ],
+      "require": [
+        "수술"
+      ],
+      "exclude": [
+        "암수술",
+        "골절"
+      ]
+    },
+    {
+      "key": "cv_hospital_day",
+      "label": "뇌·심장 입원일당",
+      "family": "brain_heart",
+      "unit": "daily",
+      "match": [
+        "뇌혈관",
+        "뇌심",
+        "심장",
+        "순환계",
+        "심혈관"
+      ],
+      "require": [
+        "입원"
+      ],
+      "exclude": [
+        "수술"
+      ]
+    },
+    {
+      "key": "surgery_disease",
+      "label": "질병 수술비",
+      "family": "surgery",
+      "unit": "won",
+      "match": [
+        "질병",
+        "질환"
+      ],
+      "require": [
+        "수술"
+      ],
+      "exclude": [
+        "암",
+        "뇌",
+        "심장",
+        "순환",
+        "골절",
+        "치아",
+        "치과",
+        "백내장",
+        "용종"
+      ]
+    },
+    {
+      "key": "surgery_injury",
+      "label": "재해·상해 수술비",
+      "family": "surgery",
+      "unit": "won",
+      "match": [
+        "재해",
+        "상해"
+      ],
+      "require": [
+        "수술"
+      ],
+      "exclude": [
+        "골절",
+        "치아",
+        "치과",
+        "화상"
+      ]
+    },
+    {
+      "key": "hospital_day_disease",
+      "label": "질병 입원일당",
+      "family": "hospital",
+      "unit": "daily",
+      "match": [
+        "질병",
+        "질환"
+      ],
+      "require": [
+        "입원"
+      ],
+      "exclude": [
+        "암",
+        "뇌",
+        "심장",
+        "순환",
+        "수술",
+        "요양병원",
+        "중환자실",
+        "간병",
+        "치매"
+      ]
+    },
+    {
+      "key": "hospital_day_injury",
+      "label": "재해·상해 입원일당",
+      "family": "hospital",
+      "unit": "daily",
+      "match": [
+        "재해",
+        "상해"
+      ],
+      "require": [
+        "입원"
+      ],
+      "exclude": [
+        "수술",
+        "중환자실",
+        "간병"
+      ]
+    },
+    {
+      "key": "icu_day",
+      "label": "중환자실 입원일당",
+      "family": "hospital",
+      "unit": "daily",
+      "match": [
+        "중환자실"
+      ],
+      "require": [],
+      "exclude": []
+    },
+    {
+      "key": "outpatient_disease",
+      "label": "질병 통원비",
+      "family": "hospital",
+      "unit": "won",
+      "match": [
+        "통원"
+      ],
+      "require": [],
+      "exclude": [
+        "암",
+        "치과",
+        "치아"
+      ]
+    },
+    {
+      "key": "disability80",
+      "label": "고도 후유장해(80% 이상)",
+      "family": "disability_death",
+      "unit": "won",
+      "match": [
+        "후유장해",
+        "장해"
+      ],
+      "require": [
+        "80",
+        "고도"
+      ],
+      "exclude": []
+    },
+    {
+      "key": "disability_general",
+      "label": "후유장해(3~100%)",
+      "family": "disability_death",
+      "unit": "won",
+      "match": [
+        "후유장해",
+        "장해"
+      ],
+      "require": [
+        "3%",
+        "장해지급률",
+        "지급률"
+      ],
+      "exclude": [
+        "80",
+        "고도",
+        "생활자금"
+      ]
+    },
+    {
+      "key": "death_injury",
+      "label": "재해·상해 사망",
+      "family": "disability_death",
+      "unit": "won",
+      "match": [
+        "재해",
+        "상해",
+        "교통"
+      ],
+      "require": [
+        "사망"
+      ],
+      "exclude": [
+        "질병"
+      ]
+    },
+    {
+      "key": "death_disease",
+      "label": "질병 사망",
+      "family": "disability_death",
+      "unit": "won",
+      "match": [
+        "질병"
+      ],
+      "require": [
+        "사망"
+      ],
+      "exclude": [
+        "재해",
+        "상해"
+      ]
+    },
+    {
+      "key": "death_any",
+      "label": "사망보험금",
+      "family": "disability_death",
+      "unit": "won",
+      "match": [
+        "사망"
+      ],
+      "require": [],
+      "exclude": [
+        "재해",
+        "상해",
+        "질병",
+        "교통"
+      ]
+    },
+    {
+      "key": "fracture_dx",
+      "label": "골절 진단비",
+      "family": "living",
+      "unit": "won",
+      "match": [
+        "골절"
+      ],
+      "require": [],
+      "exclude": [
+        "수술",
+        "깁스",
+        "보조기"
+      ]
+    },
+    {
+      "key": "fracture_surgery",
+      "label": "골절 수술비",
+      "family": "living",
+      "unit": "won",
+      "match": [
+        "골절"
+      ],
+      "require": [
+        "수술"
+      ],
+      "exclude": []
+    },
+    {
+      "key": "burn_dx",
+      "label": "화상 진단비",
+      "family": "living",
+      "unit": "won",
+      "match": [
+        "화상"
+      ],
+      "require": [],
+      "exclude": [
+        "수술"
+      ]
+    },
+    {
+      "key": "liability_daily",
+      "label": "일상생활 배상책임",
+      "family": "living",
+      "unit": "won",
+      "match": [
+        "배상책임",
+        "일상생활"
+      ],
+      "require": [],
+      "exclude": [
+        "화재"
+      ]
+    },
+    {
+      "key": "fire_property",
+      "label": "화재·재물 손해",
+      "family": "living",
+      "unit": "won",
+      "match": [
+        "화재",
+        "재물"
+      ],
+      "require": [],
+      "exclude": [
+        "배상"
+      ]
+    },
+    {
+      "key": "dental_implant",
+      "label": "임플란트",
+      "family": "dental",
+      "unit": "won",
+      "match": [
+        "임플란트"
+      ],
+      "require": [],
+      "exclude": []
+    },
+    {
+      "key": "dental_crown",
+      "label": "크라운 치료",
+      "family": "dental",
+      "unit": "won",
+      "match": [
+        "크라운"
+      ],
+      "require": [],
+      "exclude": []
+    },
+    {
+      "key": "dental_bridge",
+      "label": "브릿지 치료",
+      "family": "dental",
+      "unit": "won",
+      "match": [
+        "브릿지"
+      ],
+      "require": [],
+      "exclude": []
+    },
+    {
+      "key": "dental_conservative",
+      "label": "충전·보존 치료",
+      "family": "dental",
+      "unit": "won",
+      "match": [
+        "충전",
+        "보존치료",
+        "레진",
+        "아말감",
+        "글래스아이노머"
+      ],
+      "require": [],
+      "exclude": []
+    },
+    {
+      "key": "dental_nerve",
+      "label": "신경치료",
+      "family": "dental",
+      "unit": "won",
+      "match": [
+        "신경치료"
+      ],
+      "require": [],
+      "exclude": []
+    },
+    {
+      "key": "care_longterm",
+      "label": "장기요양 급여금",
+      "family": "care",
+      "unit": "won",
+      "match": [
+        "장기요양"
+      ],
+      "require": [],
+      "exclude": [
+        "재가",
+        "시설"
+      ]
+    },
+    {
+      "key": "dementia_dx",
+      "label": "치매 진단비",
+      "family": "care",
+      "unit": "won",
+      "match": [
+        "치매"
+      ],
+      "require": [
+        "진단"
+      ],
+      "exclude": [
+        "간병"
+      ]
+    },
+    {
+      "key": "care_hospital_day",
+      "label": "간병인 사용 일당",
+      "family": "care",
+      "unit": "daily",
+      "match": [
+        "간병"
+      ],
+      "require": [],
+      "exclude": [
+        "진단"
+      ]
+    },
+    {
+      "key": "indemnity_limit",
+      "label": "실손 보상한도",
+      "family": "indemnity",
+      "unit": "won",
+      "match": [
+        "보상한도",
+        "실손",
+        "의료비"
+      ],
+      "require": [],
+      "exclude": [
+        "자기부담"
+      ]
+    }
   ]
 }

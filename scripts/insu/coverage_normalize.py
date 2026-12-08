@@ -92,6 +92,19 @@ def unit_of(item: dict, taxo_item: dict) -> str:
     return "total"
 
 
+# 단위별 상식 범위 — 벗어난 값은 열이 밀려 읽힌 것으로 보고 비교에서 뺀다
+PLAUSIBLE = {
+    "daily": (1_000, 300_000),        # 입원·간병 일당
+    "case": (10_000, 50_000_000),     # 수술·치료 1회당
+    "total": (100_000, 1_000_000_000),  # 진단비·수술비 총액
+}
+
+
+def plausible(won: int, unit: str) -> bool:
+    lo, hi = PLAUSIBLE.get(unit, (0, 10 ** 12))
+    return lo <= won <= hi
+
+
 def is_reduced(item: dict) -> bool:
     k = squeeze(item.get("k") or "")
     a = squeeze(item.get("a") or "")
@@ -142,6 +155,9 @@ def collect(items: list[dict], taxo: Taxonomy, strict: bool = False) -> dict[str
         if not scored:
             continue
         won, best = max(scored, key=lambda x: x[0])
+        unit = unit_of(best, taxo_item)
+        if not plausible(won, unit):
+            continue
         note = ""
         if len(full) != len(rows):
             notes = []
@@ -154,7 +170,7 @@ def collect(items: list[dict], taxo: Taxonomy, strict: bool = False) -> dict[str
                 note = " / ".join(dict.fromkeys(notes))[:60]
         out[key] = {
             "won": won,
-            "unit": unit_of(best, taxo_item),
+            "unit": unit,
             "raw": (best.get("a") or "")[:60],
             "name": (best.get("n") or "")[:60],
             "page": best.get("p") or 0,

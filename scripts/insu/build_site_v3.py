@@ -386,6 +386,9 @@ def main() -> int:
         cov_doc = ""
         for s in summaries[:6] + [d for d in matched_docs if d not in summaries[:6]][:4]:
             covdoc = covs.get(s.get("sha256")) or {}
+            # 제도성·특별약관 문서는 상품 보장표가 아니다 — 상품 금액으로 쓰지 않는다
+            if "특별약관" in (covdoc.get("product_name") or "") or "제도성" in (covdoc.get("product_name") or ""):
+                continue
             strict = (covdoc.get("method") or "") in ("text", "words")
             got = _collect_cov(covdoc.get("items") or [], taxo, strict=strict)
             if not got:

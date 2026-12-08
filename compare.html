@@ -140,6 +140,15 @@
     return { topPct, n: arr.length, med: dist.med, mean: dist.mean, max: dist.max };
   }
 
+  /* 동종 분포에서 위치를 사람 말로: X = 이 값 이상인 상품의 비율(1~100) */
+  function rankLabel(st) {
+    const X = st.topPct;
+    if (X >= 90) return { cls: "low", text: "동종 최저권" };
+    if (X >= 60) return { cls: "low", text: `동종 하위 ${100 - X}%` };
+    if (X <= 10) return { cls: "top", text: "동종 최고권" };
+    if (X <= 25) return { cls: "top", text: `동종 상위 ${X}%` };
+    return { cls: "mid", text: "동종 중간권" };
+  }
   function ageText(a) { return a && a.length ? `만 ${a[0]}~${a[1]}세` : "미확보"; }
   function statusBadge(st) { return st === "판매중" ? '<span class="badge-v3 badge-v3--on"><span class="dot-live"></span>판매중</span>' : `<span class="badge-v3 badge-v3--off">${esc(st || "상태 미상")}</span>`; }
   function docsOf(d, k) { return d.versions.reduce((n, v) => n + ((v.docs || {})[k] || []).length, 0); }
@@ -255,8 +264,9 @@
       if (!cell) { missing.push(key); continue; }
       if (!cell.stat) continue;
       const p = cell.stat.topPct;
+      if (cell.stat.n < 5) continue; // 표본이 너무 적으면 장단점으로 말하지 않는다
       if (p <= 25) good.push({ key, cell, p });
-      else if (p >= 70) bad.push({ key, cell, p });
+      else if (p >= 60) bad.push({ key, cell, p });
     }
     good.sort((a, b) => a.p - b.p);
     bad.sort((a, b) => b.p - a.p);
@@ -340,12 +350,15 @@
     return `<div class="cmpv-lead">${items.map((d) => {
       const s = strengths(d, axis);
       const lines = [];
-      s.good.slice(0, 2).forEach(({ key, cell, p }) => {
-        lines.push(`<div class="cmpv-line cmpv-line--good"><i>▲</i><span><b>${esc(labelOf(key))}</b> ${fmtWon(cell.won, cell.unit)} — 동종 상위 ${p}%</span></div>`);
+      s.good.slice(0, 2).forEach(({ key, cell }) => {
+        const r = rankLabel(cell.stat);
+        lines.push(`<div class="cmpv-line cmpv-line--good"><i>▲</i><span><b>${esc(labelOf(key))}</b> ${fmtWon(cell.won, cell.unit)} — ${r.text}</span></div>`);
       });
-      s.bad.slice(0, 2).forEach(({ key, cell, p }) => {
-        const gap = cell.stat.med ? Math.round((cell.won / cell.stat.med) * 100) : null;
-        lines.push(`<div class="cmpv-line cmpv-line--bad"><i>▼</i><span><b>${esc(labelOf(key))}</b> ${fmtWon(cell.won, cell.unit)} — 동종 하위 ${100 - p}%${gap ? ` (중앙값의 ${gap}%)` : ""}</span></div>`);
+      s.bad.slice(0, 2).forEach(({ key, cell }) => {
+        const r = rankLabel(cell.stat);
+        const ratio = cell.stat.med ? Math.round((cell.won / cell.stat.med) * 100) : null;
+        const gap = ratio && Math.abs(ratio - 100) >= 15 ? ` (중앙값의 ${ratio}%)` : "";
+        lines.push(`<div class="cmpv-line cmpv-line--bad"><i>▼</i><span><b>${esc(labelOf(key))}</b> ${fmtWon(cell.won, cell.unit)} — ${r.text}${gap}</span></div>`);
       });
       if (!s.hasAny) {
         lines.push(`<div class="cmpv-line cmpv-line--none"><i>·</i><span>요약서 보장표를 아직 읽지 못했습니다 — 아래 표에서 담보별 ‘원문에서 확인되지 않음’으로 표시됩니다.</span></div>`);
@@ -392,7 +405,7 @@
             </thead>
             <tbody>
               ${keys.map((key) => `<tr>
-                <th scope="row"><div class="cmpv-cov">${esc(labelOf(key))}<small>동종 ${peerText(key)}</small></div></th>
+                <th scope="row"><div class="cmpv-cov">${esc(labelOf(key))}<small>${peerText(key)}</small></div></th>
                 ${items.map((d) => `<td>${cellHTML(d, key)}</td>`).join("")}
               </tr>`).join("")}
             </tbody>
@@ -406,8 +419,8 @@
     const parts = ["total", "daily", "case"]
       .map((u) => ({ u, d: (state.covStats[key] || {})[u] }))
       .filter((x) => x.d && x.d.n)
-      .map((x) => `${x.u === "daily" ? "일당" : x.u === "case" ? "회당" : ""}${x.u === "total" ? "" : " "}${fmtNum(x.d.n)}개${x.u === "total" ? " 기준" : ""}`);
-    return parts.length ? parts.join(" · ") : "표본 없음";
+      .map((x) => `${x.u === "daily" ? "일당 " : x.u === "case" ? "회당 " : ""}${fmtNum(x.d.n)}개`);
+    return parts.length ? `동종 ${parts.join(" · ")}` : "동종 표본 없음";
   }
 
   function cellHTML(d, key) {
@@ -420,9 +433,9 @@
     let badge = "";
     let barCls = "";
     if (st) {
-      if (st.topPct <= 25) { badge = `<span class="cmpv-rank cmpv-rank--top">동종 상위 ${st.topPct}%</span>`; barCls = "is-top"; }
-      else if (st.topPct >= 70) { badge = `<span class="cmpv-rank cmpv-rank--low">동종 하위 ${100 - st.topPct}%</span>`; barCls = "is-low"; }
-      else { badge = `<span class="cmpv-rank cmpv-rank--mid">동종 중간 ${st.topPct}%</span>`; }
+      const r = rankLabel(st);
+      badge = `<span class="cmpv-rank cmpv-rank--${r.cls === "top" ? "top" : r.cls === "low" ? "low" : "mid"}">${r.text}</span>`;
+      barCls = r.cls === "top" ? "is-top" : r.cls === "low" ? "is-low" : "";
     }
     const pct = st && st.max ? Math.max(4, Math.round((cell.won / st.max) * 100)) : 0;
     const link = cell.page && d.cov_doc ? `<a class="cmpv-src" href="${esc(d.cov_doc)}#page=${cell.page}" target="_blank" rel="noopener">요약서 p.${cell.page}</a>` : "";
