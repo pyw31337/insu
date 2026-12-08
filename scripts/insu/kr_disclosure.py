@@ -369,9 +369,90 @@ def harvest_insmarket(s: requests.Session) -> dict:
             "stats": {"rows": len(items), "documents": 0}}
 
 
+# ================================================================ MG손해보험
+MG_PAGE = "https://www.mggeneralins.com/PB031210DM.scp?menuId=MN0803006"
+MG_AJAX = "https://www.yebyeol.co.kr/PB031210_001.ajax"
+MG_HOSTS = ("https://www.mggeneralins.com", "https://www.yebyeol.co.kr")
+MG_DOC_FIELDS = (("doc1", "product_summary"), ("doc2", "policy_terms"),
+                 ("doc3", "business_method"), ("doc4", "product_description"))
+
+
+def harvest_mg(s: requests.Session, max_resolve: int = 0) -> dict:
+    """MG손해보험(예별손해보험) 공시 — XPLATFORM ajax(PB031210_001) 상품목록.
+
+    페이지의 comToken 을 먼저 받아야 응답한다. 상품군(L/G/A)×중분류×판매여부를 돌며
+    dataIdno 기준으로 중복을 없앤다.
+    """
+    page = polite_get(s, MG_PAGE)
+    m = re.search(r"comToken['\"]?\s*[:=]\s*['\"]([0-9A-Z]{16,})", page.text) or \
+        re.search(r"name=['\"]comToken['\"]\s+value=['\"]([0-9A-Z]{16,})", page.text)
+    token = m.group(1) if m else ""
+    if not token:
+        log("[MG손보] comToken 을 찾지 못해 중단")
+        return {"source": "MG손해보험 공시", "source_url": MG_PAGE, "insurer_id": "insurer-009",
+                "insurer": "MG손해보험", "products": [], "stats": {"error": "no_token"}}
+
+    rows: dict[str, dict] = {}
+    for lccd, label in (("L", "장기보험"), ("G", "일반보험"), ("A", "자동차보험"), ("E", "기타")):
+        for mccd in [str(x) for x in range(10, 26)]:
+            for sale in ("1", "0"):
+                data = {"comToken": token, "devonTokenFieldSessionscope": "comToken",
+                        "searchPrdtLccd": lccd, "searchPrdtMccd": mccd,
+                        "searchPrdtSaleYn": sale, "searchText": ""}
+                try:
+                    r = polite_post(s, MG_AJAX, data=data,
+                                    headers={"Referer": MG_PAGE, "X-Requested-With": "XMLHttpRequest",
+                                             "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"})
+                    got = ((r.json() or {}).get("list") or {}).get("rows") or []
+                except Exception:  # noqa: BLE001
+                    continue
+                for row in got:
+                    code = (row.get("dataIdno") or row.get("inskdCd") or "").strip()
+                    if not code:
+                        continue
+                    key = f"{code}|{row.get('saleDate')}|{row.get('saleEnddt')}"
+                    rows.setdefault(key, {**row, "_group": label})
+    log(f"[MG손보] 상품공시 행 {len(rows)}건 (판매여부·상품군 순회)")
+
+    products: dict[str, dict] = {}
+    for row in rows.values():
+        code = (row.get("dataIdno") or row.get("inskdCd") or "").strip()
+        name = re.sub(r"\s+", " ", (row.get("inskdNm") or row.get("inskdAbbrNm") or "")).strip()
+        if not name:
+            continue
+        pid = f"mg:{code}"
+        p = products.setdefault(pid, {"code": pid, "name": name, "group": row.get("_group") or "기타",
+                                      "kind": row.get("prdtMccd") or "", "channel": "", "versions": []})
+        docs = []
+        for fld, kind in MG_DOC_FIELDS:
+            rel = (row.get(f"{fld}Act") or "").strip()
+            if not rel:
+                continue
+            if not rel.startswith("/"):
+                rel = "/" + rel
+            docs.append({"kind": kind, "url": MG_HOSTS[0] + quote(rel, safe="/")})
+        if not docs:
+            continue
+        end = ymd(row.get("saleEnddt"))
+        p["versions"].append({"sale_start": ymd(row.get("saleDate")), "sale_end": end,
+                              "status": "판매중" if (row.get("prdtSaleYn") == "1" and is_open(end)) else "판매중지",
+                              "channel": "", "docs": docs})
+    out = []
+    for p in products.values():
+        uniq = {(v["sale_start"], v["sale_end"], tuple(sorted(d["url"] for d in v["docs"]))): v
+                for v in p["versions"]}
+        p["versions"] = sorted(uniq.values(), key=lambda v: v["sale_start"] or "")
+        if p["versions"]:
+            out.append(p)
+    log(f"[MG손보] 문서 있는 상품 {len(out)}개 / 판매기간 {sum(len(p['versions']) for p in out)}건")
+    return {"source": "MG손해보험 상품공시", "source_url": MG_PAGE,
+            "insurer_id": "insurer-009", "insurer": "MG손해보험", "products": out,
+            "stats": {"rows": len(rows)}}
+
+
 # ================================================================ main(직접 확인용)
 SOURCES = {"hyundai": harvest_hyundai, "heungkuk": harvest_heungkuk,
-           "insmarket": harvest_insmarket}
+           "mg": harvest_mg, "insmarket": harvest_insmarket}
 
 
 def main() -> int:
