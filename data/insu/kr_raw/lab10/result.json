@@ -1,0 +1,16 @@
+{
+ "js": {
+  "status": 200,
+  "bytes": 17897
+ },
+ "snippets": {
+  "pdfDown": " // 200219 : BHY : 웹접근성 탭 포커스 활성화 $timeout(function () { $(\"#focus_01\").focus(); },500); }; $scope.pdfDown = function(item,fileCnt,ttlNm){ var orgFileNm = \"\"; if(fileCnt == \"file1\"){ orgFileNm = ttlNm + \"약관.pdf\"; }else if(fileCnt == \"file2\"){ orgFileNm = ttlNm + \"사업방법서.pdf\"; }else if(fileCnt == \"file3\"){ orgFileNm = ttlNm + \"요약서.pdf\"; }else if(fileCnt == \"file4\"){ orgFileNm = ttlNm + \"",
+  "file1": ".focus(); },500); }; $scope.pdfDown = function(item,fileCnt,ttlNm){ var orgFileNm = \"\"; if(fileCnt == \"file1\"){ orgFileNm = ttlNm + \"약관.pdf\"; }else if(fileCnt == \"file2\"){ orgFileNm = ttlNm + \"사업방법서.pdf\"; }else if(fileCnt == \"file3\"){ orgFileNm = ttlNm + \"요약서.pdf\"; }else if(fileCnt == \"file4\"){ orgFileNm = ttlNm + \"상품설명서.pdf\"; } // orgFileNm= util.replaceAll(orgFileNm,'(', '%28'); // orgF"
+ },
+ "page": {
+  "title": "",
+  "rows": 0,
+  "captured": 0
+ },
+ "requests": []
+}
