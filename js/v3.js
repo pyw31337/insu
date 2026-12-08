@@ -108,7 +108,6 @@
     <a class="brand" href="index.html" aria-label="렛츠인슈 홈">
       <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-3.5 7-9V5.6L12 2.8 5 5.6V12c0 5.5 7 9 7 9Z"/><path d="m9 11.4 2 2 4-4.4"/></svg></span>
       <span class="brand__word">렛츠인슈</span>
-      <span class="brand__beta">BETA</span>
     </a>
     <nav class="site-nav" aria-label="주 메뉴">${links}</nav>
     <div class="header-tools">

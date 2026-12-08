@@ -1030,3 +1030,8 @@ body.no-scroll { overflow: hidden; }
 .case-notice.fineprint .body { margin-top: 8px; }
 .case-notice.fineprint .body p { margin: 0 0 6px; font-size: 12px; line-height: 1.7; color: var(--ink-3); max-width: 74ch; word-break: keep-all; }
 
+
+/* 헤더와 본문 컨테이너 좌우선 일치 — 페이지 머리(page-head)도 같은 여백을 쓴다 */
+.container.page-head { padding-inline: var(--gutter); }
+@media (max-width: 640px) { .container.page-head { padding-inline: 16px; } }
+.page-head h1 { max-width: none; word-break: keep-all; }
