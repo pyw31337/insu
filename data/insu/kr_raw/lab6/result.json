@@ -1,0 +1,88 @@
+{
+ "post_form": {
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "bytes": 17731,
+  "rows": 0,
+  "pdfs": [],
+  "head": " <!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> <html> <head> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" /> <meta http-equiv=\"Content-"
+ },
+ "post_form2": {
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "bytes": 17731,
+  "rows": 0,
+  "pdfs": [],
+  "head": " <!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> <html> <head> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" /> <meta http-equiv=\"Content-"
+ },
+ "post_json": {
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "bytes": 17731,
+  "rows": 0,
+  "pdfs": [],
+  "head": " <!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> <html> <head> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" /> <meta http-equiv=\"Content-"
+ },
+ "dept": {
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "bytes": 20762,
+  "rows": 6,
+  "pdfs": [],
+  "head": " <!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> <html> <head> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" /> <meta http-equiv=\"Content-"
+ },
+ "mgr": {
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "bytes": 22624,
+  "rows": 7,
+  "pdfs": [],
+  "head": " <!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> <html> <head> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" /> <meta http-equiv=\"Content-"
+ },
+ "heungkuk": [
+  {
+   "label": "temp",
+   "file": "1792633587435776.pdf",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "bytes": 194,
+   "rows": 0,
+   "pdfs": [],
+   "head": "<SCRIPT LANGUAGE='JavaScript'> <!-- alert('파일을 다운로드하는데 실패했습니다. \\n파일이 지정한 경로에 없습니다.'); history.back(); //--> </SCRIPT> ",
+   "pdf": false
+  },
+  {
+   "label": "alt_param",
+   "file": "1792633587435776.pdf",
+   "status": 200,
+   "ctype": "application/octet-stream;charset=UTF-8",
+   "bytes": 12539259,
+   "rows": 1,
+   "pdfs": [],
+   "head": "%PDF-1.7 %���� 1 0 obj << /Type /Catalog /Pages 2 0 R /Info << /Producer (MuPDF 1.28.2) >> >> endobj 3 0 obj << /Fasoo_Trace_ID (eyAibm9kZUNvdW50IjogMiwgIm5vZGUxIiA6IHsgInVzZXJDb2RlIiA6ICJ0ZXN0IiwgInR",
+   "pdf": true
+  },
+  {
+   "label": "temp",
+   "file": "1792633424422708.pdf",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "bytes": 194,
+   "rows": 0,
+   "pdfs": [],
+   "head": "<SCRIPT LANGUAGE='JavaScript'> <!-- alert('파일을 다운로드하는데 실패했습니다. \\n파일이 지정한 경로에 없습니다.'); history.back(); //--> </SCRIPT> ",
+   "pdf": false
+  },
+  {
+   "label": "alt_param",
+   "file": "1792633424422708.pdf",
+   "status": 200,
+   "ctype": "application/octet-stream;charset=UTF-8",
+   "bytes": 154408,
+   "rows": 0,
+   "pdfs": [],
+   "head": "%PDF-1.6 %���� 1 0 obj << /Lang (ko-KR) /MarkInfo << /Marked false >> /Metadata 2 0 R /OutputIntents [3 0 R] /PageLayout /SinglePage /Pages 4 0 R /Type /Catalog >> endobj 5 0 obj << /Author <FEFF00530",
+   "pdf": true
+  }
+ ]
+}

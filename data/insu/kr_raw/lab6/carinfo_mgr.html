@@ -1,0 +1,701 @@
+
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+
+
+
+
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+<link rel="SHORTCUT ICON" href="/favicon.png"/>
+
+<title>자동차보험 종합포털</title>
+<link rel="stylesheet" type="text/css" href="/css/service/common.css" />
+<link rel="stylesheet" type="text/css" href="/css/service/sub.css" />
+<link rel="stylesheet" type="text/css" href="/css/service/pop.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/select2.min.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/etc.css" />
+<link type="text/css" rel="stylesheet" href="/jquery/ui/jquery-ui-1.12.1.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/jquery.bxslider.css" />
+
+<style type="text/css" media="print">
+	.noprint{display :none;}
+</style>
+<style type="text/css" media="screen">
+	.onlyprint{display :none;}
+</style>
+<style type="text/css">
+	#showPageSelect {width: 100px; float: right; text-align: right;}
+</style>
+
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<script type="text/javascript" src="/javascript/service/select2.min.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/jquery.dotdotdot.min.js"></script>
+<script type="text/javascript" src="/lmxsrv/jquery-ui-1.10.4/js/jquery-ui-1.10.4.custom.min.js"></script>
+<script type="text/javascript" src="/jquery/placeholders.min.js"></script>
+<script type="text/javascript" src="/jquery/jquery.bxslider.js"></script>
+<script type="text/javascript" src="/jquery/style.js"></script>
+<script type="text/javascript">
+// 모바일 체크
+var filter = "win16|win32|win64|mac|macintel";
+var mobileAt = false;
+if(navigator.platform) {
+	if(filter.indexOf(navigator.platform.toLowerCase()) < 0){
+		mobileAt = true;
+		console.log('MOBILE CONN : ' + navigator.platform.toLowerCase());
+	}
+	else {
+		mobileAt = false;
+		console.log('PC CONN : ' + navigator.platform.toLowerCase());
+	}
+}
+</script>
+
+<div id="dialog-modal" title="처리 중..." style="text-align: center; display: none;">
+  <p style="font-size: 12px; font-weight: bold;">처리 중 입니다. 잠시만 기다려 주십시오.</p>
+</div>
+
+<div id="dialog-frame" title="" style="display: none; padding: 0px;">
+	<iframe name="iframeDialog" id="iframeDialog" src="" width="0" height="0" frameborder="0" style="display: none; border: 0;"></iframe>
+</div>
+<meta http-equiv="Content-type" content="text/html; charset=UTF-8"/>
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/link.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/pageing.js"></script>
+<script type="text/javascript">
+	window.onload = function(){
+		showPageSelect("showPageSelect", 20);	
+	};
+
+	/*treeHeight 자동맞추기*/
+	$(document).ready(function(){
+		setDivHeight('tree_contents','contents_wrap'); 
+		if("" == "1"){
+			tree_tab(1);
+		}	
+	});
+</script>
+</head>
+<body>
+
+
+
+	<form id="form" action="/lmxsrv/law/lawListManager.do" method="post">
+		<input id="SEQ" name="SEQ" type="hidden" value="1"/>	
+		<input id="LAWGROUP" name="LAWGROUP" type="hidden" value="1"/>
+		<input id="PAGE" name="PAGE" type="hidden" value="1"/>
+		<input id="PAGE_SHOW" name="PAGE_SHOW" type="hidden" value="20"/>
+		<input id="PAGE_MODE" name="PAGE_MODE" type="hidden" value=""/>
+		<input id="ORDERBY_MODE" name="ORDERBY_MODE" type="hidden" value=""/>
+		<input id="SEARCH_SORT" name="SEARCH_SORT" type="hidden" value="1"/>
+	</form>
+
+
+
+	
+		
+	
+	
+
+
+<div id="wrap">
+	<!-- 탑 메뉴 -->
+	
+
+
+
+
+<!-- 통합검색추천검색어종류코드 -->
+<link rel="SHORTCUT ICON" href="/favicon.png"/>
+
+
+
+
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+
+
+
+
+
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+
+<script type="text/javascript">	
+	$(document).ready(function(){
+		/* 
+		if(location.protocol === "http:"){
+			if(location.hostname != "localhost" && location.hostname != "127.0.0.1" && location.hostname != "172.100.30.14" && location.hostname != "172.100.30.114" && location.hostname != "172.17.1.212"){
+				location.href = "https://"+location.host+location.pathname+location.search;
+			}
+		}
+		 */
+		$(".doorBtn").show();
+		$(".tree .doorBtn i").click(function(){
+			showTree();
+		});		
+	});
+	
+	function showTree(){
+		$(".doorBtn").show();
+		$(".tree .doorBtn i").toggleClass("openBtn");
+		$(".tree").toggleClass("closeFrame");
+		$(".mc_wrap, .m_board, .contents_wrap").toggleClass("expandFrame");		
+	}	
+	
+	function doUnitySearch() {
+		if($("#searchText").val() == '' ){
+			alert("검색어를 입력해 주세요.");
+			return false;
+		}else{
+			$("#reSearchText").val($("#searchText").val());
+			$("#searchForm").attr("action", "/lmxsrv/cmmn/unitySearchList.do");
+			$("#searchForm").submit();
+		}
+	}
+	
+	
+	function doRecSearch(keyWord) {
+		$("#searchText").val(keyWord);
+		doUnitySearch();
+	}
+	
+	function doFocusSrchTx() {
+		$('#searchText').focus();
+	}
+</script>
+<div class="top-menu after">
+	<h1>
+		<a href="/lmxsrv/main/main.do" title="손해보험협회 자동차보험 종합포털 타이틀" >
+			<img src="/images/service/common/logo.png" alt="손해보험협회 자동차보험 종합포털 로고"/>
+		</a>
+	</h1>
+	<ul class="top-right">
+		<li class="link-guide"><a href="/Intro.page">자동차보험 종합포털이란?</a></li>
+		<li class="btn-top">
+			<button class="btn-tm search" name="검색" onclick="doFocusSrchTx();"><span class="read-only">검색창</span></button>
+			<!--상세검색창-->
+			<div class="sbox-wrap">
+				<div class="sbox-inner">
+					
+					<div class="search-word">
+					<form id="searchForm" action="/lmxsrv/law/lawListManager.do?LAWGROUP=1" method="post">
+						<input type="hidden" name="collection" value="ALL">
+						<input type="hidden" name="requery" id="reSearchText">
+						<input type="hidden" name="page" value="1">
+						<label for="search" class="label-hide">검색하기</label>
+						<input type="text" id="searchText" name="query" placeholder="검색어를 입력해주세요" maxlength="30">
+						<script type="text/javascript">
+							$('#searchText').keydown( function(event){
+						    	if (event.keyCode == 13)  doUnitySearch();
+							});
+						</script>
+						<button class="btn-sword" onclick="doUnitySearch(); return false;"><span class="read-only">검색하기</span></button>
+					</form>
+					</div>
+					<div class="latest-word">
+						<dl>
+							<dt>인기검색어</dt>
+							<dd>
+								
+									<a href="#none" onclick="doRecSearch('자동차보험');">#자동차보험</a>
+								
+									<a href="#none" onclick="doRecSearch('다이렉트');">#다이렉트</a>
+								
+									<a href="#none" onclick="doRecSearch('사고비율');">#사고비율</a>
+								
+							</dd>
+						</dl>
+					</div>
+				</div>
+			</div>
+			<!--상세검색창-->
+			<button class="btn-tm sitemap"><span class="txt-blind">사이트맵</span></button>
+		</li>
+	</ul>
+</div>
+
+
+	<div class="inner_wrap">
+		<!--GNB 메뉴-->
+		
+
+
+
+
+<div class="nav-wrap">
+	<ul class="nav after">
+		<li class="gnb00">
+			<a href="#none" title="정보포털서비스">정보포털서비스</a>
+			<ul class="sub-gnb">
+				<li><a href="/lmxsrv/adscSvc/adscSvcList.do" title="정보포털서비스">정보포털서비스</a></li>
+				<li><a href="/lmxsrv/adscSvc/adrviList.do" title="대리운전자 보험계약확인">대리운전자 보험계약확인</a></li>
+			</ul>
+		</li>
+		<li class="gnb01">
+			<a href="#none" title="약관&middot;상품설명서">약관&middot;상품설명서</a>
+			<ul class="sub-gnb">
+				
+				
+					
+						
+						<li><a href="/lmxsrv/law/lawDetail.do?SEQ=3&LAWGROUP=1" title="자동차보험 표준약관">자동차보험 표준약관</a></li>
+					
+						
+						<li><a href="/lmxsrv/law/lawDetail.do?SEQ=4&LAWGROUP=1" title="자동차보험 표준상품설명서">자동차보험 표준상품설명서</a></li>
+					
+				
+				<li><a href="/lmxsrv/law/icnyLawList.do" title="보험사별 약관">보험사별 약관</a></li>
+			</ul>
+		</li>
+		<li class="gnb02">
+			<a href="#none" title="정보검색서비스">정보검색서비스</a>
+			<ul class="sub-gnb">
+				<li><a href="/lmxsrv/usfulInfo/usfulInfoList.do" title="정보검색서비스">정보검색서비스</a></li>
+			</ul>
+		</li>
+		<li class="gnb03">
+			<a href="#none" title="상담창구">상담창구</a>
+			<ul class="sub-gnb">
+				<li><a href="/lmxsrv/cnswc/faqList.do?chosenTab=subCode0&searchCode=0010" title="자주하는 질문">자주하는 질문</li>
+				<li><a href="/lmxsrv/cnswc/icnyCnswcList.do" title="보험사별 상담창구">보험사별 상담창구</li>
+			</ul>
+		</li>
+		<li class="gnb04">
+			<a href="#none" title="공지사항">공지사항</a>
+			<ul class="sub-gnb">
+				<li><a href="/lmxsrv/bbs/bbslist.do?seq_bbs_type=1" title="공지사항">공지사항</a></li>
+			</ul>
+		</li>
+	</ul>
+	<a href="#none" class="btn-sgclose"><span class="read-only">닫기</span></a>
+</div>
+<div class="bg-sub-gnb"></div>
+
+<script type="text/javascript">
+	var url = location.href;
+	if(url.indexOf("lawListManager.do") != -1 && url.indexOf("LAWGROUP=1") != -1){
+		$(".gnb00").addClass("on");
+	} else if (url.indexOf("lawDeptListManager.do") != -1 && url.indexOf("LAWGROUP=1") != -1) {
+		$(".gnb00").addClass("on");
+	} else if(url.indexOf("lawListManager.do") != -1 && url.indexOf("LAWGROUP=2") != -1){
+		$(".gnb01").addClass("on");
+	} else if(url.indexOf("lawNewList.do") != -1){
+		$(".gnb01").addClass("on");
+	} else if(url.indexOf("Attach") != -1){
+		$(".gnb02").addClass("on");
+	} else if(url.indexOf("") != -1){
+		$(".gnb03").addClass("on");
+	} else if(url.indexOf("?seq_bbs_type=1") != -1){
+		$(".gnb04").addClass("on");
+	}else if (url.indexOf("/bbsDept/") != -1) {
+		//$(".gnb03").addClass("on");
+	}
+</script>
+		
+		<div class="inner_contents">
+			<!-- 트리 메뉴 -->
+			
+
+
+<script type="text/javascript">
+<!--tree높이맞추기-->
+function setDivHeight(objSet, objTar) {
+	var objTarHeight = document.getElementById(objTar).offsetHeight - 102;
+	/* var objTarHeight = document.getElementById(objTar).offsetHeight -30; */
+	var objTarHeight1 = document.getElementById(objTar).offsetHeight;
+	
+	$("." + objSet).attr('style', 'height:' + objTarHeight + "px;");
+	$("#tree01").attr('style', 'height:' + objTarHeight + "px;");
+}
+
+<!--tree높이맞추기-->
+</script>
+
+
+	
+		
+	
+	
+
+
+<div class="tree" id="tree">
+	<h2>규정정보</h2>
+
+	<ul class="tree_tab">
+		<li class="active" onClick="javascript:tree_tab(0);">분야별 검색</li>
+		<li onClick="javascript:tree_tab(1);">부서별 검색</li>
+	</ul>
+
+	<div class="tree_contents">
+		<iframe class="theight tab00" id="tree01" name="tree01" src="/lmxsrv/law/lawTree.do?LAWGROUP=1&SEQ_TARGET=1&MODE=srvlist&TREE_SEARCH_BOOL=y#a1" frameborder="0" title="규정 트리"></iframe>
+		<iframe class="theight tab01" id="tree01" name="tree01" src="/lmxsrv/Dept/deptTree.do?lawgroup=1&SEQ_TARGET=1&SEQ_DEPT=&mode=srv" frameborder="0" title="부서 트리"></iframe>
+	</div>
+	<span class="doorBtn"><i>규정정보 트리 여닫이 버튼</i></span>
+</div>
+<script>
+	if("" == "1"){
+		tree_tab(1);
+	}
+	var currentPosition = parseInt($(".doorBtn").css("top")); 
+	$(window).scroll(function() { 
+		var position = $(window).scrollTop(); 
+		$(".doorBtn").stop().animate({"top":position+currentPosition+"px"},1000); 
+	});
+</script>	
+
+			<div class="contents_wrap" id="contents_wrap">
+				<!-- 통합검색 -->
+				
+<script type="text/javascript">
+$(document).ready(function(){
+	//규정통합검색
+	$(".selectBox00").select2({
+		minimumResultsForSearch: Infinity
+	});
+	
+	// calendar
+	$(".datePicker").datepicker({
+		buttonText: "날짜선택",
+		prevText: "이전달",
+		nextText: "다음달",
+		//showButtonPanel: true,
+		//currentText: "오늘",
+		//closeText: "닫기",
+		showMonthAfterYear: true,
+		changeYear: true,
+		changeMonth: true,
+		showMonthAfterYear: true,
+		monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+		monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'],
+		dayNames: ['일','월','화','수','목','금','토'],
+		dayNamesShort: ['일','월','화','수','목','금','토'],
+		dayNamesMin: ['일','월','화','수','목','금','토'],
+		yearSuffix: "년 ",
+		dateFormat: "yy-mm-dd",
+		showOn: "button",
+	});
+});
+</script>
+<form id="topMenuSearchFrom" name="topMenuSearchFrom" action="/lmxsrv/search/searchEngineTotal.do" method="post">
+	<div class="sbox-wrap">
+		<div class="sbox-inner">
+			<table class="ss_tbBox">
+				<caption>서브페이지검색창테이블</caption>
+				<colgroup>
+					<col style="width:5%;"/>
+					<col style="width:10%;"/>
+					<col style="width:*"/>
+					<col style="width:25%;"/>					
+				</colgroup>
+				<tbody>
+					<tr>
+						<td>
+							<p class="radio_box">					 
+								<input type="radio" name="currentYN" id="timeNow" value="1" checked="checked"/><label for="timeNow">현행</label><input type="radio" name="currentYN" id="timePast" value="0" /><label for="timePast">연혁</label>
+							</p>											
+						</td>
+						<td>
+							<div class="ss_date_box">
+								<input type="text" name="dateStart" class="datePicker"/>&nbsp;~&nbsp;<input type="text" name="dateEnd" class="datePicker"/>
+							</div>
+						</td>
+						<td>							
+							<table style="width:100%;">
+								<caption>서브페이지검색창테이블02</caption>
+								<colgroup>
+									<col style="width:12%;"/>
+									<col style="width:*"/>
+									<col style="width:12%;"/>					
+								</colgroup>
+								<tbody>
+									<tr>
+										<td>
+											<select title="원규검색" name="search_type" id="head_search_type" class="selectBox00">
+												<option value="all">전체</option>
+												<option value="lawName">제목</option>
+												<option value="lawContents">본문</option>
+												<option value="lawAttach">별표/별지</option>
+											</select>
+										</td>
+										<td>
+											<input type="text" style="display:none;"/>
+											<input type="text" name="search_keyword" id="head_search_keyword" class="search_input" placeholder="검색어를 입력하세요" onkeydown="if(event.keyCode == 13) searchEngine();"/>	
+										</td>
+										<td>
+											<a href="javascript:searchEngine();" class="btn_search">검색</a>
+										</td>
+									</tr>
+								</tbody>																		
+							</table>													 					
+						</td>
+						<td>
+							<p class="ss_field">
+								<a href="/lmxsrv/search/abcLawSerach.do"><img src="../../../../images/service/common/ico_gana.png" alt="가나다검색 아이콘" />가나다검색</a>
+								<a href="/lmxsrv/search/dateLawSerach.do" class="ml-1"><img src="../../../../images/service/common/ico_date.png" alt="개정일검색 아이콘" />개정일검색</a>
+							</p>					
+						</td>
+					</tr>
+				</tbody>			
+			</table>						
+		</div>
+	</div>
+</form>
+
+<!-- 기존태그 <div class="ss_wrap">
+	<div class="ss_inner">
+		<table class="ss_tbBox">
+			<caption>서브페이지검색창테이블</caption>
+			<colgroup>
+				<col style="width:70px;"/>
+				<col style="width:*"/>
+				<col style="width:29%;"/>					
+			</colgroup>
+			<tbody>
+				<tr>
+					<td>
+						<h4>통합검색</h4>
+					</td>
+					<td>
+						<div class="ss_detailBox">
+							<div class="detail_top">
+								<div class="ss_condi_box">
+									<h5>조건</h5>
+									<p class="radio_box">					 
+										<input type="radio" name="currentYN" id="timeNow" value="1" checked="checked"/><label for="timeNow">현행</label>&nbsp;&nbsp;&nbsp;
+										<input type="radio" name="currentYN" id="timePast" value="0" /><label for="timePast">연혁</label>
+									</p>
+								</div>
+								<div class="ss_date_box">
+									<h5>개정기간</h5>
+									<input type="text" class="datePicker"/>&nbsp;~&nbsp;<input type="text" class="datePicker"/>
+								</div>
+							</div>
+							<div class="detail_bottom">
+								<table>
+									<caption>서브페이지검색창테이블02</caption>
+									<colgroup>
+										<col style="width:22%;"/>
+										<col style="width:*"/>
+										<col style="width:12%;"/>					
+									</colgroup>
+									<tbody>
+										<tr>
+											<td>
+												<select title="원규검색" name="search_type" id="head_search_type" class="selectBox00">
+													<option value="all">전체</option>
+													<option value="lawName">제목</option>
+													<option value="lawContents">본문</option>
+													<option value="lawAttach">별표/별지</option>
+												</select>
+											</td>
+											<td>
+												<input type="text" style="display:none;"/>
+												<input type="text" name="search_keyword" id="head_search_keyword" class="search_input" placeholder="검색어를 입력하세요" onkeydown="if(event.keyCode == 13) searchEngine();"/>	
+											</td>
+											<td>
+												<a href="javascript:searchEngine();" class="btn_search">검색</a>
+											</td>
+										</tr>
+									</tbody>																		
+								</table>							
+							</div>
+						</div>							 					
+					</td>
+					<td>
+						<p class="ss_field">
+							<a href="/lmxsrv/search/abcLawSerach.do"><img src="../../../../images/service/common/ico_gana01.png" alt="가나다검색 아이콘" />가나다 검색</a>
+							<a href="/lmxsrv/search/dateLawSerach.do" class="ml-1"><img src="../../../../images/service/common/ico_date01.png" alt="개정일검색 아이콘" />개정일 검색</a>
+						</p>					
+					</td>
+				</tr>
+			</tbody>			
+		</table>						
+	</div>
+</div> -->
+				
+				
+				<div class="contents">
+					<!--서브타이틀-->					
+					<div class="sub_title_wrap">
+						<h3>규정정보</h3>
+						<div class="root_info float_r"><span class="home">HOME &gt;</span> <span class="fb">규정정보</span></div>
+					</div>
+					<!--서브타이틀-->
+					
+					<div class="doc_info">
+						전체:<span class="all_num">2</span>건&nbsp;
+						페이지:<span class="page_num">1/<script type="text/javascript">getTotalPage("2", "20");</script></span>
+						<!-- <div id="showPageSelect"></div> -->
+					</div>
+					<table class="tb002" summary="규정 분야별 목록">
+						<caption>규정 분야별 목록</caption>
+						
+						
+							<colgroup>
+								<col width="10%">
+								<col width="*">
+								
+								<col width="12%">
+								<col width="12%">
+								<col width="12%">
+							</colgroup>
+							
+							<thead>
+								<tr>
+									<th>번호</th>
+									<th>
+										제목
+			                        	
+			                        		
+			                        		
+			                        		
+			                        			<a href="javascript:searchSort(3);">
+			                        				△
+			                        			</a>
+			                        		
+			                        	
+									</th>
+									
+									<th>
+										제·개정일
+										
+			                        		
+			                        		
+			                        		
+			                        			<a href="javascript:searchSort(9);">
+			                        				▽
+			                        			</a>
+			                        		
+			                        	
+									</th>
+									<th>다운로드</th>
+									<th>전체보기</th>
+								</tr>
+							</thead>
+						
+						
+						
+						
+						<tbody>
+							
+		                	
+							<tr>
+								<td>1</td>
+								<td class="subject_tit">
+									<!-- 폴더라면 -->
+										
+										
+									
+									
+									<a href="/lmxsrv/law/lawListManager.do?SEQ=2&PAGE_MODE=&LAWGROUP=1" target="" >
+										
+										손해보험협회
+                        				
+									</a>
+								</td>
+								
+								
+									
+									<td>
+										
+									</td>
+									<td>
+										
+										
+									</td>
+									<td>
+										
+										
+									</td>
+								
+							</tr>
+							
+							<tr>
+								<td>2</td>
+								<td class="subject_tit">
+									
+									<!-- 규정이라면 -->
+					            		<!-- 일반규정 또는 비정형-->
+					            			<!-- 원규일경우 -->
+					            			
+					            				
+					            			
+					            			
+					            			
+					            		
+					            		
+					            		<!-- 관련법령 일경우 -->
+				            			
+
+
+
+
+
+
+
+
+					            	
+									<a href="/lmxsrv/law/lawDetail.do?SEQ=5&SEQ_HISTORY=11&PAGE_MODE=" target="" >
+										
+										자동차보험 표준상품설명서
+                        				
+									</a>
+								</td>
+								
+								
+									
+									<td>
+										
+											<script type="text/javascript">showDate('20240401', '2');</script><!-- 개정일 -->
+										
+									</td>
+									<td>
+										
+											
+												<a title="전문다운로드" href="javascript:fileDown('11', 'ori');">
+													<img title="전문다운로드" class="v_align_m" alt="전문다운로드" src="/images/service/common/ico_han.png">
+												</a>
+											
+											
+											
+										
+										
+									</td>
+									<td>
+										
+											<a href="javascript:showPopup('/lmxsrv/law/lawFullView.do?SEQ=5&SEQ_HISTORY=11', 'fullview11');">
+												<img title="전체화면 새창열림" alt="전체화면 새창열림" src="/images/service/sub/btn_doc31.png">
+											</a>
+										
+										
+									</td>
+								
+							</tr>
+							
+						</tbody>
+					</table>
+					
+					<!--페이징-->
+					<script type="text/javascript">
+						getPageListSet("2", "1", "movePage", "20");
+					</script>
+					<!--페이징 끝-->
+					
+				</div>
+			</div>
+		</div>	
+	</div>
+	<!-- 풋터 -->
+	
+</div>
+</body>
+</html>
