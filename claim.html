@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko" data-lets-app="insu">
 <head>
-<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=sso3"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=sso3"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
@@ -44,13 +44,13 @@
 
   <!-- ============================= PAGE HEAD ============================= -->
   <section class="container page-head claim-head">
-    <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>청구 판정</span></div>
+    <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>청구 판정</span></div>
     <div class="claim-head__grid">
       <div>
         <h1>내 보험이<br>이 사고를 <span class="accent">보상</span>할까?</h1>
         <p class="page-head__desc">실손부터 암·뇌심장·치매·펫까지 <b id="leadTypes">16</b>개 보종을 탐색하고, 약관 조항과 판결·금감원 분쟁조정 안내를 대조해 <strong>청구 전에 근거를 확인</strong>합니다. 공시 원문 <b id="leadDocs">0</b>건 · 상품 <b id="leadProducts">0</b>건 · 협회·감독당국 <b id="leadAssoc">0</b>건 · 판결 <b id="leadLaw">0</b>건 · 금감원 <b id="leadFss">0</b>건.</p>
         <form class="hero-search" id="heroSearch" onsubmit="return false" role="search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" style="color:var(--ink-3);flex:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" style="color:var(--ink-3);flex:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
           <input id="q" type="text" autocomplete="off" placeholder="사고·질병·보험사·보종을 입력하세요 — 예: 도수치료, 치매, 펫" aria-label="약관·보종·협회 콘텐츠 검색">
           <button type="submit">검색</button>
           <div class="search-results" id="searchResults"></div>

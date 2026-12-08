@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko" data-lets-app="insu">
 <head>
-<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=sso3"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=sso3"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
@@ -143,7 +143,7 @@
 
     app.innerHTML = `
       <section class="container cmp-head">
-        <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><a href="products.html">상품 탐색</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>스펙 비교</span></div>
+        <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><a href="products.html">상품 탐색</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>스펙 비교</span></div>
         <h1>나란히 놓고,<br>다른 것만 봅니다</h1>
         <p>${esc(cat ? cat.name : "보종")}의 유사 상품을 같은 항목으로 비교합니다. 확보되지 않은 값은 비우지 않고 ‘미확보’로 표시합니다.</p>
       </section>
