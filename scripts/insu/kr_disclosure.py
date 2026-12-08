@@ -39,7 +39,7 @@ import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 import requests
 
@@ -197,7 +197,9 @@ def harvest_hyundai(s: requests.Session, limit_products: int | None = None,
             fd = (r or {}).get("data") or {}
             path, nm, ext = fd.get("savPath"), fd.get("savFileNm"), fd.get("flExts")
             if path and nm:
-                files[fid] = {"url": f"{HYUNDAI_HOME}{path}/{quote(str(nm))}.{ext or 'pdf'}",
+                # 실제 열람 URL: /FileActionServlet/preview/0{path}/{savFileNm}.{ext}
+                # (bizCommon.js getRestDownloadUrl 규칙 — 2026-12-08 실측 application/pdf)
+                files[fid] = {"url": f"{HYUNDAI_HOME}/FileActionServlet/preview/0{path}/{quote(str(nm))}.{ext or 'pdf'}",
                               "name": fd.get("originalFileNm"), "bytes": fd.get("fileSz")}
             else:
                 files[fid] = {"url": None}
@@ -241,6 +243,7 @@ def harvest_hyundai(s: requests.Session, limit_products: int | None = None,
 # ================================================================ 흥국화재
 HK_BASE = "https://www.heungkukfire.co.kr"
 HK_LIST = HK_BASE + "/FRW/announce/insGoodsGongsiSale.do"
+HK_DOWNLOAD = HK_BASE + "/common/download.do"
 HK_DOC_KIND = (("사업방법서", "business_method"), ("상품요약서", "product_summary"),
                ("상품설명서", "product_description"), ("약관", "policy_terms"))
 
@@ -278,9 +281,9 @@ def harvest_heungkuk(s: requests.Session, max_pages: int = 200) -> dict:
                         kind = _hk_kind(label, fname)
                         if not kind:
                             continue
-                        docs.append({"kind": kind, "url": f"{HK_BASE}/common/download.do"
-                                                          f"?filePath={quote(path)}&fileRealName={quote(fname)}"
-                                                          f"&fileSaveName={quote(save)}&mode=View",
+                        docs.append({"kind": kind, "url": HK_DOWNLOAD + "?" + urlencode(
+                            {"URL": "/common/download.do", "FILE_NAME": path + save,
+                             "TYPE": "filedownX", "FILE_EXT_NAME": fname}),
                                      "_save": save, "_path": path})
                     key = (name, date.group(0) if date else "")
                     if key in rows:
