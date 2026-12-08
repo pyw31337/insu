@@ -39,6 +39,12 @@ from urllib.parse import urljoin, urlparse
 
 import requests
 
+try:  # 원천별 수집 모듈(한국 IP 전용 공시실·보험다모아)
+    from kr_disclosure import harvest_hyundai, harvest_heungkuk, harvest_mg, harvest_insmarket
+    KR_DISCLOSURE = True
+except Exception:  # noqa: BLE001
+    KR_DISCLOSURE = False
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 PRODUCTS_DIR = DATA / "insu_products"
@@ -427,6 +433,56 @@ def merge_docs_into_product_file(path: Path, insurer_id: str, insurer: str,
     return {"added": added, "total_documents": meta["counts"]["documents"]}
 
 
+def merge_products_into_product_file(path: Path, insurer_id: str, insurer: str,
+                                    products: list[dict], source: str, dry_run: bool) -> dict:
+    """공시실 수집 상품(판매기간·문서 포함)을 보험사 파일에 병합한다.
+
+    같은 상품코드는 새 수집 결과로 교체하고, 다른 원천이 넣은 기존 상품은 그대로 둔다.
+    병합 결과 문서 수가 기존보다 줄면 쓰지 않는다(RULE #75)."""
+    cur = load(path, {})
+    old_products = cur.get("products") or []
+    old_docs_in_versions = sum(len(v.get("docs") or []) for p in old_products for v in (p.get("versions") or []))
+    old_counts = cur.get("counts") or {}
+    old_total_docs = int(old_counts.get("documents") or 0) or (old_docs_in_versions + len(cur.get("documents") or []))
+
+    new_codes = {p["code"] for p in products}
+    keep = [p for p in old_products if p.get("code") not in new_codes]
+    old_by_code = {p.get("code"): p for p in old_products}
+    added = updated = 0
+    merged_products = []
+    for p in products:
+        prev = old_by_code.get(p["code"])
+        if prev is None:
+            added += 1
+        else:
+            updated += 1
+        merged_products.append({**(prev or {}), **p, "source": source})
+    all_products = keep + merged_products
+    docs = sum(len(v.get("docs") or []) for p in all_products for v in (p.get("versions") or []))
+    documents = cur.get("documents") or []
+    meta = {
+        "schema": cur.get("schema") or "letsinsu.products.v1",
+        "updated_at": kst(),
+        "insurer_id": insurer_id,
+        "insurer": insurer,
+        "sources": sorted(set((cur.get("sources") or []) + [source])),
+        "products": all_products,
+        "documents": documents,
+        "counts": {"products": len(all_products),
+                   "versions": sum(len(p.get("versions") or []) for p in all_products),
+                   "documents": docs + len(documents)},
+    }
+    if old_total_docs and meta["counts"]["documents"] < old_total_docs:
+        log(f"! {insurer}: 병합 결과 문서 수({meta['counts']['documents']})가 기존({old_total_docs})보다 적어 건너뜀")
+        return {"added": 0, "updated": 0, "skipped": True, "total_documents": old_total_docs}
+    if (added or updated) and not dry_run:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    return {"added": added, "updated": updated,
+            "total_documents": meta["counts"]["documents"],
+            "total_products": len(all_products)}
+
+
 def merge_associations(items: list[dict], sources: list[dict], dry_run: bool) -> dict:
     cur = load(ASSOC, {"schema": "letsinsu.associations.v1", "items": [], "sources": [], "blocked": []})
     by_id = {i.get("id"): i for i in cur.get("items") or []}
@@ -550,6 +606,9 @@ def main() -> int:
     ap.add_argument("--only", default="", help="쉼표 구분: knia,kpub,insmarket,insurers,playwright")
     ap.add_argument("--url", action="append", default=[], help="insurer-005=https://... 형식 덮어쓰기")
     ap.add_argument("--pipeline", action="store_true", help="수집 후 fetch_docs→…→check_consistency 실행")
+    ap.add_argument("--max-resolve", type=int, default=4000,
+                    help="현대해상 첸부파일 경로 확인 상한(실행당, 캐시로 재개)")
+    ap.add_argument("--limit-products", type=int, default=None, help="시험용 상품 수 제한")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
 
@@ -577,6 +636,36 @@ def main() -> int:
     assoc_items: list[dict] = []
     assoc_sources: list[dict] = []
     docs_by_insurer: dict[str, dict] = {}
+    products_by_insurer: dict[str, dict] = {}
+
+    def add_products(res: dict) -> None:
+        """공시실 수집 결과(products)를 보험사별 버킷에 넣는다."""
+        iid = res.get("insurer_id")
+        if not iid or not res.get("products"):
+            return
+        b = products_by_insurer.setdefault(iid, {"insurer": res["insurer"], "products": [],
+                                                 "source": res["source"]})
+        b["products"].extend(res["products"])
+
+    if not wanted or "hyundai" in wanted:
+        if not KR_DISCLOSURE:
+            log("! kr_disclosure 모듈을 불러오지 못해 현대해상 수집을 건너뜀")
+        else:
+            r = harvest_hyundai(s, limit_products=args.limit_products, max_resolve=args.max_resolve)
+            add_products(r)
+            result["sources"]["hyundai"] = {"products": len(r["products"]), **(r.get("stats") or {})}
+
+    if not wanted or "heungkuk" in wanted:
+        if KR_DISCLOSURE:
+            r = harvest_heungkuk(s)
+            add_products(r)
+            result["sources"]["heungkuk"] = {"products": len(r["products"]), **(r.get("stats") or {})}
+
+    if not wanted or "mg" in wanted:
+        if KR_DISCLOSURE:
+            r = harvest_mg(s)
+            add_products(r)
+            result["sources"]["mg"] = {"products": len(r["products"]), **(r.get("stats") or {})}
 
     if not wanted or "knia" in wanted:
         r = harvest_knia(s)
@@ -597,9 +686,19 @@ def main() -> int:
                                      "docs": sum(len(v) for v in r["docs_by_insurer"].values())}
 
     if not wanted or "insmarket" in wanted:
-        r = harvest_insmarket(s, max_pages)
-        result["blocked"] += r["blocked"]
-        result["sources"]["insmarket"] = {"pages": len(r["visited"]), "docs": len(r["docs"])}
+        if KR_DISCLOSURE:
+            r = harvest_insmarket(s)
+            result["sources"]["insmarket"] = {"items": len(r.get("items") or []),
+                                              **(r.get("stats") or {})}
+            if r.get("items") and not args.dry_run:
+                (DATA / "insu" / "insmarket_products.json").write_text(
+                    json.dumps({"collected_at": kst(), "source": r["source"],
+                                "source_url": r["source_url"], "items": r["items"]},
+                               ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        else:
+            r = harvest_insmarket(s, max_pages)  # 이전 방식(문서 링크 크롤) — 실패 시 0건
+            result["blocked"] += r["blocked"]
+            result["sources"]["insmarket"] = {"pages": len(r["visited"]), "docs": len(r["docs"])}
         # 보험다모아에서 찾은 문서는 보험사 귀속이 없으므로 손보 공시 문서함에 넣지 않고 건수만 기록
         if r["docs"] and not args.dry_run:
             (DATA / "insu" / "insmarket_docs.json").write_text(
@@ -630,6 +729,12 @@ def main() -> int:
         merged[iid] = merge_docs_into_product_file(
             PRODUCTS_DIR / f"{iid}.json", iid, v["insurer"], v["docs"], "KR-local: 공시실/협회", args.dry_run)
         log(f"  병합 {iid} {v['insurer']}: +{merged[iid]['added']}건 (총 {merged[iid].get('total_documents')})")
+    for iid, v in products_by_insurer.items():
+        res = merge_products_into_product_file(PRODUCTS_DIR / f"{iid}.json", iid, v["insurer"],
+                                               v["products"], v["source"], args.dry_run)
+        merged[iid] = res
+        log(f"  상품 병합 {iid} {v['insurer']}: +{res.get('added')} 신규 · {res.get('updated')} 갱신 "
+            f"· 문서 {res.get('total_documents')}")
     if merged and not args.dry_run:
         refresh_products_index(args.dry_run)
     assoc_merge = merge_associations(assoc_items, assoc_sources, args.dry_run)
