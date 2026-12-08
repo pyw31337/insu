@@ -1,0 +1,66 @@
+[
+ {
+  "name": "hyundai_pdf",
+  "url": "https://www.hi.co.kr/data/202601/45da406dcc4fd5f3a1c49446cbe6d0ec.pdf",
+  "at": "2026-12-08T16:38:07+09:00",
+  "status": 404,
+  "ctype": "text/html; charset=iso-8859-1",
+  "final_url": "https://www.hi.co.kr/data/202601/45da406dcc4fd5f3a1c49446cbe6d0ec.pdf",
+  "pdf": false,
+  "first": "<!DOCTYPE HTML P"
+ },
+ {
+  "name": "heungkuk_static",
+  "url": "https://www.heungkukfire.co.kr/Upload/gongsi/goods/1796552054837899.pdf",
+  "at": "2026-12-08T16:38:08+09:00",
+  "status": 200,
+  "ctype": "text/html",
+  "final_url": "https://www.heungkukfire.co.kr/err_404.html",
+  "pdf": false,
+  "first": "<!DOCTYPE html>\n"
+ },
+ {
+  "name": "heungkuk_dl0",
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "pdf": false,
+  "disposition": "",
+  "first": "<SCRIPT LANGUAGE='JavaScript'>\n<!-- \n\n  "
+ },
+ {
+  "name": "heungkuk_dl1",
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "pdf": false,
+  "disposition": "",
+  "first": "<SCRIPT LANGUAGE='JavaScript'>\n<!-- \n\n  "
+ },
+ {
+  "name": "heungkuk_dl2",
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "pdf": false,
+  "disposition": "",
+  "first": "<SCRIPT LANGUAGE='JavaScript'>\n<!-- \n\n  "
+ },
+ {
+  "name": "mg_mggeneralins",
+  "url": "https://www.mggeneralins.com/ihp_nas/atch/upload/ins_prdt_apdfl_info/%28%EB%AC%B4%29%EC%9B%90%EB%8D%94%ED%92%802030%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%98%2825.04%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%",
+  "at": "2026-12-08T16:38:08+09:00",
+  "status": 404,
+  "ctype": "text/html; charset=UTF-8",
+  "final_url": "https://www.mggeneralins.com/ihp_nas/atch/upload/ins_prdt_apdfl_info/%28%EB%AC%B4%29%EC%9B%90%EB%8D%94%ED%92%802030%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%98%2825.04%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%",
+  "pdf": false,
+  "first": "\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n"
+ },
+ {
+  "name": "mg_yebyeol",
+  "url": "https://www.yebyeol.co.kr/ihp_nas/atch/upload/ins_prdt_apdfl_info/%28%EB%AC%B4%29%EC%9B%90%EB%8D%94%ED%92%802030%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%98%2825.04%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%",
+  "at": "2026-12-08T16:38:08+09:00",
+  "status": 404,
+  "ctype": "text/html; charset=UTF-8",
+  "final_url": "https://www.yebyeol.co.kr/ihp_nas/atch/upload/ins_prdt_apdfl_info/%28%EB%AC%B4%29%EC%9B%90%EB%8D%94%ED%92%802030%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%98%2825.04%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%",
+  "pdf": false,
+  "first": "\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n"
+ }
+]
