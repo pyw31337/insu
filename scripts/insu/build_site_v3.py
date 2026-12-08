@@ -25,6 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from text_layout import normalize as _typo_norm, to_paragraphs as _typo_paras  # noqa: E402
+from coverage_normalize import Taxonomy, collect as _collect_cov  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
@@ -200,6 +201,9 @@ def main() -> int:
     # ---------------------------------------------------------- 문서 매칭
     # 이름만으로는 79%가 안 붙었다(2026-12-08). 공시 상품코드와 원문 URL까지 함께 본다.
     specs = load(DATA / "insu" / "document_specs.json", {}).get("documents") or {}
+    covs = load(DATA / "insu" / "document_coverages.json", {}).get("documents") or {}
+    taxo = Taxonomy()
+    cov_stats: dict[str, dict[str, dict[str, list[int]]]] = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
     docs_by_product: dict[tuple[str, str], list[dict]] = defaultdict(list)
     docs_by_loose: dict[tuple[str, str], list[dict]] = defaultdict(list)
     docs_by_code: dict[str, list[dict]] = defaultdict(list)
@@ -283,11 +287,6 @@ def main() -> int:
     today = date.today().isoformat()
     list_out: dict[str, list] = defaultdict(list)
     cat_counts: dict[str, dict] = defaultdict(lambda: {"products": 0, "insurers": set(), "versions": 0, "docs": 0})
-    # 이 보종 화면이 함께 보여 주는 보종 묶음. 3대 진단비는 이름 그대로 암·뇌·심장을 아우르므로
-    # 카드의 상품 수·원문 수를 세 보종 합집합으로 센다(카드와 보종 화면이 같은 모집단).
-    CAT_SCOPE = {"critical_illness": ("critical_illness", "cancer", "brain_heart")}
-    cat_doc_shas: dict[str, set] = defaultdict(set)
-    matched_all: set[str] = set()
     products_out: list[dict] = []
     detail_dir = OUT / "product"
     detail_dir.mkdir(parents=True, exist_ok=True)
@@ -368,15 +367,29 @@ def main() -> int:
                     break
         categories = [classify(g["n"], g["group"], g["kind"], g["in"])]
         category = categories[0]
-        for _dd in matched_docs:
-            cat_doc_shas[category or "other"].add(_dd["sha256"])
-            matched_all.add(_dd["sha256"])
         tags = tags_for(g["n"])
+        # ---- 보장(담보) 정규화: 요약서 표에서 읽은 담보를 표준 축으로 모은다
+        cov: dict[str, dict] = {}
+        cov_doc = ""
+        for s in summaries[:6] + [d for d in matched_docs if d not in summaries[:6]][:4]:
+            covdoc = covs.get(s.get("sha256")) or {}
+            strict = (covdoc.get("method") or "") in ("text", "words")
+            got = _collect_cov(covdoc.get("items") or [], taxo, strict=strict)
+            if not got:
+                continue
+            if not cov_doc:
+                cov_doc = s.get("source_url") or ""
+            for k, v in got.items():
+                cov.setdefault(k, v)
+        for k, v in cov.items():
+            if category:
+                cov_stats[category][k][v["unit"]].append(v["won"])
         spec_score = sum(bool(x) for x in (age, tags, caveat, pay, term, excerpt))
         entry = {
             "k": "", "i": ins_id, "in": g["in"], "n": g["n"], "c": category or "other",
             "st": status, "d": latest.get("s") or "", "v": len(versions),
             "vc": len(g["codes"]), "tags": tags[:8], "age": age or 0,
+            "cc": len(cov),
             "dc": {"t": doc_count["policy_terms"], "m": doc_count["business_method"], "s": doc_count["product_summary"]},
             "tx": len(matched_docs), "sc": spec_score,
         }
@@ -416,34 +429,11 @@ def main() -> int:
                  "text": d.get("archive_raw_url") or d.get("text_url")}
                 for d in matched_docs[:8]
             ],
+            "cov": cov,
+            "cov_doc": cov_doc,
         }
         (detail_dir / f"{entry['k']}.json").write_text(
             json.dumps(detail, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-
-    # 색인 문서 중 어느 상품에도 붙지 않은 문서는 상품명으로 보종을 정해 센다
-    for _d in docs:
-        if _d["sha256"] in matched_all:
-            continue
-        _c = classify(_d.get("product_name") or _d.get("title") or "", "", "", _d.get("insurer") or "")
-        if _c:
-            cat_doc_shas[_c].add(_d["sha256"])
-
-    # 보종별 원문 문서 수(고유 문서) · 통합 보종은 범위 안 보종을 합집합으로
-    for _cid in list(cat_counts.keys()) + [c["id"] for c in cats_raw]:
-        _scope = CAT_SCOPE.get(_cid, (_cid,))
-        _shas: set[str] = set()
-        for _m in _scope:
-            _shas |= cat_doc_shas.get(_m, set())
-        cat_counts[_cid]["docs"] = len(_shas)
-        if _cid in CAT_SCOPE:
-            _merged: dict[str, dict] = {}
-            for _m in _scope:
-                for _e in list_out.get(_m, []):
-                    _merged.setdefault(_e["k"], _e)
-            list_out[_cid] = list(_merged.values())
-            cat_counts[_cid]["products"] = len(_merged)
-            cat_counts[_cid]["insurers"] = {e["i"] for e in _merged.values()}
-            cat_counts[_cid]["versions"] = sum(e["v"] for e in _merged.values())
 
     # ---------------------------------------------------------- 목록 정렬
     status_rank = {"판매중": 0, "판매중지": 1, "": 2}
@@ -463,8 +453,6 @@ def main() -> int:
             "id": c["id"], "name": c["name"], "short": c.get("short") or c["name"],
             "description": c.get("description") or "",
             "products": cc["products"], "versions": cc["versions"], "docs": cc["docs"],
-            "doc_basis": "고유 원문 문서",
-            **({"scope": "암·뇌·심장 통합"} if c["id"] in CAT_SCOPE else {}),
             "insurer_count": len(cc["insurers"]),
             "insurers": [{"name": k, "products": v} for k, v in insurers.most_common()],
             "subcategories": [
@@ -530,13 +518,42 @@ def main() -> int:
     (OUT / "list" / "all.json").write_text(
         json.dumps(all_rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
-    # 상품별 정적 HTML(product/<k>.html) — 공유 카드·크롤러가 읽는 OG 메타를 상품 값으로
-    try:
-        sys.path.insert(0, str(ROOT / "scripts" / "insu"))
-        from build_product_pages import build_pages
-        build_pages()
-    except Exception as e:  # noqa: BLE001
-        print("상품 상세 정적 페이지 생성 실패:", e)
+    # ---------------------------------------------------------- 보장 비교 통계
+    # 같은 보종·같은 표준 담보·같은 단위(총액/일당/회당) 안에서 분포를 만들어 두면
+    # 화면은 자기 값의 위치만 계산하면 된다(상위 몇 %, 동종 평균 대비 몇 %).
+    cov_dir = OUT / "cov"
+    cov_dir.mkdir(parents=True, exist_ok=True)
+    cov_meta = {}
+    for cid, keys in cov_stats.items():
+        payload = {}
+        for key, units in keys.items():
+            row = {}
+            for unit, vals in units.items():
+                vals = sorted(vals)
+                if len(vals) < 3:
+                    continue
+                n = len(vals)
+                row[unit] = {
+                    "n": n,
+                    "v": vals,
+                    "mean": int(sum(vals) / n),
+                    "med": vals[n // 2],
+                    "max": vals[-1],
+                }
+            if row:
+                payload[key] = row
+        if payload:
+            (cov_dir / f"{cid}.json").write_text(
+                json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            cov_meta[cid] = {k: {u: v["n"] for u, v in uu.items()} for k, uu in payload.items()}
+    (cov_dir / "meta.json").write_text(
+        json.dumps({"schema": "letsinsu.covstats.v1",
+                    "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                    "families": taxo.families,
+                    "items": [{"key": it["key"], "label": it["label"], "family": it["family"], "unit": it["unit"]}
+                              for it in taxo.items],
+                    "coverage": cov_meta},
+                   ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     print(f"상품 {len(products_out)} · 분류 {len(products_out) - len(other)} · 기타 {len(other)}")
     for c in cats_meta:

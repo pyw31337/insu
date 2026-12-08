@@ -1,0 +1,592 @@
+#!/usr/bin/env python3
+"""보장내용 추출기 — 상품요약서 PDF의 '담보명/급부명 · 지급사유 · 지급금액' 표를 읽어
+`data/insu/document_coverages.json` 에 남긴다.
+
+왜 필요한가
+- 2026-12-08 사용자 지적: 비교표가 가입연령·납입기간 같은 공급자 중심 항목만 비교했다.
+  소비자가 궁금한 것은 "같은 보종의 다른 상품보다 이 담보가 얼마를 더 주는가"다.
+- 상품요약서는 보험사마다 양식이 달라도 '급부명|지급사유|지급금액' 또는
+  '담보명|보험금 지급사유|보험가입금액', '급여명칭|지급사유|지급금액' 표를 공통으로 갖는다.
+  이 표를 PDF 선/좌표로 읽어(pymupdf find_tables → 실패 시 단어 열 좌표 → 실패 시 텍스트) 남긴다.
+
+원칙
+- 원문에서 읽은 값만 남긴다. 금액이 '보험가입금액'처럼 변수면 숫자를 만들지 않고 표기만 남긴다.
+- 표를 못 찾으면 그 문서는 항목을 비우고 method 를 비워 둔다(억지 채움 금지).
+
+출력 (data/insu/document_coverages.json)
+{
+  schema, updated_at,
+  documents: {
+    <sha256>: {
+      doc_kind, insurer_id, product_name, sale_start, source_url, pages,
+      method: "table" | "words" | "text" | "",
+      items: [ {n: 담보명, r: 지급사유, a: 지급금액 표기, k: 기간·조건 열, p: 페이지} ... ]
+    }
+  }
+}
+
+사용
+    python3 scripts/insu/extract_coverages.py                 # 색인 전체 요약서(이미 된 문서는 건너뜀)
+    python3 scripts/insu/extract_coverages.py --limit 50 --refresh
+    python3 scripts/insu/extract_coverages.py --kpi
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import time
+from collections import Counter
+from datetime import datetime, timezone
+from multiprocessing import Pool
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "data"
+INDEX = DATA / "insu_document_index.json"
+RAW_DIR = DATA / "insu" / "raw_documents"
+TEXT_DIR = DATA / "insu" / "document_text"
+OUT = DATA / "insu" / "document_coverages.json"
+
+NAME_HEADS = ("담보명", "급부명", "급부명칭", "급여명칭", "급여명", "보장명", "보장항목", "특약명", "지급항목", "세부보장명", "담보항목",
+              "담보", "구분", "보장내용")
+REASON_HEADS = ("지급사유", "보험금지급사유", "지급조건", "지급사유및지급제한사항", "보험금지급사유및지급제한사항")
+AMOUNT_HEADS = ("지급금액", "보험가입금액", "보장금액", "가입금액", "보험금액", "지급액", "보장한도", "보험금")
+
+# 페이지 선별: 표 머리글이 있는 페이지만 find_tables 로 스캔한다(이어지는 페이지는 따로 따라간다)
+HEAD_HINT = re.compile(r"담보명|급부명|급여명칭|보장명|보장항목|특약명|세부보장명")
+
+MONEY = re.compile(r"(\d[\d,\.\s]*(?:억|만|천)?\s*원|\d[\d,\.]*\s*%)")
+VAR_AMOUNT = re.compile(r"보험가입금액|가입금액의|보장금액")
+
+BAD_NAME = {"계약승낙여부", "보험료예시", "기준", "구분", "보험료", "합계", "소계", "비고", "구분별", "보험종류",
+            "선택담보", "선택계약", "주계약", "보험료납입면제", "보험료납입면제사유", "지급사유", "담보명", "급부명"}
+BAD_AMOUNT = re.compile(r"승낙|거절|청약|보험료를 납입|예상보험료|적용기초율")
+
+
+def load(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return default
+
+
+def squeeze(s: str) -> str:
+    return re.sub(r"\s+", "", s or "")
+
+
+def _neg_date(d: str | None) -> str:
+    """최근 판매분이 먼저 오도록 날짜 문자열을 뒤집는다."""
+    d = (d or "0000-00-00").replace("-", "")
+    return "".join(chr(9 - int(c)) if c.isdigit() else c for c in d)
+
+
+def clean_cell(s) -> str:
+    if s is None:
+        return ""
+    s = str(s).replace("\x00", " ")
+    s = s.replace("\n", " ")
+    s = re.sub(r"[ \t\u00a0]+", " ", s).strip(" ,;·ㆍ")
+    return s
+
+
+# 담보명 자리에 지급사유가 섮여 들어온 행(열 밀림)을 걷어낸다
+REASON_LEAK = re.compile(r"피보험자|보험기간|경우|지급사유|확정되었을|때\b|받았을|진단이|다만")
+
+
+def clean_name_ok(name: str) -> bool:
+    n = clean_cell(name)
+    if not n or len(n) > 46:
+        return False
+    if REASON_LEAK.search(n):
+        return False
+    return True
+
+
+def money_won(text: str) -> int | None:
+    """'1 000만원'·'5,000만원'·'30,000,000원'·'1억원' → 원 단위 정수. 없으면 None."""
+    if not text:
+        return None
+    t = text.replace("\u00a0", " ")
+    t = re.sub(r"(\d)\s+(\d{3})(?=[\d,\.]*\s*(?:억|만|천)?\s*원)", r"\1\2", t)
+    best = None
+    for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s*(억|만|천)?\s*원", t):
+        num = m.group(1).replace(",", "")
+        try:
+            v = float(num)
+        except ValueError:
+            continue
+        mult = {"억": 100_000_000, "만": 10_000, "천": 1_000, None: 1}[m.group(2)]
+        won = int(v * mult)
+        if won <= 0:
+            continue
+        best = won if best is None else max(best, won)
+    return best
+
+
+def head_kind(cell: str) -> str | None:
+    """머리글 셀 하나를 열 종류로 판별한다(띄어쓰기로 흩어진 글자도 합쳐서 본다)."""
+    c = squeeze(cell)
+    if not c:
+        return None
+    if any(c.startswith(h) for h in ("담보명", "급부명", "급여명", "보장명", "특약명", "보장항목", "지급항목", "세부보장명", "담보항목")):
+        return "name"
+    if "지급사유" in c or "지급조건" in c:
+        return "reason"
+    if any(h in c for h in ("지급금액", "보험가입금액", "보장금액", "가입금액", "보험금액", "지급액", "보장한도")):
+        return "amount"
+    return None
+
+
+# ------------------------------------------------------------------ 표 → 항목
+def header_map(rows: list) -> dict | None:
+    """머리글 행에서 이름·사유 열을 찾는다. 지급금액 열은 행마다 값으로 판별한다."""
+    for i, row in enumerate(rows[:3]):
+        cells = [clean_cell(c) for c in row]
+        if not any(squeeze(c) for c in cells):
+            continue
+        kinds = [head_kind(c) for c in cells]
+        name_i = kinds.index("name") if "name" in kinds else None
+        reason_i = kinds.index("reason") if "reason" in kinds else None
+        has_amount = "amount" in kinds
+        if name_i is not None and (reason_i is not None or has_amount):
+            return {"name": name_i, "reason": reason_i, "head": i, "cols": len(cells)}
+    return None
+
+
+def items_from_table(table, prev_map=None) -> tuple[list[dict], dict | None]:
+    try:
+        rows = table.extract()
+    except Exception:  # noqa: BLE001
+        return [], None
+    if not rows:
+        return [], None
+    hmap = header_map(rows)
+    if hmap is None:
+        if prev_map and rows and len(rows[0]) == prev_map["cols"]:
+            hmap = dict(prev_map, head=-1)
+        else:
+            return [], None
+    name_i, reason_i, cols = hmap["name"], hmap["reason"], hmap["cols"]
+    items: list[dict] = []
+    cur_name = ""
+    for row in rows[hmap["head"] + 1:]:
+        cells = [clean_cell(c) for c in row] + [""] * max(0, cols - len(row))
+        name = cells[name_i] if name_i < len(cells) else ""
+        reason = cells[reason_i] if reason_i is not None and reason_i < len(cells) else ""
+        vals = [cells[j] for j in range(cols) if j != name_i and j != reason_i]
+        money_vals, other_vals = [], []
+        for v in vals:
+            if not squeeze(v):
+                continue
+            if MONEY.search(v) or VAR_AMOUNT.search(v):
+                money_vals.append(v)
+            else:
+                other_vals.append(v)
+        amount = " ".join(money_vals)
+        cond = " ".join(other_vals)
+        if not squeeze(name) and not squeeze(reason) and not amount:
+            continue
+        if squeeze(name) in NAME_HEADS or squeeze(reason) == "지급사유":
+            continue
+        if name:
+            cur_name = name
+        elif cur_name:
+            name = cur_name
+        if squeeze(name) in BAD_NAME:
+            continue
+        if not amount and not (reason and "지급" in reason):
+            continue
+        if not amount and not squeeze(name):
+            continue
+        items.append({"n": name, "r": reason, "a": amount, "k": cond})
+    return items, hmap
+
+
+def rows_of_page(page, bucket: float = 4.0):
+    words = [w for w in page.get_text("words") if w[4].strip()]
+    rows: dict[int, list] = {}
+    for w in words:
+        rows.setdefault(round(w[1] / bucket), []).append(w)
+    return [sorted(v, key=lambda w: w[0]) for k, v in sorted(rows.items())]
+
+
+def items_from_words(page) -> list[dict]:
+    """표 선이 없는 PDF 폴백 — 머리글 행을 x 간격으로 묶어 열 구간을 만든다.
+
+    '급 여 명 칭    지 급 사 유    지 급 금 액' 처럼 글자가 한 자씩 떨어져 있어도
+    같은 머리글 안의 단어는 x 간격이 좁다는 점을 이용한다.
+    """
+    lines = rows_of_page(page)
+    head = None
+    for line in lines:
+        if not line:
+            continue
+        txt = squeeze("".join(w[4] for w in line))
+        if ("지급사유" in txt or "급부명" in txt or "담보명" in txt or "급여명칭" in txt) and "지급금액" in txt:
+            head = line
+            break
+    if not head:
+        return []
+    # 머리글 단어를 x 간격으로 묶는다
+    clusters: list[list] = []
+    for w in head:
+        if clusters and w[0] - clusters[-1][-1][2] <= 6:
+            clusters[-1].append(w)
+        else:
+            clusters.append([w])
+    bounds: list[tuple[float, float, str]] = []
+    for cl in clusters:
+        kind = head_kind("".join(x[4] for x in cl))
+        if kind:
+            bounds.append((cl[0][0], cl[-1][2], kind))
+    if not any(b[2] == "name" for b in bounds):
+        return []
+    hy = max(w[3] for w in head)
+
+    def col_of(cx: float) -> str:
+        for lo, hi, kind in bounds:
+            if lo - 4 <= cx <= hi + 4:
+                return kind
+        # 경계 밖은 가장 가까운 열로
+        best = min(bounds, key=lambda b: min(abs(cx - b[0]), abs(cx - b[1])))
+        return best[2]
+
+    rows: dict[int, dict] = {}
+    for w in page.get_text("words"):
+        if not w[4].strip() or w[1] < hy - 1:
+            continue
+        y = round(w[1] / 4)
+        r = rows.setdefault(y, {"name": [], "reason": [], "amount": [], "cond": []})
+        r[col_of((w[0] + w[2]) / 2)].append(w)
+    items = []
+    cur = ""
+    for y in sorted(rows):
+        r = rows[y]
+        name = " ".join(x[4] for x in r["name"])
+        reason = " ".join(x[4] for x in r["reason"])
+        amount = " ".join(x[4] for x in r["amount"])
+        cond = " ".join(x[4] for x in r["cond"])
+        if name:
+            cur = name
+        elif cur and (reason or amount):
+            name = cur
+        n, a, rsn = clean_cell(name), clean_cell(amount), clean_cell(reason)
+        if squeeze(n) in NAME_HEADS or squeeze(n) in BAD_NAME:
+            continue
+        if not MONEY.search(a):
+            continue
+        if len(n) > 40 or "|" in n or "상기" in n or "※" in n:
+            continue
+        items.append({"n": n, "r": rsn, "a": a, "k": clean_cell(cond)})
+    return items
+
+
+TEXT_HEAD_SPACED = re.compile(r"^(?:담보명|급부명|급부명칭|급여명칭|급여명|보장명|특약명)")
+
+
+def items_from_text(text: str) -> list[dict]:
+    """PDF가 없거나 표를 못 찾은 문서용 — 머리글과 금액 줄로 블록을 나눠 읽는다."""
+    lines = [re.sub(r"[ \t]+", " ", x).strip() for x in text.splitlines()]
+    items: list[dict] = []
+    blocks: list[list[str]] = []
+    cur: list[str] | None = None
+    for line in lines:
+        sq = squeeze(line)
+        if (TEXT_HEAD_SPACED.match(sq) or TEXT_HEAD_SPACED.match(line)) and len(line) < 60 and ("지급" in sq or len(sq) <= 6):
+            cur = []
+            blocks.append(cur)
+            continue
+        if cur is None:
+            continue
+        if line.startswith(("※", "◯", "①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩", "[", "주)", "◈", "▶", "◆")):
+            if line.startswith(("※", "◯", "①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩", "[", "◈", "▶", "◆")):
+                cur = None
+            continue
+        if line:
+            cur.append(line)
+    for block in blocks:
+        if not block:
+            continue
+        name_parts: list[str] = []
+        reason: list[str] = []
+        amounts: list[str] = []
+        for line in block[:24]:
+            if not amounts and len(line) <= 24 and not MONEY.search(line) and not VAR_AMOUNT.search(line):
+                if line.endswith(("다.", "때", "경우", "습니다.", "…")) or len(name_parts) >= 3:
+                    reason.append(line)
+                else:
+                    name_parts.append(line)
+                continue
+            if MONEY.search(line) or VAR_AMOUNT.search(line):
+                amounts.append(line)
+            elif name_parts:
+                reason.append(line)
+        name = " ".join(name_parts)
+        if not name or not amounts:
+            continue
+        items.append({"n": clean_cell(name), "r": clean_cell(" ".join(reason))[:180],
+                      "a": clean_cell(" ".join(amounts))[:120], "k": ""})
+        if len(items) >= 300:
+            break
+    return items
+
+
+# ------------------------------------------------------------------ 줄 단위 구조(구분|지급사유·지급금액 합본)
+# 보험사에 따라 "구분 | 지급사유 및 지급금액" 처럼 담보명 열이 따로 없는 표가 있다.
+# 그런 문서는 '암 수술 500만원 암(기타피부암 및 갑상선암 제외)' 처럼 한 줄에 담보명과 금액이 붙어 나온다.
+# 표준 담보 사전에 걸리는 이름만 받아 오탐을 막는다.
+LINE_ROW = re.compile(r"^(?P<label>[가-힣A-Za-z0-9()·∙\-\s]{2,30}?)\s*(?P<amt>\d[\d,\s]*(?:만|억)?\s*원)(?=$|\s)")
+
+
+def items_from_lines(text: str) -> list[dict]:
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from coverage_normalize import Taxonomy  # noqa: PLC0415
+        taxo = Taxonomy()
+    except Exception:  # noqa: BLE001
+        return []
+    out: list[dict] = []
+    seen = set()
+    for line in (text or "").splitlines():
+        line = line.strip()
+        if len(line) > 120:
+            continue
+        m = LINE_ROW.match(line)
+        if not m:
+            continue
+        label = clean_cell(m.group("label"))
+        if not taxo.canonical(label):
+            continue
+        sig = (squeeze(label), squeeze(m.group("amt")))
+        if sig in seen:
+            continue
+        seen.add(sig)
+        out.append({"n": label, "r": "", "a": clean_cell(m.group("amt")), "k": "", "p": 0})
+        if len(out) >= 60:
+            break
+    return out
+
+
+def doc_coverages(task: dict) -> tuple[str, dict]:
+    sha = task["sha"]
+    use_tables = not os.environ.get("INSU_NO_TABLES")
+    out = {"doc_kind": task.get("doc_kind"), "insurer_id": task.get("insurer_id"),
+           "product_name": task.get("product_name"), "sale_start": task.get("sale_start"),
+           "source_url": task.get("source_url"), "pages": 0, "method": "", "items": []}
+    raw = RAW_DIR / f"{sha}.bin"
+    items: list[dict] = []
+    method = ""
+    text = ""
+    try:
+        text = (TEXT_DIR / f"{sha}.txt").read_text(encoding="utf-8", errors="ignore")
+    except Exception:  # noqa: BLE001
+        text = ""
+    # 색인 텍스트에 표 머리글조차 없으면 PDF를 열지 않는다(스캔 비용이 크다)
+    maybe_table = bool(text) and bool(re.search(r"담보명|급부명|급여명칭|보장명|보장항목|특약명|세부보장명", text))
+    if not text:
+        maybe_table = True
+    if raw.exists() and maybe_table:
+        try:
+            data = raw.read_bytes()
+            if data[:4] == b"%PDF":
+                import pymupdf  # noqa: PLC0415
+                doc = pymupdf.open("pdf", data)
+                out["pages"] = len(doc)
+                colmap = None
+                empty_run = 0
+                follow = 0  # 표가 나온 페이지 뒤로 이어지는 페이지도 확인한다
+                table_scans = 0  # 한 문서에서 find_tables 를 부르는 페이지 상한(긴 요약서 비용 억제)
+                for pno in range(len(doc)):
+                    try:
+                        page = doc[pno]
+                        txt = page.get_text("text")
+                    except Exception:  # noqa: BLE001
+                        continue
+                    if not HEAD_HINT.search(txt) and follow <= 0:
+                        empty_run += 1
+                        if items and empty_run >= 6:
+                            break
+                        continue
+                    follow -= 1
+                    page_items: list[dict] = []
+                    try:
+                        tabs = None
+                        if use_tables and table_scans < 20:
+                            table_scans += 1
+                            tabs = page.find_tables()
+                    except Exception:  # noqa: BLE001
+                        tabs = None
+                    if tabs is not None:
+                        for t in tabs.tables:
+                            got, m = items_from_table(t, colmap)
+                            if m:
+                                colmap = m
+                            page_items.extend(got)
+                    if not page_items:
+                        page_items = items_from_words(page)
+                        if page_items:
+                            method = method or "words"
+                    if page_items:
+                        method = method or "table"
+                        for it in page_items:
+                            it["p"] = pno + 1
+                        items.extend(page_items)
+                        empty_run = 0
+                        follow = 3
+                    else:
+                        empty_run += 1
+                        if items and empty_run >= 6:
+                            break
+                doc.close()
+        except Exception as exc:  # noqa: BLE001
+            out["error"] = str(exc)[:160]
+    if not items:
+        if text:
+            items = items_from_text(text)
+            if items:
+                method = "text"
+    if not items and text:
+        items = items_from_lines(text)
+        if items:
+            method = "lines"
+    clean = []
+    seen = set()
+    for it in items:
+        n = clean_cell(it.get("n") or "")
+        r = clean_cell(it.get("r") or "")
+        a = clean_cell(it.get("a") or "")
+        k = clean_cell(it.get("k") or "")
+        if not n or not clean_name_ok(n):
+            continue
+        if squeeze(n) in NAME_HEADS or squeeze(n) in BAD_NAME:
+            continue
+        if method == "text" and len(n) > 40:
+            continue
+        sig = (squeeze(n), squeeze(a)[:24], squeeze(k)[:12])
+        if sig in seen:
+            continue
+        seen.add(sig)
+        clean.append({"n": n, "r": r[:200], "a": a[:100], "k": k[:60], "p": it.get("p") or 0})
+        if len(clean) >= 400:
+            break
+    out["items"] = clean
+    out["method"] = method if clean else ""
+    return sha, out
+
+
+def work(task):
+    try:
+        return doc_coverages(task)
+    except Exception as exc:  # noqa: BLE001
+        return task["sha"], {"doc_kind": task.get("doc_kind"), "insurer_id": task.get("insurer_id"),
+                             "product_name": task.get("product_name"), "items": [], "method": "",
+                             "error": str(exc)[:160]}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--refresh", action="store_true")
+    ap.add_argument("--kinds", default="product_summary")
+    ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2)))
+    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--kpi", action="store_true")
+    ap.add_argument("--salvage", action="store_true",
+                    help="항목이 없는 문서만 텍스트 줄 구조로 다시 훑는다(PDF 재스캔 없음)")
+    args = ap.parse_args()
+
+    out_path = Path(args.out)
+    prev = load(out_path, {}).get("documents") or {}
+    if args.kpi:
+        rows = list(prev.values())
+        by = Counter(r.get("method") or "none" for r in rows)
+        with_items = sum(1 for r in rows if r.get("items"))
+        print(f"문서 {len(rows)} · 항목 있음 {with_items} ({with_items / max(len(rows), 1) * 100:.1f}%) · {dict(by)}")
+        return
+
+    if args.salvage:
+        filled = 0
+        for sha, row in prev.items():
+            if row.get("items"):
+                continue
+            try:
+                text = (TEXT_DIR / f"{sha}.txt").read_text(encoding="utf-8", errors="ignore")
+            except Exception:  # noqa: BLE001
+                continue
+            got = items_from_lines(text)
+            if got:
+                row["items"] = got
+                row["method"] = "lines"
+                filled += 1
+        payload = {"schema": "letsinsu.document_coverages.v1",
+                   "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                   "documents": prev}
+        out_path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        print(f"줄 구조로 채운 문서 {filled}건 · 전체 {len(prev)}건")
+        return
+
+    index = load(INDEX, {})
+    kinds = {k.strip() for k in args.kinds.split(",") if k.strip()}
+    docs = [d for d in index.get("documents") or [] if not d.get("low_value") and d.get("doc_kind") in kinds]
+    specs = load(DATA / "insu" / "document_specs.json", {}).get("documents") or {}
+    tasks = []
+    for d in docs:
+        sha = d.get("sha256")
+        if not sha:
+            continue
+        sp = specs.get(sha) or {}
+        tasks.append({"sha": sha, "doc_kind": sp.get("doc_kind") or d.get("doc_kind"),
+                      "insurer_id": sp.get("insurer_id") or d.get("insurer_id"),
+                      "product_name": sp.get("product_name") or d.get("product_name"),
+                      "sale_start": sp.get("sale_start") or d.get("sale_start"),
+                      "source_url": d.get("source_url")})
+    if not args.refresh:
+        tasks = [t for t in tasks if t["sha"] not in prev or not prev[t["sha"]].get("items")]
+    # 비교 화면에 쓰이는 보종(암·건강·뇌심장·치아 등)의 상품 문서를 먼저 처리한다
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from build_site_v3 import classify  # noqa: PLC0415
+    except Exception:  # noqa: BLE001
+        classify = None  # type: ignore
+
+    SKIP_CATS = {"indemnity_health", "auto", "annuity_saving", "travel_leisure", "pet_insurance"}
+
+    def prio(t: dict) -> tuple:
+        cat = classify(t.get("product_name") or "") if classify else None
+        # 담보별 금액 표가 없는 보종(실손·자동차·연금·여행·펫)은 뒤로 미룬다
+        return (2 if cat in SKIP_CATS else (0 if cat else 1), "" if t.get("sale_start") else "1",
+                _neg_date(t.get("sale_start")))
+
+    tasks.sort(key=prio)
+    if args.limit:
+        tasks = tasks[: args.limit]
+    print(f"대상 {len(tasks):,}건 · 이미 {len(prev):,}건 · 워커 {args.workers}", flush=True)
+
+    result = dict(prev)
+    t0 = time.time()
+    stat = Counter()
+
+    def flush() -> None:
+        payload = {"schema": "letsinsu.document_coverages.v1",
+                   "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                   "documents": result}
+        out_path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    with Pool(args.workers) as pool:
+        for n, (sha, row) in enumerate(pool.imap_unordered(work, tasks, chunksize=2), 1):
+            result[sha] = row
+            stat[row.get("method") or "none"] += 1
+            if n % 25 == 0:
+                el = time.time() - t0
+                print(f"  {n}/{len(tasks)} · {el:.0f}s · 남은 {el / n * (len(tasks) - n):.0f}s · {dict(stat)}", flush=True)
+                flush()
+    flush()
+    with_items = sum(1 for r in result.values() if r.get("items"))
+    print(f"저장 {len(result)}건 · 항목 있음 {with_items} ({with_items / max(len(result), 1) * 100:.1f}%) · {dict(stat)}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

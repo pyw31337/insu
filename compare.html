@@ -6,8 +6,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<title>스펙 비교 — 렛츠인슈</title>
-<meta name="description" content="같은 보종의 타사 유사 상품을 다나와처럼 판매 상태·가입연령·문서·상품 유형으로 나란히 비교합니다. 확보되지 않은 항목은 미확보로 표시합니다.">
+<title>보장 비교 — 렛츠인슈</title>
+<meta name="description" content="같은 보종의 상품을 암·뇌심장·수술·입원 담보의 보장금액으로 나란히 놓고, 동종 분포에서 상위 몇 %인지 보여줍니다. 가입 조건은 접어 두었습니다.">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
 <link rel="stylesheet" href="css/insu-v3.css?v=20261208i">
 
@@ -21,36 +21,124 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="렛츠인슈">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="스펙 비교 — 렛츠인슈">
-<meta property="og:description" content="같은 보종의 타사 유사 상품을 다나와처럼 판매 상태·가입연령·문서·상품 유형으로 나란히 비교합니다. 확보되지 않은 항목은 미확보로 표시합니다.">
-<meta property="og:url" content="https://pyw31337.github.io/insu/">
+<meta property="og:title" content="보장 비교 — 렛츠인슈">
+<meta property="og:description" content="같은 보종의 상품을 담보별 보장금액으로 비교하고, 동종 분포에서 위치를 보여줍니다.">
+<meta property="og:url" content="https://pyw31337.github.io/insu/compare.html">
 <meta property="og:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="스펙 비교 — 렛츠인슈">
-<meta name="twitter:description" content="같은 보종의 타사 유사 상품을 다나와처럼 판매 상태·가입연령·문서·상품 유형으로 나란히 비교합니다. 확보되지 않은 항목은 미확보로 표시합니다.">
+<meta name="twitter:title" content="보장 비교 — 렛츠인슈">
+<meta name="twitter:description" content="같은 보종의 상품을 담보별 보장금액으로 비교하고, 동종 분포에서 위치를 보여줍니다.">
 <meta name="twitter:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
+<style>
+/* 비교 화면 전용 — 공용 insu-v3.css 는 건드리지 않고 cmpv- 접두사로만 둔다 */
+.cmpv-lead { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 6px 0 26px; }
+.cmpv-card { border-top: 2px solid var(--ink); padding: 14px 0 6px; }
+.cmpv-card__top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.cmpv-card__name { font-size: 14px; font-weight: 700; letter-spacing: -.02em; line-height: 1.35; }
+.cmpv-card__ins { font-size: 11.5px; color: var(--ink-3); }
+.cmpv-card__list { margin-top: 10px; display: grid; gap: 6px; }
+.cmpv-line { display: flex; gap: 7px; font-size: 12px; line-height: 1.5; color: var(--ink-2); }
+.cmpv-line b { font-weight: 650; color: var(--ink); }
+.cmpv-line i { font-style: normal; flex: none; width: 13px; text-align: center; }
+.cmpv-line--good i { color: var(--positive); }
+.cmpv-line--bad i { color: var(--negative); }
+.cmpv-line--none { color: var(--ink-3); }
+.cmpv-fam { margin-top: 26px; }
+.cmpv-fam__head { display: flex; align-items: baseline; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.cmpv-fam__head h3 { font-size: 15px; font-weight: 720; letter-spacing: -.02em; }
+.cmpv-fam__head span { font-size: 11.5px; color: var(--ink-3); }
+.cmpv-cov { font-size: 14px; font-weight: 700; letter-spacing: -.02em; }
+.cmpv-cov small { display: block; font-size: 10.5px; font-weight: 500; color: var(--ink-3); margin-top: 2px; letter-spacing: 0; }
+.cmpv-rank { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px; margin-top: 6px; }
+.cmpv-rank--top { background: var(--positive-soft); color: var(--positive); }
+.cmpv-rank--low { background: #fdeeee; color: #c0392b; }
+.cmpv-rank--mid { background: var(--muted); color: var(--ink-3); font-weight: 600; }
+.cmpv-bar { position: relative; height: 4px; background: var(--muted); border-radius: 2px; margin-top: 7px; overflow: hidden; }
+.cmpv-bar i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 2px; background: var(--accent); opacity: .85; }
+.cmpv-bar i.is-top { background: var(--positive); }
+.cmpv-bar i.is-low { background: #d98880; }
+.cmpv-src { display: inline-block; margin-top: 6px; font-size: 10.5px; color: var(--ink-3); text-decoration: underline; text-underline-offset: 2px; }
+.cmpv-src:hover { color: var(--ink); }
+.cmpv-none { font-size: 11.5px; color: var(--ink-3); line-height: 1.45; }
+.cmpv-note { font-size: 11.5px; color: var(--ink-3); line-height: 1.65; margin-top: 10px; }
+.cmpv-cond { margin-top: 30px; border-top: 2px solid var(--ink); }
+.cmpv-cond h3 { font-size: 15px; font-weight: 720; margin: 12px 0 6px; letter-spacing: -.02em; }
+.cmpv-cond table { width: 100%; table-layout: fixed; }
+.cmpv-cond th, .cmpv-cond td { text-align: left; vertical-align: top; font-size: 12px; padding: 10px 12px; border-bottom: 1px solid var(--line-soft); }
+.cmpv-cond th { width: 104px; color: var(--ink-3); font-weight: 600; }
+.cmpv-cond td { color: var(--ink-2); line-height: 1.55; }
+.cmpv-terms { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 0; }
+.cmpv-terms summary { cursor: pointer; list-style: none; padding: 14px 0; font-size: 13px; font-weight: 650; display: flex; align-items: center; gap: 8px; }
+.cmpv-terms summary::-webkit-details-marker { display: none; }
+.cmpv-terms summary::before { content: "＋"; font-size: 12px; color: var(--ink-3); }
+.cmpv-terms[open] summary::before { content: "－"; }
+.cmpv-terms summary span { font-size: 11.5px; font-weight: 500; color: var(--ink-3); }
+.cmpv-terms table { width: 100%; table-layout: fixed; }
+.cmpv-terms th, .cmpv-terms td { font-size: 11.5px; padding: 9px 10px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; color: var(--ink-2); }
+.cmpv-terms th { width: 96px; color: var(--ink-3); font-weight: 600; }
+.cmpv-tag { display: inline-block; background: var(--muted); color: var(--ink-2); font-size: 10.5px; padding: 2px 6px; border-radius: 4px; margin: 0 3px 3px 0; }
+@media (max-width: 900px) { .cmpv-lead { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body data-page="compare">
 <div id="site-header"></div>
-<main id="app"><div class="container"><div class="loading-block">비교 데이터를 불러오는 중…</div></div></main>
+<main id="app"><div class="container"><div class="loading-block">보장 데이터를 불러오는 중…</div></div></main>
 <div id="site-footer"></div>
 <script src="js/v3.js?v=20261208g"></script>
 <script>
 (function () {
-  const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, icon, logoHTML, initHeader, lockPicker } = window.LI;
+  const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, initHeader, logoHTML, lockPicker } = window.LI;
   initHeader("compare");
   const app = $("#app");
   const params = new URLSearchParams(location.search);
   const state = {
     meta: null, cats: [], catId: params.get("c") || (() => { try { return sessionStorage.getItem("insu.pickedCat") || "cancer"; } catch (e) { return "cancer"; } })(),
     ids: (params.get("ids") || "").split(",").filter(Boolean).slice(0, 4),
-    items: [], list: [], logoMap: {},
+    items: [], list: [], logoMap: {}, covMeta: null, covStats: {},
   };
+
+  /* ---------------- 숫자·표기 ---------------- */
+  function fmtWon(w, unit) {
+    if (!w || w <= 0) return "";
+    const eok = Math.floor(w / 1e8);
+    const man = Math.round((w % 1e8) / 1e4);
+    let s;
+    if (eok && man) s = `${fmtNum(eok)}억 ${fmtNum(man)}만원`;
+    else if (eok) s = `${fmtNum(eok)}억원`;
+    else if (w >= 1e4) s = `${fmtNum(man)}만원`;
+    else s = `${fmtNum(w)}원`;
+    if (unit === "daily") return `${s}/일`;
+    if (unit === "case") return `${s}/회`;
+    return s;
+  }
+  const covItems = () => (state.covMeta && state.covMeta.items) || [];
+  const famOf = (key) => { const it = covItems().find((x) => x.key === key); return it ? it.family : "etc"; };
+  const labelOf = (key) => { const it = covItems().find((x) => x.key === key); return it ? it.label : key; };
+  function famName(id) {
+    const f = state.covMeta && state.covMeta.families && state.covMeta.families[id];
+    return f ? f.name : "기타";
+  }
+  function famOrder(id) {
+    const f = state.covMeta && state.covMeta.families && state.covMeta.families[id];
+    return f ? f.order : 99;
+  }
+
+  /* 동종 분포에서 이 값의 위치: 상위 몇 %(같은 값이면 그 값 이하를 모두 위로 본다) */
+  function rankOf(key, unit, won) {
+    const dist = (state.covStats[key] || {})[unit];
+    if (!dist || !dist.v || !dist.n) return null;
+    const arr = dist.v;
+    let lo = 0, hi = arr.length;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (arr[mid] < won) lo = mid + 1; else hi = mid; }
+    const below = lo;
+    const topPct = Math.max(1, Math.round(((arr.length - below) / arr.length) * 100));
+    return { topPct, n: arr.length, med: dist.med, mean: dist.mean, max: dist.max };
+  }
 
   function ageText(a) { return a && a.length ? `만 ${a[0]}~${a[1]}세` : "미확보"; }
   function statusBadge(st) { return st === "판매중" ? '<span class="badge-v3 badge-v3--on"><span class="dot-live"></span>판매중</span>' : `<span class="badge-v3 badge-v3--off">${esc(st || "상태 미상")}</span>`; }
@@ -59,16 +147,13 @@
     for (const v of d.versions) for (const k of kinds) { const arr = (v.docs || {})[k]; if (arr && arr.length) return arr[0]; }
     return null;
   }
-  function versionRange(d) {
-    const first = d.versions[0];
-    if (!first) return "미확보";
-    return `${fmtSaleDate(first.s) || "—"} 개시`;
-  }
 
   async function boot() {
     try {
-      const [meta, cats] = await Promise.all([fetchJSON("data/site/meta.json"), fetchJSON("data/site/cats.json")]);
-      state.meta = meta; state.cats = cats;
+      const [meta, cats, covMeta] = await Promise.all([
+        fetchJSON("data/site/meta.json"), fetchJSON("data/site/cats.json"),
+        fetchJSON("data/site/cov/meta.json").catch(() => null)]);
+      state.meta = meta; state.cats = cats; state.covMeta = covMeta;
       state.logoMap = Object.fromEntries(meta.insurers.map((x) => [x.id, x]));
       if (!cats.some((c) => c.id === state.catId) && state.catId !== "other") state.catId = cats[0]?.id || "cancer";
       await loadList();
@@ -80,6 +165,7 @@
       }
       if (!state.ids.length) await autoPick();
       await loadItems();
+      await loadCovStats();
       render();
     } catch (e) {
       app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:80px"><b>비교 데이터를 불러오지 못했습니다</b><span>잠시 후 새로고침해 주세요.</span></div></div>';
@@ -88,6 +174,10 @@
 
   async function loadList() {
     try { state.list = await fetchJSON(`data/site/list/${encodeURIComponent(state.catId)}.json`); } catch (e) { state.list = []; }
+  }
+  async function loadCovStats() {
+    state.covStats = {};
+    try { state.covStats = await fetchJSON(`data/site/cov/${encodeURIComponent(state.catId)}.json`); } catch (e) { state.covStats = {}; }
   }
   async function loadItems() {
     const uniq = [...new Set(state.ids)];
@@ -107,20 +197,15 @@
   }
 
   function autoPick() {
-    // 스펙이 많이 추출된 상품(원문 분석 커버리지)을 앞세우고, 보험사·유형을 겹치지 않게 4개를 고른다.
-    const byScore = (a, b) => ((b.sc || 0) - (a.sc || 0)) || (b.age ? 1 : 0) - (a.age ? 1 : 0) || String(b.d || "").localeCompare(String(a.d || ""));
+    // 보장표가 많이 읽힌 상품(cc)을 앞세우고, 보험사가 겹치지 않게 4개를 고른다.
+    const byScore = (a, b) => ((b.cc || 0) - (a.cc || 0)) || ((b.sc || 0) - (a.sc || 0)) || String(b.d || "").localeCompare(String(a.d || ""));
     const pickFrom = (pool) => {
       const chosen = [];
       const insurers = new Set();
-      const sigCount = new Map();
-      // '무배당'은 거의 모든 상품에 붙어서 구분 기준이 못 된다 — 판매형태 태그로 묶어 본다
-      const sig = (p) => (p.tags || []).filter((t) => t !== "무배당").slice(0, 2).join("/") || "기본";
       for (const p of pool) {
         if (chosen.length >= 4) break;
         if (insurers.has(p.i)) continue;
-        const s = sig(p);
-        if ((sigCount.get(s) || 0) >= 2) continue;
-        chosen.push(p); insurers.add(p.i); sigCount.set(s, (sigCount.get(s) || 0) + 1);
+        chosen.push(p); insurers.add(p.i);
       }
       return chosen;
     };
@@ -142,18 +227,55 @@
 
   function catLabel(id) { const c = state.cats.find((x) => x.id === id); return c ? c.name : (id === "other" ? "기타 상품" : "전체"); }
 
+  /* ---------------- 비교 축 ---------------- */
+  // 이 보종의 비교 대상 담보 — coved(통계가 있는 축) + 상품이 가진 축
+  function axisKeys() {
+    const keys = new Set(Object.keys(state.covStats));
+    state.items.forEach((d) => Object.keys(d.cov || {}).forEach((k) => keys.add(k)));
+    return [...keys]
+      .filter((k) => covItems().some((x) => x.key === k) && famOf(k) !== "indemnity")
+      .sort((a, b) => (famOrder(famOf(a)) - famOrder(famOf(b))) || labelOf(a).localeCompare(labelOf(b), "ko"));
+  }
+
+  // 상품-담보 하나를 화면 값으로: 금액·동종 위치·근거 페이지
+  function covCell(d, key) {
+    const c = (d.cov || {})[key];
+    if (!c) return null;
+    const unit = c.unit || "total";
+    const stat = rankOf(key, unit, c.won);
+    const item = covItems().find((x) => x.key === key) || {};
+    const theUnit = stat ? unit : (item.unit === "daily" ? "daily" : unit);
+    return { ...c, unit: theUnit, stat };
+  }
+
+  function strengths(d, axis) {
+    const good = [], bad = [], missing = [];
+    for (const key of axis) {
+      const cell = covCell(d, key);
+      if (!cell) { missing.push(key); continue; }
+      if (!cell.stat) continue;
+      const p = cell.stat.topPct;
+      if (p <= 25) good.push({ key, cell, p });
+      else if (p >= 70) bad.push({ key, cell, p });
+    }
+    good.sort((a, b) => a.p - b.p);
+    bad.sort((a, b) => b.p - a.p);
+    const hasAny = Object.keys(d.cov || {}).length > 0;
+    return { good, bad, missing, hasAny };
+  }
+
   function render() {
     const cat = state.cats.find((c) => c.id === state.catId) || (state.catId === "other" ? { id: "other", name: "기타 상품", products: state.meta?.other_count || 0 } : null);
     const items = state.items;
-    const rows = items.length;
-    const ageMax = Math.max(0, ...items.map((d) => (d.age ? d.age[1] : 0)));
-    const bestAge = ageMax > 0 ? ageMax : 0;
+    const axis = axisKeys();
+    const rows = axis.filter((k) => items.some((d) => (d.cov || {})[k]));
+    const nPeers = Math.max(0, ...axis.map((k) => Math.max(0, ...["total", "daily", "case"].map((u) => ((state.covStats[k] || {})[u] || {}).n || 0))));
 
     app.innerHTML = `
       <section class="container cmp-head">
-        <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><a href="products.html">상품 탐색</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>스펙 비교</span></div>
-        <h1>나란히 놓고, 다른 것만 봅니다</h1>
-        <p>${esc(cat ? cat.name : "보종")}의 유사 상품을 같은 항목으로 비교합니다. 값은 공시 상품요약서·사업방법서 원문에서 자동 추출했고, 원문에 없는 항목만 ‘미확보’로 표시합니다.</p>
+        <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><a href="products.html">상품 탐색</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>보장 비교</span></div>
+        <h1>같은 병에, 누가 더 많이 줍니까</h1>
+        <p>${esc(cat ? cat.name : "보종")} 상품을 <b>담보별 보장금액</b>으로 나란히 놓았습니다. 각 금액 옆에는 같은 보종 전체에서 그 금액이 <b>상위 몇 %</b>인지 표시하고, 가입 조건은 접어 두었습니다.</p>
       </section>
 
       <section class="container">
@@ -174,84 +296,33 @@
           </div>
         </div>
 
-        ${rows < 2 ? `
+        ${items.length < 2 ? `
         <div class="cmp-empty">
           <h2>비교할 상품을 2~4개 골라 주세요</h2>
-          <p>같은 보종의 다른 보험사 상품을 고르면 판매 상태·가입연령·문서·유형이 한 표에 정렬됩니다.</p>
-          ${rows === 1 ? `<p style="color:var(--ink-3)">현재 1개 담김 — 아래에서 하나 더 선택하세요.</p>` : ""}
+          <p>같은 보종의 다른 보험사 상품을 고르면 담보별 보장금액과 동종 위치가 한 표에 정렬됩니다.</p>
+          ${items.length === 1 ? `<p style="color:var(--ink-3)">현재 1개 담김 — 아래에서 하나 더 선택하세요.</p>` : ""}
           <button class="btn-v3" type="button" id="emptyAuto">추천 비교군으로 시작</button>
         </div>` : `
-        <div class="cmp-hint">좌우로 넘겨 4개 상품을 비교하세요 <span aria-hidden="true">→</span></div>
-        <div class="cmp-scroll">
-          <table class="cmp-table">
-            <thead>
-              <tr>
-                <th scope="col">항목</th>
-                ${items.map((d) => `
-                <th scope="col">
-                  <div class="cmp-prod">
-                    ${logoHTML(Object.assign({ name: d.in }, state.logoMap[d.i] || {}), "", "logo")}
-                    <a class="cmp-prod__name" href="product.html?k=${esc(d.k)}">${esc(d.n)}</a>
-                    <span class="cmp-prod__ins">${esc(d.in)}</span>
-                    <span class="cmp-prod__ins">${statusBadge(d.status)}</span>
-                    <button class="cmp-prod__x" type="button" data-remove="${esc(d.k)}">비교에서 빼기 ×</button>
-                  </div>
-                </th>`).join("")}
-              </tr>
-            </thead>
-            <tbody>
-              ${row("보험사", items, (d) => `<span class="cmp-cell-strong">${esc(d.in)}</span>`, true)}
-              ${row("공시 분류", items, (d) => esc([d.group, d.kind].filter(Boolean).join(" · ") || "미확보"))}
-              ${row("판매 상태", items, (d) => statusBadge(d.status))}
-              ${items.some((d) => d.age)
-                ? row("가입연령", items, (d) => d.age
-                  ? `<span class="cmp-cell-strong">${ageText(d.age)}</span>${d.age[1] === bestAge && items.filter((x) => x.age && x.age[1] === bestAge).length === 1 ? '<span class="cmp-best">상한 최대</span>' : ""}
-                     <div class="cmp-agebar"><i style="left:${d.age[0]}%;width:${Math.max(2, d.age[1] - d.age[0])}%"></i></div>`
-                  : '<span class="cmp-missing">미확보</span>')
-                : emptyRow("가입연령", items, "상품요약서에 가입나이가 표시된 상품이 없습니다")}
-              ${row("최근 판매 개시", items, (d) => fmtSaleDate(d.versions[0]?.s) || '<span class="cmp-missing">미확보</span>')}
-              ${row("판매기간", items, (d) => `<span class="cmp-cell-strong">${fmtNum(d.versions.length)}</span>개`)}
-              ${row("상품명 유형", items, (d) => (d.tags || []).length ? d.tags.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="cmp-missing">미확보</span>')}
-              ${items.filter((d) => (d.pay || []).length).length >= 2
-                ? row("납입기간", items, (d) => (d.pay || []).length ? d.pay.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="cmp-missing">미확보</span>')
-                : (items.some((d) => (d.pay || []).length) ? emptyRow("납입기간", items, "일부 상품만 원문에서 확인됨") : "")}
-              ${items.filter((d) => (d.term || []).length).length >= 2
-                ? row("보험기간·만기", items, (d) => (d.term || []).length ? d.term.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="cmp-missing">미확보</span>')
-                : (items.some((d) => (d.term || []).length) ? emptyRow("보험기간·만기", items, "일부 상품만 원문에서 확인됨") : "")}
-              ${rowOrEmpty("갱신주기", items, (d) => d.renew ? `<span class="cmp-cell-strong">${esc(d.renew)}</span>` : '<span class="cmp-missing">미확보</span>', (d) => !!d.renew)}
-              ${rowOrEmpty("감액·면책", items, (d) => d.caveat ? `<span class="cmp-quote">${esc(d.caveat)}</span>` : '<span class="cmp-missing">미확보</span>', (d) => !!d.caveat)}
-              ${rowOrEmpty("상품요약서", items, (d) => docCell(d, "s", "상품요약서"), (d) => docsOf(d, "s") > 0)}
-              ${rowOrEmpty("약관", items, (d) => docCell(d, "t", "약관"), (d) => docsOf(d, "t") > 0)}
-              ${rowOrEmpty("사업방법서", items, (d) => docCell(d, "m", "사업방법서"), (d) => docsOf(d, "m") > 0)}
-              ${row("원문 텍스트", items, (d) => (d.summary_docs || []).filter((s) => s.text).length
-                ? `<a class="link-quiet" href="${esc((d.summary_docs.find((s) => s.text) || {}).text)}" target="_blank" rel="noopener">${fmtNum(d.summary_docs.filter((s) => s.text).length)}건 보기</a>`
-                : '<span class="cmp-missing">미확보</span>')}
-              ${row("원문 분석", items, (d) => coverageCell(d))}
-              ${row("상세", items, (d) => `<a class="link-arrow" href="product.html?k=${esc(d.k)}">상품 상세
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></a>`)}
-            </tbody>
-          </table>
-        </div>
-        <div class="cmp-legend" style="margin-top:12px">
-          <span><i style="background:#fbfcfe;border:1px solid var(--line)"></i>값이 서로 다른 항목</span>
-          <span><i style="background:var(--positive-soft)"></i>가입연령 최고</span>
-          <span>‘미확보’는 공시 원문에서 해당 값을 찾지 못했다는 뜻입니다. 비교 상품 모두 비어 있는 항목은 한 줄로 접었습니다.</span>
-        </div>
-        <p class="cmp-note">가입연령·납입기간·보험기간은 상품요약서(없으면 사업방법서) 표에서 읽은 범위입니다. 세부 조건(납입기간·형태)에 따라 달라지므로 계약 전 약관과 상품설명서를 확인하세요. 보험료·보장금액·지급률은 공시 카탈로그에 없어 비교하지 않습니다.</p>`}
+        ${renderLead(items, axis)}
+        ${renderCoverage(items, rows, axis)}
+        ${renderConditions(items)}
+        ${renderTerms(items)}
+        `}
 
         <div class="cmp-picker">
           <h2>${esc(cat ? cat.name : "")}에서 비교할 상품 ${items.length}/4</h2>
-          <p class="cmp-picker__hint">${fmtNum(state.list.length)}개 상품 중 최근 판매 개시순입니다. 체크하면 위 표에 추가됩니다.</p>
+          <p class="cmp-picker__hint">${fmtNum(state.list.length)}개 상품 · 보장표를 읽은 순서입니다. 체크하면 위 표에 추가됩니다.</p>
           <div class="cmp-picker__grid" id="pickerGrid"></div>
           <div class="load-more"><button class="btn-v3 btn-v3--ghost" type="button" id="morePick">상품 더 보기</button></div>
         </div>
+        <p class="cmp-note">금액은 각 상품 상품요약서의 <b>기준 가입금액</b>으로 적힌 값입니다. 실제 가입금액은 설계에 따라 달라지므로, 같은 금액이라도 보장 범위·지급 조건이 다를 수 있습니다. ‘동종 상위 %’는 이 보종에서 그 담보 금액이 확인된 상품 ${nPeers ? `최대 ${fmtNum(nPeers)}개` : ""} 중 위치입니다.</p>
       </section>`;
 
     lockPicker(app);
     $$("[data-cat]").forEach((b) => b.addEventListener("click", async () => {
       state.catId = b.dataset.cat; state.ids = []; state.items = [];
       $("#catBox").classList.remove("is-open");
-      await loadList(); await autoPick(); await loadItems(); syncUrl(); render();
+      await loadList(); await autoPick(); await loadItems(); await loadCovStats(); syncUrl(); render();
     }));
     $("#autoPick")?.addEventListener("click", async () => { await autoPick(); await loadItems(); syncUrl(); render(); });
     $("#emptyAuto")?.addEventListener("click", async () => { await autoPick(); await loadItems(); syncUrl(); render(); });
@@ -264,36 +335,153 @@
     renderPicker();
   }
 
-  function row(label, items, fn, strong) {
-    const values = items.map((d) => {
-      const tmp = document.createElement("div");
-      tmp.innerHTML = fn(d);
-      return tmp.textContent.trim();
-    });
-    const diff = new Set(values).size > 1;
-    return `<tr><th scope="row">${esc(label)}</th>${items.map((d) => `<td class="${diff ? "is-diff" : ""}${strong ? " cmp-cell-strong" : ""}">${fn(d)}</td>`).join("")}</tr>`;
+  /* ----- 1. 이 상품이 유리한 점 / 불리한 점 ----- */
+  function renderLead(items, axis) {
+    return `<div class="cmpv-lead">${items.map((d) => {
+      const s = strengths(d, axis);
+      const lines = [];
+      s.good.slice(0, 2).forEach(({ key, cell, p }) => {
+        lines.push(`<div class="cmpv-line cmpv-line--good"><i>▲</i><span><b>${esc(labelOf(key))}</b> ${fmtWon(cell.won, cell.unit)} — 동종 상위 ${p}%</span></div>`);
+      });
+      s.bad.slice(0, 2).forEach(({ key, cell, p }) => {
+        const gap = cell.stat.med ? Math.round((cell.won / cell.stat.med) * 100) : null;
+        lines.push(`<div class="cmpv-line cmpv-line--bad"><i>▼</i><span><b>${esc(labelOf(key))}</b> ${fmtWon(cell.won, cell.unit)} — 동종 하위 ${100 - p}%${gap ? ` (중앙값의 ${gap}%)` : ""}</span></div>`);
+      });
+      if (!s.hasAny) {
+        lines.push(`<div class="cmpv-line cmpv-line--none"><i>·</i><span>요약서 보장표를 아직 읽지 못했습니다 — 아래 표에서 담보별 ‘원문에서 확인되지 않음’으로 표시됩니다.</span></div>`);
+      } else if (lines.length < 2) {
+        lines.push(`<div class="cmpv-line cmpv-line--none"><i>·</i><span>동종과 크게 다른 담보가 없습니다${s.missing.length ? ` · 원문에 없는 담보 ${s.missing.length}개` : ""}.</span></div>`);
+      }
+      return `<div class="cmpv-card">
+        <div class="cmpv-card__top">
+          ${logoHTML(Object.assign({ name: d.in }, state.logoMap[d.i] || {}), "", "logo")}
+          <div style="min-width:0">
+            <a class="cmpv-card__name" href="product.html?k=${esc(d.k)}">${esc(d.n)}</a>
+            <div class="cmpv-card__ins">${esc(d.in)} · ${statusBadge(d.status)}</div>
+          </div>
+          <button class="cmp-prod__x" type="button" data-remove="${esc(d.k)}" style="margin-left:auto">빼기 ×</button>
+        </div>
+        <div class="cmpv-card__list">${lines.join("")}</div>
+      </div>`;
+    }).join("")}</div>`;
   }
-  function emptyRow(label, items, note) {
-    return `<tr><th scope="row">${esc(label)}</th><td colspan="${items.length}" class="cmp-missing" style="font-size:11.5px">${esc(note || "비교 상품 모두 원문에서 확인되지 않았습니다")}</td></tr>`;
+
+  /* ----- 2. 보장 비교표(주 축) ----- */
+  function renderCoverage(items, rows, axis) {
+    if (!rows.length) {
+      return `<div class="cmp-empty" style="border-top:2px solid var(--ink);padding:44px 16px">
+        <h2>이 보종은 담보별 금액을 아직 읽지 못했습니다</h2>
+        <p>${esc(catLabel(state.catId))}의 상품요약서에는 담보·지급금액 표가 없는 양식이 많습니다(실손·자동차 등). 가입 조건은 아래에 접어 두었습니다.</p>
+      </div>`;
+    }
+    const fams = [...new Set(rows.map(famOf))].sort((a, b) => famOrder(a) - famOrder(b));
+    return fams.map((fam) => {
+      const keys = rows.filter((k) => famOf(k) === fam);
+      return `<section class="cmpv-fam">
+        <div class="cmpv-fam__head"><h3>${esc(famName(fam))}</h3><span>${keys.length}개 담보</span></div>
+        <div class="cmp-scroll">
+          <table class="cmp-table">
+            <thead>
+              <tr><th scope="col">담보</th>
+                ${items.map((d) => `<th scope="col"><div class="cmp-prod">
+                  ${logoHTML(Object.assign({ name: d.in }, state.logoMap[d.i] || {}), "", "logo")}
+                  <a class="cmp-prod__name" href="product.html?k=${esc(d.k)}">${esc(d.n)}</a>
+                  <span class="cmp-prod__ins">${esc(d.in)}</span>
+                </div></th>`).join("")}
+              </tr>
+            </thead>
+            <tbody>
+              ${keys.map((key) => `<tr>
+                <th scope="row"><div class="cmpv-cov">${esc(labelOf(key))}<small>동종 ${peerText(key)}</small></div></th>
+                ${items.map((d) => `<td>${cellHTML(d, key)}</td>`).join("")}
+              </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      </section>`;
+    }).join("");
   }
-  function rowOrEmpty(label, items, fn, has) {
-    const present = items.filter(has).length;
-    if (!present) return emptyRow(label, items, `${label} — 비교 상품 모두 공시 원문에서 확인되지 않았습니다.`);
-    return row(label, items, fn);
+
+  function peerText(key) {
+    const parts = ["total", "daily", "case"]
+      .map((u) => ({ u, d: (state.covStats[key] || {})[u] }))
+      .filter((x) => x.d && x.d.n)
+      .map((x) => `${x.u === "daily" ? "일당" : x.u === "case" ? "회당" : ""}${x.u === "total" ? "" : " "}${fmtNum(x.d.n)}개${x.u === "total" ? " 기준" : ""}`);
+    return parts.length ? parts.join(" · ") : "표본 없음";
   }
-  function coverageCell(d) {
-    // 최종 산출물에서 실제로 채워진 스펙 수(가입연령·유형·납입·기간·감액면책·요약)
-    const filled = [d.age && d.age.length, (d.tags || []).length, (d.pay || []).length,
-      (d.term || []).length, !!d.caveat, !!d.excerpt].filter(Boolean).length;
-    const pct = Math.round((filled / 6) * 100);
-    return `<span class="cmp-cell-strong">${filled}/6</span><span class="cmp-missing" style="margin-left:6px">${pct}%</span>`
-      + `<div class="cmp-agebar"><i style="left:0;width:${pct}%;${pct >= 67 ? "background:var(--positive)" : ""}"></i></div>`;
+
+  function cellHTML(d, key) {
+    const cell = covCell(d, key);
+    if (!cell) {
+      const hasCov = Object.keys(d.cov || {}).length > 0;
+      return `<span class="cmpv-none">${hasCov ? "원문에 없음" : "요약서 확인 안 됨"}</span>`;
+    }
+    const st = cell.stat;
+    let badge = "";
+    let barCls = "";
+    if (st) {
+      if (st.topPct <= 25) { badge = `<span class="cmpv-rank cmpv-rank--top">동종 상위 ${st.topPct}%</span>`; barCls = "is-top"; }
+      else if (st.topPct >= 70) { badge = `<span class="cmpv-rank cmpv-rank--low">동종 하위 ${100 - st.topPct}%</span>`; barCls = "is-low"; }
+      else { badge = `<span class="cmpv-rank cmpv-rank--mid">동종 중간 ${st.topPct}%</span>`; }
+    }
+    const pct = st && st.max ? Math.max(4, Math.round((cell.won / st.max) * 100)) : 0;
+    const link = cell.page && d.cov_doc ? `<a class="cmpv-src" href="${esc(d.cov_doc)}#page=${cell.page}" target="_blank" rel="noopener">요약서 p.${cell.page}</a>` : "";
+    const note = cell.note ? `<div class="cmpv-none" style="margin-top:4px">${esc(cell.note)}</div>` : "";
+    const med = st && st.med ? `<div class="cmpv-none" style="margin-top:4px">중앙값 ${fmtWon(st.med, cell.unit)}</div>` : "";
+    return `<div class="cmpv-cov">${fmtWon(cell.won, cell.unit)}</div>
+      ${badge}${barCls || st ? `<div class="cmpv-bar"><i class="${barCls}" style="width:${pct}%"></i></div>` : ""}
+      ${med}${note}${link}`;
   }
-  function docCell(d, kind, label) {
-    const url = latestDoc(d, [kind]);
-    const n = docsOf(d, kind);
-    if (!url) return '<span class="cmp-missing">미확보</span>';
-    return `<a class="link-quiet" href="${esc(url)}" target="_blank" rel="noopener">${label} ${fmtNum(n)}건</a>`;
+
+  /* ----- 3. 지급 조건·제약 (혜택의 일부) ----- */
+  function renderConditions(items) {
+    const rows = [];
+    const has = (fn) => items.some(fn);
+    const caveat = (d) => (d.caveat || "").trim();
+    const reduce = (d) => {
+      const notes = Object.entries(d.cov || {}).filter(([, v]) => v.note).map(([k, v]) => `${labelOf(k)} ${v.note}`);
+      return notes.slice(0, 2).join(" · ");
+    };
+    const renew = (d) => (d.renew || "").trim();
+    const age = (d) => (d.age && d.age.length ? `만 ${d.age[0]}~${d.age[1]}세` : "");
+    if (has((d) => reduce(d))) rows.push(["감액", items.map((d) => reduce(d) ? `<span class="cmpv-none" style="color:var(--ink-2)">${esc(reduce(d))}</span>` : '<span class="cmpv-none">확인되지 않음</span>')]);
+    if (has((d) => caveat(d))) rows.push(["면책·제한", items.map((d) => caveat(d) ? `<span class="cmp-quote" style="font-size:11.5px">${esc(caveat(d))}</span>` : '<span class="cmpv-none">확인되지 않음</span>')]);
+    if (has((d) => renew(d))) rows.push(["갱신 여부", items.map((d) => renew(d) ? `<b>${esc(renew(d))}</b>` : '<span class="cmpv-none">확인되지 않음</span>')]);
+    if (has((d) => age(d))) rows.push(["가입연령", items.map((d) => age(d) ? esc(age(d)) : '<span class="cmpv-none">확인되지 않음</span>')]);
+    if (!rows.length) return "";
+    return `<section class="cmpv-cond">
+      <h3>받을 수 있는지가 갈리는 조건</h3>
+      <div class="cmp-scroll"><table>
+        <thead><tr><th scope="col">항목</th>${items.map((d) => `<th scope="col" style="font-size:11.5px;color:var(--ink-2);font-weight:650">${esc(d.n)}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map(([label, cells]) => `<tr><th scope="row">${esc(label)}</th>${cells.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table></div>
+      <p class="cmpv-note">감액은 “계약 후 1년 안에 진단받으면 절반만” 같은 조건입니다. 표의 담보 금액은 감액 이후(정상 지급) 금액입니다.</p>
+    </section>`;
+  }
+
+  /* ----- 4. 가입 조건 — 접힌 보조 영역 ----- */
+  function renderTerms(items) {
+    const docCell = (d, kind, label) => {
+      const url = latestDoc(d, [kind]);
+      if (!url) return '<span class="cmpv-none">미확보</span>';
+      return `<a class="link-quiet" href="${esc(url)}" target="_blank" rel="noopener">${label} ${fmtNum(docsOf(d, kind))}건</a>`;
+    };
+    const r = (label, fn) => `<tr><th scope="row">${esc(label)}</th>${items.map((d) => `<td>${fn(d)}</td>`).join("")}</tr>`;
+    return `<details class="cmpv-terms">
+      <summary>가입 조건 보기 <span>가입연령·납입기간·보험기간·갱신주기·문서 — 판단의 중심이 아닌 참고 항목입니다</span></summary>
+      <table>
+        ${r("보험사", (d) => esc(d.in))}
+        ${r("판매 상태", (d) => statusBadge(d.status))}
+        ${r("가입연령", (d) => (d.age && d.age.length ? ageText(d.age) : '<span class="cmpv-none">미확보</span>'))}
+        ${r("납입기간", (d) => ((d.pay || []).length ? d.pay.map((t) => `<span class="cmpv-tag">${esc(t)}</span>`).join("") : '<span class="cmpv-none">미확보</span>'))}
+        ${r("보험기간", (d) => ((d.term || []).length ? d.term.map((t) => `<span class="cmpv-tag">${esc(t)}</span>`).join("") : '<span class="cmpv-none">미확보</span>'))}
+        ${r("갱신주기", (d) => (d.renew ? esc(d.renew) : '<span class="cmpv-none">미확보</span>'))}
+        ${r("최근 개시", (d) => fmtSaleDate(d.versions[0]?.s) || '<span class="cmpv-none">미확보</span>')}
+        ${r("상품요약서", (d) => docCell(d, "s", "요약서"))}
+        ${r("약관", (d) => docCell(d, "t", "약관"))}
+        ${r("사업방법서", (d) => docCell(d, "m", "사업방법서"))}
+      </table>
+    </details>`;
   }
 
   let pickShown = 40;
@@ -307,7 +495,7 @@
         <span class="pick ${on ? "is-on" : ""}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></span>
         <span class="cmp-option__name">${esc(p.n)}</span>
         <span class="cmp-option__ins">${esc(p.in)}</span>
-        <span class="cmp-option__ins" title="원문에서 추출된 스펙 수">분석 ${p.sc || 0}/6</span>
+        <span class="cmp-option__ins" title="요약서에서 읽은 표준 담보 수">보장 ${p.cc || 0}</span>
       </button>`;
     }).join("") || '<div class="empty-v3"><b>상품이 없습니다</b><span>다른 보종을 골라 보세요.</span></div>';
     $$("[data-add]", grid).forEach((b) => b.addEventListener("click", async () => {
