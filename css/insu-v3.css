@@ -1032,3 +1032,6 @@ body.no-scroll { overflow: hidden; }
 .page-head h1, .cmp-head h1, .terms-body h1 { max-width: none; word-break: keep-all; text-wrap: balance; }
 .container.page-head, .container.cmp-head { padding-inline: var(--gutter); }
 @media (max-width: 640px) { .container.page-head, .container.cmp-head { padding-inline: 16px; } }
+
+/* 모바일에서도 헤더 우측 액션([검색][로그인])을 오른쪽 끝에 붙인다 */
+.header-tools { margin-left: auto; }
