@@ -1,34 +1,30 @@
 {
- "at": "2026-12-08T15:47:26+09:00",
+ "at": "2026-12-08T17:30:01+09:00",
  "country": "KR",
  "mode": "backfill",
  "dry_run": false,
  "sources": {
-  "playwright": {
-   "insurers": 3,
-   "failed": 0
+  "hyundai": {
+   "products": 67,
+   "rows": 6981,
+   "file_cache": 4300,
+   "unresolved_files": 15848
   }
  },
  "blocked": [],
  "merged": {
   "insurers": {
    "insurer-002": {
-    "added": 0,
-    "total_documents": 0
-   },
-   "insurer-005": {
-    "added": 0,
-    "total_documents": 0
-   },
-   "insurer-012": {
-    "added": 0,
-    "total_documents": 0
+    "added": 67,
+    "updated": 0,
+    "total_documents": 4291,
+    "total_products": 67
    }
   },
   "associations": {
    "added": 0,
    "total": 384
   },
-  "backup": "/Users/pyw31337/Developer/insu/data/insu/backup/20261208T064818Z"
+  "backup": "/Users/pyw31337/Developer/insu-krprobe/data/insu/backup/20261208T084445Z"
  }
 }

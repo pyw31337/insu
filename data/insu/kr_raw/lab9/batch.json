@@ -1,0 +1,38 @@
+{
+ "comma": {
+  "status": 200,
+  "keys": [
+   "apnflId2",
+   "uploadPath",
+   "originalFileNm",
+   "fileSz",
+   "uploadFileName",
+   "viwrInstlUrl",
+   "imgReplCnts",
+   "epsRnk"
+  ],
+  "url": [
+   null,
+   null
+  ]
+ },
+ "list": {
+  "status": 200,
+  "keys": [],
+  "url": [
+   null,
+   null
+  ]
+ },
+ "list_field": {
+  "error": "HTTPSConnectionPool(host='www.hi.co.kr', port=443): Read timed out. (read timeout=60)"
+ },
+ "arr": {
+  "status": 200,
+  "keys": [],
+  "url": [
+   null,
+   null
+  ]
+ }
+}

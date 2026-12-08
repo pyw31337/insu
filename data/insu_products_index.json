@@ -1,11 +1,11 @@
 {
  "schema": "letsinsu.products_index.v1",
- "updated_at": "2026-12-08T15:48:18+09:00",
+ "updated_at": "2026-12-08T17:44:46+09:00",
  "counts": {
-  "insurers": 25,
-  "products": 5696,
-  "versions": 20781,
-  "documents": 56072
+  "insurers": 27,
+  "products": 7844,
+  "versions": 25944,
+  "documents": 69763
  },
  "insurers": [
   {
@@ -20,6 +20,20 @@
    },
    "sources": [
     "삼성화재 상품공시실"
+   ]
+  },
+  {
+   "id": "insurer-002",
+   "insurer": "현대해상",
+   "products": 67,
+   "versions": 1546,
+   "documents": 4291,
+   "sale_status": {
+    "판매중": 1523,
+    "판매중지": 23
+   },
+   "sources": [
+    "현대해상 상품공시"
    ]
   },
   {
@@ -62,6 +76,20 @@
    },
    "sources": [
     "롯데손해보험 상품목록"
+   ]
+  },
+  {
+   "id": "insurer-008",
+   "insurer": "흥국화재",
+   "products": 2081,
+   "versions": 3617,
+   "documents": 9400,
+   "sale_status": {
+    "판매중": 119,
+    "판매중지": 3498
+   },
+   "sources": [
+    "흥국화재 보험상품공시"
    ]
   },
   {
