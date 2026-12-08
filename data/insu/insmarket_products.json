@@ -1,0 +1,1439 @@
+{
+ "collected_at": "2026-12-08T17:21:02+09:00",
+ "source": "보험다모아 상품비교",
+ "source_url": "https://www.e-insmarket.or.kr/",
+ "items": [
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/scope.+?>/ig, \">\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(\"",
+    "특성",
+    "\", \"\"); var prdtSmlClsCd = \"C001\"; var fileName = \"질병보험\"; if(prdtSmlClsCd == \"C002\"){ fileName = \"암보험\" } if(prdtSmlClsCd == \"C003\"){ fileName = \"상해보험\" } if(prdtSmlClsCd == \"C004\"){ fileName = \"운전자보험(보험기간3년초과 장기)\" } if(prdtSmlClsCd == \"D003\"){ fileName = \"운전자보험(보험기간3년이내 단기)\" } if(prdtSmlClsCd == \"C005\"){ fileName = \"어린이보험\" } if(prdtSmlClsCd == \"C006\"){ fileName = \"종신보험\" } if(prdtSmlClsCd == \"C007\"){ fileName = \"정기보험\" } if(prdtSmlClsCd == \"C008\"){ fileName = \"화재재물보험(보험기간3년초과 장기)\" } if(prdtSmlClsCd == \"D002\"){ fileName = \"화재재물보험(보험기간3년이내 단기)\" } if(prdtSmlClsCd == \"D001\"){ fileName = \"골프보험\" } if(prdtSmlClsCd == \"C013\"){ fileName = \"치아보험\" } if(prdtSmlClsCd == \"C012\"){ fileName = \"간병/치매 보험\" } if(prdtSmlClsCd == \"C015\"){ fileName = \"반려동물보험(강아지)\" } if(prdtSmlClsCd == \"C016\"){ fileName = \"반려동물보험(고양이)\" } if(prdtSmlClsCd == \"C017\"){ fileName = \"맹견보험\" } /* // filename, queryId, conditionForm, head, body, condition, readable, mergeKey, mergeCol spreadsheet( \"보장성보험\", \"\", \"\", \""
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "번호",
+    "회사명/상품명",
+    "보장명",
+    "보장금액",
+    "보험료",
+    "(원)",
+    "가입연령",
+    "(세)"
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "1",
+    "OO보험",
+    "무배당 우리WON인터넷미니건강지킴보험_2종(10년만기형)",
+    "유학생",
+    "-->",
+    "특정귀어지럼증 및 돌발성난청 진단급여금",
+    "10만원",
+    "갑상선기능항진증 치료비"
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "2",
+    "OO보험",
+    "무배당 건강보험2608",
+    "유학생",
+    "-->",
+    "응급실내원진료비(응급)",
+    "3만원",
+    "990"
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "3",
+    "OO보험",
+    "신한SOL뇌심보험(무배당)(실속형)",
+    "유학생",
+    "-->",
+    "뇌출혈 진단급여금",
+    "1000만원",
+    "급성심근경색증 진단급여금"
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "4",
+    "OO보험",
+    "신한 SOL 면역질환보험(무배당)(자동갱신형)",
+    "유학생",
+    "-->",
+    "상해 후유장해(80%이상)(최초1회한)",
+    "1000만원",
+    "통풍진단비(최초1회한)"
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "5",
+    "OO보험",
+    "NHe뇌심건강보험(무배당)",
+    "유학생",
+    "-->",
+    "뇌출혈진단자금",
+    "1000만원",
+    "급성심근경색증진단자금"
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "6",
+    "OO보험",
+    "신한SOL뇌심보험(무배당)(고급형)",
+    "유학생",
+    "-->",
+    "뇌출혈 진단급여금",
+    "1000만원",
+    "급성심근경색증 진단급여금"
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "7",
+    "OO보험",
+    "신한 SOL 뇌·심장보험(무배당)(자동갱신형)",
+    "유학생",
+    "-->",
+    "뇌혈관질환 진단비(최초1회한)",
+    "200만원",
+    "허혈성심장질환 진단비(최초1회한)"
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "8",
+    "OO보험",
+    "신한 SOL 종합건강보험 (무배당)(자동갱신형)",
+    "유학생",
+    "-->",
+    "뇌혈관질환 진단비(최초1회한)",
+    "200만원",
+    "암 진단비(유사암제외)(최초1회한)"
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "9",
+    "OO보험",
+    "삼성 인터넷 입원 건강보험(2601)(무배당,무해약환급금형)",
+    "유학생",
+    "-->",
+    "사망보험금",
+    "100만원",
+    "상급병실(1인실)입원(종합병원이상) 보험금"
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "10",
+    "OO보험",
+    "무배당 다이렉트 뇌심보험(2604)(일반형)(완벽보장플랜)",
+    "유학생",
+    "-->",
+    "갱)뇌혈관질환진단비Ⅲ(간편맞춤형Ⅱ) [보통약관]",
+    "1000만원",
+    "갱)허혈심장질환진단비Ⅲ(간편맞춤형Ⅱ)"
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "11",
+    "OO보험",
+    "삼성 인터넷 경증간편 입원 건강보험(2601)(무배당,무해약환급금형)",
+    "유학생",
+    "-->",
+    "사망보험금",
+    "100만원",
+    "상급병실(1인실)입원(종합병원이상) 보험금"
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "12",
+    "OO보험",
+    "한화생명 e건강보험 무배당",
+    "유학생",
+    "-->",
+    "암진단보장보험Ⅱ(비갱신형) 무배당[일반암]",
+    "1000만원",
+    "암진단보장보험Ⅱ(비갱신형) 무배당[소액암]"
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "12",
+    "OO보험",
+    "한화생명 걸음e건강보험 무배당",
+    "유학생",
+    "-->",
+    "암진단보장보험Ⅱ(비갱신형)무배당[일반암]",
+    "1000만원",
+    "암진단보장보험Ⅱ(비갱신형)무배당[소액암]"
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "13",
+    "OO보험",
+    "(무)e로운 뇌혈관질환보장보험(해약환급금 미지급형)(2601)",
+    "유학생",
+    "-->",
+    "뇌혈관질환 진단자금",
+    "1000만원",
+    "뇌혈관질환 수술급여금"
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "14",
+    "OO보험",
+    "(무)e로운 허혈성심장질환보장보험(해약환급금 미지급형)(2601)",
+    "유학생",
+    "-->",
+    "허혈성심장질환 진단자금",
+    "1000만원",
+    "허혈성심장질환 수술급여금"
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "15",
+    "OO보험",
+    "무배당 삼성화재 다이렉트 비갱신 건강보험(2504.17)(해약환급금 미지급형Ⅱ) - 365일 간병비 플랜",
+    "유학생",
+    "-->",
+    "상해 후유장해(80%이상)",
+    "1억원",
+    "상해 입원 간병인 사용일당(1일이상)(요양병원)"
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "16",
+    "OO보험",
+    "(무)교보라플 2대질병보험(해약환급금 미지급형)",
+    "유학생",
+    "-->",
+    "뇌출혈 진단보험금",
+    "500만원",
+    "뇌혈관질환 진단보험금"
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "17",
+    "OO보험",
+    "삼성 인터넷 암치료보험(2501)(갱신형,무배당)",
+    "유학생",
+    "-->",
+    "사망보험금",
+    "100만원",
+    "암주요치료보장특약Ⅱ"
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "18",
+    "OO보험",
+    "(무)교보라플 여성건강보험(해약환급금 미지급형)",
+    "유학생",
+    "-->",
+    "여성생식기암 진단보험금",
+    "1000만원",
+    "유방암 진단보험금"
+   ]
+  },
+  {
+   "category": "보장성·질병",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C001",
+   "cells": [
+    "19",
+    "OO보험",
+    "삼성 인터넷 신간편 암치료보험(2501)(갱신형,무배당)",
+    "유학생",
+    "-->",
+    "사망보험금",
+    "100만원",
+    "암주요치료보장특약Ⅱ"
+   ]
+  },
+  {
+   "category": "보장성·암",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C002",
+   "cells": [
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/scope.+?>/ig, \">\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(\"",
+    "특성",
+    "\", \"\"); var prdtSmlClsCd = \"C002\"; var fileName = \"질병보험\"; if(prdtSmlClsCd == \"C002\"){ fileName = \"암보험\" } if(prdtSmlClsCd == \"C003\"){ fileName = \"상해보험\" } if(prdtSmlClsCd == \"C004\"){ fileName = \"운전자보험(보험기간3년초과 장기)\" } if(prdtSmlClsCd == \"D003\"){ fileName = \"운전자보험(보험기간3년이내 단기)\" } if(prdtSmlClsCd == \"C005\"){ fileName = \"어린이보험\" } if(prdtSmlClsCd == \"C006\"){ fileName = \"종신보험\" } if(prdtSmlClsCd == \"C007\"){ fileName = \"정기보험\" } if(prdtSmlClsCd == \"C008\"){ fileName = \"화재재물보험(보험기간3년초과 장기)\" } if(prdtSmlClsCd == \"D002\"){ fileName = \"화재재물보험(보험기간3년이내 단기)\" } if(prdtSmlClsCd == \"D001\"){ fileName = \"골프보험\" } if(prdtSmlClsCd == \"C013\"){ fileName = \"치아보험\" } if(prdtSmlClsCd == \"C012\"){ fileName = \"간병/치매 보험\" } if(prdtSmlClsCd == \"C015\"){ fileName = \"반려동물보험(강아지)\" } if(prdtSmlClsCd == \"C016\"){ fileName = \"반려동물보험(고양이)\" } if(prdtSmlClsCd == \"C017\"){ fileName = \"맹견보험\" } /* // filename, queryId, conditionForm, head, body, condition, readable, mergeKey, mergeCol spreadsheet( \"보장성보험\", \"\", \"\", \""
+   ]
+  },
+  {
+   "category": "보장성·암",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C002",
+   "cells": [
+    "번호",
+    "회사명/상품명",
+    "보장명",
+    "보장금액",
+    "보험료",
+    "(원)",
+    "가입연령",
+    "(세)"
+   ]
+  },
+  {
+   "category": "보장성·암",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C002",
+   "cells": [
+    "1",
+    "OO보험",
+    "(무)메트라이프 폐암및후두암진단보험",
+    "유학생",
+    "-->",
+    "1,150",
+    "20~50",
+    "167"
+   ]
+  },
+  {
+   "category": "보장성·암",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C002",
+   "cells": [
+    "2",
+    "OO보험",
+    "(무)메트라이프 대장암및소장암진단보험",
+    "유학생",
+    "-->",
+    "2,300",
+    "20~50",
+    "125.1"
+   ]
+  },
+  {
+   "category": "보장성·암",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C002",
+   "cells": [
+    "3",
+    "OO보험",
+    "(무)메트라이프 간암및췌장암진단보험",
+    "유학생",
+    "-->",
+    "2,450",
+    "20~50",
+    "134.3"
+   ]
+  },
+  {
+   "category": "보장성·암",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C002",
+   "cells": [
+    "4",
+    "OO보험",
+    "(무)메트라이프 위암및식도암진단보험",
+    "유학생",
+    "-->",
+    "3,100",
+    "20~50",
+    "130.2"
+   ]
+  },
+  {
+   "category": "보장성·암",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C002",
+   "cells": [
+    "5",
+    "OO보험",
+    "무배당 다이렉트 미니암보험(2604)",
+    "유학생",
+    "-->",
+    "남성7대암진단비",
+    "1000만원",
+    "항암방사선·약물치료비Ⅱ"
+   ]
+  },
+  {
+   "category": "보장성·암",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C002",
+   "cells": [
+    "6",
+    "OO보험",
+    "무배당 다이렉트 언제나 언니보험(2604)(갱신형)",
+    "유학생",
+    "-->",
+    "갱)여성생식기암진단비 【보통약관】",
+    "500만원",
+    "갱)4대특정소화기계암진단비"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/scope.+?>/ig, \">\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(\"",
+    "특성",
+    "\", \"\"); var prdtSmlClsCd = \"C003\"; var fileName = \"질병보험\"; if(prdtSmlClsCd == \"C002\"){ fileName = \"암보험\" } if(prdtSmlClsCd == \"C003\"){ fileName = \"상해보험\" } if(prdtSmlClsCd == \"C004\"){ fileName = \"운전자보험(보험기간3년초과 장기)\" } if(prdtSmlClsCd == \"D003\"){ fileName = \"운전자보험(보험기간3년이내 단기)\" } if(prdtSmlClsCd == \"C005\"){ fileName = \"어린이보험\" } if(prdtSmlClsCd == \"C006\"){ fileName = \"종신보험\" } if(prdtSmlClsCd == \"C007\"){ fileName = \"정기보험\" } if(prdtSmlClsCd == \"C008\"){ fileName = \"화재재물보험(보험기간3년초과 장기)\" } if(prdtSmlClsCd == \"D002\"){ fileName = \"화재재물보험(보험기간3년이내 단기)\" } if(prdtSmlClsCd == \"D001\"){ fileName = \"골프보험\" } if(prdtSmlClsCd == \"C013\"){ fileName = \"치아보험\" } if(prdtSmlClsCd == \"C012\"){ fileName = \"간병/치매 보험\" } if(prdtSmlClsCd == \"C015\"){ fileName = \"반려동물보험(강아지)\" } if(prdtSmlClsCd == \"C016\"){ fileName = \"반려동물보험(고양이)\" } if(prdtSmlClsCd == \"C017\"){ fileName = \"맹견보험\" } /* // filename, queryId, conditionForm, head, body, condition, readable, mergeKey, mergeCol spreadsheet( \"보장성보험\", \"\", \"\", \""
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "번호",
+    "회사명/상품명",
+    "보장명",
+    "보장금액",
+    "보험료",
+    "(원)",
+    "가입연령",
+    "(세)"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "1",
+    "OO보험",
+    "무배당 우리WON인터넷네개딱!패키지건강보험(갱신형)",
+    "유학생",
+    "-->",
+    "재해사망보험금",
+    "1000만원",
+    "180"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "1",
+    "OO보험",
+    "무배당 우리WON인터넷미니상해안심보험_2종(10년만기형)",
+    "유학생",
+    "-->",
+    "180",
+    "19~70",
+    "104.6"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "2",
+    "OO보험",
+    "(무)교보라플 맞춤건강종합보험(갱신형)",
+    "유학생",
+    "-->",
+    "재해사망보험금",
+    "1000만원",
+    "2,130"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "3",
+    "OO보험",
+    "한화 다이렉트 시그니처 여성 건강보험4.0 무배당2604",
+    "유학생",
+    "-->",
+    "보통약관(상해사망)",
+    "8천만원",
+    "2,480"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "4",
+    "OO보험",
+    "(무)교보라플 간편 맞춤건강종합보험(갱신형)",
+    "유학생",
+    "-->",
+    "재해사망보험금",
+    "10000만원",
+    "3,660"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "5",
+    "OO보험",
+    "신한 SOL 처음건강보험(무배당)(자동갱신형)",
+    "유학생",
+    "-->",
+    "뇌혈관질환 진단비(최초1회한)",
+    "200만원",
+    "암 진단비(유사암제외)(최초1회한)"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "6",
+    "OO보험",
+    "무배당 초중학생보험2604",
+    "유학생",
+    "-->",
+    "응급실 내원진료비(응급)",
+    "10만원",
+    "학교폭력피해보장"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "7",
+    "OO보험",
+    "무배당 하나더퍼스트 상해보험(다이렉트)",
+    "유학생",
+    "-->",
+    "일반상해사망후유장해(3~100%)",
+    "1000만원",
+    "상해응급실내원비(응급)(갱신형)"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "8",
+    "OO보험",
+    "(무)현대해상다이렉트퍼펙트종합보험(Hi2611)_암표준플랜",
+    "유학생",
+    "-->",
+    "암진단Ⅱ(유사암제외)",
+    "3000",
+    "유사암진단Ⅱ"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "9",
+    "OO보험",
+    "(무)현대해상다이렉트H주택화재상해보험(Hi2601)_스탠다드플랜",
+    "유학생",
+    "-->",
+    "화재손해(주택)(건물)",
+    "10,000만원",
+    "화재손해(주택)(가재)"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "10",
+    "OO보험",
+    "한화 다이렉트 355 간편건강보험(연만기 갱신형) 무배당",
+    "유학생",
+    "-->",
+    "보통약관(상해80%이상후유장해(간편,갱신형))",
+    "100만원",
+    "암(4대유사암제외)진단비(간편,갱신형)"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "11",
+    "OO보험",
+    "KB 다이렉트 주택화재종합보험(무배당)(26.10)",
+    "유학생",
+    "-->",
+    "화재상해후유장해(3~100%)",
+    "3천만원",
+    "화재상해사망"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "12",
+    "OO보험",
+    "KB 다이렉트 건강맞춤보장보험(무배당)(26.07)_연만기갱신형",
+    "유학생",
+    "-->",
+    "암진단비(유사암제외)(갱신형)",
+    "2000만원",
+    "유사암진단비(갱신형)"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "13",
+    "OO보험",
+    "KB 다이렉트 핏(Fit)테크 건강보험(무배당)(26.07)_연만기 해약환급금 미지급형",
+    "유학생",
+    "-->",
+    "암진단비(유사암 제외)(감액없음)(맞춤고지)(갱신형)",
+    "1,000",
+    "유사암진단비(감액없음)(맞춤고지)(갱신형)"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "14",
+    "OO보험",
+    "KB 해피365 건강보험(연만기갱신형)(무배당)(26.09)",
+    "유학생",
+    "-->",
+    "[기본계약]일반상해사망(갱신형)",
+    "1억5천만원",
+    "[기본계약]일반상해후유장해(20~100%)(갱신형)"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "15",
+    "OO보험",
+    "(무)다이렉트 유병자간편건강보험2607(CM)",
+    "유학생",
+    "-->",
+    "(3.5.5간편고지)상해사망(갱신형)",
+    "100만원",
+    "(3.5.5간편고지)암진단비Ⅱ(유사암제외)(갱신형)"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "16",
+    "OO보험",
+    "무배당 다이렉트 소방관보험(2604)",
+    "유학생",
+    "-->",
+    "상해후유장해(3~100%)",
+    "1000만원",
+    "상해사망"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "17",
+    "OO보험",
+    "(무)다이렉트1040종합건강보험2607(CM)",
+    "유학생",
+    "-->",
+    "(건강고지)상해후유장해(3-100%)",
+    "1000만원",
+    "(건강고지)암진단비Ⅱ(유사암제외)"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "18",
+    "OO보험",
+    "(무)NH다이렉트종합보험2601(갱신형)",
+    "유학생",
+    "-->",
+    "보장내용 더보기",
+    "35,068",
+    "19~70"
+   ]
+  },
+  {
+   "category": "보장성·상해",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C003",
+   "cells": [
+    "19",
+    "OO보험",
+    "(무)다이렉트 걸을수록THE좋은 건강보험2607(CM)",
+    "유학생",
+    "-->",
+    "상해사망·후유장해(20-100%)",
+    "10000000",
+    "암진단비Ⅱ(유사암제외)(1년감액지급)"
+   ]
+  },
+  {
+   "category": "보장성·운전자",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C004",
+   "cells": [
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/scope.+?>/ig, \">\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(\"",
+    "특성",
+    "\", \"\"); var prdtSmlClsCd = \"C004\"; var fileName = \"질병보험\"; if(prdtSmlClsCd == \"C002\"){ fileName = \"암보험\" } if(prdtSmlClsCd == \"C003\"){ fileName = \"상해보험\" } if(prdtSmlClsCd == \"C004\"){ fileName = \"운전자보험(보험기간3년초과 장기)\" } if(prdtSmlClsCd == \"D003\"){ fileName = \"운전자보험(보험기간3년이내 단기)\" } if(prdtSmlClsCd == \"C005\"){ fileName = \"어린이보험\" } if(prdtSmlClsCd == \"C006\"){ fileName = \"종신보험\" } if(prdtSmlClsCd == \"C007\"){ fileName = \"정기보험\" } if(prdtSmlClsCd == \"C008\"){ fileName = \"화재재물보험(보험기간3년초과 장기)\" } if(prdtSmlClsCd == \"D002\"){ fileName = \"화재재물보험(보험기간3년이내 단기)\" } if(prdtSmlClsCd == \"D001\"){ fileName = \"골프보험\" } if(prdtSmlClsCd == \"C013\"){ fileName = \"치아보험\" } if(prdtSmlClsCd == \"C012\"){ fileName = \"간병/치매 보험\" } if(prdtSmlClsCd == \"C015\"){ fileName = \"반려동물보험(강아지)\" } if(prdtSmlClsCd == \"C016\"){ fileName = \"반려동물보험(고양이)\" } if(prdtSmlClsCd == \"C017\"){ fileName = \"맹견보험\" } /* // filename, queryId, conditionForm, head, body, condition, readable, mergeKey, mergeCol spreadsheet( \"보장성보험\", \"\", \"\", \""
+   ]
+  },
+  {
+   "category": "보장성·운전자",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C004",
+   "cells": [
+    "번호",
+    "회사명/상품명",
+    "보장명",
+    "보장금액",
+    "보험료",
+    "(원)",
+    "가입연령",
+    "(세)"
+   ]
+  },
+  {
+   "category": "보장성·운전자",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C004",
+   "cells": [
+    "1",
+    "OO보험",
+    "캐롯 운전자보험 무배당2604",
+    "유학생",
+    "-->",
+    "자동차사고대인벌금Ⅱ(스쿨존사고외2천만원한도,실손,운전자용,비탑승중포함)",
+    "3,000만원",
+    "자동차사고대물벌금(실손,운전자용)"
+   ]
+  },
+  {
+   "category": "보장성·운전자",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C004",
+   "cells": [
+    "2",
+    "OO보험",
+    "신한 SOL 처음운전자보험(무배당)",
+    "유학생",
+    "-->",
+    "교통사고처리지원금Ⅱ(중상해보장확대)(비탑승중포함)",
+    "2억원",
+    "자동차사고변호사선임비용Ⅲ(경찰조사포함)(비탑승중포함)"
+   ]
+  },
+  {
+   "category": "보장성·운전자",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C004",
+   "cells": [
+    "3",
+    "OO보험",
+    "(무) NH다이렉트운전자보험2601",
+    "유학생",
+    "-->",
+    "(기본계약)교통상해사망",
+    "1000만원",
+    "(기본계약)교통사고후유장해(50%이상)(운전자)"
+   ]
+  },
+  {
+   "category": "보장성·운전자",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C004",
+   "cells": [
+    "4",
+    "OO보험",
+    "무배당 삼성화재 다이렉트 운전자보험(2601.24)",
+    "유학생",
+    "-->",
+    "교통상해 후유장해(80%이상)",
+    "1000만원",
+    "운전자 벌금(대물)"
+   ]
+  },
+  {
+   "category": "보장성·운전자",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C004",
+   "cells": [
+    "4",
+    "OO보험",
+    "무배당 삼성화재 다이렉트 오토바이 운전자보험(2601.3)",
+    "유학생",
+    "-->",
+    "이륜자동차 운전중 교통상해 후유장해(80%이상)",
+    "1000만원",
+    "이륜자동차 운전중 교통사고처리지원금Ⅱ(동승자 제외)(사망)"
+   ]
+  },
+  {
+   "category": "보장성·운전자",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C004",
+   "cells": [
+    "5",
+    "OO보험",
+    "(무)참좋은운전자보험2607(CM)",
+    "유학생",
+    "-->",
+    "교통상해후유장해(3~100%)",
+    "100만원",
+    "자동차부상치료비Ⅱ"
+   ]
+  },
+  {
+   "category": "보장성·운전자",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C004",
+   "cells": [
+    "6",
+    "OO보험",
+    "(무)현대해상다이렉트운전자보험(Hi2605)_표준플랜",
+    "유학생",
+    "-->",
+    "기본계약(자동차사고부상(운전자,1-7급))",
+    "500만원",
+    "교통상해사망(운전자)"
+   ]
+  },
+  {
+   "category": "보장성·운전자",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C004",
+   "cells": [
+    "7",
+    "OO보험",
+    "KB 다이렉트 플러스 운전자보험(무배당)(26.11)",
+    "유학생",
+    "-->",
+    "[기본계약]교통상해후유장해(3~100%)(운전자)",
+    "1000만원",
+    "교통사고처리보장A(중상해보장확대)(비탑승중포함)(운전자)"
+   ]
+  },
+  {
+   "category": "보장성·운전자",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C004",
+   "cells": [
+    "8",
+    "OO보험",
+    "(무)흥Good 다이렉트 운전자보험(26.12)",
+    "유학생",
+    "-->",
+    "기본계약(교통상해사망)",
+    "1,000만원",
+    "교통상해후유장해(3~100%)(운전자)"
+   ]
+  },
+  {
+   "category": "보장성·운전자",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C004",
+   "cells": [
+    "9",
+    "OO보험",
+    "(무)현대해상다이렉트오토바이운전자보험(Hi2601) - 실속플랜",
+    "유학생",
+    "-->",
+    "기본계약(이륜자동차운전중상해사망)",
+    "1천만원",
+    "자동차사고벌금(대물)"
+   ]
+  },
+  {
+   "category": "보장성·운전자",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C004",
+   "cells": [
+    "10",
+    "OO보험",
+    "KB 다이렉트 플러스 오토바이 운전자보험(무배당)(26.07)",
+    "유학생",
+    "-->",
+    "이륜자동차 운전중 교통상해후유장해(3~100%)",
+    "1,000만원",
+    "이륜자동차 운전중 교통사고처리보장Ⅳ"
+   ]
+  },
+  {
+   "category": "보장성·운전자",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C004",
+   "cells": [
+    "11",
+    "OO보험",
+    "(무)다이렉트 참좋은라이더+보험2607(CM)",
+    "유학생",
+    "-->",
+    "이륜자동차 운전중 교통상해80%이상후유장해",
+    "1,000만원",
+    "이륜자동차 운전중 교통상해사망"
+   ]
+  },
+  {
+   "category": "보장성·운전자",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C004",
+   "cells": [
+    "12",
+    "OO보험",
+    "무배당 하나더베스트 운전자보험(다이렉트)(2604)",
+    "유학생",
+    "-->",
+    "자동차사고벌금(대인,3천만원한도)(비탑승중포함)",
+    "3000만원",
+    "자동차사고벌금(대물)"
+   ]
+  },
+  {
+   "category": "보장성·운전자",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C004",
+   "cells": [
+    "13",
+    "OO보험",
+    "무배당 다이렉트 운전자보험(2604)(갱신형)(끝판왕플랜_타인_고위험고연령)",
+    "유학생",
+    "-->",
+    "교통상해후유장해(3~100%)",
+    "3000만원",
+    "교통사고처리지원금(중상해보장확대비탑승중Ⅱ포함)"
+   ]
+  },
+  {
+   "category": "보장성·어린이",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C005",
+   "cells": [
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/scope.+?>/ig, \">\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(\"",
+    "특성",
+    "\", \"\"); var prdtSmlClsCd = \"C005\"; var fileName = \"질병보험\"; if(prdtSmlClsCd == \"C002\"){ fileName = \"암보험\" } if(prdtSmlClsCd == \"C003\"){ fileName = \"상해보험\" } if(prdtSmlClsCd == \"C004\"){ fileName = \"운전자보험(보험기간3년초과 장기)\" } if(prdtSmlClsCd == \"D003\"){ fileName = \"운전자보험(보험기간3년이내 단기)\" } if(prdtSmlClsCd == \"C005\"){ fileName = \"어린이보험\" } if(prdtSmlClsCd == \"C006\"){ fileName = \"종신보험\" } if(prdtSmlClsCd == \"C007\"){ fileName = \"정기보험\" } if(prdtSmlClsCd == \"C008\"){ fileName = \"화재재물보험(보험기간3년초과 장기)\" } if(prdtSmlClsCd == \"D002\"){ fileName = \"화재재물보험(보험기간3년이내 단기)\" } if(prdtSmlClsCd == \"D001\"){ fileName = \"골프보험\" } if(prdtSmlClsCd == \"C013\"){ fileName = \"치아보험\" } if(prdtSmlClsCd == \"C012\"){ fileName = \"간병/치매 보험\" } if(prdtSmlClsCd == \"C015\"){ fileName = \"반려동물보험(강아지)\" } if(prdtSmlClsCd == \"C016\"){ fileName = \"반려동물보험(고양이)\" } if(prdtSmlClsCd == \"C017\"){ fileName = \"맹견보험\" } /* // filename, queryId, conditionForm, head, body, condition, readable, mergeKey, mergeCol spreadsheet( \"보장성보험\", \"\", \"\", \""
+   ]
+  },
+  {
+   "category": "보장성·어린이",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C005",
+   "cells": [
+    "번호",
+    "회사명/상품명",
+    "보장명",
+    "보장금액",
+    "보험료",
+    "(원)",
+    "가입연령",
+    "(세)"
+   ]
+  },
+  {
+   "category": "보장성·어린이",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C005",
+   "cells": [
+    "1",
+    "OO보험",
+    "(무)교보라플 어린이보험(순수보장형))",
+    "유학생",
+    "-->",
+    "교통재해 장해급여금",
+    "2천만원 x 해당 장해지급률",
+    "일반재해 장해급여금"
+   ]
+  },
+  {
+   "category": "보장성·어린이",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C005",
+   "cells": [
+    "2",
+    "OO보험",
+    "(무)교보라플 어린이종합보험(순수보장형)",
+    "유학생",
+    "-->",
+    "교통재해 장해급여금",
+    "2천만원× 해당 장해지급률",
+    "일반재해 장해급여금"
+   ]
+  },
+  {
+   "category": "보장성·어린이",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C005",
+   "cells": [
+    "3",
+    "OO보험",
+    "무배당 다이렉트 베이비보험(2604)",
+    "유학생",
+    "-->",
+    "성장판손상골절진단비",
+    "20만원",
+    "응급실내원비(응급)"
+   ]
+  },
+  {
+   "category": "보장성·어린이",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C005",
+   "cells": [
+    "4",
+    "OO보험",
+    "무배당 다이렉트 청소년보험(2604)(2종)(세만기)",
+    "유학생",
+    "-->",
+    "청소년폭력상해후유장해(3~100%)(일상생활중)",
+    "5000만원",
+    "자전거탑승중상해후유장해(3~100%)"
+   ]
+  },
+  {
+   "category": "보장성·어린이",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C005",
+   "cells": [
+    "5",
+    "OO보험",
+    "(무)다이렉트 자녀보험2607(CM)",
+    "유학생",
+    "-->",
+    "상해후유장해(3-100%)",
+    "1억원",
+    "암진단비Ⅱ(유사암제외)"
+   ]
+  },
+  {
+   "category": "보장성·어린이",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C005",
+   "cells": [
+    "6",
+    "OO보험",
+    "무배당 라이나다이렉트키즈보험(갱신형)",
+    "유학생",
+    "-->",
+    "암치료보험금",
+    "5000만원",
+    "고액암치료보험금"
+   ]
+  },
+  {
+   "category": "보장성·어린이",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C005",
+   "cells": [
+    "7",
+    "OO보험",
+    "KB 다이렉트 자녀보험(무배당)(26.07)",
+    "유학생",
+    "-->",
+    "[기본계약]일반상해후유장해(3~100%)",
+    "1000만원",
+    "ADHD(활동성 및 주의력 장애)진단비(예약)"
+   ]
+  },
+  {
+   "category": "보장성·어린이",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C005",
+   "cells": [
+    "8",
+    "OO보험",
+    "무배당 삼성화재 다이렉트 어린이보험(2601.19)(자동갱신형)",
+    "유학생",
+    "-->",
+    "상해 후유장해(3~100%)",
+    "1000",
+    "상해 입원 수술비(당일입원 제외)"
+   ]
+  },
+  {
+   "category": "보장성·어린이",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C005",
+   "cells": [
+    "9",
+    "OO보험",
+    "무배당 삼성화재 다이렉트 임산부·아기보험(2601.5)(해약환급금 미지급형Ⅱ)",
+    "유학생",
+    "-->",
+    "[통합간편](1년간2배)엄마 골절 진단비(치아 파절(깨짐, 부러짐) 제외)",
+    "10",
+    "[통합간편](1년간2배)엄마 응급실내원 진료비(응급)"
+   ]
+  },
+  {
+   "category": "보장성·어린이",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C005",
+   "cells": [
+    "10",
+    "OO보험",
+    "무배당 삼성화재 다이렉트 임산부·아기보험(2404.3)(해약환급금 미지급형)",
+    "유학생",
+    "-->",
+    "저체중아 출생보장(2.5kg이하)",
+    "50",
+    "저체중아 입원일당(2.5kg이하)(3일이상)"
+   ]
+  },
+  {
+   "category": "보장성·어린이",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C005",
+   "cells": [
+    "11",
+    "OO보험",
+    "(무)현대해상다이렉트굿앤굿어린이종합보험Q(Hi2611)_실속플랜",
+    "유학생",
+    "-->",
+    "지급\">",
+    "기본계약(상해후유장해)",
+    "1억원"
+   ]
+  },
+  {
+   "category": "보장성·치아",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C008",
+   "cells": [
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/scope.+?>/ig, \">\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(\"",
+    "특성",
+    "\", \"\"); var prdtSmlClsCd = \"C008\"; var fileName = \"질병보험\"; if(prdtSmlClsCd == \"C002\"){ fileName = \"암보험\" } if(prdtSmlClsCd == \"C003\"){ fileName = \"상해보험\" } if(prdtSmlClsCd == \"C004\"){ fileName = \"운전자보험(보험기간3년초과 장기)\" } if(prdtSmlClsCd == \"D003\"){ fileName = \"운전자보험(보험기간3년이내 단기)\" } if(prdtSmlClsCd == \"C005\"){ fileName = \"어린이보험\" } if(prdtSmlClsCd == \"C006\"){ fileName = \"종신보험\" } if(prdtSmlClsCd == \"C007\"){ fileName = \"정기보험\" } if(prdtSmlClsCd == \"C008\"){ fileName = \"화재재물보험(보험기간3년초과 장기)\" } if(prdtSmlClsCd == \"D002\"){ fileName = \"화재재물보험(보험기간3년이내 단기)\" } if(prdtSmlClsCd == \"D001\"){ fileName = \"골프보험\" } if(prdtSmlClsCd == \"C013\"){ fileName = \"치아보험\" } if(prdtSmlClsCd == \"C012\"){ fileName = \"간병/치매 보험\" } if(prdtSmlClsCd == \"C015\"){ fileName = \"반려동물보험(강아지)\" } if(prdtSmlClsCd == \"C016\"){ fileName = \"반려동물보험(고양이)\" } if(prdtSmlClsCd == \"C017\"){ fileName = \"맹견보험\" } /* // filename, queryId, conditionForm, head, body, condition, readable, mergeKey, mergeCol spreadsheet( \"보장성보험\", \"\", \"\", \""
+   ]
+  },
+  {
+   "category": "보장성·치아",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C008",
+   "cells": [
+    "번호",
+    "회사명/상품명",
+    "보장명",
+    "보장금액",
+    "보험료",
+    "(원)",
+    "가입연령",
+    "(세)"
+   ]
+  },
+  {
+   "category": "보장성·치아",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C008",
+   "cells": [
+    "1",
+    "OO보험",
+    "한화 다이렉트 119주택화재보험 무배당2607",
+    "유학생",
+    "-->",
+    "가족화재벌금(실손)",
+    "2천만원",
+    "화재손해(실손전부보상)"
+   ]
+  },
+  {
+   "category": "보장성·치아",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C008",
+   "cells": [
+    "2",
+    "OO보험",
+    "(무)다이렉트 가정보장보험2607(CM)",
+    "유학생",
+    "-->",
+    "화재상해사망·후유장해(3~100%)",
+    "1,000만",
+    "화재손해(폐기물 운반 및 매립소각 등 비용 포함)(실손)(건물)"
+   ]
+  },
+  {
+   "category": "보장성·치아",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C008",
+   "cells": [
+    "3",
+    "OO보험",
+    "(무)다이렉트 가정보장보험2504(CM)",
+    "유학생",
+    "-->",
+    "화재상해사망·후유장해(3~100%)",
+    "1,000만",
+    "화재손해(실손)(건물)"
+   ]
+  },
+  {
+   "category": "보장성·치아",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C008",
+   "cells": [
+    "4",
+    "OO보험",
+    "신한 SOL 주택화재보험(무배당)",
+    "유학생",
+    "-->",
+    "화재 손해",
+    "1억원",
+    "붕괴 침강 및 사태손해"
+   ]
+  },
+  {
+   "category": "보장성·치아",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C008",
+   "cells": [
+    "5",
+    "OO보험",
+    "무배당 삼성화재 다이렉트 주택화재종합보험(2601.15)",
+    "유학생",
+    "-->",
+    "화재 및 붕괴·침강·사태 손해(주택)",
+    "30000",
+    "화재 및 붕괴·침강·사태 손해(가재도구)"
+   ]
+  },
+  {
+   "category": "보장성·치아",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C008",
+   "cells": [
+    "6",
+    "OO보험",
+    "무배당 삼성화재 다이렉트 사업장 화재보험(2601.10)",
+    "유학생",
+    "-->",
+    "화재손해(건물)",
+    "10000",
+    "화재손해(집기비품)"
+   ]
+  },
+  {
+   "category": "보장성·치아",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C008",
+   "cells": [
+    "7",
+    "OO보험",
+    "(무)현대해상다이렉트H사업장화재보험(Hi2601)",
+    "유학생",
+    "-->",
+    "화재손해(건물)",
+    "1억원",
+    "화재손해(내부시설)"
+   ]
+  },
+  {
+   "category": "보장성·치아",
+   "url": "https://www.e-insmarket.or.kr/guaranteeIns/guaranteeInsList.knia?menuId=C008",
+   "cells": [
+    "8",
+    "OO보험",
+    "KB 다이렉트 사업장종합보험(무배당)(26.01)",
+    "유학생",
+    "-->",
+    "[건물]화재손해(실손)(기본계약)",
+    "1억원",
+    "[집기]화재손해(실손)(기본계약)"
+   ]
+  },
+  {
+   "category": "실손의료(5세대)",
+   "url": "https://www.e-insmarket.or.kr/mins/minsInsList.knia?prdtSmlClsCd=G004",
+   "cells": [
+    "회사",
+    "전체",
+    "전체 손해보험사",
+    "메리츠화재",
+    "한화손보",
+    "롯데손보",
+    "흥국화재",
+    "삼성화재"
+   ]
+  },
+  {
+   "category": "실손의료(5세대)",
+   "url": "https://www.e-insmarket.or.kr/mins/minsInsList.knia?prdtSmlClsCd=G004",
+   "cells": [
+    "생년월일",
+    "(보험나이",
+    "세",
+    ")-->",
+    "(보험나이 만",
+    "세)"
+   ]
+  },
+  {
+   "category": "실손의료(유병력자)",
+   "url": "https://www.e-insmarket.or.kr/mins/minsInsList.knia?prdtSmlClsCd=G002",
+   "cells": [
+    "회사",
+    "전체",
+    "전체 손해보험사",
+    "메리츠화재",
+    "한화손보",
+    "롯데손보",
+    "흥국화재",
+    "삼성화재"
+   ]
+  },
+  {
+   "category": "실손의료(유병력자)",
+   "url": "https://www.e-insmarket.or.kr/mins/minsInsList.knia?prdtSmlClsCd=G002",
+   "cells": [
+    "생년월일",
+    "(보험나이",
+    "세",
+    ")-->",
+    "(보험나이 만",
+    "세)"
+   ]
+  },
+  {
+   "category": "암보험",
+   "url": "https://www.e-insmarket.or.kr/cancerIns/cancerInsList.knia",
+   "cells": [
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/scope.+?>/ig, \">\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); thead = thead.replace(/",
+    "/ig, \"\"); var prdtSmlClsCd = \"D001\"; var fileName = \"암보험(표준)\"; if(prdtSmlClsCd == \"D002\"){ fileName = \"암보험(기타)\" } var eXcelConditionStr = \"보험료구분: \" + $(\"select[name=ordering] option:selected\").text() + \"",
+    "회사구분: \" + $(\"select[name=rgtMgntCd] option:selected\").text() + \"",
+    "성별: \" + $(\"[type=checkbox][name=sex]:checked\").next().text() + \""
+   ]
+  },
+  {
+   "category": "암보험",
+   "url": "https://www.e-insmarket.or.kr/cancerIns/cancerInsList.knia",
+   "cells": [
+    "성별",
+    "남",
+    "여",
+    "생년월일",
+    "(보험나이 만",
+    "세)"
+   ]
+  },
+  {
+   "category": "암보험",
+   "url": "https://www.e-insmarket.or.kr/cancerIns/cancerInsList.knia",
+   "cells": [
+    "번호",
+    "회사명/상품명",
+    "보장명",
+    "보장금액",
+    "보험료",
+    "(원)",
+    "보장범위",
+    "지수"
+   ]
+  },
+  {
+   "category": "여행자(해외)",
+   "url": "https://www.e-insmarket.or.kr/tripIns/tripInsList.knia?prdtSmlClsCd=H001",
+   "cells": [
+    "'+ '",
+    "번호",
+    "'+ '",
+    "회사명",
+    "'+ '",
+    "보험료(원)",
+    "'+ '",
+    "가입연령(세)"
+   ]
+  },
+  {
+   "category": "여행자(해외)",
+   "url": "https://www.e-insmarket.or.kr/tripIns/tripInsList.knia?prdtSmlClsCd=H001",
+   "cells": [
+    "성별",
+    "남자",
+    "여자",
+    "생년월일",
+    "(보험나이 만",
+    "세)"
+   ]
+  },
+  {
+   "category": "여행자(국내)",
+   "url": "https://www.e-insmarket.or.kr/tripIns/tripInsList.knia?prdtSmlClsCd=H002",
+   "cells": [
+    "'+ '",
+    "번호",
+    "'+ '",
+    "회사명",
+    "'+ '",
+    "상품명",
+    "'+ '",
+    "보장내용"
+   ]
+  },
+  {
+   "category": "여행자(국내)",
+   "url": "https://www.e-insmarket.or.kr/tripIns/tripInsList.knia?prdtSmlClsCd=H002",
+   "cells": [
+    "성별",
+    "남자",
+    "여자",
+    "생년월일",
+    "(보험나이 만",
+    "세)"
+   ]
+  },
+  {
+   "category": "여행자(국내)",
+   "url": "https://www.e-insmarket.or.kr/tripIns/tripInsList.knia?prdtSmlClsCd=H002",
+   "cells": [
+    "번호",
+    "회사명/상품명",
+    "보장명",
+    "보장금액",
+    "보험료",
+    "(원)",
+    "가입연령",
+    "(세)"
+   ]
+  }
+ ]
+}
