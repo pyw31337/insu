@@ -124,10 +124,11 @@ def probe_playwright(ctx, slug: str, url: str, out: Path, scrolls: int) -> dict:
     def on_response(resp):
         try:
             req = resp.request
-            if req.resource_type not in ("xhr", "fetch", "document", "script"):
-                return
-            if req.resource_type != "xhr" and req.resource_type != "fetch":
-                return
+            rt = req.resource_type
+            if rt not in ("xhr", "fetch"):
+                # XPLATFORM·구형 프레임워크는 other 로 전문을 주고받는다
+                if not (rt == "other" and re.search(r"\.(do|scp|json|action|nhfire)", resp.url)):
+                    return
             ct = (resp.headers or {}).get("content-type", "")
             item = {"url": resp.url, "method": req.method, "status": resp.status,
                     "ctype": ct[:80], "post": (req.post_data or "")[:600], "body": None}
@@ -135,7 +136,7 @@ def probe_playwright(ctx, slug: str, url: str, out: Path, scrolls: int) -> dict:
                 body = resp.text()
             except Exception:  # noqa: BLE001
                 body = ""
-            if body and len(body) <= 1_500_000 and re.search(r"json|javascript|text", ct, re.I):
+            if body and len(body) <= 6_000_000 and re.search(r"json|javascript|text|xml|plain", ct, re.I):
                 fn = f"b{len(net):03d}.json" if "json" in ct.lower() else f"b{len(net):03d}.txt"
                 (bodies_dir / fn).write_text(body, encoding="utf-8", errors="replace")
                 item["body"] = fn
