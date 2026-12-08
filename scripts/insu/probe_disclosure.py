@@ -65,6 +65,51 @@ TARGETS: list[tuple[str, str, str]] = [
 
 DOC_HINT = re.compile(r"(pdf|hwp|hwpx|download|filedown|fileDown|file_down|attach|atch|\.zip|\.doc)", re.I)
 
+# 실제 파서를 만들기 전에 "이 요청이 진짜 데이터를 준다"를 한 번에 확인하는 직접 호출 목록
+# (slug, method, url, opts)  opts: params / data / json / headers
+HX_HEADER = {"gId": "1a433acba55e153529373333887600", "channelId": "HI-HOME",
+             "clientIp": "127.0.0.1", "menuId": "100932", "loginId": None}
+CHECKS: list[tuple[str, str, str, dict]] = [
+    ("hyundai_check_list", "POST", "https://www.hi.co.kr/ajax.xhi", {
+        "json": {"header": {**HX_HEADER, "tranId": "HHCA0310M38S"}, "request": {}},
+        "headers": {"Referer": "https://www.hi.co.kr/serviceAction.do?menuId=100932"}}),
+    ("hyundai_check_resolve", "POST", "https://www.hi.co.kr/ajax.xhi", {
+        "json": {"header": {**HX_HEADER, "tranId": "HHCA0310M26S"},
+                 "request": {"apnflId": "c1b7b31f-26be-4b4e-b778-42b4423c01e0"}},
+        "headers": {"Referer": "https://www.hi.co.kr/serviceAction.do?menuId=100932"}}),
+    ("heungkuk_check_download", "GET", "https://www.heungkukfire.co.kr/common/download.do", {
+        "params": {"filePath": "/Upload/gongsi/goods/",
+                   "fileRealName": "무배당 흥Good 실손의료보험(계약재매입용(단독형)_26.11)(갱신형) 약관.pdf",
+                   "fileSaveName": "1796552054837899.pdf", "desYn": "Y"},
+        "headers": {"Referer": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do"}}),
+    ("heungkuk_check_page2", "POST", "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do", {
+        "data": {"page": "2", "mode": "go", "type": "1", "searchvalue": ""},
+        "headers": {"Referer": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do"}}),
+    ("meritz_check_post", "POST", "https://www.meritzfire.com/disclosure/product-announcement/product-list.do", {
+        "data": {"pageIndex": "1", "pageUnit": "10", "saleYn": "Y"},
+        "headers": {"Referer": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do",
+                    "X-Requested-With": "XMLHttpRequest"}}),
+    ("meritz_check_mobile", "GET", "https://m.meritzfire.com/disclosure/product-announcement/product-list.do", {
+        "headers": {"Referer": "https://m.meritzfire.com/"}}),
+    ("hana_check_mobile", "GET", "https://m.hanainsure.co.kr/w/disclosure/product/saleProduct", {
+        "headers": {"Referer": "https://m.hanainsure.co.kr/"}}),
+    ("hana_check_download", "GET", "https://www.hanainsure.co.kr/download/prd", {
+        "params": {"instype": "74800", "spctype": "0", "type": "agree"},
+        "headers": {"Referer": "https://www.hanainsure.co.kr/w/disclosure/product/saleProduct"}}),
+    ("nhfire_check_headers", "GET", "https://www.nhfire.co.kr/announce/productAnnounce/retrieveInsuranceProductsAnnounce.nhfire", {
+        "headers": {"Referer": "https://www.nhfire.co.kr/", "Accept": "text/html,application/xhtml+xml"}}),
+    ("nhfire_check_mobile", "GET", "https://m.nhfire.co.kr/announce/productAnnounce/retrieveInsuranceProductsAnnounce.nhfire", {
+        "headers": {"Referer": "https://m.nhfire.co.kr/"}}),
+    ("kpub_check_post", "POST", "https://kpub.knia.or.kr/productDisc/longTermGuarantee/longTermGuaranteeInf.do", {
+        "data": {"pageIndex": "1", "search_prodGroup": "", "search_columnArea": "simple"},
+        "headers": {"Referer": "https://kpub.knia.or.kr/productDisc/longTermGuarantee/longTermGuaranteeInf.do"}}),
+    ("kpub_check_nonlife", "GET", "https://kpub.knia.or.kr/productDisc/nonlife/nonlifeDisclosure.do", {
+        "headers": {"Referer": "https://kpub.knia.or.kr/"}}),
+    ("carinfo_check_law", "GET", "https://carinfo.knia.or.kr/lmxsrv/law/icnyLawList.do", {
+        "params": {"searchCode": "001", "pageIndex": "1"},
+        "headers": {"Referer": "https://carinfo.knia.or.kr/lmxsrv/law/icnyLawList.do"}}),
+]
+
 
 def now() -> str:
     return datetime.now(KST).isoformat(timespec="seconds")
@@ -192,11 +237,48 @@ def probe_playwright(ctx, slug: str, url: str, out: Path, scrolls: int) -> dict:
     return rec
 
 
+def run_checks(s: requests.Session, out_root: Path) -> list[dict]:
+    """직접 호출로 데이터 엔드포인트를 확인한다(수집 아님·확인용 1회씩)."""
+    out_dir = out_root / "checks"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rows: list[dict] = []
+    for slug, method, url, opts in CHECKS:
+        rec = {"slug": slug, "method": method, "url": url, "status": None, "ctype": "", "bytes": 0}
+        try:
+            kw = {k: v for k, v in opts.items() if k in ("params", "data", "json", "headers")}
+            r = s.request(method, url, timeout=45, allow_redirects=True, **kw)
+            body = r.content
+            rec["status"] = r.status_code
+            rec["ctype"] = (r.headers.get("content-type") or "")[:60]
+            rec["bytes"] = len(body)
+            rec["pdf"] = body[:5] == b"%PDF-"
+            if rec["pdf"] or len(body) <= 400_000:
+                (out_dir / f"{slug}.bin").write_bytes(body)
+            text = body.decode("utf-8", "replace")
+            rec["head"] = re.sub(r"\s+", " ", text)[:220]
+            rec["rows"] = text.count("<tr")
+            rec["pdf_links"] = len(re.findall(r"pdf", text, re.I))
+            for key in ("totalRowCount", "pageIndex", "page"):
+                m = re.search(rf'"{key}"\s*:\s*"?(\d+)', text)
+                if m:
+                    rec[key] = int(m.group(1))
+        except Exception as e:  # noqa: BLE001
+            rec["error"] = str(e)[:160]
+        rows.append(rec)
+        print(f"  check {slug}: {rec.get('status')} {rec.get('ctype')} {rec.get('bytes')}B "
+              f"rows={rec.get('rows')} pdf={rec.get('pdf')}"
+              f" {'ERR:' + rec['error'] if rec.get('error') else ''}")
+        time.sleep(0.6)
+    (out_root / "checks.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    return rows
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--outdir", default="data/insu/kr_raw/probe")
     ap.add_argument("--only", default="")
     ap.add_argument("--scrolls", type=int, default=3)
+    ap.add_argument("--checks", action="store_true", help="직접 호출 확인만 수행(CHECKS 목록)")
     ap.add_argument("--no-static", action="store_true")
     ap.add_argument("--no-browser", action="store_true")
     args = ap.parse_args()
@@ -209,6 +291,10 @@ def main() -> int:
     s.headers.update({"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"})
 
     manifest = {"schema": "letsinsu.kr_disclosure_probe.v1", "probed_at": now(), "pages": []}
+    if args.checks:
+        run_checks(s, root)
+        if not targets:
+            return 0
     pw = None
     ctx = None
     try:
