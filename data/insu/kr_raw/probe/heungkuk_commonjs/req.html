@@ -1,0 +1,1154 @@
+var    _intValue   = '0123456789.';
+
+$(document).keydown(function (e) {
+	//뒤로가기 방지	
+	if(e.target.nodeName !="INPUT" && e.target.nodeName !="TEXTAREA"){
+		if(e.keyCode ===8){
+			return false;
+		}
+	}
+	// F5 키막음
+	if(e.keyCode ===116){
+		//return false;
+	}
+});
+
+//뒤로가기 방지
+//window.history.forward(0);
+
+var showSnackbarTimer;
+function showSnackbar(msg) {
+	
+	var $snackbar = $('#sa-snackbar');
+	
+	if ($snackbar.length == 0) {
+		
+		
+		$snackbar = $('<div id="sa-snackbar"></div>').appendTo('body');
+	}
+	
+	console.log($snackbar);
+	console.log(msg);
+	
+	$snackbar.text(msg);
+	
+	$snackbar.addClass('show');
+	
+	showSnackbarTimer = setTimeout(function() {
+		$snackbar.removeClass('show');
+		
+		showSnackbarTimer = null;
+		
+	}, 3000);
+}
+
+function hideSnackbar() {
+	
+	if (showSnackbarTimer) {
+		try {
+			clearTimeout(showSnackbarTimer);
+		} catch(e) {
+			console.log(e);
+		}
+		
+		showSnackbarTimer = null;
+	}
+	
+	
+	$('#sa-snackbar').removeClass('show');
+}
+
+
+// ajax 호출 
+function ajaxRun(Url , data , successCallback){
+
+	// 같이 데이타로 호출할 시 케싱문제로 콜되지 않아 랜덤한수 추가함..
+	var randate = new Date(); 
+	data.RANDOMDUMMYDUMMY = randate.getFullYear() + "" + (randate.getMonth()+1) 
+	                      + "" + randate.getDate() + "" + Math.random();
+	
+	var delayTimer = setTimeout(function() {
+		
+		delayTimer = null;
+		
+		showSnackbar('로딩이 지연 중입니다');
+		
+	}, 2000);
+
+	//POST 적용 및 contentType을 변경 하여 한글깨짐 개선
+	$.ajax({
+		type: 'POST',
+		url: Url,
+		dataType:'json',
+		data: {'_json':JSON.stringify(data)},
+		//contentType : 'application/json',	// 'text/event-stream', //'application/x-www-form-urlencoded',
+//		data: data,
+		contentType : 'application/x-www-form-urlencoded',	// 'text/event-stream', //'application/x-www-form-urlencoded',
+		success:function(rtn){
+			
+			if (delayTimer) {
+				try {
+					
+					clearTimeout(delayTimer);
+					
+				} catch(e) {
+					console.log(e);
+				}
+			}
+			
+			hideSnackbar();
+			
+			
+			if(rtn.ERR_MESSAGE != '' && rtn.ERR_MESSAGE != undefined){
+				alert(rtn.ERR_MESSAGE);
+				//로딩바가 있는 경우에 로딩바를 숨긴다.20190530 추가
+				if($('.dimm_progress').show()){
+					$('.dimm_progress').hide();
+					$('.m_loading').hide();
+					$('body').removeAttr('style');
+				}
+				return;
+			}
+			successCallback(rtn);
+		},
+		error:function(error){
+			
+			if (delayTimer) {
+				try {
+					
+					clearTimeout(delayTimer);
+					
+				} catch(e) {
+					console.log(e);
+				}
+			}
+			
+			hideSnackbar();
+			
+			//alert("error : " + error);
+			console.log(error);
+			//로딩바가 있는 경우에 로딩바를 숨긴다.
+			if($('.dimm_progress').show()){
+				$('.dimm_progress').hide();
+				$('.m_loading').hide();
+				$('body').removeAttr('style');
+			}
+			
+			//alert(JSON.stringify(data));	// 2026.01.23 웹취약점 조치로 주석처리함.
+			//if(error.responseText);
+			alert('서버통신상태 불안정');
+		}
+	});
+//	$.ajax({
+//		url: Url,
+//		dataType:'json',
+//		data: {'_json':JSON.stringify(data)},
+//		contentType : 'application/json',	// 'text/event-stream', //'application/x-www-form-urlencoded',
+////		data: data,
+////		contentType : 'application/x-www-form-urlencoded',	// 'text/event-stream', //'application/x-www-form-urlencoded',
+//		success:successCallback,
+//		error:function(error){
+//			alert('서버통신상태 불안정');
+//		}
+//	});
+}
+
+//ajax 호출 
+function ajaxRunPin(Url , data , useLoading, successCallback){
+
+	// 같이 데이타로 호출할 시 케싱문제로 콜되지 않아 랜덤한수 추가함..
+	var randate = new Date(); 
+	data.RANDOMDUMMYDUMMY = randate.getFullYear() + "" + (randate.getMonth()+1) 
+	                      + "" + randate.getDate() + "" + Math.random();
+	
+	var delayTimer = setTimeout(function() {
+		
+		delayTimer = null;
+		
+		showSnackbar('로딩이 지연 중입니다');
+		
+	}, 2000);
+	
+	if(useLoading == 'Y') { loadingOn(); }
+	
+	//POST 적용 및 contentType을 변경 하여 한글깨짐 개선
+	$.ajax({
+		type: 'POST',
+		url: Url,
+		dataType:'json',
+		data: {'_json':JSON.stringify(data)},
+		//contentType : 'application/json',	// 'text/event-stream', //'application/x-www-form-urlencoded',
+//		data: data,
+		contentType : 'application/x-www-form-urlencoded',	// 'text/event-stream', //'application/x-www-form-urlencoded',
+		success:function(rtn){
+			
+			if (delayTimer) {
+				try {
+					
+					clearTimeout(delayTimer);
+					
+				} catch(e) {
+					console.log(e);
+				}
+			}
+			
+			hideSnackbar();
+			
+			if(useLoading == "Y") { loadingOff(); }
+			
+			if(rtn.ERR_MESSAGE != '' && rtn.ERR_MESSAGE != undefined){
+				alert(rtn.ERR_MESSAGE);
+				//로딩바가 있는 경우에 로딩바를 숨긴다.20190530 추가
+				if($('.dimm_progress').show()){
+					$('.dimm_progress').hide();
+					$('.m_loading').hide();
+					$('body').removeAttr('style');
+				}
+				return;
+			}
+			successCallback(rtn);
+		},
+		error:function(error){
+			
+			if (delayTimer) {
+				try {
+					
+					clearTimeout(delayTimer);
+					
+				} catch(e) {
+					console.log(e);
+				}
+			}
+			
+			hideSnackbar();
+			
+			if(useLoading == "Y") { loadingOff(); }
+			
+			//alert("error : " + error);
+			console.log(error);
+			//로딩바가 있는 경우에 로딩바를 숨긴다.
+			if($('.dimm_progress').show()){
+				$('.dimm_progress').hide();
+				$('.m_loading').hide();
+				$('body').removeAttr('style');
+			}
+			
+			//alert(JSON.stringify(data));
+			//if(error.responseText);
+			//alert('서버통신상태 불안정');
+		}
+	});
+//	$.ajax({
+//		url: Url,
+//		dataType:'json',
+//		data: {'_json':JSON.stringify(data)},
+//		contentType : 'application/json',	// 'text/event-stream', //'application/x-www-form-urlencoded',
+////		data: data,
+////		contentType : 'application/x-www-form-urlencoded',	// 'text/event-stream', //'application/x-www-form-urlencoded',
+//		success:successCallback,
+//		error:function(error){
+//			alert('서버통신상태 불안정');
+//		}
+//	});
+}
+
+
+//ajax 호출 : error 절 문제로 공통함수 추가
+function ajaxRunKakaoSign(url, data, successCallback){
+
+	// 같이 데이타로 호출할 시 케싱문제로 콜되지 않아 랜덤한수 추가함..
+	var randate = new Date(); 
+	data.RANDOMDUMMYDUMMY = randate.getFullYear() + "" + (randate.getMonth()+1) 
+	                      + "" + randate.getDate() + "" + Math.random();
+
+	$.ajax({
+		type: "POST",
+		url: url,
+		dataType:'json',
+		data: data,
+		contentType : 'application/x-www-form-urlencoded',
+		success:function(data){
+			//alert("s : " + JSON.stringify(data));
+			//중복 요청된 경우 callback을 수행하지 않도록 함
+			if(data.dupYn != 'Y') {
+				successCallback(data);
+			}
+		},
+		error:function(error){
+			//alert("e : " + JSON.stringify(data));
+			//alert("KAKAOSIGN 인증 검증 오류발생하였습니다.");
+			return;
+		}
+	});
+
+}
+
+//ajax 호출 - 암호화 
+function ajaxEncRun(Url , data , successCallback){
+	var enc = true;
+
+	// 같이 데이타로 호출할 시 케싱문제로 콜되지 않아 랜덤한수 추가함..
+	var randate = new Date(); 
+	data.RANDOMDUMMYDUMMY = randate.getFullYear() + "" + (randate.getMonth()+1) 
+	                      + "" + randate.getDate() + "" + Math.random();
+	
+	if(enc){
+		data = JSON.stringify(data);
+		data = BlockEnc("/ajax","_json="+data);	
+		$.ajax({
+			url: Url,
+			dataType:'json',
+			data:{q:data},
+			contentType : 'application/json',	// 'text/event-stream', //'application/x-www-form-urlencoded',  'application/json',
+			success:successCallback,
+			error:function(error){
+//				alert(error.ERR_MESSAGE);
+				alert('서버통신상태 불안정');
+			}
+		});
+	}else{
+		$.ajax({
+			url: Url,
+			dataType:'json',
+//			data: {'_json':JSON.stringify(data)},
+//			contentType : 'application/json',	// 'text/event-stream', //'application/x-www-form-urlencoded',
+			data: data,
+			contentType : 'application/x-www-form-urlencoded',	// 'text/event-stream', //'application/x-www-form-urlencoded',
+			success:successCallback,
+			error:function(error){
+//				alert(error.ERR_MESSAGE);
+				alert('서버통신상태 불안정');
+			}
+		});
+	}
+}
+
+
+//ajax 호출 
+function ajaxRunLongInsu(Url , data , successCallback){
+
+	// 같이 데이타로 호출할 시 케싱문제로 콜되지 않아 랜덤한수 추가함..
+	var randate = new Date(); 
+	data.RANDOMDUMMYDUMMY = randate.getFullYear() + "" + (randate.getMonth()+1) 
+	                      + "" + randate.getDate() + "" + Math.random();
+
+	//POST 적용 및 contentType을 변경 하여 한글깨짐 개선
+	$.ajax({
+		type: 'POST',
+		url: Url,
+		dataType:'json',
+		data: {'_json':JSON.stringify(data)},
+		contentType : 'application/x-www-form-urlencoded',	// 'text/event-stream', //'application/x-www-form-urlencoded',
+		success:function(rtn){
+			if(rtn.ERR_MESSAGE != '' && rtn.ERR_MESSAGE != undefined){
+				alert(rtn.ERR_MESSAGE);
+				return;
+			}
+			successCallback(rtn);
+		},
+		error:function(error){
+			//로딩바가 있는 경우에 로딩바를 숨긴다.
+			if($('.dimm_progress').show()){
+				$('.dimm_progress').hide();
+				$('.m_loading').hide();
+				$('body').removeAttr('style');
+			}
+			var re = error.responseText;
+			
+			if(re.indexOf("<title>로그인 | 흥국화재</title>") > -1 || re.indexOf("<title>로그인 센터 | 흥국화재</title>") > -1){
+				alert('현재 시스템 일시적 장애로 로그인이 해제되었습니다.\n로그인을 다시하여 진행해주시기 바랍니다.');
+				
+				var redirectUrl = "/LCW/login.do";
+				if(navigator.userAgent.indexOf("Mobile") >=0) {
+					redirectUrl = "/LCM/login.do";
+				}
+				window.location.href = redirectUrl;
+				
+			}else{
+				alert('현재 시스템이 정상적으로 작동되지 않고 있습니다.\n잠시 후 다시 시도해 주시기 바랍니다.');
+			}
+		}
+	});
+}
+
+/**
+ * data에 form.serialize()를 해서 보낼때 사용
+ */
+function ajaxRunData(Url , data , successCallback){
+
+	// 같이 데이타로 호출할 시 케싱문제로 콜되지 않아 랜덤한수 추가함..
+	var randate = new Date(); 
+	data.RANDOMDUMMYDUMMY = randate.getFullYear() + "" + (randate.getMonth()+1) 
+	                      + "" + randate.getDate() + "" + Math.random();
+
+	//POST 적용 및 contentType을 변경 하여 한글깨짐 개선
+	$.ajax({
+		type: 'POST',
+		url: Url,
+		dataType:'json',
+		//data: {'_json':JSON.stringify(data)},
+		//contentType : 'application/json',	// 'text/event-stream', //'application/x-www-form-urlencoded',
+		data: data,
+		contentType : 'application/x-www-form-urlencoded',	// 'text/event-stream', //'application/x-www-form-urlencoded',
+		success:function(rtn){
+			if(rtn.ERR_MESSAGE != '' && rtn.ERR_MESSAGE != undefined){
+				alert(rtn.ERR_MESSAGE);
+				//로딩바가 있는 경우에 로딩바를 숨긴다.
+				if($('.dimm_progress').show()){
+					$('.dimm_progress').hide();
+					$('.m_loading').hide();
+					$('body').removeAttr('style');
+				}
+				return;
+			}
+			successCallback(rtn);
+		},
+		error:function(error){
+			alert("error : " + error);
+			console.log(error);
+			//로딩바가 있는 경우에 로딩바를 숨긴다.
+			if($('.dimm_progress').show()){
+				$('.dimm_progress').hide();
+				$('.m_loading').hide();
+				$('body').removeAttr('style');
+			}
+			
+			alert(JSON.stringify(data));
+			//if(error.responseText);
+			alert('서버통신상태 불안정');
+		}
+	});
+}
+
+
+//주민등록번호 마스킹 처리
+function maskPerNo(val){
+	
+	var str1 = "";
+    var str2 = "";
+
+    if (val == null){
+        return "";
+    }
+
+    str1 = val.substring(0, 6);
+    str2 = "*******";
+
+    return str1 + "-" + str2;
+	
+}
+
+//문자열 공백제거
+function trim(str) {
+	if(str == null)
+		return "";
+	var newStr = "";
+	for(var i=0 ; i<str.length ; i++) {
+		var c = str.charAt(i);
+		if(c != ' ')
+			newStr +=c;
+	}
+	return newStr;
+}
+
+
+
+
+function Comma(n) {
+    var reg = /(^[+-]?\d+)(\d{3})/;
+    n += '';
+    while (reg.test(n))
+        n = n.replace(reg, '$1' + ',' + '$2');
+    return n;
+}
+
+
+// 콤마스트링을 스트링으로 변환
+function UnComma(input)
+{
+    var    inputString  = new String;
+    var    outputString = new String;
+    var    outputNumber = new Number;
+    var    counter = 0;
+
+    inputString  = input;
+    outputString = '';
+
+    for(counter=0;counter<inputString.length;counter++) {
+        outputString += (inputString.charAt(counter) != ',' ?
+                         inputString.charAt(counter) : '');
+    }
+    outputNumber = parseFloat(outputString);
+    return (outputNumber);
+}
+
+// 윤년체크
+function IsLeapYear(year)
+{
+    if(year % 4 == 0) {
+        if(year % 100 == 0) {
+            if(year % 400 == 0)
+                return true;
+            return false;
+        }
+        else
+            return true;
+    }
+    return false;
+}
+
+// 날짜 점검
+function isDD( yyyy, mm,dd)
+{
+	var result = false;
+	var monthDD = new Array(31,28,31,30,31,30,31,31,30,31,30,31);
+	var im = eval(mm) - 1;
+	if ( dd.length != 2 || !IsIntStr( dd ) ) return false;
+	if ( IsLeapYear(yyyy))	monthDD[1] = 29;
+	var dd = eval(dd);
+	if ( (0 < dd) && (dd <= monthDD[im]) ) result = true;
+	return result;
+}
+
+// Month 점검
+function isMM( value )
+{
+	return( (value.length > 0) && (IsIntStr(value) ) && (0 < eval(value)) && (eval(value) < 13) );
+}
+
+// YEAR 점검
+function isYYYY(value)
+{
+	if( (value.length != 4) || (!IsIntStr(value)) || (value == "0000")) return false;
+
+	return( (value.length == 4) && (IsIntStr(value)) && (value != "0000") );
+}
+
+// YEAR 점검
+function isYYYY2(value)
+{
+	if(value.length == 4 || IsIntStr(value) || value != "0000")  return true;
+	else  false;
+}
+
+// DATE 점검
+function isDate( value )
+{
+	if (GetByte(value)!=8 || !IsIntStr(value)) return false;
+
+	var    year  = value.substring( 0,4 );
+	var    month = value.substring( 4,6 );
+	var    day   = value.substring( 6,8 );
+	return( isYYYY(year) && isMM(month) && isDD(year,month,day) );
+}
+
+function chkPattern(str,type)	//형식 체크
+{
+  switch(type)
+  {
+    case "NUM": //숫자만
+    patten = /^[0-9]+$/;
+      break;
+    case "PHONE": //전화번호	형식 : 033-1234-5678
+      patten = /^[0-9]{2,4}-[0-9]{3,4}-[0-9]{4}$/;
+      break;
+    case "EMAIL": //메일
+    patten = /^[._a-zA-Z0-9-]+@[._a-zA-Z0-9-]+\.[a-zA-Z]+$/;
+      break;
+
+    case "DOMAIN": //영자 숫자와	.	다음도 영자
+    patten = /^[.a-zA-Z0-9-]+.[a-zA-Z]+$/;
+      break;
+
+    case "ENG": //영자만
+      patten = /^[a-zA-Z]+$/;
+      break;
+
+    case "ENGNUM": //영자와	숫자
+      patten = /^[a-zA-Z0-9]+$/;
+      break;
+
+    case "HOST": //영자	와 '-'
+      patten = /^[a-zA-Z-]+$/;
+      break;
+      
+    case "ID": //첫글자는	영자 그뒤엔	영어숫자 4이상 12자리	이하
+      patten = /^[a-zA-Z]{1}[a-zA-Z0-9_-]{3,11}$/;
+      break;
+
+    case "ID2": //첫글자는	영자 그뒤엔	영어숫자 4이상 12자리	이하
+      patten = /^[a-zA-Z0-9._-]+$/;
+      break;
+      
+    case "ID3": //첫글자는	영자 그뒤엔	영어숫자 6이상 12자리	이하
+      patten = /^[a-zA-Z]{1}[a-zA-Z0-9_-]{5,11}$/;
+      break;
+      
+    case "ID4": //영자 숫자 조합 8이상 15자리	이하
+    	patten = /^[a-zA-Z0-9]{8,15}$/;
+    	break;
+
+    case "DATE": //	형식 : 2002.08.15
+      patten = /^[0-9]{4}.[0-9]{2}.[0-9]{2}$/;
+      break;
+
+    case "ZIPCODE": //	우편번호 : 12345
+        //patten = /^[0-9]{3}-[0-9]{3}$/;
+    	patten = /^[0-9]{5}$/;
+        break;
+
+    case "SPECIALCHAR": //	특수문자 입력 차단
+        //patten = /^[0-9]{3}-[0-9]{3}$/;
+    	patten = /[`~!@#$%^&*|\\\'\";:\/?]/gi;
+        break;
+        
+    case "REG_NAME": //	이름체크
+    	patten = /^[가-힣]{2,6}|[a-zA-Z]{2,20}$/;
+        break;
+        
+    default :
+      return false;
+  }
+	return patten.test(str);
+}
+
+//*****************************************************************************
+// Description : 체크박스 체크된갯수 반환
+// Parameter: o:
+// Return:
+// Usage: getCheckBoxCnt(document.form.checkbox)
+//*****************************************************************************
+function getCheckBoxCnt(checkBoxArray)
+{
+	var checkBox_Check_Cnt = 0;
+	if(typeof(checkBoxArray) != "undefined"){
+		if(checkBoxArray.length == null){
+			if(checkBoxArray.checked)
+				checkBox_Check_Cnt = 1;
+		}
+		else{
+			for (var i=0; i < checkBoxArray.length; i++)
+			{
+				if(checkBoxArray[i].checked) checkBox_Check_Cnt++;
+			}
+		}
+	}
+	return checkBox_Check_Cnt;
+}
+
+
+function fn_filedownX(path, name, saveName, desYn){
+	
+	if( checkMobile(navigator.userAgent) ){
+		var param = {
+			  'URL' : '/common/download.do'
+			, 'FILE_NAME' : path + saveName
+			, 'TYPE' : 'filedownX'
+			, 'FILE_EXT_NAME' : name
+		};
+		CustomPlugin.Execute(
+			'kr.co.hkfire.cyber.plugin.CPOpenFile',
+			'openfile',
+			JSON.stringify(param)
+			, function (data) {										// 성공
+			}
+			, function (data) {										// 실패
+			}
+		);
+	}else {
+		var frm = document.getElementById("downForm");
+		if(frm.mode.value == "View"){
+			frm.filePath.value = path;
+			frm.fileRealName.value = name;
+			frm.fileSaveName.value = saveName;
+			try{
+				frm.desYn.value = desYn;
+			}catch(e){
+				console.log(e);
+			}
+			//frm.target = "frmfiledown";
+			frm.action = "/common/download.do?temp=" + new Date().getTime();
+			frm.submit();
+		}
+	}
+}
+
+//26.08.19 금보원 버그바운티로 특정 서비스에서만 파라미터 노출을 피하기 위해 별도 호출함수 선언
+function fn_filedownX(path, name, saveName, desYn, fileEncYn){
+	
+	if( checkMobile(navigator.userAgent) ){
+		var param = {
+			  'URL' : '/common/download.do'
+			, 'FILE_NAME' : path + saveName
+			, 'TYPE' : 'filedownX'
+			, 'FILE_EXT_NAME' : name
+			, 'FILE_ENC_YN' : fileEncYn
+		};
+		CustomPlugin.Execute(
+			'kr.co.hkfire.cyber.plugin.CPOpenFile',
+			'openfile',
+			JSON.stringify(param)
+			, function (data) {										// 성공
+			}
+			, function (data) {										// 실패
+			}
+		);
+	}else {
+		var frm = document.getElementById("downForm");
+		if(frm.mode.value == "View"){
+			frm.filePath.value = path;
+			frm.fileRealName.value = name;
+			frm.fileSaveName.value = saveName;
+			
+			var addFileEncYn = document.createElement("input");
+			addFileEncYn.type = "hidden";
+			addFileEncYn.name = "fileEncYn";
+			addFileEncYn.value = fileEncYn;
+			frm.appendChild(addFileEncYn);
+			
+			try{
+				frm.desYn.value = desYn;
+			}catch(e){
+				console.log(e);
+			}
+			//frm.target = "frmfiledown";
+			frm.action = "/common/download.do?temp=" + new Date().getTime();
+			frm.submit();
+		}
+	}
+}
+
+function fn_filedownXe(path, name, saveName){
+	var frm = document.getElementById("downForm");
+	if(frm.mode.value == "View"){
+		frm.filePath.value = path;
+		frm.fileRealName.value = name;
+		frm.fileSaveName.value = saveName;
+		//frm.target = "frmfiledown";
+		frm.action = "/common/download.do?temp=" + new Date().getTime();
+		frm.submit();
+	}
+}
+
+
+if ('undefined' != typeof(StringBuffer)) {
+	StringBuffer = {};
+}
+
+StringBuffer = function(str) {
+	this._aString = [];
+	if ('undefined' != typeof(str)) {
+		this.append(str);
+	}
+};
+
+StringBuffer.prototype.append = function(str) {
+    this._aString.push(str);
+    return this;
+};
+
+StringBuffer.prototype.toString = function() {
+    return this._aString.join('');
+};
+
+StringBuffer.prototype.setLength = function(nLen) {
+    if('undefined' == typeof(nLen) || 0 >= nLen) {
+    	this._aString.length = 0;
+    } else {
+    	this._aString.length = nLen;
+    }
+};
+
+function fn_filedownXF(path, name, saveName, desYn){
+	
+	
+	/*<form id="downForm" method="post" action="">
+	<input type="hidden" name="mode" value="View"/>
+	<input type="hidden" name="filePath"/>
+	<input type="hidden" name="fileRealName"/>
+	<input type="hidden" name="fileSaveName"/>
+	</form>*/
+	var $form = $('<form></form>');
+	$form.attr('action', '');
+	$form.attr('method', 'post');
+	$form.attr('id', 'downForm');
+	$form.appendTo('body');
+	
+	$form.append(makeHiddenInput('mode', 'View'))
+		.append(makeHiddenInput('filePath'))
+		.append(makeHiddenInput('fileRealName'))
+		.append(makeHiddenInput('fileSaveName'))
+		.append(makeHiddenInput('desYn'));
+	
+	fn_filedownX(path, name, saveName, desYn);
+}
+
+function makeHiddenInput(id, value){
+	var sb = new StringBuffer();
+	sb.append("<input type='hidden' id='");
+	sb.append(id);
+	sb.append("' name='");
+	sb.append(id);
+	sb.append("' ");
+	if(value !=null && value != undefined){
+		sb.append("value='");
+		sb.append(value);
+		sb.append("' ");
+	}
+	sb.append("/>");
+	return sb.toString();
+}
+
+function addForm(id, action){
+	var $form = $('<form></form>');
+	$form.attr('method', 'post');
+	$form.attr('id', id);
+	$form.attr('name', id);
+	if(action !=null && action != undefined){
+		$form.attr('action', action);
+	}
+	$form.appendTo('body');
+}
+
+function addHiddenForm(formId, id, value){
+	var $form = $('#'+formId);
+	$form.append(makeHiddenInput(id, value));
+}
+
+var papePopup = {
+	start : function(goUrl) {
+		// 앱일 경우
+		if( checkMobile(navigator.userAgent) ) {
+			UserInterface.ShowBrowser(goUrl
+					, function (callBackData) {}
+				, function (data) {});
+		}else{  // WEB
+			//모바일 팝업 호출
+			window.open( goUrl );
+		}
+	}
+};
+
+//카드번호 숫자인지 문자인지 체크
+function isNumeric( inStr ) {
+	if (inStr.length > 0) {
+		for (i=0; i < inStr.length; i++) {
+			if (!(inStr.charAt(i) >= '0' && inStr.charAt(i) <= '9') ) {
+				return false;
+			}
+		}
+	return true;
+	}
+}
+
+
+//인터넷창구 암호화 페이지 이동
+function goXecPage_cyber(page) {
+	var cyber_frm = document.forms[0];
+		cyber_frm.action = page;
+		cyber_frm.method = "post";
+		cyber_frm.target = "_self";
+
+		LoadingOnSubmit(cyber_frm);
+}
+
+function goXecPage_cyber_opener(page) {
+	var cyber_frm = opener.document.forms[0];
+		cyber_frm.action = page;
+		cyber_frm.method = "post";
+		cyber_frm.target = "all_page";
+
+		LoadingOnSubmit(cyber_frm);
+		self.close();
+}
+
+
+
+//숫자만
+function onlyNumber(event) {
+	var key = window.event ? event.keyCode : event.which;
+
+	/* 웹접근성 관련 추가 shift+tab key 제공 2017.12.26 */
+	if(event.shiftKey == true && key == 9) {
+		return true;
+	}
+	
+	if ((event.shiftKey == false) 
+			&& ((key > 47 && key < 58) || (key > 95 && key < 106)
+					|| key == 35 || key == 36 || key == 37 || key == 39
+					|| key == 8 || key == 46 || key == 9)) {
+		return true;
+	} else {
+		return false;
+	}
+}
+
+//숫자 제외값
+function notNumber( event ) {
+	var key = window.event ? event.keyCode : event.which;
+	if ((event.shiftKey == false) && 
+			(key > 64 && key < 91) 
+			|| (key > 64 && key < 91)
+			|| (key > 96 && key < 123)
+			|| (key > 44031 && key < 55203)
+			|| (key > 12592 && key < 12644)
+			||key == 35 || key == 36 || key == 37 || key == 39 || key == 8 || key == 46 || key == 229  || key == 9){
+		return true;
+	} else {
+		return false;
+	}
+}
+
+// input=text value에 , 표시
+function addComma(obj, fLen) {
+
+	if (event.keyCode == 37 || event.keyCode == 39 || event.keyCode == 190) {
+		return false;
+	}
+
+	var fLen = fLen || 2;
+
+	var strValue = obj.value.replace(/,|\s+/g, '');
+	var strBeforeValue = (strValue.indexOf('.') != -1) ? strValue
+			.substring(0, strValue.indexOf('.')) : strValue;
+	var strAfterValue = (strValue.indexOf('.') != -1) ? strValue
+			.substr(strValue.indexOf('.'), fLen + 1) : '';
+
+	if (isNaN(strValue)) {
+		return false;
+	}
+
+	var intLast = strBeforeValue.length - 1;
+
+	var arrValue = new Array;
+	var strComma = '';
+
+	for ( var i = intLast, j = 0; i >= 0; i--, j++) {
+
+		if (j != 0 && j % 3 == 0) {
+			strComma = ',';
+		} else {
+			strComma = '';
+		}
+
+		arrValue[arrValue.length] = strBeforeValue.charAt(i) + strComma;
+	}
+
+	obj.value = arrValue.reverse().join('') + strAfterValue;
+
+}
+
+// comma 된 숫자 리턴
+function set_comma(n) {
+    var reg = /(^[+-]?\d+)(\d{3})/;
+    n += '';
+    while (reg.test(n))
+     n = n.replace(reg, '$1' + ',' + '$2');
+
+    return n;
+}
+
+
+function LoadingOnSubmit(frm) {
+	//loadingOn();
+	frm.submit();
+}
+
+function splitTel(telno, seq) {
+	var tel_1 = "";
+	var tel_2 = "";
+	var tel_3 = "";
+
+	if ( telno != "" || telno != "null" ) {
+		telno = telno.split("-").join("");
+		len = telno.length;
+		tel_1 = telno.substring(0, 2);
+		if(tel_1 != "02")	{
+			tel_1 = telno.substring(0, 3);
+		}
+		if(tel_1.length == 2) {
+		   	tel_2 = telno.substring(2, len-4);
+		   	if(tel_2.length == 3){
+		    	tel_3 = telno.substring((len-(tel_1.length+tel_2.length))+1, len);
+		   	}else{
+		    	tel_3 = telno.substring((len-(tel_1.length+tel_2.length))+2, len);
+		   	}
+		  }else{
+		   	tel_2 = telno.substring(3, len-4);
+		   	if(tel_2.length == 3){
+		    	tel_3 = telno.substring((len-(tel_1.length+tel_2.length))+2, len);
+		   	}else{
+		    	tel_3 = telno.substring((len-(tel_1.length+tel_2.length))+3, len);
+		   	}
+		}
+	}
+	if(seq == '1') 		return tel_1 ;
+	else if(seq == '2') return tel_2 ;
+	else if(seq == '3') return tel_3 ;
+	else                return telno ;
+}
+
+/* 웹접근성 관련 추가 buttonText 제거 2018.01.05 */
+function initDatepicker(node) {
+	node.datepicker({
+		showOn: "both",
+		buttonImageOnly: true,
+		buttonImage: "/common/images/common/bg_calendar.gif",
+		buttonText: "",
+		dateFormat: "yy-mm-dd",
+		showMonthAfterYear:true,
+		monthNames: [ ". 1", ". 2", ". 3", ". 4", ". 5", ". 6", ". 7", ". 8", ". 9", ". 10", ". 11", ". 12" ]
+	});
+}
+/* 
+ * 모바일 앱인지 웹인지 구분
+ * true : APP
+ * false : WEB
+ */
+
+function checkMobile(userAgent){
+    //모바일 App일 경우 true, Web 일 경우 false
+    var isCheck = true;
+    if(userAgent.indexOf("DATA/") >=0) isCheck = true; //App
+    else isCheck = false; //Web
+    return isCheck;
+}
+/**
+ * IOS여부를 체크
+ * @returns true : ios
+ */
+function isIOS() {
+	var checkArray = ['iPad', 'iPhone', 'iPod'];
+	for(var i = 0; i< checkArray.length; i++) {
+		if(navigator.platform == checkArray[i]) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/* 나이계산 - 년도 기준 */
+function calAge(inYear){
+	var calAge = "";
+	var curYear = parseInt(new Date().getFullYear());
+	
+	if(inYear.length != 4){
+		alert("년도 입력이 잘못되었습니다.(YYYY)");
+		return false;
+	}
+	calAge = (curYear - inYear) ;
+	// calAge = (curYear - inYear) + 1 ;  // 우리나라 나이 표시는 +1 해 줌
+	
+	return calAge ;
+}
+
+/* 나이계산2 - 생년월일 기준 */
+function calFullAge(birthday){
+	if(birthday.length != 8){
+		alert("생년월일 입력이 잘못되었습니다.(YYYYMMDD)");
+		return false;
+	}
+	
+	var birDay = parseInt(birthday.substring(6,8));
+	var birMon = (parseInt(birthday.substring(4,6))-1);
+	var birYear = parseInt(birthday.substring(0,4));
+	
+	var age ;
+	
+	var curDate = new Date();
+	var tDay = curDate.getDate();
+	var tMon = (curDate.getMonth());
+	var tYear = (curDate.getFullYear());
+	
+	if( (tMon > birMon) || (tMon == birMon && tDay >= birDay) ) {
+		age = birYear ;
+	} else {
+		age = birYear + 1 ;
+	}
+	
+	return tYear-age ;
+}
+
+//문자열의 값을 바이트수로 변환하여 리턴
+function GetByte(str)
+{
+    var    i, ch, bytes;
+    var    app, isNe=0;
+
+    if(str=='')
+        return 0;
+    app = navigator.appName;
+    if(app == 'Netscape')
+        isNe = 1;
+
+    for(i=0, bytes=0;i<str.length;i++)
+	{
+        ch = str.charAt(i);
+
+        if(IsInt(ch))
+            bytes++;
+        else if(IsLower(ch))
+            bytes++;
+        else if(IsUpper(ch))
+            bytes++;
+        else if(IsEtc(ch))
+            bytes++;
+        else {
+            bytes += 2;
+            if(isNe)
+                i++;
+        }
+    }
+    return bytes;
+}
+
+//숫자로 구성된 문자열 체크
+function IsIntStr(no)
+{
+    var    i;
+    var    str = null;
+
+    str = new String(no);
+
+    if(str==null || str.length == 0)
+        return false;
+
+    for(i=0;i<str.length;i++)
+        if(!IsInt(str.charAt(i)))
+            return false;
+
+    return true;
+}
+
+//한 글자가 숫자인가?
+function IsInt(value)
+{
+    var   j;
+    for(j=0;j<_intValue.length;j++)
+        if(value == _intValue.charAt(j))
+		{
+            return true;
+        }
+    return false;
+}
+
+$(function() {
+	if(typeof socialShare != 'undefined') {
+		if($('.kakao').length > 0) {
+			// 카카오 버튼 생성
+			socialShare.createKakaoLink('.kakao');
+		}
+		$('.facebook, .btn_facebook').click(function(e) {
+			e.preventDefault();
+			socialShare.facebook();
+		});
+		$('.twitter, .btn_twitter').click(function(e) {
+			e.preventDefault();
+			socialShare.twitter();
+		});
+		$('.url, .btn_message').click(function(e) {
+			e.preventDefault();
+			socialShare.copyUrl();
+		});
+	}
+});

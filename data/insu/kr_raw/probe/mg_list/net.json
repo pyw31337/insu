@@ -1,0 +1,20 @@
+[
+ {
+  "url": "https://www.yebyeol.co.kr/HO011010_001T.ajax",
+  "method": "POST",
+  "status": 200,
+  "ctype": "text/html;charset=UTF-8",
+  "post": "comToken=PDJYIAJOD14E8MWJP649N1WZ8X9DC7RB&devonTokenFieldSessionscope=comToken&searchPrdtLccd=L&searchPrdtMccd=15&searchPrdtSaleYn=0&searchText=",
+  "body": "b000.txt",
+  "body_bytes": 1903
+ },
+ {
+  "url": "https://www.yebyeol.co.kr/PB031210_001.ajax",
+  "method": "POST",
+  "status": 200,
+  "ctype": "text/html;charset=UTF-8",
+  "post": "comToken=PDJYIAJOD14E8MWJP649N1WZ8X9DC7RB&devonTokenFieldSessionscope=comToken&searchPrdtLccd=L&searchPrdtMccd=15&searchPrdtSaleYn=0&searchText=",
+  "body": "b001.txt",
+  "body_bytes": 332
+ }
+]

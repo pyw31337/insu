@@ -1,0 +1,67 @@
+[
+ {
+  "href": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+  "text": "기업여신거래기본약관",
+  "onclick": "goPdfFileView('/data/PM/LOAN/agmt_cp.pdf')"
+ },
+ {
+  "href": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+  "text": "개인여신거래기본약관",
+  "onclick": "goPdfFileView('/data/PM/LOAN/agmt_credit.pdf')"
+ },
+ {
+  "href": "https://www.hi.co.kr/serviceAction.do?menuId=100932#",
+  "text": "PDF 다운로드 자료",
+  "onclick": ""
+ },
+ {
+  "href": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+  "text": "기업여신거래기본약관",
+  "onclick": "goPdfFileView('/data/PM/LOAN/agmt_cp.pdf')"
+ },
+ {
+  "href": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+  "text": "개인여신거래기본약관",
+  "onclick": "goPdfFileView('/data/PM/LOAN/agmt_credit.pdf')"
+ },
+ {
+  "href": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+  "text": "약관보기",
+  "onclick": ""
+ },
+ {
+  "href": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+  "text": "사업방법서 보기",
+  "onclick": ""
+ },
+ {
+  "href": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+  "text": "상품요약서 보기",
+  "onclick": ""
+ },
+ {
+  "href": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+  "text": "온라인 플랫폼 서비스 이용약관",
+  "onclick": "goView('bin/CM/05/HHCM05030M')"
+ },
+ {
+  "href": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+  "text": "전자금융거래 이용약관",
+  "onclick": "goView('bin/CM/05/HHCM05020M')"
+ },
+ {
+  "href": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+  "text": "전자금융거래이용약관",
+  "onclick": "goView('bin/CM/05/HHCM05020M')"
+ },
+ {
+  "href": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+  "text": "온라인 플랫폼 서비스 이용약관",
+  "onclick": "goView('bin/CM/05/HHCM05030M')"
+ },
+ {
+  "href": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+  "text": "위치기반서비스이용약관",
+  "onclick": "goView('bin/CM/05/HHCM05050M')"
+ }
+]

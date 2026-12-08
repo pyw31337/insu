@@ -1,0 +1,19 @@
+[
+ {
+  "url": "https://www.hwgeneralins.com/menu_list.json",
+  "method": "POST",
+  "status": 200,
+  "ctype": "application/json;charset=UTF-8",
+  "post": "",
+  "body": "b000.json",
+  "body_bytes": 112696
+ },
+ {
+  "url": "https://www.hwgeneralins.com/popup/global_popup_list.json",
+  "method": "POST",
+  "status": 400,
+  "ctype": "application/json;charset=utf-8",
+  "post": "ixOLWoi=QOvY49jxUBzF3axoygxZNPhX4TMz3BxhI9O7oihsIKzDsKYYQ9xPnBmKvvkX4KWOv7hgI9jw0fYkpg6XzcQr4TJwU7jahB6lhvQgITOr4BkieGicI5hhd1JlmnvToU1VdS6cQ7uYmnCc481fhOm31wOGnK0je8fD4TTc4OuxUG1fhomld16AdU1adPuaUoM8mndj11Tizcml3gxldU1adPukWgMYmnWG4bmb11TizcmA35htdU1adPk81PuYmnWG1omO11Tizcmp35YtdU1adBx8niOYmnWG4big11TizcmtNvMldU1adgMkeiOYUakkmnCc11Or4bi511OrySBipBzhd16hN1mtd16lN1ipd16t3Bhtd16h3gJAd16A3BMtd16l381ahTxYUcxk37kYUfOkNiOYUak8pcxYUak8viOYUakkp9uYUcxkngMYUfOky9uYUaukvfOYUcxkC1xYUfOk0TxYUfOk1BxYUcxkhvOYUSMkevOYUakkv9uYUcxYUauaU7k8mndjycTizcmh3gxAdU1adPukWiOYmnWG4gmb4TTizcmh35hhdU1adiO81PuYmnWG4bmO11Ti",
+  "body": null
+ }
+]

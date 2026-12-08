@@ -1,0 +1,27 @@
+[
+ {
+  "href": "javascript:pageLink('OL031410DM,menuId=MN0203007')",
+  "text": "마일리지 특별약관 가입",
+  "onclick": ""
+ },
+ {
+  "href": "javascript:pageLink('OL081210DM,menuId=MN0208021')",
+  "text": "보험계약관리 안내문",
+  "onclick": ""
+ },
+ {
+  "href": "javascript:pageLink('PB031210DM,menuId=MN0706008')",
+  "text": "보험상품 약관",
+  "onclick": ""
+ },
+ {
+  "href": "https://www.yebyeol.co.kr/LG041080DM.scp?menuId=MN0104001",
+  "text": "회원이용약관",
+  "onclick": ""
+ },
+ {
+  "href": "https://www.yebyeol.co.kr/LG041090DM.scp?menuId=MN0104002",
+  "text": "전자금융거래이용약관",
+  "onclick": ""
+ }
+]

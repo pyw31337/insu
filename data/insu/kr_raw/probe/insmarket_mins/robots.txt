@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//IETF/DTD HTML 2.0//EN">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>º¸¾ÈÁ¤Ã¥ À§¹è</title>
+  <style>
+    :root{
+      --knia-blue:#2f54a8;
+      --text:#222;
+      --muted:#e8e8e8;
+      --bg:#ffffff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      display:flex;
+      flex-direction:column;
+    }
+    .top-rule{
+      height:10px;
+      background:var(--knia-blue);
+    }
+    .wrap{
+      max-width:980px;
+      margin:0 auto;
+      padding:48px 24px 56px;
+    }
+    .title{
+      font-weight:900;
+      font-size:38px;
+      line-height:1.3;
+      color:var(--knia-blue);
+      text-shadow:0 2px 0 rgba(255,255,255,0.6), 0 3px 8px rgba(0,0,0,0.08);
+      letter-spacing:-0.01em;
+      margin:0 0 12px;
+    }
+    .subtitle{
+      font-size:20px;
+      margin:8px 0 0;
+    }
+    .bottom-rule{
+      height:10px;
+      background:var(--muted);
+      border:0;
+      margin-top:56px;
+    }
+    @media (max-width:640px){
+      .title{font-size:18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="top-rule" aria-hidden="true"></div>
+
+  <main class="wrap" role="main">
+    <section>
+      <h1 class="title">º¸¾ÈÁ¤Ã¥¿¡ À§¹èµÇ´Â ¿äÃ»ÀÌ Â÷´ÜµÇ¾ú½À´Ï´Ù.</h1>
+    </section>
+
+    <hr class="bottom-rule" aria-hidden="true"/>
+  </main>
+</body>
+</html><br><br><br><Li> Time : 2026-12-08 16:21:53 </Li><Li> Violated Access Control - Requested URL is in the Block URL List </Li><Li> Source ip : 210.205.15.162 </Li><Li> Host : www.e-insmarket.or.kr </Li><Li> Url : /robots.txt </Li><Li> Signature ID : 110100016 </Li>

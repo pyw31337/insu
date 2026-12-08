@@ -1,0 +1,223 @@
+[
+ {
+  "url": "https://www.hi.co.kr/js/common/certificate.js?v=20261208",
+  "method": "GET",
+  "status": 200,
+  "ctype": "application/x-javascript",
+  "post": "",
+  "body": "b000.txt",
+  "body_bytes": 182764
+ },
+ {
+  "url": "https://www.hi.co.kr/plugins/handlebars/handlebars-4.7.7.min.js?v=20261208",
+  "method": "GET",
+  "status": 200,
+  "ctype": "application/x-javascript",
+  "post": "",
+  "body": "b001.txt",
+  "body_bytes": 80312
+ },
+ {
+  "url": "https://www.hi.co.kr/plugins/handlebars/custom-handlebars.js?v=20261208",
+  "method": "GET",
+  "status": 200,
+  "ctype": "application/x-javascript",
+  "post": "",
+  "body": "b002.txt",
+  "body_bytes": 25758
+ },
+ {
+  "url": "https://www.hi.co.kr/js/common/message.json",
+  "method": "POST",
+  "status": 200,
+  "ctype": "",
+  "post": "",
+  "body": null
+ },
+ {
+  "url": "https://www.hi.co.kr/ajax.xhi",
+  "method": "POST",
+  "status": 200,
+  "ctype": "application/json; charset=UTF-8",
+  "post": "{\"header\":{\"gId\":\"1a433acba55e153529373333887600\",\"tranId\":\"HHMK0020M09S\",\"channelId\":\"HI-HOME\",\"clientIp\":\"127.0.0.1\",\"menuId\":\"100932\",\"loginId\":null},\"request\":{\"unfiBltbId\":\"CI8085\"}}",
+  "body": "b004.json",
+  "body_bytes": 3226
+ },
+ {
+  "url": "https://www.google.com/ccm/collect?rcb=4&frm=0&apvc=1&ae=g&auid=713259510.1796714264&dt=%EB%B3%B4%ED%97%98%EC%83%81%ED%92%88%EA%B3%B5%EC%8B%9C&en=page_view&dl=https%3A%2F%2Fwww.hi.co.kr%2FserviceAction.do%3FmenuId%3D100932&scrsrc=www.googletagmanager.com&rnd=849625868.1796714264&navt=n&npa=0&ep.ads_data_redaction=0&gtm=45He6c41v72067279za200zd72067279xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938469~118131808~119404697~120385423~121049589~123322203~124324574~124324582~124664541&tft=1796714264200&tfd=2872&fmt=8",
+  "method": "POST",
+  "status": 200,
+  "ctype": "",
+  "post": "",
+  "body": null
+ },
+ {
+  "url": "https://ad.doubleclick.net/ccm/s/collect?auid=713259510.1796714264&gtm=45He6c41v72067279za200zd72067279xeaxf1&fmt=8",
+  "method": "POST",
+  "status": 204,
+  "ctype": "",
+  "post": "",
+  "body": null
+ },
+ {
+  "url": "https://cdn.megadata.co.kr/dist/config/id/hidirect.json",
+  "method": "GET",
+  "status": 200,
+  "ctype": "application/json",
+  "post": "",
+  "body": "b007.json",
+  "body_bytes": 161
+ },
+ {
+  "url": "https://bzrcdn.openai.com/pixel-config/v1/XM9nMs5isy6vZnpWGahkz1.json",
+  "method": "GET",
+  "status": 200,
+  "ctype": "application/json",
+  "post": "",
+  "body": "b008.json",
+  "body_bytes": 44
+ },
+ {
+  "url": "https://tk.mediacategory.com/aggregate/mssg/common",
+  "method": "POST",
+  "status": 200,
+  "ctype": "application/json",
+  "post": "{\"adverId\":\"hidirect\",\"device\":\"W\",\"domain\":\"hi.co.kr\",\"charSet\":\"UTF-8\",\"url\":\"https://www.hi.co.kr/serviceAction.do?menuId=100932\",\"referrer\":\"\",\"referrerDomain\":\"\",\"cookieEnabled\":true,\"solutionType\":\"self_hosted\",\"siteCode\":\"c2dc5f3f02c5088aac1b95c8f2eca282\",\"ver\":\"02\",\"slc\":3,\"llc\":0,\"_fcTE\":\"{\\\"rd\\\":\\\"o\\\"}\",\"existsMoba\":\"N\"}",
+  "body": "b009.json",
+  "body_bytes": 147
+ },
+ {
+  "url": "https://lex.toss.im/api/lex/event/v2",
+  "method": "POST",
+  "status": 200,
+  "ctype": "application/json",
+  "post": "{\"event_name\":\"PAGE_VIEW\",\"conversion_id\":\"7111160349414563365\",\"log_id\":\"ca0b9b62-83b6-4ffc-ad27-95dec5a5efc1\",\"sdk_version\":\"1.4.5\",\"integration_source\":\"DIRECT\",\"integration_version\":\"1.4.5\",\"path\":\"/serviceAction.do\",\"source\":\"WEB\",\"commerce_platform\":\"CUSTOM\",\"tbid\":\"723f88ae-abe5-4644-8ef5-1c924fe68cba\",\"tbid_created_at\":1796714264247,\"device\":{\"os\":\"macOS\",\"os_version\":\"10.15.7\",\"model\":\"Macintosh\",\"vendor\":\"Apple\"},\"browser\":{\"name\":\"Chrome\",\"version\":\"131.0.0.0\",\"major\":\"131\",\"engine\":\"Blink\",\"engine_version\":\"131.0.0.0\",\"uach\":{\"brands\":[{\"brand\":\"Not;A=Brand\",\"version\":\"99\"},{\"brand",
+  "body": "b010.json",
+  "body_bytes": 37
+ },
+ {
+  "url": "https://api.mediacategory.com/rtb/redirectUrl",
+  "method": "POST",
+  "status": 200,
+  "ctype": "application/json",
+  "post": "{\"t\":\"\"}",
+  "body": "b011.json",
+  "body_bytes": 458
+ },
+ {
+  "url": "https://nam.veta.naver.com/nac/2",
+  "method": "GET",
+  "status": 200,
+  "ctype": "application/json",
+  "post": "",
+  "body": "b012.json",
+  "body_bytes": 23
+ },
+ {
+  "url": "https://www.google.com/measurement/conversion?random=1796714264847&cv=11&tid=G-N7MVD2DN06&fst=1796714264847&fmt=8&en=first_visit&gtm=45je6c41v884023396za20ozb72067279zd72067279xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~118131808~120213116~120385423~123322203~123785233~124324574~124324582&u_w=1440&u_h=1000&url=https%3A%2F%2Fwww.hi.co.kr%2FserviceAction.do%3FmenuId%3D100932&gacid=486340764.1796714265&ibt=1&hn=www.googleadservices.com&frm=0&tiba=%EB%B3%B4%ED%97%98%EC%83%81%ED%92%88%EA%B3%B5%EC%8B%9C&npa=0&pscdl=noapi&auid=713259510.1796714264&capi=1&uaa=x86&uab=64&uafvl=Not%253BA%253DBrand%3B99.0.0.0%7CHeadlessChrome%3B139.0.7258.5%7CChromium%3B139.0.7258.5&uamb=0&uam=&uap=macOS&uapv=10_15_7&uaw=0&rcb=8",
+  "method": "POST",
+  "status": 200,
+  "ctype": "",
+  "post": "",
+  "body": null
+ },
+ {
+  "url": "https://www.google.com/measurement/conversion?random=1796714264847&cv=11&tid=G-N7MVD2DN06&fst=1796714264847&fmt=8&en=session_start&gtm=45je6c41v884023396za20ozb72067279zd72067279xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~118131808~120213116~120385423~123322203~123785233~124324574~124324582&u_w=1440&u_h=1000&url=https%3A%2F%2Fwww.hi.co.kr%2FserviceAction.do%3FmenuId%3D100932&gacid=486340764.1796714265&ibt=1&hn=www.googleadservices.com&frm=0&tiba=%EB%B3%B4%ED%97%98%EC%83%81%ED%92%88%EA%B3%B5%EC%8B%9C&npa=0&pscdl=noapi&auid=713259510.1796714264&capi=1&uaa=x86&uab=64&uafvl=Not%253BA%253DBrand%3B99.0.0.0%7CHeadlessChrome%3B139.0.7258.5%7CChromium%3B139.0.7258.5&uamb=0&uam=&uap=macOS&uapv=10_15_7&uaw=0&rcb=8",
+  "method": "POST",
+  "status": 200,
+  "ctype": "",
+  "post": "",
+  "body": null
+ },
+ {
+  "url": "https://analytics.google.com/g/collect?v=2&tid=G-N7MVD2DN06&gtm=45je6c41v884023396za20ozb72067279zd72067279xf1&_p=1796714261828&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAACAC&_prs=ok&are=1&cid=486340764.1796714265&frm=0&ibt=1&ngs=1&pscdl=noapi&rcb=8&sr=1440x1000&uaa=x86&uab=64&uafvl=Not%253BA%253DBrand%3B99.0.0.0%7CHeadlessChrome%3B139.0.7258.5%7CChromium%3B139.0.7258.5&uam=&uamb=0&uap=macOS&uapv=10_15_7&uaw=0&ul=ko-kr&_s=1&tag_exp=115938466~115938469~118131808~120213116~120385423~123322203~123785233~124324574~124324582&sid=1796714264&sct=1&seg=0&dl=https%3A%2F%2Fwww.hi.co.kr%2FserviceAction.do%3FmenuId%3D100932&dt=%EB%B3%B4%ED%97%98%EC%83%81%ED%92%88%EA%B3%B5%EC%8B%9C&en=page_view&_fv=2&_nsi=1&_ss=2&tfd=3629",
+  "method": "POST",
+  "status": 204,
+  "ctype": "text/plain",
+  "post": "",
+  "body": null
+ },
+ {
+  "url": "https://www.google.com/measurement/conversion?random=1796714265075&cv=11&tid=G-LD1MNXC27T&fst=1796714265075&fmt=8&en=session_start&gtm=45je6c41v9164375576z872067279za20gzb72067279zd72067279xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938469~118131808~120213116~120385422~123322203~124324574~124324582~124664543&u_w=1440&u_h=1000&url=https%3A%2F%2Fwww.hi.co.kr%2FserviceAction.do%3FmenuId%3D100932%2F&top=https%3A%2F%2Fwww.hi.co.kr%2FserviceAction.do&gacid=486340764.1796714265&hn=www.googleadservices.com&frm=0&tiba=%EB%B3%B4%ED%97%98%EC%83%81%ED%92%88%EA%B3%B5%EC%8B%9C&npa=0&pscdl=noapi&auid=713259510.1796714264&capi=1&uaa=x86&uab=64&uafvl=Not%253BA%253DBrand%3B99.0.0.0%7CHeadlessChrome%3B139.0.7258.5%7CChromium%3B139.0.7258.5&uamb=0&uam=&uap=macOS&uapv=10_15_7&uaw=0&rcb=10",
+  "method": "POST",
+  "status": 200,
+  "ctype": "",
+  "post": "",
+  "body": null
+ },
+ {
+  "url": "https://analytics.google.com/g/collect?v=2&tid=G-LD1MNXC27T&gtm=45je6c41v9164375576z872067279za20gzb72067279zd72067279xf1&_p=1796714261828&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAGAC&_prs=ok&are=1&cid=486340764.1796714265&frm=0&pscdl=noapi&rcb=10&sr=1440x1000&uaa=x86&uab=64&uafvl=Not%253BA%253DBrand%3B99.0.0.0%7CHeadlessChrome%3B139.0.7258.5%7CChromium%3B139.0.7258.5&uam=&uamb=0&uap=macOS&uapv=10_15_7&uaw=0&ul=ko-kr&gaf=2&_s=1&tag_exp=115938466~115938469~118131808~120213116~120385422~123322203~124324574~124324582~124664543&dt=%EB%B3%B4%ED%97%98%EC%83%81%ED%92%88%EA%B3%B5%EC%8B%9C&dl=https%3A%2F%2Fwww.hi.co.kr%2FserviceAction.do%3FmenuId%3D100932%2F&sid=1796714265&sct=1&seg=0&en=page_view&_fv=1&_ss=2&ep.page_url=bin%2FPA%2F03%2FHHPA03021M&ep.service_type=%ED%98%84%EB%8C%80%ED%95%B4%EC%83%81_%EB%8C%80%ED%91%9C&ep.device_type=pc_web&ep.event_name_for_report=page_view&up.login_status=N&tfd=3840",
+  "method": "POST",
+  "status": 204,
+  "ctype": "text/plain",
+  "post": "",
+  "body": null
+ },
+ {
+  "url": "https://mpc-prod-24-s6uit34pua-uw.a.run.app/events?cee=no",
+  "method": "POST",
+  "status": 200,
+  "ctype": "application/json",
+  "post": "{\"event_name\":\"PageView\",\"event_id\":\"ob3_plugin-set_3832a6940b6541e8596027c10de6aacacf295cce786bb5f756435e4cab4f3da6\",\"fb.pixel_id\":\"865964843532821\",\"website_context\":{\"location\":\"https://www.hi.co.kr/serviceAction.do?menuId=100932\",\"referrer\":\"\",\"isInIFrame\":false},\"fb.fbp\":\"fb.2.1796714264720.776749339972850261\",\"event_meta_info\":{\"cc_info\":{\"cas\":\"25214853194829642,27144998588517932,6187269591362555,8358755724166641,1840721359370211\"},\"cs_est\":true}}",
+  "body": null
+ },
+ {
+  "url": "https://www.google-analytics.com/j/collect?v=1&_v=j102&a=293952681&t=pageview&_s=1&dl=https%3A%2F%2Fwww.hi.co.kr%2FserviceAction.do%3FmenuId%3D100932&ul=ko-kr&dt=%EB%B3%B4%ED%97%98%EC%83%81%ED%92%88%EA%B3%B5%EC%8B%9C&sr=1440x1000&vp=1440x1000&_u=YADAAAABAAAAAC~&jid=1385575670&gjid=267406234&cid=486340764.1796714265&tid=UA-74928153-1&_gid=917961530.1796714265&_r=1&_slc=1&gtm=45He6c41n71MNHJRRv72067279za200zd72067279xf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938469~118131808~119404697~120385423~121049589~123322203~124324574~124324582~124664541&z=69052567",
+  "method": "POST",
+  "status": 200,
+  "ctype": "text/plain",
+  "post": "",
+  "body": "b019.txt",
+  "body_bytes": 3
+ },
+ {
+  "url": "https://www.google-analytics.com/j/collect?v=1&_v=j102&a=293952681&t=pageview&_s=1&dl=https%3A%2F%2Fwww.hi.co.kr%2FserviceAction.do%3FmenuId%3D100932&ul=ko-kr&dt=%EB%B3%B4%ED%97%98%EC%83%81%ED%92%88%EA%B3%B5%EC%8B%9C&sr=1440x1000&vp=1440x1000&_u=YADAAEABAAAAACAAI~&jid=62134079&gjid=716137331&cid=486340764.1796714265&tid=UA-74928153-4&_gid=917961530.1796714265&_r=1&_slc=1&gtm=45He6c41n71MNHJRRv72067279za200zd72067279xf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938466~115938469~118131808~119404697~120385423~121049589~123322203~124324574~124324582~124664541&z=1038064532",
+  "method": "POST",
+  "status": 200,
+  "ctype": "text/plain",
+  "post": "",
+  "body": "b020.txt",
+  "body_bytes": 3
+ },
+ {
+  "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-NDM91C0N0M&gtm=45je6c41v878463836za20ozd72067279xf1&_p=1796714261828&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAI&are=1&cid=486340764.1796714265&frm=0&pscdl=noapi&rcb=18&sr=1440x1000&uaa=x86&uab=64&uafvl=Not%253BA%253DBrand%3B99.0.0.0%7CHeadlessChrome%3B139.0.7258.5%7CChromium%3B139.0.7258.5&uam=&uamb=0&uap=macOS&uapv=10_15_7&uaw=0&ul=ko-kr&_s=1&tag_exp=115938466~115938469~120213116~120385423~124324574~124324582~124706730~124706738&sid=1796714265&sct=1&seg=0&dl=https%3A%2F%2Fwww.hi.co.kr%2FserviceAction.do%3FmenuId%3D100932&dt=%EB%B3%B4%ED%97%98%EC%83%81%ED%92%88%EA%B3%B5%EC%8B%9C&en=page_view&_fv=1&_ss=1&tfd=4030",
+  "method": "POST",
+  "status": 204,
+  "ctype": "text/plain",
+  "post": "",
+  "body": null
+ },
+ {
+  "url": "https://www.google.com/rmkt/collect/936146233/?random=1796714265420&cv=11&fst=1796714265420&fmt=8&bg=ffffff&guid=ON&async=1&gtm=45be6c41v9100392900z872067279za20gzb72067279zd72067279xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~118131808~120213116~120385422~123322203~124324574~124324582~124664541~124689245~124706730~124706738&u_w=1440&u_h=1000&url=https%3A%2F%2Fwww.hi.co.kr%2FserviceAction.do%3FmenuId%3D100932&rcb=15&frm=0&tiba=%EB%B3%B4%ED%97%98%EC%83%81%ED%92%88%EA%B3%B5%EC%8B%9C&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=713259510.1796714264&uaa=x86&uab=64&uafvl=Not%253BA%253DBrand%3B99.0.0.0%7CHeadlessChrome%3B139.0.7258.5%7CChromium%3B139.0.7258.5&uamb=0&uam=&uap=macOS&uapv=10_15_7&uaw=0&_tu=CA&ept=68&gcp=5",
+  "method": "POST",
+  "status": 200,
+  "ctype": "",
+  "post": "",
+  "body": null
+ },
+ {
+  "url": "https://www.google.com/ccm/collect?rcb=15&frm=0&apvc=0&ae=g&auid=713259510.1796714264&dt=%EB%B3%B4%ED%97%98%EC%83%81%ED%92%88%EA%B3%B5%EC%8B%9C&tid=AW-936146233&dl=https%3A%2F%2Fwww.hi.co.kr%2FserviceAction.do%3FmenuId%3D100932&scrsrc=www.googletagmanager.com&rnd=849625868.1796714264&navt=n&npa=0&_tu=CA&gtm=45be6c41v9100392900z872067279za20gzb72067279zd72067279xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~118131808~120213116~120385422~123322203~124324574~124324582~124664541~124689245~124706730~124706738&tft=1796714265511&tfd=4183&tids=AW-936146233&fmt=8",
+  "method": "POST",
+  "status": 200,
+  "ctype": "",
+  "post": "",
+  "body": null
+ },
+ {
+  "url": "https://bzr.openai.com/v1/sdk/events?pid=XM9nMs5isy6vZnpWGahkz1&st=oaiq-web&sv=0.1.105&t=1796714266090&ec=2",
+  "method": "POST",
+  "status": 202,
+  "ctype": "",
+  "post": "{\"obref\":\"d9a66ed4-f177-42fc-b492-7ad0d73e346a\",\"events\":[{\"test_session_id\":null,\"type\":\"openai::sdk_init\",\"timestamp_ms\":1796714264504,\"id\":\"a08d895d-24d3-4a1c-b864-21782d04a14c\",\"source_url\":\"https://www.hi.co.kr/serviceAction.do\",\"data\":{\"type\":\"sdk_lifecycle\"}},{\"test_session_id\":null,\"type\":\"oai::diagnostic\",\"timestamp_ms\":1796714264505,\"id\":\"0c3a773e-cc85-42fc-96dd-a7cd50a34604\",\"data\":{\"type\":\"diagnostic\",\"schema_version\":1,\"dropped_event_count\":0,\"dropped_event_reason_counts\":{},\"dropped_event_name_counts\":{},\"dropped_event_phase_counts\":{},\"consent\":true,\"is_first_visit_in_session\":t",
+  "body": null
+ },
+ {
+  "url": "https://www.hi.co.kr/ajax.xhi",
+  "method": "POST",
+  "status": 200,
+  "ctype": "application/json; charset=UTF-8",
+  "post": "{\"header\":{\"gId\":\"1a433acba55e533125048765487300\",\"tranId\":\"HHCA0310M38S\",\"channelId\":\"HI-HOME\",\"clientIp\":\"127.0.0.1\",\"menuId\":\"100932\",\"loginId\":null},\"request\":{}}",
+  "body": "b025.json",
+  "body_bytes": 5878172
+ }
+]

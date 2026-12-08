@@ -1,0 +1,17 @@
+[
+ {
+  "href": "https://carinfo.knia.or.kr/lmxsrv/law/icnyLawList.do#none",
+  "text": "약관·상품설명서",
+  "onclick": ""
+ },
+ {
+  "href": "https://carinfo.knia.or.kr/lmxsrv/law/lawDetail.do?SEQ=3&LAWGROUP=1",
+  "text": "자동차보험 표준약관",
+  "onclick": ""
+ },
+ {
+  "href": "https://carinfo.knia.or.kr/lmxsrv/law/icnyLawList.do",
+  "text": "보험사별 약관",
+  "onclick": ""
+ }
+]

@@ -1,0 +1,20 @@
+[
+ {
+  "url": "https://www.e-insmarket.or.kr/js/jquery.mousewheel.min.js?_=1796714514140",
+  "method": "GET",
+  "status": 200,
+  "ctype": "application/x-javascript",
+  "post": "",
+  "body": "b000.txt",
+  "body_bytes": 2784
+ },
+ {
+  "url": "https://www.e-insmarket.or.kr/bm-collect/detect?tenantId=onprem&domainName=e-insmarket.or.kr&loginId=&sessionId=mxedffrk-dwukgetz658voslq&pageUrl=%2Fmins%2FminsInsList.knia&queryString=prdtSmlClsCd%3DG004&devTool=&agentTag=BM-browser-agent-1.6.1&userBehavior=&hreferrer=&atn=Selenium&scr=",
+  "method": "GET",
+  "status": 200,
+  "ctype": "application/json;charset=UTF-8",
+  "post": "",
+  "body": "b001.json",
+  "body_bytes": 156
+ }
+]
