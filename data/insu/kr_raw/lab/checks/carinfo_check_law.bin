@@ -1,0 +1,490 @@
+
+
+
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+
+
+
+
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+<link rel="SHORTCUT ICON" href="/favicon.png"/>
+
+<title>자동차보험 종합포털</title>
+<link rel="stylesheet" type="text/css" href="/css/service/common.css" />
+<link rel="stylesheet" type="text/css" href="/css/service/sub.css" />
+<link rel="stylesheet" type="text/css" href="/css/service/pop.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/select2.min.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/etc.css" />
+<link type="text/css" rel="stylesheet" href="/jquery/ui/jquery-ui-1.12.1.css" />
+<link type="text/css" rel="stylesheet" href="/css/service/jquery.bxslider.css" />
+
+<style type="text/css" media="print">
+	.noprint{display :none;}
+</style>
+<style type="text/css" media="screen">
+	.onlyprint{display :none;}
+</style>
+<style type="text/css">
+	#showPageSelect {width: 100px; float: right; text-align: right;}
+</style>
+
+<script type="text/javascript" src="/jquery/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/javascript/service/common.js"></script>
+<script type="text/javascript" src="/javascript/service/select2.min.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/jquery.dotdotdot.min.js"></script>
+<script type="text/javascript" src="/lmxsrv/jquery-ui-1.10.4/js/jquery-ui-1.10.4.custom.min.js"></script>
+<script type="text/javascript" src="/jquery/placeholders.min.js"></script>
+<script type="text/javascript" src="/jquery/jquery.bxslider.js"></script>
+<script type="text/javascript" src="/jquery/style.js"></script>
+<script type="text/javascript">
+// 모바일 체크
+var filter = "win16|win32|win64|mac|macintel";
+var mobileAt = false;
+if(navigator.platform) {
+	if(filter.indexOf(navigator.platform.toLowerCase()) < 0){
+		mobileAt = true;
+		console.log('MOBILE CONN : ' + navigator.platform.toLowerCase());
+	}
+	else {
+		mobileAt = false;
+		console.log('PC CONN : ' + navigator.platform.toLowerCase());
+	}
+}
+</script>
+
+<div id="dialog-modal" title="처리 중..." style="text-align: center; display: none;">
+  <p style="font-size: 12px; font-weight: bold;">처리 중 입니다. 잠시만 기다려 주십시오.</p>
+</div>
+
+<div id="dialog-frame" title="" style="display: none; padding: 0px;">
+	<iframe name="iframeDialog" id="iframeDialog" src="" width="0" height="0" frameborder="0" style="display: none; border: 0;"></iframe>
+</div>
+<meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+
+<script type="text/javascript" src="/lmxmng/javascript/common.js"></script>
+<script type="text/javascript" src="/lmxsrv/javascript/bbs.js"></script>
+<script type="text/javascript" src="/lmxmng/javascript/pageing.js"></script>
+<script type="text/javascript" src="/lmxsrv/jquery-ui-1.10.4/development-bundle/ui/minified/i18n/jquery.ui.datepicker-ko.min.js"></script>
+<script type="text/javascript">
+
+	$(document).ready(function(){	
+	});
+	
+	function doPopup(url) {
+		window.open(url);
+	}
+</script>
+</head>
+<body>
+<iframe name="fileIframe" style="display: none;" width="0" height="0" frameborder="0" title="파일다운로드"></iframe>
+<div id="wrap">
+	<!-- header -->
+	<header id="header">
+		<div class="gnb-area">
+			
+
+
+
+
+<!-- 통합검색추천검색어종류코드 -->
+<link rel="SHORTCUT ICON" href="/favicon.png"/>
+
+
+
+
+<script type="text/javascript" src="/lmxsrv/javascript/lmxUtil.js"></script>
+
+
+
+
+
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+
+<script type="text/javascript">	
+	$(document).ready(function(){
+		/* 
+		if(location.protocol === "http:"){
+			if(location.hostname != "localhost" && location.hostname != "127.0.0.1" && location.hostname != "172.100.30.14" && location.hostname != "172.100.30.114" && location.hostname != "172.17.1.212"){
+				location.href = "https://"+location.host+location.pathname+location.search;
+			}
+		}
+		 */
+		$(".doorBtn").show();
+		$(".tree .doorBtn i").click(function(){
+			showTree();
+		});		
+	});
+	
+	function showTree(){
+		$(".doorBtn").show();
+		$(".tree .doorBtn i").toggleClass("openBtn");
+		$(".tree").toggleClass("closeFrame");
+		$(".mc_wrap, .m_board, .contents_wrap").toggleClass("expandFrame");		
+	}	
+	
+	function doUnitySearch() {
+		if($("#searchText").val() == '' ){
+			alert("검색어를 입력해 주세요.");
+			return false;
+		}else{
+			$("#reSearchText").val($("#searchText").val());
+			$("#searchForm").attr("action", "/lmxsrv/cmmn/unitySearchList.do");
+			$("#searchForm").submit();
+		}
+	}
+	
+	
+	function doRecSearch(keyWord) {
+		$("#searchText").val(keyWord);
+		doUnitySearch();
+	}
+	
+	function doFocusSrchTx() {
+		$('#searchText').focus();
+	}
+</script>
+<div class="top-menu after">
+	<h1>
+		<a href="/lmxsrv/main/main.do" title="손해보험협회 자동차보험 종합포털 타이틀" >
+			<img src="/images/service/common/logo.png" alt="손해보험협회 자동차보험 종합포털 로고"/>
+		</a>
+	</h1>
+	<ul class="top-right">
+		<li class="link-guide"><a href="/Intro.page">자동차보험 종합포털이란?</a></li>
+		<li class="btn-top">
+			<button class="btn-tm search" name="검색" onclick="doFocusSrchTx();"><span class="read-only">검색창</span></button>
+			<!--상세검색창-->
+			<div class="sbox-wrap">
+				<div class="sbox-inner">
+					
+					<div class="search-word">
+					<form id="searchForm" action="/lmxsrv/law/icnyLawList.do?searchCode=001&amp;pageIndex=1" method="post">
+						<input type="hidden" name="collection" value="ALL">
+						<input type="hidden" name="requery" id="reSearchText">
+						<input type="hidden" name="page" value="1">
+						<label for="search" class="label-hide">검색하기</label>
+						<input type="text" id="searchText" name="query" placeholder="검색어를 입력해주세요" maxlength="30">
+						<script type="text/javascript">
+							$('#searchText').keydown( function(event){
+						    	if (event.keyCode == 13)  doUnitySearch();
+							});
+						</script>
+						<button class="btn-sword" onclick="doUnitySearch(); return false;"><span class="read-only">검색하기</span></button>
+					</form>
+					</div>
+					<div class="latest-word">
+						<dl>
+							<dt>인기검색어</dt>
+							<dd>
+								
+									<a href="#none" onclick="doRecSearch('자동차보험');">#자동차보험</a>
+								
+									<a href="#none" onclick="doRecSearch('다이렉트');">#다이렉트</a>
+								
+									<a href="#none" onclick="doRecSearch('사고비율');">#사고비율</a>
+								
+							</dd>
+						</dl>
+					</div>
+				</div>
+			</div>
+			<!--상세검색창-->
+			<button class="btn-tm sitemap"><span class="txt-blind">사이트맵</span></button>
+		</li>
+	</ul>
+</div>
+
+				<!--GNB 메뉴-->
+				
+
+
+
+
+<div class="nav-wrap">
+	<ul class="nav after">
+		<li class="gnb00">
+			<a href="#none" title="정보포털서비스">정보포털서비스</a>
+			<ul class="sub-gnb">
+				<li><a href="/lmxsrv/adscSvc/adscSvcList.do" title="정보포털서비스">정보포털서비스</a></li>
+				<li><a href="/lmxsrv/adscSvc/adrviList.do" title="대리운전자 보험계약확인">대리운전자 보험계약확인</a></li>
+			</ul>
+		</li>
+		<li class="gnb01">
+			<a href="#none" title="약관&middot;상품설명서">약관&middot;상품설명서</a>
+			<ul class="sub-gnb">
+				
+				
+					
+						
+						<li><a href="/lmxsrv/law/lawDetail.do?SEQ=3&LAWGROUP=1" title="자동차보험 표준약관">자동차보험 표준약관</a></li>
+					
+						
+						<li><a href="/lmxsrv/law/lawDetail.do?SEQ=4&LAWGROUP=1" title="자동차보험 표준상품설명서">자동차보험 표준상품설명서</a></li>
+					
+				
+				<li><a href="/lmxsrv/law/icnyLawList.do" title="보험사별 약관">보험사별 약관</a></li>
+			</ul>
+		</li>
+		<li class="gnb02">
+			<a href="#none" title="정보검색서비스">정보검색서비스</a>
+			<ul class="sub-gnb">
+				<li><a href="/lmxsrv/usfulInfo/usfulInfoList.do" title="정보검색서비스">정보검색서비스</a></li>
+			</ul>
+		</li>
+		<li class="gnb03">
+			<a href="#none" title="상담창구">상담창구</a>
+			<ul class="sub-gnb">
+				<li><a href="/lmxsrv/cnswc/faqList.do?chosenTab=subCode0&searchCode=0010" title="자주하는 질문">자주하는 질문</li>
+				<li><a href="/lmxsrv/cnswc/icnyCnswcList.do" title="보험사별 상담창구">보험사별 상담창구</li>
+			</ul>
+		</li>
+		<li class="gnb04">
+			<a href="#none" title="공지사항">공지사항</a>
+			<ul class="sub-gnb">
+				<li><a href="/lmxsrv/bbs/bbslist.do?seq_bbs_type=1" title="공지사항">공지사항</a></li>
+			</ul>
+		</li>
+	</ul>
+	<a href="#none" class="btn-sgclose"><span class="read-only">닫기</span></a>
+</div>
+<div class="bg-sub-gnb"></div>
+
+<script type="text/javascript">
+	var url = location.href;
+	if(url.indexOf("lawListManager.do") != -1 && url.indexOf("LAWGROUP=1") != -1){
+		$(".gnb00").addClass("on");
+	} else if (url.indexOf("lawDeptListManager.do") != -1 && url.indexOf("LAWGROUP=1") != -1) {
+		$(".gnb00").addClass("on");
+	} else if(url.indexOf("lawListManager.do") != -1 && url.indexOf("LAWGROUP=2") != -1){
+		$(".gnb01").addClass("on");
+	} else if(url.indexOf("lawNewList.do") != -1){
+		$(".gnb01").addClass("on");
+	} else if(url.indexOf("Attach") != -1){
+		$(".gnb02").addClass("on");
+	} else if(url.indexOf("") != -1){
+		$(".gnb03").addClass("on");
+	} else if(url.indexOf("?seq_bbs_type=1") != -1){
+		$(".gnb04").addClass("on");
+	}else if (url.indexOf("/bbsDept/") != -1) {
+		//$(".gnb03").addClass("on");
+	}
+</script>
+		</div>
+	</header>
+	<!-- header -->
+	
+	<!-- container -->
+	<div id="container">
+		<div class="title-box">
+			<div class="title-box-inner">
+				<h2>보험사별 약관</h2>
+				<ul class="location">
+					<li>HOME</li>
+					<li><span class="read-only">의 하위메뉴</span>약관·상품설명서</li>
+					<li><span class="read-only">의 하위메뉴</span>보험사별 약관</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="content">
+			<ul class="company-list">
+				
+					<li>
+						<p class="cl-logo"><img src="/lmxdata/0010/0010_6350646641926171150.png" alt="메리츠화재보험주식회사"/></p>
+						<div class="cl-con">
+							<h4>메리츠화재보험주식회사</h4>
+							
+							<button class="btn-basic03 btn-icon" title="팝업열림" onclick="doPopup('http://www.meritzfire.com/disclosure/product-announcement/product-list.do#!/');"><span>개인용 약관</span></button>
+							
+						</div>
+					</li>
+				
+					<li>
+						<p class="cl-logo"><img src="/lmxdata/0010/0010_4288732563987725045.png" alt="한화손해보험주식회사"/></p>
+						<div class="cl-con">
+							<h4>한화손해보험주식회사</h4>
+							
+							<button class="btn-basic03 btn-icon" title="팝업열림" onclick="doPopup('http://www.hwgeneralins.com/notice/ir/product-ing01.do');"><span>개인용 약관</span></button>
+							
+						</div>
+					</li>
+				
+					<li>
+						<p class="cl-logo"><img src="/lmxdata/0010/0010_1864348814797537510.png" alt="롯데손해보험주식회사"/></p>
+						<div class="cl-con">
+							<h4>롯데손해보험주식회사</h4>
+							
+							<button class="btn-basic03 btn-icon" title="팝업열림" onclick="doPopup('http://www.lotteins.co.kr/web/C/D/H/cdh190.jsp');"><span>개인용 약관</span></button>
+							
+						</div>
+					</li>
+				
+					<li>
+						<p class="cl-logo"><img src="/lmxdata/0010/0010_4717662401243491347.png" alt="MG손해보험주식회사"/></p>
+						<div class="cl-con">
+							<h4>MG손해보험주식회사</h4>
+							
+							<button class="btn-basic03 btn-icon" title="팝업열림" onclick="doPopup('http://www.mggeneralins.com/PB031210DM.scp?menuId=MN0803006');"><span>개인용 약관</span></button>
+							
+						</div>
+					</li>
+				
+					<li>
+						<p class="cl-logo"><img src="/lmxdata/0010/0010_6186710198206948806.png" alt="흥국화재해상보험주식회사"/></p>
+						<div class="cl-con">
+							<h4>흥국화재해상보험주식회사</h4>
+							
+							<button class="btn-basic03 btn-icon" title="팝업열림" onclick="doPopup('http://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do');"><span>개인용 약관</span></button>
+							
+						</div>
+					</li>
+				
+					<li>
+						<p class="cl-logo"><img src="/lmxdata/0010/0010_158101757312167575.png" alt="삼성화재해상보험주식회사"/></p>
+						<div class="cl-con">
+							<h4>삼성화재해상보험주식회사</h4>
+							
+							<button class="btn-basic03 btn-icon" title="팝업열림" onclick="doPopup('http://www.samsungfire.com/page/VH.REIF0011.do?main_area=PC_M1_7');"><span>개인용 약관</span></button>
+							
+						</div>
+					</li>
+				
+					<li>
+						<p class="cl-logo"><img src="/lmxdata/0010/0010_2842155217934637755.png" alt="현대해상화재보험주식회사"/></p>
+						<div class="cl-con">
+							<h4>현대해상화재보험주식회사</h4>
+							
+							<button class="btn-basic03 btn-icon" title="팝업열림" onclick="doPopup('http://www.hi.co.kr/bin/CI/ON/CION3200G.jsp');"><span>개인용 약관</span></button>
+							
+						</div>
+					</li>
+				
+					<li>
+						<p class="cl-logo"><img src="/lmxdata/0010/0010_3222310033426182625.png" alt="KB손해보험주식회사"/></p>
+						<div class="cl-con">
+							<h4>KB손해보험주식회사</h4>
+							
+							<button class="btn-basic03 btn-icon" title="팝업열림" onclick="doPopup('http://www.kbinsure.co.kr/nxt.ec?n=ABDJpw');"><span>개인용 약관</span></button>
+							
+						</div>
+					</li>
+				
+					<li>
+						<p class="cl-logo"><img src="/lmxdata/0010/0010_4567600316657803441.png" alt="DB손해보험주식회사"/></p>
+						<div class="cl-con">
+							<h4>DB손해보험주식회사</h4>
+							
+							<button class="btn-basic03 btn-icon" title="팝업열림" onclick="doPopup('https://www.idbins.com/FWMAIV1534.do');"><span>개인용 약관</span></button>
+							
+						</div>
+					</li>
+				
+					<li>
+						<p class="cl-logo"><img src="/lmxdata/0010/0010_7446852364798202094.png" alt="AXA손해보험주식회사"/></p>
+						<div class="cl-con">
+							<h4>AXA손해보험주식회사</h4>
+							
+							<button class="btn-basic03 btn-icon" title="팝업열림" onclick="doPopup('http://www.axa.co.kr/AsianPlatformInternet/html/axacms/common/intro/disclosure/insurance/onsale_01.html');"><span>개인용 약관</span></button>
+							
+						</div>
+					</li>
+				
+					<li>
+						<p class="cl-logo"><img src="/lmxdata/0010/0010_6595194357527786671.jpg" alt="하나손해보험주식회사"/></p>
+						<div class="cl-con">
+							<h4>하나손해보험주식회사</h4>
+							
+							<button class="btn-basic03 btn-icon" title="팝업열림" onclick="doPopup('http://www.educar.co.kr/w/disclosure/product/saleProduct');"><span>개인용 약관</span></button>
+							
+						</div>
+					</li>
+				
+					<li>
+						<p class="cl-logo"><img src="/lmxdata/0010/0010_3208330973882517456.png" alt="캐롯손해보험주식회사"/></p>
+						<div class="cl-con">
+							<h4>캐롯손해보험주식회사</h4>
+							
+							<button class="btn-basic03 btn-icon" title="팝업열림" onclick="doPopup('https://www.carrotins.com/desktop/disclosure/sale/');"><span>개인용 약관</span></button>
+							
+						</div>
+					</li>
+				
+			</ul>
+		</div>
+	
+	
+	</div>
+	<!-- container -->
+	
+	<!-- footer -->
+	
+<script type="text/javascript">
+	$(document).ready(function(){
+		//mobileViewButton
+		if(mobileAt != undefined && mobileAt == true) {
+			$("#mobileViewButton").show();
+		} 
+		
+		//패밀리사이트
+		$(".selectBox00").select2({
+			minimumResultsForSearch: Infinity
+		});
+		
+		// main visual bxslider
+		$('.mv-img').bxSlider({
+			mode: 'fade',
+			speed:5000,
+			pager:'true',
+			auto:'true',
+			autoStart:'true',
+			autoControls:'true',
+			autoControlsSelector:'.control-box',
+			onSliderLoad: function(){
+				$('.visual-area .bx-pager').appendTo('.visual-area .vbtn-inner');
+			}
+		});
+		
+		// main banner bxslider
+		var szoneSlider = $('.slider-zone').bxSlider({
+			moveSlides : 4,
+			maxSlides : 4,
+			slideWidth: 700,
+			speed:3000,
+			pager:'true',
+			auto:'true',
+			autoStart:'true',
+			autoControls:'true',
+			autoControlsSelector:'.b-control-box'
+		});
+	});
+	
+</script>
+<footer id="footer">
+	<div class="footer-inner">
+		<p class="address">
+			<span>서울시 종로구 종로1길 50, 케이트윈타워 B동 16층</span>
+			<span>대표전화 : 02-3702-8500</span>
+			<span>사업자번호 : 102-82-04254</span>
+		</p>
+		<p class="copyright">COPYRIGHT (C) <font class="currentFullYear"></font> GENERAL INSURANCE ASSOCIATION OF KOREA. AII RIGHTS RESERVED.</p>
+		<a href="#none" class="btn-top" title="최상단으로 이동"><img src="../../images/service/common/btn_top.png" alt="최상단으로 이동"/></a>
+		<a href="/lmxsrv/mobile/main.do" class="btn-basic02 color01 btn-mobile" title="Mobile 버전으로 보기" id="mobileViewButton" style="display:none;">Mobile 버전으로 보기</a>
+	</div>
+    <script type="text/javascript">
+        var date1 = new Date();
+        var fullYear = date1.getFullYear();
+        $('.currentFullYear').text(fullYear);
+        </script>
+</footer>	
+	<!-- footer -->	
+</div>
+</body>
+</html>

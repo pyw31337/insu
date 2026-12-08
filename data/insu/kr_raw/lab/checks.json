@@ -1,0 +1,152 @@
+[
+ {
+  "slug": "hyundai_check_list",
+  "method": "POST",
+  "url": "https://www.hi.co.kr/ajax.xhi",
+  "status": 200,
+  "ctype": "application/json; charset=UTF-8",
+  "bytes": 6102770,
+  "pdf": false,
+  "head": "{\"data\":{\"repInsCd\":null,\"slYProdList\":[{\"clsCd10\":null,\"clsCd11\":null,\"clsCd12\":null,\"clsCd13\":null,\"clsCd14\":null,\"clsCd15\":null,\"prodCatCd\":\"0100\",\"searchKeyword\":null,\"opnDt\":null,\"insCd\":null,\"rgpIp\":null,\"clauApnfl",
+  "rows": 0,
+  "pdf_links": 0
+ },
+ {
+  "slug": "hyundai_check_resolve",
+  "method": "POST",
+  "url": "https://www.hi.co.kr/ajax.xhi",
+  "status": 200,
+  "ctype": "application/json; charset=UTF-8",
+  "bytes": 861,
+  "pdf": false,
+  "head": "{\"data\":{\"apnflId2\":null,\"uploadPath\":null,\"originalFileNm\":\"03.약관_20260101_(_)IoT제휴안심상해보험.pdf\",\"fileSz\":1692730,\"uploadFileName\":null,\"viwrInstlUrl\":null,\"imgReplCnts\":null,\"epsRnk\":0,\"height\":0,\"entryPathFlag\":null,\"se",
+  "rows": 0,
+  "pdf_links": 2
+ },
+ {
+  "slug": "heungkuk_check_download",
+  "method": "GET",
+  "url": "https://www.heungkukfire.co.kr/common/download.do",
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "bytes": 194,
+  "pdf": false,
+  "head": "<SCRIPT LANGUAGE='JavaScript'> <!-- alert('파일을 다운로드하는데 실패했습니다. \\n파일이 지정한 경로에 없습니다.'); history.back(); //--> </SCRIPT> ",
+  "rows": 0,
+  "pdf_links": 0
+ },
+ {
+  "slug": "heungkuk_check_page2",
+  "method": "POST",
+  "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "bytes": 290747,
+  "pdf": false,
+  "head": " <!DOCTYPE html> <html lang=\"ko\"> <head> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"> <meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"> <title>보험상품공시 | 흥국화재</title> <META http-equiv=\"Expires\" c",
+  "rows": 44,
+  "pdf_links": 99
+ },
+ {
+  "slug": "meritz_check_post",
+  "method": "POST",
+  "url": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do",
+  "status": 200,
+  "ctype": "text/html;charset=UTF-8",
+  "bytes": 42597,
+  "pdf": false,
+  "head": " <!DOCTYPE html> <!--[if IE 7]><html lang=\"ko\" class=\"ie7\"><![endif]--> <!--[if IE 8]><html lang=\"ko\" class=\"ie8\"><![endif]--> <!--[if IE 9]><html lang=\"ko\" class=\"ie9\"><![endif]--> <!--[if gt IE 9]><!--><html lang=\"ko\">",
+  "rows": 0,
+  "pdf_links": 0
+ },
+ {
+  "slug": "meritz_check_mobile",
+  "method": "GET",
+  "url": "https://m.meritzfire.com/disclosure/product-announcement/product-list.do",
+  "status": 200,
+  "ctype": "text/html;charset=UTF-8",
+  "bytes": 36876,
+  "pdf": false,
+  "head": " <!DOCTYPE html> <!--[if IE 7]><html lang=\"ko\" class=\"ie7\"><![endif]--> <!--[if IE 8]><html lang=\"ko\" class=\"ie8\"><![endif]--> <!--[if IE 9]><html lang=\"ko\" class=\"ie9\"><![endif]--> <!--[if gt IE 9]><!--><html lang=\"ko\">",
+  "rows": 0,
+  "pdf_links": 0
+ },
+ {
+  "slug": "hana_check_mobile",
+  "method": "GET",
+  "url": "https://m.hanainsure.co.kr/w/disclosure/product/saleProduct",
+  "status": null,
+  "ctype": "",
+  "bytes": 0,
+  "error": "HTTPSConnectionPool(host='m.hanainsure.co.kr', port=443): Max retries exceeded with url: /w/disclosure/product/saleProduct (Caused by ConnectTimeoutError(<urlli"
+ },
+ {
+  "slug": "hana_check_download",
+  "method": "GET",
+  "url": "https://www.hanainsure.co.kr/download/prd",
+  "status": null,
+  "ctype": "",
+  "bytes": 0,
+  "error": "HTTPSConnectionPool(host='www.hanainsure.co.kr', port=443): Max retries exceeded with url: /download/prd?instype=74800&spctype=0&type=agree (Caused by ConnectTi"
+ },
+ {
+  "slug": "nhfire_check_headers",
+  "method": "GET",
+  "url": "https://www.nhfire.co.kr/announce/productAnnounce/retrieveInsuranceProductsAnnounce.nhfire",
+  "status": 400,
+  "ctype": "text/html",
+  "bytes": 154,
+  "pdf": false,
+  "head": "<!DOCTYPE HTML PUBLIC \"-//IETF/DTD HTML 2.0//EN\"> <HTML><HEAD> <TITLE>400 Bad Request</TITLE> </HEAD><BODY> <H1>Request Blocked</H1> </BODY></HTML> ",
+  "rows": 0,
+  "pdf_links": 0
+ },
+ {
+  "slug": "nhfire_check_mobile",
+  "method": "GET",
+  "url": "https://m.nhfire.co.kr/announce/productAnnounce/retrieveInsuranceProductsAnnounce.nhfire",
+  "status": 400,
+  "ctype": "text/html",
+  "bytes": 154,
+  "pdf": false,
+  "head": "<!DOCTYPE HTML PUBLIC \"-//IETF/DTD HTML 2.0//EN\"> <HTML><HEAD> <TITLE>400 Bad Request</TITLE> </HEAD><BODY> <H1>Request Blocked</H1> </BODY></HTML> ",
+  "rows": 0,
+  "pdf_links": 0
+ },
+ {
+  "slug": "kpub_check_post",
+  "method": "POST",
+  "url": "https://kpub.knia.or.kr/productDisc/longTermGuarantee/longTermGuaranteeInf.do",
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "bytes": 335635,
+  "pdf": false,
+  "head": "<!DOCTYPE html> <html lang=\"ko\"> <head> <title>손해보험협회</title> <meta charset=\"UTF-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"naver-site-verification\" content=\"3d748a06896621edcba92e01b45afcfe1ef",
+  "rows": 0,
+  "pdf_links": 0
+ },
+ {
+  "slug": "kpub_check_nonlife",
+  "method": "GET",
+  "url": "https://kpub.knia.or.kr/productDisc/nonlife/nonlifeDisclosure.do",
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "bytes": 344149,
+  "pdf": false,
+  "head": "<!DOCTYPE html> <html lang=\"ko\"> <head> <title>손해보험협회</title> <meta charset=\"UTF-8\"> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\"> <meta name=\"naver-site-verification\" content=\"3d748a06896621edcba92e01b45afcfe1ef",
+  "rows": 0,
+  "pdf_links": 0
+ },
+ {
+  "slug": "carinfo_check_law",
+  "method": "GET",
+  "url": "https://carinfo.knia.or.kr/lmxsrv/law/icnyLawList.do",
+  "status": 200,
+  "ctype": "text/html; charset=UTF-8",
+  "bytes": 17762,
+  "pdf": false,
+  "head": " <!DOCTYPE html PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> <html> <head> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\" /> <meta http-equiv=\"Content-type\" content=\"text/",
+  "rows": 0,
+  "pdf_links": 0
+ }
+]

@@ -1,0 +1,11 @@
+<SCRIPT LANGUAGE='JavaScript'>
+<!-- 
+
+    alert('파일을 다운로드하는데 실패했습니다. \n파일이 지정한 경로에 없습니다.'); 
+
+    history.back(); 
+
+//--> 
+
+</SCRIPT> 
+
