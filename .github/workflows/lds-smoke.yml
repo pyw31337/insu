@@ -1,0 +1,45 @@
+name: LDS smoke — 라이브 핵심 동작
+
+# 정적 페이지 로드만 보는 검사로는 놓치는 것을 잡는다.
+# ① 지도 CCTV 빈 화면 ② law ?q= 미적용 ③ 헤더 중복 ④ 상품 상세 og:title
+# ⑤ 에셋 다크 구분선 ⑥ 첫 목록 미렌더
+# 배포(pages)와 분리한다 — 사이트 배포를 막지 않고 실패만 표시한다.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: '검사할 서비스(csv). 비우면 전체'
+        required: false
+        default: ''
+  schedule:
+    - cron: '0 22 * * *'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Playwright + Chromium 설치
+        run: |
+          npm i --no-save playwright@1.49.0
+          npx playwright install --with-deps chromium
+      - name: 스모크 실행
+        env:
+          CART_ACCESS_COOKIE: ${{ secrets.CART_ACCESS_COOKIE }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          node tools/lds-smoke.mjs --base https://pyw31337.github.io ${ONLY:+--only "$ONLY"}
+      - name: 결과·실패 스크린샷 남기기
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lds-smoke-${{ github.run_id }}
+          path: |
+            reports/lds-smoke-*.json
+            reports/lds-smoke-*/
+          if-no-files-found: ignore
