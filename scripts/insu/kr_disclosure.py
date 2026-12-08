@@ -187,9 +187,24 @@ def harvest_hyundai(s: requests.Session, limit_products: int | None = None,
             uniq[(v["sale_start"], v["sale_end"], v["status"])] = v
         p["versions"] = sorted(uniq.values(), key=lambda v: (v["sale_start"] or ""))
 
-    # 첸부파일 경로 확인(캐시에 없는 것만, 실행당 상한)
-    todo = [x for x in dict.fromkeys(pending)][:max_resolve]
-    log(f"[현대해상] 파일 경로 확인 대상 {len(todo)}건 (캐시 {len(files)}건, 남은 미확인 {len(pending)})")
+    # 첸부파일 경로 확인 — "상품마다 가장 최근 판매기간"부터 채운다(실행당 상한, 캐시로 이어감)
+    def _ver_key(v: dict) -> int:
+        return int((v.get("sale_start") or "0000-00-00").replace("-", "") or 0)
+
+    ordered_products = sorted(
+        products.values(),
+        key=lambda p: (0 if any(v["status"] == "판매중" for v in p["versions"]) else 1,
+                       -max((_ver_key(v) for v in p["versions"]), default=0)))
+    queue: list[str] = []
+    for p in ordered_products:
+        for v in sorted(p["versions"], key=_ver_key, reverse=True):
+            for d0 in v["_docs"]:
+                if d0["id"] not in files and d0["id"] not in queue:
+                    queue.append(d0["id"])
+    if pending:
+        queue += [x for x in dict.fromkeys(pending) if x not in queue]
+    todo = queue[:max_resolve]
+    log(f"[현대해상] 파일 경로 확인 대상 {len(todo)}건 (캐시 {len(files)}건, 미확인 {len([x for x in queue if x not in files])})")
     done = 0
     for fid in todo:
         try:

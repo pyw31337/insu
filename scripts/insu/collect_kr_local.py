@@ -40,7 +40,8 @@ from urllib.parse import urljoin, urlparse
 import requests
 
 try:  # 원천별 수집 모듈(한국 IP 전용 공시실·보험다모아)
-    from kr_disclosure import harvest_hyundai, harvest_heungkuk, harvest_mg, harvest_insmarket
+    from kr_disclosure import (harvest_hyundai, harvest_heungkuk, harvest_mg,
+                               harvest_insmarket as harvest_insmarket_catalog)
     KR_DISCLOSURE = True
 except Exception:  # noqa: BLE001
     KR_DISCLOSURE = False
@@ -708,7 +709,7 @@ def main() -> int:
 
     if not wanted or "insmarket" in wanted:
         if KR_DISCLOSURE:
-            r = harvest_insmarket(s)
+            r = harvest_insmarket_catalog(s)
             result["sources"]["insmarket"] = {"items": len(r.get("items") or []),
                                               **(r.get("stats") or {})}
             if r.get("items") and not args.dry_run:
