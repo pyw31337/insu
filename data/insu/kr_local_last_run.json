@@ -1,0 +1,36 @@
+{
+ "at": "2026-12-08T15:42:17+09:00",
+ "country": "KR",
+ "mode": "backfill",
+ "dry_run": false,
+ "sources": {
+  "knia": {
+   "items": 31,
+   "blocked": 0
+  },
+  "kpub": {
+   "insurers": 0,
+   "docs": 0
+  },
+  "insmarket": {
+   "pages": 6,
+   "docs": 0
+  }
+ },
+ "blocked": [
+  {
+   "agency": "손해보험협회 공시실",
+   "url": "https://kpub.knia.or.kr",
+   "status": "no_links",
+   "note": "홈에서 보험사별 공시 링크를 찾지 못함(사이트 구조 변경 가능)"
+  }
+ ],
+ "merged": {
+  "insurers": {},
+  "associations": {
+   "added": 31,
+   "total": 384
+  },
+  "backup": "/Users/pyw31337/Developer/insu/data/insu/backup/20261208T064222Z"
+ }
+}

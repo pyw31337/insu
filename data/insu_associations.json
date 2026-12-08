@@ -1,28 +1,29 @@
 {
  "schema": "letsinsu.associations.v1",
- "updated_at": "2026-12-07T22:25:25+00:00",
+ "updated_at": "2026-12-08T15:42:22+09:00",
  "counts": {
-  "items": 353,
+  "items": 384,
   "by_agency": {
    "금융감독원": 194,
    "보험개발원": 20,
    "보험연구원": 20,
    "생명보험협회": 104,
-   "생명보험협회 소비자포털": 15
+   "생명보험협회 소비자포털": 15,
+   "손해보험협회": 31
   },
   "by_category": {
    "보도자료": 43,
    "연구·통계": 20,
-   "공지": 12,
+   "공지": 22,
    "소비자안내": 60,
    "업계동향": 40,
    "공시": 16,
    "분쟁·판례": 109,
    "통계": 21,
    "보험사기": 3,
-   "자료": 29
+   "자료": 50
   },
-  "sources_ok": 22,
+  "sources_ok": 24,
   "sources_error": 0
  },
  "sources": [
@@ -220,6 +221,24 @@
    "agency_key": "kiri",
    "board": "CEO Report",
    "url": "https://www.kiri.or.kr/report/reportList.do?catId=7",
+   "items": 10,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "url": "https://www.knia.or.kr/data/etc",
+   "items": 10,
+   "status": "ok",
+   "error": null
+  },
+  {
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "공지",
+   "url": "https://www.knia.or.kr/data/notice",
    "items": 10,
    "status": "ok",
    "error": null
@@ -4122,6 +4141,347 @@
    "published_at": null,
    "url": "https://consumer.insure.or.kr/counselCase/dispute/view.do?no=108",
    "department": "판례 · 청구·지급 · 후유장해보험금"
+  },
+  {
+   "id": "knia:732d3c5c7bf5",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "손해보험협회, 「사람 살리는 금융」 릴레이 캠페인 동참",
+   "published_at": "2026-12-02",
+   "url": "https://www.knia.or.kr/data/news/content?index=88779",
+   "department": null
+  },
+  {
+   "id": "knia:dcc31f706392",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "국회 교통안전포럼·함안군·손해보험협회·한국교통안전공단, 「고령자 교통안전 강화 위한 업무협약」 체결",
+   "published_at": "2026-11-30",
+   "url": "https://www.knia.or.kr/data/news/content?index=88777",
+   "department": null
+  },
+  {
+   "id": "knia:74ec6d8e389f",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "손해보험협회, 「자동차보험 경상환자 보상처리 피해 신고센터」 운영",
+   "published_at": "2026-10-08",
+   "url": "https://www.knia.or.kr/data/news/content?index=88765",
+   "department": null
+  },
+  {
+   "id": "knia:efb214d4e96b",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "손해보험 상위 1% 모집종사자 최고의 영예, 「2026 블루리본 컨설턴트」 1,602명 선정",
+   "published_at": "2026-09-30",
+   "url": "https://www.knia.or.kr/data/news/content?index=88762",
+   "department": null
+  },
+  {
+   "id": "knia:f9b09842d07b",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "TS-손보, 안전한 고향길 오늘도 무사고 캠페인 전개",
+   "published_at": "2026-09-22",
+   "url": "https://www.knia.or.kr/data/news/content?index=88760",
+   "department": null
+  },
+  {
+   "id": "knia:a95e0ab7859b",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "「내보험 찾아줌」 이용 시 생명·손해보험협회 운영 여부를 확인하세요",
+   "published_at": "2026-09-22",
+   "url": "https://www.knia.or.kr/data/news/content?index=88759",
+   "department": null
+  },
+  {
+   "id": "knia:bb32a5d2354e",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "「도로교통안전특별회계 도입」위한 입법토론회 개최",
+   "published_at": "2026-09-21",
+   "url": "https://www.knia.or.kr/data/news/content?index=88758",
+   "department": null
+  },
+  {
+   "id": "knia:6f8558a74ab1",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "추석 귀성길, 올해는 9월23일 가장 조심하세요",
+   "published_at": "2026-09-21",
+   "url": "https://www.knia.or.kr/data/news/content?index=88756",
+   "department": null
+  },
+  {
+   "id": "knia:35c8ecdb89a9",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "「국회 보험범죄 방지 연구 포럼」 발족식 및 세미나 개최",
+   "published_at": "2026-09-17",
+   "url": "https://www.knia.or.kr/data/news/content?index=88755",
+   "department": null
+  },
+  {
+   "id": "knia:04e19ae39e8d",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "손해보험협회, 전주지부 개소",
+   "published_at": "2026-09-08",
+   "url": "https://www.knia.or.kr/data/news/content?index=88754",
+   "department": null
+  },
+  {
+   "id": "knia:eacca4a48140",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "공지",
+   "category": "공지",
+   "title": "[채용공고] 2027년도 상반기 손해보험협회 신입직원 채용",
+   "published_at": "2026-12-08",
+   "url": "https://www.knia.or.kr/data/notice/content?index=88783",
+   "department": null
+  },
+  {
+   "id": "knia:88aa7b635ee7",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "공지",
+   "category": "공지",
+   "title": "[채용공고] 손해보험협회 보험설계사 자격시험 외부 부감독관 공모",
+   "published_at": "2026-12-07",
+   "url": "https://www.knia.or.kr/data/notice/content?index=88782",
+   "department": null
+  },
+  {
+   "id": "knia:011436605b7c",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "공지",
+   "category": "공지",
+   "title": "[입찰공고] 판매위탁리스크 측정 지원 시스템 구축",
+   "published_at": "2026-12-07",
+   "url": "https://www.knia.or.kr/data/notice/content?index=88781",
+   "department": null
+  },
+  {
+   "id": "knia:d9324c0d549d",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "공지",
+   "category": "공지",
+   "title": "[안내] 초기 실손보험 가입자 대상 「선택형 할인특약」 및 「계약전환 할인」 제도 시행",
+   "published_at": "2026-11-18",
+   "url": "https://www.knia.or.kr/data/notice/content?index=88773",
+   "department": null
+  },
+  {
+   "id": "knia:cadcabc9bb1a",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "공지",
+   "category": "공지",
+   "title": "[안내] 판매수수료 개편사항 이행 지원센터 운영",
+   "published_at": "2026-07-01",
+   "url": "https://www.knia.or.kr/data/notice/content?index=88726",
+   "department": null
+  },
+  {
+   "id": "knia:a1ebaca6f4d3",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "공지",
+   "category": "공지",
+   "title": "자동차 보험사기 근절 홍보(자동차 보험사기 특별신고·포상기간 안내)",
+   "published_at": "2026-04-01",
+   "url": "https://www.knia.or.kr/data/notice/content?index=88700",
+   "department": null
+  },
+  {
+   "id": "knia:c848503d6b44",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "공지",
+   "category": "공지",
+   "title": "[안내] 웹브라우저(크롬, 엣지) 팝업 차단 해제 방법 안내",
+   "published_at": "2023-04-20",
+   "url": "https://www.knia.or.kr/data/notice/content?index=88362",
+   "department": null
+  },
+  {
+   "id": "knia:f26d04c7a6db",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "공지",
+   "category": "공지",
+   "title": "[안내] 보험설계사 해촉신청서 내용증명 발송처 관련 안내",
+   "published_at": "2022-06-20",
+   "url": "https://www.knia.or.kr/data/notice/content?index=88268",
+   "department": null
+  },
+  {
+   "id": "knia:c916d80688b9",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "공지",
+   "category": "공지",
+   "title": "[안내] 금리인하요구권 법제화",
+   "published_at": "2019-06-11",
+   "url": "https://www.knia.or.kr/data/notice/content?index=87618",
+   "department": null
+  },
+  {
+   "id": "knia:6e056f267ee0",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "공지",
+   "category": "공지",
+   "title": "[안내] 금융거래수반 주소 일괄변경 서비스",
+   "published_at": "2016-01-21",
+   "url": "https://www.knia.or.kr/data/notice/content?index=43625",
+   "department": null
+  },
+  {
+   "id": "knia:34c85441d100",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "新제도(IFRS17 감독회계 및 K-ICS) 지원 실무협의체 질의회신자료(2022년도)",
+   "published_at": "2022-12-21",
+   "url": "https://www.knia.or.kr/data/ifrs17/content?index=88317&pidx=0",
+   "department": null
+  },
+  {
+   "id": "knia:2836a4f49f03",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "손해보험 소비자상담 주요 사례집(6차)",
+   "published_at": "2025-12-18",
+   "url": "https://www.knia.or.kr/data/etc/content?index=88663&pidx=0",
+   "department": null
+  },
+  {
+   "id": "knia:7e58446dbb99",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "보험대리점이 꼭 알아야 할 완전판매 매뉴얼북(2025)",
+   "published_at": "2025-12-05",
+   "url": "https://www.knia.or.kr/data/etc/content?index=88654&pidx=0",
+   "department": null
+  },
+  {
+   "id": "knia:15fdf44a2464",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "개인채무자보호법 금융위 Q&A자료",
+   "published_at": "2025-05-20",
+   "url": "https://www.knia.or.kr/data/etc/content?index=88599&pidx=0",
+   "department": null
+  },
+  {
+   "id": "knia:c98a21508ece",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "보험 판매채널 규제 핸드북(2025)",
+   "published_at": "2025-02-26",
+   "url": "https://www.knia.or.kr/data/etc/content?index=88568&pidx=0",
+   "department": null
+  },
+  {
+   "id": "knia:10f246e19bbb",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "손해보험 소비자상담 주요 사례집(4차)",
+   "published_at": "2023-12-22",
+   "url": "https://www.knia.or.kr/data/etc/content?index=88427&pidx=0",
+   "department": null
+  },
+  {
+   "id": "knia:7f6dddea247e",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "손해보험 소비자상담 주요 사례집(3차)",
+   "published_at": "2022-12-21",
+   "url": "https://www.knia.or.kr/data/etc/content?index=88316&pidx=0",
+   "department": null
+  },
+  {
+   "id": "knia:7c9537505bfd",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "손해보험 소비자상담 주요 사례집(2차)",
+   "published_at": "2021-12-20",
+   "url": "https://www.knia.or.kr/data/etc/content?index=88226&pidx=0",
+   "department": null
+  },
+  {
+   "id": "knia:344ca32e63b1",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "자동차사고 과실비율분쟁 심의사례집(2020)",
+   "published_at": "2020-11-12",
+   "url": "https://www.knia.or.kr/data/etc/content?index=87965&pidx=0",
+   "department": null
+  },
+  {
+   "id": "knia:ae7f8bc7973a",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "자동차사고 과실비율분쟁 상담 사례집",
+   "published_at": "2020-08-26",
+   "url": "https://www.knia.or.kr/data/etc/content?index=87934&pidx=0",
+   "department": null
+  },
+  {
+   "id": "knia:e1b7b2722646",
+   "agency": "손해보험협회",
+   "agency_key": "knia",
+   "board": "자료",
+   "category": "자료",
+   "title": "손해보험 소비자상담 주요 사례집",
+   "published_at": "2020-08-21",
+   "url": "https://www.knia.or.kr/data/etc/content?index=87932&pidx=0",
+   "department": null
   }
  ]
 }
