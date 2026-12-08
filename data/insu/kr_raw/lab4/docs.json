@@ -1,0 +1,104 @@
+{
+ "hyundai_bizCommon": {
+  "status": 200,
+  "bytes": 184269,
+  "hits": [
+   "function goPdfFileView(filePath, fileOrgNm, edmsYn) { if (fileOrgNm == \"_self\") { fileOrgNm = null; } doBizFileDownload(filePath, fileOrgNm, \"Y\", edmsYn); } /** * @alias 파일 다운로드 * @param filePath {String} 파일경로 * @param fileOrgNm ?{String} 파일 원본명. 지정하지 않을 경우 파일 경로의 마지막 / 이후를 파일명으로 지정 * @param preview {String} 파일을 브라우저에 바로 볼지 여부. Y로지정할경우 새창에서 미리보기(이미지/PDF등), N으로 지정할경우 다운로드(default:N) * @param edmsYn EDMS 파일여부. true로 지정할 경우 임시NAS에서 파일 찾음 */ function doBizFileDownload(filePath, fileOrgNm, preview, edmsYn) { if (isNull(filePath)) { if (isEngSite()) { alertInfo(\"File not found.\");",
+   "function doBizFileDownload(filePath, fileOrgNm, preview, edmsYn) { if (isNull(filePath)) { if (isEngSite()) { alertInfo(\"File not found.\"); } else { alertInfo(\"다운로드할 파일이 없습니다.\"); } return; } var type = \"download\"; var isPdf = /\\.pdf$/i.test(filePath); //var isEnabledIOSAppPreview = /\\.(pdf|docx?|xll|xlsx?|pptx?)/.test(filePath); //IOS 앱 미리보기 가능여부 //preview가 Y면 미리보기, preview 옵션을 지정하지 않았을때 pdf는 항상 미리보기로 열림 if (preview == \"Y\" || (isNull(preview) && isPdf)) { type = \"preview\"; } var url = getRestDownloadUrl(type, filePath, fileOrgNm, true, edmsYn); //안드로이드 app "
+  ]
+ },
+ "hyundai_ui_common": {
+  "status": 200,
+  "bytes": 84942,
+  "hits": []
+ },
+ "hyundai_common": {
+  "status": 200,
+  "bytes": 160638,
+  "hits": []
+ },
+ "heungkuk_download": [
+  {
+   "method": "POST",
+   "file": "1796552054837899.pdf",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "disposition": "",
+   "bytes": 194,
+   "pdf": false,
+   "head": "<SCRIPT LANGUAGE='JavaScript'>\n<!-- \n\n    alert('파일을 다운로드하는데 실패했습니다. \\n파일이 지정한 경로에 없습니다.'); \n\n    history.back(); \n\n//--> \n\n</SCRIPT> \n\n"
+  },
+  {
+   "method": "GET",
+   "file": "1796552054837899.pdf",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "disposition": "",
+   "bytes": 194,
+   "pdf": false,
+   "head": "<SCRIPT LANGUAGE='JavaScript'>\n<!-- \n\n    alert('파일을 다운로드하는데 실패했습니다. \\n파일이 지정한 경로에 없습니다.'); \n\n    history.back(); \n\n//--> \n\n</SCRIPT> \n\n"
+  },
+  {
+   "method": "POST",
+   "file": "1796629343106546.pdf",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "disposition": "",
+   "bytes": 194,
+   "pdf": false,
+   "head": "<SCRIPT LANGUAGE='JavaScript'>\n<!-- \n\n    alert('파일을 다운로드하는데 실패했습니다. \\n파일이 지정한 경로에 없습니다.'); \n\n    history.back(); \n\n//--> \n\n</SCRIPT> \n\n"
+  },
+  {
+   "method": "GET",
+   "file": "1796629343106546.pdf",
+   "status": 200,
+   "ctype": "text/html; charset=UTF-8",
+   "disposition": "",
+   "bytes": 194,
+   "pdf": false,
+   "head": "<SCRIPT LANGUAGE='JavaScript'>\n<!-- \n\n    alert('파일을 다운로드하는데 실패했습니다. \\n파일이 지정한 경로에 없습니다.'); \n\n    history.back(); \n\n//--> \n\n</SCRIPT> \n\n"
+  }
+ ],
+ "mg_files": [
+  {
+   "base": "https://www.mggeneralins.com",
+   "status": 404,
+   "ctype": "text/html; charset=UTF-8",
+   "bytes": 1451,
+   "pdf": false
+  },
+  {
+   "base": "https://mggeneralins.com",
+   "error": "HTTPSConnectionPool(host='mggeneralins.com', port=443): Max retries exceeded with url: /ihp_nas/atch"
+  },
+  {
+   "base": "https://www.yebyeol.co.kr",
+   "status": 404,
+   "ctype": "text/html; charset=UTF-8",
+   "bytes": 1451,
+   "pdf": false
+  },
+  {
+   "base": "https://www.mggeneralins.com/mg",
+   "status": 404,
+   "ctype": "text/html; charset=UTF-8",
+   "bytes": 1451,
+   "pdf": false
+  },
+  {
+   "base": "https://www.mggeneralins.com/PB031210DM",
+   "status": 404,
+   "ctype": "text/html; charset=UTF-8",
+   "bytes": 1451,
+   "pdf": false
+  },
+  {
+   "base": "http://www.mggeneralins.com",
+   "status": 404,
+   "ctype": "text/html; charset=UTF-8",
+   "bytes": 1451,
+   "pdf": false
+  }
+ ],
+ "mg_page_ctx": []
+}
