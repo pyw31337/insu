@@ -78,15 +78,15 @@
     return `<span class="logo-fallback ${cls}">${name.slice(0, 4)}</span>`;
   }
 
+  /* 메뉴는 2자 명사 하나로. 홈은 상단 로고를 눌러 이동한다(LDS v4 머리말 규칙). */
   const NAV = [
-    ["home", "index.html", "홈"],
-    ["products", "products.html", "상품 탐색"],
-    ["compare", "compare.html", "스펙 비교"],
-    ["cases", "cases.html", "지급분쟁 사례"],
-    ["rankings", "rankings.html", "순위·통계"],
-    ["news", "news.html", "협회·소식"],
-    ["terms", "terms.html", "가입일별 약관"],
-    ["claim", "claim.html", "청구 판정"],
+    ["products", "products.html", "탐색"],
+    ["compare", "compare.html", "비교"],
+    ["cases", "cases.html", "사례"],
+    ["rankings", "rankings.html", "랭킹"],
+    ["news", "news.html", "소식"],
+    ["terms", "terms.html", "약관"],
+    ["claim", "claim.html", "판정"],
   ];
 
   function headerHTML(page) {
