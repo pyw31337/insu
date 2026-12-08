@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>가입일별 약관 찾기 — 렛츠인슈</title>
-<meta name="description" content="보험사 공시 상품을 판매기간별로 찾아 가입일에 적용되던 약관 원문을 확인합니다.">
+<meta name="description" content="보험사 공시 상품을 14개 보종과 판매기간별로 찾아 가입일에 적용되던 약관 원문을 확인합니다.">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
 <link rel="stylesheet" href="css/insu.css">
 <link rel="stylesheet" href="css/lds-controls.css">
@@ -15,9 +15,12 @@
 <style>
 /* 가입일별 약관 — v3 공통 양식(구분선·여백·타이포) */
 .terms-body{padding-block:26px 90px}
-.terms-controls{display:grid;grid-template-columns:minmax(180px,1fr) minmax(220px,1.6fr) minmax(160px,1fr);gap:10px;margin:0 0 14px}
+.terms-controls{display:grid;grid-template-columns:minmax(140px,1fr) minmax(170px,1fr) minmax(200px,1.6fr) minmax(150px,1fr);gap:10px;margin:0 0 14px}
 .terms-controls select,.terms-controls input{min-width:0;width:100%;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px}
 .terms-controls select:focus,.terms-controls input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.terms-typebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.terms-typebar__label{font-size:11.5px;font-weight:600;color:var(--ink-3);letter-spacing:.05em}
+.terms-typebar__hint{font-size:11.5px;color:var(--ink-3)}
 .terms-note{color:var(--ink-3);font-size:12.5px;line-height:1.7;margin:10px 0 0}
 #sourceStatus:not(:empty){margin:14px 0 4px;border-top:1px solid var(--line)}
 .terms-status{padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:13px;color:var(--ink-2);line-height:1.6}
@@ -36,6 +39,7 @@
 .terms-more{margin-top:22px;height:40px;padding:0 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink-2);font-weight:700}
 .terms-empty{padding:56px 12px;text-align:center;color:var(--ink-3)}
 .terms-warn{color:var(--caution)}
+@media (max-width:900px){.terms-controls{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.terms-controls{grid-template-columns:1fr}.terms-period{grid-template-columns:1fr;gap:4px;padding:11px 0}.terms-card{padding:16px 0}}
 </style>
 <!-- brand:brand-2026-12-07 -->
@@ -49,16 +53,16 @@
 <meta property="og:site_name" content="렛츠인슈">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="렛츠인슈 · 내 보험이 이 사고를 보상할까">
-<meta property="og:description" content="실손부터 암·뇌심장·치매·펫까지 16개 보종, 전 보험사 공시 약관 원문과 금감원 최신 안내.">
+<meta property="og:description" content="실손부터 3대 진단비·치매·펫까지 14개 보종, 전 보험사 공시 약관 원문과 금감원 최신 안내.">
 <meta property="og:url" content="https://pyw31337.github.io/insu/">
 <meta property="og:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="렛츠인슈 — 실손부터 암·뇌심장·치매·펫까지 16개 보종, 전 보험사 공시 약관 원문과 금감원 최신 안내.">
+<meta property="og:image:alt" content="렛츠인슈 — 실손부터 3대 진단비·치매·펫까지 14개 보종, 전 보험사 공시 약관 원문과 금감원 최신 안내.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="렛츠인슈 · 내 보험이 이 사고를 보상할까">
-<meta name="twitter:description" content="실손부터 암·뇌심장·치매·펫까지 16개 보종, 전 보험사 공시 약관 원문과 금감원 최신 안내.">
+<meta name="twitter:description" content="실손부터 3대 진단비·치매·펫까지 14개 보종, 전 보험사 공시 약관 원문과 금감원 최신 안내.">
 <meta name="twitter:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
@@ -69,14 +73,20 @@
   <section class="container page-head">
     <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>가입일별 약관</span></div>
     <h1>가입한 날짜의 약관 원문 찾기</h1>
-    <p class="page-head__desc">같은 상품도 판매기간에 따라 약관이 바뀝니다. 보험사 공시실의 상품·판매기간 목록에서 가입일에 해당하는 버전을 찾고 공식 원문을 엽니다. 가입일 검색은 시작일과 종료일이 검증된 판매기간만 매칭합니다.</p>
+    <p class="page-head__desc">같은 상품도 판매기간에 따라 약관이 바뀝니다. 홈·상품 탐색과 같은 <b>14개 보종</b>으로 걸러 보고, 보험사 공시실의 상품·판매기간 목록에서 가입일에 해당하는 버전을 찾아 공식 원문을 엽니다. 가입일 검색은 시작일과 종료일이 검증된 판매기간만 매칭합니다.</p>
     <div class="page-head__stats" id="summaryStats" aria-live="polite"></div>
   </section>
   <section class="container terms-body">
     <div class="terms-controls">
+      <select id="type" aria-label="보종"></select>
       <select id="insurer" aria-label="보험사"></select>
       <input id="query" type="search" placeholder="상품명 검색 — 실손, 암, 운전자" aria-label="상품명 검색">
       <input id="date" type="date" aria-label="가입일">
+    </div>
+    <div class="terms-typebar" id="typeBar" hidden>
+      <span class="terms-typebar__label">세부 구획</span>
+      <div class="seg" role="group" aria-label="세부 구획" id="typeSeg"></div>
+      <span class="terms-typebar__hint" id="typeHint"></span>
     </div>
     <div id="qualityNote" class="terms-note" aria-live="polite"></div>
     <div id="sourceStatus" aria-label="보험사별 수집 상태"></div>
@@ -88,16 +98,122 @@
 <script>
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return '';const d=new Date(s+'T00:00:00Z');return Number.isNaN(d.valueOf())?'':new Intl.DateTimeFormat('ko-KR',{timeZone:'UTC',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)};
-const state={summary:null,catalog:null,open:new Set(),limit:20};
+const state={summary:null,catalog:null,cats:[],types:{},open:new Set(),limit:20,cat:'',sec:'',map:{},mapFor:''};
+/* 3대 진단비로 접힌 암·뇌심장 — 카드가 아니라 이 카드 안의 구획으로 남는다(14보종 통일). */
+const SECTION_OF={cancer:'critical_illness',brain_heart:'critical_illness'};
+const SECTIONS=[{id:'cancer',name:'암'},{id:'brain_heart',name:'뇌·심장'},{id:'critical_illness',name:'3대 진단'}];
 function stat(label,value){return `<div class="page-head__stat"><b style="display:block;font-size:20px;font-weight:760;color:var(--ink);letter-spacing:-.02em">${Number(value||0).toLocaleString('ko-KR')}</b>${esc(label)}</div>`}
 function safeHref(url){try{const u=new URL(url,location.href);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}}
 function docControl(cat,v,k){const d=v.docs?.[k];if(!d)return '';const label={terms:'약관',method:'사업방법서',summary:'상품요약서'}[k];if(typeof d==='string'){const href=safeHref((cat.base||'')+d);return href?`<a href="${esc(href)}" target="_blank" rel="noopener">${label} ↗</a>`:''}if(d.form&&d.url)return `<button type="button" data-doc="${esc(JSON.stringify(d))}">${label} ↗</button>`;const href=safeHref(d.url?new URL(d.url,cat.base||location.href).href:cat.source);return href?`<a href="${esc(href)}" target="_blank" rel="noopener">${label}(공시실) ↗</a>`:''}
 function submitDoc(d){const u=safeHref(d.url);if(!u)return;const f=document.createElement('form');f.method='POST';f.action=u;f.target='_blank';f.rel='noopener';for(const [k,v] of Object.entries(d.form||{})){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.append(i)}document.body.append(f);f.submit();f.remove()}
 function covers(v,date){if(!v.sale_start||v.sale_start==='0000-00-00'||!/^\d{4}-\d{2}-\d{2}$/.test(v.sale_start))return false;if(v.sale_end&&(!/^\d{4}-\d{2}-\d{2}$/.test(v.sale_end)||v.sale_end<v.sale_start))return false;if(!v.sale_end&&!v.on_sale)return false;return v.sale_start<=date&&(!v.sale_end||v.sale_end>=date)}
+
+/* ---------------------------------------------------------------- 보종 필터 */
+function catOfVersion(v){ return state.map[v.product_name||''] || ''; }
+function catMatches(v){
+  if (!state.cat) return true;
+  const c = catOfVersion(v);
+  if (!c) return false;
+  if (state.sec) return c === state.sec;
+  if (state.cat === 'critical_illness') return c === 'cancer' || c === 'brain_heart' || c === 'critical_illness';
+  return c === state.cat;
+}
+async function loadTypeMap(insurerId){
+  if (state.mapFor === insurerId) return;
+  state.map = {}; state.mapFor = insurerId;
+  if (!insurerId) return;
+  try {
+    const r = await fetch(`data/site/terms-cats/${encodeURIComponent(insurerId)}.json`, {cache:'no-cache'});
+    if (r.ok) state.map = (await r.json()).map || {};
+  } catch { state.map = {}; }
+}
+function renderTypeSeg(){
+  const bar = $('#typeBar'), seg = $('#typeSeg'), hint = $('#typeHint');
+  const cat = state.cats.find(c => c.id === state.cat);
+  const secs = (cat && cat.sections || []).filter(s => s.id !== 'critical_illness');
+  if (!state.cat || secs.length < 2){ bar.hidden = true; seg.innerHTML = ''; hint.textContent = ''; return; }
+  bar.hidden = false;
+  seg.innerHTML = `<button type="button" data-sec="" class="${state.sec===''?'is-on':''}">3대 전체</button>` +
+    secs.map(s => `<button type="button" data-sec="${esc(s.id)}" class="${state.sec===s.id?'is-on':''}" title="상품 ${(s.products||0).toLocaleString()}건 · 원문 ${(s.docs||0).toLocaleString()}건">${esc(s.name)} ${(s.products||0).toLocaleString()}</button>`).join('');
+  seg.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => { state.sec = b.dataset.sec || ''; state.limit = 20; renderTypeSeg(); render(); });
+  const label = state.sec ? (secs.find(s => s.id === state.sec) || {}).name : '암·뇌·심장 전체';
+  hint.textContent = state.sec ? `${label} 구획만 표시` : '3대 진단비로 묶인 암·뇌·심장을 모두 표시';
+}
 function renderStatus(){const ins=state.summary?.insurers||{};$('#sourceStatus').innerHTML=Object.entries(ins).filter(([,v])=>v.status!=='collected').map(([,v])=>`<div class="terms-status"><b>${esc(v.insurer)}</b> · ${esc(v.status==='blocked'?'자동 수집 중단':v.status==='in_progress'?'수집 진행 중':'수집 어댑터 준비 중')} — ${esc(v.reason||v.note||'현재 카탈로그 없음')} ${v.official_url?`<a href="${esc(safeHref(v.official_url))}" target="_blank" rel="noopener">공식 공시실 ↗</a>`:''}</div>`).join('')}
-function render(){const cat=state.catalog;if(!cat){$('#results').innerHTML='<div class="terms-empty">보험사를 선택하면 카탈로그를 불러옵니다.</div>';return}const q=$('#query').value.trim().toLocaleLowerCase('ko');const day=$('#date').value;const groups=new Map();for(const v of cat.versions||[]){const name=v.product_name||'';if(q&&!name.toLocaleLowerCase('ko').includes(q))continue;const key=(v.product_code||name)+(v.variant?'~'+v.variant:'');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(v)}let list=[...groups.entries()].map(([key,vs])=>{vs.sort((a,b)=>(b.sale_start||'').localeCompare(a.sale_start||''));return {key,vs,hit:day?vs.find(v=>covers(v,day)):null}});if(day)list=list.filter(g=>g.hit);list.sort((a,b)=>(b.hit?1:0)-(a.hit?1:0)||(b.vs[0].sale_start||'').localeCompare(a.vs[0].sale_start||''));const missing=Number(state.summary.insurers[$('#insurer').value]?.undated_versions||0),invalid=Number(state.summary.insurers[$('#insurer').value]?.invalid_periods||0);$('#qualityNote').innerHTML=`${esc(cat.insurer)} · 상품 ${list.length.toLocaleString()}종 · 판매기간 ${list.reduce((n,g)=>n+g.vs.length,0).toLocaleString()}개${day?' · 가입일에 판매 중인 검증된 버전만 표시':''} · 날짜 미상 ${missing.toLocaleString()}건 / 기간 오류 ${invalid.toLocaleString()}건은 가입일 매칭에서 제외`;const shown=list.slice(0,state.limit);$('#results').innerHTML=shown.map(g=>{const v0=g.vs[0],idx=g.hit?g.vs.indexOf(g.hit):0,opened=state.open.has(g.key);let items=opened?g.vs:g.vs.slice(Math.max(0,idx-1),idx+3);return `<article class="terms-card"><h2>${esc(v0.product_name||'상품명 미상')}</h2><div class="terms-meta">${esc([v0.line,v0.category].filter(Boolean).join(' · ')||'분류 미상')} · 버전 ${g.vs.length}개${v0.on_sale?' · 판매 중':''}</div>${items.map(v=>{const invalid=!covers(v,v.sale_start||'');const start=fmt(v.sale_start),end=fmt(v.sale_end);const period=invalid?'판매기간 확인 필요':`${start||'판매 시작일 미상'} ~ ${end|| (v.on_sale?'현재(판매중)':'판매 종료일 미상')}`;return `<div class="terms-period ${g.hit===v?'is-match':''}"><span class="terms-period__date">${esc(period)}${g.hit===v?' · 가입일 해당':''}</span><span>${esc(v.topics?.join(' · ')||v.category||'')}</span><span class="terms-period__docs">${['terms','method','summary'].map(k=>docControl(cat,v,k)).join('')||`<a href="${esc(safeHref(cat.source))}" target="_blank" rel="noopener">공식 공시실 ↗</a>`}</span></div>`}).join('')}${g.vs.length>items.length?`<button class="terms-expand" data-expand="${esc(g.key)}">${opened?'접기':`판매기간 ${g.vs.length}개 모두 보기`}</button>`:''}</article>`}).join('')||'<div class="terms-empty">조건에 맞는 상품이 없습니다. 가입일을 지우거나 상품명을 바꿔 보세요.</div>';$('#more').hidden=list.length<=state.limit;document.querySelectorAll('[data-expand]').forEach(b=>b.onclick=()=>{const k=b.dataset.expand;state.open.has(k)?state.open.delete(k):state.open.add(k);render()});document.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>submitDoc(JSON.parse(b.dataset.doc)))}
-async function loadCatalog(){const id=$('#insurer').value;state.open.clear();state.limit=20;state.catalog=null;render();if(!id)return;const r=await fetch(`data/terms/${encodeURIComponent(id)}.json`);if(!r.ok){$('#results').innerHTML='<div class="terms-empty">카탈로그를 불러오지 못했습니다. 이전 화면 결과는 보존되며, 잠시 후 다시 시도해 주세요.</div>';return}state.catalog=await r.json();render()}
-async function init(){try{const r=await fetch('data/terms/summary.json',{cache:'no-cache'});if(!r.ok)throw Error('summary unavailable');state.summary=await r.json();const t=state.summary.totals;$('#summaryStats').innerHTML=stat('보험사 수집',t.insurers_collected)+stat('상품',t.products)+stat('판매기간 버전',t.versions)+stat('가입일 매칭 가능',t.date_searchable);const rows=Object.entries(state.summary.insurers).filter(([,v])=>v.status==='collected');$('#insurer').innerHTML=rows.map(([id,v])=>`<option value="${esc(id)}">${esc(v.insurer)} · ${Number(v.versions).toLocaleString()}개</option>`).join('');renderStatus();$('#insurer').addEventListener('change',loadCatalog);$('#query').addEventListener('input',render);$('#date').addEventListener('change',render);$('#more').addEventListener('click',()=>{state.limit+=20;render()});await loadCatalog()}catch{$('#results').innerHTML='<div class="terms-empty">약관 카탈로그 요약을 읽지 못했습니다. 다시 불러와 주세요.</div>'}}
+
+function render(){
+  const cat=state.catalog;
+  if(!cat){$('#results').innerHTML='<div class="terms-empty">보험사를 선택하면 카탈로그를 불러옵니다.</div>';return}
+  const q=$('#query').value.trim().toLocaleLowerCase('ko');
+  const day=$('#date').value;
+  let typeFiltered=0, unmapped=0;
+  const groups=new Map();
+  for(const v of cat.versions||[]){
+    const name=v.product_name||'';
+    if(q&&!name.toLocaleLowerCase('ko').includes(q))continue;
+    if(state.cat){
+      if(!catOfVersion(v)) { unmapped++; continue; }
+      if(!catMatches(v)){ typeFiltered++; continue; }
+    }
+    const key=(v.product_code||name)+(v.variant?'~'+v.variant:'');
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(v)
+  }
+  let list=[...groups.entries()].map(([key,vs])=>{vs.sort((a,b)=>(b.sale_start||'').localeCompare(a.sale_start||''));return {key,vs,hit:day?vs.find(v=>covers(v,day)):null}});
+  if(day)list=list.filter(g=>g.hit);
+  list.sort((a,b)=>(b.hit?1:0)-(a.hit?1:0)||(b.vs[0].sale_start||'').localeCompare(a.vs[0].sale_start||''));
+  const missing=Number(state.summary.insurers[$('#insurer').value]?.undated_versions||0),invalid=Number(state.summary.insurers[$('#insurer').value]?.invalid_periods||0);
+  const typeName = state.cat ? ((state.cats.find(c=>c.id===state.cat)||{}).short || (state.cats.find(c=>c.id===state.cat)||{}).name || '') : '';
+  const secName = state.sec ? (SECTIONS.find(s=>s.id===state.sec)||{}).name : '';
+  const filterNote = state.cat ? ` · 보종 ${esc(secName || typeName)}${state.sec?'':(state.cat==='critical_illness'?' (암·뇌심장 포함)':'')}` : '';
+  const dropNote = state.cat ? ` · 보종 미분류 ${unmapped.toLocaleString()}건은 보종 필터에서 제외` : '';
+  $('#qualityNote').innerHTML=`${esc(cat.insurer)} · 상품 ${list.length.toLocaleString()}종 · 판매기간 ${list.reduce((n,g)=>n+g.vs.length,0).toLocaleString()}개${filterNote}${day?' · 가입일에 판매 중인 검증된 버전만 표시':''} · 날짜 미상 ${missing.toLocaleString()}건 / 기간 오류 ${invalid.toLocaleString()}건은 가입일 매칭에서 제외${dropNote}`;
+  const shown=list.slice(0,state.limit);
+  $('#results').innerHTML=shown.map(g=>{const v0=g.vs[0],idx=g.hit?g.vs.indexOf(g.hit):0,opened=state.open.has(g.key);let items=opened?g.vs:g.vs.slice(Math.max(0,idx-1),idx+3);return `<article class="terms-card"><h2>${esc(v0.product_name||'상품명 미상')}</h2><div class="terms-meta">${esc([v0.line,v0.category].filter(Boolean).join(' · ')||'분류 미상')} · 버전 ${g.vs.length}개${v0.on_sale?' · 판매 중':''}</div>${items.map(v=>{const invalid=!covers(v,v.sale_start||'');const start=fmt(v.sale_start),end=fmt(v.sale_end);const period=invalid?'판매기간 확인 필요':`${start||'판매 시작일 미상'} ~ ${end|| (v.on_sale?'현재(판매중)':'판매 종료일 미상')}`;return `<div class="terms-period ${g.hit===v?'is-match':''}"><span class="terms-period__date">${esc(period)}${g.hit===v?' · 가입일 해당':''}</span><span>${esc(v.topics?.join(' · ')||v.category||'')}</span><span class="terms-period__docs">${['terms','method','summary'].map(k=>docControl(cat,v,k)).join('')||`<a href="${esc(safeHref(cat.source))}" target="_blank" rel="noopener">공식 공시실 ↗</a>`}</span></div>`}).join('')}${g.vs.length>items.length?`<button class="terms-expand" data-expand="${esc(g.key)}">${opened?'접기':`판매기간 ${g.vs.length}개 모두 보기`}</button>`:''}</article>`}).join('')||'<div class="terms-empty">조건에 맞는 상품이 없습니다. 보종·보험사·가입일을 바꾸거나 상품명을 지워 보세요.</div>';
+  $('#more').hidden=list.length<=state.limit;
+  document.querySelectorAll('[data-expand]').forEach(b=>b.onclick=()=>{const k=b.dataset.expand;state.open.has(k)?state.open.delete(k):state.open.add(k);render()});
+  document.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>submitDoc(JSON.parse(b.dataset.doc)));
+}
+
+async function loadCatalog(){
+  const id=$('#insurer').value;state.open.clear();state.limit=20;state.catalog=null;render();
+  if(!id)return;
+  await loadTypeMap(id);
+  const r=await fetch(`data/terms/${encodeURIComponent(id)}.json`);
+  if(!r.ok){$('#results').innerHTML='<div class="terms-empty">카탈로그를 불러오지 못했습니다. 이전 화면 결과는 보존되며, 잠시 후 다시 시도해 주세요.</div>';return}
+  state.catalog=await r.json();render();
+}
+
+async function init(){
+  try{
+    const r=await fetch('data/terms/summary.json',{cache:'no-cache'});
+    if(!r.ok)throw Error('summary unavailable');
+    state.summary=await r.json();
+    const t=state.summary.totals;
+    $('#summaryStats').innerHTML=stat('보험사 수집',t.insurers_collected)+stat('상품',t.products)+stat('판매기간 버전',t.versions)+stat('가입일 매칭 가능',t.date_searchable);
+    const rows=Object.entries(state.summary.insurers).filter(([,v])=>v.status==='collected');
+    $('#insurer').innerHTML=rows.map(([id,v])=>`<option value="${esc(id)}">${esc(v.insurer)} · ${Number(v.versions).toLocaleString()}개</option>`).join('');
+    renderStatus();
+    /* 보종 목록은 홈·상품 탐색과 같은 14보종(data/site/cats.json)에서 가져온다. */
+    try {
+      const cr=await fetch('data/site/cats.json',{cache:'no-cache'});
+      if(cr.ok){
+        const cats=await cr.json();
+        state.cats=cats.filter(c=>!c.hidden);
+        state.types=Object.fromEntries(cats.map(c=>[c.id,c]));
+      }
+    } catch {}
+    $('#type').innerHTML='<option value="">전체 보종</option>'+state.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.short||c.name)} · 상품 ${Number(c.products||0).toLocaleString()}</option>`).join('');
+    $('#type').addEventListener('change',()=>{state.cat=$('#type').value;state.sec='';state.limit=20;renderTypeSeg();render()});
+    $('#insurer').addEventListener('change',loadCatalog);
+    $('#query').addEventListener('input',render);
+    $('#date').addEventListener('change',render);
+    $('#more').addEventListener('click',()=>{state.limit+=20;render()});
+    await loadCatalog();
+  }catch{
+    $('#results').innerHTML='<div class="terms-empty">약관 카탈로그 요약을 읽지 못했습니다. 다시 불러와 주세요.</div>';
+  }
+}
 init();
 </script>
 <script src="js/v3.js?v=20261208g"></script>

@@ -388,7 +388,9 @@ def doc_coverages(task: dict) -> tuple[str, dict]:
     maybe_table = bool(text) and bool(re.search(r"담보명|급부명|급여명칭|보장명|보장항목|특약명|세부보장명", text))
     if not text:
         maybe_table = True
-    if raw.exists() and maybe_table:
+    # 색인 텍스트에 표 머리글이 없어도 원문 PDF에 표가 있는 경우가 있다(예: 삼성화재
+    # '● 보험금 지급사유, 지급금액' 형식). force_pdf 면 PDF를 직접 연다.
+    if raw.exists() and (maybe_table or task.get("force_pdf")):
         try:
             data = raw.read_bytes()
             if data[:4] == b"%PDF":

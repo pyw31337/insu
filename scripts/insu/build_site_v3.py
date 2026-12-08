@@ -298,6 +298,37 @@ def main() -> int:
     sec_counts: dict[str, dict] = defaultdict(lambda: {"products": 0, "insurers": set(), "versions": 0})
     sec_docs: dict[str, set] = defaultdict(set)
     sec_cov_stats: dict[str, dict[str, dict[str, list[int]]]] = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
+    # 보종 카드에서 바로 내려갈 '최근 상품·최근 원문' — claim.html 보종 탐색이 쓴다(14보종 통일, 2026-12-09)
+    cat_samples: dict[str, list] = defaultdict(list)
+    sec_samples: dict[str, list] = defaultdict(list)
+    cat_docsamples: dict[str, list] = defaultdict(list)
+    sec_docsamples: dict[str, list] = defaultdict(list)
+
+    def _doc_link(versions: list, matched: list) -> str:
+        for v in versions[:1]:
+            for x in v.get("d") or []:
+                if (x.get("k") or "") == "product_summary" and x.get("u"):
+                    return x["u"]
+            for x in v.get("d") or []:
+                if x.get("u"):
+                    return x["u"]
+        for d in matched:
+            if d.get("source_url"):
+                return d["source_url"]
+        return ""
+
+    def _top(rows: list, limit: int, key) -> list:
+        seen = set()
+        picked = []
+        for _, item in sorted(rows, key=lambda x: x[0] or "", reverse=True):
+            k = key(item)
+            if k in seen:
+                continue
+            seen.add(k)
+            picked.append(item)
+            if len(picked) >= limit:
+                break
+        return picked
     products_out: list[dict] = []
     detail_dir = OUT / "product"
     detail_dir.mkdir(parents=True, exist_ok=True)
@@ -429,6 +460,22 @@ def main() -> int:
             sec_docs[section].update(d["sha256"] for d in matched_docs if d.get("sha256"))
             for k, v in cov.items():
                 sec_cov_stats[section][k][v["unit"]].append(v["won"])
+        if category:
+            sample = {"insurer": g["in"], "insurer_id": ins_id, "name": g["n"],
+                      "status": status, "latest_start": latest.get("s") or "",
+                      "versions": len(versions), "doc": _doc_link(versions, matched_docs)}
+            cat_samples[category].append((latest.get("s") or "", sample))
+            if section:
+                sec_samples[section].append((latest.get("s") or "", sample))
+            for d in matched_docs[:4]:
+                ds = {"insurer": d.get("insurer"), "title": d.get("title"),
+                      "kind": d.get("doc_kind"), "kind_label": DOC_LABEL.get(d.get("doc_kind"), "문서"),
+                      "text_url": d.get("archive_raw_url") or d.get("text_url"),
+                      "source_url": d.get("source_url"), "text_chars": d.get("text_chars"),
+                      "indexed_at": d.get("indexed_at")}
+                cat_docsamples[category].append((d.get("indexed_at") or "", ds))
+                if section:
+                    sec_docsamples[section].append((d.get("indexed_at") or "", ds))
         # 상세 파일
         detail = {
             "k": entry["k"], "i": ins_id, "in": g["in"], "n": g["n"],
@@ -492,6 +539,8 @@ def main() -> int:
                 ],
                 "hidden": True, "merged_into": SECTION_MERGE[cid],
                 "scope": SECTION_NAME[cid],
+                "samples": _top(sec_samples[cid], 8, lambda x: (x["insurer_id"], x["name"])),
+                "doc_samples": _top(sec_docsamples[cid], 8, lambda x: (x["insurer"], x["title"])),
             })
             continue
         cc = cat_counts[cid]
@@ -508,13 +557,17 @@ def main() -> int:
                  "topics": [d.get("topic") for d in (s.get("major_disputes") or [])[:2]]}
                 for s in (c.get("subcategories") or [])
             ],
+            "samples": _top(cat_samples[cid], 8, lambda x: (x["insurer_id"], x["name"])),
+            "doc_samples": _top(cat_docsamples[cid], 8, lambda x: (x["insurer"], x["title"])),
         }
         if cid in MERGED_SCOPE:
             card["scope"] = MERGED_SCOPE[cid]
             card["sections"] = [
                 {"id": sid, "name": SECTION_NAME[sid],
                  "products": sec_counts[sid]["products"], "docs": len(sec_docs[sid]),
-                 "insurer_count": len(sec_counts[sid]["insurers"])}
+                 "insurer_count": len(sec_counts[sid]["insurers"]),
+                 "samples": _top(sec_samples[sid], 8, lambda x: (x["insurer_id"], x["name"])),
+                 "doc_samples": _top(sec_docsamples[sid], 8, lambda x: (x["insurer"], x["title"]))}
                 for sid in ("cancer", "brain_heart", "critical_illness")
                 if sec_counts[sid]["products"]
             ]
@@ -635,7 +688,32 @@ def main() -> int:
                     "coverage": cov_meta},
                    ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
+    # ---------------------------------------------------------- 가입일별 약관의 보종 표시
+    # terms.html이 보험사 카탈로그(version)를 보종(14)으로 걸러 볼 수 있게
+    # 상품명 → 보종 id 표를 보험사별 파일로 둔다. 원 카탈로그는 수집기가 다시 쓰므로 건드리지 않는다.
+    terms_dir = DATA / "terms"
+    tc_dir = OUT / "terms-cats"
+    tc_dir.mkdir(parents=True, exist_ok=True)
+    tc_updated = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    tc_total = 0
+    for f in sorted(terms_dir.glob("insurer-*.json")):
+        cat = load(f, {})
+        iid = cat.get("insurer_id") or f.stem
+        mapping = {}
+        for v in cat.get("versions") or []:
+            nm = v.get("product_name") or ""
+            if not nm or nm in mapping:
+                continue
+            c = classify(nm, "", "", cat.get("insurer") or "")
+            if c:
+                mapping[nm] = c
+        (tc_dir / f"{iid}.json").write_text(
+            json.dumps({"insurer": cat.get("insurer") or "", "updated_at": tc_updated, "map": mapping},
+                       ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        tc_total += len(mapping)
+
     print(f"상품 {len(products_out)} · 분류 {len(products_out) - len(other)} · 기타 {len(other)}")
+    print(f"약관 보종 표 {tc_total:,}개 상품명 (terms-cats/{len(list(tc_dir.glob('*.json')))}개 보험사)")
     for c in visible_cats:
         print(f"  {c['name']:<28} 상품 {c['products']:>5} · 보험사 {c['insurer_count']:>2} · 판매기간 {c['versions']:>6} · 원문 {c['docs']:>5}")
     print("출력:", OUT)

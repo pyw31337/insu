@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>청구 판정·약관 원문 — 렛츠인슈</title>
-<meta name="description" content="실손부터 암·뇌심장·치매·펫까지 16개 보종을 탐색하고, 전 보험사 공시 약관 원문과 보험협회·금감원 최신 안내를 한 화면에서 확인하는 보험 인텔리전스.">
+<meta name="description" content="실손부터 3대 진단비·치매·펫까지 14개 보종을 탐색하고, 전 보험사 공시 약관 원문과 보험협회·금감원 최신 안내를 한 화면에서 확인하는 보험 인텔리전스.">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
 <link rel="stylesheet" href="css/insu.css">
 <link rel="stylesheet" href="css/lds-controls.css">
@@ -24,7 +24,7 @@
 <meta property="og:site_name" content="렛츠인슈">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="청구 판정·약관 원문 — 렛츠인슈">
-<meta property="og:description" content="실손부터 암·뇌심장·치매·펫까지 16개 보종을 탐색하고, 전 보험사 공시 약관 원문과 보험협회·금감원 최신 안내를 한 화면에서 확인하는 보험 인텔리전스.">
+<meta property="og:description" content="실손부터 3대 진단비·치매·펫까지 14개 보종을 탐색하고, 전 보험사 공시 약관 원문과 보험협회·금감원 최신 안내를 한 화면에서 확인하는 보험 인텔리전스.">
 <meta property="og:url" content="https://pyw31337.github.io/insu/">
 <meta property="og:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
 <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="청구 판정·약관 원문 — 렛츠인슈">
-<meta name="twitter:description" content="실손부터 암·뇌심장·치매·펫까지 16개 보종을 탐색하고, 전 보험사 공시 약관 원문과 보험협회·금감원 최신 안내를 한 화면에서 확인하는 보험 인텔리전스.">
+<meta name="twitter:description" content="실손부터 3대 진단비·치매·펫까지 14개 보종을 탐색하고, 전 보험사 공시 약관 원문과 보험협회·금감원 최신 안내를 한 화면에서 확인하는 보험 인텔리전스.">
 <meta name="twitter:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
@@ -49,7 +49,7 @@
     <div class="claim-head__grid">
       <div>
         <h1>내 보험이 이 사고를 <span class="accent">보상</span>할까?</h1>
-        <p class="page-head__desc">실손부터 암·뇌심장·치매·펫까지 <b id="leadTypes">16</b>개 보종을 탐색하고, 약관 조항과 판결·금감원 분쟁조정 안내를 대조해 <strong>청구 전에 근거를 확인</strong>합니다. 공시 원문 <b id="leadDocs">0</b>건 · 상품 <b id="leadProducts">0</b>건 · 협회·감독당국 <b id="leadAssoc">0</b>건 · 판결 <b id="leadLaw">0</b>건 · 금감원 <b id="leadFss">0</b>건.</p>
+        <p class="page-head__desc">실손부터 3대 진단비·치매·펫까지 <b id="leadTypes">14</b>개 보종을 탐색하고, 약관 조항과 판결·금감원 분쟁조정 안내를 대조해 <strong>청구 전에 근거를 확인</strong>합니다. 공시 원문 <b id="leadDocs">0</b>건 · 상품 <b id="leadProducts">0</b>건 · 협회·감독당국 <b id="leadAssoc">0</b>건 · 판결 <b id="leadLaw">0</b>건 · 금감원 <b id="leadFss">0</b>건.</p>
         <form class="hero-search" id="heroSearch" onsubmit="return false" role="search">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" style="color:var(--ink-3);flex:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
           <input id="q" type="text" autocomplete="off" placeholder="사고·질병·보험사·보종을 입력하세요 — 예: 도수치료, 치매, 펫" aria-label="약관·보종·협회 콘텐츠 검색">
@@ -506,7 +506,7 @@ const S = {
   trafficCase: null, checked: new Set(), claimOverride: null,
   prodIndex: null, prod: null, prodInsurer: 'insurer-001', prodQuery: '',
   prodGroup: '', prodStatus: '', prodLimit: 20, prodOpen: new Set(),
-  cats: [], coverage: null, assoc: null, type: null, liveNewDocs: [],
+  cats: [], hiddenCats: {}, sec: "", assoc: null, type: null, liveNewDocs: [],
   liveAgency: '전체', liveCat: '전체', liveQuery: '', liveLimit: 12, docNew: []
 };
 
@@ -524,7 +524,7 @@ async function loadAll(){
     matrix:'data/claim_examination_matrix.json', curated:'data/policy_terms_db.json',
     traffic:'data/traffic_accident_cases_db.json', analytics:'data/integrated_insu_analytics.json',
     prodIndex:'data/insu_products_index.json', stats:'data/insu_collection_stats.json',
-    categories:'data/all_insurance_categories_db.json', coverage:'data/insu_type_coverage.json',
+    categories:'data/all_insurance_categories_db.json', types:'data/site/cats.json',
     assoc:'data/insu_associations.json'
   };
   const entries = await Promise.all(Object.entries(files).map(async ([k, u]) => {
@@ -545,10 +545,15 @@ async function loadAll(){
   S.intelCounts = D.intel?.counts || {};
   S.prodIndex = D.prodIndex || null;
   S.stats = D.stats || null;
-  S.cats = (D.categories?.categories) || [];
-  S.coverage = D.coverage || null;
+  /* 보종은 다른 화면(index·상품 탐색·스펙 비교)과 같은 data/site/cats.json 14보종을 쓴다.
+     3대 진단비로 접힌 암·뇌심장은 카드가 아니라 카드 안의 구획(sections)으로 남는다. */
+  const typeCards = (D.types || []).filter(c => !c.hidden);
+  const editorial = Object.fromEntries(((D.categories?.categories) || []).map(c => [c.id, c]));
+  S.cats = typeCards.map(c => Object.assign({}, editorial[c.id] || {}, c));
+  S.hiddenCats = Object.fromEntries((D.types || []).filter(c => c.hidden).map(c => [c.id, Object.assign({}, editorial[c.id] || {}, c)]));
   S.assoc = D.assoc || null;
   S.type = S.cats[0]?.id || null;
+  S.sec = '';
 
   S.insurer = S.providers[0]?.id || null;
   S.scenario = S.scenarios[0]?.rule_id || null;
@@ -1373,92 +1378,115 @@ function renderStats(){
 
 /* ---------------------------------------------------------------- 전 보종 탐색 */
 const TYPE_ICON = { stethoscope:'stethoscope', heart:'heart', activity:'activity', brain:'brain', shield:'shield', car:'car', child:'child', tooth:'tooth', old:'old', user:'shield', droplet:'droplet' };
-function covOf(id){
-  return ((S.coverage?.categories) || []).find(c => c.id === id) ||
-    { products:0, versions:0, documents:0, insurers:[], samples:[], doc_samples:[] };
+/* ---------------------------------------------------------------------------
+   전 보종 탐색 — 다른 화면(홈·상품 탐색·스펙 비교)과 같은 14보종을 쓴다
+   (data/site/cats.json, build_site_v3.py 산출). 3대 진단비로 접힌 암·뇌심장은
+   카드가 아니라 카드 안의 구획(sections)으로 남겨 두고, 여기서 골라 본다.
+   수치는 모두 위 파일의 실측값이다(가짜 수치 금지).
+   --------------------------------------------------------------------------- */
+function typeOf(id){ return (S.cats || []).find(c => c.id === id) || null; }
+function secOf(cat, sec){ return ((cat && cat.sections) || []).find(s => s.id === sec) || null; }
+function viewOf(cat, sec){
+  const s = secOf(cat, sec);
+  if (s) return { products:s.products||0, versions:0, docs:s.docs||0, insurer_count:s.insurer_count||0, samples:s.samples||[], doc_samples:s.doc_samples||[] };
+  return { products:(cat&&cat.products)||0, versions:(cat&&cat.versions)||0, docs:(cat&&cat.docs)||0,
+           insurer_count:(cat&&cat.insurer_count)||0, samples:(cat&&cat.samples)||[], doc_samples:(cat&&cat.doc_samples)||[] };
 }
+function editorialOf(cat, sec){ return (sec && S.hiddenCats && S.hiddenCats[sec]) || cat || {}; }
+
 function renderTypes(){
   if (!S.cats.length){ $('#typeGrid').innerHTML = '<div class="type-empty">보종 데이터를 불러오지 못했습니다.</div>'; return; }
   $('#typeGrid').innerHTML = S.cats.map(c => {
-    const cv = covOf(c.id);
+    const v = viewOf(c, '');
     return `<button class="type-card ${c.id===S.type?'is-active':''}" data-type="${esc(c.id)}" aria-pressed="${c.id===S.type}">
       <span class="type-card__top">
         <span class="type-card__ico"><svg class="ico" viewBox="0 0 24 24">${ICONS[TYPE_ICON[c.icon] || 'shield'] || ICONS.shield}</svg></span>
         <span class="type-card__short">${esc(c.short || '')}</span>
       </span>
       <span class="type-card__name">${esc(c.name)}</span>
-      <span class="type-card__meta">상품 <b>${cv.products.toLocaleString()}</b> · 문서 <b>${cv.documents.toLocaleString()}</b></span>
+      <span class="type-card__meta">상품 <b>${v.products.toLocaleString()}</b> · 원문 <b>${v.docs.toLocaleString()}</b></span>
     </button>`;
   }).join('');
-  const totalP = (S.coverage?.categories || []).reduce((a,c)=>a+c.products,0);
+  const totalP = S.cats.reduce((a,c)=>a + ((c.products)||0), 0);
   $('#typeStamp').innerHTML = `보종 ${S.cats.length}종 · 보종별 매칭 상품 합계 ${totalP.toLocaleString()}건(중복 포함)<br>공시문서 ${(S.docs.length||0).toLocaleString()}건에서 매칭`;
-  $$('[data-type]').forEach(b => b.onclick = () => { S.type = b.dataset.type; renderTypes(); document.querySelector('#typeDetail').scrollIntoView({behavior:'smooth', block:'start'}); });
+  $$('[data-type]').forEach(b => b.onclick = () => {
+    if (S.type !== b.dataset.type) S.sec = '';
+    S.type = b.dataset.type; renderTypes();
+    document.querySelector('#typeDetail').scrollIntoView({behavior:'smooth', block:'start'});
+  });
   renderTypeDetail();
 }
+
 function renderTypeDetail(){
-  const c = S.cats.find(x => x.id === S.type);
+  const c = typeOf(S.type);
   const box = $('#typeDetail');
   if (!c){ box.innerHTML = ''; return; }
-  const cv = covOf(c.id);
+  if (S.sec && !secOf(c, S.sec)) S.sec = '';
+  const sec = secOf(c, S.sec);
+  const v = viewOf(c, S.sec);
+  const ed = editorialOf(c, S.sec);
   const col = (title, rows) => `<div class="type-col"><div class="type-col__h">${title}</div>${(rows||[]).map(r =>
     `<div class="type-item"><div class="type-item__t">${esc(r.title)}</div><div class="type-item__d">${esc(r.detail)}</div></div>`).join('') || '<div class="type-empty">정리된 항목이 없습니다.</div>'}</div>`;
-  const subs = (c.subcategories || []).map(s => `<span class="type-sub" title="${esc(s.key_clause || '')}">${esc(s.name)}</span>`).join('');
-  const prodRows = (cv.samples || []).slice(0, 6).map(p => `
+  const subs = (ed.subcategories || []).map(s => `<span class="type-sub" title="${esc(s.key_clause || s.clause || '')}">${esc(s.name)}</span>`).join('');
+  const secs = c.sections || [];
+  const seg = secs.length >= 2 ? `<div class="seg type-seg" role="group" aria-label="세부 구획" id="typeSecSeg">
+      <button type="button" data-typese="" class="${S.sec === '' ? 'is-on' : ''}">3대 전체 ${((c.products)||0).toLocaleString()}</button>
+      ${secs.map(s => `<button type="button" data-typese="${esc(s.id)}" class="${S.sec === s.id ? 'is-on' : ''}" title="원문 ${(s.docs||0).toLocaleString()}건 · 보험사 ${s.insurer_count||0}곳">${esc(s.name)} ${(s.products||0).toLocaleString()}</button>`).join('')}
+    </div>` : '';
+  const prodRows = (v.samples || []).slice(0, 6).map(p => `
     <div class="type-row">
       <div><div class="type-row__ins">${esc(p.insurer)}</div><div class="type-row__t">${esc(p.name)}</div>
         <div class="type-row__m">${esc(p.status || '')}${p.latest_start ? ' · ' + fmtDate(p.latest_start) + ' 개시' : ''}${p.versions > 1 ? ' · 판매기간 ' + p.versions + '건' : ''}</div></div>
-      <div class="type-row__acts">${p.doc ? `<a class="doc-pill" href="${esc(p.doc.url)}" target="_blank" rel="noopener">${esc(DOC_LABEL[p.doc.kind] || '원문')} ↗</a>` : ''}</div>
+      <div class="type-row__acts">${p.doc ? `<a class="doc-pill" href="${esc(p.doc)}" target="_blank" rel="noopener">원문 ↗</a>` : ''}</div>
     </div>`).join('');
-  const docRows = (cv.doc_samples || []).slice(0, 5).map(d => `
+  const docRows = (v.doc_samples || []).slice(0, 5).map(d => `
     <div class="type-row">
       <div><div class="type-row__ins">${esc(d.insurer || '미상')} · ${esc(d.kind_label || '문서')}</div><div class="type-row__t">${esc(d.title || '')}</div>
         <div class="type-row__m">${(d.text_chars||0).toLocaleString()}자 색인${d.indexed_at ? ' · ' + fmtDate(d.indexed_at.slice(0,10)) : ''}</div></div>
       <div class="type-row__acts">${d.text_url ? `<a class="doc-pill" href="${esc(d.text_url)}" target="_blank" rel="noopener">텍스트 ↗</a>` : ''}${d.source_url ? `<a class="doc-pill" href="${esc(d.source_url)}" target="_blank" rel="noopener">원문 ↗</a>` : ''}</div>
     </div>`).join('');
+  const label = sec ? sec.name : (c.short || c.name);
+  const prodHref = `products.html?c=${encodeURIComponent(c.id)}${S.sec ? '&sec=' + encodeURIComponent(S.sec) : ''}`;
   box.innerHTML = `
     <div class="type-detail__head">
-      <div><div class="type-detail__t">${esc(c.name)}</div><div class="type-detail__d">${esc(c.description || '')}</div></div>
+      <div><div class="type-detail__t">${esc(ed.name || c.name)}${sec ? ` <span class="type-detail__sec">${esc(sec.name)} 구획</span>` : ''}</div><div class="type-detail__d">${esc(ed.description || c.description || '')}</div></div>
       <div class="type-detail__badges">
-        <span class="badge badge--neutral">상품 ${cv.products.toLocaleString()}</span>
-        <span class="badge badge--neutral">판매기간 ${(cv.versions||0).toLocaleString()}</span>
-        <span class="badge badge--neutral">약관·공시 ${cv.documents.toLocaleString()}</span>
-        <span class="badge badge--outline">보험사 ${cv.insurers.length}곳</span>
+        <span class="badge badge--neutral">상품 ${v.products.toLocaleString()}</span>
+        ${v.versions ? `<span class="badge badge--neutral">판매기간 ${v.versions.toLocaleString()}</span>` : ''}
+        <span class="badge badge--neutral">약관·공시 ${v.docs.toLocaleString()}</span>
+        <span class="badge badge--outline">보험사 ${v.insurer_count}곳</span>
       </div>
     </div>
+    ${seg}
+    ${c.scope && !sec ? `<div class="type-scope">이 카드는 <b>${esc(c.scope)}</b>으로 묶은 보종입니다 — 위 구획을 고르면 암과 뇌·심장을 따로 볼 수 있습니다.</div>` : ''}
     ${subs ? `<div class="type-subs">${subs}</div>` : ''}
     <div class="type-cols">
-      ${col('보장 구조', c.coverage)}
-      ${col('가입·청구 체크포인트', c.checkpoints)}
-      ${col('면책·분쟁 포인트', c.exclusions)}
+      ${col('보장 구조', ed.coverage)}
+      ${col('가입·청구 체크포인트', ed.checkpoints)}
+      ${col('면책·분쟁 포인트', ed.exclusions)}
     </div>
     <div class="type-drill">
       <div class="type-drill__col">
-        <div class="type-drill__h"><b>이 보종의 실제 상품</b><span>수집 ${cv.products.toLocaleString()}건 중 최근</span></div>
+        <div class="type-drill__h"><b>${esc(label)}의 실제 상품</b><span>수집 ${v.products.toLocaleString()}건 중 최근</span></div>
         ${prodRows || '<div class="type-empty">이 보종으로 분류된 상품이 아직 없습니다. 아래에서 수집 범위를 넓히고 있습니다.</div>'}
       </div>
       <div class="type-drill__col">
-        <div class="type-drill__h"><b>이 보종의 약관·공시 원문</b><span>색인 ${cv.documents.toLocaleString()}건 중 최근</span></div>
+        <div class="type-drill__h"><b>${esc(label)}의 약관·공시 원문</b><span>색인 ${v.docs.toLocaleString()}건 중 최근</span></div>
         ${docRows || '<div class="type-empty">이 보종의 원문이 아직 색인되지 않았습니다.</div>'}
       </div>
     </div>
     <div class="type-actions">
-      <button class="btn btn--primary btn--sm" id="typeToProd">상품·판매기간에서 보기</button>
+      <a class="btn btn--primary btn--sm" href="${prodHref}">상품·판매기간에서 보기</a>
       <button class="btn btn--ghost btn--sm" id="typeToDocs">약관 원문에서 보기</button>
       <a class="btn btn--ghost btn--sm" href="#live">협회 최신 안내</a>
     </div>`;
-  const kw = (c.keywords || [])[0] || c.name;
-  const _g_typeToProd=$('#typeToProd'); if (_g_typeToProd) _g_typeToProd.onclick = () => {
-    S.prodQuery = kw; S.prodLimit = 20;
-    const firstIns = cv.samples[0]?.insurer_id;
-    if (firstIns){ S.prodInsurer = firstIns; $('#prodInsurer').value = firstIns; loadInsurerProducts(firstIns); }
-    $('#prodQ').value = kw;
-    location.hash = '#archive';
-  };
-  const _g_typeToDocs=$('#typeToDocs'); if (_g_typeToDocs) _g_typeToDocs.onclick = () => {
+  $$('[data-typese]').forEach(b => b.onclick = () => { S.sec = b.dataset.typese || ''; renderTypeDetail(); });
+  const kw = (ed.keywords || [])[0] || ed.name || c.name;
+  const _g_typeToDocs = $('#typeToDocs');
+  if (_g_typeToDocs) _g_typeToDocs.onclick = () => {
     S.docQuery = kw; S.docLimit = 12; $('#docQ').value = kw; renderDocs(); location.hash = '#archive';
   };
 }
-
 /* ---------------------------------------------------------------- 협회·감독당국 라이브 */
 const AGENCY_CLASS = { '금융감독원':'fss', '생명보험협회':'klia', '생명보험협회 소비자포털':'klia', '보험개발원':'kidi', '보험연구원':'kiri' };
 function assocItems(){ return (S.assoc?.items) || []; }
