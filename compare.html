@@ -128,24 +128,25 @@
     return f ? f.order : 99;
   }
 
-  /* 동종 분포에서 이 값의 위치: 상위 몇 %(같은 값이면 그 값 이하를 모두 위로 본다) */
+  /* 동종 분포에서 이 값의 위치 — topPct 는 "이 값보다 큰 상품의 비율".
+     같은 금액이 여럿이면 중앙값 근처는 '중간권'으로 두고, 위/아래가 뚜렷할 때만 최고·최저권을 말한다. */
   function rankOf(key, unit, won) {
     const dist = (state.covStats[key] || {})[unit];
     if (!dist || !dist.v || !dist.n) return null;
     const arr = dist.v;
     let lo = 0, hi = arr.length;
-    while (lo < hi) { const mid = (lo + hi) >> 1; if (arr[mid] < won) lo = mid + 1; else hi = mid; }
-    const below = lo;
-    const topPct = Math.max(1, Math.round(((arr.length - below) / arr.length) * 100));
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (arr[mid] <= won) lo = mid + 1; else hi = mid; }
+    const above = arr.length - lo;
+    const topPct = Math.round((above / arr.length) * 100);
     return { topPct, n: arr.length, med: dist.med, mean: dist.mean, max: dist.max };
   }
 
   /* 동종 분포에서 위치를 사람 말로: X = 이 값 이상인 상품의 비율(1~100) */
   function rankLabel(st) {
-    const X = st.topPct;
-    if (X >= 90) return { cls: "low", text: "동종 최저권" };
-    if (X >= 60) return { cls: "low", text: `동종 하위 ${100 - X}%` };
-    if (X <= 10) return { cls: "top", text: "동종 최고권" };
+    const X = st.topPct; // 이 값보다 큰 상품의 비율
+    if (X >= 85) return { cls: "low", text: "동종 최저권" };
+    if (X >= 60) return { cls: "low", text: `동종 하위 ${X === 100 ? 1 : 100 - X}%` };
+    if (X <= 5) return { cls: "top", text: "동종 최고권" };
     if (X <= 25) return { cls: "top", text: `동종 상위 ${X}%` };
     return { cls: "mid", text: "동종 중간권" };
   }
