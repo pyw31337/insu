@@ -240,6 +240,18 @@
           <div class="pd-stat"><div class="pd-stat__k">공시 문서</div><div class="pd-stat__v">${fmtNum(docs.t + docs.m + docs.s)}<small>건</small></div></div>
           <div class="pd-stat"><div class="pd-stat__k">가입연령</div><div class="pd-stat__v" style="font-size:${d.age ? "20px" : "15px"}">${esc(ageText(d.age))}</div></div>
         </div>
+        ${d.pub ? `<div class="pd-block" style="margin-top:18px">
+          <div class="pd-block__head"><h2>표준조건 보험료</h2><span>보험다모아 비교공시 · ${esc(d.pub.t || "")}${d.pub.a ? " · 가입연령 " + esc(d.pub.a) + "세" : ""}</span></div>
+          <div class="pd-facts">
+            <div><span>보험료(표준조건)</span><b>${d.pub.p != null ? fmtNum(d.pub.p) + "원" : "미확보"}</b></div>
+            <div><span>보험가격지수</span><b>${d.pub.x != null ? d.pub.x + " <small class=\"dim\">(100=업계평균)</small>" : "미확보"}</b></div>
+            ${d.pub.cr && d.pub.cr["공시이율"] ? `<div><span>공시이율</span><b>${esc(d.pub.cr["공시이율"])}%</b></div>` : ""}
+            ${d.pub.cr && d.pub.cr["최저보증이율"] ? `<div><span>최저보증이율</span><b>${esc(d.pub.cr["최저보증이율"])}</b></div>` : ""}
+            ${d.pub.cr && d.pub.cr["해약환급금"] ? `<div><span>해약환급금</span><b>${esc(d.pub.cr["해약환급금"])}${d.pub.cr["환급률(%)"] ? ` <small class=\"dim\">(${esc(d.pub.cr["환급률(%)"])}% · ${esc(d.pub.cr["유지기간(년)"] || "")}년 유지)</small>` : ""}</b></div>` : ""}
+          </div>
+          ${(d.pub.c || []).length ? `<div class="pd-tags" style="margin-top:10px">${d.pub.c.map(([n, a]) => `<span class="badge-v3 badge-v3--line">${esc(n)} ${esc(a)}</span>`).join("")}</div>` : ""}
+          <p class="pd-facts__note">출처: 보험다모아 표준조건 비교공시(<a href="https://www.e-insmarket.or.kr/" target="_blank" rel="noopener">e-insmarket.or.kr</a>) — 금감원 「상품 비교공시」가 안내하는 곳입니다. 표준조건 예시이므로 실제 가입조건에 따라 달라집니다.</p>
+        </div>` : ""}
       </section>
 
       <section class="container pd-layout">

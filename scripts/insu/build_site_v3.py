@@ -448,6 +448,33 @@ def main() -> int:
     detail_dir = OUT / "product"
     detail_dir.mkdir(parents=True, exist_ok=True)
 
+    # 비교공시(보험다모아) 표준조건 보험료 — 상품 상세에서 같은 보험사·비슷한 이름이면 붙인다
+    pub_rows: list[tuple[str, dict]] = []
+    _cp_path = DATA / "insu" / "compare_public" / "compare_public.json"
+    if _cp_path.exists():
+        for _c in (load(_cp_path, {}).get("insmarket") or {}).get("categories") or []:
+            for _p in _c.get("products") or []:
+                if _p.get("name"):
+                    pub_rows.append((_c.get("label") or "", _p))
+
+    def pub_for(ins_name: str, prod_name: str):
+        n = norm_name(prod_name)
+        if not n:
+            return None
+        for label, p in pub_rows:
+            if p.get("insurer") != ins_name:
+                continue
+            pn = norm_name(p["name"])
+            if not pn:
+                continue
+            if pn == n or pn[:14] == n[:14] or (len(pn) > 11 and pn[:12] in n) or (len(n) > 11 and n[:12] in pn):
+                return {"t": label, "p": p.get("premium"), "x": p.get("price_index"),
+                        "a": p.get("age_range") or "",
+                        "c": [[cv.get("name", ""), cv.get("amount", "")]
+                              for cv in (p.get("coverages") or []) if cv.get("name")][:4],
+                        "cr": p.get("condition_rates") or {}}
+        return None
+
     for (ins_id, _nk), g in groups.items():
         # 버전 정리(같은 판매기간은 문서 묶음으로 합침) · 최신순
         periods: dict[tuple, dict] = {}
@@ -598,6 +625,7 @@ def main() -> int:
             "variants": sorted(n for n in g["names"] if n and n != g["n"])[:8],
             "codes": g["codes"], "status": status, "tags": tags,
             "age": age, "age_kind": age_kind, "excerpt": excerpt, "caveat": caveat,
+            "pub": pub_for(g["in"], g["n"]),
             "pay": pay, "term": term, "renew": renew,
             "excerpt_norm": _typo_norm(excerpt) if excerpt else "",
             "excerpt_paras": _typo_paras(excerpt) if excerpt else [],
