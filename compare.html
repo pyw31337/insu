@@ -112,13 +112,15 @@
     const pickFrom = (pool) => {
       const chosen = [];
       const insurers = new Set();
-      const tags = new Set();
+      const sigCount = new Map();
+      // '무배당'은 거의 모든 상품에 붙어서 구분 기준이 못 된다 — 판매형태 태그로 묶어 본다
+      const sig = (p) => (p.tags || []).filter((t) => t !== "무배당").slice(0, 2).join("/") || "기본";
       for (const p of pool) {
         if (chosen.length >= 4) break;
         if (insurers.has(p.i)) continue;
-        const t = (p.tags || [])[0] || "";
-        if (t && tags.has(t) && chosen.length >= 2) continue;
-        chosen.push(p); insurers.add(p.i); if (t) tags.add(t);
+        const s = sig(p);
+        if ((sigCount.get(s) || 0) >= 2) continue;
+        chosen.push(p); insurers.add(p.i); sigCount.set(s, (sigCount.get(s) || 0) + 1);
       }
       return chosen;
     };

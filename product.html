@@ -289,6 +289,9 @@
                 <tr><th>상품 유형</th><td>${tags.length ? tags.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="dim">상품명에서 확인된 유형 없음</span>'}</td></tr>
                 <tr><th>가입연령</th><td>${d.age ? `${esc(ageText(d.age))} <span class="dim">· ${esc(d.age_kind || "공시")} 기재 범위</span>` : '<span class="dim">미확보 — 공시 원문에서 가입연령 표를 찾지 못했습니다</span>'}
                   ${d.age ? `<div class="spec-bar"><i style="left:${d.age[0]}%;width:${Math.max(2, d.age[1] - d.age[0])}%"></i></div>` : ""}</td></tr>
+                <tr><th>납입기간</th><td>${(d.pay || []).length ? d.pay.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="dim">미확보 — 상품요약서 납입기간 표기를 찾지 못했습니다</span>'}</td></tr>
+                <tr><th>보험기간·만기</th><td>${(d.term || []).length ? d.term.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="dim">미확보 — 상품요약서 보험기간 표기를 찾지 못했습니다</span>'}</td></tr>
+                <tr><th>갱신주기</th><td>${d.renew ? `<span class="cmp-cell-strong">${esc(d.renew)}</span>` : '<span class="dim">미확보 — 상품요약서에 갱신 표기가 없습니다</span>'}</td></tr>
                 <tr><th>판매 상태</th><td>${statusBadge(d.status)}</td></tr>
                 <tr><th>판매기간</th><td>${d.versions.length}개 · ${d.versions[0]?.s ? startText(d.versions[0].s) : "날짜 미상"}</td></tr>
                 <tr><th>공시 문서</th><td>약관 ${docs.t} · 사업방법서 ${docs.m} · 상품요약서 ${docs.s}</td></tr>
