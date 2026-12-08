@@ -105,11 +105,32 @@ def compact(s: str) -> str:
     return s
 
 
+def combine_pairs(pairs: list[tuple[int, int]]) -> list[int] | None:
+    """여러 나이 범위를 상품의 '가입연령' 하나로 정리한다.
+
+    표에는 최초계약·갱신계약(재가입) 나이가 함께 적히는 경우가 많다(예: 30~65, 재가입 91~99).
+    가장 낮은 시작나이를 기준으로 ±15세 안에서 시작하는 행만 상한 후보로 본다.
+    """
+    if not pairs:
+        return None
+    lo = min(p[0] for p in pairs)
+    his = [p[1] for p in pairs if p[0] <= lo + 5]
+    if not his:
+        return None
+    hi = max(his)
+    if hi <= lo:
+        return None
+    return [lo, hi]
+
+
 def age_pairs(text: str) -> list[tuple[int, int]]:
     out: list[tuple[int, int]] = []
     for chunk in re.split(r"(?<=[.다])\s+|\n+", compact(text)):
         if BAD_AGE.search(chunk):
             chunk = BAD_AGE.split(chunk)[0]
+        # '최초계약 30~65 / 갱신계약 40~90' 처럼 갱신 나이가 따로 적히면 최초계약 구간만 본다
+        if "갱신계약" in chunk and "최초계약" in chunk:
+            chunk = chunk.split("갱신계약")[0]
         for a, b in PAIR.findall(chunk):
             try:
                 lo, hi = int(a), int(b)
@@ -138,7 +159,7 @@ def age_from_rows(rows: list[str]) -> tuple[list[int] | None, str]:
                 evid = evid or nxt.strip()
     if not pairs:
         return None, ""
-    return [min(p[0] for p in pairs), max(p[1] for p in pairs)], evid
+    return combine_pairs(pairs), evid
 
 
 def age_from_text(text: str) -> tuple[list[int] | None, str]:
@@ -152,7 +173,7 @@ def age_from_text(text: str) -> tuple[list[int] | None, str]:
             evid = evid or re.sub(r"\s+", " ", seg[:110]).strip()
     if not pairs:
         return None, ""
-    return [min(p[0] for p in pairs), max(p[1] for p in pairs)], evid
+    return combine_pairs(pairs), evid
 
 
 def age_from_pdf(path: Path) -> tuple[list[int] | None, str, str]:
@@ -179,7 +200,7 @@ def age_from_pdf(path: Path) -> tuple[list[int] | None, str, str]:
                 pairs.extend(age_pairs(cell))
             if pairs:
                 ev = cells[0][:110]
-                return [min(p[0] for p in pairs), max(p[1] for p in pairs)], ev, "column"
+                return combine_pairs(pairs), ev, "column"
         # 2) 행 창: 키워드 뒤 16행
         for pno in range(min(len(doc), 14)):
             got = age_from_rows(page_rows(doc[pno]))
@@ -197,51 +218,70 @@ def age_from_pdf(path: Path) -> tuple[list[int] | None, str, str]:
 def spec_from_rows(rows: list[str]) -> dict:
     pay, term, renew = [], [], ""
     for i, line in enumerate(rows):
-        if "납입" in line and len(pay) < 4:
-            for hit in PAY_RE.findall(line):
-                v = re.sub(r"\s+", "", hit if isinstance(hit, str) else hit[0])
-                if v and v not in pay:
-                    pay.append(v)
-        if ("보험기간" in line or "만기" in line) and not term:
-            if "종신" in line:
+        # 납입기간: "10 년납", "전기납", "일시납" 처럼 표기 자체로 판별되는 토큰
+        for m in re.finditer(r"(\d{1,2}\s*년\s*납|전기납|일시\s*납|\d{1,2}\s*회\s*납)", line):
+            v = re.sub(r"\s+", "", m.group(1))
+            if v and v not in pay and len(pay) < 4:
+                pay.append(v)
+        if "보험기간" in line or "만기" in line:
+            if "종신" in line and "종신" not in term:
                 term.append("종신")
             for m in re.finditer(r"(\d{2,3})\s*세\s*만기", line):
-                if 20 <= int(m.group(1)) <= 120:
-                    term.append(f"{int(m.group(1))}세 만기")
-            for m in re.finditer(r"(\d{1,2})\s*년\s*만기", line):
-                if 1 <= int(m.group(1)) <= 50:
-                    term.append(f"{int(m.group(1))}년 만기")
+                v = f"{int(m.group(1))}세 만기"
+                if 20 <= int(m.group(1)) <= 120 and v not in term:
+                    term.append(v)
+            for m in re.finditer(r"(\d{1,2})\s*년\s*(?:만기|짜리)", line):
+                v = f"{int(m.group(1))}년 만기"
+                if 1 <= int(m.group(1)) <= 50 and v not in term:
+                    term.append(v)
         if not renew and RENEW_RE.search(line):
             m = RENEW_RE.search(line)
             renew = re.sub(r"\s+", "", m.group(0))
-        if len(pay) >= 4 and term and renew:
+        if len(pay) >= 4 and len(term) >= 3 and renew:
             break
     return {"pay": pay[:4], "term": list(dict.fromkeys(term))[:3], "renew": renew}
 
 
 def caveat_for(text: str) -> tuple[str, str]:
-    """감액·면책·대기기간 문장 하나. (문장, 근거키워드)"""
+    """감액·면책·대기기간 문장 하나. (문장, 근거키워드)
+
+    표 조각·각주처럼 문장이 아닌 토막("자)(10일면책)(연간1회한)")을 걸러내려면
+    "지급"·비율·기간이 함께 있어야 문장으로 본다.
+    """
     if not text:
         return "", ""
     text = text.replace("\x00", " ")
-    best = ""
-    for sentence in re.split(r"(?<=[.다])\s+|\n+|(?<=\))\s+", text):
+    best = ("", 0)
+    for sentence in re.split(r"(?<=[.다])\s+|\n+", text):
         sentence = re.sub(r"\s+", " ", sentence).strip()
-        if not (20 <= len(sentence) <= 330):
+        if not (35 <= len(sentence) <= 300):
             continue
-        if not any(k in sentence for k in CAVEAT_KEYS):
+        if sentence.count("(") != sentence.count(")"):
             continue
-        # 숫자(%, 일, 개월, 년)가 붙은 실제 조항을 우선한다
+        has_amount = bool(re.search(r"\d+\s*%|\d+\s*(?:일|개월|년)", sentence))
+        has_effect = any(k in sentence for k in ("지급하지 않", "지급하지않", "보장하지 않", "감액", "면책", "대기기간", "감액기간"))
+        if not (has_amount and has_effect):
+            continue
+        if not any(k in sentence for k in ("경우", "기간", "때", "지급")):
+            continue
+        if sentence.endswith((",", "(", "·", "ㆍ")) or sentence.startswith((")", ",")):
+            continue
+        if not re.search(r"(?:니다|습니다|다|요|음|함)[.。]?$", sentence) and "경우" not in sentence:
+            continue
         score = 0
         if re.search(r"\d+\s*%", sentence):
             score += 3
         if re.search(r"\d+\s*(?:일|개월|년)", sentence):
             score += 2
-        if "지급" in sentence:
+        if "감액" in sentence:
+            score += 2
+        if "면책" in sentence:
             score += 1
-        if score >= 2 and (not best or score > best[1]):
+        if 60 <= len(sentence) <= 180:
+            score += 1
+        if score > best[1]:
             best = (sentence, score)
-    return (best[0], "scored") if best else ("", "")
+    return (best[0], "scored") if best[0] else ("", "")
 
 
 def excerpt_for(text: str, limit: int = 620) -> str:
