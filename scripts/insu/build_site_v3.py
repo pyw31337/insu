@@ -99,26 +99,32 @@ def classify(name: str, group: str = "", kind: str = "", insurer: str = "") -> s
     return None
 
 TAG_RULES = [
-    ("무배당", r"무배당"),
-    ("갱신형", r"갱신형"),
+    ("무배당", r"무배당|\(무\)|（무）|【무】|\[무\]|_무|무\)"),
+    ("갱신형", r"갱신형|자동갱신|갱신계약"),
     ("비갱신", r"비갱신"),
-    ("간편심사", r"간편(?:심사|가입|건강|보험|고지)"),
-    ("3N5", r"3\s*N\s*5|3\.10\.5|3-10-5"),
+    ("간편심사", r"간편(?:심사|가입|건강|보험|고지)|간편\s*\(?\s*3\s*[.·]?\s*10"),
+    ("3N5", r"3\s*N\s*5|3\s*[.·]\s*10\s*[.·]\s*5|3-10-5|3\.2\.5|3\.5\.5"),
     ("유병자", r"유병"),
-    ("해약환급금 미지급", r"해약환급금\s*미지급"),
-    ("해약환급금 일부지급", r"해약환급금\s*일부지급"),
-    ("세만기", r"세만기"),
+    ("해약환급금 미지급", r"해약환급금\s*미지급|저해약환급금|해약환급금\s*없"),
+    ("해약환급금 일부지급", r"해약환급금\s*일부지급|일부지급형"),
+    ("순수보장", r"순수보장"),
+    ("세만기", r"세만기|\d{2,3}\s*세\s*만기"),
+    ("만기환급", r"만기환급|만기\s*환급"),
     ("종합형", r"종합(?:보험|형)"),
     ("통합형", r"통합"),
-    ("5종수술", r"5종\s*수술|1-5종"),
+    ("5종수술", r"5종\s*수술|1-5종|1\s*~\s*5종"),
     ("태아", r"태아"),
-    ("어린이·자녀", r"어린이|자녀|아동"),
-    ("계약전환", r"계약전환|전환용|재매입"),
+    ("어린이·자녀", r"어린이|자녀|아동|우리아이|꿈나무"),
+    ("여성", r"여성"),
+    ("시니어", r"시니어|실버|장수|100세|백세"),
+    ("계약전환", r"계약전환|전환용|재매입|전환특약"),
     ("재가입", r"재가입"),
-    ("다이렉트", r"다이렉트"),
+    ("다이렉트", r"다이렉트|인터넷"),
     ("단체", r"단체"),
     ("착한실손", r"착한실손"),
-]
+    ("펫", r"펫|반려"),
+    ("운전자", r"운전자"),
+]        
 
 
 def tags_for(name: str) -> list[str]:
@@ -192,13 +198,44 @@ def main() -> int:
     live = load(DATA / "insu_live_intel.json", {})
 
     # ---------------------------------------------------------- 문서 매칭
+    # 이름만으로는 79%가 안 붙었다(2026-12-08). 공시 상품코드와 원문 URL까지 함께 본다.
+    specs = load(DATA / "insu" / "document_specs.json", {}).get("documents") or {}
     docs_by_product: dict[tuple[str, str], list[dict]] = defaultdict(list)
     docs_by_loose: dict[tuple[str, str], list[dict]] = defaultdict(list)
+    docs_by_code: dict[str, list[dict]] = defaultdict(list)
+    docs_by_url: dict[str, list[dict]] = defaultdict(list)
     for d in docs:
         name = d.get("product_name") or d.get("title") or ""
         docs_by_product[(d.get("insurer_id"), norm_full(name))].append(d)
         docs_by_loose[(d.get("insurer_id"), norm_name(name))].append(d)
+        if d.get("product_code"):
+            docs_by_code[d["product_code"]].append(d)
+        if d.get("source_url"):
+            docs_by_url[d["source_url"]].append(d)
     text_cache: dict[str, str] = {}
+
+    def match_docs(g: dict, gurls: set[str]) -> list[dict]:
+        """상품 그룹 → 색인 문서. 코드 → 이름(정확/괄호무시) → 원문 URL 순으로 잇는다."""
+        seen: dict[str, dict] = {}
+        for code in g["codes"]:
+            for d in docs_by_code.get(code, []):
+                if d.get("insurer_id") == g["i"]:
+                    seen.setdefault(d["sha256"], d)
+        name = g["n"]
+        for key in ((g["i"], norm_full(name)), (g["i"], norm_name(name))):
+            for d in docs_by_product.get(key, []) if key[1] == norm_full(name) else docs_by_loose.get(key, []):
+                seen.setdefault(d["sha256"], d)
+        for u in gurls:
+            for d in docs_by_url.get(u, []):
+                if d.get("insurer_id") == g["i"]:
+                    seen.setdefault(d["sha256"], d)
+        rows = list(seen.values())
+        kind_rank = {"product_summary": 0, "business_method": 1, "policy_terms": 2}
+        # 요약서 먼저, 그 안에서는 최근 판매분·텍스트 많은 순
+        rows.sort(key=lambda d: (kind_rank.get(d.get("doc_kind"), 3),
+                                 -int((d.get("sale_start") or "0000-00-00").replace("-", "") or 0),
+                                 -(d.get("text_chars") or 0)))
+        return rows
 
     def doc_text(doc: dict) -> str:
         path = DATA / "insu" / "document_text" / Path(doc.get("text_path") or "").name
@@ -266,27 +303,57 @@ def main() -> int:
         if not status:
             status = "판매중" if (latest.get("e") or "") >= today and latest.get("s") else "판매중지"
         doc_count = Counter()
+        gurls: set[str] = set()
         for v in versions:
             for d in v["d"]:
                 doc_count[d["k"]] += 1
-        matched_docs = docs_by_product.get((ins_id, norm_full(g["n"]))) or []
+                gurls.add(d["u"])
+        matched_docs = match_docs(g, gurls)
         summaries = [d for d in matched_docs if d.get("doc_kind") == "product_summary"]
         summaries.sort(key=lambda d: d.get("sale_start") or d.get("indexed_at") or "", reverse=True)
         age = None
         age_kind = ""
         excerpt, caveat = "", ""
+        pay: list[str] = []
+        term: list[str] = []
+        renew = ""
+        age_src = summaries[0] if summaries else (matched_docs[0] if matched_docs else None)
+        for s in (summaries[:6] + [d for d in matched_docs if d not in summaries[:6]][:4]):
+            sp = specs.get(s.get("sha256")) or {}
+            if not age and sp.get("age"):
+                age = sp["age"]
+                age_kind = DOC_LABEL.get(s.get("doc_kind"), "문서")
+                age_src = s
+            if not pay and sp.get("pay"):
+                pay = sp["pay"]
+            if not term and sp.get("term"):
+                term = sp["term"]
+            if not renew and sp.get("renew"):
+                renew = sp["renew"]
+            if not excerpt and sp.get("excerpt"):
+                excerpt = sp["excerpt"]
+            if not caveat and sp.get("caveat"):
+                caveat = sp["caveat"]
+        # 스펙 파일이 없는 문서(예전 색인)는 기존 방식으로 텍스트에서 직접 읽는다
         for s in summaries[:4]:
+            if age and excerpt and caveat:
+                break
             text = doc_text(s)
-            if not age and text:
-                age = age_range(text)
-                if age:
+            if not text:
+                continue
+            if not age:
+                got = age_range(text)
+                if got:
+                    age = got
                     age_kind = "요약서"
-            if not excerpt and text:
+                    age_src = s
+            if not excerpt:
                 body = text
                 m = re.search(r"◆\s*상품(?:의)?\s*특이사항|◆\s*주요\s*내용|Q\.\s", body)
                 if m and m.start() < 4000:
                     body = body[m.start():]
                 excerpt = clean_text(body, 620)
+            if not caveat:
                 caveat = caveat_for(text)
         if not caveat:
             for s in matched_docs[:3]:
@@ -297,12 +364,13 @@ def main() -> int:
         categories = [classify(g["n"], g["group"], g["kind"], g["in"])]
         category = categories[0]
         tags = tags_for(g["n"])
+        spec_score = sum(bool(x) for x in (age, tags, caveat, pay, term, excerpt))
         entry = {
             "k": "", "i": ins_id, "in": g["in"], "n": g["n"], "c": category or "other",
             "st": status, "d": latest.get("s") or "", "v": len(versions),
-            "vc": len(g["codes"]), "tags": tags[:6], "age": age or 0,
+            "vc": len(g["codes"]), "tags": tags[:8], "age": age or 0,
             "dc": {"t": doc_count["policy_terms"], "m": doc_count["business_method"], "s": doc_count["product_summary"]},
-            "tx": len(matched_docs),
+            "tx": len(matched_docs), "sc": spec_score,
         }
         key_src = f"{ins_id}|{g['n']}"
         entry["k"] = hashlib.md5(key_src.encode("utf-8")).hexdigest()[:14]
@@ -321,6 +389,7 @@ def main() -> int:
             "variants": sorted(n for n in g["names"] if n and n != g["n"])[:8],
             "codes": g["codes"], "status": status, "tags": tags,
             "age": age, "age_kind": age_kind, "excerpt": excerpt, "caveat": caveat,
+            "pay": pay, "term": term, "renew": renew,
             "excerpt_norm": _typo_norm(excerpt) if excerpt else "",
             "excerpt_paras": _typo_paras(excerpt) if excerpt else [],
             "caveat_paras": _typo_paras(caveat) if caveat else [],
