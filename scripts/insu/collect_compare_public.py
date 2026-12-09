@@ -244,12 +244,12 @@ def parse_im_rows(html: str, category: str) -> list[dict]:
     """
     m = re.search(r'<table[^>]*summary="보험상품을 가격별로[^"]*"', html) or \
         re.search(r'<table[^>]*summary="[^"]*보험[^"]*"[^>]*class="table_type01"', html)
-    if not m:
-        return []
-    seg = html[m.start():]
+    seg = html[m.start():] if m else html
     end = seg.find("</table>")
     if end > 0:
         seg = seg[:end]
+    if "data-prdt-cd" not in seg:
+        seg = html  # 페이지 2 이후 응답이 표 조각만 오는 경우
     heads = [_t(h) for h in re.findall(r"<th[^>]*>(.*?)</th>", seg, re.S)]
     head_txt = " ".join(heads)
     mode = "coverage"
