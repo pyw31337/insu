@@ -9,7 +9,7 @@
 <title>순위·통계 — 렛츠인슈</title>
 <meta name="description" content="생명보험협회 공시의 보험금 부지급률·지급기간 지표와 공시 카탈로그 기준 보험사·보종 순위를 기준일과 출처와 함께 봅니다.">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261209b">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261209c">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
@@ -27,7 +27,7 @@
 <div id="site-header"></div>
 <main id="app"></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261209b"></script>
+<script src="js/v3.js?v=20261209c"></script>
 <script>
 (function () {
   const { $, $$, esc, fmtNum, fetchJSON, initHeader, insBrand, brandsReady } = window.LI;
@@ -242,7 +242,7 @@
     const mx = Math.max(...top.map((x) => x.v), 1);
     $("#catTable").innerHTML = `
       <div class="rk-row rk-row--head"><span>순위</span><span>${state.tab === "cats" ? "보종" : "보험사"}</span><span>판매중 상품</span><span class="rk-hide">비중</span></div>
-      ${top.map((x, i) => `<div class="rk-row"><span class="rk-no">${i + 1}</span><span class="rk-name">${esc(x.name)}</span><span class="rk-val"><b>${fmtNum(x.v)}<small>개</small></b>${bar(x.v, mx)}</span><span class="rk-hide">${((x.v / (state.tab === "recent" ? active.filter((p) => (p.d || "") >= new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10)).length : active.length)) * 100).toFixed(1)}%</span></div>`).join("")}`;
+      ${top.map((x, i) => `<div class="rk-row"><span class="rk-no">${i + 1}</span><span class="rk-name">${state.tab === "cats" ? esc(x.name) : insBrand(x.name, { cls: "ins-brand--sm" })}</span><span class="rk-val"><b>${fmtNum(x.v)}<small>개</small></b>${bar(x.v, mx)}</span><span class="rk-hide">${((x.v / (state.tab === "recent" ? active.filter((p) => (p.d || "") >= new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10)).length : active.length)) * 100).toFixed(1)}%</span></div>`).join("")}`;
   }
 
   boot();
