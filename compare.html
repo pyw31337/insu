@@ -65,6 +65,9 @@
 .cmpv-src { display: inline-block; margin-top: 6px; font-size: 10.5px; color: var(--ink-3); text-decoration: underline; text-underline-offset: 2px; }
 .cmpv-src:hover { color: var(--ink); }
 .cmpv-none { font-size: 11.5px; color: var(--ink-3); line-height: 1.45; }
+.cmp-prod__cc { display: block; margin-top: 4px; font-size: 10px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; white-space: nowrap; }
+.cmpv-legend { font-size: 11.5px; color: var(--ink-3); line-height: 1.7; margin: 18px 0 2px; padding-top: 14px; border-top: 2px solid var(--ink); }
+.cmpv-legend b { font-weight: 700; color: var(--ink-2); }
 .cmpv-note { font-size: 11.5px; color: var(--ink-3); line-height: 1.65; margin-top: 10px; }
 .cmpv-cond { margin-top: 30px; border-top: 2px solid var(--ink); }
 .cmpv-cond h3 { font-size: 15px; font-weight: 720; margin: 12px 0 6px; letter-spacing: -.02em; }
@@ -251,8 +254,17 @@
   }
 
   function autoPick() {
-    // 보장표가 많이 읽힌 상품(cc)을 앞세우고, 보험사가 겹치지 않게 4개를 고른다.
-    const byScore = (a, b) => ((b.cc || 0) - (a.cc || 0)) || ((b.sc || 0) - (a.sc || 0)) || String(b.d || "").localeCompare(String(a.d || ""));
+    // 보장표가 많이 읽힌 상품(cc)을 앞세우되, 이 보종에서 실제로 값이 많은 담보 축(ck)을 가진 상품을 먼저 고른다.
+    // (사용자 지적 2026-12-09: 값이 없는 상품만 뽑혀 '원문에 없음'만 늘어선 표가 나왔다)
+    const coreKeys = Object.entries(state.covStats || {})
+      .map(([k, units]) => [k, Object.values(units || {}).reduce((s, u) => s + ((u && u.n) || 0), 0)])
+      .filter(([, n]) => n > 0)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 8)
+      .map(([k]) => k);
+    const coreScore = (p) => (p.ck || []).filter((k) => coreKeys.includes(k)).length;
+    const valueCount = (p) => Math.max(0, (p.cc || 0) - (p.cp || 0));  // 원 단위 금액이 있는 담보 수
+    const byScore = (a, b) => ((valueCount(b) > 0 ? 1 : 0) - (valueCount(a) > 0 ? 1 : 0)) || (coreScore(b) - coreScore(a)) || (valueCount(b) - valueCount(a)) || ((b.cc || 0) - (a.cc || 0)) || ((b.sc || 0) - (a.sc || 0)) || String(b.d || "").localeCompare(String(a.d || ""));
     const pickFrom = (pool) => {
       const chosen = [];
       const insurers = new Set();
@@ -296,10 +308,21 @@
     const c = (d.cov || {})[key];
     if (!c) return null;
     const unit = c.unit || "total";
-    const stat = rankOf(key, unit, c.won);
     const item = covItems().find((x) => x.key === key) || {};
+    if (c.won == null) return { ...c, unit: c.unit === "daily" ? "daily" : (item.unit === "daily" ? "daily" : unit), stat: null };
+    const stat = rankOf(key, unit, c.won);
     const theUnit = stat ? unit : (item.unit === "daily" ? "daily" : unit);
     return { ...c, unit: theUnit, stat };
+  }
+
+  // 상품 머리글의 신뢰 표시 — 금액(원)이 확인된 담보 수와 가입금액 기준 수
+  function covBadge(d) {
+    const vals = Object.values(d.cov || {});
+    const won = vals.filter((v) => v && v.won != null).length;
+    const pct = vals.length - won;
+    if (!vals.length) return (d.cov_rows ? "보장표 미확인" : "요약서 없음");
+    if (!won) return `가입금액 기준 ${fmtNum(pct)}개 담보`;
+    return `보장표 ${fmtNum(won)}개 담보${pct ? ` · 가입금액 기준 ${fmtNum(pct)}` : ""}`;
   }
 
   function strengths(d, axis) {
@@ -323,7 +346,10 @@
     const cat = state.cats.find((c) => c.id === state.catId) || (state.catId === "other" ? { id: "other", name: "기타 상품", products: state.meta?.other_count || 0 } : null);
     const items = state.items;
     const axis = axisKeys();
-    const rows = axis.filter((k) => items.some((d) => (d.cov || {})[k]));
+    // 값이 한 상품에만 있는 담보는 '비교'가 아니다 — 두 상품 이상 값이 있는 축을 먼저 보여 준다.
+    const covered = axis.filter((k) => items.some((d) => (d.cov || {})[k]));
+    const multi = covered.filter((k) => items.filter((d) => (d.cov || {})[k]).length >= 2);
+    const rows = multi.length >= 3 ? multi : covered;
     const nPeers = Math.max(0, ...axis.map((k) => Math.max(0, ...["total", "daily", "case"].map((u) => ((state.covStats[k] || {})[u] || {}).n || 0))));
 
     app.innerHTML = `
@@ -370,7 +396,7 @@
           <div class="cmp-picker__grid" id="pickerGrid"></div>
           <div class="load-more"><button class="btn-v3 btn-v3--ghost" type="button" id="morePick">상품 더 보기</button></div>
         </div>
-        <p class="cmp-note">금액은 각 상품 상품요약서의 <b>기준 가입금액</b>으로 적힌 값입니다. 실제 가입금액은 설계에 따라 달라지므로, 같은 금액이라도 보장 범위·지급 조건이 다를 수 있습니다. ‘동종 상위 %’는 이 보종에서 그 담보 금액이 확인된 상품 ${nPeers ? `최대 ${fmtNum(nPeers)}개` : ""} 중 위치입니다.</p>
+        <p class="cmp-note">금액은 각 상품 <b>상품요약서에 적힌 지급금액</b>이고, <b>가입금액의 N%</b>는 그 담보의 금액이 설계에 따라 정해지는 상품이라는 뜻입니다. 실제 가입금액은 설계에 따라 달라지므로, 같은 금액이라도 보장 범위·지급 조건이 다를 수 있습니다. ‘동종 상위 %’는 이 보종에서 그 담보 금액이 확인된 상품 ${nPeers ? `최대 ${fmtNum(nPeers)}개` : ""} 중 위치입니다.</p>
       </section>
 
       <section class="container cp" id="cp" hidden></section>`;
@@ -409,9 +435,9 @@
         lines.push(`<div class="cmpv-line cmpv-line--bad"><i>▼</i><span><b>${esc(labelOf(key))}</b> ${fmtWon(cell.won, cell.unit)} — ${r.text}${gap}</span></div>`);
       });
       if (!s.hasAny) {
-        lines.push(`<div class="cmpv-line cmpv-line--none"><i>·</i><span>요약서 보장표를 아직 읽지 못했습니다 — 아래 표에서 담보별 ‘원문에서 확인되지 않음’으로 표시됩니다.</span></div>`);
+        lines.push(`<div class="cmpv-line cmpv-line--none"><i>·</i><span>요약서 보장표를 아직 읽지 못했습니다 — 아래 표에서 담보별로 확인되지 않은 이유가 표시됩니다.</span></div>`);
       } else if (lines.length < 2) {
-        lines.push(`<div class="cmpv-line cmpv-line--none"><i>·</i><span>동종과 크게 다른 담보가 없습니다${s.missing.length ? ` · 원문에 없는 담보 ${s.missing.length}개` : ""}.</span></div>`);
+        lines.push(`<div class="cmpv-line cmpv-line--none"><i>·</i><span>동종과 크게 다른 담보가 없습니다${s.missing.length ? ` · 이 표에 값이 없는 담보 ${s.missing.length}개` : ""}.</span></div>`);
       }
       return `<div class="cmpv-card">
         <div class="cmpv-card__top">
@@ -435,7 +461,8 @@
       </div>`;
     }
     const fams = [...new Set(rows.map(famOf))].sort((a, b) => famOrder(a) - famOrder(b));
-    return fams.map((fam) => {
+    const legend = `<p class="cmpv-legend">칸의 표기 — <b>3,000만원</b> 요약서에 적힌 금액 · <b>가입금액의 100%</b> 금액이 설계에 따라 달라지는 담보(지급률) · <b>이 담보 없음</b> 요약서 담보 목록에 없음 · <b>금액 표기 없음</b> 담보는 있으나 금액 미기재 · <b>요약서 확인 안 됨</b> 요약서 미확보</p>`;
+    return legend + fams.map((fam) => {
       const keys = rows.filter((k) => famOf(k) === fam);
       return `<section class="cmpv-fam">
         <div class="cmpv-fam__head"><h3>${esc(famName(fam))}</h3><span>${keys.length}개 담보</span></div>
@@ -446,6 +473,7 @@
                 ${items.map((d) => `<th scope="col"><div class="cmp-prod">
                   <a class="cmp-prod__name" href="product.html?k=${esc(d.k)}">${esc(d.n)}</a>
                   <span class="cmp-prod__ins">${insBrand(d.in, { cls: "ins-brand--sm" })}</span>
+                  <span class="cmp-prod__cc" title="요약서 보장표에서 금액을 확인한 담보 수">${covBadge(d)}</span>
                 </div></th>`).join("")}
               </tr>
             </thead>
@@ -471,9 +499,12 @@
 
   function cellHTML(d, key) {
     const cell = covCell(d, key);
-    if (!cell) {
-      const hasCov = Object.keys(d.cov || {}).length > 0;
-      return `<span class="cmpv-none">${hasCov ? "원문에 없음" : "요약서 확인 안 됨"}</span>`;
+    if (!cell) return `<span class="cmpv-none">${missingText(d, key)}</span>`;
+    if (cell.won == null && cell.pct != null) {
+      // 금액이 변수(보험가입금액의 N%)인 담보 — 금액을 지어내지 않고 지급률로 보여 준다
+      const link0 = cell.page && d.cov_doc ? `<a class="cmpv-src" href="${esc(d.cov_doc)}#page=${cell.page}" target="_blank" rel="noopener">요약서 p.${cell.page}</a>` : "";
+      return `<div class="cmpv-cov">가입금액의 ${fmtNum(cell.pct)}%${cell.unit === "daily" ? "/일" : cell.unit === "case" ? "/회" : ""}</div>
+        <div class="cmpv-none" style="margin-top:4px">가입금액 기준</div>${link0}`;
     }
     const st = cell.stat;
     let badge = "";
@@ -490,6 +521,16 @@
     return `<div class="cmpv-cov">${fmtWon(cell.won, cell.unit)}</div>
       ${badge}${barCls || st ? `<div class="cmpv-bar"><i class="${barCls}" style="width:${pct}%"></i></div>` : ""}
       ${med}${note}${link}`;
+  }
+
+  // 값이 없는 칸의 이유를 구분한다 — 같은 '없음'이라도 뜻이 전혀 다르다.
+  function missingText(d, key) {
+    const seen = (d.cov_seen || []).includes(key);
+    const rows = d.cov_rows || 0;
+    if (seen) return "금액 표기 없음";              // 요약서에 담보는 있는데 금액이 안 적힘
+    if (rows >= 6) return "이 담보 없음";             // 요약서 담보 목록을 읽었고 그 축이 없음
+    if (Object.keys(d.cov || {}).length) return "원문에 없음";
+    return "요약서 확인 안 됨";
   }
 
   /* ----- 3. 지급 조건·제약 (혜택의 일부) ----- */
