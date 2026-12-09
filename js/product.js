@@ -194,29 +194,6 @@
     } catch (e) { /* 없으면 표시하지 않음 */ }
   }
 
-  /* 표준조건 보험료 — 보험다모아 비교공시에서 같은 보험사·상품명으로 붙인 값만 보여 준다. */
-  function pubBlock(p) {
-    const facts = [];
-    facts.push("<div><span>보험료(표준조건)</span><b>" + (p.p != null ? fmtNum(p.p) + "원" : "미확보") + "</b></div>");
-    facts.push("<div><span>보험가격지수</span><b>" + (p.x != null ? p.x + " <small class=\"dim\">(100=업계평균)</small>" : "미확보") + "</b></div>");
-    const cr = p.cr || {};
-    if (cr["공시이율"]) facts.push("<div><span>공시이율</span><b>" + esc(cr["공시이율"]) + "%</b></div>");
-    if (cr["최저보증이율"]) facts.push("<div><span>최저보증이율</span><b>" + esc(cr["최저보증이율"]) + "</b></div>");
-    if (cr["해약환급금"]) {
-      let extra = "";
-      if (cr["환급률(%)"]) extra = " <small class=\"dim\">(" + esc(cr["환급률(%)"]) + "% · " + esc(cr["유지기간(년)"] || "") + "년 유지)</small>";
-      facts.push("<div><span>해약환급금</span><b>" + esc(cr["해약환급금"]) + extra + "</b></div>");
-    }
-    const tags = (p.c || []).map(function (cv) { return "<span class=\"badge-v3 badge-v3--line\">" + esc(cv[0]) + " " + esc(cv[1]) + "</span>"; }).join("");
-    const sub = "보험다모아 비교공시 · " + esc(p.t || "") + (p.a ? " · 가입연령 " + esc(p.a) + "세" : "");
-    return "<div class=\"pd-block\" style=\"margin-top:18px\">" +
-      "<div class=\"pd-block__head\"><h2>표준조건 보험료</h2><span>" + sub + "</span></div>" +
-      "<div class=\"pd-facts\">" + facts.join("") + "</div>" +
-      (tags ? "<div class=\"pd-tags\" style=\"margin-top:10px\">" + tags + "</div>" : "") +
-      "<p class=\"pd-facts__note\">출처: 보험다모아 표준조건 비교공시(<a href=\"https://www.e-insmarket.or.kr/\" target=\"_blank\" rel=\"noopener\">e-insmarket.or.kr</a>) — 금감원 「상품 비교공시」가 안내하는 곳입니다. 표준조건 예시이므로 실제 가입조건에 따라 달라집니다.</p>" +
-      "</div>";
-  }
-
   function render() {
     const d = state.detail, cat = state.cat;
     const docs = { t: 0, m: 0, s: 0 };
@@ -263,7 +240,6 @@
           <div class="pd-stat"><div class="pd-stat__k">공시 문서</div><div class="pd-stat__v">${fmtNum(docs.t + docs.m + docs.s)}<small>건</small></div></div>
           <div class="pd-stat"><div class="pd-stat__k">가입연령</div><div class="pd-stat__v" style="font-size:${d.age ? "20px" : "15px"}">${esc(ageText(d.age))}</div></div>
         </div>
-        ${d.pub ? pubBlock(d.pub) : ""}
       </section>
 
       <section class="container pd-layout">
