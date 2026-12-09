@@ -9,7 +9,7 @@
 <title>보장 비교 — 렛츠인슈</title>
 <meta name="description" content="같은 보종의 상품을 3대 진단비·수술·입원 담보의 보장금액으로 나란히 놓고, 동종 분포에서 상위 몇 %인지 보여줍니다. 가입 조건은 접어 두었습니다.">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261208i">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261209a">
 
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -39,10 +39,6 @@
 .cmpv-lead { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 6px 0 26px; }
 .cmpv-card { border-top: 2px solid var(--ink); padding: 14px 0 6px; }
 .cmpv-card__top { display: flex; align-items: flex-start; gap: 10px; flex-wrap: nowrap; }
-.cmpv-card__top .logo, .cmpv-card__top img, .cmpv-card__top .logo-fallback {
-  width: 52px; height: 26px; flex: none; object-fit: contain; display: inline-grid; place-items: center;
-  font-size: 10px; color: var(--ink-3); background: var(--surface); border-radius: 3px;
-}
 .cmpv-card__name { font-size: 14px; font-weight: 700; letter-spacing: -.02em; line-height: 1.35; }
 .cmpv-card__ins { font-size: 11.5px; color: var(--ink-3); }
 .cmpv-card__list { margin-top: 10px; display: grid; gap: 6px; }
@@ -103,8 +99,7 @@
 .cp__row { display: grid; grid-template-columns: 132px minmax(0, 1fr) 92px 84px 76px; gap: 14px; align-items: start; padding: 13px 0; border-bottom: 1px solid var(--line-soft); }
 .cp__row--head { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 10.5px; font-weight: 650; color: var(--ink-3); letter-spacing: .01em; }
 .cp__ins { display: flex; align-items: center; gap: 7px; min-width: 0; }
-.cp__ins .logo, .cp__ins img, .cp__ins .logo-fallback { width: 44px; height: 22px; flex: none; object-fit: contain; display: inline-grid; place-items: center; font-size: 9px; color: var(--ink-3); background: var(--surface); border-radius: 3px; }
-.cp__ins span { font-size: 11.5px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp__ins .ins-brand__name { font-size: 11.5px; color: var(--ink-3); font-weight: 600; }
 .cp__name { min-width: 0; }
 .cp__name > b { display: block; font-size: 13px; font-weight: 700; letter-spacing: -.02em; line-height: 1.4; }
 .cp__cov { margin-top: 5px; display: grid; gap: 2px; }
@@ -134,17 +129,17 @@
 <div id="site-header"></div>
 <main id="app"><div class="container"><div class="loading-block">보장 데이터를 불러오는 중…</div></div></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261208g"></script>
+<script src="js/v3.js?v=20261209a"></script>
 <script>
 (function () {
-  const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, initHeader, logoHTML, lockPicker } = window.LI;
+  const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, initHeader, logoHTML, insBrand, lockPicker } = window.LI;
   initHeader("compare");
   const app = $("#app");
   const params = new URLSearchParams(location.search);
   const state = {
     meta: null, cats: [], catId: params.get("c") || (() => { try { return sessionStorage.getItem("insu.pickedCat") || "cancer"; } catch (e) { return "cancer"; } })(),
     ids: (params.get("ids") || "").split(",").filter(Boolean).slice(0, 4),
-    items: [], list: [], logoMap: {}, covMeta: null, covStats: {},
+    items: [], list: [], logoMap: {}, nameMap: {}, covMeta: null, covStats: {},
     pub: null, cpTab: "premium", cpCat: "", cpShown: 12,
   };
 
@@ -206,11 +201,13 @@
 
   async function boot() {
     try {
+      await window.LI.brandsReady;   // 이름→심볼 해석표(§18) — 심볼 없이 먼저 그리지 않는다
       const [meta, cats, covMeta] = await Promise.all([
         fetchJSON("data/site/meta.json"), fetchJSON("data/site/cats.json"),
         fetchJSON("data/site/cov/meta.json").catch(() => null)]);
       state.meta = meta; state.cats = cats; state.covMeta = covMeta;
       state.logoMap = Object.fromEntries(meta.insurers.map((x) => [x.id, x]));
+      state.nameMap = Object.fromEntries(meta.insurers.map((x) => [x.name, x]));
       if (!cats.some((c) => c.id === state.catId) && state.catId !== "other") state.catId = cats[0]?.id || "cancer";
       await loadList();
       if (!state.ids.length) {
@@ -418,10 +415,9 @@
       }
       return `<div class="cmpv-card">
         <div class="cmpv-card__top">
-          ${logoHTML(Object.assign({ name: d.in }, state.logoMap[d.i] || {}), "", "logo")}
           <div style="min-width:0">
             <a class="cmpv-card__name" href="product.html?k=${esc(d.k)}">${esc(d.n)}</a>
-            <div class="cmpv-card__ins">${esc(d.in)} · ${statusBadge(d.status)}</div>
+            <div class="cmpv-card__ins">${insBrand(d.in)} · ${statusBadge(d.status)}</div>
           </div>
           <button class="cmp-prod__x" type="button" data-remove="${esc(d.k)}" style="margin-left:auto">빼기 ×</button>
         </div>
@@ -448,9 +444,8 @@
             <thead>
               <tr><th scope="col">담보</th>
                 ${items.map((d) => `<th scope="col"><div class="cmp-prod">
-                  ${logoHTML(Object.assign({ name: d.in }, state.logoMap[d.i] || {}), "", "logo")}
                   <a class="cmp-prod__name" href="product.html?k=${esc(d.k)}">${esc(d.n)}</a>
-                  <span class="cmp-prod__ins">${esc(d.in)}</span>
+                  <span class="cmp-prod__ins">${insBrand(d.in, { cls: "ins-brand--sm" })}</span>
                 </div></th>`).join("")}
               </tr>
             </thead>
@@ -534,7 +529,7 @@
     return `<details class="cmpv-terms">
       <summary>가입 조건 보기 <span>가입연령·납입기간·보험기간·갱신주기·문서 — 판단의 중심이 아닌 참고 항목입니다</span></summary>
       <table>
-        ${r("보험사", (d) => esc(d.in))}
+        ${r("보험사", (d) => insBrand(d.in, { cls: "ins-brand--sm" }))}
         ${r("판매 상태", (d) => statusBadge(d.status))}
         ${r("가입연령", (d) => (d.age && d.age.length ? ageText(d.age) : '<span class="cmpv-none">미확보</span>'))}
         ${r("납입기간", (d) => ((d.pay || []).length ? d.pay.map((t) => `<span class="cmpv-tag">${esc(t)}</span>`).join("") : '<span class="cmpv-none">미확보</span>'))}
@@ -556,9 +551,7 @@
     return `<div class="cp__chips">${cats.map((c) => `<button type="button" class="cp__chip ${c.k === sel ? "is-on" : ""}" data-cpcat="${esc(c.k)}">${esc(c.n)}<span style="opacity:.55;margin-left:5px">${fmtNum(c.p.length)}</span></button>`).join("")}</div>`;
   }
   function cpIns(name) {
-    const hit = Object.values(state.logoMap || {}).find((x) => x.name && (x.name === name || name.includes(x.name) || x.name.includes(name)));
-    const txt = `<span style="font-size:11.5px;color:var(--ink-2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name)}</span>`;
-    return `<div class="cp__ins">${hit ? logoHTML(Object.assign({ name }, hit), "", "logo") + txt : txt}</div>`;
+    return `<div class="cp__ins">${insBrand(name, { cls: "ins-brand--sm" })}</div>`;
   }
   function renderPublic() {
     const el = $("#cp");
@@ -661,7 +654,7 @@
       return `<button class="cmp-option" type="button" data-add="${esc(p.k)}" aria-pressed="${on}">
         <span class="pick ${on ? "is-on" : ""}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg></span>
         <span class="cmp-option__name">${esc(p.n)}</span>
-        <span class="cmp-option__ins">${esc(p.in)}</span>
+        <span class="cmp-option__ins">${insBrand(p.in, { cls: "ins-brand--sm" })}</span>
         <span class="cmp-option__ins" title="요약서에서 읽은 표준 담보 수">보장 ${p.cc || 0}</span>
       </button>`;
     }).join("") || '<div class="empty-v3"><b>상품이 없습니다</b><span>다른 보종을 골라 보세요.</span></div>';

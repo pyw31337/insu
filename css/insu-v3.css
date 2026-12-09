@@ -335,11 +335,18 @@ body.no-scroll { overflow: hidden; }
   background: var(--surface); font-size: 12.5px; font-weight: 500; color: var(--ink-2);
 }
 .ins-chip:hover { background: var(--canvas, #f7f8fa); }
-.ins-chip img, .ins-chip .logo-fallback { width: 18px; height: 18px; border: 0; border-radius: 5px; object-fit: contain; overflow: hidden; }
+.ins-chip img:not(.ins-brand__sym), .ins-chip .logo-fallback { width: 18px; height: 18px; border: 0; border-radius: 5px; object-fit: contain; overflow: hidden; }
 .ins-chip span { color: var(--ink-3); font-size: 11px; font-variant-numeric: tabular-nums; }
+/* §18 브랜드 록업이 칩 안에 들어올 때 — 이름은 칩 글자 크기·색을 그대로 따른다 */
+.ins-chip .ins-brand__name { font-size: inherit; color: inherit; font-variant-numeric: normal; font-weight: inherit; }
+.ins-chip .ins-brand__mono { background: var(--line-soft, #eceef2); color: var(--ink-2); }
 /* 선택은 테두리가 아니라 배경을 채운다(LDS v5 §5). 테두리만 진하면 스크롤 중에 안 보인다. */
 .ins-chip.is-on { border-color: var(--ink); background: var(--ink); color: var(--ink-inverse); font-weight: 650; }
 .ins-chip.is-on span { color: color-mix(in srgb, var(--ink-inverse) 72%, transparent); }
+/* 선택(어두운 배경) 위에서도 심볼이 보이게 — 판을 깐다(반전 금지) */
+.ins-chip.is-on .ins-brand__sym { background: #fff; border-radius: 4px; padding: 1px; }
+.ins-chip.is-on .ins-brand__name { color: var(--ink-inverse); }
+.ins-chip.is-on .ins-brand__mono { background: rgba(255,255,255,.2); color: var(--ink-inverse); }
 .ins-filter__toggle {
   justify-content:center;
   line-height:1;
@@ -496,7 +503,7 @@ body.no-scroll { overflow: hidden; }
 }
 .cmp-table td.is-diff { background: var(--canvas); }
 .cmp-prod { display: flex; flex-direction: column; gap: 8px; }
-.cmp-prod img, .cmp-prod .logo-fallback { width: 34px; height: 34px; }
+.cmp-prod > img, .cmp-prod .logo-fallback { width: 34px; height: 34px; }
 .cmp-prod__name { font-size: 13.5px; font-weight: 680; line-height: 1.4; letter-spacing: -.015em; }
 .cmp-prod__ins { font-size: 11px; color: var(--ink-3); }
 .cmp-prod__x { font-size: 11px; color: var(--ink-3); text-align: left; margin-top: 2px; }
@@ -805,7 +812,7 @@ body.no-scroll { overflow: hidden; }
 .search-hit .logo, .search-hit img, .search-hit .logo-fallback { width: 34px; height: 20px; }
 .pd-head__logo .logo, .pd-head__logo img, .pd-head__logo .logo-fallback { width: 110px; height: 48px; border-radius: 10px; }
 .pd-mini .logo, .pd-mini img, .pd-mini .logo-fallback { width: 42px; height: 24px; }
-.cmp-prod .logo, .cmp-prod img, .cmp-prod .logo-fallback { width: 50px; height: 26px; }
+.cmp-prod .logo, .cmp-prod > img, .cmp-prod .logo-fallback { width: 50px; height: 26px; }
 @media (max-width: 1080px) {
   .product-row { grid-template-columns: 56px minmax(0, 1fr) minmax(168px, 214px) 22px; }
   .product-row__logo .logo, .product-row__logo img, .product-row__logo .logo-fallback { width: 56px; height: 32px; }
@@ -1048,3 +1055,30 @@ body.no-scroll { overflow: hidden; }
 /* 다크 모드 — 보험사 로고는 투명 PNG(어두운 잉크)라 어두운 배경에서 사라진다.
    작은 흰 타일 위에 올려 브랜드 색을 유지한 채 보이게 한다. */
 html[data-theme="dark"] .logo-img { background: #F4F4F5; border-radius: 6px; padding: 2px; }
+
+/* ══ LDS v5 §18 외부 브랜드는 [심볼 + 텍스트] ═════════════════════════════════
+   보험사·기관 이름은 글자만 두지 않는다. 왼쪽 16px 심볼 + 오른쪽 텍스트를 한 덩어리로.
+   자리별 크기만 --insb-sym 으로 바꾼다. */
+.ins-brand {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-width: 0; max-width: 100%; vertical-align: middle; line-height: 1;
+}
+.ins-brand__sym {
+  width: var(--insb-sym, 16px); height: var(--insb-sym, 16px);
+  flex: none; object-fit: contain; display: block;
+}
+.ins-brand__name {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  line-height: 1.15;
+}
+.ins-brand__mono {
+  width: var(--insb-sym, 16px); height: var(--insb-sym, 16px); flex: none;
+  display: inline-grid; place-items: center; border-radius: 4px;
+  background: var(--line-soft, #eceef2); color: var(--ink-2);
+  font-size: 8px; font-weight: 700; letter-spacing: -.03em;
+}
+.ins-brand--sm { --insb-sym: 14px; gap: 5px; }
+.ins-brand--md { --insb-sym: 16px; }
+.ins-brand--lg { --insb-sym: 18px; gap: 7px; }
+/* 어두운 배경 — 흰·밝은 심볼이 사라지지 않게 밝은 판을 깐다(반전 금지, §18.2) */
+html[data-theme="dark"] .ins-brand__sym { background: #F4F4F5; border-radius: 4px; padding: 1px; }

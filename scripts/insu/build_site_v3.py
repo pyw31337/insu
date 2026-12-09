@@ -760,12 +760,46 @@ def main() -> int:
     meta["featured"] = featured
 
     ins_counter = Counter((p["i"], p["in"]) for p in products_out)
+    # 시 심볼(정사각 마크)과 로고(가로형)를 함께 내보낸다 — 작은 자리(칩·목록·표)는 심볼,
+    # 넓은 자리(상세·비교 헤더)는 로고를 쓴다(LDS v5 §9.1 · §18).
+    brand_meta = {x["id"]: x for x in load(ROOT / "assets" / "logos" / "manifest.json", {}).get("logos", [])}
     meta["insurers"] = [
         {"id": i, "name": n, "products": c,
-         "logo": (logos.get(i) or {}).get("file") or "",
+         "symbol": (brand_meta.get(i) or {}).get("symbol") or "",
+         "symbol_shape": (brand_meta.get(i) or {}).get("symbol_shape") or "mark",
+         "logo": (brand_meta.get(i) or {}).get("logo") or (logos.get(i) or {}).get("file") or "",
          "homepage": (providers.get(i) or {}).get("official_url") or ""}
         for (i, n), c in ins_counter.most_common()
     ]
+
+    # 이름 → 브랜드 해석표. 공시 비교(보험다모아·협회)는 보험사를 **이름 문자열**로만 준다.
+    # 32개 카탈로그 + 공시에만 나오는 브랜드(카카오페이손해보험 등)를 한 표에 모아, 화면이
+    # 이름만으로도 [심볼 + 텍스트]를 그릴 수 있게 한다(§18).
+    brands = []
+    for bid, b in brand_meta.items():
+        brands.append({"id": bid, "name": b.get("insurer") or "",
+                       "aliases": [b.get("insurer") or ""],
+                       "symbol": b.get("symbol") or "", "logo": b.get("logo") or "",
+                       "symbol_shape": b.get("symbol_shape") or "mark"})
+    for x in load(ROOT / "assets" / "brands" / "manifest.json", {}).get("brands", []):
+        brands.append({"id": x["id"], "name": x.get("name") or "",
+                       "aliases": x.get("aliases") or [x.get("name") or ""],
+                       "symbol": x.get("symbol") or "", "logo": x.get("logo") or "",
+                       "symbol_shape": x.get("symbol_shape") or "mark"})
+    # 표기 흔들림 — 공시 원문이 쓰는 줄임말·법인명을 같은 브랜드로 묶는다
+    alias_groups = {
+        "insurer-003": ["DB손보"], "insurer-004": ["KB손보"], "insurer-006": ["한화손보"],
+        "insurer-007": ["롯데손보"], "insurer-010": ["농협손보", "농협손해보험"],
+        "insurer-012": ["하나손보"], "insurer-016": ["NH농협생명"],
+        "insurer-025": ["신한라이프생명"], "insurer-032": ["BNP파리바카디프생명"],
+        "insurer-030": ["라이나손해보험"],   # 라이나손해보험은 처브그룹 계열 — 같은 마크를 쓴다
+    }
+    for row in brands:
+        row["aliases"] = sorted(set([row["name"]] + (row.get("aliases") or []) + alias_groups.get(row["id"], [])))
+    (OUT / "insurer_brands.json").write_text(
+        json.dumps({"schema": "letsinsu.insurer_brands.v1",
+                    "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                    "brands": brands}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "list").mkdir(parents=True, exist_ok=True)

@@ -9,7 +9,7 @@
 <title>순위·통계 — 렛츠인슈</title>
 <meta name="description" content="생명보험협회 공시의 보험금 부지급률·지급기간 지표와 공시 카탈로그 기준 보험사·보종 순위를 기준일과 출처와 함께 봅니다.">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261208i">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261209a">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
@@ -27,10 +27,10 @@
 <div id="site-header"></div>
 <main id="app"></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261208g"></script>
+<script src="js/v3.js?v=20261209a"></script>
 <script>
 (function () {
-  const { $, $$, esc, fmtNum, fetchJSON, initHeader } = window.LI;
+  const { $, $$, esc, fmtNum, fetchJSON, initHeader, insBrand, brandsReady } = window.LI;
   initHeader("rankings");
   const app = $("#app");
   const params = new URLSearchParams(location.search);
@@ -40,6 +40,7 @@
 
   async function boot() {
     try {
+      await brandsReady;   // 이름→심볼 해석표(§18)
       const [all, payout, sales] = await Promise.all([
         fetchJSON("data/site/list/all.json"),
         fetchJSON("data/vendor/klia_payout_disclosure.json").catch(() => fetchJSON("https://pyw31337.github.io/law/data/klia_payout_disclosure.json")),
@@ -149,14 +150,14 @@
         ${cls.map((c) => `<div class="rk-row rk-row--sales"><span></span><span class="rk-name">${esc(c.name)}</span><span class="rk-val"><b>${fmtNum(c.value)}<small>${unit}</small></b>${bar(c.value, mx)}</span><span>${c.share}%</span></div>`).join("")}
         <div class="rank-subhead"><b>보험사별 최다 ${active.id === "class" ? "판매 보험종류" : "종목"}</b><span>${esc(period)}</span></div>
         <div class="rk-row rk-row--sales5 rk-row--head"><span>순위</span><span>보험사</span><span>최다 ${active.id === "class" ? "보험종류" : "종목"}</span><span>값</span><span>해당 비중</span></div>
-        ${tops.map((t, i) => `<div class="rk-row rk-row--sales5"><span class="rk-no">${i + 1}</span><span class="rk-name">${esc(t.insurer)}</span><span>${esc(t.cls)}</span><span class="rk-val"><b>${fmtNum(t.value)}<small>${unit}</small></b></span><span>${t.share == null ? "—" : t.share + "%"}</span></div>`).join("")}`;
+        ${tops.map((t, i) => `<div class="rk-row rk-row--sales5"><span class="rk-no">${i + 1}</span><span class="rk-name">${insBrand(t.insurer, { cls: "ins-brand--sm" })}</span><span>${esc(t.cls)}</span><span class="rk-val"><b>${fmtNum(t.value)}<small>${unit}</small></b></span><span>${t.share == null ? "—" : t.share + "%"}</span></div>`).join("")}`;
     } else if (active.id === "nl_total") {
       const rk = non.rankings.total;
       const rows = rk.rows || [];
       const mx = Math.max(...rows.map((r) => r.value), 1);
       body = `
         <div class="rk-row rk-row--sales rk-row--head"><span>순위</span><span>보험사</span><span>보험료(억원)</span><span>비중</span></div>
-        ${rows.map((r, i) => `<div class="rk-row rk-row--sales"><span class="rk-no">${i + 1}</span><span class="rk-name">${esc(r.insurer)}</span><span class="rk-val"><b>${fmtNum(r.value)}<small>억</small></b>${bar(r.value, mx)}</span><span>${r.share}%</span></div>`).join("")}
+        ${rows.map((r, i) => `<div class="rk-row rk-row--sales"><span class="rk-no">${i + 1}</span><span class="rk-name">${insBrand(r.insurer, { cls: "ins-brand--sm" })}</span><span class="rk-val"><b>${fmtNum(r.value)}<small>억</small></b>${bar(r.value, mx)}</span><span>${r.share}%</span></div>`).join("")}
         <div class="rk-row rk-row--sales rk-row--total"><span></span><span class="rk-name">${rk.sample}개사 합계</span><span class="rk-val"><b>${fmtNum(rk.sum)}<small>억</small></b></span><span>100%</span></div>
         <p class="rank-foot" style="margin-top:14px">일반손해보험(자동차·화재·책임 등)과 장기손해보험(질병·상해·종합)을 합한 보험료입니다. 회사별 일반/장기 분해는 데이터에 함께 담았습니다.</p>`;
     } else {
@@ -166,7 +167,7 @@
       const isPrem = active.id === "premium_total";
       body = `
         <div class="rk-row rk-row--sales rk-row--head"><span>순위</span><span>보험사</span><span>${isPrem ? "초회보험료(억원)" : "신계약 건수"}</span><span>비중</span></div>
-        ${rows.map((r, i) => `<div class="rk-row rk-row--sales"><span class="rk-no">${i + 1}</span><span class="rk-name">${esc(r.insurer)}</span><span class="rk-val"><b>${fmtNum(isPrem ? r.value / 100 : r.value)}${isPrem ? "<small>억</small>" : "<small>건</small>"}</b>${bar(r.value, mx)}</span><span>${r.share}%</span></div>`).join("")}
+        ${rows.map((r, i) => `<div class="rk-row rk-row--sales"><span class="rk-no">${i + 1}</span><span class="rk-name">${insBrand(r.insurer, { cls: "ins-brand--sm" })}</span><span class="rk-val"><b>${fmtNum(isPrem ? r.value / 100 : r.value)}${isPrem ? "<small>억</small>" : "<small>건</small>"}</b>${bar(r.value, mx)}</span><span>${r.share}%</span></div>`).join("")}
         <div class="rk-row rk-row--sales rk-row--total"><span></span><span class="rk-name">${rk.sample}개사 합계</span><span class="rk-val"><b>${fmtNum(isPrem ? rk.sum / 100 : rk.sum)}${isPrem ? "<small>억</small>" : "<small>건</small>"}</b></span><span>100%</span></div>`;
     }
     box.innerHTML = `
@@ -214,7 +215,7 @@
       ${rows.map((r, i) => `
         <div class="rk-row">
           <span class="rk-no">${i + 1}</span>
-          <span class="rk-name">${esc(r.insurer)}</span>
+          <span class="rk-name">${insBrand(r.insurer, { cls: "ins-brand--sm" })}</span>
           <span class="rk-val"><b>${r.no_pay_rate.toFixed(2)}<small>%</small></b>${bar(r.no_pay_rate, max)}</span>
           <span class="rk-hide">${r.cancel_after_claim.toFixed(2)}%</span>
           <span class="rk-hide">${r.fast_pay_ratio.toFixed(1)}%</span>

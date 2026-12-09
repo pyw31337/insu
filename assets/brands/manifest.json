@@ -1,0 +1,92 @@
+{
+ "schema": "letsinsu.brand_assets.v1",
+ "updated_at": "2026-12-09T01:13:23+00:00",
+ "policy": "공시 비교에만 나오는 보험사 브랜드. 공식 사이트가 알려주는 자원(og:image·apple-touch-icon·favicon)에서만 받아 정규화한다. 심볼 128×128(82% 점유), 로고 320×96.",
+ "brands": [
+  {
+   "id": "kakaopay-ins",
+   "name": "카카오페이손해보험",
+   "aliases": [
+    "카카오페이손해보험",
+    "카카오페이손보"
+   ],
+   "symbol": "assets/brands/kakaopay-ins/symbol.png",
+   "logo": null,
+   "symbol_shape": "mark",
+   "source_url": "https://kakaopayinscorp.co.kr/favicon.ico",
+   "note": "공식 사이트 파비콘(196px) 정규화",
+   "collected_at": "2026-12-09T01:13:23+00:00"
+  },
+  {
+   "id": "shinhan-ez",
+   "name": "신한EZ손해보험",
+   "aliases": [
+    "신한EZ손해보험",
+    "신한EZ손보"
+   ],
+   "symbol": "assets/brands/shinhan-ez/symbol.png",
+   "logo": "assets/brands/shinhan-ez/logo.png",
+   "symbol_shape": "mark",
+   "source_url": "https://www.shinhanez.co.kr/resources/image/logo-og.png",
+   "note": "공식 og:image 록업에서 마크 분리",
+   "collected_at": "2026-12-09T01:13:23+00:00"
+  },
+  {
+   "id": "kyobo-lifeplanet",
+   "name": "교보라이프플래닛",
+   "aliases": [
+    "교보라이프플래닛",
+    "교보라이프플래닛생명",
+    "라이프플래닛"
+   ],
+   "symbol": "assets/brands/kyobo-lifeplanet/symbol.png",
+   "logo": null,
+   "symbol_shape": "mark",
+   "source_url": "https://www.lifeplanet.co.kr (favicon 256px)",
+   "note": "공식 앱 아이콘(라플) 마크",
+   "collected_at": "2026-12-09T01:13:23+00:00"
+  },
+  {
+   "id": "aia-life",
+   "name": "AIA생명",
+   "aliases": [
+    "AIA생명",
+    "AIA"
+   ],
+   "symbol": "assets/brands/aia-life/symbol.png",
+   "logo": null,
+   "symbol_shape": "mark",
+   "source_url": "https://www.aia.co.kr/content/dam/kr-wise/ko/images/home/aia-life-hlbl.png",
+   "note": "공식 og:image 록업에서 마크 분리",
+   "collected_at": "2026-12-09T01:13:23+00:00"
+  },
+  {
+   "id": "mybrown-ins",
+   "name": "마이브런손해보험",
+   "aliases": [
+    "마이브런손해보험",
+    "마이브런"
+   ],
+   "symbol": "assets/brands/mybrown-ins/symbol.png",
+   "logo": null,
+   "symbol_shape": "mark",
+   "source_url": "https://www.mybrown.co.kr/apple-touch-icon-hq.png",
+   "note": "공식 apple-touch-icon",
+   "collected_at": "2026-12-09T01:13:23+00:00"
+  },
+  {
+   "id": "axa-ins",
+   "name": "AXA손해보험",
+   "aliases": [
+    "AXA손해보험",
+    "AXA"
+   ],
+   "symbol": "assets/brands/axa-ins/symbol.svg",
+   "logo": "assets/brands/axa-ins/logo.svg",
+   "symbol_shape": "mark",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/9/94/AXA_Logo.svg",
+   "note": "벡터(SVG) 원본 유지",
+   "collected_at": "2026-12-09T01:13:23+00:00"
+  }
+ ]
+}

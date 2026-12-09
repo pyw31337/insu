@@ -71,6 +71,51 @@
   };
   const icon = (id) => ICONS[id] || ICONS.other;
 
+  /* ---------------------------------------------------------------- 브랜드 해석
+     LDS v5 §18 — 외부 서비스·브랜드(보험사·언론사·플랫폼·기관)의 이름은 항상
+     [심볼 이미지] + [텍스트]로 쓴다. 화면이 보험사를 id가 아니라 **이름**으로 받는
+     자리(비교공시·랭킹 등)가 있어, 이름→심볼 해석표를 한 번 받아 둔다. */
+  const BRANDS = { list: [], byKey: new Map() };
+  const brandKey = (s) => String(s ?? "").replace(/\s|\(주\)|㈜/g, "").toLowerCase();
+  const brandsReady = (async () => {
+    try {
+      const d = await fetchJSON(`${BASE}data/site/insurer_brands.json`);
+      (d.brands || []).forEach((b) => {
+        BRANDS.list.push(b);
+        [b.name, ...(b.aliases || [])].forEach((a) => { if (a) BRANDS.byKey.set(brandKey(a), b); });
+      });
+    } catch (e) { /* 해석표가 없으면 이름만 — 화면은 그대로 뜬다 */ }
+  })();
+  function brandFor(name) {
+    const k = brandKey(name);
+    if (!k) return null;
+    const hit = BRANDS.byKey.get(k);
+    if (hit) return hit;
+    for (const b of BRANDS.list) {
+      for (const a of [b.name, ...(b.aliases || [])]) {
+        const nk = brandKey(a);
+        if (!nk || Math.min(nk.length, k.length) < 3) continue;
+        if (k === nk || k.startsWith(nk) || nk.startsWith(k)) return b;
+      }
+    }
+    return null;
+  }
+
+  /* 브랜드 이름 한 덩어리 — 심볼(16px) + 텍스트. 심볼이 없으면 모노그램 타일(로고를 지어내지 않는다). */
+  function insBrand(name, opts = {}) {
+    const raw = String(name ?? "");
+    const txt = esc(raw);
+    const b = opts.brand || brandFor(raw);
+    const rel = (u) => (u && !/^(https?:|data:|\/)/.test(u) ? BASE + u : u);
+    const shape = opts.shape === "logo" ? "logo" : "symbol";
+    const sym = b ? (shape === "logo" ? (b.logo || b.symbol) : (b.symbol || b.logo)) : "";
+    const cls = `ins-brand${opts.cls ? " " + opts.cls : ""}`;
+    if (sym) {
+      return `<span class="${cls}"><img class="ins-brand__sym" src="${esc(rel(sym))}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling&&(this.nextElementSibling.hidden=false)"><span class="ins-brand__name">${txt}</span></span>`;
+    }
+    return `<span class="${cls}"><span class="ins-brand__mono" aria-hidden="true">${esc(raw.slice(0, 2))}</span><span class="ins-brand__name">${txt}</span></span>`;
+  }
+
   /* 심볼(정사각 마크)과 로고(가로형)를 구분한다(LDS v5 §9.1).
      작은 자리(칩·목록 뱃지·검색 결과)는 심볼, 넓은 자리(상세·비교 헤더)는 로고.
      한쪽이 없으면 있는 쪽으로, 둘 다 없으면 이니셜로 폴백한다. */
@@ -78,8 +123,13 @@
     const name = esc(ins?.name || ins?.in || "");
     /* 로고 경로는 사이트 루트 기준 상대경로다 — product/<k>.html(한 단계 아래)에서도 열리도록 BASE를 붙인다 */
     const rel = (u) => (u && !/^(https?:|data:|\/)/.test(u) ? BASE + u : u);
-    const sym = ins?.symbol ? esc(rel(ins.symbol)) : "";
-    const lg = ins?.logo ? esc(rel(ins.logo)) : "";
+    let sym = ins?.symbol ? esc(rel(ins.symbol)) : "";
+    let lg = ins?.logo ? esc(rel(ins.logo)) : "";
+    /* id 없이 이름만 온 자리(비교공시·랭킹)는 해석표에서 심볼·로고를 찾는다(§18). */
+    if (!sym && !lg) {
+      const b = brandFor(ins?.name || ins?.in || "");
+      if (b) { sym = b.symbol ? esc(rel(b.symbol)) : ""; lg = b.logo ? esc(rel(b.logo)) : ""; }
+    }
     /* chip: 18~20px 자리. 글자와 섞인 록업(워드마크)은 뭉개져서 안 보이므로 이미지를 생략한다. */
     if (shape === "chip" && ins?.symbol_shape === "lockup") return "";
     const pick = shape === "logo" ? (lg || sym) : (sym || lg);
@@ -296,5 +346,5 @@
 
   function productHref(k) { return `product.html?k=${encodeURIComponent(k)}`; }
 
-  window.LI = { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, icon, logoHTML, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id) };
+  window.LI = { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, icon, logoHTML, insBrand, brandFor, brandsReady, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id) };
 })();

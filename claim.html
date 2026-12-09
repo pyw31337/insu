@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
 <link rel="stylesheet" href="css/insu.css">
 <link rel="stylesheet" href="css/lds-controls.css">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261208i">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261209a">
 
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -454,6 +454,9 @@ window.addEventListener('unhandledrejection', e => window.__errs.push('rejection
 /* ============================================================================
    렛츠인슈 v2 — 데이터 로드 & 렌더
    ============================================================================ */
+/* LDS v5 §18 — 보험사 이름은 항상 [심볼 + 텍스트]. v3.js 의 공용 헬퍼를 쓴다. */
+const insBrand = (name, opts) => (window.LI && window.LI.insBrand ? window.LI.insBrand(name, opts) : String(name ?? ''));
+
 const ICONS = {
   stethoscope: '<path d="M4.8 2.8v4.7a5 5 0 0 0 10 0V2.8"/><path d="M9.8 12.5v1.7a5.3 5.3 0 0 0 10.6 0v-3"/><circle cx="20.4" cy="9.6" r="1.9"/>',
   eye: '<path d="M2.2 12.2a10 10 0 0 1 19.6 0 10 10 0 0 1-19.6 0Z"/><circle cx="12" cy="12" r="2.8"/>',
@@ -597,7 +600,7 @@ function renderHeroCard(){
   $('#heroCard').innerHTML = `
     <div class="hero-card__top">
       <div>
-        <div class="hero-card__ins">${esc(ins?.insurer || '보험사')} · ${esc(g.name)} 실손 구조</div>
+        <div class="hero-card__ins">${insBrand(ins?.insurer || '보험사', { cls: 'ins-brand--sm' })} · ${esc(g.name)} 실손 구조</div>
         <div class="hero-card__prod">${esc(m.short)} · ${esc(String(s.category))}</div>
       </div>
       <span class="badge ${precs ? 'badge--positive' : 'badge--neutral'}">${precs ? '판례 ' + precs + '건 확인' : '판례 미확인'}</span>
@@ -1168,7 +1171,7 @@ function renderDocs(){
     const dates = (d.date_candidates || []).slice(0,1).join('');
     const src = d.source_url || d.text_url;
     return `<tr>
-      <td class="cell-ins">${esc(d.insurer || '미상')}</td>
+      <td class="cell-ins">${insBrand(d.insurer || '미상', { cls: 'ins-brand--sm' })}</td>
       <td><div class="cell-title">${esc(d.title || '제목 미상')}</div><div class="cell-sub">${esc((d.snippet || '').slice(0, 70))}${(d.snippet || '').length > 70 ? '…' : ''}</div></td>
       <td class="col-hide">${kinds}</td>
       <td class="col-hide num">${esc(dates || '—')}</td>
@@ -1435,13 +1438,13 @@ function renderTypeDetail(){
     </div>` : '';
   const prodRows = (v.samples || []).slice(0, 6).map(p => `
     <div class="type-row">
-      <div><div class="type-row__ins">${esc(p.insurer)}</div><div class="type-row__t">${esc(p.name)}</div>
+      <div><div class="type-row__ins">${insBrand(p.insurer, { cls: 'ins-brand--sm' })}</div><div class="type-row__t">${esc(p.name)}</div>
         <div class="type-row__m">${esc(p.status || '')}${p.latest_start ? ' · ' + fmtDate(p.latest_start) + ' 개시' : ''}${p.versions > 1 ? ' · 판매기간 ' + p.versions + '건' : ''}</div></div>
       <div class="type-row__acts">${p.doc ? `<a class="doc-pill" href="${esc(p.doc)}" target="_blank" rel="noopener">원문 ↗</a>` : ''}</div>
     </div>`).join('');
   const docRows = (v.doc_samples || []).slice(0, 5).map(d => `
     <div class="type-row">
-      <div><div class="type-row__ins">${esc(d.insurer || '미상')} · ${esc(d.kind_label || '문서')}</div><div class="type-row__t">${esc(d.title || '')}</div>
+      <div><div class="type-row__ins">${insBrand(d.insurer || '미상', { cls: 'ins-brand--sm' })} · ${esc(d.kind_label || '문서')}</div><div class="type-row__t">${esc(d.title || '')}</div>
         <div class="type-row__m">${(d.text_chars||0).toLocaleString()}자 색인${d.indexed_at ? ' · ' + fmtDate(d.indexed_at.slice(0,10)) : ''}</div></div>
       <div class="type-row__acts">${d.text_url ? `<a class="doc-pill" href="${esc(d.text_url)}" target="_blank" rel="noopener">텍스트 ↗</a>` : ''}${d.source_url ? `<a class="doc-pill" href="${esc(d.source_url)}" target="_blank" rel="noopener">원문 ↗</a>` : ''}</div>
     </div>`).join('');
@@ -1705,6 +1708,7 @@ function bind(){
 /* ---------------------------------------------------------------- init */
 (async function init(){
   await loadAll();
+  if (window.LI && window.LI.brandsReady) await window.LI.brandsReady;
   S.searchIndex = buildSearchIndex();
   bind();
   renderStats();
@@ -1734,7 +1738,7 @@ function bind(){
   document.documentElement.classList.add('is-ready');
 })();
 </script>
-<script src="js/v3.js?v=20261208g"></script>
+<script src="js/v3.js?v=20261209a"></script>
 <script>window.LI && window.LI.initHeader("claim");</script>
 <script src="js/lds-controls.js"></script>
 </body>
