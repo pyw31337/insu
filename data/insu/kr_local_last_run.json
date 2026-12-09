@@ -1,30 +1,28 @@
 {
- "at": "2026-12-08T18:26:14+09:00",
+ "at": "2026-12-10T08:46:38+09:00",
  "country": "KR",
- "mode": "backfill",
+ "mode": "incremental",
  "dry_run": false,
  "sources": {
-  "hyundai": {
-   "products": 1895,
-   "rows": 6981,
-   "file_cache": 9700,
-   "unresolved_files": 10448
+  "heungkuk": {
+   "products": 2083,
+   "rows": 3619
   }
  },
  "blocked": [],
  "merged": {
   "insurers": {
-   "insurer-002": {
-    "added": 1009,
-    "updated": 886,
-    "total_documents": 9690,
-    "total_products": 1895
+   "insurer-008": {
+    "added": 2,
+    "updated": 2081,
+    "total_documents": 9406,
+    "total_products": 2083
    }
   },
   "associations": {
    "added": 0,
    "total": 384
   },
-  "backup": "data/insu/backup/20261208T095356Z"
+  "backup": "data/insu/backup/20261209T234937Z"
  }
 }
