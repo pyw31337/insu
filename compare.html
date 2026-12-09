@@ -461,7 +461,7 @@
       </div>`;
     }
     const fams = [...new Set(rows.map(famOf))].sort((a, b) => famOrder(a) - famOrder(b));
-    const legend = `<p class="cmpv-legend">칸의 표기 — <b>3,000만원</b> 요약서에 적힌 금액 · <b>가입금액의 100%</b> 금액이 설계에 따라 달라지는 담보(지급률) · <b>이 담보 없음</b> 요약서 담보 목록에 없음 · <b>금액 표기 없음</b> 담보는 있으나 금액 미기재 · <b>요약서 확인 안 됨</b> 요약서 미확보</p>`;
+    const legend = `<p class="cmpv-legend">칸의 표기 — <b>3,000만원</b> 요약서에 적힌 금액 · <b>가입금액의 100%</b> 금액이 설계에 따라 달라지는 담보(지급률) · <b>이 담보 없음</b> 요약서 담보 목록에 없음 · <b>금액 표기 없음</b> 담보는 있으나 금액 미기재 · <b>담보표 미인식</b> 요약서는 있으나 담보·금액 표를 읽지 못함 · <b>요약서 없음</b> 원문 미확보</p>`;
     return legend + fams.map((fam) => {
       const keys = rows.filter((k) => famOf(k) === fam);
       return `<section class="cmpv-fam">
@@ -530,7 +530,7 @@
     if (seen) return "금액 표기 없음";              // 요약서에 담보는 있는데 금액이 안 적힘
     if (rows >= 6) return "이 담보 없음";             // 요약서 담보 목록을 읽었고 그 축이 없음
     if (Object.keys(d.cov || {}).length) return "원문에 없음";
-    return "요약서 확인 안 됨";
+    return (d.summary_docs && d.summary_docs.length) ? "담보표 미인식" : "요약서 없음";
   }
 
   /* ----- 3. 지급 조건·제약 (혜택의 일부) ----- */
