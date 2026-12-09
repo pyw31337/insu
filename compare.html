@@ -550,6 +550,12 @@
   function cpChips(cats, sel) {
     return `<div class="cp__chips">${cats.map((c) => `<button type="button" class="cp__chip ${c.k === sel ? "is-on" : ""}" data-cpcat="${esc(c.k)}">${esc(c.n)}<span style="opacity:.55;margin-left:5px">${fmtNum(c.p.length)}</span></button>`).join("")}</div>`;
   }
+  /* LDS §18 — 출처 기관도 [심볼 + 텍스트]. 심볼은 공용 풀(pyw31337/lets)에서 온다. */
+  const POOL = "https://pyw31337.github.io/lets";
+  function srcBrand(id, name, href) {
+    const label = esc(name);
+    return `<a href="${esc(href)}" target="_blank" rel="noopener" style="text-decoration:none"><span class="ins-brand ins-brand--sm"><img class="ins-brand__sym" src="${POOL}/assets/shared/brands/${id}/symbol.png" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-grid'"><span class="ins-brand__mono" aria-hidden="true" style="display:none">${esc(String(name).slice(0, 2))}</span><span class="ins-brand__name" style="text-decoration:underline;text-underline-offset:2px">${label}</span></span></a>`;
+  }
   function cpIns(name) {
     return `<div class="cp__ins">${insBrand(name, { cls: "ins-brand--sm" })}</div>`;
   }
@@ -633,7 +639,7 @@
       ${cond ? `<p class="cp__cond">${cond}</p>` : ""}
       ${body || '<p class="cp__none">이 항목은 아직 수집된 값이 없습니다.</p>'}
       ${more ? `<div class="cp__more">${more}</div>` : ""}
-      <p class="cp__src">출처: ${state.cpTab === "premium" || state.cpTab === "pension" ? `<a href="${esc(p.sources.insmarket.url)}" target="_blank" rel="noopener">${esc(p.sources.insmarket.name)}</a>` : state.cpTab === "assurance" ? `<a href="${esc(p.sources.klia.url)}" target="_blank" rel="noopener">${esc(p.sources.klia.name)}</a>` : `<a href="${esc(p.sources.klia.url)}" target="_blank" rel="noopener">생명보험협회</a> · <a href="${esc(p.sources.kpub.url)}" target="_blank" rel="noopener">손해보험협회</a>`} · 수집 ${esc((p.generated || "").replace("T", " ").slice(0, 16))} · <a href="${esc(p.sources.fss.url)}" target="_blank" rel="noopener">금감원 상품 비교공시 안내</a><br>비교공시는 표준조건 예시입니다. 실제 가입조건(나이·성별·차량·납입기간)에 따라 달라지므로 가입 전 보험회사에 확인하세요.</p>`;
+      <p class="cp__src">출처: ${state.cpTab === "premium" || state.cpTab === "pension" ? srcBrand("org-insmarket", p.sources.insmarket.name, p.sources.insmarket.url) : state.cpTab === "assurance" ? srcBrand("org-klia", p.sources.klia.name, p.sources.klia.url) : `${srcBrand("org-klia", "생명보험협회", p.sources.klia.url)} · ${srcBrand("org-knia", "손해보험협회", p.sources.kpub.url)}`} · 수집 ${esc((p.generated || "").replace("T", " ").slice(0, 16))} · ${srcBrand("org-fss", "금감원 상품 비교공시 안내", p.sources.fss.url)}<br>비교공시는 표준조건 예시입니다. 실제 가입조건(나이·성별·차량·납입기간)에 따라 달라지므로 가입 전 보험회사에 확인하세요.</p>`;
     $$("[data-cptab]", el).forEach((b) => b.addEventListener("click", () => { state.cpTab = b.dataset.cptab; state.cpShown = 12; renderPublic(); }));
     $$("[data-cpcat]", el).forEach((b) => b.addEventListener("click", () => { state.cpCat = b.dataset.cpcat; state.cpShown = 12; renderPublic(); }));
     $("#cpMore", el)?.addEventListener("click", () => { state.cpShown += 24; renderPublic(); });
