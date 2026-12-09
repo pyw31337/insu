@@ -46,7 +46,7 @@
 .lds-select:focus-visible { outline: 0; border-color: var(--lds-accent, #1b64da); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lds-accent, #1b64da) 16%, transparent); }
 .lds-select[aria-expanded="true"] { border-color: var(--lds-accent, #1b64da); }
 .lds-select[disabled] { opacity: .5; cursor: not-allowed; }
-.lds-select__chev { flex: none; width: 14px; height: 14px; color: var(--lds-ink-3, #9ca3af); transition: transform .18s; }
+.lds-select__chev { flex: none; width: 14px; height: 14px; color: var(--lds-ink-3, #6a6e76); transition: transform .18s; }
 .lds-select[aria-expanded="true"] .lds-select__chev { transform: rotate(180deg); }
 
 /* ---- 팝오버 리스트 -------------------------------------------------------- */
@@ -65,7 +65,7 @@
   animation: lds-pop-in .13s ease-out;
 }
 @keyframes lds-pop-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
-.lds-pop-h { padding: 6px 10px 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--lds-ink-3, #9ca3af); }
+.lds-pop-h { padding: 6px 10px 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--lds-ink-3, #6a6e76); }
 .lds-opt {
   display: flex;
   align-items: center;
@@ -88,7 +88,7 @@
 .lds-opt__t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lds-opt__c { flex: none; width: 14px; height: 14px; color: var(--lds-accent, #1b64da); opacity: 0; }
 .lds-opt.is-on .lds-opt__c { opacity: 1; }
-.lds-opt-group { padding: 10px 10px 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; color: var(--lds-ink-3, #9ca3af); }
+.lds-opt-group { padding: 10px 10px 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; color: var(--lds-ink-3, #6a6e76); }
 
 /* ---- 체크박스 · 라디오 ---------------------------------------------------- */
 input[type="checkbox"].lds-check,
@@ -291,10 +291,10 @@ input[type="number"].lds-num::-webkit-inner-spin-button { -webkit-appearance: no
   cursor: pointer;
   white-space: nowrap;
 }
-.lds-date.is-empty { color: var(--lds-ink-3, #9ca3af); }
+.lds-date.is-empty { color: var(--lds-ink-3, #6a6e76); }
 .lds-date:hover { border-color: var(--lds-line-strong, #d1d5db); }
 .lds-date:focus-visible { outline: 0; border-color: var(--lds-accent, #1b64da); box-shadow: 0 0 0 3px color-mix(in srgb, var(--lds-accent, #1b64da) 16%, transparent); }
-.lds-date svg { flex: none; width: 15px; height: 15px; color: var(--lds-ink-3, #9ca3af); }
+.lds-date svg { flex: none; width: 15px; height: 15px; color: var(--lds-ink-3, #6a6e76); }
 .lds-cal { width: 268px; padding: 12px; }
 .lds-cal__h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .lds-cal__t { font-size: 13.5px; font-weight: 700; letter-spacing: -.01em; }
@@ -303,11 +303,11 @@ input[type="number"].lds-num::-webkit-inner-spin-button { -webkit-appearance: no
 .lds-cal__nav button:hover { background: var(--lds-muted, #f1f3f6); }
 .lds-cal__nav svg { width: 14px; height: 14px; }
 .lds-cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
-.lds-cal__dow { padding: 4px 0; text-align: center; font-size: 10px; font-weight: 600; color: var(--lds-ink-3, #9ca3af); }
+.lds-cal__dow { padding: 4px 0; text-align: center; font-size: 10px; font-weight: 600; color: var(--lds-ink-3, #6a6e76); }
 .lds-cal__dow:first-child { color: #c2410c; }
 .lds-cal__d { height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--lds-ink, #111827); font: inherit; font-size: 12.5px; font-variant-numeric: tabular-nums; cursor: pointer; }
 .lds-cal__d:hover { background: var(--lds-muted, #f1f3f6); }
-.lds-cal__d.is-out { color: var(--lds-ink-3, #9ca3af); opacity: .55; }
+.lds-cal__d.is-out { color: var(--lds-ink-3, #6a6e76); opacity: .55; }
 .lds-cal__d.is-today { box-shadow: inset 0 0 0 1px var(--lds-line-strong, #d1d5db); }
 .lds-cal__d.is-on { background: var(--lds-accent, #1b64da); color: #fff; font-weight: 700; }
 .lds-cal__f { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--lds-line, #e5e7eb); }
