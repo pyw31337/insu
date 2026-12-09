@@ -25,7 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from text_layout import normalize as _typo_norm, to_paragraphs as _typo_paras  # noqa: E402
-from coverage_normalize import Taxonomy, collect as _collect_cov  # noqa: E402
+from coverage_normalize import Taxonomy, collect as _collect_cov, collect_detail as _collect_detail  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
@@ -560,21 +560,34 @@ def main() -> int:
         # ---- 보장(담보) 정규화: 요약서 표에서 읽은 담보를 표준 축으로 모은다
         cov: dict[str, dict] = {}
         cov_doc = ""
+        cov_seen: list[str] = []
+        cov_unmapped: list[str] = []
+        cov_docs: list[str] = []
+        cov_rows = 0
         for s in summaries[:6] + [d for d in matched_docs if d not in summaries[:6]][:4]:
             covdoc = covs.get(s.get("sha256")) or {}
             # 제도성·특별약관 문서는 상품 보장표가 아니다 — 상품 금액으로 쓰지 않는다
             if "특별약관" in (covdoc.get("product_name") or "") or "제도성" in (covdoc.get("product_name") or ""):
                 continue
             strict = (covdoc.get("method") or "") in ("text", "words")
-            got = _collect_cov(covdoc.get("items") or [], taxo, strict=strict)
-            if not got:
+            det = _collect_detail(covdoc.get("items") or [], taxo, strict=strict)
+            if not det["values"] and not det["seen"]:
                 continue
             if not cov_doc:
                 cov_doc = s.get("source_url") or ""
-            for k, v in got.items():
+            if s.get("sha256"):
+                cov_docs.append(s["sha256"])
+            cov_rows += det["rows"]
+            for k in det["seen"]:
+                if k not in cov_seen:
+                    cov_seen.append(k)
+            for nm in det["unmapped"]:
+                if nm not in cov_unmapped and len(cov_unmapped) < 16:
+                    cov_unmapped.append(nm)
+            for k, v in det["values"].items():
                 cov.setdefault(k, v)
         for k, v in cov.items():
-            if category:
+            if category and v.get("won"):
                 cov_stats[category][k][v["unit"]].append(v["won"])
         spec_score = sum(bool(x) for x in (age, tags, caveat, pay, term, excerpt))
         entry = {
@@ -583,6 +596,10 @@ def main() -> int:
             "st": status, "d": latest.get("s") or "", "v": len(versions),
             "vc": len(g["codes"]), "tags": tags[:8], "age": age or 0,
             "cc": len(cov),
+            # 비교표에서 이 상품의 담보 축(값이 있는 축) — autoPick 이 '값 있는 상품'을 앞세우는 근거
+            "ck": sorted(cov) if cov else [],
+            # 가입금액 기준(pct)만 있는 축 수 — 값(원)과 구분해 화면이 신뢰 표시를 정한다
+            "cp": sum(1 for v in cov.values() if v.get("won") is None),
             "dc": {"t": doc_count["policy_terms"], "m": doc_count["business_method"], "s": doc_count["product_summary"]},
             "tx": len(matched_docs), "sc": spec_score,
         }
@@ -604,7 +621,8 @@ def main() -> int:
             sec_counts[section]["versions"] += len(versions)
             sec_docs[section].update(d["sha256"] for d in matched_docs if d.get("sha256"))
             for k, v in cov.items():
-                sec_cov_stats[section][k][v["unit"]].append(v["won"])
+                if v.get("won"):
+                    sec_cov_stats[section][k][v["unit"]].append(v["won"])
         if category:
             sample = {"insurer": g["in"], "insurer_id": ins_id, "name": g["n"],
                       "status": status, "latest_start": latest.get("s") or "",
@@ -650,6 +668,11 @@ def main() -> int:
             ],
             "cov": cov,
             "cov_doc": cov_doc,
+            "cov_docs": cov_docs,
+            "cov_seen": cov_seen,
+            "cov_rows": cov_rows,
+            "cov_unmapped": cov_unmapped,
+            "cc": len(cov),
         }
         (detail_dir / f"{entry['k']}.json").write_text(
             json.dumps(detail, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

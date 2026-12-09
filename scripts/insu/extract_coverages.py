@@ -56,7 +56,7 @@ REASON_HEADS = ("지급사유", "보험금지급사유", "지급조건", "지급
 AMOUNT_HEADS = ("지급금액", "보험가입금액", "보장금액", "가입금액", "보험금액", "지급액", "보장한도", "보험금")
 
 # 페이지 선별: 표 머리글이 있는 페이지만 find_tables 로 스캔한다(이어지는 페이지는 따로 따라간다)
-HEAD_HINT = re.compile(r"담보명|급부명|급여명칭|보장명|보장항목|특약명|세부보장명")
+HEAD_HINT = re.compile(r"담보명|급부명|급여명칭|보장명|보장항목|특약명|세부보장명|지급금액|보험가입금액")
 
 MONEY = re.compile(r"(\d[\d,\.\s]*(?:억|만|천)?\s*원|\d[\d,\.]*\s*%)")
 VAR_AMOUNT = re.compile(r"보험가입금액|가입금액의|보장금액")
@@ -334,6 +334,54 @@ def items_from_text(text: str) -> list[dict]:
     return items
 
 
+def clean_text(t: str) -> str:
+    """PDF 텍스트에 섞인 NUL·제어문자를 걷어낸다."""
+    t = (t or "").replace("\x00", " ").replace("\ufeff", " ").replace("\u0001", " ")
+    t = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", " ", t)
+    return t
+
+
+# '담보명 + 금액'이 한 줄에 끝나는 보수적 패턴 — 표를 못 읽은 문서의 마지막 수단.
+# 이름이 담보 접미사로 끝나고 줄 끝에 금액이 있어야만 받는다(조건 문장·예시 금액 오탐 방지).
+PAIR_SUFFIX = re.compile(r"(보험금|급여금|진단비|진단자금|수술비|치료비|입원일당|통원비|일당|지원비|보장금|보장금액|자금|입원비|수술급여금|진단급여금|치료급여금)$")
+PAIR_BAD = re.compile(r"경우|사망시|지급시|최고|최대|회당|연간|매월|합계|소계|보험료|가입금액|지급률|한도|이상|미만|초과|예시|기준")
+PAIR_LINE = re.compile(r"^(?P<label>[가-힣A-Za-z][가-힣A-Za-z0-9()·\sⅢⅡⅣⅤ]{1,30}?)\s{1,}(?P<num>\d[\d,]{0,12})\s*(?P<unit>만|억)?\s*원\s*$")
+
+
+def items_from_pairs(text: str) -> list[dict]:
+    """'허혈심장질환진단비 500만원' 처럼 한 줄에 담보명과 금액이 끝나는 줄만 읽는다."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from coverage_normalize import Taxonomy  # noqa: PLC0415
+        taxo = Taxonomy()
+    except Exception:  # noqa: BLE001
+        return []
+    out: list[dict] = []
+    seen = set()
+    for raw in (text or "").splitlines():
+        ln = re.sub(r"[ \t\u00a0]+", " ", raw).strip()
+        if not ln or len(ln) > 70:
+            continue
+        m = PAIR_LINE.match(ln)
+        if not m:
+            continue
+        label = m.group("label").strip(" -·:[]")
+        core = re.sub(r"\([^)]*\)\s*$", "", label).strip()
+        if not PAIR_SUFFIX.search(core) or PAIR_BAD.search(label):
+            continue
+        if not taxo.canonical(label):
+            continue
+        amt = f"{m.group('num')}{m.group('unit') or ''}원"
+        sig = (squeeze(label), squeeze(amt))
+        if sig in seen:
+            continue
+        seen.add(sig)
+        out.append({"n": label, "r": "", "a": amt, "k": "", "p": 0})
+        if len(out) >= 40:
+            break
+    return out
+
+
 # ------------------------------------------------------------------ 줄 단위 구조(구분|지급사유·지급금액 합본)
 # 보험사에 따라 "구분 | 지급사유 및 지급금액" 처럼 담보명 열이 따로 없는 표가 있다.
 # 그런 문서는 '암 수술 500만원 암(기타피부암 및 갑상선암 제외)' 처럼 한 줄에 담보명과 금액이 붙어 나온다.
@@ -381,11 +429,11 @@ def doc_coverages(task: dict) -> tuple[str, dict]:
     method = ""
     text = ""
     try:
-        text = (TEXT_DIR / f"{sha}.txt").read_text(encoding="utf-8", errors="ignore")
+        text = clean_text((TEXT_DIR / f"{sha}.txt").read_text(encoding="utf-8", errors="ignore"))
     except Exception:  # noqa: BLE001
         text = ""
     # 색인 텍스트에 표 머리글조차 없으면 PDF를 열지 않는다(스캔 비용이 크다)
-    maybe_table = bool(text) and bool(re.search(r"담보명|급부명|급여명칭|보장명|보장항목|특약명|세부보장명", text))
+    maybe_table = bool(text) and bool(re.search(r"담보명|급부명|급여명칭|보장명|보장항목|특약명|세부보장명|지급금액|보험가입금액", text))
     if not text:
         maybe_table = True
     # 색인 텍스트에 표 머리글이 없어도 원문 PDF에 표가 있는 경우가 있다(예: 삼성화재
@@ -454,6 +502,10 @@ def doc_coverages(task: dict) -> tuple[str, dict]:
         items = items_from_lines(text)
         if items:
             method = "lines"
+    if not items and text:
+        items = items_from_pairs(text)
+        if items:
+            method = "pairs"
     clean = []
     seen = set()
     for it in items:
