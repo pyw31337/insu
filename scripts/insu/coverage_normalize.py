@@ -64,6 +64,12 @@ class Taxonomy:
         n = squeeze(raw_name)
         if not n:
             return None
+        # '(유사암제외)'·'소액암 제외'·'기타피부암 및 갑상선암 제외'는 담보 이름이 아니라
+        # **보장에서 빼는 대상**을 괄호로 밝힌 것이다. 이 말을 그대로 두면 '암진단비(유사암제외)'가
+        # 소액암 축으로 가거나 어느 축에도 안 걸린다(2026-12-10).
+        n = re.sub(r"\(?\s*(?:유사암|소액암)\s*제외\s*\)?", "", n)
+        n = re.sub(r"\(?\s*기타피부암[·,\s]*(?:및\s*)?갑상선암\s*제외\s*\)?", "", n)
+        n = re.sub(r"\(?\s*소액암\s*(?:및\s*)?유사암\s*제외\s*\)?", "", n)
         for it in self.items:
             if it["_exclude"] and any(k in n for k in it["_exclude"]):
                 continue
@@ -249,9 +255,14 @@ def _amount_prose_ok(amount_text: str, strict: bool) -> bool:
     if first:
         korean = len(re.findall(r"[가-힣]", head[: first.start()]))
         return korean <= (0 if strict else 6)
-    # 숫자 금액이 없으면 지급률 표기만 허용
-    if parse_pct(amount_text)[0] is not None:
-        return len(re.findall(r"[가-힣]", squeeze(amount_text))) <= 40
+    # 금액 칸이 '가입금액'/'특약가입금액' 한 단어면 가입금액 전액 지급(100%) 표기다
+    if re.match(r"^(?:특약|보험)?\s*가입\s*금액$", squeeze(head)):
+        return True
+    # 숫자 금액이 없으면 지급률 표기만 허용 — 판단은 금액 머리(조건 문장 앞)까지만 본다.
+    # 2026-12-10: '(다만 최초계약의 계약일부터 1년 미만에 …)' 같은 감액 조건까지 글자수에 넣어
+    # 지급률만 적힌 정상 행을 버리던 문제 — 머리 글자수만 센다.
+    if parse_pct(head or amount_text)[0] is not None:
+        return len(re.findall(r"[가-힣]", squeeze(head))) <= (8 if strict else 24)
     return False
 
 
@@ -329,8 +340,13 @@ def collect_detail(items: list[dict], taxo: Taxonomy, strict: bool = False) -> d
                         notes.append(f"감액 {w // 10000:,}만원")
             if notes:
                 note = " / ".join(dict.fromkeys(notes))[:60]
+        # 체증형 상품은 같은 담보가 '가입금액 / 10년후 2배' 여러 줄로 나온다. 가장 큰 값(2배)을
+        # 대표값으로 쓰면 기본 보장을 2배로 보여 주게 된다 — 변형 표시(체증)가 없는 기본 행을 먼저 본다.
+        def _base_first(rows):
+            return [x for x in rows if "체증" not in squeeze(x[2].get("n") or "")] or rows
+
         if scored_won:
-            won, amt, best = max(scored_won, key=lambda x: x[0])
+            won, amt, best = max(_base_first(scored_won), key=lambda x: x[0])
             unit = unit_of(best, taxo_item, amt.get("head") or "")
             if not plausible(won, unit):
                 continue
@@ -349,7 +365,7 @@ def collect_detail(items: list[dict], taxo: Taxonomy, strict: bool = False) -> d
             out[key] = entry
             continue
         if scored_pct:
-            pct, amt, best = max(scored_pct, key=lambda x: x[0])
+            pct, amt, best = max(_base_first(scored_pct), key=lambda x: x[0])
             unit = unit_of(best, taxo_item, amt.get("head") or "")
             if amt.get("pct_cond"):
                 note_txt = f"가입금액 기준 · 감액 시 {amt['pct_cond']}%"

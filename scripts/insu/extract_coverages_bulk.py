@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from extract_coverages import DATA, INDEX, OUT, TEXT_DIR, items_from_lines, load  # noqa: E402
+from extract_coverages import DATA, INDEX, OUT, TEXT_DIR, items_from_lines, load, AMOUNT_CELL, DIVIDER_WORDS  # noqa: E402
 
 ONE = Path(__file__).resolve().parent / "extract_coverages_one.py"
 
@@ -39,7 +39,25 @@ def flush(result: dict) -> None:
     os.replace(tmp, OUT)
 
 
-def build_tasks(refresh: bool, once: bool = False) -> list[dict]:
+def shifted(row: dict) -> bool:
+    """이미 항목은 있지만 열이 밀려 읽힌 문서인가.
+
+    - 금액 칸이 비었는데 조건 열(k)에 '가입금액…'이 들어 있는 경우(삼성화재·AIG 다수)
+    - 이름 칸에 '질병관련'·'상해관련' 같은 구획어가 들어간 경우(현대해상 합본 열)
+    2026-12-10 표 파서 개선(구분 열·빈 머리글 열·한 칸 합본) 이후 이 문서들은 다시 읽어야 한다.
+    """
+    import re as _re
+    for it in row.get("items") or []:
+        if (not it.get("a")) and AMOUNT_CELL.search(it.get("k") or ""):
+            return True
+        sq = _re.sub(r"\s+", "", it.get("n") or "")
+        if any(sq == w or (len(sq) <= 8 and sq.startswith(w)) for w in DIVIDER_WORDS):
+            return True
+    return False
+
+
+def build_tasks(refresh: bool, once: bool = False, redo_shifted: bool = False,
+                skip: set | None = None) -> list[dict]:
     index = load(INDEX, {})
     specs = load(DATA / "insu" / "document_specs.json", {}).get("documents") or {}
     prev = load(OUT, {}).get("documents") or {}
@@ -51,10 +69,13 @@ def build_tasks(refresh: bool, once: bool = False) -> list[dict]:
         if not sha:
             continue
         if not refresh and (prev.get(sha) or {}).get("items"):
-            continue
+            if not (redo_shifted and shifted(prev.get(sha) or {})):
+                continue
         # once: 이미 한 번이라도 처리한 문서(항목이 비었더라도)는 다시 돌리지 않는다.
         # 여러 번에 나눠 돌릴 때 같은 문서를 반복하지 않기 위한 것.
         if once and sha in prev:
+            continue
+        if skip and sha in skip:
             continue
         sp = specs.get(sha) or {}
         tasks.append({"sha": sha, "doc_kind": "product_summary",
@@ -67,10 +88,13 @@ def build_tasks(refresh: bool, once: bool = False) -> list[dict]:
     except Exception:  # noqa: BLE001
         classify = None  # type: ignore
     SKIP = {"indemnity_health", "auto", "annuity_saving", "travel_leisure", "pet_insurance"}
+    # 비교표가 실제로 쓰는 보종부터 — 암·건강·치아·간병·자녀를 먼저 돌린다(2026-12-10)
+    FIRST = {"cancer": 0, "brain_heart": 0, "critical_illness": 0, "comprehensive_health": 0,
+             "dental": 1, "dementia_care": 1, "child_fetal": 1, "life_term": 2}
 
     def prio(t):
         cat = classify(t.get("product_name") or "") if classify else None
-        return (2 if cat in SKIP else (0 if cat else 1), 0 if t.get("sale_start") else 1)
+        return (2 if cat in SKIP else (0 if cat else 1), FIRST.get(cat, 5), 0 if t.get("sale_start") else 1)
 
     tasks.sort(key=prio)
     return tasks
@@ -105,6 +129,10 @@ def main() -> int:
     ap.add_argument("--once", action="store_true",
                     help="이미 처리한 문서는 항목이 비었어도 다시 돌리지 않는다(나눠 돌리기용)")
     ap.add_argument("--salvage-only", action="store_true")
+    ap.add_argument("--redo-shifted", action="store_true",
+                    help="금액이 조건 열로 밀렸거나 이름 칸이 구획어인 문서도 다시 읽는다")
+    ap.add_argument("--done-file", default="",
+                    help="한 번 시도한 문서 sha 목록(여러 번 나눠 돌 때 같은 문서를 반복하지 않는다)")
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()
 
@@ -127,7 +155,13 @@ def main() -> int:
         print(f"줄 구조로 채운 문서 {filled}건 · 전체 {len(prev)}건")
         return 0
 
-    tasks = build_tasks(args.refresh, args.once)
+    skip: set = set()
+    if args.done_file:
+        try:
+            skip = set(json.loads(Path(args.done_file).read_text(encoding="utf-8")))
+        except Exception:  # noqa: BLE001
+            skip = set()
+    tasks = build_tasks(args.refresh, args.once, args.redo_shifted, skip)
     if args.limit:
         tasks = tasks[: args.limit]
     print(f"대상 {len(tasks):,}건 · 기존 {len(prev):,}건 · 워커 {args.workers} · 문서 제한 {args.doc_timeout}s",
@@ -190,6 +224,9 @@ def main() -> int:
                                         "items": [], "error": f"bad output rc={rc}"}
                     fails += 1
         flush(result)
+        if args.done_file:
+            skip.update(t["sha"] for t in chunk)
+            Path(args.done_file).write_text(json.dumps(sorted(skip)), encoding="utf-8")
         el = time.time() - t0
         left = len(tasks) - idx
         print(f"  {idx}/{len(tasks)} · {el:.0f}s · 남은 ~{el / max(idx, 1) * left:.0f}s · "

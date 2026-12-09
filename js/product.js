@@ -143,17 +143,17 @@
       const logoMap = Object.fromEntries(meta.insurers.map((x) => [x.id, x]));
       state.logo = (logoMap[detail.i] || {}).logo || "";
       state.symbol = (logoMap[detail.i] || {}).symbol;
-      let peers = [];
-      try {
-        const rows = await fetchJSON(`${ROOT}data/site/list/${encodeURIComponent(detail.c)}.json`);
-        peers = peerList(rows, detail);
-      } catch (e) { /* 목록이 없어도 상세는 표시 */ }
-      state.peers = peers;
+      state.peers = [];
       state.caseCat = CASE_CAT[detail.c] || "";
       loadCaseCount();
       state.picked = new Set(JSON.parse(sessionStorage.getItem("insu.picked") || "[]").filter((k) => k !== key).slice(0, 3));
       render();
       applyMeta(detail, state.cat);
+      // 유사 상품 목록은 첫 화면을 그린 뒤에 받는다 — 목록 JSON이 큰 보종(기타 425KB 등)에서
+      // 이 요청을 기다리느라 첫 화면이 늦게 뜨는 문제(2026-12-09 렌더 지연)를 피한다.
+      fetchJSON(`${ROOT}data/site/list/${encodeURIComponent(detail.c)}.json`)
+        .then((rows) => { state.peers = peerList(rows, detail); updatePeers(); })
+        .catch(() => { /* 목록이 없어도 상세는 표시 */ });
     } catch (e) {
       app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:70px"><b>상품 정보를 불러오지 못했습니다</b><span>주소가 올바른지 확인하거나 <a class="link-quiet" href="${ROOT}products.html">상품 탐색</a>에서 다시 찾아 주세요.</span></div></div>';
     }
@@ -194,14 +194,57 @@
     } catch (e) { /* 없으면 표시하지 않음 */ }
   }
 
+  /* 비교공시(보험다모아) 표준조건 보험료 — 붙일 값이 있을 때만.
+     2026-12-10: 첫 화면 렌더가 끝난 뒤에 따로 그린다. 이 블록이 페이지 렌더를 붙잡지 않게
+     하려는 것(product.js 전체를 다시 훑는 비용·문자열 조립을 첫 페인트 뒤로 미룸). */
+  function pubBlockHTML(p) {
+    if (!p) return "";
+    const facts = [];
+    facts.push("<div><span>보험료(표준조건)</span><b>" + (p.p != null ? fmtNum(p.p) + "원" : "미확보") + "</b></div>");
+    facts.push("<div><span>보험가격지수</span><b>" + (p.x != null ? p.x + " <small class=\"dim\">(100=업계평균)</small>" : "미확보") + "</b></div>");
+    const cr = p.cr || {};
+    if (cr["공시이율"]) facts.push("<div><span>공시이율</span><b>" + esc(cr["공시이율"]) + "%</b></div>");
+    if (cr["최저보증이율"]) facts.push("<div><span>최저보증이율</span><b>" + esc(cr["최저보증이율"]) + "</b></div>");
+    if (cr["해약환급금"]) {
+      let extra = "";
+      if (cr["환급률(%)"]) extra = " <small class=\"dim\">(" + esc(cr["환급률(%)"]) + "% · " + esc(cr["유지기간(년)"] || "") + "년 유지)</small>";
+      facts.push("<div><span>해약환급금</span><b>" + esc(cr["해약환급금"]) + extra + "</b></div>");
+    }
+    const tags = (p.c || []).slice(0, 4).map(function (cv) { return "<span class=\"badge-v3 badge-v3--line\">" + esc(cv[0]) + " " + esc(cv[1]) + "</span>"; }).join("");
+    const sub = "보험다모아 비교공시 · " + esc(p.t || "") + (p.a ? " · 가입연령 " + esc(p.a) + "세" : "");
+    return "<div class=\"pd-block\" id=\"pubInner\">" +
+      "<div class=\"pd-block__head\"><h2>표준조건 보험료</h2><span>" + sub + "</span></div>" +
+      "<div class=\"pd-facts\">" + facts.join("") + "</div>" +
+      (tags ? "<div class=\"pd-tags\" style=\"margin-top:10px\">" + tags + "</div>" : "") +
+      "<p class=\"pd-facts__note\">출처: 보험다모아 표준조건 비교공시(<a href=\"https://www.e-insmarket.or.kr/\" target=\"_blank\" rel=\"noopener\">e-insmarket.or.kr</a>) — 금감원 「상품 비교공시」가 안내하는 곳입니다. 표준조건 예시이므로 실제 가입조건에 따라 달라집니다.</p>" +
+      "</div>";
+  }
+
+  function updatePeers() {
+    const btn = $("#asideCompare");
+    if (btn) btn.textContent = `유사 상품 ${state.peers.length}개와 비교`;
+    const box = $("#peerListBox");
+    if (!box || !state.meta) return;
+    box.innerHTML = state.peers.length ? state.peers.map((p) => `
+      <a class="pd-mini" href="${ROOT}product.html?k=${esc(p.k)}">
+        ${logoHTML(state.meta.insurers.find((x) => x.id === p.i) || { name: p.in })}
+        <span><span class="pd-mini__name">${esc(p.n)}</span><span class="pd-mini__meta">${esc(p.in)} · ${esc(p.st)}</span></span>
+      </a>`).join("") : '<div style="font-size:12px;color:var(--ink-3)">비교할 다른 보험사 상품이 없습니다.</div>';
+  }
+
+  function fillPub() {
+    const box = document.getElementById("pubBlock");
+    const p = state.detail && state.detail.pub;
+    if (!box || !p) return;
+    try { box.innerHTML = pubBlockHTML(p); } catch (e) { /* 표시만 건너뛴다 */ }
+  }
+
   function render() {
     const d = state.detail, cat = state.cat;
     const docs = { t: 0, m: 0, s: 0 };
     d.versions.forEach((v) => Object.entries(v.docs || {}).forEach(([k, arr]) => { if (k in docs) docs[k] += arr.length; }));
     const lT = latestDoc(d, "t"), lM = latestDoc(d, "m"), lS = latestDoc(d, "s");
     const tags = d.tags || [];
-    const cmpPeers = state.peers.map((p) => p.k);
-    const cmpAll = [d.k, ...cmpPeers].slice(0, 4);
 
     app.innerHTML = `
       <section class="container pd-head">
@@ -241,6 +284,7 @@
           <div class="pd-stat"><div class="pd-stat__k">가입연령</div><div class="pd-stat__v" style="font-size:${d.age ? "20px" : "15px"}">${esc(ageText(d.age))}</div></div>
         </div>
       </section>
+      <section class="container"><div id="pubBlock"></div></section>
 
       <section class="container pd-layout">
         <div>
@@ -342,11 +386,13 @@
             </div>
             <div class="pd-card">
               <div class="pd-card__title">같은 보종의 다른 상품</div>
+              <div id="peerListBox">
               ${state.peers.length ? state.peers.map((p) => `
                 <a class="pd-mini" href="${ROOT}product.html?k=${esc(p.k)}">
                   ${logoHTML(state.meta.insurers.find((x) => x.id === p.i) || { name: p.in })}
                   <span><span class="pd-mini__name">${esc(p.n)}</span><span class="pd-mini__meta">${esc(p.in)} · ${esc(p.st)}</span></span>
                 </a>`).join("") : '<div style="font-size:12px;color:var(--ink-3)">비교할 다른 보험사 상품이 없습니다.</div>'}
+              </div>
             </div>
           </div>
         </aside>
@@ -372,9 +418,11 @@
       } catch (e) { /* ignore */ }
     });
     $("#asideCompare").addEventListener("click", () => {
-      if (state.peers.length < 1) { location.href = `${ROOT}compare.html?c=${encodeURIComponent(d.c)}&ids=${encodeURIComponent(d.k)}`; return; }
-      location.href = `${ROOT}compare.html?c=${encodeURIComponent(d.c)}&ids=${encodeURIComponent(cmpAll.join(","))}`;
+      const ids = [d.k, ...state.peers.map((p) => p.k)].slice(0, 4);
+      location.href = `${ROOT}compare.html?c=${encodeURIComponent(d.c)}&ids=${encodeURIComponent(ids.join(","))}`;
     });
+    // 표준조건 보험료 블록은 첫 페인트 뒤에 — 이 페이지의 첫 렌더를 붙잡지 않게
+    setTimeout(fillPub, 0);
   }
 
   boot();

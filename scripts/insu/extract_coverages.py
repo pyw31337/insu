@@ -60,6 +60,8 @@ HEAD_HINT = re.compile(r"담보명|급부명|급여명칭|보장명|보장항목
 
 MONEY = re.compile(r"(\d[\d,\.\s]*(?:억|만|천)?\s*원|\d[\d,\.]*\s*%)")
 VAR_AMOUNT = re.compile(r"보험가입금액|가입금액의|보장금액")
+# 금액 칸 후보 — '특약가입금액 (최초1회한)' 처럼 변수 금액도 금액 칸으로 본다
+AMOUNT_CELL = re.compile(r"(?:특약|보험)?\s*가입\s*금액|보장\s*금액|지급\s*금액")
 
 BAD_NAME = {"계약승낙여부", "보험료예시", "기준", "구분", "보험료", "합계", "소계", "비고", "구분별", "보험종류",
             "선택담보", "선택계약", "주계약", "보험료납입면제", "보험료납입면제사유", "지급사유", "담보명", "급부명"}
@@ -133,6 +135,9 @@ def head_kind(cell: str) -> str | None:
         return None
     if any(c.startswith(h) for h in ("담보명", "급부명", "급여명", "보장명", "특약명", "보장항목", "지급항목", "세부보장명", "담보항목")):
         return "name"
+    # '보장(보상)내용' 한 칸에 지급사유와 지급금액이 같이 적힌 표(DB·신한라이프 일부)
+    if any(h in c for h in ("보장(보상)내용", "보장내용", "보상내용")):
+        return "combined"
     if "지급사유" in c or "지급조건" in c:
         return "reason"
     if any(h in c for h in ("지급금액", "보험가입금액", "보장금액", "가입금액", "보험금액", "지급액", "보장한도")):
@@ -140,9 +145,65 @@ def head_kind(cell: str) -> str | None:
     return None
 
 
+# 담보명 열 판별용 — 이름처럼 끝나는 접미사
+NAME_SUFFIX = re.compile(r"보험금|급여금|진단비|진단자금|수술비|치료비|입원일당|통원비|일당|지원비|보장금|자금|입원비|배상책임|후유장해|장해급여|사망보험|진단|수술|치료|보장")
+# '구분' 열에 들어오는 구획 이름 — 담보명이 아니다
+DIVIDER_WORDS = ("질병관련", "상해관련", "질병", "상해", "재해", "기본계약", "보통약관", "특별약관", "주계약", "특약", "선택특약", "기본형", "선택형", "갱신형", "세만기", "연만기")
+
+_TAXO = None
+
+
+def _taxo():
+    """담보명 판정에 쓰는 표준 담보 사전(없으면 None)."""
+    global _TAXO
+    if _TAXO is None:
+        try:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from coverage_normalize import Taxonomy  # noqa: PLC0415
+            _TAXO = Taxonomy()
+        except Exception:  # noqa: BLE001
+            _TAXO = False
+    return _TAXO or None
+
+
+def name_score(cell: str) -> int:
+    """셀 하나가 담보명처럼 보이는 정도. 표준 사전에 걸리면 3, 이름꼴이면 1, 구획어면 -2."""
+    n = clean_cell(cell)
+    if not n or len(n) > 46:
+        return 0
+    sq = squeeze(n)
+    if any(sq == w or (len(sq) <= 8 and sq.startswith(w)) for w in DIVIDER_WORDS):
+        return -2
+    taxo = _taxo()
+    if taxo is not None and taxo.canonical(n):
+        return 3
+    if NAME_SUFFIX.search(n):
+        return 1
+    return 0
+
+
+def best_name_col(rows: list, start: int, cols: list[int]) -> tuple[int, int]:
+    """후보 열들 중 담보명 열을 고른다 → (열 번호, 점수)."""
+    best_i, best_s = cols[0], -10 ** 6
+    for ci in cols:
+        s = 0
+        for row in rows[start: start + 25]:
+            cells = [clean_cell(c) for c in row]
+            if ci < len(cells):
+                s += name_score(cells[ci])
+        if s > best_s:
+            best_i, best_s = ci, s
+    return best_i, best_s
+
+
 # ------------------------------------------------------------------ 표 → 항목
 def header_map(rows: list) -> dict | None:
-    """머리글 행에서 이름·사유 열을 찾는다. 지급금액 열은 행마다 값으로 판별한다."""
+    """머리글 행에서 이름·사유 열을 찾는다. 지급금액 열은 행마다 값으로 판별한다.
+
+    2026-12-10 — 표 머리글이 `구분 | 지급사유 | 지급금액`(담보명 열 없이 '구분'이 담보명 자리)이거나
+    `구분 | 보장(보상)내용`(사유·금액 한 칸)인 요약서를 읽기 위해 '구분'을 이름 후보로 받는다.
+    실제로 담보명이 들어 있는지는 items_from_table 이 셀 값으로 확인한다(오탐 방지).
+    """
     for i, row in enumerate(rows[:3]):
         cells = [clean_cell(c) for c in row]
         if not any(squeeze(c) for c in cells):
@@ -150,10 +211,64 @@ def header_map(rows: list) -> dict | None:
         kinds = [head_kind(c) for c in cells]
         name_i = kinds.index("name") if "name" in kinds else None
         reason_i = kinds.index("reason") if "reason" in kinds else None
+        combined_i = kinds.index("combined") if "combined" in kinds else None
         has_amount = "amount" in kinds
-        if name_i is not None and (reason_i is not None or has_amount):
-            return {"name": name_i, "reason": reason_i, "head": i, "cols": len(cells)}
+        divider_i = next((j for j, c in enumerate(cells) if squeeze(c) == "구분"), None)
+        if name_i is not None and (reason_i is not None or has_amount or combined_i is not None):
+            return {"name": name_i, "reason": reason_i, "combined": combined_i, "head": i, "cols": len(cells)}
+        if name_i is None and divider_i is not None and (reason_i is not None or has_amount or combined_i is not None):
+            return {"name": divider_i, "reason": reason_i, "combined": combined_i, "head": i,
+                    "cols": len(cells), "name_from_divider": True}
     return None
+
+
+def guess_map(rows: list) -> dict | None:
+    """머리글 줄이 아예 없는 표(예: AIG 2열 `담보명 | 지급사유·지급금액`)용 추정.
+
+    이름 열은 표준 담보 사전에 걸리는 셀이 있는 열만 인정하고(오탐 방지),
+    마지막 열에 금액 문구가 있어야 한다.
+    """
+    if len(rows) < 3:
+        return None
+    cols = max(len(r) for r in rows)
+    if cols < 2:
+        return None
+    body = rows[:24]
+    for ci in range(cols - 1):
+        score = sum(name_score(clean_cell(r[ci]) if ci < len(r) else "") for r in body)
+        strong = sum(1 for r in body if ci < len(r) and name_score(clean_cell(r[ci])) >= 3)
+        if score < 3 or strong < 2:
+            continue
+        last = cols - 1
+        if last == ci:
+            continue
+        amt = sum(1 for r in body if last < len(r) and (MONEY.search(clean_cell(r[last])) or AMOUNT_CELL.search(clean_cell(r[last]))))
+        if amt < 2:
+            continue
+        return {"name": ci, "reason": None, "combined": last, "head": -1, "cols": cols}
+    return None
+
+
+def split_combined(cell: str) -> tuple[str, str]:
+    """`보장(보상)내용` 한 칸 → (지급사유, 지급금액 표기).
+
+    '▶ 피보험자가 … 진단이 확정된 경우 ● 해당 보험가입금액 지급(1회한) 단, …' 처럼
+    사유와 금액이 한 칸에 이어 적힌 표에서 금액 문구만 떼어 낸다.
+    첫 금액 문구를 쓰고 나머지는 꼬리(감액 조건)로 넘긴다 — 숫자를 지어내지 않는다.
+    """
+    s = clean_cell(cell)
+    if not s:
+        return "", ""
+    pats = [
+        r"(?:해당\s*|각각\s*)?(?:특약|보험)?\s*가입\s*금액(?:의\s*\d{1,3}\s*%|(?:을|를|이|가)?[^%]{0,24}?지급)",
+        r"\d[\d,\s]*(?:\.\d+)?\s*(?:억|만|천)?\s*원",
+        r"(?:보험)?가입\s*금액(?:의\s*\d{1,3}\s*%)",
+    ]
+    for p in pats:
+        m = re.search(p, s)
+        if m and m.start() >= 4:
+            return s[: m.start()].strip(" ·,;-"), s[m.start():][:120].strip()
+    return s, ""
 
 
 def items_from_table(table, prev_map=None) -> tuple[list[dict], dict | None]:
@@ -168,24 +283,46 @@ def items_from_table(table, prev_map=None) -> tuple[list[dict], dict | None]:
         if prev_map and rows and len(rows[0]) == prev_map["cols"]:
             hmap = dict(prev_map, head=-1)
         else:
+            hmap = guess_map(rows)
+        if hmap is None:
             return [], None
     name_i, reason_i, cols = hmap["name"], hmap["reason"], hmap["cols"]
+    combined_i = hmap.get("combined")
+    head_row = rows[hmap["head"]] if hmap["head"] >= 0 else []
+    head_cells = [clean_cell(c) for c in head_row] + [""] * max(0, cols - len(head_row))
+    # 이름 열 후보: 머리글이 고른 열 + 머리글이 비어 있는 열(현대해상처럼 '구분' 옆에 담보명이 있는 표)
+    amount_cols = {j for j, c in enumerate(head_cells) if head_kind(c) == "amount"}
+    cand = [name_i] + [j for j in range(cols) if j not in (name_i, reason_i, combined_i) and j not in amount_cols
+                       and not squeeze(head_cells[j])]
+    cand = list(dict.fromkeys(cand))
+    picked, score = best_name_col(rows, hmap["head"] + 1, cand)
+    if picked != name_i:
+        # 머리글이 '담보명'인 열보다 다른 열이 담보명답다면 그 열을 쓴다(현대해상 합본 열)
+        if score >= 3:
+            name_i = picked
+    elif hmap.get("name_from_divider") and score < 1:
+        # '구분' 열이 실제로는 구획 이름만 담고 있으면 이 표는 담보표가 아니다
+        return [], hmap
     items: list[dict] = []
     cur_name = ""
     for row in rows[hmap["head"] + 1:]:
         cells = [clean_cell(c) for c in row] + [""] * max(0, cols - len(row))
         name = cells[name_i] if name_i < len(cells) else ""
         reason = cells[reason_i] if reason_i is not None and reason_i < len(cells) else ""
-        vals = [cells[j] for j in range(cols) if j != name_i and j != reason_i]
+        if combined_i is not None and combined_i < len(cells):
+            reason, extra_amount = split_combined(cells[combined_i])
+        else:
+            extra_amount = ""
+        vals = [cells[j] for j in range(cols) if j not in (name_i, reason_i, combined_i)]
         money_vals, other_vals = [], []
         for v in vals:
             if not squeeze(v):
                 continue
-            if MONEY.search(v) or VAR_AMOUNT.search(v):
+            if MONEY.search(v) or VAR_AMOUNT.search(v) or AMOUNT_CELL.search(v):
                 money_vals.append(v)
             else:
                 other_vals.append(v)
-        amount = " ".join(money_vals)
+        amount = " ".join(money_vals) or extra_amount
         cond = " ".join(other_vals)
         if not squeeze(name) and not squeeze(reason) and not amount:
             continue
@@ -455,9 +592,10 @@ def doc_coverages(task: dict) -> tuple[str, dict]:
                         txt = page.get_text("text")
                     except Exception:  # noqa: BLE001
                         continue
-                    if not HEAD_HINT.search(txt) and follow <= 0:
+                    has_hint = bool(HEAD_HINT.search(txt))
+                    if not has_hint and follow <= 0:
                         empty_run += 1
-                        if items and empty_run >= 6:
+                        if items and empty_run >= 25:
                             break
                         continue
                     follow -= 1
@@ -472,7 +610,9 @@ def doc_coverages(task: dict) -> tuple[str, dict]:
                     if tabs is not None:
                         for t in tabs.tables:
                             got, m = items_from_table(t, colmap)
-                            if m:
+                            # 열 지도는 '실제로 행을 읽어낸 표'에서만 물려준다. 읽지 못한 표의
+                            # 추정 지도(구분 열 등)를 물려주면 같은 열 수의 다음 표를 잘못 읽는다.
+                            if m and got and not m.get("name_from_divider"):
                                 colmap = m
                             page_items.extend(got)
                     if not page_items:
@@ -487,8 +627,10 @@ def doc_coverages(task: dict) -> tuple[str, dict]:
                         empty_run = 0
                         follow = 3
                     else:
-                        empty_run += 1
-                        if items and empty_run >= 6:
+                        # 담보 표가 나올 만한 페이지(머리글 있음)는 '비었다'로 세지 않는다.
+                        # 앞 부분의 작은 표를 먼저 읽었다고 뒤쪽 본표를 건너뛰면 않 된다.
+                        empty_run = 0 if has_hint else empty_run + 1
+                        if items and empty_run >= 25:
                             break
                 doc.close()
         except Exception as exc:  # noqa: BLE001

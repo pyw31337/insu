@@ -452,30 +452,41 @@ def main() -> int:
     detail_dir.mkdir(parents=True, exist_ok=True)
 
     # 비교공시(보험다모아) 표준조건 보험료 — 상품 상세에서 같은 보험사·비슷한 이름이면 붙인다
-    pub_rows: list[tuple[str, dict]] = []
+    # 2026-12-10: 상품 3,981개 × 비교공시 209개를 매번 문자열 비교하던 것을 보험사별 색인으로 바꿨다
+    # (정확 일치 O(1), 이름 접두 일치는 그 보험사 행 안에서만).
+    pub_index: dict[tuple[str, str], dict] = {}
+    pub_index_full: dict[tuple[str, str], dict] = {}
+    pub_by_ins: dict[str, list[tuple[str, dict]]] = defaultdict(list)
     _cp_path = DATA / "insu" / "compare_public" / "compare_public.json"
     if _cp_path.exists():
         for _c in (load(_cp_path, {}).get("insmarket") or {}).get("categories") or []:
             for _p in _c.get("products") or []:
                 if _p.get("name"):
-                    pub_rows.append((_c.get("label") or "", _p))
+                    _entry = (_c.get("label") or "", _p)
+                    _ins = _p.get("insurer") or ""
+                    pub_index.setdefault((_ins, norm_name(_p["name"])), _entry)
+                    pub_index_full.setdefault((_ins, norm_full(_p["name"])), _entry)
+                    pub_by_ins[_ins].append((norm_name(_p["name"]), _entry))
+
+    def _pub_payload(label: str, p: dict):
+        return {"t": label, "p": p.get("premium"), "x": p.get("price_index"),
+                "a": p.get("age_range") or "",
+                "c": [[cv.get("name", ""), cv.get("amount", "")]
+                      for cv in (p.get("coverages") or []) if cv.get("name")][:4],
+                "cr": p.get("condition_rates") or {}}
 
     def pub_for(ins_name: str, prod_name: str):
         n = norm_name(prod_name)
         if not n:
             return None
-        for label, p in pub_rows:
-            if p.get("insurer") != ins_name:
-                continue
-            pn = norm_name(p["name"])
+        hit = pub_index.get((ins_name, n)) or pub_index_full.get((ins_name, norm_full(prod_name)))
+        if hit:
+            return _pub_payload(*hit)
+        for pn, entry in pub_by_ins.get(ins_name, []):
             if not pn:
                 continue
-            if pn == n or pn[:14] == n[:14] or (len(pn) > 11 and pn[:12] in n) or (len(n) > 11 and n[:12] in pn):
-                return {"t": label, "p": p.get("premium"), "x": p.get("price_index"),
-                        "a": p.get("age_range") or "",
-                        "c": [[cv.get("name", ""), cv.get("amount", "")]
-                              for cv in (p.get("coverages") or []) if cv.get("name")][:4],
-                        "cr": p.get("condition_rates") or {}}
+            if pn[:14] == n[:14] or (len(pn) > 11 and pn[:12] in n) or (len(n) > 11 and n[:12] in pn):
+                return _pub_payload(*entry)
         return None
 
     for (ins_id, _nk), g in groups.items():
