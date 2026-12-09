@@ -31,9 +31,16 @@
       let lastError;
       for (let attempt = 0; attempt <= retry; attempt += 1) {
         try {
-          const r = await fetch(url, { cache: "no-cache" });
-          if (!r.ok) throw new Error(`${url} ${r.status}`);
-          return await r.json();
+          // 한 번 시도에 7초 제한 — 재시도 포함 최대 약 14초 안에 성공 또는 오류 화면으로 끝난다.
+          const ac = typeof AbortController === "function" ? new AbortController() : null;
+          const timer = ac ? setTimeout(() => ac.abort(), 7000) : 0;
+          try {
+            const r = await fetch(url, { cache: "no-cache", signal: ac ? ac.signal : undefined });
+            if (!r.ok) throw new Error(`${url} ${r.status}`);
+            const j = await r.json();
+            if (/data\/site\/meta\.json$/.test(url) && j && j.updated_at) { try { localStorage.setItem("insu.lastData", j.updated_at); } catch (e) { /* ignore */ } }
+            return j;
+          } finally { clearTimeout(timer); }
         } catch (e) {
           lastError = e;
           if (attempt < retry) await new Promise((res) => setTimeout(res, 180));
@@ -49,6 +56,21 @@
       throw e;
     }
   }
+
+  /* 데이터 오류 화면(1단계 공통 패턴): 무엇이 안 됐는지 + 다시 시도 + 마지막으로 확인된 데이터 날짜 */
+  function errorHTML(title, opts = {}) {
+    let last = "";
+    try { last = localStorage.getItem("insu.lastData") || ""; } catch (e) { /* ignore */ }
+    const d = last ? new Date(last) : null;
+    const lastTxt = d && !isNaN(d) ? ` 마지막으로 확인된 공시 데이터는 ${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")} 기준입니다.` : "";
+    const offline = typeof navigator !== "undefined" && navigator.onLine === false;
+    const why = offline ? "인터넷 연결이 끊겨 있습니다. 연결을 확인한 뒤 다시 시도해 주세요." : "일시적인 네트워크 문제일 수 있습니다. 잠시 후 다시 시도해 주세요.";
+    return `<div class="empty-v3 empty-v3--error" role="alert"${opts.style ? ` style="${opts.style}"` : ""}><b>${title}</b><span>${why}${lastTxt}</span>${opts.extra || ""}<button type="button" class="btn-v3 btn-v3--sm empty-v3__retry" data-li-retry>다시 시도</button></div>`;
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-li-retry]");
+    if (b) { e.preventDefault(); location.reload(); }
+  });
 
   const ICONS = {
     indemnity_health: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.2-7-10.2A4 4 0 0 1 12 7a4 4 0 0 1 7 3.8C19 16.8 12 21 12 21Z"/><path d="M8.5 13h2l1-2.2 1.6 3.6 1-1.4h1.9"/></svg>',
@@ -249,7 +271,7 @@
           count.textContent = `전체 ${fmtNum(allIndex.length)}개 상품`;
           render("");
         } catch (e) {
-          results.innerHTML = '<div class="search-empty">검색 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</div>';
+          results.innerHTML = '<div class="search-empty">검색 데이터를 불러오지 못했습니다. 연결을 확인한 뒤 다시 검색해 주세요. <button type="button" class="link-quiet" data-li-retry>새로고침</button></div>';
         }
       }
     };
@@ -346,5 +368,5 @@
 
   function productHref(k) { return `product.html?k=${encodeURIComponent(k)}`; }
 
-  window.LI = { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, icon, logoHTML, insBrand, brandFor, brandsReady, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id) };
+  window.LI = { errorHTML, $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, icon, logoHTML, insBrand, brandFor, brandsReady, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id) };
 })();

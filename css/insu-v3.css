@@ -1082,3 +1082,13 @@ html[data-theme="dark"] .logo-img { background: #F4F4F5; border-radius: 6px; pad
 .ins-brand--lg { --insb-sym: 18px; gap: 7px; }
 /* 어두운 배경 — 흰·밝은 심볼이 사라지지 않게 밝은 판을 깐다(반전 금지, §18.2) */
 html[data-theme="dark"] .ins-brand__sym { background: #F4F4F5; border-radius: 4px; padding: 1px; }
+
+/* 1단계: 오류·빈 결과 상태 (2026-12-09) */
+.empty-v3--error { word-break: keep-all; }
+.empty-v3__retry { margin-top: 16px; min-height: 44px; }
+.stat-na { font-size: 14px; font-weight: 600; color: var(--ink-3); }
+.q-hint { margin: 10px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface, #fff); font-size: 13px; line-height: 1.6; word-break: keep-all; }
+.q-hint[hidden] { display: none; }
+.q-hint b { font-weight: 700; }
+.q-hint__acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.q-hint__acts button, .q-hint__acts a { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 13px; display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; }

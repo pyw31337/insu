@@ -9,7 +9,7 @@
 <title>상품 탐색 — 렛츠인슈</title>
 <meta name="description" content="14개 보종의 실제 판매 상품을 보험사·판매 상태·키워드로 찾고, 가입시기별 약관과 상품요약서로 바로 이동합니다.">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261209a">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261209p">
 
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -39,7 +39,7 @@
 <div id="site-header"></div>
 <main id="app"></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261209a"></script>
+<script src="js/v3.js?v=20261209p"></script>
 <script>
 (function () {
   const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, icon, logoHTML, initHeader, lockPicker } = window.LI;
@@ -94,7 +94,7 @@
       apply();
       document.title = `${catTitle(state.cat)} · 상품 탐색 — 렛츠인슈`;
     } catch (e) {
-      app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:80px"><b>데이터를 불러오지 못했습니다</b><span>잠시 후 새로고침해 주세요.</span></div></div>';
+      app.innerHTML = '<div class="container">' + window.LI.errorHTML("데이터를 불러오지 못했습니다", { style: "margin-top:80px" }) + '</div>';
     }
   }
 
@@ -197,6 +197,7 @@
               </div>
             </div>
           </div>
+          <div class="q-hint" id="qHint" role="status" aria-live="polite" hidden></div>
           <div class="ins-filter is-folded" id="insFilter" role="group" aria-label="보험사 필터"></div>
           <button class="ins-filter__toggle" id="insToggle" type="button" aria-expanded="false" aria-controls="insFilter" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
@@ -305,16 +306,51 @@
     }
   }
 
-  function apply() {
-    const q = state.q.trim().toLowerCase();
-    let rows = state.rows.filter((p) => {
-      if (state.status === "판매중" && p.st !== "판매중") return false;
-      if (state.status === "판매중지" && p.st === "판매중") return false;
-      if (state.insurer && p.in !== state.insurer) return false;
-      if (state.sec && p.sec !== state.sec) return false;
-      if (q && !(p.n + " " + p.in + " " + (p.tags || []).join(" ")).toLowerCase().includes(q)) return false;
+  /* 검색어 정규화: 띄어쓰기·'보험' 꼬리·흔한 별칭/오타를 흡수한다 (예: 실손보험·실비·실소 → 실손). */
+  const Q_ALIAS = { "실비": "실손", "실소": "실손", "실손의료": "실손", "운전자": "운전자", "치과": "치아", "강아지": "펫", "반려동물": "펫", "고양이": "펫", "연금저축": "연금" };
+  function qTokens(raw) {
+    return raw.trim().toLowerCase().split(/\s+/).filter(Boolean).map((t) => {
+      let x = t.replace(/(보험|보장보험)$/, "") || t;
+      return Q_ALIAS[x] || x;
+    });
+  }
+  const hay = (p) => (p.n + " " + p.in + " " + (p.tags || []).join(" ")).toLowerCase().replace(/\s+/g, "");
+  function matchRows(opts) {
+    const toks = qTokens(opts.q);
+    return state.rows.filter((p) => {
+      if (opts.status === "판매중" && p.st !== "판매중") return false;
+      if (opts.status === "판매중지" && p.st === "판매중") return false;
+      if (opts.insurer && p.in !== opts.insurer) return false;
+      if (opts.sec && p.sec !== opts.sec) return false;
+      if (toks.length) { const h = hay(p); if (!toks.every((t) => h.includes(t))) return false; }
       return true;
     });
+  }
+  function renderQHint(n) {
+    const box = $("#qHint");
+    if (!box) return;
+    const q = state.q.trim();
+    if (n > 0 || !q) { box.hidden = true; box.innerHTML = ""; return; }
+    const acts = [];
+    if (state.status !== "전체" && matchRows({ ...state, status: "전체" }).length) acts.push('<button type="button" data-qh="status">판매중지 상품까지 보기</button>');
+    if ((state.insurer || state.sec) && matchRows({ ...state, insurer: "", sec: "" }).length) acts.push('<button type="button" data-qh="filters">보험사·구획 필터 해제</button>');
+    if (catId !== "all") acts.push(`<a href="products.html?c=all&q=${encodeURIComponent(q)}">전체 상품에서 ‘${esc(q)}’ 찾기</a>`);
+    ["실손", "암", "운전자", "치아"].filter((s) => s !== q).slice(0, 3).forEach((s) => acts.push(`<button type="button" data-qh-q="${esc(s)}">${esc(s)}</button>`));
+    acts.push('<button type="button" data-qh="clear">검색어 지우기</button>');
+    box.innerHTML = `<b>‘${esc(q)}’에 맞는 상품이 없습니다.</b> 상품명의 일부(예: 무배당, 갱신형)나 보험사 이름으로 검색해 보세요.<div class="q-hint__acts">${acts.join("")}</div>`;
+    box.hidden = false;
+    $$("[data-qh]", box).forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.qh;
+      if (k === "status") { state.status = "전체"; $$("[data-status]").forEach((x) => x.classList.toggle("is-on", x.dataset.status === "전체")); }
+      if (k === "filters") { state.insurer = ""; state.sec = ""; $$("[data-ins]").forEach((x) => { x.classList.toggle("is-on", x.dataset.ins === ""); x.setAttribute("aria-pressed", String(x.dataset.ins === "")); }); $$("[data-sec]").forEach((x) => x.classList.toggle("is-on", x.dataset.sec === "")); }
+      if (k === "clear") { state.q = ""; $("#q").value = ""; $("#q").focus(); }
+      state.shown = PAGE; apply();
+    }));
+    $$("[data-qh-q]", box).forEach((b) => b.addEventListener("click", () => { state.q = b.dataset.qhQ; $("#q").value = state.q; state.shown = PAGE; apply(); }));
+  }
+
+  function apply() {
+    let rows = matchRows(state);
     const by = {
       latest: (a, b) => (b.d || "").localeCompare(a.d || "") || ((a.st === "판매중" ? 0 : 1) - (b.st === "판매중" ? 0 : 1)),
       name: (a, b) => a.n.localeCompare(b.n, "ko"),
@@ -327,6 +363,7 @@
     const secName = (state.cat && (state.cat.sections || []).find((s) => s.id === state.sec) || {}).name || "";
     $("#resultMeta").innerHTML = `<b>${fmtNum(rows.length)}</b>개 상품${state.status === "전체" ? "" : ` · ${state.status === "판매중" ? "판매중" : "판매중지"}`}${secName ? ` · ${esc(secName)}` : ""}${state.insurer ? ` · ${esc(state.insurer)}` : ""}`;
     $("#pickMeta").textContent = state.picked.size ? `${state.picked.size}개 비교 담김` : "상품을 눌러 상세로, 체크로 비교 담기";
+    renderQHint(rows.length);
     paint();
   }
 
@@ -368,7 +405,7 @@
           </button>
         </div>
       </div>`;
-    }).join("") : '<div class="empty-v3"><b>조건에 맞는 상품이 없습니다</b><span>판매 상태나 보험사 필터, 검색어를 바꿔 보세요.</span></div>';
+    }).join("") : (state.q.trim() ? '' : '<div class="empty-v3"><b>조건에 맞는 상품이 없습니다</b><span>판매 상태나 보험사 필터를 바꿔 보세요.</span></div>');
     $("#moreWrap").hidden = state.filtered.length <= state.shown;
     $("#moreBtn").textContent = `${fmtNum(Math.max(0, Math.min(PAGE, state.filtered.length - state.shown)))}개 더 보기`;
     $$("[data-pick]", $("#list")).forEach((b) => b.addEventListener("click", (e) => {

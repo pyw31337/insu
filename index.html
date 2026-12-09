@@ -9,7 +9,7 @@
 <title>렛츠인슈 — 보험은 가입 전에 스펙부터</title>
 <meta name="description" content="32개 생·손보사 공시 원문으로 14개 보종의 상품을 찾고, 판매기간별 약관과 상품요약서를 내려받고, 타사 유사 상품의 스펙을 나란히 비교합니다.">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261209a">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261209p">
 
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -171,7 +171,7 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261209a"></script>
+<script src="js/v3.js?v=20261209p"></script>
 <script>
 (function () {
   const { $, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, icon, logoHTML, initHeader } = window.LI;
@@ -222,7 +222,8 @@
         <span class="news-cell__title">${esc(n.title)}</span>
       </a>`).join("");
   }).catch(() => {
-    $("#featuredList").innerHTML = '<div class="empty-v3"><b>데이터를 불러오지 못했습니다</b><span>잠시 후 새로고침해 주세요.</span></div>';
+    $("#featuredList").innerHTML = window.LI.errorHTML("공시 데이터를 불러오지 못했습니다");
+    ["statProducts", "statVersions", "statDocs", "statInsurers"].forEach((id) => { const el = $("#" + id); if (el) el.innerHTML = '<span class="stat-na" title="데이터를 불러오지 못했습니다">확인 불가</span>'; });
   });
 
   fetchJSON("data/site/cats.json").then((cats) => {
@@ -244,7 +245,9 @@
         <a class="link-arrow" href="products.html?c=all">전체 상품 검색
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></a>
       </div>`;
-    fetchJSON("data/site/meta.json").then((m) => { $("#otherCount").textContent = fmtNum(m.other_count); });
+    fetchJSON("data/site/meta.json").then((m) => { $("#otherCount").textContent = fmtNum(m.other_count); }).catch(() => { $("#otherCount").textContent = "여러"; });
+  }).catch(() => {
+    $("#catGrid").innerHTML = window.LI.errorHTML("보종 목록을 불러오지 못했습니다");
   });
 })();
 </script>
