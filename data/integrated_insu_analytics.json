@@ -1,9 +1,9 @@
 {
   "schema": "letsinsu.integrated_analytics.v1",
-  "generated_at": "2026-12-08T14:58:44.352853+09:00",
+  "generated_at": "2026-12-09T12:11:01.176085+09:00",
   "totals": {
     "insurers_catalog": 32,
-    "official_policy_docs": 1640,
+    "official_policy_docs": 3711,
     "fss_advisories": 319,
     "linked_precedents": 29,
     "linked_bills": 40,
@@ -13,16 +13,16 @@
     "기타": 32
   },
   "top_documented_insurers": {
-    "KB손해보험": 181,
-    "DB손해보험": 127,
-    "삼성화재": 119,
-    "롯데손해보험": 114,
-    "AIG손해보험": 111,
+    "삼성화재": 1072,
+    "AIG손해보험": 670,
+    "롯데손해보험": 437,
+    "DB손해보험": 261,
+    "KB손해보험": 247,
     "신한라이프": 84,
     "한화생명": 83,
-    "교보생명": 78,
-    "삼성생명": 71,
-    "NH손해보험": 66
+    "교보생명": 82,
+    "삼성생명": 77,
+    "라이나생명": 67
   },
   "coverage_analytics": [
     {
@@ -30,7 +30,7 @@
       "label": "실손의료비(1~4세대)",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 227,
+        "official_policy_docs": 328,
         "fss_advisories": 106,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -60,7 +60,7 @@
       "label": "3대진단비(암·뇌·심장)",
       "risk_level": "보통(상시점검)",
       "counts": {
-        "official_policy_docs": 166,
+        "official_policy_docs": 291,
         "fss_advisories": 2,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -85,7 +85,7 @@
       "label": "일상생활배상책임",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 36,
+        "official_policy_docs": 75,
         "fss_advisories": 6,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -115,7 +115,7 @@
       "label": "자동차·운전자",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 173,
+        "official_policy_docs": 360,
         "fss_advisories": 16,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -145,7 +145,7 @@
       "label": "치매·간병·고령",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 235,
+        "official_policy_docs": 351,
         "fss_advisories": 5,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -175,7 +175,7 @@
       "label": "생명·재해·후유장해",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 436,
+        "official_policy_docs": 738,
         "fss_advisories": 12,
         "court_precedents": 0,
         "assembly_bills": 0,
