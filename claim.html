@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
 <link rel="stylesheet" href="css/insu.css">
 <link rel="stylesheet" href="css/lds-controls.css">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261209b">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261209d">
 
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -1707,8 +1707,10 @@ function bind(){
 
 /* ---------------------------------------------------------------- init */
 (async function init(){
-  await loadAll();
+  /* v3.js(공용 심볼 해석표)는 이 스크립트 뒤에 로드된다 — 붙은 뒤에 그린다(§18). */
+  for (let i = 0; i < 80 && !window.LI; i += 1) await new Promise((r) => setTimeout(r, 25));
   if (window.LI && window.LI.brandsReady) await window.LI.brandsReady;
+  await loadAll();
   S.searchIndex = buildSearchIndex();
   bind();
   renderStats();
@@ -1738,7 +1740,7 @@ function bind(){
   document.documentElement.classList.add('is-ready');
 })();
 </script>
-<script src="js/v3.js?v=20261209b"></script>
+<script src="js/v3.js?v=20261209d"></script>
 <script>window.LI && window.LI.initHeader("claim");</script>
 <script src="js/lds-controls.js"></script>
 </body>

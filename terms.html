@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
 <link rel="stylesheet" href="css/insu.css">
 <link rel="stylesheet" href="css/lds-controls.css">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261209a">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261209d">
 <style>
 /* 가입일별 약관 — v3 공통 양식(구분선·여백·타이포) */
 .terms-body{padding-block:26px 90px}
@@ -217,9 +217,14 @@ async function init(){
     $('#results').innerHTML='<div class="terms-empty">약관 카탈로그 요약을 읽지 못했습니다. 다시 불러와 주세요.</div>';
   }
 }
-init();
+/* v3.js(공용 심볼 해석표)가 이 인라인 스크립트 뒤에 로드된다 — 붙은 뒤에 그린다. */
+(async () => {
+  for (let i = 0; i < 80 && !window.LI; i += 1) await new Promise((r) => setTimeout(r, 25));
+  if (window.LI && window.LI.brandsReady) await window.LI.brandsReady;
+  await init();
+})();
 </script>
-<script src="js/v3.js?v=20261209a"></script>
+<script src="js/v3.js?v=20261209d"></script>
 <script>window.LI && window.LI.initHeader("terms");</script>
 <script src="js/lds-controls.js"></script>
 </body>
