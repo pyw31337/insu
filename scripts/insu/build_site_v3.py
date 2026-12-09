@@ -754,7 +754,9 @@ def main() -> int:
             "products": len(products_out),
             "categorized": len(products_out) - len(other),
             "versions": sum(p["v"] for p in products_out),
-            "documents": stats.get("documents", {}).get("documents", 0),
+            # 수집 통계(stats)는 문서 색인보다 늦게 갱신될 수 있어, 화면 숫자는 색인 원본 건수를 기준으로 한다.
+            "documents": len(load(DATA / "insu_document_index.json", {}).get("documents", []))
+                         or stats.get("documents", {}).get("documents", 0),
             "indexed_docs": len(docs),
             "insurers": len({p["i"] for p in products_out}),
             "providers": len(providers),

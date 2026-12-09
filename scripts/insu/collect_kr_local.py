@@ -388,7 +388,8 @@ def _backup(paths: list[Path]) -> str | None:
     for p in paths:
         if p.exists():
             shutil.copy2(p, dest / p.name)
-    return str(dest)
+    # 공개 저장소에 로컬 절대경로를 남기지 않도록 저장소 기준 상대경로로 기록한다.
+    return str(dest.relative_to(ROOT))
 
 
 def _norm(name: str) -> str:

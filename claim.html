@@ -528,7 +528,7 @@ async function loadAll(){
     traffic:'data/traffic_accident_cases_db.json', analytics:'data/integrated_insu_analytics.json',
     prodIndex:'data/insu_products_index.json', stats:'data/insu_collection_stats.json',
     categories:'data/all_insurance_categories_db.json', types:'data/site/cats.json',
-    assoc:'data/insu_associations.json'
+    assoc:'data/insu_associations.json', siteMeta:'data/site/meta.json'
   };
   const entries = await Promise.all(Object.entries(files).map(async ([k, u]) => {
     try { const r = await fetch(u, {cache:'no-cache'}); return [k, r.ok ? await r.json() : null]; }
@@ -547,6 +547,7 @@ async function loadAll(){
   S.analytics = D.analytics || null;
   S.intelCounts = D.intel?.counts || {};
   S.prodIndex = D.prodIndex || null;
+  S.siteMeta = D.siteMeta || null;
   S.stats = D.stats || null;
   /* 보종은 다른 화면(index·상품 탐색·스펙 비교)과 같은 data/site/cats.json 14보종을 쓴다.
      3대 진단비로 접힌 암·뇌심장은 카드가 아니라 카드 안의 구획(sections)으로 남는다. */
@@ -1349,7 +1350,10 @@ function renderStats(){
   const docs = S.docs.length;
   const fssCollected = c.fss_collected_total || 319;
   const law = (c.law_crosslinked_precedents || S.precs.length) + (c.law_crosslinked_bills || S.bills.length);
-  const pc = (S.prodIndex?.counts || {});
+  // 상품 수는 홈·목록과 같은 기준(보험사+상품명으로 묶은 상품)을 쓴다. 공시 원본 행 수(상품코드별)는 보조로만 둔다.
+  const raw = (S.prodIndex?.counts || {});
+  const mc = (S.siteMeta?.counts || {});
+  const pc = { ...raw, products: mc.products || raw.products, versions: mc.versions || raw.versions };
   const assocN = (S.assoc?.counts?.items) || 0;
   $('#leadDocs').textContent = docs.toLocaleString();
   if ($('#leadProducts')) $('#leadProducts').textContent = (pc.products || 0).toLocaleString();
