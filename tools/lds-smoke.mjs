@@ -67,7 +67,8 @@ const CHECKS = {
       });
       await page.waitForTimeout(600);
       await page.evaluate(() => {
-        const b = document.querySelector('[data-menu-action="map"]');
+        // 2026-12-09 하단 탭 개편(cctv f01fef7) 이후 지도는 [data-mode-tab="map"] 탭. 예전 메뉴도 남아 있으면 그대로 쓴다.
+        const b = document.querySelector('[data-mode-tab="map"]') || document.querySelector('[data-menu-action="map"]');
         if (b) b.click();
       });
       await page.waitForTimeout(5000);
