@@ -271,8 +271,11 @@ def build_compare_public() -> dict | None:
             cr = p.get("cr") or {}
             if not cr.get("공시이율"):
                 continue
+            _dr = _num(cr.get("공시이율"))
+            if _dr is None or not (0.1 <= _dr <= 10):
+                continue  # 공시이율 자리에 다른 숫자(환급률 등)가 들어온 행은 버린다
             pension.append({"i": p["i"], "n": p["n"], "k": c["n"],
-                            "dr": _num(cr.get("공시이율")),
+                            "dr": _dr,
                             "mg": cr.get("최저보증이율") or "",
                             "keep": cr.get("유지기간(년)") or "",
                             "prem": cr.get("납입보험료") or "",
