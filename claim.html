@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
 <link rel="stylesheet" href="css/insu.css">
 <link rel="stylesheet" href="css/lds-controls.css">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261209a">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261209b">
 
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -1555,7 +1555,7 @@ function renderLive(){
       <div class="newdoc__k">${esc(((d.document_kinds||[])[0] && KIND_LABEL[(d.document_kinds||[])[0]]) || '문서')}</div>
       <div style="min-width:0">
         <div class="newdoc__t"><a href="${esc(d.source_url || d.text_url || '#')}" target="_blank" rel="noopener">${esc((d.title||'').slice(0,70))}</a></div>
-        <div class="newdoc__m">${esc(d.insurer || '미상')} · ${esc(fmtDate((d.indexed_at||'').slice(0,10)))}</div>
+        <div class="newdoc__m">${insBrand(d.insurer || '미상', { cls: 'ins-brand--sm' })} · ${esc(fmtDate((d.indexed_at||'').slice(0,10)))}</div>
       </div>
     </div>`).join('') || '<div class="type-empty">색인 시각이 기록된 문서가 없습니다.</div>';
 }
@@ -1738,7 +1738,7 @@ function bind(){
   document.documentElement.classList.add('is-ready');
 })();
 </script>
-<script src="js/v3.js?v=20261209a"></script>
+<script src="js/v3.js?v=20261209b"></script>
 <script>window.LI && window.LI.initHeader("claim");</script>
 <script src="js/lds-controls.js"></script>
 </body>

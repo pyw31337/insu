@@ -9,7 +9,7 @@
 <title>순위·통계 — 렛츠인슈</title>
 <meta name="description" content="생명보험협회 공시의 보험금 부지급률·지급기간 지표와 공시 카탈로그 기준 보험사·보종 순위를 기준일과 출처와 함께 봅니다.">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261209a">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261209b">
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
@@ -27,7 +27,7 @@
 <div id="site-header"></div>
 <main id="app"></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261209a"></script>
+<script src="js/v3.js?v=20261209b"></script>
 <script>
 (function () {
   const { $, $$, esc, fmtNum, fetchJSON, initHeader, insBrand, brandsReady } = window.LI;
@@ -221,7 +221,7 @@
           <span class="rk-hide">${r.fast_pay_ratio.toFixed(1)}%</span>
           <span class="rk-hide">${r.fast_pay_days.toFixed(2)}일</span>
         </div>`).join("")}
-      ${inactive.length ? `<div class="rk-row rk-row--void"><span></span><span class="rk-name">${inactive.map((r) => esc(r.insurer)).join(", ")}</span><span class="rk-val" style="grid-column: span 4">해당 기간 청구·지급 실적이 없어 비율이 0으로 표시됩니다(순위 제외).</span></div>` : ""}
+      ${inactive.length ? `<div class="rk-row rk-row--void"><span></span><span class="rk-name" style="display:flex;flex-wrap:wrap;gap:4px 10px">${inactive.map((r) => insBrand(r.insurer, { cls: "ins-brand--sm" })).join("")}</span><span class="rk-val" style="grid-column: span 4">해당 기간 청구·지급 실적이 없어 비율이 0으로 표시됩니다(순위 제외).</span></div>` : ""}
       <div class="rk-row rk-row--total"><span></span><span class="rk-name">전체 합계</span><span class="rk-val"><b>${(state.payout.rows.find((x) => x.insurer === "합계") || { no_pay_rate: 0 }).no_pay_rate.toFixed(2)}<small>%</small></b></span><span class="rk-hide">${(state.payout.rows.find((x) => x.insurer === "합계") || { cancel_after_claim: 0 }).cancel_after_claim.toFixed(2)}%</span><span class="rk-hide">${(state.payout.rows.find((x) => x.insurer === "합계") || { fast_pay_ratio: 0 }).fast_pay_ratio.toFixed(1)}%</span><span class="rk-hide">${(state.payout.rows.find((x) => x.insurer === "합계") || { fast_pay_days: 0 }).fast_pay_days.toFixed(2)}일</span></div>`;
 
     // 카탈로그
