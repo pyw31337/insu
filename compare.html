@@ -9,7 +9,9 @@
 <title>보장 비교 — 렛츠인슈</title>
 <meta name="description" content="같은 보종의 상품을 3대 진단비·수술·입원 담보의 보장금액으로 나란히 놓고, 동종 분포에서 상위 몇 %인지 보여줍니다. 가입 조건은 접어 두었습니다.">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261209p">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261211a">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
+<script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -40,7 +42,7 @@
 .cmpv-card { border-top: 2px solid var(--ink); padding: 14px 0 6px; }
 .cmpv-card__top { display: flex; align-items: flex-start; gap: 10px; flex-wrap: nowrap; }
 .cmpv-card__name { font-size: 14px; font-weight: 700; letter-spacing: -.02em; line-height: 1.35; }
-.cmpv-card__ins { font-size: 11.5px; color: var(--ink-3); }
+.cmpv-card__ins { font-size: 12px; color: var(--ink-3); }
 .cmpv-card__list { margin-top: 10px; display: grid; gap: 6px; }
 .cmpv-line { display: flex; gap: 7px; font-size: 12px; line-height: 1.5; color: var(--ink-2); }
 .cmpv-line b { font-weight: 650; color: var(--ink); }
@@ -51,10 +53,10 @@
 .cmpv-fam { margin-top: 26px; }
 .cmpv-fam__head { display: flex; align-items: baseline; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .cmpv-fam__head h3 { font-size: 15px; font-weight: 720; letter-spacing: -.02em; }
-.cmpv-fam__head span { font-size: 11.5px; color: var(--ink-3); }
+.cmpv-fam__head span { font-size: 12px; color: var(--ink-3); }
 .cmpv-cov { font-size: 14px; font-weight: 700; letter-spacing: -.02em; }
-.cmpv-cov small { display: block; font-size: 10.5px; font-weight: 500; color: var(--ink-3); margin-top: 2px; letter-spacing: 0; }
-.cmpv-rank { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px; margin-top: 6px; }
+.cmpv-cov small { display: block; font-size: 12px; font-weight: 500; color: var(--ink-3); margin-top: 2px; letter-spacing: 0; }
+.cmpv-rank { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 2px 6px; border-radius: 999px; margin-top: 6px; }
 .cmpv-rank--top { background: var(--positive-soft); color: var(--positive); }
 .cmpv-rank--low { background: #fdeeee; color: #c0392b; }
 .cmpv-rank--mid { background: var(--muted); color: var(--ink-3); font-weight: 600; }
@@ -62,13 +64,13 @@
 .cmpv-bar i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 2px; background: var(--accent); opacity: .85; }
 .cmpv-bar i.is-top { background: var(--positive); }
 .cmpv-bar i.is-low { background: #d98880; }
-.cmpv-src { display: inline-block; margin-top: 6px; font-size: 10.5px; color: var(--ink-3); text-decoration: underline; text-underline-offset: 2px; }
+.cmpv-src { display: inline-block; margin-top: 6px; font-size: 12px; color: var(--ink-3); text-decoration: underline; text-underline-offset: 2px; }
 .cmpv-src:hover { color: var(--ink); }
-.cmpv-none { font-size: 11.5px; color: var(--ink-3); line-height: 1.45; }
-.cmp-prod__cc { display: block; margin-top: 4px; font-size: 10px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; white-space: nowrap; }
-.cmpv-legend { font-size: 11.5px; color: var(--ink-3); line-height: 1.7; margin: 18px 0 2px; padding-top: 14px; border-top: 2px solid var(--ink); }
+.cmpv-none { font-size: 12px; color: var(--ink-3); line-height: 1.45; }
+.cmp-prod__cc { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; white-space: nowrap; }
+.cmpv-legend { font-size: 12px; color: var(--ink-3); line-height: 1.7; margin: 18px 0 2px; padding-top: 14px; border-top: 2px solid var(--ink); }
 .cmpv-legend b { font-weight: 700; color: var(--ink-2); }
-.cmpv-note { font-size: 11.5px; color: var(--ink-3); line-height: 1.65; margin-top: 10px; }
+.cmpv-note { font-size: 12px; color: var(--ink-3); line-height: 1.65; margin-top: 10px; }
 .cmpv-cond { margin-top: 30px; border-top: 2px solid var(--ink); }
 .cmpv-cond h3 { font-size: 15px; font-weight: 720; margin: 12px 0 6px; letter-spacing: -.02em; }
 .cmpv-cond table { width: 100%; table-layout: fixed; }
@@ -80,12 +82,12 @@
 .cmpv-terms summary::-webkit-details-marker { display: none; }
 .cmpv-terms summary::before { content: "＋"; font-size: 12px; color: var(--ink-3); }
 .cmpv-terms[open] summary::before { content: "－"; }
-.cmpv-terms summary span { font-size: 11.5px; font-weight: 500; color: var(--ink-3); }
+.cmpv-terms summary span { font-size: 12px; font-weight: 500; color: var(--ink-3); }
 .cmpv-terms table { width: 100%; table-layout: fixed; }
-.cmpv-terms th, .cmpv-terms td { font-size: 11.5px; padding: 9px 10px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; color: var(--ink-2); }
+.cmpv-terms th, .cmpv-terms td { font-size: 12px; padding: 9px 10px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; color: var(--ink-2); }
 .cmpv-terms th { width: 96px; color: var(--ink-3); font-weight: 600; }
-.cmpv-tag { display: inline-block; background: var(--muted); color: var(--ink-2); font-size: 10.5px; padding: 2px 6px; border-radius: 4px; margin: 0 3px 3px 0; }
-@media (max-width: 900px) { .cmpv-lead { grid-template-columns: 1fr; } }
+.cmpv-tag { display: inline-block; background: var(--muted); color: var(--ink-2); font-size: 12px; padding: 2px 6px; border-radius: 4px; margin: 0 3px 3px 0; }
+@media (max-width: 900px) { .cmpv-lead { grid-template-columns: minmax(0, 1fr); } .cmpv-card__top > div { min-width: 0; } }
 
 /* ---------- 비교공시 실수치(보험다모아·생손보협회) ---------- */
 .cp { margin-top: 54px; border-top: 2px solid var(--ink); padding-top: 22px; }
@@ -97,24 +99,24 @@
 .cp__chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 4px; }
 .cp__chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 999px; cursor: pointer; letter-spacing: -.01em; }
 .cp__chip.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
-.cp__cond { margin: 12px 0 4px; font-size: 11.5px; color: var(--ink-3); line-height: 1.6; }
+.cp__cond { margin: 12px 0 4px; font-size: 12px; color: var(--ink-3); line-height: 1.6; }
 .cp__cond b { color: var(--ink-2); font-weight: 650; }
 .cp__row { display: grid; grid-template-columns: 132px minmax(0, 1fr) 92px 84px 76px; gap: 14px; align-items: start; padding: 13px 0; border-bottom: 1px solid var(--line-soft); }
-.cp__row--head { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 10.5px; font-weight: 650; color: var(--ink-3); letter-spacing: .01em; }
+.cp__row--head { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 650; color: var(--ink-3); letter-spacing: .01em; }
 .cp__ins { display: flex; align-items: center; gap: 7px; min-width: 0; }
-.cp__ins .ins-brand__name { font-size: 11.5px; color: var(--ink-3); font-weight: 600; }
+.cp__ins .ins-brand__name { font-size: 12px; color: var(--ink-3); font-weight: 600; }
 .cp__name { min-width: 0; }
 .cp__name > b { display: block; font-size: 13px; font-weight: 700; letter-spacing: -.02em; line-height: 1.4; }
 .cp__cov { margin-top: 5px; display: grid; gap: 2px; }
-.cp__cov span { font-size: 11px; color: var(--ink-3); line-height: 1.5; overflow: hidden; text-overflow: ellipsis; display: block; }
-.cp__cov span b { display: inline; font-size: 11px; font-weight: 650; color: var(--ink-2); }
+.cp__cov span { font-size: 12px; color: var(--ink-3); line-height: 1.5; overflow: hidden; text-overflow: ellipsis; display: block; }
+.cp__cov span b { display: inline; font-size: 12px; font-weight: 650; color: var(--ink-2); }
 .cp__prem { font-size: 15px; font-weight: 780; letter-spacing: -.03em; text-align: right; white-space: nowrap; }
-.cp__prem small { display: block; font-size: 10px; font-weight: 500; color: var(--ink-3); letter-spacing: 0; margin-top: 2px; }
-.cp__meta { font-size: 11.5px; color: var(--ink-2); text-align: right; line-height: 1.5; }
+.cp__prem small { display: block; font-size: 12px; font-weight: 500; color: var(--ink-3); letter-spacing: 0; margin-top: 2px; }
+.cp__meta { font-size: 12px; color: var(--ink-2); text-align: right; line-height: 1.5; }
 .cp__idx { font-size: 12px; font-weight: 650; text-align: right; }
-.cp__idx small { display: block; font-size: 10px; font-weight: 500; color: var(--ink-3); }
+.cp__idx small { display: block; font-size: 12px; font-weight: 500; color: var(--ink-3); }
 .cp__more { margin-top: 16px; }
-.cp__src { margin-top: 16px; font-size: 11.5px; color: var(--ink-3); line-height: 1.7; }
+.cp__src { margin-top: 16px; font-size: 12px; color: var(--ink-3); line-height: 1.7; }
 .cp__src a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
 .cp__none { padding: 26px 0; font-size: 13px; color: var(--ink-3); }
 @media (max-width: 760px) {

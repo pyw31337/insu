@@ -46,6 +46,8 @@ PAGE = """<!DOCTYPE html>
 <link rel="canonical" href="__URL__">
 <link rel="stylesheet" href="../__CSS_LDS__">
 <link rel="stylesheet" href="../__CSS_INSU__">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
+<script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">

@@ -350,7 +350,7 @@
                 <tr><th>판매기간</th><td>${d.versions.length}개 · ${d.versions[0]?.s ? startText(d.versions[0].s) : "날짜 미상"}</td></tr>
                 <tr><th>공시 문서</th><td>약관 ${docs.t} · 사업방법서 ${docs.m} · 상품요약서 ${docs.s}</td></tr>
                 ${(d.variants || []).length ? `<tr><th>동일 상품 유형</th><td style="font-size:12px;font-weight:500">${esc(d.variants.slice(0, 3).join(" · "))}${d.variants.length > 3 ? ` 외 ${d.variants.length - 3}` : ""}</td></tr>` : ""}
-                <tr><th>상품 코드</th><td class="mono" style="font-size:11.5px;word-break:break-all">${(() => {
+                <tr><th>상품 코드</th><td class="mono" style="font-size:12px;word-break:break-all">${(() => {
                   const codes = d.codes || [];
                   if (!codes.length) return "미확보";
                   if (codes.every((c) => (c || "").length > 28)) return `생명보험협회 표준코드 ${codes.length}건`;
