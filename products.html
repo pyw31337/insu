@@ -187,7 +187,7 @@
             ${secSegHTML(cat)}
             <div class="select-v3" id="sortBox">
               <button class="select-v3__btn" type="button" aria-haspopup="listbox">최근 판매 개시순
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6-6 6"/></svg></button>
               <div class="select-v3__menu" role="listbox">
                 <button type="button" data-sort="latest" class="is-on">최근 판매 개시순</button>
                 <button type="button" data-sort="name">상품명순</button>
@@ -200,7 +200,7 @@
           <div class="q-hint" id="qHint" role="status" aria-live="polite" hidden></div>
           <div class="ins-filter is-folded" id="insFilter" role="group" aria-label="보험사 필터"></div>
           <button class="ins-filter__toggle" id="insToggle" type="button" aria-expanded="false" aria-controls="insFilter" hidden>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6-6 6"/></svg>
             <span id="insToggleLabel">보험사 전체 보기</span>
           </button>
         </div>
@@ -228,7 +228,7 @@
     }));
     $("#moreBtn").addEventListener("click", () => { state.shown += PAGE; paint(); });
     $("#goCompare").addEventListener("click", goCompare);
-    $("#clearPick").addEventListener("click", () => { state.picked.clear(); syncPicked(); paint(); });
+    $("#clearPick").addEventListener("click", () => { state.picked.clear(); try { localStorage.removeItem("insu.picked"); } catch (e) { /* ignore */ } paint(); });
     $$("[data-status]").forEach((b) => b.classList.toggle("is-on", b.dataset.status === state.status));
     $$("[data-sec]").forEach((b) => {
       b.classList.toggle("is-on", b.dataset.sec === state.sec);
@@ -421,7 +421,8 @@
       if (state.picked.size >= 4) return flashTray("최대 4개까지 비교할 수 있습니다");
       state.picked.add(k);
     }
-    syncPicked(); paint();
+    /* 저장된 선택은 첫 진입 때만 복원한다. 여기서 syncPicked()를 부르면 마지막 선택을 해제했을 때 저장값이 되살아난다. 저장은 paint() → updateTray() → persistPicked()가 한다. */
+    paint();
   }
   let flashTimer;
   function flashTray(msg) {
@@ -431,14 +432,16 @@
     clearTimeout(flashTimer);
     flashTimer = setTimeout(() => { $("#trayN").textContent = state.picked.size; }, 1600);
   }
+  /* 비교 담기는 localStorage에 두고 보종과 무관하게 유지한다.
+     예전에는 복원할 때 현재 보종 목록에 없는 키를 버려서, 보종을 바꾸면 담은 상품이 사라졌다. */
   function syncPicked() {
     try {
-      const saved = JSON.parse(sessionStorage.getItem("insu.picked") || "[]");
-      if (saved.length && !state.picked.size) state.picked = new Set(saved.filter((k) => state.rows.some((p) => p.k === k)).slice(0, 4));
+      const saved = JSON.parse(localStorage.getItem("insu.picked") || "[]");
+      if (saved.length && !state.picked.size) state.picked = new Set(saved.slice(0, 4));
     } catch (e) { /* ignore */ }
   }
   function persistPicked() {
-    try { sessionStorage.setItem("insu.picked", JSON.stringify([...state.picked])); sessionStorage.setItem("insu.pickedCat", catId); } catch (e) { /* ignore */ }
+    try { localStorage.setItem("insu.picked", JSON.stringify([...state.picked])); localStorage.setItem("insu.pickedCat", catId); } catch (e) { /* ignore */ }
   }
   function updateTray() {
     const tray = $("#tray");
