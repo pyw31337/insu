@@ -53,10 +53,14 @@ def write_json_atomic(path: Path, payload) -> None:
 
 
 def flush_merge() -> int:
-    """파트 파일들을 document_coverages.json 에 합친다(파트가 이긴다)."""
+    """파트 파일들을 document_coverages.json 에 합친다(파트가 이긴다).
+
+    work/covshard* 폴더를 이름순으로 합치므로, 재시도 폴더(covshard_retry)가 나중에 와서
+    이전 결과를 덮어쓴다.
+    """
     prev = load(OUT, {}).get("documents") or {}
     merged = dict(prev)
-    parts = sorted(PART_DIR.glob("*.json")) if PART_DIR.exists() else []
+    parts = sorted((ROOT / "work").glob("covshard*/*.json")) if (ROOT / "work").exists() else []
     for p in parts:
         try:
             rows = json.loads(p.read_text(encoding="utf-8"))
@@ -81,6 +85,10 @@ def main() -> int:
     ap.add_argument("--doc-timeout", type=int, default=90)
     ap.add_argument("--time-budget", type=int, default=1200)
     ap.add_argument("--merge", action="store_true")
+    ap.add_argument("--shas-file", default="",
+                    help="이 sha256 목록(JSON 배열 또는 줄 단위)만 처리 — 시간초과·빈 문서 재시도용")
+    ap.add_argument("--part-dir", default="",
+                    help="파트 파일 폴더 이름(기본 work/covshard). 재시도는 다른 폴더를 쓴다")
     ap.add_argument("--save-every", type=int, default=1)
     args = ap.parse_args()
 
@@ -89,10 +97,20 @@ def main() -> int:
 
     insurers = {x.strip() for x in args.insurer.split(",") if x.strip()} or None
     shard_i, shard_n = (int(x) for x in args.shard.split("/"))
-    tasks = build_tasks(args.refresh, not args.refresh, False, None, insurers, None)
+    only_shas = None
+    if args.shas_file:
+        raw = Path(args.shas_file).read_text(encoding="utf-8")
+        try:
+            only_shas = set(json.loads(raw))
+        except Exception:  # noqa: BLE001
+            only_shas = {ln.strip() for ln in raw.splitlines() if ln.strip()}
+    tasks = build_tasks(args.refresh, not args.refresh, False, None, insurers, only_shas)
     tasks = tasks[shard_i::shard_n]
     if args.limit:
         tasks = tasks[: args.limit]
+    global PART_DIR
+    if args.part_dir:
+        PART_DIR = ROOT / "work" / args.part_dir
     PART_DIR.mkdir(parents=True, exist_ok=True)
     part_path = PART_DIR / f"{shard_i}.json"
     rows: dict = {}
