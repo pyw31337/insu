@@ -140,10 +140,10 @@
   const app = $("#app");
   const params = new URLSearchParams(location.search);
   const state = {
-    meta: null, cats: [], catId: params.get("c") || (() => { try { return sessionStorage.getItem("insu.pickedCat") || "cancer"; } catch (e) { return "cancer"; } })(),
+    meta: null, cats: [], catId: params.get("c") || (() => { try { return localStorage.getItem("insu.pickedCat") || "cancer"; } catch (e) { return "cancer"; } })(),
     ids: (params.get("ids") || "").split(",").filter(Boolean).slice(0, 4),
     items: [], list: [], logoMap: {}, nameMap: {}, covMeta: null, covStats: {},
-    pub: null, cpTab: "premium", cpCat: "", cpShown: 12,
+    pub: null, cpTab: "premium", cpCat: "", cpShown: 12, autoPicked: false,
   };
 
   /* ---------------- 숫자·표기 ---------------- */
@@ -216,7 +216,7 @@
       await loadCovStats();   // autoPick이 담보 통계를 써야 '값 없는 상품만 뽑히는' 일이 없다
       if (!state.ids.length) {
         try {
-          const saved = JSON.parse(sessionStorage.getItem("insu.picked") || "[]");
+          const saved = JSON.parse(localStorage.getItem("insu.picked") || "[]");
           if (saved.length) state.ids = saved.slice(0, 4);
         } catch (e) { /* ignore */ }
       }
@@ -250,10 +250,13 @@
     q.set("c", state.catId);
     if (state.ids.length) q.set("ids", state.ids.join(","));
     history.replaceState(null, "", `compare.html?${q}`);
-    try { sessionStorage.setItem("insu.picked", JSON.stringify(state.ids)); sessionStorage.setItem("insu.pickedCat", state.catId); } catch (e) { /* ignore */ }
+    try { localStorage.setItem("insu.picked", JSON.stringify(state.ids)); localStorage.setItem("insu.pickedCat", state.catId); } catch (e) { /* ignore */ }
   }
 
   function autoPick() {
+    /* 추천 비교군: 사용자가 고른 상품이 없을 때만, 이 보종에서 보장표가 많이 읽힌 상품을 고른다.
+       "내가 고른 상품"이 아니라 자동 추천이라는 뜻을 화면에도 밝힌다(state.autoPicked). */
+    state.autoPicked = true;
     // 보장표가 많이 읽힌 상품(cc)을 앞세우되, 이 보종에서 실제로 값이 많은 담보 축(ck)을 가진 상품을 먼저 고른다.
     // (사용자 지적 2026-12-09: 값이 없는 상품만 뽑혀 '원문에 없음'만 늘어선 표가 나왔다)
     const coreKeys = Object.entries(state.covStats || {})
@@ -357,6 +360,7 @@
         <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><a href="products.html">상품 탐색</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>보장 비교</span></div>
         <h1>같은 병에, 누가 더 많이 줍니까</h1>
         <p>${esc(cat ? cat.name : "보종")} 상품을 <b>담보별 보장금액</b>으로 나란히 놓았습니다. 각 금액 옆에는 같은 보종 전체에서 그 금액이 <b>상위 몇 %</b>인지 표시하고, 가입 조건은 접어 두었습니다.</p>
+        ${state.autoPicked ? `<p class="cmp-note">추천 비교군으로 자동 선택했습니다. 담은 상품이 아니라, 이 보종에서 보장표가 많이 읽힌 상품을 골랐습니다. 아래에서 상품을 바꾸거나 빼면 내 선택이 됩니다.</p>` : ""}
       </section>
 
       <section class="container">
@@ -410,10 +414,11 @@
     }));
     $("#autoPick")?.addEventListener("click", async () => { await autoPick(); await loadItems(); syncUrl(); render(); });
     $("#emptyAuto")?.addEventListener("click", async () => { await autoPick(); await loadItems(); syncUrl(); render(); });
-    $("#clearAll")?.addEventListener("click", () => { state.ids = []; state.items = []; syncUrl(); render(); });
+    $("#clearAll")?.addEventListener("click", () => { state.ids = []; state.items = []; state.autoPicked = false; syncUrl(); render(); });
     $$("[data-remove]").forEach((b) => b.addEventListener("click", () => {
       state.ids = state.ids.filter((k) => k !== b.dataset.remove);
       state.items = state.items.filter((d) => d.k !== b.dataset.remove);
+      state.autoPicked = false;   // 사용자가 한 개라도 빼면 더 이상 '추천 비교군'이 아니다
       syncUrl(); render();
     }));
     renderPicker();
@@ -707,6 +712,7 @@
     }).join("") || '<div class="empty-v3"><b>상품이 없습니다</b><span>다른 보종을 골라 보세요.</span></div>';
     $$("[data-add]", grid).forEach((b) => b.addEventListener("click", async () => {
       const k = b.dataset.add;
+      state.autoPicked = false;   // 사용자가 직접 고르면 더 이상 '추천 비교군'이 아니다
       if (state.ids.includes(k)) {
         state.ids = state.ids.filter((x) => x !== k);
         state.items = state.items.filter((d) => d.k !== k);
