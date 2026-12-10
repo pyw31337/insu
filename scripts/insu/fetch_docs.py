@@ -212,6 +212,30 @@ def pick(candidates: list[dict], budget: int, per_insurer_cap: int, scale: int =
 def extract_pdf_text(blob: bytes) -> tuple[str, str]:
     import io
 
+    # PyMuPDF 먼저 — 같은 PDF에서 pypdf보다 훨씬 빠르다(2026-12-10 흥국화재 2,933건 실측:
+    # pypdf 5.3초/건 vs 다운로드만 0.08초/건 → 수집 시간의 대부분이 pypdf 텍스트 추출이었다).
+    try:
+        import pymupdf as _fitz  # PyMuPDF 1.24+ (구 이름 fitz)
+    except Exception:  # noqa: BLE001
+        try:
+            import fitz as _fitz  # noqa: PLC0415
+        except Exception:  # noqa: BLE001
+            _fitz = None
+    if _fitz is not None:
+        try:
+            doc = _fitz.open(stream=blob, filetype="pdf")
+            parts = []
+            for page in doc:
+                parts.append(page.get_text() or "")
+                if sum(len(x) for x in parts) > MAX_TEXT:
+                    break
+            doc.close()
+            text = "\n".join(parts)
+            if len(text.strip()) >= 80:
+                return text[:MAX_TEXT], "pdf_text"
+        except Exception:  # noqa: BLE001
+            pass
+
     try:
         from pypdf import PdfReader
         reader = PdfReader(io.BytesIO(blob))
