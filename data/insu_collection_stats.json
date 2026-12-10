@@ -1,16 +1,16 @@
 {
  "schema": "letsinsu.collection_stats.v1",
- "updated_at": "2026-12-09T22:08:40+00:00",
+ "updated_at": "2026-12-10T02:19:13+00:00",
  "documents": {
-  "documents": 3734,
-  "with_insurer": 3734,
-  "text_extracted": 3734,
+  "documents": 5423,
+  "with_insurer": 5423,
+  "text_extracted": 5423,
   "low_value": 78,
-  "with_product": 3461,
-  "total_text_chars": 153367244,
+  "with_product": 5150,
+  "total_text_chars": 195495496,
   "kinds": {
    "unclassified": 10,
-   "product_summary": 2973,
+   "product_summary": 4662,
    "policy_terms": 859,
    "business_method": 97,
    "sale_disclosure": 247
@@ -47,20 +47,20 @@
    "한화손해보험": 1,
    "현대해상": 35,
    "흥국생명": 51,
-   "흥국화재": 45
+   "흥국화재": 1734
   }
  },
  "products": {
   "insurers": 27,
-  "products": 9672,
-  "versions": 27772,
-  "documents": 75162
+  "products": 9674,
+  "versions": 27774,
+  "documents": 75168
  },
  "providers_total": 32,
  "providers_with_products": 27,
  "providers_with_text": 32,
  "providers_without_text": [],
- "new_in_this_build": 13,
+ "new_in_this_build": 1689,
  "sources": [
   {
    "name": "삼성화재 상품공시실",
