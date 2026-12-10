@@ -135,7 +135,7 @@
 <script src="js/v3.js?v=20261209p"></script>
 <script>
 (function () {
-  const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, initHeader, logoHTML, insBrand, lockPicker } = window.LI;
+  const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, tip, initHeader, logoHTML, insBrand, lockPicker } = window.LI;
   initHeader("compare");
   const app = $("#app");
   const params = new URLSearchParams(location.search);
@@ -359,7 +359,6 @@
       <section class="container cmp-head">
         <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><a href="products.html">상품 탐색</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>보장 비교</span></div>
         <h1>같은 병에, 누가 더 많이 줍니까</h1>
-        <p>${esc(cat ? cat.name : "보종")} 상품을 <b>담보별 보장금액</b>으로 나란히 놓았습니다. 각 금액 옆에는 같은 보종 전체에서 그 금액이 <b>상위 몇 %</b>인지 표시하고, 가입 조건은 접어 두었습니다.</p>
         ${state.autoPicked ? `<p class="cmp-note">추천 비교군으로 자동 선택했습니다. 담은 상품이 아니라, 이 보종에서 보장표가 많이 읽힌 상품을 골랐습니다. 아래에서 상품을 바꾸거나 빼면 내 선택이 됩니다.</p>` : ""}
       </section>
 
@@ -384,7 +383,6 @@
         ${items.length < 2 ? `
         <div class="cmp-empty">
           <h2>비교할 상품을 2~4개 골라 주세요</h2>
-          <p>같은 보종의 다른 보험사 상품을 고르면 담보별 보장금액과 동종 위치가 한 표에 정렬됩니다.</p>
           ${items.length === 1 ? `<p style="color:var(--ink-3)">현재 1개 담김 — 아래에서 하나 더 선택하세요.</p>` : ""}
           <button class="btn-v3" type="button" id="emptyAuto">추천 비교군으로 시작</button>
         </div>` : `
@@ -396,11 +394,10 @@
 
         <div class="cmp-picker">
           <h2>${esc(cat ? cat.name : "")}에서 비교할 상품 ${items.length}/4</h2>
-          <p class="cmp-picker__hint">${fmtNum(state.list.length)}개 상품 · 보장표를 읽은 순서입니다. 체크하면 위 표에 추가됩니다.</p>
           <div class="cmp-picker__grid" id="pickerGrid"></div>
           <div class="load-more"><button class="btn-v3 btn-v3--ghost" type="button" id="morePick">상품 더 보기</button></div>
         </div>
-        <p class="cmp-note">금액은 각 상품 <b>상품요약서에 적힌 지급금액</b>이고, <b>가입금액의 N%</b>는 그 담보의 금액이 설계에 따라 정해지는 상품이라는 뜻입니다. 실제 가입금액은 설계에 따라 달라지므로, 같은 금액이라도 보장 범위·지급 조건이 다를 수 있습니다. ‘동종 상위 %’는 이 보종에서 그 담보 금액이 확인된 상품 ${nPeers ? `최대 ${fmtNum(nPeers)}개` : ""} 중 위치입니다.</p>
+        <p class="cmp-note">${tip('금액은 각 상품 상품요약서에 적힌 지급금액이고, 가입금액의 N%는 그 담보의 금액이 설계에 따라 정해지는 상품이라는 뜻입니다. 실제 가입금액은 설계에 따라 달라지므로, 같은 금액이라도 보장 범위·지급 조건이 다를 수 있습니다. ‘동종 상위 %’는 이 보종에서 그 담보 금액이 확인된 상품 ' + (nPeers ? '최대 ' + fmtNum(nPeers) + '개' : '') + ' 중 위치입니다.', '비교표 읽는 법')}</p>
       </section>
 
       <section class="container cp" id="cp" hidden></section>`;
@@ -462,11 +459,11 @@
     if (!rows.length) {
       return `<div class="cmp-empty" style="border-top:2px solid var(--ink);padding:44px 16px">
         <h2>이 보종은 담보별 금액을 아직 읽지 못했습니다</h2>
-        <p>${esc(catLabel(state.catId))}의 상품요약서에는 담보·지급금액 표가 없는 양식이 많습니다(실손·자동차 등). 가입 조건은 아래에 접어 두었습니다.</p>
+        <p>${tip(catLabel(state.catId) + '의 상품요약서에는 담보·지급금액 표가 없는 양식이 많습니다(실손·자동차 등). 가입 조건은 아래에 접어 두었습니다.', '담보표가 없는 이유')}</p>
       </div>`;
     }
     const fams = [...new Set(rows.map(famOf))].sort((a, b) => famOrder(a) - famOrder(b));
-    const legend = `<p class="cmpv-legend">칸의 표기 — <b>3,000만원</b> 요약서에 적힌 금액 · <b>가입금액의 100%</b> 금액이 설계에 따라 달라지는 담보(지급률) · <b>이 담보 없음</b> 요약서 담보 목록에 없음 · <b>금액 표기 없음</b> 담보는 있으나 금액 미기재 · <b>표에 없음</b> 읽어 낸 표에는 그 담보가 없음 · <b>담보표 미인식</b> 요약서는 있으나 담보·금액 표를 읽지 못함 · <b>요약서 없음</b> 원문 미확보</p>`;
+    const legend = `<p class="cmpv-legend">${tip('칸의 표기 — 3,000만원: 요약서에 적힌 금액 · 가입금액의 100%: 금액이 설계에 따라 달라지는 담보(지급률) · 이 담보 없음: 요약서 담보 목록에 없음 · 금액 표기 없음: 담보는 있으나 금액 미기재 · 표에 없음: 읽어 낸 표에는 그 담보가 없음 · 담보표 미인식: 요약서는 있으나 담보·금액 표를 읽지 못함 · 요약서 없음: 원문 미확보', '칸 표기')}</p>`;
     return legend + fams.map((fam) => {
       const keys = rows.filter((k) => famOf(k) === fam);
       return `<section class="cmpv-fam">
@@ -560,7 +557,7 @@
         <thead><tr><th scope="col">항목</th>${items.map((d) => `<th scope="col" style="font-size:11.5px;color:var(--ink-2);font-weight:650">${esc(d.n)}</th>`).join("")}</tr></thead>
         <tbody>${rows.map(([label, cells]) => `<tr><th scope="row">${esc(label)}</th>${cells.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
       </table></div>
-      <p class="cmpv-note">감액은 “계약 후 1년 안에 진단받으면 절반만” 같은 조건입니다. 표의 담보 금액은 감액 이후(정상 지급) 금액입니다.</p>
+      <p class="cmpv-note">${tip('감액은 “계약 후 1년 안에 진단받으면 절반만” 같은 조건입니다. 표의 담보 금액은 감액 이후(정상 지급) 금액입니다.', '감액이란')}</p>
     </section>`;
   }
 
@@ -573,7 +570,7 @@
     };
     const r = (label, fn) => `<tr><th scope="row">${esc(label)}</th>${items.map((d) => `<td>${fn(d)}</td>`).join("")}</tr>`;
     return `<details class="cmpv-terms">
-      <summary>가입 조건 보기 <span>가입연령·납입기간·보험기간·갱신주기·문서 — 판단의 중심이 아닌 참고 항목입니다</span></summary>
+      <summary>가입 조건 보기 ${tip('가입연령·납입기간·보험기간·갱신주기·문서 — 판단의 중심이 아닌 참고 항목입니다', '가입 조건 범위')}</summary>
       <table>
         ${r("보험사", (d) => insBrand(d.in, { cls: "ins-brand--sm" }))}
         ${r("판매 상태", (d) => statusBadge(d.status))}
@@ -635,7 +632,7 @@
               <div class="cp__idx">${x.x != null ? `${x.x}<small>100=업계평균</small>` : '<span style="color:var(--ink-3);font-weight:500">미확보</span>'}</div>
             </div>`).join("");
         if (cat.p.length > state.cpShown) more = `<button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="cpMore">${fmtNum(cat.p.length - state.cpShown)}개 더 보기</button>`;
-        else if (cat.p.length < (cat.t || 0)) more = `<p class="cp__src" style="margin-top:10px">보험다모아 표기 ${fmtNum(cat.t)}건 중 ${fmtNum(cat.p.length)}건 수집 — 나머지는 표준조건 밖이거나 중복입니다.</p>`;
+        else if (cat.p.length < (cat.t || 0)) more = `<p class="cp__src" style="margin-top:10px">${tip('보험다모아 표기 ' + fmtNum(cat.t) + '건 중 ' + fmtNum(cat.p.length) + '건 수집 — 나머지는 표준조건 밖이거나 중복입니다.', '수집 범위')}</p>`;
       }
     } else if (state.cpTab === "saving") {
       const rows = (p.saving || []).slice(0, state.cpShown);
@@ -678,14 +675,14 @@
     el.innerHTML = `
       <div class="cp__head">
         <h2>보험료와 공시이율은 실제로 얼마인가</h2>
-        <p>금감원 「상품 비교공시」가 안내하는 두 곳을 직접 읽어 왔습니다. <b>보험다모아</b>는 표준조건에서 상품별 보험료·보장내용을, <b>생·손보협회 공시실</b>은 상품별 공시이율·최저보증이율·유지기간별 해지환급금(적립금)·사업비를 공시합니다. 값이 없는 칸은 채우지 않고 ‘미확보’로 두었습니다.</p>
+        <p>${tip('금감원 「상품 비교공시」가 안내하는 두 곳을 직접 읽어 왔습니다. 보험다모아는 표준조건에서 상품별 보험료·보장내용을, 생·손보협회 공시실은 상품별 공시이율·최저보증이율·유지기간별 해지환급금(적립금)·사업비를 공시합니다. 값이 없는 칸은 채우지 않고 ‘미확보’로 두었습니다.', '비교공시 원천')}</p>
       </div>
       <div class="cp__tabs">${tabs.map(([id, label]) => `<button type="button" class="cp__tab ${state.cpTab === id ? "is-on" : ""}" data-cptab="${id}">${esc(label)}</button>`).join("")}</div>
       ${state.cpTab === "premium" ? cpChips(cats, state.cpCat) : ""}
       ${cond ? `<p class="cp__cond">${cond}</p>` : ""}
       ${body || '<p class="cp__none">이 항목은 아직 수집된 값이 없습니다.</p>'}
       ${more ? `<div class="cp__more">${more}</div>` : ""}
-      <p class="cp__src">출처: ${state.cpTab === "premium" || state.cpTab === "pension" ? srcBrand("org-insmarket", p.sources.insmarket.name, p.sources.insmarket.url) : state.cpTab === "assurance" ? srcBrand("org-klia", p.sources.klia.name, p.sources.klia.url) : `${srcBrand("org-klia", "생명보험협회", p.sources.klia.url)} · ${srcBrand("org-knia", "손해보험협회", p.sources.kpub.url)}`} · 수집 ${esc((p.generated || "").replace("T", " ").slice(0, 16))} · ${srcBrand("org-fss", "금감원 상품 비교공시 안내", p.sources.fss.url)}<br>비교공시는 표준조건 예시입니다. 실제 가입조건(나이·성별·차량·납입기간)에 따라 달라지므로 가입 전 보험회사에 확인하세요.</p>`;
+      <p class="cp__src">비교공시는 표준조건 예시입니다. 실제 가입조건(나이·성별·차량·납입기간)에 따라 달라지므로 가입 전 보험회사에 확인하세요. ${tip('출처: ' + (state.cpTab === "premium" || state.cpTab === "pension" ? p.sources.insmarket.name : state.cpTab === "assurance" ? p.sources.klia.name : "생명보험협회 · 손해보험협회") + ' · 금감원 상품 비교공시 안내 · 수집 ' + (p.generated || "").replace("T", " ").slice(0, 16), '출처·수집일')}</p>`;
     $$("[data-cptab]", el).forEach((b) => b.addEventListener("click", () => { state.cpTab = b.dataset.cptab; state.cpShown = 12; renderPublic(); }));
     $$("[data-cpcat]", el).forEach((b) => b.addEventListener("click", () => { state.cpCat = b.dataset.cpcat; state.cpShown = 12; renderPublic(); }));
     $("#cpMore", el)?.addEventListener("click", () => { state.cpShown += 24; renderPublic(); });

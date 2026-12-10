@@ -1,5 +1,5 @@
 (function () {
-  const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, icon, logoHTML, initHeader } = window.LI;
+  const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, tip, icon, logoHTML, initHeader } = window.LI;
   initHeader("products");
   const app = $("#app");
   // product/<k>.html(정적 페이지, 한 단계 아래)에서는 window.INSU_ROOT="../" 로 사이트 루트를 가리킨다
@@ -232,12 +232,12 @@
       return "<div style=\"font-size:12.5px;line-height:1.55;margin-top:6px;overflow-wrap:anywhere\"><b>" +
         esc(cv[0]) + "</b> <span class=\"dim\">" + esc(short) + (full.length > 70 ? "…" : "") + "</span></div>";
     }).join("");
-    const sub = "보험다모아 비교공시 · " + esc(p.t || "") + (p.a ? " · 가입연령 " + esc(p.a) + "세" : "");
+    const sub = esc(p.t || "") + (p.a ? " · 가입연령 " + esc(p.a) + "세" : "") + " " + tip("출처: 보험다모아 표준조건 비교공시", "출처");
     return "<div class=\"pd-block\" id=\"pubInner\">" +
       "<div class=\"pd-block__head\"><h2>표준조건 보험료</h2><span>" + sub + "</span></div>" +
       "<div class=\"pd-facts\">" + facts.join("") + "</div>" +
       (tags ? "<div style=\"margin-top:10px\">" + tags + "</div>" : "") +
-      "<p class=\"pd-facts__note\">출처: 보험다모아 표준조건 비교공시(<a href=\"https://www.e-insmarket.or.kr/\" target=\"_blank\" rel=\"noopener\">e-insmarket.or.kr</a>) — 금감원 「상품 비교공시」가 안내하는 곳입니다. 표준조건 예시이므로 실제 가입조건에 따라 달라집니다.</p>" +
+      "<p class=\"pd-facts__note\">표준조건 예시이므로 실제 가입조건에 따라 달라집니다. " + tip("출처: 보험다모아 표준조건 비교공시(e-insmarket.or.kr) — 금감원 「상품 비교공시」가 안내하는 곳입니다.", "출처") + "</p>" +
       "</div>";
   }
 
@@ -323,19 +323,19 @@
                   <div><span>가입연령</span><b>${esc(ageText(d.age))}</b></div>
                   <div><span>공시 문서</span><b>약관 ${docs.t} · 사업방법서 ${docs.m} · 요약서 ${docs.s}</b></div>
                 </div>
-                <p class="pd-facts__note">상품요약서 텍스트가 아직 색인되지 않아 문장 요약 대신 공시 정보를 정리했습니다. 가입시기별 약관 원문은 아래에서 바로 열 수 있습니다.</p>`}
+                <p class="pd-facts__note">${tip("상품요약서 텍스트가 아직 색인되지 않아 문장 요약 대신 공시 정보를 정리했습니다. 가입시기별 약관 원문은 아래에서 바로 열 수 있습니다.", "요약이 없는 이유")}</p>`}
             ${d.caveat ? `<div class="pd-caveat"><b>공시 원문에서 확인된 감액·면책 문구</b><div class="pd-prose pd-prose--small">${(d.caveat_paras && d.caveat_paras.length ? d.caveat_paras : [d.caveat]).map((x) => `<p>${esc(x)}</p>`).join("")}</div></div>` : ""}
             <div class="pd-tags">${tags.map((t) => `<span class="badge-v3 badge-v3--line">${esc(t)}</span>`).join("")}</div>
           </div>
 
           <div class="pd-block" id="periods">
-            <div class="pd-block__head"><h2>가입시기별 약관</h2><span>판매기간 ${fmtNum(d.versions.length)}개 · 가입일의 기간을 찾으세요</span></div>
-            <p style="font-size:12.5px;color:var(--ink-3);margin-bottom:14px">같은 상품도 판매기간이 바뀌면 약관이 개정됩니다. 가입일이 포함된 기간의 약관·사업방법서·상품요약서 원문을 보험사 공시실에서 바로 엽니다. 공시실이 세션을 요구해 파일이 열리지 않으면 ‘공시 원문 바로가기’의 공시실 링크를 이용하세요.</p>
+            <div class="pd-block__head"><h2>가입시기별 약관</h2><span>판매기간 ${fmtNum(d.versions.length)}개</span></div>
+            <p style="font-size:12.5px;color:var(--ink-3);margin-bottom:14px">${tip("같은 상품도 판매기간이 바뀌면 약관이 개정됩니다. 가입일이 포함된 기간의 약관·사업방법서·상품요약서 원문을 보험사 공시실에서 바로 엽니다. 공시실이 세션을 요구해 파일이 열리지 않으면 ‘공시 원문 바로가기’의 공시실 링크를 이용하세요.", "가입시기별 약관")}</p>
             ${renderVersions(d)}
           </div>
 
           <div class="pd-block">
-            <div class="pd-block__head"><h2>보장·가입 스펙</h2><span>확보된 값만 표시 · 미확보는 그대로</span></div>
+            <div class="pd-block__head"><h2>보장·가입 스펙</h2><span>${tip("확보된 값만 표시합니다. 미확보인 항목은 그대로 둡니다.", "스펙 표시 범위")}</span></div>
             <table class="spec-table">
               <tbody>
                 <tr><th>보험사</th><td>${esc(d.in)}</td></tr>
@@ -372,7 +372,7 @@
                   ${s.text ? `<a class="doc-btn" href="${esc(s.text)}" target="_blank" rel="noopener">텍스트 원문</a>` : ""}
                   ${s.url ? `<a class="doc-btn" href="${esc(s.url)}" target="_blank" rel="noopener">PDF ↗</a>` : ""}
                 </div>
-              </div>`).join("")}</div>` : '<p style="font-size:12.5px;color:var(--ink-3)">이 상품에 연결된 색인 텍스트가 없습니다. 위 판매기간의 PDF나 보험사 공시실 링크에서 확인하세요.</p>'}
+              </div>`).join("")}</div>` : '<p style="font-size:12.5px;color:var(--ink-3)">${tip("이 상품에 연결된 색인 텍스트가 없습니다. 위 판매기간의 PDF나 보험사 공시실 링크에서 확인하세요.", "색인 텍스트가 없는 이유")}</p>'}
           </div>
         </div>
 
@@ -388,22 +388,20 @@
                 <div><dt>문서</dt><dd>${fmtNum(docs.t + docs.m + docs.s)}건</dd></div>
               </dl>
               <button class="btn-v3" type="button" id="asideCompare">유사 상품 ${state.peers.length}개와 비교</button>
-              <div class="pd-card__note">같은 보종·다른 보험사 상품을 자동으로 골랐습니다. 비교 화면에서 바꿀 수 있습니다.</div>
+              <div class="pd-card__note">${tip("같은 보종·다른 보험사 상품을 자동으로 골랐습니다. 비교 화면에서 바꿀 수 있습니다.", "비교 상품 선택")}</div>
             </div>
             <a class="pd-card pd-case-link" id="caseLink" href="${ROOT}cases.html" hidden>
               <div class="pd-card__title">지급분쟁 사례</div>
               <b>${esc(state.caseCat || "")} 사례 확인</b>
-              <span>금감원 결정·법원 판결에서 이 보종의 지급 거절·인정 지점을 봅니다.</span>
             </a>
             <a class="pd-card pd-case-link" id="insCaseLink" href="${ROOT}cases.html" hidden>
               <div class="pd-card__title">${esc(d.in)} 지급 사례</div>
               <b id="insCaseTitle">보험사별 사례 보기</b>
-              <span>법원 판결·보도에서 이 보험사 이름이 확인된 사건만 모았습니다.</span>
             </a>
             <a class="pd-card pd-case-link" href="${ROOT}claim.html">
               <div class="pd-card__title">내 사고에 해당하나?</div>
               <b>청구 판정에서 확인하기</b>
-              <span>이 상품의 약관이 내 사고·진단을 보상하는지 참고 계산으로 봅니다. 판정이 아니라 참고값입니다.</span>
+              <span>판정이 아니라 참고값입니다.</span>
             </a>
             <div class="pd-card">
               <div class="pd-card__title">공시 원문 바로가기</div>
