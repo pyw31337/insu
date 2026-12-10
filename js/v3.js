@@ -199,6 +199,7 @@
   </div>
   <div class="mobile-menu" data-mobile-menu><div class="container">${mobile}</div></div>
 </header>
+<div style="border-bottom:1px solid #e8e8e8;font-size:12px;color:#666"><div class="container" style="padding-top:6px;padding-bottom:6px"><span data-li-basis>공시 기준일 확인 중…</span></div></div>
 <div class="search-overlay" data-search-overlay aria-hidden="true">
   <div class="search-panel" role="dialog" aria-modal="true" aria-label="상품 검색">
     <div class="search-panel__bar">
@@ -220,7 +221,8 @@
       <div class="site-footer__brand">렛츠인슈 — 가입 전에, 공시 원문으로.</div>
       <details class="foot-fold">
         <summary>출처와 한계 보기</summary>
-        <p>32개 생·손보사 공시실의 상품·판매기간·약관·상품요약서·사업방법서 원문을 연결합니다. 화면의 숫자는 수집·색인된 실측값이며, 보장 여부나 보험금 지급을 판정하지 않습니다. 보험금 지급은 보험사 심사와 약관에 따릅니다.</p>
+        <p>공시 수집 대상 <b data-li-providers>32</b>곳 공시실의 상품·판매기간·약관·상품요약서·사업방법서 원문을 연결합니다. 상품을 확보한 보험사는 <b data-li-insurers>—</b>곳입니다. 화면의 숫자는 수집·색인된 실측값이며, 보장 여부나 보험금 지급을 판정하지 않습니다. 보험금 지급은 보험사 심사와 약관에 따릅니다.</p>
+        <p><span data-li-basis>공시 기준일 확인 중…</span></p>
       </details>
     </div>
     <div class="site-footer__links">
@@ -241,6 +243,38 @@
     if (allIndex) return allIndex;
     allIndex = await fetchJSON(`${BASE}data/site/list/all.json`);
     return allIndex;
+  }
+
+  /* 공시 기준일·보험사 수: 모든 공개 숫자의 단일 출처는 data/site/meta.json이다.
+     헤더 스트립과 푸터의 [data-li-basis]·[data-li-insurers]·[data-li-providers]를 채운다.
+     "32곳"은 공시 수집 대상, "상품 확보 N곳"은 실제로 상품이 있는 보험사 수다. */
+  async function fetchBasis() {
+    try {
+      const meta = await fetchJSON(`${BASE}data/site/meta.json`);
+      const d = fmtDate(meta.updated_at);
+      const basis = d ? `공시 기준일 ${d}` : "공시 기준일 미상";
+      const def = meta.counts ? ` · 상품 확보 ${fmtNum(meta.counts.insurers)}곳 / 공시 수집 대상 ${fmtNum(meta.counts.providers)}곳` : "";
+      $$("[data-li-basis]").forEach((el) => { el.textContent = basis + def; });
+      $$("[data-li-insurers]").forEach((el) => { el.textContent = meta.counts ? fmtNum(meta.counts.insurers) : "—"; });
+      $$("[data-li-providers]").forEach((el) => { el.textContent = meta.counts ? fmtNum(meta.counts.providers) : "—"; });
+    } catch (e) {
+      $$("[data-li-basis]").forEach((el) => { el.textContent = "공시 기준일을 불러오지 못했습니다"; });
+    }
+  }
+
+  /* 검색어 동의어: "실비"처럼 흔한 별칭은 정식 보종 이름으로 바꿔 찾는다. */
+  const Q_SYN = { "실비": "실손", "실소": "실손", "실손의료": "실손", "치과": "치아", "강아지": "펫", "반려동물": "펫", "고양이": "펫", "연금저축": "연금" };
+  function normQuery(raw) {
+    return String(raw || "").trim().toLowerCase().split(/\s+/).filter(Boolean).map((t) => {
+      const x = t.replace(/(보험|보장보험)$/, "") || t;
+      return Q_SYN[x] || x;
+    });
+  }
+  function synonymHint(raw) {
+    const pairs = String(raw || "").trim().toLowerCase().split(/\s+/).filter(Boolean)
+      .map((t) => { const x = t.replace(/(보험|보장보험)$/, "") || t; return Q_SYN[x] ? [t, Q_SYN[x]] : null; })
+      .filter(Boolean);
+    return pairs.length ? `‘${esc(pairs[0][0])}’은(는) ‘${esc(pairs[0][1])}’으로 찾아보세요.<br>` : "";
   }
 
   function initSearch() {
@@ -277,16 +311,19 @@
     };
     const render = (q) => {
       if (!allIndex) return;
-      const query = q.trim().toLowerCase();
+      const toks = normQuery(q);
       let rows = allIndex;
-      if (query) {
-        rows = allIndex.filter((p) => (p.n + " " + p.in).toLowerCase().includes(query));
+      if (toks.length) {
+        rows = allIndex.filter((p) => {
+          const h = (p.n + " " + p.in).toLowerCase().replace(/\s+/g, "");
+          return toks.every((t) => h.includes(t));
+        });
         rows = rows.slice(0, 40);
       } else {
         rows = [...allIndex].filter((p) => p.st === "판매중").slice(0, 10);
       }
       if (!rows.length) {
-        results.innerHTML = `<div class="search-empty">‘${esc(q)}’에 맞는 상품이 없습니다.<br>보험사 이름이나 보종 키워드로 다시 찾아보세요.</div>`;
+        results.innerHTML = `<div class="search-empty">‘${esc(q)}’에 맞는 상품이 없습니다.<br>${synonymHint(q)}보험사 이름이나 보종 키워드로 다시 찾아보세요.<br><span>바로 찾기: <a class="link-quiet" href="products.html?c=indemnity_health">실손</a> · <a class="link-quiet" href="products.html?c=critical_illness&sec=cancer">암</a> · <a class="link-quiet" href="products.html?c=auto_driver">운전자</a> · <a class="link-quiet" href="products.html?c=dental">치아</a></span></div>`;
         return;
       }
       results.innerHTML = rows.map((p) => `
@@ -298,7 +335,7 @@
           </span>
           <span class="search-hit__cat">${esc(catLabel(p.c))}</span>
         </a>`).join("");
-      count.textContent = query ? `${fmtNum(rows.length)}개 결과` : `전체 ${fmtNum(allIndex.length)}개 상품`;
+      count.textContent = toks.length ? `${fmtNum(rows.length)}개 결과` : `전체 ${fmtNum(allIndex.length)}개 상품`;
     };
     const catNames = {};
     const insLogos = {};
@@ -348,6 +385,7 @@
       });
     }
     initSearch();
+    fetchBasis();
   }
 
   function lockPicker(root) {

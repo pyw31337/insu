@@ -150,7 +150,8 @@
     state.cat = null;
     state.peers = [];
     state.caseCat = CASE_CAT[detail.c] || "";
-    try { state.picked = new Set(JSON.parse(sessionStorage.getItem("insu.picked") || "[]").filter((k) => k !== key).slice(0, 3)); } catch (e) { state.picked = new Set(); }
+    /* 비교 담기는 localStorage에 둔다 — 탭을 닫거나 보종을 바꿔도 유지된다. */
+    try { state.picked = new Set(JSON.parse(localStorage.getItem("insu.picked") || "[]").filter((k) => k !== key).slice(0, 3)); } catch (e) { state.picked = new Set(); }
     render();
     applyMeta(detail, null);
     // 2) 보험사 로고·보종 이름은 뒤이어 받아 화면을 보강한다(없어도 상품 내용은 이미 떠 있다).
@@ -393,6 +394,11 @@
               <b id="insCaseTitle">보험사별 사례 보기</b>
               <span>법원 판결·보도에서 이 보험사 이름이 확인된 사건만 모았습니다.</span>
             </a>
+            <a class="pd-card pd-case-link" href="${ROOT}claim.html">
+              <div class="pd-card__title">내 사고에 해당하나?</div>
+              <b>청구 판정에서 확인하기</b>
+              <span>이 상품의 약관이 내 사고·진단을 보상하는지 참고 계산으로 봅니다. 판정이 아니라 참고값입니다.</span>
+            </a>
             <div class="pd-card">
               <div class="pd-card__title">공시 원문 바로가기</div>
               ${lT ? `<a class="side-doc" href="${esc(lT.url)}" target="_blank" rel="noopener">약관 · ${periodLabel(lT.period)} ↗</a>` : ""}
@@ -427,10 +433,10 @@
     $("#allPeriods")?.addEventListener("click", () => { state.showAllPeriods = true; render(); });
     $("#pickBtn").addEventListener("click", () => {
       try {
-        const set = new Set(JSON.parse(sessionStorage.getItem("insu.picked") || "[]"));
+        const set = new Set(JSON.parse(localStorage.getItem("insu.picked") || "[]"));
         set.add(d.k);
-        sessionStorage.setItem("insu.picked", JSON.stringify([...set].slice(0, 4)));
-        sessionStorage.setItem("insu.pickedCat", d.c);
+        localStorage.setItem("insu.picked", JSON.stringify([...set].slice(0, 4)));
+        localStorage.setItem("insu.pickedCat", d.c);
         $("#pickBtn").textContent = "비교에 담았습니다";
       } catch (e) { /* ignore */ }
     });
