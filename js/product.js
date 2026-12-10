@@ -224,12 +224,18 @@
       if (cr["환급률(%)"]) extra = " <small class=\"dim\">(" + esc(cr["환급률(%)"]) + "% · " + esc(cr["유지기간(년)"] || "") + "년 유지)</small>";
       facts.push("<div><span>해약환급금</span><b>" + esc(cr["해약환급금"]) + extra + "</b></div>");
     }
-    const tags = (p.c || []).slice(0, 4).map(function (cv) { return "<span class=\"badge-v3 badge-v3--line\">" + esc(cv[0]) + " " + esc(cv[1]) + "</span>"; }).join("");
+    // 담보 한 줄은 길이가 제각각이다 — 배지로 넣으면 390px에서 가로로 넘친다. 줄바꿈되는 줄로 적는다.
+    const tags = (p.c || []).slice(0, 4).map(function (cv) {
+      const full = String(cv[1] || "").replace(/\s+/g, " ");
+      const short = full.slice(0, 70);
+      return "<div style=\"font-size:12.5px;line-height:1.55;margin-top:6px;overflow-wrap:anywhere\"><b>" +
+        esc(cv[0]) + "</b> <span class=\"dim\">" + esc(short) + (full.length > 70 ? "…" : "") + "</span></div>";
+    }).join("");
     const sub = "보험다모아 비교공시 · " + esc(p.t || "") + (p.a ? " · 가입연령 " + esc(p.a) + "세" : "");
     return "<div class=\"pd-block\" id=\"pubInner\">" +
       "<div class=\"pd-block__head\"><h2>표준조건 보험료</h2><span>" + sub + "</span></div>" +
       "<div class=\"pd-facts\">" + facts.join("") + "</div>" +
-      (tags ? "<div class=\"pd-tags\" style=\"margin-top:10px\">" + tags + "</div>" : "") +
+      (tags ? "<div style=\"margin-top:10px\">" + tags + "</div>" : "") +
       "<p class=\"pd-facts__note\">출처: 보험다모아 표준조건 비교공시(<a href=\"https://www.e-insmarket.or.kr/\" target=\"_blank\" rel=\"noopener\">e-insmarket.or.kr</a>) — 금감원 「상품 비교공시」가 안내하는 곳입니다. 표준조건 예시이므로 실제 가입조건에 따라 달라집니다.</p>" +
       "</div>";
   }
