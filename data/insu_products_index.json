@@ -1,11 +1,11 @@
 {
  "schema": "letsinsu.products_index.v1",
- "updated_at": "2026-12-08T18:53:56+09:00",
+ "updated_at": "2026-12-10T08:49:38+09:00",
  "counts": {
   "insurers": 27,
-  "products": 9672,
-  "versions": 27772,
-  "documents": 75162
+  "products": 9674,
+  "versions": 27774,
+  "documents": 75168
  },
  "insurers": [
   {
@@ -81,9 +81,9 @@
   {
    "id": "insurer-008",
    "insurer": "흥국화재",
-   "products": 2081,
-   "versions": 3617,
-   "documents": 9400,
+   "products": 2083,
+   "versions": 3619,
+   "documents": 9406,
    "sale_status": {
     "판매중": 119,
     "판매중지": 3498
