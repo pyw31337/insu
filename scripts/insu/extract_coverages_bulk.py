@@ -57,7 +57,8 @@ def shifted(row: dict) -> bool:
 
 
 def build_tasks(refresh: bool, once: bool = False, redo_shifted: bool = False,
-                skip: set | None = None) -> list[dict]:
+                skip: set | None = None, insurers: set | None = None,
+                only_shas: set | None = None) -> list[dict]:
     index = load(INDEX, {})
     specs = load(DATA / "insu" / "document_specs.json", {}).get("documents") or {}
     prev = load(OUT, {}).get("documents") or {}
@@ -67,6 +68,11 @@ def build_tasks(refresh: bool, once: bool = False, redo_shifted: bool = False,
             continue
         sha = d.get("sha256")
         if not sha:
+            continue
+        if only_shas is not None and sha not in only_shas:
+            continue
+        _ins = (specs.get(sha) or {}).get("insurer_id") or d.get("insurer_id")
+        if insurers and _ins not in insurers:
             continue
         if not refresh and (prev.get(sha) or {}).get("items"):
             if not (redo_shifted and shifted(prev.get(sha) or {})):
@@ -134,6 +140,10 @@ def main() -> int:
     ap.add_argument("--done-file", default="",
                     help="한 번 시도한 문서 sha 목록(여러 번 나눠 돌 때 같은 문서를 반복하지 않는다)")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--insurer", default="",
+                    help="보험사 id 쉼표 목록(예: insurer-008). 비우면 전체")
+    ap.add_argument("--shas-file", default="",
+                    help="이 sha256 목록(JSON 배열 또는 줄 단위)에 있는 문서만 처리")
     args = ap.parse_args()
 
     prev = load(OUT, {}).get("documents") or {}
@@ -161,7 +171,15 @@ def main() -> int:
             skip = set(json.loads(Path(args.done_file).read_text(encoding="utf-8")))
         except Exception:  # noqa: BLE001
             skip = set()
-    tasks = build_tasks(args.refresh, args.once, args.redo_shifted, skip)
+    insurers = {x.strip() for x in (args.insurer or "").split(",") if x.strip()} or None
+    only_shas = None
+    if args.shas_file:
+        raw = Path(args.shas_file).read_text(encoding="utf-8")
+        try:
+            only_shas = set(json.loads(raw))
+        except Exception:  # noqa: BLE001
+            only_shas = {ln.strip() for ln in raw.splitlines() if ln.strip()}
+    tasks = build_tasks(args.refresh, args.once, args.redo_shifted, skip, insurers, only_shas)
     if args.limit:
         tasks = tasks[: args.limit]
     print(f"대상 {len(tasks):,}건 · 기존 {len(prev):,}건 · 워커 {args.workers} · 문서 제한 {args.doc_timeout}s",
