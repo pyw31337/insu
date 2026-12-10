@@ -135,29 +135,43 @@
   }
 
   async function boot() {
-    if (!key) { app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:70px"><b>상품을 선택해 주세요</b><span><a class="link-quiet" href="${ROOT}products.html">상품 탐색으로 이동</a></span></div></div>'; return; }
+    if (!key) { app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:70px"><b>상품을 선택해 주세요</b><span><a class="link-quiet" href="' + ROOT + 'products.html">상품 탐색으로 이동</a></span></div></div>'; return; }
+    // 1) 상품 상세 JSON 하나(수 KB)만 받아 바로 그린다. 공시 메타·보종 목록(각 150KB)을 기다리지 않는다 —
+    //    느린 회선에서 큰 JSON 두 개가 7초 제한에 걸리면 화면 전체가 오류로 바뀌던 문제(2026-12-10).
+    let detail;
     try {
-      const [detail, meta, cats] = await Promise.all([fetchJSON(`${ROOT}data/site/product/${encodeURIComponent(key)}.json`), fetchJSON(`${ROOT}data/site/meta.json`), fetchJSON(`${ROOT}data/site/cats.json`)]);
-      state.detail = detail; state.meta = meta;
-      state.cat = cats.find((c) => c.id === detail.c) || null;
-      const logoMap = Object.fromEntries(meta.insurers.map((x) => [x.id, x]));
+      detail = await fetchJSON(`${ROOT}data/site/product/${encodeURIComponent(key)}.json`);
+    } catch (e) {
+      app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:70px"><b>상품 정보를 불러오지 못했습니다</b><span>주소가 올바른지 확인하거나 <a class="link-quiet" href="' + ROOT + 'products.html">상품 탐색</a>에서 다시 찾아 주세요.</span></div></div>';
+      return;
+    }
+    state.detail = detail;
+    state.meta = { insurers: [] };
+    state.cat = null;
+    state.peers = [];
+    state.caseCat = CASE_CAT[detail.c] || "";
+    /* 비교 담기는 localStorage에 둔다 — 탭을 닫거나 보종을 바꿔도 유지된다. */
+    try { state.picked = new Set(JSON.parse(localStorage.getItem("insu.picked") || "[]").filter((k) => k !== key).slice(0, 3)); } catch (e) { state.picked = new Set(); }
+    render();
+    applyMeta(detail, null);
+    // 2) 보험사 로고·보종 이름은 뒤이어 받아 화면을 보강한다(없어도 상품 내용은 이미 떠 있다).
+    Promise.all([
+      fetchJSON(`${ROOT}data/site/meta.json`).catch(() => null),
+      fetchJSON(`${ROOT}data/site/cats.json`).catch(() => null),
+    ]).then(([meta, cats]) => {
+      if (meta) state.meta = meta;
+      const logoMap = Object.fromEntries((state.meta.insurers || []).map((x) => [x.id, x]));
       state.logo = (logoMap[detail.i] || {}).logo || "";
       state.symbol = (logoMap[detail.i] || {}).symbol;
-      state.peers = [];
-      state.caseCat = CASE_CAT[detail.c] || "";
-      loadCaseCount();
-      /* 비교 담기는 localStorage에 둔다 — 탭을 닫거나 보종을 바꿔도 유지된다. */
-      state.picked = new Set(JSON.parse(localStorage.getItem("insu.picked") || "[]").filter((k) => k !== key).slice(0, 3));
+      if (cats) state.cat = cats.find((c) => c.id === detail.c) || null;
       render();
       applyMeta(detail, state.cat);
-      // 유사 상품 목록은 첫 화면을 그린 뒤에 받는다 — 목록 JSON이 큰 보종(기타 425KB 등)에서
-      // 이 요청을 기다리느라 첫 화면이 늦게 뜨는 문제(2026-12-09 렌더 지연)를 피한다.
-      fetchJSON(`${ROOT}data/site/list/${encodeURIComponent(detail.c)}.json`)
+      if (state.caseCat) loadCaseCount();
+      // 3) 유사 상품 목록은 마지막에 — 목록 JSON이 큰 보종(기타 425KB 등)이 첫 화면을 붙잡지 않게.
+      return fetchJSON(`${ROOT}data/site/list/${encodeURIComponent(detail.c)}.json`)
         .then((rows) => { state.peers = peerList(rows, detail); updatePeers(); })
         .catch(() => { /* 목록이 없어도 상세는 표시 */ });
-    } catch (e) {
-      app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:70px"><b>상품 정보를 불러오지 못했습니다</b><span>주소가 올바른지 확인하거나 <a class="link-quiet" href="${ROOT}products.html">상품 탐색</a>에서 다시 찾아 주세요.</span></div></div>';
-    }
+    }).catch(() => { /* 보강 실패는 화면 유지 */ });
   }
 
   async function loadCaseCount() {
@@ -205,7 +219,7 @@
     facts.push("<div><span>보험가격지수</span><b>" + (p.x != null ? p.x + " <small class=\"dim\">(100=업계평균)</small>" : "미확보") + "</b></div>");
     const cr = p.cr || {};
     if (cr["공시이율"]) facts.push("<div><span>공시이율</span><b>" + esc(cr["공시이율"]) + "%</b></div>");
-    if (cr["최저보증이율"]) facts.push("<div><span>최저보증이율</span><b>" + esc(cr["최저보증이율"]) + "%</b></div>");
+    if (cr["최저보증이율"]) facts.push("<div><span>최저보증이율</span><b>" + esc(cr["최저보증이율"]) + "</b></div>");
     if (cr["해약환급금"]) {
       let extra = "";
       if (cr["환급률(%)"]) extra = " <small class=\"dim\">(" + esc(cr["환급률(%)"]) + "% · " + esc(cr["유지기간(년)"] || "") + "년 유지)</small>";
@@ -370,11 +384,6 @@
               <button class="btn-v3" type="button" id="asideCompare">유사 상품 ${state.peers.length}개와 비교</button>
               <div class="pd-card__note">같은 보종·다른 보험사 상품을 자동으로 골랐습니다. 비교 화면에서 바꿀 수 있습니다.</div>
             </div>
-            <a class="pd-card pd-case-link" href="${ROOT}claim.html">
-              <div class="pd-card__title">내 사고에 해당하나?</div>
-              <b>청구 판정에서 확인하기</b>
-              <span>이 상품의 약관이 내 사고·진단을 보상하는지 참고 계산으로 봅니다. 판정이 아니라 참고값입니다.</span>
-            </a>
             <a class="pd-card pd-case-link" id="caseLink" href="${ROOT}cases.html" hidden>
               <div class="pd-card__title">지급분쟁 사례</div>
               <b>${esc(state.caseCat || "")} 사례 확인</b>
@@ -384,6 +393,11 @@
               <div class="pd-card__title">${esc(d.in)} 지급 사례</div>
               <b id="insCaseTitle">보험사별 사례 보기</b>
               <span>법원 판결·보도에서 이 보험사 이름이 확인된 사건만 모았습니다.</span>
+            </a>
+            <a class="pd-card pd-case-link" href="${ROOT}claim.html">
+              <div class="pd-card__title">내 사고에 해당하나?</div>
+              <b>청구 판정에서 확인하기</b>
+              <span>이 상품의 약관이 내 사고·진단을 보상하는지 참고 계산으로 봅니다. 판정이 아니라 참고값입니다.</span>
             </a>
             <div class="pd-card">
               <div class="pd-card__title">공시 원문 바로가기</div>
