@@ -592,6 +592,9 @@ def doc_coverages(task: dict) -> tuple[str, dict]:
                 empty_run = 0
                 follow = 0  # 표가 나온 페이지 뒤로 이어지는 페이지도 확인한다
                 table_scans = 0  # 한 문서에서 find_tables 를 부르는 페이지 상한(긴 요약서 비용 억제)
+                # 2026-12-11: 긴 요약서에서 find_tables 가 문서당 시간을 지배한다. 상한을 환경변수로
+                # 두어 느린 맥에서도 처리량을 낼 수 있게 한다(기본 20, 낮추면 뒤쪽 표를 놓칠 수 있다).
+                max_table_scans = int(os.environ.get("INSU_TABLE_SCANS", "20") or 20)
                 for pno in range(len(doc)):
                     try:
                         page = doc[pno]
@@ -608,7 +611,7 @@ def doc_coverages(task: dict) -> tuple[str, dict]:
                     page_items: list[dict] = []
                     try:
                         tabs = None
-                        if use_tables and table_scans < 20:
+                        if use_tables and table_scans < max_table_scans:
                             table_scans += 1
                             tabs = page.find_tables()
                     except Exception:  # noqa: BLE001
