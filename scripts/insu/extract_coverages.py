@@ -579,7 +579,13 @@ def doc_coverages(task: dict) -> tuple[str, dict]:
         try:
             data = raw.read_bytes()
             if data[:4] == b"%PDF":
-                import pymupdf  # noqa: PLC0415
+                # PyMuPDF는 1.24부터 모듈 이름이 pymupdf, 그 전(그리고 일부 배포판)은 fitz다.
+                # 회사 맥미니(2026-12-10)처럼 fitz만 있는 환경에서 1,199건이 'No module named\
+                # pymupdf'로 실패한 뒤 둘 다 받아들이게 고쳤다.
+                try:
+                    import pymupdf  # noqa: PLC0415
+                except Exception:  # noqa: BLE001
+                    import fitz as pymupdf  # type: ignore # noqa: PLC0415
                 doc = pymupdf.open("pdf", data)
                 out["pages"] = len(doc)
                 colmap = None
