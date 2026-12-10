@@ -236,7 +236,10 @@
     const box = document.getElementById("pubBlock");
     const p = state.detail && state.detail.pub;
     if (!box || !p) return;
-    try { box.innerHTML = pubBlockHTML(p); } catch (e) { /* 표시만 건너뛴다 */ }
+    try {
+      box.innerHTML = pubBlockHTML(p);
+      document.documentElement.dataset.insuPub = Math.round(performance.now());
+    } catch (e) { /* 표시만 건너뛴다 */ }
   }
 
   function render() {
@@ -421,6 +424,8 @@
       const ids = [d.k, ...state.peers.map((p) => p.k)].slice(0, 4);
       location.href = `${ROOT}compare.html?c=${encodeURIComponent(d.c)}&ids=${encodeURIComponent(ids.join(","))}`;
     });
+    // 렌더 경과를 페이지에 남긴다(운영 점검용 — 첫 화면이 언제 그려졌는지)
+    document.documentElement.dataset.insuRendered = Math.round(performance.now());
     // 표준조건 보험료 블록은 첫 페인트 뒤에 — 이 페이지의 첫 렌더를 붙잡지 않게
     setTimeout(fillPub, 0);
   }
