@@ -135,28 +135,42 @@
   }
 
   async function boot() {
-    if (!key) { app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:70px"><b>상품을 선택해 주세요</b><span><a class="link-quiet" href="${ROOT}products.html">상품 탐색으로 이동</a></span></div></div>'; return; }
+    if (!key) { app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:70px"><b>상품을 선택해 주세요</b><span><a class="link-quiet" href="' + ROOT + 'products.html">상품 탐색으로 이동</a></span></div></div>'; return; }
+    // 1) 상품 상세 JSON 하나(수 KB)만 받아 바로 그린다. 공시 메타·보종 목록(각 150KB)을 기다리지 않는다 —
+    //    느린 회선에서 큰 JSON 두 개가 7초 제한에 걸리면 화면 전체가 오류로 바뀌던 문제(2026-12-10).
+    let detail;
     try {
-      const [detail, meta, cats] = await Promise.all([fetchJSON(`${ROOT}data/site/product/${encodeURIComponent(key)}.json`), fetchJSON(`${ROOT}data/site/meta.json`), fetchJSON(`${ROOT}data/site/cats.json`)]);
-      state.detail = detail; state.meta = meta;
-      state.cat = cats.find((c) => c.id === detail.c) || null;
-      const logoMap = Object.fromEntries(meta.insurers.map((x) => [x.id, x]));
+      detail = await fetchJSON(`${ROOT}data/site/product/${encodeURIComponent(key)}.json`);
+    } catch (e) {
+      app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:70px"><b>상품 정보를 불러오지 못했습니다</b><span>주소가 올바른지 확인하거나 <a class="link-quiet" href="' + ROOT + 'products.html">상품 탐색</a>에서 다시 찾아 주세요.</span></div></div>';
+      return;
+    }
+    state.detail = detail;
+    state.meta = { insurers: [] };
+    state.cat = null;
+    state.peers = [];
+    state.caseCat = CASE_CAT[detail.c] || "";
+    try { state.picked = new Set(JSON.parse(sessionStorage.getItem("insu.picked") || "[]").filter((k) => k !== key).slice(0, 3)); } catch (e) { state.picked = new Set(); }
+    render();
+    applyMeta(detail, null);
+    // 2) 보험사 로고·보종 이름은 뒤이어 받아 화면을 보강한다(없어도 상품 내용은 이미 떠 있다).
+    Promise.all([
+      fetchJSON(`${ROOT}data/site/meta.json`).catch(() => null),
+      fetchJSON(`${ROOT}data/site/cats.json`).catch(() => null),
+    ]).then(([meta, cats]) => {
+      if (meta) state.meta = meta;
+      const logoMap = Object.fromEntries((state.meta.insurers || []).map((x) => [x.id, x]));
       state.logo = (logoMap[detail.i] || {}).logo || "";
       state.symbol = (logoMap[detail.i] || {}).symbol;
-      state.peers = [];
-      state.caseCat = CASE_CAT[detail.c] || "";
-      loadCaseCount();
-      state.picked = new Set(JSON.parse(sessionStorage.getItem("insu.picked") || "[]").filter((k) => k !== key).slice(0, 3));
+      if (cats) state.cat = cats.find((c) => c.id === detail.c) || null;
       render();
       applyMeta(detail, state.cat);
-      // 유사 상품 목록은 첫 화면을 그린 뒤에 받는다 — 목록 JSON이 큰 보종(기타 425KB 등)에서
-      // 이 요청을 기다리느라 첫 화면이 늦게 뜨는 문제(2026-12-09 렌더 지연)를 피한다.
-      fetchJSON(`${ROOT}data/site/list/${encodeURIComponent(detail.c)}.json`)
+      if (state.caseCat) loadCaseCount();
+      // 3) 유사 상품 목록은 마지막에 — 목록 JSON이 큰 보종(기타 425KB 등)이 첫 화면을 붙잡지 않게.
+      return fetchJSON(`${ROOT}data/site/list/${encodeURIComponent(detail.c)}.json`)
         .then((rows) => { state.peers = peerList(rows, detail); updatePeers(); })
         .catch(() => { /* 목록이 없어도 상세는 표시 */ });
-    } catch (e) {
-      app.innerHTML = '<div class="container"><div class="empty-v3" style="margin-top:70px"><b>상품 정보를 불러오지 못했습니다</b><span>주소가 올바른지 확인하거나 <a class="link-quiet" href="${ROOT}products.html">상품 탐색</a>에서 다시 찾아 주세요.</span></div></div>';
-    }
+    }).catch(() => { /* 보강 실패는 화면 유지 */ });
   }
 
   async function loadCaseCount() {
