@@ -457,4 +457,25 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    # PyMuPDF는 인터프리터 종료 때 MuPDF 컨텍스트를 정리하면서
+    # 세그멘테이션 오류로 죽는 경우가 있다(Python 3.12 + 구버전 PyMuPDF).
+    # main()이 끝나면 모든 파일 쓰기와 스레드풀 종료가 끝난 상태이므로,
+    # 정상 종료 경로를 건너뛰고 바로 나간다. (atexit 핸들러는 이 스크립트에 없다.)
+    _code = 0
+    try:
+        _code = main()
+    except SystemExit as _e:
+        _code = _e.code if isinstance(_e.code, int) else (0 if _e.code is None else 1)
+    except BaseException:
+        import traceback
+        traceback.print_exc()
+        _code = 1
+    try:
+        sys.stdout.flush()
+    except Exception:
+        pass
+    try:
+        sys.stderr.flush()
+    except Exception:
+        pass
+    os._exit(_code if isinstance(_code, int) else 0)
