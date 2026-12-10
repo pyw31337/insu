@@ -112,7 +112,7 @@ def asset_versions() -> dict[str, str]:
         "CSS_LDS": grab("css/lds-v2.css", "css/lds-v2.css"),
         "CSS_INSU": grab("css/insu-v3.css", "css/insu-v3.css"),
         "JS_V3": grab("js/v3.js", "js/v3.js"),
-        "JS_PRODUCT": "js/product.js?v=20261210a",
+        "JS_PRODUCT": "js/product.js?v=20261210b",
     }
 
 
