@@ -435,12 +435,19 @@
     state.filtered = rows;
     const secName = (state.cat && (state.cat.sections || []).find((s) => s.id === state.sec) || {}).name || "";
     $("#resultMeta").innerHTML = `<b>${fmtNum(rows.length)}</b>개 상품${state.status === "전체" ? "" : ` · ${state.status === "판매중" ? "판매중" : "판매중지"}`}${secName ? ` · ${esc(secName)}` : ""}${state.insurer ? ` · ${esc(state.insurer)}` : ""}${state.infoOnly ? " · 정보 있는 상품만" : ""}`;
-     $("#pickMeta").textContent = state.picked.size ? `${state.picked.size}개 비교 담김` : "상품명을 눌러 상세로 · 비교 담기 버튼으로 담기";
+    updatePickMeta();
     renderQHint(rows.length);
     paint();
   }
 
+  /* "N개 비교 담김" 상단 문구 — apply()에서만 갱신하면 togglePick()→paint() 직후 한 박자 늦는다.
+     목록을 다시 그릴 때마다(담기·해제·비우기·더 보기) 함께 갱신한다. */
+  function updatePickMeta() {
+    $("#pickMeta").textContent = state.picked.size ? `${state.picked.size}개 비교 담김` : "상품명을 눌러 상세로 · 비교 담기 버튼으로 담기";
+  }
+
   function paint() {
+    updatePickMeta();
     const rows = state.filtered.slice(0, state.shown);
     $("#list").innerHTML = rows.length ? rows.map((p) => {
       const docs = [];
