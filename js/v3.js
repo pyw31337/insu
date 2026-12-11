@@ -276,6 +276,9 @@
       $$("[data-li-basis]").forEach((el) => { el.innerHTML = tip(basis + def, "공시 기준일"); });
       $$("[data-li-insurers]").forEach((el) => { el.textContent = meta.counts ? fmtNum(meta.counts.insurers) : "—"; });
       $$("[data-li-providers]").forEach((el) => { el.textContent = meta.counts ? fmtNum(meta.counts.providers) : "—"; });
+      /* LDS §24.2 갱신 지연: 일일 수집 주기(36h)의 1.5배를 넘기면 상단에 한 줄로 알린다. 허브 레이어가 없으면 건너뛴다. */
+      const main = document.querySelector("main");
+      if (main && window.LdsStates && meta.updated_at) window.LdsStates.stale(main, { updatedAt: meta.updated_at, cadenceHours: 36, label: "보험 공시" });
     } catch (e) {
       $$("[data-li-basis]").forEach((el) => { el.innerHTML = tip("공시 기준일을 불러오지 못했습니다", "공시 기준일"); });
     }

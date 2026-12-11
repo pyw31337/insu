@@ -11,7 +11,9 @@
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
 <link rel="stylesheet" href="css/insu.css">
 <link rel="stylesheet" href="css/lds-controls.css">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261209p">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261211a">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
+<script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -847,7 +849,7 @@ function waterfall(c){
   g += `<line x1="${ox}" y1="${base}" x2="${ox+totalW}" y2="${base}" stroke="#e5e7eb"/>`;
   cols.forEach(col => {
     g += `<rect x="${col.x}" y="${col.y}" width="${cw}" height="${Math.max(2,col.hh)}" rx="3" fill="${col.fill}"/>`;
-    g += `<text x="${col.x+cw/2}" y="${base+18}" text-anchor="middle" style="font-size:10.5px;fill:#9ca3af">${col.label}</text>`;
+    g += `<text x="${col.x+cw/2}" y="${base+18}" text-anchor="middle" style="font-size:12px;fill:#9ca3af">${col.label}</text>`;
     const val = (col.v < 0 ? '−' : '') + shortWon(Math.abs(col.v));
     g += `<text x="${col.x+cw/2}" y="${base+34}" text-anchor="middle" style="font-size:12px;font-weight:600;fill:${col.v<0?'#4b5563':'#111827'};font-variant-numeric:tabular-nums">${val}</text>`;
   });
@@ -1062,12 +1064,12 @@ function renderCharts(){
     const hp = pv/maxV*plotH, hb = bv/maxV*plotH;
     d3 += `<rect x="${x}" y="${T+plotH-hb-hp}" width="${bw}" height="${hp}" rx="2" fill="#1B64DA"/>`;
     d3 += `<rect x="${x}" y="${T+plotH-hb}" width="${bw}" height="${hb}" rx="2" fill="#c9d6e8"/>`;
-    if (pv) d3 += `<text x="${x+bw/2}" y="${T+plotH-hb-hp-6}" text-anchor="middle" class="value-label" style="font-size:11px">${pv}</text>`;
+    if (pv) d3 += `<text x="${x+bw/2}" y="${T+plotH-hb-hp-6}" text-anchor="middle" class="value-label" style="font-size:12px">${pv}</text>`;
     d3 += `<text x="${x+bw/2}" y="${T+plotH+18}" text-anchor="middle" class="axis-label">${Number(m.slice(5))}월</text>`;
   });
   d3 += `<line class="baseline" x1="${L}" y1="${T+plotH}" x2="${W3-R}" y2="${T+plotH}"/>`;
-  d3 += `<circle cx="${L+2}" cy="${H3-8}" r="3.5" fill="#1B64DA"/><text x="${L+12}" y="${H3-4}" class="axis-label" style="font-size:11px">판례</text>`;
-  d3 += `<circle cx="${L+58}" cy="${H3-8}" r="3.5" fill="#c9d6e8"/><text x="${L+68}" y="${H3-4}" class="axis-label" style="font-size:11px">의안</text>`;
+  d3 += `<circle cx="${L+2}" cy="${H3-8}" r="3.5" fill="#1B64DA"/><text x="${L+12}" y="${H3-4}" class="axis-label" style="font-size:12px">판례</text>`;
+  d3 += `<circle cx="${L+58}" cy="${H3-8}" r="3.5" fill="#c9d6e8"/><text x="${L+68}" y="${H3-4}" class="axis-label" style="font-size:12px">의안</text>`;
   d3 += `</svg>`;
   $('#chartMonthly').innerHTML = d3;
 
@@ -1101,7 +1103,7 @@ function renderTimeline(){
   $('#tlGrid').innerHTML = items.map(i => `
     <div class="tl__col ${i.now?'is-now':''}">
       <div class="tl__year">${i.y}</div><div class="tl__dot"></div>
-      <div class="tl__era">${i.era}<span style="font-weight:400;color:var(--ink-3);font-size:11px;margin-left:5px">${i.sub}</span>${i.now?'<span class="now">현재</span>':''}</div>
+      <div class="tl__era">${i.era}<span style="font-weight:400;color:var(--ink-3);font-size:12px;margin-left:5px">${i.sub}</span>${i.now?'<span class="now">현재</span>':''}</div>
       <p class="tl__desc">${i.desc}</p>
       <div class="tl__stat">자기부담 <b>${i.stat}</b></div>
     </div>`).join('');
@@ -1219,7 +1221,7 @@ function renderTraffic(){
     el.checked ? S.factors.add(i) : S.factors.delete(i);
     renderCalc();
   });
-  $('#injuryPicks').innerHTML = INJURY.map((x,i) => `<button data-injury="${i}" class="${i===(S.injury??0)?'is-active':''}">${x.label}<br><span style="font-size:10.5px;color:var(--ink-3)">${x.note}</span></button>`).join('');
+  $('#injuryPicks').innerHTML = INJURY.map((x,i) => `<button data-injury="${i}" class="${i===(S.injury??0)?'is-active':''}">${x.label}<br><span style="font-size:12px;color:var(--ink-3)">${x.note}</span></button>`).join('');
   $$('[data-injury]').forEach(b => b.onclick = () => { S.injury = Number(b.dataset.injury); renderTraffic(); });
   renderCalc();
 }
@@ -1724,7 +1726,7 @@ async function prefillClaimProduct(){
   banner.setAttribute('role', 'status');
   banner.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:12px 14px;margin-bottom:18px;border:1px solid var(--line-strong);border-radius:10px;font-size:13px;line-height:1.6';
   const isIndemnity = catId === 'indemnity_health';
-  banner.innerHTML = `<b>이 상품으로 판정 중</b><span>${esc(d.in || '')} · ${esc(d.n)}</span>${catName ? `<span style="border:1px solid var(--line-strong);border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:600">${esc(catName)}</span>` : ''} ${tip('상품 상세에서 들어왔습니다. 보험사는 이 상품의 보험사로 맞췄습니다. 세대는 가입 시기로 직접 고르세요 — 판정은 세대 표준 구조를 기준으로 하며, 실제 계약의 특약·한도는 증권으로 확인해야 합니다.' + (isIndemnity ? '' : ' 이 보종은 실손 세대 계산이 아니라 특약·한도 확인이 중심입니다.'), '상품 맥락')}<a href="product.html?k=${esc(key)}">상품 상세로 돌아가기</a><button type="button" data-clear-claim-product style="background:none;border:none;padding:0;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;font:inherit">상품 선택 해제</button>`;
+  banner.innerHTML = `<b>이 상품으로 판정 중</b><span>${esc(d.in || '')} · ${esc(d.n)}</span>${catName ? `<span style="border:1px solid var(--line-strong);border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600">${esc(catName)}</span>` : ''} ${tip('상품 상세에서 들어왔습니다. 보험사는 이 상품의 보험사로 맞췄습니다. 세대는 가입 시기로 직접 고르세요 — 판정은 세대 표준 구조를 기준으로 하며, 실제 계약의 특약·한도는 증권으로 확인해야 합니다.' + (isIndemnity ? '' : ' 이 보종은 실손 세대 계산이 아니라 특약·한도 확인이 중심입니다.'), '상품 맥락')}<a href="product.html?k=${esc(key)}">상품 상세로 돌아가기</a><button type="button" data-clear-claim-product style="background:none;border:none;padding:0;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;font:inherit">상품 선택 해제</button>`;
   sec.insertBefore(banner, sec.firstChild);
   banner.querySelector('[data-clear-claim-product]').onclick = () => { location.href = 'claim.html'; };
 }

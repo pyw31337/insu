@@ -9,7 +9,9 @@
 <title>상품 탐색 — 렛츠인슈</title>
 <meta name="description" content="14개 보종의 실제 판매 상품을 보험사·판매 상태·키워드로 찾고, 가입시기별 약관과 상품요약서로 바로 이동합니다.">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261209p">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261211a">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
+<script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 <style>
 /* 비교 담기 텍스트 버튼 + 목록 스켈레톤 (사용성 2차 개선 2026-12-11) — 이 페이지에서만 쓴다.
    공용 css/insu-v3.css는 건드리지 않는다: 서비스 워커가 정적 자산을 URL 기준 캐시 우선으로
@@ -49,7 +51,7 @@
   .product-row.is-live::before, .product-row.is-off::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; }
   .product-row.is-live::before { background: var(--positive); }
   .product-row.is-off::before { background: var(--ink-3); }
-  .m-status { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .m-status { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
   .m-status.is-on { background: var(--positive); color: #fff; }
   .m-status:not(.is-on) { background: var(--muted); color: var(--ink); }
 }
