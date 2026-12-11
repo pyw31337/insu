@@ -580,6 +580,65 @@ def kyobo(client: PoliteClient, log) -> list[dict]:
     return rows
 
 
+# --------------------------------------------------------------------------- 라이나생명
+LINA_API = "https://api.lina.co.kr/public/contents/v1/disclosure"
+LINA = "https://www.lina.co.kr"
+LINA_DOCS = LINA + "/cms/upload/upload/docs/disclosure/"
+_LINA_HDR = {"Referer": LINA + "/"}
+_LINA_Q = "KliaProdClcd=&KcisInsKcd=02&searchKey=&inscd=&prodPbanGrpCd=&tabTitle="
+
+
+def _lina_list(client: PoliteClient, ep: str, mtrt: str) -> list[dict]:
+    res = client.get_json(f"{LINA_API}/{ep}?mtrtDcd={mtrt}&{_LINA_Q}", headers=_LINA_HDR)
+    return res.get("listDisclosure") or []          # resultCode -1 = 해당 구분 없음
+
+
+def lina(client: PoliteClient, log) -> list[dict]:
+    """공시실이 쓰는 공개 JSON(판매 목록 1회 + 판매중지 특약 1회 + 상품군별 판매기간 조회)로 수집한다.
+    상품군(insureCd, prodPbanGrpCd)마다 1회 조회하며 체크포인트로 이어 받는다."""
+    groups: dict[tuple, dict] = {}
+    for ep, mtrt, ended in (("product-list", "", False), ("end-product", "R", True)):
+        for it in _lina_list(client, ep, mtrt):
+            key = (it["insureCd"], it.get("prodPbanGrpCd") or "", ended)
+            groups.setdefault(key, {**it, "_ended": ended})
+    ck = Checkpoint("lina")
+    throttled = False
+    todo = [(k, g) for k, g in groups.items() if "|".join(map(str, k)) not in ck.items]
+    try:
+        for k, g in todo:
+            ep = "end-product-detail" if g["_ended"] else "product-list-detail"
+            q = f"insureCd={k[0]}&prodPbanGrpCd={k[1]}" + (f"&insRenwPrcsPsbYn={g.get('insRenwPrcsPsbYn') or 'N'}" if g["_ended"] else "")
+            res = client.get_json(f"{LINA_API}/{ep}?{q}", headers=_LINA_HDR, timeout=90)
+            ck.put("|".join(map(str, k)), res.get("listDisclosure") or [])
+            if len(ck.items) % 200 == 0:
+                log(f"라이나생명: {len(ck.items)}/{len(groups)}개 상품군")
+    except STOP_ERRORS as e:
+        throttled = True
+        log(f"라이나생명: 요청 제한/장애 감지 — 여기서 멈추고 다음 실행에서 이어감 ({e})")
+    ck.save()
+    rows = []
+    for k, g in groups.items():
+        for d in ck.items.get("|".join(map(str, k))) or []:
+            docs = {}
+            for kind, f in (("terms", d.get("productProvision")), ("method", d.get("productMethod")), ("summary", d.get("productSumary"))):
+                if f and f != "-":
+                    docs[kind] = {"url": LINA_DOCS + f}
+            end = ymd(d.get("sellEndDt"))
+            sect = d.get("itemSection") or ""
+            rows.append({
+                "insurer_id": "insurer-023", "product_code": k[0] + (f"~{k[1]}" if k[1] else ""),
+                "variant": sect if sect and sect != "최초계약" else None,
+                "product_name": (d.get("insNm") or g.get("insNm") or "").strip(),
+                "line": "특약" if g["_ended"] or "특약" in (d.get("insNm") or "") else "보험", "category": "",
+                "sale_start": ymd(d.get("sellOpnDt")), "sale_end": end, "on_sale": end is None and not g["_ended"], "docs": docs,
+            })
+    partial = throttled or len(ck.items) < len(groups)
+    RUN_NOTES["insurer-023"] = {"partial": partial, "products_done": len(ck.items),
+                                **({"note": f"상품군 {len(ck.items)}/{len(groups)}개 수집, 체크포인트로 이어 받는 중"} if partial else {})}
+    log(f"라이나생명: {len(rows)}개 버전{' (부분)' if partial else ''}")
+    return rows
+
+
 # 문서 GET 경로를 줄여 저장할 때 붙일 호스트(카탈로그의 "base")
 BASES = {
     "insurer-001": "https://www.samsungfire.com",
@@ -590,6 +649,7 @@ BASES = {
     "insurer-008": HKFIRE,
     "insurer-014": HWLIFE,
     "insurer-015": KYOBO,
+    "insurer-023": LINA,
 }
 
 ADAPTERS = {
@@ -601,6 +661,7 @@ ADAPTERS = {
     "insurer-008": heungkukfire,
     "insurer-014": hanwhalife,
     "insurer-015": kyobo,
+    "insurer-023": lina,
 }
 
 
