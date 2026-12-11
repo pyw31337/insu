@@ -217,7 +217,20 @@
       state.meta = meta; state.cats = cats; state.covMeta = covMeta;
       state.logoMap = Object.fromEntries(meta.insurers.map((x) => [x.id, x]));
       state.nameMap = Object.fromEntries(meta.insurers.map((x) => [x.name, x]));
-      if (!cats.some((c) => c.id === state.catId) && state.catId !== "other") state.catId = cats[0]?.id || "cancer";
+      if (!cats.some((c) => c.id === state.catId) && state.catId !== "other") {
+        /* c=all(목록 "N개 비교하기" 버튼은 페이지 보종 그대로를 c로 보낸다)처럼 보종이 아닌
+           c로 들어오면, ids 첫 상품의 보종을 활성 보종으로 삼는다. 예전에는 무조건
+           cats[0](실손의료비보험)으로 떨어져 ids 전부가 제외되고, 아래 정리 때 바구니까지
+           비워졌다. ids가 섞여 있으면 첫 상품의 보종이 이기고 나머지는 제외 안내를 탄다. */
+        if (state.ids.length) {
+          try {
+            const first = await fetchJSON(`data/site/product/${encodeURIComponent(state.ids[0])}.json`);
+            const dc = normCat(first && first.c);
+            if (dc && (cats.some((c) => c.id === dc) || dc === "other")) state.catId = dc;
+          } catch (e) { /* 상품 조회 실패 — 아래 기존 폴백(cats[0])을 쓴다 */ }
+        }
+        if (!cats.some((c) => c.id === state.catId) && state.catId !== "other") state.catId = cats[0]?.id || "cancer";
+      }
       await loadList();
       await loadCovStats();   // autoPick이 담보 통계를 써야 '값 없는 상품만 뽑히는' 일이 없다
       if (!state.ids.length) {
@@ -229,7 +242,11 @@
       if (!state.ids.length) await autoPick();
       await loadItems();
       render();
-      if (state.excluded.length) syncUrl();   // 섞인 주소·저장값을 정리된 비교군으로 바꾼다
+      /* 섞인 주소·저장값을 정리된 비교군으로 바꾼다. 단, ids가 전부 제외돼 남은 것이
+         없으면 정리하지 않는다 — 빈 값으로 덮어쓰면 목록으로 돌아갔을 때 바구니가 0개가 된다.
+         이 경우 원래 주소·저장값이 그대로 남아, 제외 안내의 보종별 링크로 비교할 수 있다.
+         "모두 지우기"·보종 탭 전환은 syncUrl()을 직접 부르므로 이 가드와 무관하다. */
+      if (state.excluded.length && state.ids.length) syncUrl();
       loadPublic();
     } catch (e) {
       app.innerHTML = '<div class="container">' + window.LI.errorHTML("비교 데이터를 불러오지 못했습니다", { style: "margin-top:80px" }) + '</div>';
