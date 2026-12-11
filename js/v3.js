@@ -24,6 +24,25 @@
 
   // product/<k>.html 처럼 한 단계 아래에서 열리는 페이지는 window.INSU_ROOT="../" 로 사이트 루트를 알려 준다
   const BASE = window.INSU_ROOT || "";
+
+  /* ⓘ 툴팁 동작(js/lds-tip.js) — 헤더 기준일 (i) 등 모든 페이지에서 쓴다.
+     product/<k>.html 셸 3천 개에 태그를 일일이 넣지 않도록 여기서 동적 로드한다. */
+  (function loadLdsTip() {
+    if (document.querySelector("script[data-lds-tip]")) return;
+    const s = document.createElement("script");
+    s.src = `${BASE}js/lds-tip.js?v=20261211a`;
+    s.defer = true;
+    s.setAttribute("data-lds-tip", "1");
+    document.head.appendChild(s);
+  })();
+
+  /* ⓘ 마크: data-tip 속성의 문구를 롤오버·클릭·터치로 여는 말풍선으로 보여준다.
+     말풍선 동작은 js/lds-tip.js(문서 단위 위임)가 맡는다. */
+  function tip(text, label) {
+    const t = String(text ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    const a = String(label || "자료 출처·기준 안내").replace(/"/g, "&quot;");
+    return `<button class="lds-i" type="button" aria-label="${a}" aria-expanded="false" data-tip="${t}">i</button>`;
+  }
   const store = new Map();
   async function fetchJSON(url, retry = 1) {
     if (store.has(url)) return store.get(url);
@@ -199,7 +218,7 @@
   </div>
   <div class="mobile-menu" data-mobile-menu><div class="container">${mobile}</div></div>
 </header>
-<div style="border-bottom:1px solid #e8e8e8;font-size:12px;color:#666"><div class="container" style="padding-top:6px;padding-bottom:6px"><span data-li-basis>공시 기준일 확인 중…</span></div></div>
+<div style="border-bottom:1px solid #e8e8e8;font-size:12px;color:#666"><div class="container" style="padding-top:6px;padding-bottom:6px"><span data-li-basis></span></div></div>
 <div class="search-overlay" data-search-overlay aria-hidden="true">
   <div class="search-panel" role="dialog" aria-modal="true" aria-label="상품 검색">
     <div class="search-panel__bar">
@@ -208,7 +227,7 @@
       <kbd>ESC</kbd>
     </div>
     <div class="search-results" data-search-results></div>
-    <div class="search-foot"><span>공시 카탈로그 전체 상품에서 찾습니다.</span><span data-search-count></span></div>
+    <div class="search-foot"><span data-search-count></span></div>
   </div>
 </div>`;
   }
@@ -222,7 +241,7 @@
       <details class="foot-fold">
         <summary>출처와 한계 보기</summary>
         <p>공시 수집 대상 <b data-li-providers>32</b>곳 공시실의 상품·판매기간·약관·상품요약서·사업방법서 원문을 연결합니다. 상품을 확보한 보험사는 <b data-li-insurers>—</b>곳입니다. 화면의 숫자는 수집·색인된 실측값이며, 보장 여부나 보험금 지급을 판정하지 않습니다. 보험금 지급은 보험사 심사와 약관에 따릅니다.</p>
-        <p><span data-li-basis>공시 기준일 확인 중…</span></p>
+        <p><span data-li-basis></span></p>
       </details>
     </div>
     <div class="site-footer__links">
@@ -254,11 +273,11 @@
       const d = fmtDate(meta.updated_at);
       const basis = d ? `공시 기준일 ${d}` : "공시 기준일 미상";
       const def = meta.counts ? ` · 상품 확보 ${fmtNum(meta.counts.insurers)}곳 / 공시 수집 대상 ${fmtNum(meta.counts.providers)}곳` : "";
-      $$("[data-li-basis]").forEach((el) => { el.textContent = basis + def; });
+      $$("[data-li-basis]").forEach((el) => { el.innerHTML = tip(basis + def, "공시 기준일"); });
       $$("[data-li-insurers]").forEach((el) => { el.textContent = meta.counts ? fmtNum(meta.counts.insurers) : "—"; });
       $$("[data-li-providers]").forEach((el) => { el.textContent = meta.counts ? fmtNum(meta.counts.providers) : "—"; });
     } catch (e) {
-      $$("[data-li-basis]").forEach((el) => { el.textContent = "공시 기준일을 불러오지 못했습니다"; });
+      $$("[data-li-basis]").forEach((el) => { el.innerHTML = tip("공시 기준일을 불러오지 못했습니다", "공시 기준일"); });
     }
   }
 
@@ -406,5 +425,5 @@
 
   function productHref(k) { return `product.html?k=${encodeURIComponent(k)}`; }
 
-  window.LI = { errorHTML, $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, icon, logoHTML, insBrand, brandFor, brandsReady, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id) };
+  window.LI = { errorHTML, $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, tip, icon, logoHTML, insBrand, brandFor, brandsReady, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id) };
 })();
