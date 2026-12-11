@@ -1,10 +1,10 @@
 {
  "schema": "letsinsu.type_coverage.v1",
- "updated_at": "2026-12-09T22:08:42+00:00",
+ "updated_at": "2026-12-11T02:25:20+00:00",
  "counts": {
   "categories": 16,
-  "products": 9672,
-  "documents": 3734
+  "products": 9674,
+  "documents": 5849
  },
  "categories": [
   {
@@ -13,7 +13,7 @@
    "short": "실손",
    "products": 714,
    "versions": 1789,
-   "documents": 132,
+   "documents": 415,
    "insurers": [
     {
      "insurer": "흥국화재",
@@ -189,84 +189,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성의료보험(0505.5) · 상품요약서 · 2005-05-01",
+     "insurer": "흥국화재",
+     "title": "무배당 흥국화재 실손의료보험(범용_1301) · 상품요약서 · 2013-01-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/70736c32e7a1d88151c08b25adf0263a6892261d4b122133b14f71c904297e70.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95125_0_20050501_file3.pdf",
-     "text_chars": 7952,
-     "indexed_at": "2026-12-08T05:42:15+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b8d0505480b2bb8c282288b4e8483c0ac9ed8390be7aa633df5464a21bee20a8.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1362016702707713.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC+%EC%8B%A4%EC%86%90%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%98%28%EB%B2%94%EC%9A%A9_1301%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 10992,
+     "indexed_at": "2026-12-10T02:23:00+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "[TM]무배당 삼성명품 자녀 의료보험I(0607.1) · 상품요약서 · 2006-07-18",
+     "insurer": "흥국화재",
+     "title": "무배당 흥국화재 실손의료보험(범용_1304)_1~2종 · 상품요약서 · 2013-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/51ef55777d7b7597454218d040c3727e0537baf3bf8b49285821879443cf29da.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95209_0_20060718_file3.pdf",
-     "text_chars": 7490,
-     "indexed_at": "2026-12-08T05:42:12+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/7ae58ee3111af835b127bbe6cdc94bce40879eb8c57b5e32ff6dfc5615849e7a.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1366004937455221.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC+%EC%8B%A4%EC%86%90%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%98%28%EB%B2%94%EC%9A%A9_1304%29_1~2%EC%A2%85+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 9044,
+     "indexed_at": "2026-12-10T02:23:00+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "[TM]무배당 삼성명품 의료보험(0804.4) · 상품요약서 · 2008-04-01",
+     "insurer": "흥국화재",
+     "title": "개인 실손의료보험 · 상품요약서 · 2013-01-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/99b557b410d2b328ce0735952b8878e7e47353ed4b70dc430f5d55d530b08903.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95297_0_20080401_file3.pdf",
-     "text_chars": 10543,
-     "indexed_at": "2026-12-08T05:42:09+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3182678855070487fcd1ec0437f224cfeba24f06cf6dc3b5133c56ced185ed0a.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1358158692703905.pdf&TYPE=filedownX&FILE_EXT_NAME=%EA%B0%9C%EC%9D%B8+%EC%8B%A4%EC%86%90%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%98_1.%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 4062,
+     "indexed_at": "2026-12-10T02:22:57+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성올라이프 의료보험(0804.8) · 상품요약서 · 2008-04-01",
+     "insurer": "흥국화재",
+     "title": "개인 실손의료보험 · 상품요약서 · 2013-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/42b91f8a2c20b5184a6831abc9766fcd2bb7bb79ae1257da7434aa253029fa46.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95279_0_20080401_file3.pdf",
-     "text_chars": 11763,
-     "indexed_at": "2026-12-08T05:42:09+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/23ee818f95794b3721e2c02ba891d18ac33c363b0e0cc7dc5afcdcbc6991cddd.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1365761456456410.pdf&TYPE=filedownX&FILE_EXT_NAME=%EA%B0%9C%EC%9D%B8+%EC%8B%A4%EC%86%90%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%98_1.%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 4072,
+     "indexed_at": "2026-12-10T02:22:57+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "[TM]무배당 삼성명품 자녀의료보험(0910.7) · 상품요약서 · 2009-10-01",
+     "insurer": "흥국화재",
+     "title": "국내여행 실손의료보험 · 상품요약서 · 2013-01-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8f2344c9b81061877d5a5ced1a3666268472c3f3d3859c98ccfde1b21d875f90.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95428_0_20091001_file3.pdf",
-     "text_chars": 18259,
-     "indexed_at": "2026-12-08T05:41:55+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c8967e381fc2f392842df8228d05c1144a54c850c48153b0d3f40c81799eb3f4.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1358158773334318.pdf&TYPE=filedownX&FILE_EXT_NAME=%EA%B5%AD%EB%82%B4%EC%97%AC%ED%96%89+%EC%8B%A4%EC%86%90%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%98_1.%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 4030,
+     "indexed_at": "2026-12-10T02:22:57+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "세이프 상해 의료비 보험 · 상품요약서 · 2010-01-01",
+     "insurer": "흥국화재",
+     "title": "국내여행 실손의료보험 · 상품요약서 · 2013-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/aceb8fd4e8e4c3662a8926fe0658c3f8950d00c0a45d2b2021170f22f7905d8a.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=6152&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 1032,
-     "indexed_at": "2026-12-08T05:41:52+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/778196e37edd60e37219ffa027212d930acc6a59c55c267ad174cf1f3e04ecd2.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F136576166634275.pdf&TYPE=filedownX&FILE_EXT_NAME=%EA%B5%AD%EB%82%B4%EC%97%AC%ED%96%89+%EC%8B%A4%EC%86%90%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%98_1.%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 4030,
+     "indexed_at": "2026-12-10T02:22:57+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "민영의료보험 · 상품요약서 · 2010-01-01",
+     "insurer": "흥국화재",
+     "title": "해외여행 실손의료보험 · 상품요약서 · 2013-01-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/cbc5f34ff8ea1becc0cb29bfc866973107f77a05a1f87aac4d67e0c2498ed75e.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=5992&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 3255,
-     "indexed_at": "2026-12-08T05:41:51+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b9296708be28bf1f94e74cbbef6fcd2d114c4c90a349615b8bedbc1cfbd2a3b0.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F135815884089476.pdf&TYPE=filedownX&FILE_EXT_NAME=%ED%95%B4%EC%99%B8%EC%97%AC%ED%96%89+%EC%8B%A4%EC%86%90%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%98_1.%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 4157,
+     "indexed_at": "2026-12-10T02:22:56+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "파밀리아리스 애견의료보험 · 상품요약서 · 2010-09-15",
+     "insurer": "흥국화재",
+     "title": "해외여행 실손의료보험 · 상품요약서 · 2013-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a573428b277089c49446c120605c5017821615e6ddb24caca95f3777f26011e5.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/76036_0_20100915_file3.pdf",
-     "text_chars": 1923,
-     "indexed_at": "2026-12-08T05:41:42+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d7c959b0b747de19e4c7c19f1a88060118ba0b6e119ee9934429d30e1e3dc235.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1365761838142246.pdf&TYPE=filedownX&FILE_EXT_NAME=%ED%95%B4%EC%99%B8%EC%97%AC%ED%96%89+%EC%8B%A4%EC%86%90%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%98_1.%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 4157,
+     "indexed_at": "2026-12-10T02:22:56+00:00"
     }
    ]
   },
@@ -276,7 +276,7 @@
    "short": "3대 진단",
    "products": 104,
    "versions": 150,
-   "documents": 58,
+   "documents": 63,
    "insurers": [
     {
      "insurer": "AIG손해보험",
@@ -500,6 +500,56 @@
    ],
    "doc_samples": [
     {
+     "insurer": "흥국화재",
+     "title": "무배당 흥Good 선(先)넘은 3대질병 보장보험(24.10)(1종) · 상품요약서 · 2024-10-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b93185870efbcc524788f4797fb90e99923e4af203940386a1b8e6c5c525cf78.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1728614603926145.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5Good+%EC%84%A0%28%E5%85%88%29%EB%84%98%EC%9D%80+3%EB%8C%80%EC%A7%88%EB%B3%91%EB%B3%B4%EC%9E%A5%EB%B3%B4%ED%97%98%2824.10%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 70022,
+     "indexed_at": "2026-12-10T02:13:28+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "무배당 흥Good 선(先)넘은 3대질병 보장보험(24.11)(2종) · 상품요약서 · 2024-11-11",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/ef5ce768907b1c95e5cc82d215dc7b36325d756584446b1c49f91f89cf811778.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1732251361899327.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5Good+%EC%84%A0%28%E5%85%88%29%EB%84%98%EC%9D%80+3%EB%8C%80%EC%A7%88%EB%B3%91%EB%B3%B4%EC%9E%A5%EB%B3%B4%ED%97%98%2824.11%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 67696,
+     "indexed_at": "2026-12-10T02:13:23+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "무배당 흥Good 선(先)넘은 3대질병 보장보험(25.01)(2종) · 상품요약서 · 2025-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/82dd288183c5313b6ee619aad38e67c0d96ab31da190784f749adf2a9b54b4a2.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1736745427682470.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5Good+%EC%84%A0%28%E5%85%88%29%EB%84%98%EC%9D%80+3%EB%8C%80%EC%A7%88%EB%B3%91%EB%B3%B4%EC%9E%A5%EB%B3%B4%ED%97%98%2825.01%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 64750,
+     "indexed_at": "2026-12-10T02:13:08+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "무배당 흥Good 선(先)넘은 3대질병 보장보험(25.04)(1종) · 상품요약서 · 2025-04-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/60111c58eb546733f45dfb289d89d0ad3232898747ae428af38a351eedd9de14.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1744607691429104.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5Good+%EC%84%A0%28%E5%85%88%29%EB%84%98%EC%9D%80+3%EB%8C%80%EC%A7%88%EB%B3%91%EB%B3%B4%EC%9E%A5%EB%B3%B4%ED%97%98%2825.04%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 64721,
+     "indexed_at": "2026-12-10T02:12:51+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "무배당 흥Good 선(先)넘은 3대질병 보장보험(25.04)(1종)_20250901이후 · 상품요약서 · 2025-09-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/6dff04aca40c0ce56262ba6f1f9f4d004030ef3fce3f7dc8272accb1d051577a.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1755825080236724.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5Good+%EC%84%A0%28%E5%85%88%29%EB%84%98%EC%9D%80+3%EB%8C%80%EC%A7%88%EB%B3%91%EB%B3%B4%EC%9E%A5%EB%B3%B4%ED%97%98%2825.04%29_20250901%EC%9D%B4%ED%9B%84_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 63173,
+     "indexed_at": "2026-12-10T01:55:10+00:00"
+    },
+    {
      "insurer": "삼성화재",
      "title": "무배당 삼성화재 간편보험 3대질병 치료비(2410.1) 2종(납입면제,해약환급금 미지급형,간편고지) · 보험약관 · 2024-10-02",
      "kind": "policy_terms",
@@ -528,56 +578,6 @@
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202301/02721052ef5da2fa24c8c754e18f1024.pdf",
      "text_chars": 101077,
      "indexed_at": "2026-12-09T22:07:15+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성화재 건강보험 3대질병 치료비(2410.1) 1종(납입면제,해약환급금 미지급형,일반고지) · 보험약관 · 2024-11-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/5663f0622397c51dd293ec0898e8f8c9e1d4a83284cb086e87d86961bb0f916b.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB419010_0_20241101_file1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-09T22:06:26+00:00"
-    },
-    {
-     "insurer": "롯데손해보험",
-     "title": "(무) 뇌심보험(2604) · 사업방법서 · 2026-04-01",
-     "kind": "business_method",
-     "kind_label": "사업방법서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c923a1bd8e4652c1dfa5d02170903a63b91039e4bff3fb6dccfb7ff9313d9a4f.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/CM_brainheart_sb.pdf",
-     "text_chars": 21560,
-     "indexed_at": "2026-12-09T22:06:19+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 소문난 3대 큰 보장보험2303(1종) · 보험약관 · 2023-04-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b905be94aea717545203bfe52e7e6b8554652ec28e970918e9392db2358873f8.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=202644&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 81021,
-     "indexed_at": "2026-12-09T22:06:05+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "무배당현대하이라이프더블건강암보험(Hi2301)2종(3대진단비형) · 보험약관 · 2023-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/584c74dbb25254f2587bde8e74fc62b58d03e36fee3aba1a271545fd436037f3.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202301/72971713ac72bc0ef59ba58bfaf80de4.pdf",
-     "text_chars": 101126,
-     "indexed_at": "2026-12-09T22:05:57+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성화재 건강보험 3대질병 치료비(2410.1) 1종(납입면제,해약환급금 미지급형,일반고지) · 보험약관 · 2024-10-02",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2706aecdad2c5b1801f7cc31a3d97eee9a36da33ae4e526c79d152b7998e659b.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB419010_0_20241002_file1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-09T22:05:15+00:00"
     }
    ]
   },
@@ -587,7 +587,7 @@
    "short": "일상배상",
    "products": 42,
    "versions": 196,
-   "documents": 75,
+   "documents": 87,
    "insurers": [
     {
      "insurer": "흥국화재",
@@ -763,84 +763,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "삼성화재",
-     "title": "맹견배상책임보험 · 보험약관 · 2025-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9095b32331c5434dbdb3667b6374baa74ecf7c1db9dc405e65a8a77aff0424f6.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/KR1558P_0_20250101_file1.pdf",
-     "text_chars": 73277,
-     "indexed_at": "2026-12-08T22:15:11+00:00"
+     "insurer": "흥국화재",
+     "title": "무배당 흥국화재 화재배상책임보험 · 상품요약서 · 2013-08-05",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/73773b2089ab8a024ca6077e4930df5ebaffd41b1d52f870917e4dc2a033a237.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1375841539314639.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC+%ED%99%94%EC%9E%AC%EB%B0%B0%EC%83%81%EC%B1%85%EC%9E%84%EB%B3%B4%ED%97%98_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 7425,
+     "indexed_at": "2026-12-10T02:22:58+00:00"
     },
     {
-     "insurer": "KB손해보험",
-     "title": "승강기사고배상책임보험 · 보험약관 · 2021-08-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3e0477c062bc40e6e0397346bc039a52dce95d62780af251a80a0e17b660235e.txt",
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20210801_14171_1.pdf",
-     "text_chars": 89355,
-     "indexed_at": "2026-12-08T22:14:55+00:00"
+     "insurer": "흥국화재",
+     "title": "무배당 흥국화재 화재배상책임보험(1404) · 상품요약서 · 2014-04-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/644f7ef399b577e65e8d32ed38b7ba982e6ff1606f0ac0428ed5e3148940ea55.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F141215431055591.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC+%ED%99%94%EC%9E%AC%EB%B0%B0%EC%83%81%EC%B1%85%EC%9E%84%EB%B3%B4%ED%97%98%281404%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_20141001.pdf",
+     "text_chars": 8105,
+     "indexed_at": "2026-12-10T02:19:11+00:00"
     },
     {
-     "insurer": "DB손해보험",
-     "title": "프로미 휠체어배상책임보험 · 보험약관 · 2025-04-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/7a59f33cbeff626f926ee5415f7457de738c39b25cb607bff4b7b0442e4df201.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/20250401_%ED%94%84%EB%A1%9C%EB%AF%B8%20%ED%9C%A0%EC%B2%B4%EC%96%B4%EB%B0%B0%EC%83%81%EC%B1%85%EC%9E%84%EB%B3%B4%ED%97%98_%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80%28%EC%9D%B8%EC%87%84%ED%8F%BC%29.pdf",
-     "text_chars": 92060,
-     "indexed_at": "2026-12-08T22:14:46+00:00"
+     "insurer": "흥국화재",
+     "title": "무배당 흥국화재 화재배상책임보험(1501) · 상품요약서 · 2015-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/0f08ab231de46d1c88bce90e8a491d7034e54d2221bfc6e27693e05d274325b6.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1441257584312792.pdf&TYPE=filedownX&FILE_EXT_NAME=4-+%EB%AC%B4%EB%B0%B0%EB%8B%B9_%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC_%ED%99%94%EC%9E%AC%EB%B0%B0%EC%83%81%EC%B1%85%EC%9E%84%EB%B3%B4%ED%97%98%281501%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 9006,
+     "indexed_at": "2026-12-10T02:18:59+00:00"
     },
     {
-     "insurer": "현대해상",
-     "title": "재난배상책임보험 · 보험약관 · 2024-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/7b0746b4b82856810f6b958f031633879bcd7e2205380d9bcfaec30590d1c670.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202509/15b489c39b09673ce118b564508108bc.pdf",
-     "text_chars": 83294,
-     "indexed_at": "2026-12-08T22:14:33+00:00"
+     "insurer": "흥국화재",
+     "title": "무배당 흥국화재 화재배상책임보험(1501)_20150901이후 · 상품요약서 · 2015-09-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9624b06e1a4597717da93b246b509477e519004902e35b308f76fa32245d974c.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1441587860844166.pdf&TYPE=filedownX&FILE_EXT_NAME=4-+%EB%AC%B4%EB%B0%B0%EB%8B%B9_%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC_%ED%99%94%EC%9E%AC%EB%B0%B0%EC%83%81%EC%B1%85%EC%9E%84%EB%B3%B4%ED%97%98%281501%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_20150901%EC%9D%B4%ED%9B%84.pdf",
+     "text_chars": 8859,
+     "indexed_at": "2026-12-10T02:18:54+00:00"
     },
     {
-     "insurer": "KB손해보험",
-     "title": "승강기사고배상책임보험 · 보험약관 · 2021-04-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/bb7303daad3f4eeb4a7cb71dff277a83adc2b26de4e7c3340c461927e661d4af.txt",
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20210401_14171_1.pdf",
-     "text_chars": 88235,
-     "indexed_at": "2026-12-08T22:14:03+00:00"
+     "insurer": "흥국화재",
+     "title": "무배당 흥국화재 화재배상책임보험(1601) · 상품요약서 · 2016-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/69b0f2301b90660ebbfc44b1503f00cfa6d8153b2d44a98d077837a4ea3e68b9.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F145327482493244.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC+%ED%99%94%EC%9E%AC%EB%B0%B0%EC%83%81%EC%B1%85%EC%9E%84%EB%B3%B4%ED%97%98%281601%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 9411,
+     "indexed_at": "2026-12-10T02:18:48+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "수렵배상책임보험 · 보험약관 · 2025-09-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a43012ffd2cb93c1dfb27b1696e6cce455240351e5c6c70ea0c833877feaa6ce.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/KR1535P_0_20250901_file1.pdf",
-     "text_chars": 97110,
-     "indexed_at": "2026-12-08T22:13:59+00:00"
+     "insurer": "흥국화재",
+     "title": "무배당 흥국화재 화재배상책임보험(1604) · 상품요약서 · 2016-04-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2985374617dbcc88c7148dcefccfc83aaf596e464a7fde6b58f5005eda21350e.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1460359719573991.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC+%ED%99%94%EC%9E%AC%EB%B0%B0%EC%83%81%EC%B1%85%EC%9E%84%EB%B3%B4%ED%97%98%281604%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 9411,
+     "indexed_at": "2026-12-10T02:18:41+00:00"
     },
     {
-     "insurer": "DB손해보험",
-     "title": "프로미 휠체어배상책임보험 · 보험약관 · 2025-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b32d542c4fb2efa089f2c149238d0d334343bd57c014106c9d459feebbf1c87d.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/20250101_%ED%94%84%EB%A1%9C%EB%AF%B8%20%ED%9C%A0%EC%B2%B4%EC%96%B4%EB%B0%B0%EC%83%81%EC%B1%85%EC%9E%84%EB%B3%B4%ED%97%98_%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80%28%EC%9D%B8%EC%87%84%ED%8F%BC%29.pdf",
-     "text_chars": 91353,
-     "indexed_at": "2026-12-08T22:13:57+00:00"
+     "insurer": "흥국화재",
+     "title": "무배당 흥국화재 화재배상책임보험(1701) · 상품요약서 · 2017-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9db9ec6c64d37e9a0d0ed03ec62c8f332b764ecc24d87e84740696dcdccf0a17.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1484297608432627.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC+%ED%99%94%EC%9E%AC%EB%B0%B0%EC%83%81%EC%B1%85%EC%9E%84%EB%B3%B4%ED%97%98%281701%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 7825,
+     "indexed_at": "2026-12-10T02:18:29+00:00"
     },
     {
-     "insurer": "현대해상",
-     "title": "재난배상책임보험 · 보험약관 · 2025-09-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/0a1852394bac801ce854e1d7b12bd2605d09a34b3743324a2c565f0ccb074017.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202509/b1dd70a5b52d4c740f1a4d615da91260.pdf",
-     "text_chars": 84015,
-     "indexed_at": "2026-12-08T22:13:38+00:00"
+     "insurer": "흥국화재",
+     "title": "무배당 흥국화재 화재배상책임보험(1708) · 상품요약서 · 2017-08-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/45cd25eb1775228628c86349105389d6cc9a9b88da8875d997021859276e8dff.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1502773324298958.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC+%ED%99%94%EC%9E%AC%EB%B0%B0%EC%83%81%EC%B1%85%EC%9E%84%EB%B3%B4%ED%97%98%281708%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 7849,
+     "indexed_at": "2026-12-10T02:18:20+00:00"
     }
    ]
   },
@@ -848,9 +848,9 @@
    "id": "auto_driver",
    "name": "자동차 및 운전자 보험",
    "short": "운전자",
-   "products": 610,
-   "versions": 1341,
-   "documents": 134,
+   "products": 612,
+   "versions": 1343,
+   "documents": 347,
    "insurers": [
     {
      "insurer": "삼성화재",
@@ -858,7 +858,7 @@
     },
     {
      "insurer": "흥국화재",
-     "products": 207
+     "products": 209
     },
     {
      "insurer": "현대해상",
@@ -895,6 +895,34 @@
      "doc": {
       "kind": "policy_terms",
       "url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=33_261211_단기이륜차운전자_m(1).pdf"
+     }
+    },
+    {
+     "insurer": "흥국화재",
+     "insurer_id": "insurer-008",
+     "name": "무배당 흥Good 다이렉트 운전자보험(26.12)",
+     "code": "heungkuk:e3bcf2d8d733",
+     "group": "장기보험",
+     "status": "판매중",
+     "latest_start": "2026-12-01",
+     "versions": 1,
+     "doc": {
+      "kind": "policy_terms",
+      "url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F179672667339513.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5Good+%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8+%EC%9A%B4%EC%A0%84%EC%9E%90%EB%B3%B4%ED%97%98%2826.12%29_%EC%95%BD%EA%B4%80_vF.pdf"
+     }
+    },
+    {
+     "insurer": "흥국화재",
+     "insurer_id": "insurer-008",
+     "name": "무배당 흥Good 든든한 SMILE 운전자 종합보험(26.12)",
+     "code": "heungkuk:815d505c972c",
+     "group": "장기보험",
+     "status": "판매중",
+     "latest_start": "2026-12-01",
+     "versions": 1,
+     "doc": {
+      "kind": "policy_terms",
+      "url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1796726651288265.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5Good+%EB%93%A0%EB%93%A0%ED%95%9C+SMILE+%EC%9A%B4%EC%A0%84%EC%9E%90+%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%98%2826.12%29_%EC%95%BD%EA%B4%80_vFF.pdf"
      }
     },
     {
@@ -994,116 +1022,88 @@
       "kind": "policy_terms",
       "url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/20260807162622280.pdf"
      }
-    },
-    {
-     "insurer": "현대해상",
-     "insurer_id": "insurer-002",
-     "name": "무배당현대해상다이렉트운전자보험(Hi2605)",
-     "code": "hyundai:3b309b88ffc2",
-     "group": "저축성보험",
-     "status": "판매중",
-     "latest_start": "2026-08-01",
-     "versions": 1,
-     "doc": {
-      "kind": "policy_terms",
-      "url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/20260810095332193.pdf"
-     }
-    },
-    {
-     "insurer": "현대해상",
-     "insurer_id": "insurer-002",
-     "name": "무배당현대해상하이콜운전자상해보험(Hi2607)",
-     "code": "hyundai:59c10ddfec42",
-     "group": "저축성보험",
-     "status": "판매중",
-     "latest_start": "2026-08-01",
-     "versions": 1,
-     "doc": {
-      "kind": "policy_terms",
-      "url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/20260810092832936.pdf"
-     }
     }
    ],
    "doc_samples": [
     {
-     "insurer": "삼성화재",
-     "title": "무배당 센스있는 여성운전자Ⅱ_2종 · 상품요약서 · 2001-04-02",
+     "insurer": "흥국화재",
+     "title": "무배당 eYou!DIRECT 운전자보험0804 · 상품요약서 · 2008-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d642de505de1667f007cd27c3f6a4b1fd83195c1606a6ee4b6ea809fc65ffa22.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95031_1_20010402_file3.pdf",
-     "text_chars": 4110,
-     "indexed_at": "2026-12-08T05:42:21+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a4d05b1442602717ca8b73e3badcc2e3950d749f644be1e50f5520573c7dff21.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F129411749252659.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+eyou%21+DIRECT+%EC%9A%B4%EC%A0%84%EC%9E%90%EB%B3%B4%ED%97%98%280804%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 1224,
+     "indexed_at": "2026-12-10T02:24:26+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 애니카운전자Ⅱ_2종 · 상품요약서 · 2001-04-02",
+     "insurer": "흥국화재",
+     "title": "무배당 드라이브안심운전자보험0804 · 상품요약서 · 2008-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/07e31eb568505ff82cb0eb822adf9bb04723d4c6075cb2a103811b8d83144a53.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95028_1_20010402_file3.pdf",
-     "text_chars": 3491,
-     "indexed_at": "2026-12-08T05:42:21+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d9e83c2e3db90ed6ac9de94e50a32b75b0f40ae8a0365ffd7677708d713274f6.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1243305055387495.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C%EC%95%88%EC%8B%AC%EC%9A%B4%EC%A0%84%EC%9E%90%280804%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 21030,
+     "indexed_at": "2026-12-10T02:24:26+00:00"
     },
     {
-     "insurer": "롯데손해보험",
-     "title": "(무) 장기상해 킹카퀸카운전자보험 · 상품요약서 · 2002-01-01",
+     "insurer": "흥국화재",
+     "title": "무배당 행복을 多주는 운전자보험 · 상품요약서 · 2009-06-08",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/cd4188880a10781e41d9cc85a2d55fd0dfd7f5bf559541fac92d2e6e3fb0de50.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/FCKFilesFile/sangpum/clause_drive_04_yoy.pdf",
-     "text_chars": 5830,
-     "indexed_at": "2026-12-08T05:42:20+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/fd87914c3e40955ff1128d91768a20cea77ebf68b642113ed6f869dc0038b2f4.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1244448023270280.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9++%ED%96%89%EB%B3%B5%EC%9D%84+%E5%A4%9A%EC%A3%BC%EB%8A%94+%EC%9A%B4%EC%A0%84%EC%9E%90%EB%B3%B4%ED%97%98+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 16655,
+     "indexed_at": "2026-12-10T02:24:23+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 절약형운전자보험 · 상품요약서 · 2001-10-08",
+     "insurer": "흥국화재",
+     "title": "무배당 드라이브안심운전자보험0904 · 상품요약서 · 2009-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/6d7226fe16f7c7ff06b7afa6938862f2f30184550cd994bcb2309df85af7d008.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95047_0_20011008_file3.pdf",
-     "text_chars": 3379,
-     "indexed_at": "2026-12-08T05:42:20+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/e6268724d7c89b006b2361c2ccc57bda637d1b7e6432214ae5e07d03d31f99e4.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1239172311978212.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C%EC%95%88%EC%8B%AC%EC%9A%B4%EC%A0%84%EC%9E%90%EB%B3%B4%ED%97%980904_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 21112,
+     "indexed_at": "2026-12-10T02:24:22+00:00"
     },
     {
-     "insurer": "롯데손해보험",
-     "title": "(무) 장기상해 뉴해피카운전자보험Ⅱ · 상품요약서 · 2003-10-01",
+     "insurer": "흥국화재",
+     "title": "무배당 행복을 多주는 OK 운전자보험 · 상품요약서 · 2009-06-08",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/127ea7e7b80d57418d3bca89cba087f7da39d2e268dde2c7e5757ed5477f3a35.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/FCKFilesFile/sangpum/new_happycar2_yoy.pdf",
-     "text_chars": 7362,
-     "indexed_at": "2026-12-08T05:42:19+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/6c39cc041771e44bc6a8562c68b975d698ace0d645186ed4d917f3fdb0855115.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1244448232513570.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9++%ED%96%89%EB%B3%B5%EC%9D%84+%E5%A4%9A%EC%A3%BC%EB%8A%94+OK%EC%9A%B4%EC%A0%84%EC%9E%90%EB%B3%B4%ED%97%98+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 15860,
+     "indexed_at": "2026-12-10T02:24:22+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성애니카운전자상해보험 Ⅱ · 상품요약서 · 2003-10-01",
+     "insurer": "흥국화재",
+     "title": "무배당 행복을 多주는 OK 운전자보험_20090801이후 · 상품요약서 · 2009-08-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/7fdf62ad81b7680bc97b2d3a5c53e6726aa2b11bf0779e4ce07c3ceafadb19ea.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95088_0_20031001_file3.pdf",
-     "text_chars": 4452,
-     "indexed_at": "2026-12-08T05:42:19+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/1edf89288d463398337ab15c83326b54e81709df1edc65ca15eca6b84f54cae2.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1251159957076525.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%96%89%EB%B3%B5%EC%9D%84+%E5%A4%9A%EC%A3%BC%EB%8A%94+OK%EC%9A%B4%EC%A0%84%EC%9E%90%EB%B3%B4%ED%97%98_ver.20090801+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 16582,
+     "indexed_at": "2026-12-10T02:24:20+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "프라임 에이스운전자보험Ⅴ · 상품요약서 · 2003-10-01",
+     "insurer": "흥국화재",
+     "title": "무배당 행복을 多주는 운전자보험_20090801이후 · 상품요약서 · 2009-08-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/400c8604839da92c8d0b766fa8ead991a72566c7dd0e7fb9127e268f61ccde64.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/94012_0_20031001_file3.pdf",
-     "text_chars": 3881,
-     "indexed_at": "2026-12-08T05:42:19+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/5b51d3f9d1a38650d93fd60660849b673241f041396b1541f68607de52e14ba5.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1251160152226520.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%96%89%EB%B3%B5%EC%9D%84+%E5%A4%9A%EC%A3%BC%EB%8A%94+%EC%9A%B4%EC%A0%84%EC%9E%90%EB%B3%B4%ED%97%98_ver.20090801+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 17300,
+     "indexed_at": "2026-12-10T02:24:20+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 i-touch부부운전자보험Ⅲ · 상품요약서 · 2003-10-01",
+     "insurer": "흥국화재",
+     "title": "무배당 행복을 多주는 OK 운전자보험0910 · 상품요약서 · 2009-10-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a9f329ebfeb5dff3792144264b0fd4560af21135e190fa6d7ccfb238a6ce5356.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95092_0_20031001_file3.pdf",
-     "text_chars": 3457,
-     "indexed_at": "2026-12-08T05:42:18+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/69bbefe9bd8adc54637223b7f37ca5f05d6c149c7c1840ddf94cdf8f3281c2a2.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F125654956841597.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%96%89%EB%B3%B5%EC%9D%84+%E5%A4%9A%EC%A3%BC%EB%8A%94+OK%EC%9A%B4%EC%A0%84%EC%9E%90%EB%B3%B4%ED%97%98%280910%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 16633,
+     "indexed_at": "2026-12-10T02:24:17+00:00"
     }
    ]
   },
@@ -1113,7 +1113,7 @@
    "short": "암",
    "products": 545,
    "versions": 743,
-   "documents": 235,
+   "documents": 320,
    "insurers": [
     {
      "insurer": "현대해상",
@@ -1361,84 +1361,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "현대해상",
-     "title": "무배당하이라이프더블건강암보험(Hi2301)2종(3대진단비형) · 보험약관 · 2022-10-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2380ab3b6b7762e4f9696c8092cfa722a068fd5ce0da071fd02a455ad29e2e70.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202301/02721052ef5da2fa24c8c754e18f1024.pdf",
-     "text_chars": 101077,
-     "indexed_at": "2026-12-09T22:07:15+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "무배당현대하이라이프더블건강암보험(Hi2301)2종(3대진단비형) · 보험약관 · 2023-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/584c74dbb25254f2587bde8e74fc62b58d03e36fee3aba1a271545fd436037f3.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202301/72971713ac72bc0ef59ba58bfaf80de4.pdf",
-     "text_chars": 101126,
-     "indexed_at": "2026-12-09T22:05:57+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "무배당계속받는암보험(Hi2204)2종(세만기형) · 상품요약서",
+     "insurer": "흥국화재",
+     "title": "무배당 ON가족암보험 · 상품요약서 · 2011-09-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/07f9ab445523d5a119acbd87beda3d457fab18a7ba976ac8fb1e2a05fd8e868c.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202204/%28%EB%AC%B4%29%EA%B3%84%EC%86%8D%EB%B0%9B%EB%8A%94%EC%95%94%EB%B3%B4%ED%97%98%28Hi2204%29_2%EC%A2%85_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
-     "text_chars": 29646,
-     "indexed_at": "2026-12-09T03:39:10+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/27d75dee2af4318633d0ab74c0f961370338f4f47e2173211914d6270afb038f.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1327564668816975.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+ON%EA%B0%80%EC%A1%B1%EC%95%94%EB%B3%B4%ED%97%98+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_%EC%88%98%EC%A0%95.pdf",
+     "text_chars": 13250,
+     "indexed_at": "2026-12-10T02:23:29+00:00"
     },
     {
-     "insurer": "현대해상",
-     "title": "무배당계속받는암보험(Hi2204)1종(연만기갱신형) · 상품요약서",
+     "insurer": "흥국화재",
+     "title": "무배당 두 번 주는 암보험 · 상품요약서 · 2011-10-12",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3de244a8eb542a50f7830fba871227e948ddd75b9ccf1987cba4252c2c078c82.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202204/%28%EB%AC%B4%29%EA%B3%84%EC%86%8D%EB%B0%9B%EB%8A%94%EC%95%94%EB%B3%B4%ED%97%98%28Hi2204%29_1%EC%A2%85_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
-     "text_chars": 33605,
-     "indexed_at": "2026-12-09T03:39:07+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/ffb15be78d016776ad58df656474f6cffdb0c3b352174503040be0fb0e9da223.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1319762073914740.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EB%91%90+%EB%B2%88+%EC%A3%BC%EB%8A%94+%EC%95%94%EB%B3%B4%ED%97%98+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 13283,
+     "indexed_at": "2026-12-10T02:23:28+00:00"
     },
     {
-     "insurer": "현대해상",
-     "title": "무배당뉴계속받는암보험(Hi2401)2종(세만기형) · 상품요약서",
+     "insurer": "흥국화재",
+     "title": "무배당 두 번 주는암보험(1201) · 상품요약서 · 2012-01-09",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/22a476d3e64c77d5722492d783f1403fa09c4c78b0236a0f765cb6c52916fc84.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202401/1832cc0e59594064a2488f4c4bc5a0a4.pdf",
-     "text_chars": 38780,
-     "indexed_at": "2026-12-09T03:38:12+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/527b53cf4645f7ee4288fc08e4685e769a6ed932490ee1eef65b3bbc46968c7d.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1331889942163563.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EB%91%90+%EB%B2%88+%EC%A3%BC%EB%8A%94+%EC%95%94%EB%B3%B4%ED%97%98%281201%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 13277,
+     "indexed_at": "2026-12-10T02:23:19+00:00"
     },
     {
-     "insurer": "현대해상",
-     "title": "무배당뉴계속받는암보험(Hi2401)1종(연만기갱신형) · 상품요약서",
+     "insurer": "흥국화재",
+     "title": "무배당스페셜 암보험 · 상품요약서 · 2012-01-09",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/18da52625b0e305cf8c844e4ea15e993cfe4e0ab2a4fa001f29e22de77a9b915.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202401/c39206e94abeffbb9cd8f228480a2d99.pdf",
-     "text_chars": 45078,
-     "indexed_at": "2026-12-09T03:38:08+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/fd84c8e4551b9c6424ee10f7a6862538efc9956bb96bbb2c7326c2d040308a3c.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F132764519244414.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EC%8A%A4%ED%8E%98%EC%85%9C%EC%95%94%EB%B3%B4%ED%97%98+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C-hwp.pdf",
+     "text_chars": 20331,
+     "indexed_at": "2026-12-10T02:23:19+00:00"
     },
     {
-     "insurer": "현대해상",
-     "title": "무배당현대해상두배받는암보험(세만기형)(Hi2404) 1,2종 · 상품요약서",
+     "insurer": "흥국화재",
+     "title": "무배당 두 번주는 암보험(1204) · 상품요약서 · 2012-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/ed790d321e4b6d2cf100112c0c0e0926115a4e7ce2d5a49b27efb3ad2eccd03b.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202410/6c6ad4d73d05872be1945de29d57180a.pdf",
-     "text_chars": 25416,
-     "indexed_at": "2026-12-09T03:38:03+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/83280953f71e90ea5bded41cd04eae76e7f0f8d26b10cd4501f615d48221dd69.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1341970045473887.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EB%91%90+%EB%B2%88+%EC%A3%BC%EB%8A%94+%EC%95%94%EB%B3%B4%ED%97%98%281204%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_NEW.pdf",
+     "text_chars": 14733,
+     "indexed_at": "2026-12-10T02:23:18+00:00"
     },
     {
-     "insurer": "현대해상",
-     "title": "(무)현대해상두배받는암보험(연만기갱신형)(Hi2404) · 상품요약서",
+     "insurer": "흥국화재",
+     "title": "무배당 스페셜암보험(1204) · 상품요약서 · 2012-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/964afe15a309391389ed33c85dd4188ba802300b816949b658f9fc9545d2c6d0.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202501/45592a0a0ee8ad12e7181bb40aa3a4f5.pdf",
-     "text_chars": 23908,
-     "indexed_at": "2026-12-09T03:38:00+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4ee82f2e7eaefced081d6dc518fff0adf509ed0ffc08ef8538f80302dbbe5a86.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1341969206828194.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EC%8A%A4%ED%8E%98%EC%85%9C+%EC%95%94%EB%B3%B4%ED%97%98%281204%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_NEW.pdf",
+     "text_chars": 14686,
+     "indexed_at": "2026-12-10T02:23:18+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "무배당 일석이조(一石二鳥) 암보험 · 상품요약서 · 2012-04-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8ba9320c11b357e7c9bfabd728725e036ff3c85ecc6d784fe0e33b7173546eec.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1341968590264854.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EC%9D%BC%EC%84%9D%EC%9D%B4%EC%A1%B0%28%E4%B8%80%E7%9F%B3%E4%BA%8C%E9%B3%A5%29%EC%95%94%EB%B3%B4%ED%97%98_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_NEW.pdf",
+     "text_chars": 16709,
+     "indexed_at": "2026-12-10T02:23:18+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "무배당 두 번주는 암보험(1207) · 상품요약서 · 2012-08-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8405a46b947ac77a08c20e6f3869c370728f5d15ec922b27a107b77a7896402d.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1344847799844509.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EB%91%90+%EB%B2%88+%EC%A3%BC%EB%8A%94+%EC%95%94%EB%B3%B4%ED%97%98%281207%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 14672,
+     "indexed_at": "2026-12-10T02:23:17+00:00"
     }
    ]
   },
@@ -1448,7 +1448,7 @@
    "short": "뇌·심장",
    "products": 38,
    "versions": 49,
-   "documents": 28,
+   "documents": 32,
    "insurers": [
     {
      "insurer": "교보생명",
@@ -1648,6 +1648,46 @@
    ],
    "doc_samples": [
     {
+     "insurer": "흥국화재",
+     "title": "무배당 흥Good 모두 담은 뇌·심보장보험(23.11) · 상품요약서 · 2023-11-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/daf249c1a340ed3facaff127d33f20759d03fc7711c30aa686561f8f31c7025b.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1699836853264763.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5Good+%EB%AA%A8%EB%91%90+%EB%8B%B4%EC%9D%80+%EB%87%8C%C2%B7%EC%8B%AC%EB%B3%B4%EC%9E%A5%EB%B3%B4%ED%97%98%2823.11%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 22371,
+     "indexed_at": "2026-12-10T01:20:09+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "무배당 흥Good 모두 담은 뇌·심보장보험(24.04) · 상품요약서 · 2024-04-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d42e06e43c2382dd492f042bee3d04f6a465685601f5d66325ffa731a36f97b9.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F171291222784091.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5Good+%EB%AA%A8%EB%91%90+%EB%8B%B4%EC%9D%80+%EB%87%8C%C2%B7%EC%8B%AC%EB%B3%B4%EC%9E%A5%EB%B3%B4%ED%97%98%2824.04%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 22565,
+     "indexed_at": "2026-12-10T01:20:02+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "무배당 흥Good 모두 담은 뇌·심보장보험(24.08) · 상품요약서 · 2024-08-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/ee3350bc9a3c928fa06ed03523530c73aa60b7095525cab61044ba20888e9a6d.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1723627590977858.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5Good+%EB%AA%A8%EB%91%90+%EB%8B%B4%EC%9D%80+%EB%87%8C%C2%B7%EC%8B%AC%EB%B3%B4%EC%9E%A5%EB%B3%B4%ED%97%98%2824.08%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 25705,
+     "indexed_at": "2026-12-10T01:19:56+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "무배당 흥Good 모두 담은 뇌·심보장보험(24.01) · 상품요약서 · 2024-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/687c29bc2fb1952000c0fac9a36b90b879f213ad125467b6fcb47febf60088c0.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1705042320242462.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5Good+%EB%AA%A8%EB%91%90+%EB%8B%B4%EC%9D%80+%EB%87%8C%C2%B7%EC%8B%AC%EB%B3%B4%EC%9E%A5%EB%B3%B4%ED%97%98%2824.01%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 22354,
+     "indexed_at": "2026-12-10T01:19:53+00:00"
+    },
+    {
      "insurer": "롯데손해보험",
      "title": "(무) 뇌심보험(2604) · 사업방법서 · 2026-04-01",
      "kind": "business_method",
@@ -1686,46 +1726,6 @@
      "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/ns2604_yoyak.pdf",
      "text_chars": 15596,
      "indexed_at": "2026-12-08T22:12:46+00:00"
-    },
-    {
-     "insurer": "롯데손해보험",
-     "title": "(무) 뇌심보험(2604) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/627ad496b7f00db49781ab2f4c88d0c565c2ae9b15290a285eaf666a9cbb1d7f.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/CM_NS_YOYAK.pdf",
-     "text_chars": 16411,
-     "indexed_at": "2026-12-08T22:09:20+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 뇌심안심 간편건강보험(5년갱신형) · 보험약관 · 2025-11-17",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b44e2a7b826a4a5bc869b0fcfe13b4a4c0d685875612eeec731a62624470e35f.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=412619&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-06T22:40:44+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 뇌심안심 건강보험(5년갱신형) · 보험약관 · 2025-11-17",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/178c948b585302cb55b0188aabad4ae134366ad68e665e07407590f8a3bf9436.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=412614&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-06T22:38:24+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 뇌심안심 간편건강보험(10년갱신형) · 보험약관 · 2025-11-17",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/54e6768c28892c77a4ed1d58c7659fc0747572b9f0785272c35356cb99dcbbff.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=412610&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-06T22:36:58+00:00"
     }
    ]
   },
@@ -1735,7 +1735,7 @@
    "short": "종합건강",
    "products": 1795,
    "versions": 3770,
-   "documents": 673,
+   "documents": 760,
    "insurers": [
     {
      "insurer": "삼성화재",
@@ -1971,84 +1971,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "라이나생명",
-     "title": "(무)새로담는건강보험플러스BLUE(클래식)(해약환급금미지급형Ⅱ) · 상품요약서 · 2026-10-01",
+     "insurer": "흥국화재",
+     "title": "무배당 든든한 성인건강보험 · 상품요약서 · 2014-07-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/dc21c353daa0db25d054cc9c646ac595579622f0fbda83fd05e91e62b4722e22.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=45604&seq=3",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-09T22:08:05+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/baa9676d18da3b0cf1720b1f093c48186f2b80acca1ddb1a4c90672a8c2cab50.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1414397236799835.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9_%EB%93%A0%EB%93%A0%ED%95%9C_%EC%84%B1%EC%9D%B8%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_20141001.pdf",
+     "text_chars": 17014,
+     "indexed_at": "2026-12-10T02:19:08+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성화재 간편보험 3대질병 치료비(2410.1) 2종(납입면제,해약환급금 미지급형,간편고지) · 보험약관 · 2024-10-02",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b387893cf8439b8d15141159cf586666e890f481ac5e62b87dc0070f317869b6.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB420010_0_20241002_file1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-09T22:07:54+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성화재 건강보험 3대질병 치료비(2410.1) 1종(납입면제,해약환급금 미지급형,일반고지) · 보험약관 · 2024-11-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/5663f0622397c51dd293ec0898e8f8c9e1d4a83284cb086e87d86961bb0f916b.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB419010_0_20241101_file1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-09T22:06:26+00:00"
-    },
-    {
-     "insurer": "라이나생명",
-     "title": "(무)새로담는건강보험플러스GOLD(클래식)(해약환급금미지급형Ⅱ) · 상품요약서 · 2026-10-01",
+     "insurer": "흥국화재",
+     "title": "무배당 실속있는 성인건강보험(1501)(3종) · 상품요약서 · 2015-01-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/48410594818819e297b68acc059fcf988df343d05120945fdc60582240e52d52.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=45606&seq=3",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-09T22:06:03+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/27f6630bc4db75587aa377765eaf0483834c024db3b67a49ea4ea619bca8752a.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1421198461939215.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EC%8B%A4%EC%86%8D%EC%9E%88%EB%8A%94+%EC%84%B1%EC%9D%B8%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%281501%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 26947,
+     "indexed_at": "2026-12-10T02:18:59+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성화재 건강보험 3대질병 치료비(2410.1) 1종(납입면제,해약환급금 미지급형,일반고지) · 보험약관 · 2024-10-02",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2706aecdad2c5b1801f7cc31a3d97eee9a36da33ae4e526c79d152b7998e659b.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB419010_0_20241002_file1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-09T22:05:15+00:00"
-    },
-    {
-     "insurer": "라이나생명",
-     "title": "(무)새로담는간편건강보험(클래식)(3.2.5)(해약환급금미지급형Ⅱ) · 상품요약서 · 2026-10-01",
+     "insurer": "흥국화재",
+     "title": "무배당 실속있는 성인건강보험(1507)(2종) · 상품요약서 · 2015-07-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/6e49cd79729ae4312ea68997cd7c08aea83f39d6fc5059a53bc474e8b6ae7c7c.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=45670&seq=3",
-     "text_chars": 6928,
-     "indexed_at": "2026-12-08T22:15:11+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4c753919a60595cb45babbcbde25d5d860bc10070ffc50c81d595b092d966c78.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1441260827630202.pdf&TYPE=filedownX&FILE_EXT_NAME=26-28-+%EB%AC%B4%EB%B0%B0%EB%8B%B9_%EC%8B%A4%EC%86%8D%EC%9E%88%EB%8A%94_%EC%84%B1%EC%9D%B8%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%281507%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_20150701.pdf",
+     "text_chars": 33857,
+     "indexed_at": "2026-12-10T02:18:56+00:00"
     },
     {
-     "insurer": "라이나생명",
-     "title": "(무)새로담는간편건강보험(3.2.5)(해약환급금미지급형,갱신형) · 상품요약서 · 2026-10-01",
+     "insurer": "흥국화재",
+     "title": "무배당 실속있는 성인건강보험(1507)(3종)_20150901이후 · 상품요약서 · 2015-09-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/bf32541654ab768ea5fc0e77a8151f20c5adac10cf4c010ae4c286011467a463.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=45148&seq=6",
-     "text_chars": 2544,
-     "indexed_at": "2026-12-08T22:12:34+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/60ecad2630cca4f3931125aaf3f910c92ad3c36a13233d2807db46892aa8f1e3.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1441589798245638.pdf&TYPE=filedownX&FILE_EXT_NAME=26-28-+%EB%AC%B4%EB%B0%B0%EB%8B%B9_%EC%8B%A4%EC%86%8D%EC%9E%88%EB%8A%94_%EC%84%B1%EC%9D%B8%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%281507%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_20150701_20150901%EC%9D%B4%ED%9B%84.pdf",
+     "text_chars": 28556,
+     "indexed_at": "2026-12-10T02:18:53+00:00"
     },
     {
-     "insurer": "DB생명",
-     "title": "(무)백년친구 New 내가고른 건강보험(갱신형)(2404) · 상품요약서",
+     "insurer": "흥국화재",
+     "title": "무배당 일석이조(一石二鳥) 건강보험 · 상품요약서 · 2015-10-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/14793d25045861634f662a558b3e24ac71f738765fd4f0d7e827efff4b51724d.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=38487&seq=3",
-     "text_chars": 524,
-     "indexed_at": "2026-12-08T22:09:20+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/ebc6d276a5dee98b9101679c5219b7470c00d92a601301de7e8160fc920f291b.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1444034513931812.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9_%EC%9D%BC%EC%84%9D%EC%9D%B4%EC%A1%B0%28%E4%B8%80%E7%9F%B3%E4%BA%8C%E9%B3%A5%29_%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_20150930.pdf",
+     "text_chars": 17718,
+     "indexed_at": "2026-12-10T02:18:50+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "무배당 일석이조(一石二鳥) 건강보험(1601) · 상품요약서 · 2016-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/064d5d2b9e68fd3f08881604dd8d3d6ca76c64f932b9cd8dc052ad5e3d0be2f1.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1453277134992995.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9_%EC%9D%BC%EC%84%9D%EC%9D%B4%EC%A1%B0%28%E4%B8%80%E7%9F%B3%E4%BA%8C%E9%B3%A5%29_%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%281601%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 19016,
+     "indexed_at": "2026-12-10T02:18:46+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "무배당 일석이조(一石二鳥) 건강보험(1604) · 상품요약서 · 2016-04-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/fe857a9776a90e7f9ec2128c621a620a0c53cf41d9b16730b1a8455c946cb662.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1460353125936413.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9_%EC%9D%BC%EC%84%9D%EC%9D%B4%EC%A1%B0%28%E4%B8%80%E7%9F%B3%E4%BA%8C%E9%B3%A5%29_%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%281604%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 18973,
+     "indexed_at": "2026-12-10T02:18:42+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "무배당 양한방 생활안심 건강보험_1종 · 상품요약서 · 2016-06-13",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/ed5814d588f5045402835b0dd93b353ac9e46f87ca24042d8260e37cda29cf0e.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1478838413735894.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EC%96%91%ED%95%9C%EB%B0%A9+%EC%83%9D%ED%99%9C%EC%95%88%EC%8B%AC+%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 26394,
+     "indexed_at": "2026-12-10T02:18:40+00:00"
     }
    ]
   },
@@ -2058,7 +2058,7 @@
    "short": "종신·정기",
    "products": 617,
    "versions": 641,
-   "documents": 196,
+   "documents": 206,
    "insurers": [
     {
      "insurer": "DB생명",
@@ -2290,84 +2290,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "AIG손해보험",
-     "title": "무배당 우리가족 프리미엄 정기보험 · 상품요약서 · 2010-10-01",
+     "insurer": "흥국화재",
+     "title": "무배당 흥국화재 가족든든 정기보험 · 상품요약서 · 2020-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a535cce8a7b887f778fa11442253a9fb460fdca2821a16b8bec4b389d12c6f2a.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=6488&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 6293,
-     "indexed_at": "2026-12-08T05:41:42+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/910a893ee5d734054514fe3f331f8302d508bec3a7c71f8b5e83a45e755c7dea.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1586851276822181.pdf&TYPE=filedownX&FILE_EXT_NAME=L1958~60_3.%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC+%EA%B0%80%EC%A1%B1%EB%93%A0%EB%93%A0+%EC%A0%95%EA%B8%B0%EB%B3%B4%ED%97%98_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 8831,
+     "indexed_at": "2026-12-10T02:17:11+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "무배당 우리가족 프리미엄 정기보험1104 · 상품요약서 · 2011-04-01",
+     "insurer": "흥국화재",
+     "title": "무배당 흥국화재 가족든든 정기보험_20200615 이후 · 상품요약서 · 2020-06-15",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4ef191891f971e2fc76b9f1418ad2874dd5828a371d9a4f159948a04a5b051b7.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=7044&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 6299,
-     "indexed_at": "2026-12-08T05:41:36+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a5d081e32c376dcf08f0f92a89e6f823d54f71a6796f066b445a5862d7beb183.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1593068657401633.pdf&TYPE=filedownX&FILE_EXT_NAME=3.%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC+%EA%B0%80%EC%A1%B1%EB%93%A0%EB%93%A0+%EC%A0%95%EA%B8%B0%EB%B3%B4%ED%97%98_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_200615.pdf",
+     "text_chars": 8871,
+     "indexed_at": "2026-12-10T02:17:09+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "무배당 우리가족 프리미엄 정기보험1106 · 상품요약서 · 2012-07-01",
+     "insurer": "흥국화재",
+     "title": "무배당 흥국화재 가족든든 간편정기보험(20.08) · 상품요약서 · 2020-08-03",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b578aa52500b9bd6acab8d7a2829756f149065e2e1331de8a0dc85602377a9c3.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=6996&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 6273,
-     "indexed_at": "2026-12-08T05:41:30+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/32c2f6a42bdbf11b7b6328ab89251e9fa551b70542dc357aa6b5b85590789e20.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1597368238093540.pdf&TYPE=filedownX&FILE_EXT_NAME=L1998~2003_3.%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC+%EA%B0%80%EC%A1%B1%EB%93%A0%EB%93%A0+%EA%B0%84%ED%8E%B8%EC%A0%95%EA%B8%B0%EB%B3%B4%ED%97%98%2820.08%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_v2.pdf",
+     "text_chars": 13439,
+     "indexed_at": "2026-12-10T02:17:06+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 간편한 정기보험(2종(일반심사형)) · 상품요약서 · 2022-04-01",
+     "insurer": "흥국화재",
+     "title": "무배당 흥국화재 가족든든 간편정기보험(21.01) · 상품요약서 · 2021-01-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/049c519c303bb83c1369f225dffea7e0a008d9d8c0d852b2396d0ac28fcecbce.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=146697&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 7228,
-     "indexed_at": "2026-12-08T05:39:01+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/6801133c09379a7a668030f76da8efde07f987b9ab83d555ba970f361103a61c.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1610603506931395.pdf&TYPE=filedownX&FILE_EXT_NAME=L2073~8_%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC+%EA%B0%80%EC%A1%B1%EB%93%A0%EB%93%A0+%EA%B0%84%ED%8E%B8%EC%A0%95%EA%B8%B0%EB%B3%B4%ED%97%98%2821.01%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 13412,
+     "indexed_at": "2026-12-10T02:16:48+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 간편한 정기보험2212(2종(일반심사형)) · 상품요약서 · 2022-12-01",
+     "insurer": "흥국화재",
+     "title": "무배당 흥국화재 가족든든 간편정기보험(21.01)_20210401이후 · 상품요약서 · 2021-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a8bf7d17d6ea84c4d0e3295df6ece01d3cc28edcaf897d4f6d26e2216d8fcaed.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=181944&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 7294,
-     "indexed_at": "2026-12-08T05:38:44+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3a132c87b6388c4d9cfa1e414b0f2028d0a2835c0123d50cb5e9fae04a69f2ad.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1618360057215757.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC+%EA%B0%80%EC%A1%B1%EB%93%A0%EB%93%A0+%EA%B0%84%ED%8E%B8%EC%A0%95%EA%B8%B0%EB%B3%B4%ED%97%98%2821.01%29_20210401%EC%9D%B4%ED%9B%84_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 13409,
+     "indexed_at": "2026-12-10T02:16:41+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 간편한 정기보험(1종(간편고지형)) · 상품요약서 · 2022-04-01",
+     "insurer": "흥국화재",
+     "title": "무배당 흥국화재 가족든든 간편정기보험(21.01)_20210801이후 · 상품요약서 · 2021-08-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9c6b1bef59c7094b4d05c0cc2975a140e5bac4747d947beac81d1103a3f0fc38.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=146611&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 8149,
-     "indexed_at": "2026-12-08T05:34:42+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/6a50ec5d8bff35044cd5e219f54c873b6a385575b6d0c3bb3a54a79f34ed856c.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1628661312541318.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC+%EA%B0%80%EC%A1%B1%EB%93%A0%EB%93%A0+%EA%B0%84%ED%8E%B8%EC%A0%95%EA%B8%B0%EB%B3%B4%ED%97%98%2821.01%29_20210801%EC%9D%B4%ED%9B%84_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 13379,
+     "indexed_at": "2026-12-10T02:16:28+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 간편한 정기보험2212(1종(간편고지형)) · 상품요약서 · 2022-12-01",
+     "insurer": "흥국화재",
+     "title": "무배당 흥국화재 가족든든 간편정기보험(21.01)_20211012이후 · 상품요약서 · 2021-10-12",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/0c1eac442994391f62a522d087f22218d66bc99616f879a43ff73753c585bc61.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=181941&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 8156,
-     "indexed_at": "2026-12-08T05:34:24+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c3289d4200aa8f75e5369ec474289fc05d66acf23becfe6def3929457455c912.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1635123813017878.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC+%EA%B0%80%EC%A1%B1%EB%93%A0%EB%93%A0+%EA%B0%84%ED%8E%B8%EC%A0%95%EA%B8%B0%EB%B3%B4%ED%97%98%2821.01%29_20211012%EC%9D%B4%ED%9B%84_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 13466,
+     "indexed_at": "2026-12-10T02:16:25+00:00"
     },
     {
-     "insurer": "DB생명",
-     "title": "(무)간편한(325) 뉴-올케어 암종신보험(해약환급금 일부지급형)(2601) · 상품요약서 · 2026-10-01",
+     "insurer": "흥국화재",
+     "title": "무배당 흥국화재 가족든든 간편정기보험(21.01)_20220101이후 · 상품요약서 · 2022-01-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/424f6e1242115bf4f116c5700f57e76d63189ca211a930e47484bcc0a2cfefb9.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=43755&seq=5",
-     "text_chars": 31550,
-     "indexed_at": "2026-12-07T22:09:53+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/ba7d971f99a9fcb8694da6b82f5dee9e3ee28c66a8ae292441242e2a7f0506cc.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1642054235746957.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC+%EA%B0%80%EC%A1%B1%EB%93%A0%EB%93%A0+%EA%B0%84%ED%8E%B8%EC%A0%95%EA%B8%B0%EB%B3%B4%ED%97%98%2821.01%29_20220101%EC%9D%B4%ED%9B%84_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 13465,
+     "indexed_at": "2026-12-10T02:15:53+00:00"
     }
    ]
   },
@@ -2377,7 +2377,7 @@
    "short": "어린이·태아",
    "products": 642,
    "versions": 934,
-   "documents": 139,
+   "documents": 196,
    "insurers": [
     {
      "insurer": "삼성화재",
@@ -2581,84 +2581,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "현대해상",
-     "title": "무배당현대해상다이렉트굿앤굿어린이치아보험(Hi2601) · 보험약관 · 2026-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/662b8e4c84ac071e308179ed4073ba74415261f1c12c72528ef260dcd19b3ff0.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202602/4dbb1d7754873735d10e12138f3054f1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-08T22:09:54+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "무배당현대해상굿앤굿어린이치아보험(Hi2601) · 보험약관 · 2026-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/7775bb51b0155f4165366c09d3972e743b01eaba32821d476f3ba86d16e3d1d6.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260109094454933.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-08T22:09:02+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성메디컬자녀보험Ⅱ_2종 · 상품요약서 · 2001-04-02",
+     "insurer": "흥국화재",
+     "title": "무배당 행복을 多주는 어린이 저축보험 · 상품요약서 · 2009-08-10",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/1ad209c12d762d48033a4599a35a7c8e1295c4dda594fc9df180bc79476b5bc7.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95021_1_20010402_file3.pdf",
-     "text_chars": 2721,
-     "indexed_at": "2026-12-08T05:42:22+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/be4bb7d639c3d163be28878531759717f50dad972b9a9571bc973b4b77eff89a.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1249971900463761.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%96%89%EB%B3%B5%EC%9D%84+%EB%8B%A4%28%E5%A4%9A%29%EC%A3%BC%EB%8A%94+%EC%96%B4%EB%A6%B0%EC%9D%B4+%EC%A0%80%EC%B6%95%EB%B3%B4%ED%97%98+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 11718,
+     "indexed_at": "2026-12-10T02:24:20+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "프라임 내사랑자녀보험Ⅲ · 상품요약서 · 2001-04-02",
+     "insurer": "흥국화재",
+     "title": "무배당 행복을 多주는 어린이보험0910 · 상품요약서 · 2009-10-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d4ef13a756b94fb4f8ee37a1ae0f9a1a4f2ae7d5afef886c7a8004594a1f6abf.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/94010_0_20010402_file3.pdf",
-     "text_chars": 2923,
-     "indexed_at": "2026-12-08T05:42:21+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/65274f331e44c57f8f6eaa79ad1e64aa90253720e6e47ec6a50f972e9b146920.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1256549010131181.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%96%89%EB%B3%B5%EC%9D%84+%EB%8B%A4%28%E5%A4%9A%29%EC%A3%BC%EB%8A%94+%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B3%B4%ED%97%98%280910%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 11260,
+     "indexed_at": "2026-12-10T02:24:18+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 i-touch자녀보험Ⅲ · 상품요약서 · 2003-10-01",
+     "insurer": "흥국화재",
+     "title": "무배당 행복을 多주는 어린이보험1002 · 상품요약서 · 2010-02-08",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b37f508fea047f8c5724234809340cffb32ffc28d288b44d6dd89d1294bb4f06.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95093_0_20031001_file3.pdf",
-     "text_chars": 3477,
-     "indexed_at": "2026-12-08T05:42:18+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/0d274d6afcd56352b136022ac7ff24f04411fcca01c341eea2d2909aa004f740.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1267661693719897.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9_%ED%96%89%EB%B3%B5%EC%9D%84_%EB%8B%A4%28%E5%A4%9A%29%EC%A3%BC%EB%8A%94_%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B3%B4%ED%97%98%281002%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C%28%EC%B5%9C%EC%A2%85%29.pdf",
+     "text_chars": 13858,
+     "indexed_at": "2026-12-10T02:24:14+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성메디컬자녀보험Ⅴ · 상품요약서 · 2003-10-01",
+     "insurer": "흥국화재",
+     "title": "무배당 행복을 多주는 어린이보험(1002)_20100301이후 · 상품요약서 · 2010-03-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/816ac890f3344a307f0e589ef74165a48682f5f7af2f34ff615105f2432ac152.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95090_0_20031001_file3.pdf",
-     "text_chars": 4398,
-     "indexed_at": "2026-12-08T05:42:18+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c41b73d9757698268c144702c8d0b8813ebdebeca19727062ada3cb147dd3d31.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1329352419778949.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%96%89%EB%B3%B5%EC%9D%84+%EB%8B%A4%28%E5%A4%9A%29%EC%A3%BC%EB%8A%94+%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B3%B4%ED%97%98%281002%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C%28%EC%B5%9C%EC%A2%85%29.pdf",
+     "text_chars": 13858,
+     "indexed_at": "2026-12-10T02:24:05+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "[방카]무배당 삼성자녀사랑저축보험 · 상품요약서 · 2003-12-04",
+     "insurer": "흥국화재",
+     "title": "무배당 행복을 多주는 어린이보험1004 · 상품요약서 · 2010-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/0206c24f0bae5ac57ecf17c9efed00644bfe0221438332c1b9e66baec1d473dd.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95107_0_20031204_file3.pdf",
-     "text_chars": 3589,
-     "indexed_at": "2026-12-08T05:42:17+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/007f1b7c6575feb8b7b0ffb10e1513a7249c0dc68449780a0c3b6e69a24942dd.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1294047748056995.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%96%89%EB%B3%B5%EC%9D%84+%EB%8B%A4%28%E5%A4%9A%29%EC%A3%BC%EB%8A%94+%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B3%B4%ED%97%98%281004%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 14871,
+     "indexed_at": "2026-12-10T02:24:02+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 아이터치자녀보험(0505.4) · 상품요약서 · 2005-05-01",
+     "insurer": "흥국화재",
+     "title": "무배당 행복을 多주는 어린이보험1002_20100301이후 · 상품요약서 · 2010-03-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a14922632e58aae4ea2095e14bf8089152ff527b142cff1a6e5d183c360af722.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95126_0_20050501_file3.pdf",
-     "text_chars": 4362,
-     "indexed_at": "2026-12-08T05:42:15+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3b87ff41da1824bc5b9fa369010eca4e5b71334d816b5f958560cb1fec613961.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1294219734778904.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%96%89%EB%B3%B5%EC%9D%84+%EB%8B%A4%28%E5%A4%9A%29%EC%A3%BC%EB%8A%94+%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B3%B4%ED%97%98%281002%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 13858,
+     "indexed_at": "2026-12-10T02:24:00+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "무배당 행복을 多주는 어린이보험(1004)_20110124이후 · 상품요약서 · 2011-01-24",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4efa0e656c5a486c7452f34fbc7acc995728316152c3de7347e17474a355f891.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1296004498206368.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%96%89%EB%B3%B5%EC%9D%84+%EB%8B%A4%28%E5%A4%9A%29%EC%A3%BC%EB%8A%94+%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B3%B4%ED%97%98%281004%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 16058,
+     "indexed_at": "2026-12-10T02:23:57+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "무배당 행복을 다(多)주는 어린이보험(1106) · 상품요약서 · 2011-06-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/268d4f962b2111455c3cc7dbe00e6552d588c957f64edaa7a98fb84cc34a83a5.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1313730688421316.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%96%89%EB%B3%B5%EC%9D%84+%EB%8B%A4%28%E5%A4%9A%29%EC%A3%BC%EB%8A%94+%EC%96%B4%EB%A6%B0%EC%9D%B4%EB%B3%B4%ED%97%98%281106%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 9192,
+     "indexed_at": "2026-12-10T02:23:35+00:00"
     }
    ]
   },
@@ -2668,7 +2668,7 @@
    "short": "자동차",
    "products": 232,
    "versions": 5876,
-   "documents": 150,
+   "documents": 173,
    "insurers": [
     {
      "insurer": "삼성화재",
@@ -2844,84 +2844,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "KB손해보험",
-     "title": "KB모바일하루자동차보험 · 보험약관 · 2026-10-25",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/e47d34b68b550f2263cc9893ed422507df49c5660b32ce294e4339efb6b7e434.txt",
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=25_261025_Haru_m.pdf",
-     "text_chars": 94642,
-     "indexed_at": "2026-12-09T22:06:29+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "외화표시자동차보험 · 상품요약서 · 1962-12-31",
+     "insurer": "흥국화재",
+     "title": "무배당 초유(超You)보험0904(자동차) · 상품요약서 · 2009-06-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/68105e6f0fc964f40c8941795607138832dcbcec802d84e1be900e3bfceebf81.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/20006_0_20150601_file3.pdf",
-     "text_chars": 7128,
-     "indexed_at": "2026-12-08T05:42:24+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/1678d1472a8eaf4038f965d8d1bed26a845cbe5d86a0d7679d972ac8d75d507f.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1244530650250394.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EC%B4%88%EC%9C%A0%EB%B3%B4%ED%97%98%280904%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_0906%EC%9D%B4%ED%9B%84.pdf",
+     "text_chars": 29878,
+     "indexed_at": "2026-12-10T02:24:22+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "개인용자동차보험 · 상품요약서 · 1994-07-26",
+     "insurer": "흥국화재",
+     "title": "무배당 초유(超You)보험0904(자동차) · 상품요약서 · 2009-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/419e2d7014c2e2a43ab945976241ffcf6b0d1bac9b2c5da4a1e11daf6930a0b0.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/20001_0_19940726_file3.pdf",
-     "text_chars": 3241,
-     "indexed_at": "2026-12-08T05:42:23+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/e69f300658a4488f26545eec113ea377fa62639f680906db377e44b1f2d5fdaa.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1239170127178372.pdf&TYPE=filedownX&FILE_EXT_NAME=%EC%B4%88%EC%9C%A0%28%E8%B6%85You%29%EB%B3%B4%ED%97%980904_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 34912,
+     "indexed_at": "2026-12-10T02:24:21+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "영업용자동차보험 · 상품요약서 · 1989-07-01",
+     "insurer": "흥국화재",
+     "title": "마이카자동차보험 · 상품요약서 · 2018-01-31",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/f61939e15850f870ab61d908ab855734f890ae3a8e885ca755e53aa7c6433ac4.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/20003_0_19890701_file3.pdf",
-     "text_chars": 3292,
-     "indexed_at": "2026-12-08T05:42:23+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/5ebef6ce7faa6ccc10e2a9500a0b0a89678a7e0c495750293677f31c36d58353.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1517984162569291.pdf&TYPE=filedownX&FILE_EXT_NAME=%EC%9E%90%EB%8F%99%EC%B0%A8%EB%B3%B4%ED%97%98_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 7579,
+     "indexed_at": "2026-12-10T02:18:09+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "애니카플러스자동차보험 · 상품요약서 · 1999-08-24",
+     "insurer": "흥국화재",
+     "title": "마이카자동차보험 · 상품요약서 · 2019-01-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/23c77613a3294410326cf71ebda29166c6d2b435eea1ea2b18ea6215a793ccd7.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/20015_0_19990824_file3.pdf",
-     "text_chars": 2739,
-     "indexed_at": "2026-12-08T05:42:22+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/531f52f636c59a219b43c79bd926f045012eac80d7555b25df10fa281b4fa119.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F154744887935882.pdf&TYPE=filedownX&FILE_EXT_NAME=%EC%9E%90%EB%8F%99%EC%B0%A8%EB%B3%B4%ED%97%98%2B%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 7621,
+     "indexed_at": "2026-12-10T02:17:42+00:00"
     },
     {
-     "insurer": "롯데손해보험",
-     "title": "롯데하우머치인터넷개인용자동차보험 · 상품요약서 · 2004-07-01",
+     "insurer": "흥국화재",
+     "title": "마이카자동차보험 · 상품요약서 · 2020-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/87d28dc2ae81fefbef28c7fa0f1040601bce2e11dbf77a5a8fc0a9afdce3759a.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/drive_driver(2303_2)_yoy.pdf",
-     "text_chars": 78712,
-     "indexed_at": "2026-12-08T05:42:18+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8768c5270a8502dd124f06eb4e5d699f031e967cc8e2bbf1175a4f57cab3a16c.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1585553280796388.pdf&TYPE=filedownX&FILE_EXT_NAME=%EC%9E%90%EB%8F%99%EC%B0%A8%EB%B3%B4%ED%97%98+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 7624,
+     "indexed_at": "2026-12-10T02:17:21+00:00"
     },
     {
-     "insurer": "롯데손해보험",
-     "title": "롯데하우머치인터넷업무용자동차보험 · 상품요약서 · 2004-07-01",
+     "insurer": "흥국화재",
+     "title": "자동차취급업자보험 · 상품요약서 · 2020-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/f49be3516331c51553ed4234570da8ec2d0933e0dc2bed08bbaa3d8b17e213f8.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/carsum_20230901.pdf",
-     "text_chars": 7736,
-     "indexed_at": "2026-12-08T05:42:16+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c88656e1ec105d2a4d33464bf38813915b7762a19f78572ce12f5a0b4f50fd62.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1590974872853277.pdf&TYPE=filedownX&FILE_EXT_NAME=%EC%9E%90%EB%8F%99%EC%B0%A8%EB%B3%B4%ED%97%98+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 7720,
+     "indexed_at": "2026-12-10T02:17:03+00:00"
     },
     {
-     "insurer": "롯데손해보험",
-     "title": "하우머치 더블플러스 업무용 자동차보험 · 상품요약서 · 2008-05-27",
+     "insurer": "흥국화재",
+     "title": "자동차취급업자보험 · 상품요약서 · 2021-11-10",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/10dcdecbe1e46b370b21c5c764b419751f2bd38d5bdd2f5f501547bc574c000d.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/FCKFilesFile/sangpum/carsummary_20130401.pdf",
-     "text_chars": 6865,
-     "indexed_at": "2026-12-08T05:42:09+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9003cf83f9361b880f7436f4bb0917330958d1096d0c013637ea2606a3a581ba.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1636427646043314.pdf&TYPE=filedownX&FILE_EXT_NAME=%EC%9E%90%EB%8F%99%EC%B0%A8%EB%B3%B4%ED%97%98%2B%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 7801,
+     "indexed_at": "2026-12-10T02:16:07+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "마이카자동차보험 · 상품요약서 · 2022-06-08",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3d73d6ea098188484b3ab7ba2c8b072aae115ef44c6240c8fdb717a26b99af0f.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1654562167081603.pdf&TYPE=filedownX&FILE_EXT_NAME=%EC%9E%90%EB%8F%99%EC%B0%A8%EB%B3%B4%ED%97%98+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 7919,
+     "indexed_at": "2026-12-10T02:15:57+00:00"
     }
    ]
   },
@@ -2931,7 +2931,7 @@
    "short": "치아",
    "products": 161,
    "versions": 271,
-   "documents": 82,
+   "documents": 114,
    "insurers": [
     {
      "insurer": "흥국화재",
@@ -3143,84 +3143,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "롯데손해보험",
-     "title": "(무) 롯데 치아도보장하는 상해보험(1504) · 상품요약서 · 2015-04-01",
+     "insurer": "흥국화재",
+     "title": "무배당 이튼튼한 치아보험(2종_세만기형) · 상품요약서 · 2017-09-11",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/638a33c0aac8684290165e854b534ca8e58be1529557046f9d01c1bb32d8e11a.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/tooth_1504_yoy.pdf",
-     "text_chars": 12965,
-     "indexed_at": "2026-12-08T22:15:01+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4266a163be01b885b07ed76ba7cc04abac0371cf0b4e7ef7f63f3fac341b2bea.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1506041807606365.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EC%9D%B4%ED%8A%BC%ED%8A%BC%ED%95%9C+%EC%B9%98%EC%95%84%EB%B3%B4%ED%97%98_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 14359,
+     "indexed_at": "2026-12-10T02:18:19+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 튼튼한 NEW 치아보험2212(1종) · 보험약관 · 2023-04-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/dfab9649cc283a7f97fbef79cffb78564aebe5f2257d26bf01847ed70672cf60.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=202365&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 96749,
-     "indexed_at": "2026-12-08T22:14:27+00:00"
-    },
-    {
-     "insurer": "롯데손해보험",
-     "title": "(무) 롯데 치아도보장하는 상해보험(1501) · 상품요약서 · 2015-01-07",
+     "insurer": "흥국화재",
+     "title": "무배당 이튼튼한 치아보험(2종_세만기형)_20171001이후 · 상품요약서 · 2017-10-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d026fc5036965ba7bf51a5ac7f46af584460d982a182431acff9b65630928c88.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/tooth_1501_yoy.pdf",
-     "text_chars": 12792,
-     "indexed_at": "2026-12-08T22:14:04+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/7d91a5b154dcbee20cdb4a6e29f4e77caef305972ff90a40a264c36fc97986b4.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1514523118728819.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EC%9D%B4%ED%8A%BC%ED%8A%BC%ED%95%9C+%EC%B9%98%EC%95%84%EB%B3%B4%ED%97%98_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 17317,
+     "indexed_at": "2026-12-10T02:18:18+00:00"
     },
     {
-     "insurer": "현대해상",
-     "title": "무배당현대해상밝게웃는얼굴치아보험(연만기갱신형)(Hi2601) · 보험약관 · 2026-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/76e319a612fbaa294ba92dd65e4734e083bcdf82db0b4e9863cb7a3e076c8151.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260112143112718.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-08T22:12:11+00:00"
-    },
-    {
-     "insurer": "롯데손해보험",
-     "title": "(무) let:care 치아보험(2604) · 상품요약서 · 2026-04-01",
+     "insurer": "흥국화재",
+     "title": "무배당 일석이조(一石二鳥) 이튼튼한 치아보험 · 상품요약서 · 2018-06-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/0e8fd1dc44992a6b915c1af5452982e1a00629c66e7d8e516b5002294b0c86f3.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/4_care_tooth_2604_yoy.pdf",
-     "text_chars": 17788,
-     "indexed_at": "2026-12-08T22:12:01+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/db48ae7365e63ae4c0ad9c55996ccce7cbdb7318626a3e1d0f02819ad6869c48.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1528692223410357.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EC%9D%BC%EC%84%9D%EC%9D%B4%EC%A1%B0%28%E4%B8%80%E7%9F%B3%E4%BA%8C%E9%B3%A5%29+%EC%9D%B4%ED%8A%BC%ED%8A%BC%ED%95%9C+%EC%B9%98%EC%95%84%EB%B3%B4%ED%97%98_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 9859,
+     "indexed_at": "2026-12-10T02:18:01+00:00"
     },
     {
-     "insurer": "현대해상",
-     "title": "무배당현대해상다이렉트굿앤굿어린이치아보험(Hi2601) · 보험약관 · 2026-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/662b8e4c84ac071e308179ed4073ba74415261f1c12c72528ef260dcd19b3ff0.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202602/4dbb1d7754873735d10e12138f3054f1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-08T22:09:54+00:00"
+     "insurer": "흥국화재",
+     "title": "무배당 일석이조(一石二鳥) 이튼튼한 치아보험(1808) · 상품요약서 · 2018-08-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d02cec5a43833818836646cd9b69d90146faf3d5560fb3d255459c0c8b7b2237.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1533779570176894.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EC%9D%BC%EC%84%9D%EC%9D%B4%EC%A1%B0%28%E4%B8%80%E7%9F%B3%E4%BA%8C%E9%B3%A5%29+%EC%9D%B4%ED%8A%BC%ED%8A%BC%ED%95%9C+%EC%B9%98%EC%95%84%EB%B3%B4%ED%97%98%281808%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 10051,
+     "indexed_at": "2026-12-10T02:18:01+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG x TOSS 다이렉트 치아보험2106(2종) · 보험약관 · 2023-04-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a93ba12efb35f080419e0e362db73dabcc5349df2ad1f61540bba138b193427b.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=202654&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 98232,
-     "indexed_at": "2026-12-08T22:09:25+00:00"
+     "insurer": "흥국화재",
+     "title": "무배당 이튼튼한 치아보험(1810)(2종 세만기형) · 상품요약서 · 2018-10-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/6120963f40fd47c6d7625ea098e1234b7291010712c75d2814f34457989c3297.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1539138864623310.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EC%9D%B4%ED%8A%BC%ED%8A%BC%ED%95%9C+%EC%B9%98%EC%95%84%EB%B3%B4%ED%97%98%281810%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 17317,
+     "indexed_at": "2026-12-10T02:17:58+00:00"
     },
     {
-     "insurer": "현대해상",
-     "title": "무배당현대해상굿앤굿어린이치아보험(Hi2601) · 보험약관 · 2026-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/7775bb51b0155f4165366c09d3972e743b01eaba32821d476f3ba86d16e3d1d6.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260109094454933.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-08T22:09:02+00:00"
+     "insurer": "흥국화재",
+     "title": "무배당 일석이조(一石二鳥) 이튼튼한 치아보험(1810) · 상품요약서 · 2018-10-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/6b69f462ca0364b484ee8dc6fb2b39a8179b5f51f5177901a31aba2124d70d56.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1539136631864273.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EC%9D%BC%EC%84%9D%EC%9D%B4%EC%A1%B0%28%E4%B8%80%E7%9F%B3%E4%BA%8C%E9%B3%A5%29+%EC%9D%B4%ED%8A%BC%ED%8A%BC%ED%95%9C+%EC%B9%98%EC%95%84%EB%B3%B4%ED%97%98%281810%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 10055,
+     "indexed_at": "2026-12-10T02:17:56+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "무배당 흥국화재 이튼튼한 치아보험(1901)(1종 갱신형) · 상품요약서 · 2019-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/dfc9c462681f1955a9c3df6ab64ad1043b7f4bd9bb2757a4722f50dacdbcfd78.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1547169939069226.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC+%EC%9D%B4%ED%8A%BC%ED%8A%BC%ED%95%9C+%EC%B9%98%EC%95%84%EB%B3%B4%ED%97%98%281901%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 21073,
+     "indexed_at": "2026-12-10T02:17:41+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "무배당 일석이조(一石二鳥) 이튼튼한 치아보험(1901) · 상품요약서 · 2019-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/e1ca19d9506c10e26e03e012058f3d5bdcaafa7d98736d0abe158bea33d1156c.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1547169860252589.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EC%9D%BC%EC%84%9D%EC%9D%B4%EC%A1%B0%28%E4%B8%80%E7%9F%B3%E4%BA%8C%E9%B3%A5%29+%EC%9D%B4%ED%8A%BC%ED%8A%BC%ED%95%9C+%EC%B9%98%EC%95%84%EB%B3%B4%ED%97%98%281901%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 10749,
+     "indexed_at": "2026-12-10T02:17:39+00:00"
     }
    ]
   },
@@ -3230,7 +3230,7 @@
    "short": "치매·간병",
    "products": 282,
    "versions": 370,
-   "documents": 93,
+   "documents": 161,
    "insurers": [
     {
      "insurer": "현대해상",
@@ -3462,84 +3462,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성의료간병(중년플랜)보험Ⅱ · 상품요약서 · 2003-01-01",
+     "insurer": "흥국화재",
+     "title": "무배당 힘이되는 간병보험1004 · 상품요약서 · 2010-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b791ad7f4604ca27005b8e3500df5a66e1fe2c606e3123be2d739f87f13d42d4.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95077_0_20030101_file3.pdf",
-     "text_chars": 3585,
-     "indexed_at": "2026-12-08T05:42:20+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/09038b662a22f918571b414d4b560acbced6a3dab9f8186638861375f1b7262d.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1294102568443150.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9E%98%EC%9D%B4%EB%90%98%EB%8A%94%EA%B0%84%EB%B3%91%EB%B3%B4%ED%97%98%281004%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 10534,
+     "indexed_at": "2026-12-10T02:24:05+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성애니케어간병보험Ⅱ · 상품요약서 · 2003-10-01",
+     "insurer": "흥국화재",
+     "title": "무배당 힘이되는 간병보험_20100301이후 · 상품요약서 · 2010-03-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2e751a3dc2d1bb38b1bf0d125d59e38f2ed12be8c8f3bf610ff2c712b2786d7a.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95094_0_20031001_file3.pdf",
-     "text_chars": 5740,
-     "indexed_at": "2026-12-08T05:42:19+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a3d2e21924dc091d3985f31ee155c57380af3c7eebc129752878d997d95364a3.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1294220482337284.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9E%98%EC%9D%B4%EB%90%98%EB%8A%94%EA%B0%84%EB%B3%91%EB%B3%B4%ED%97%98+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 10484,
+     "indexed_at": "2026-12-10T02:23:59+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성명품 해피라이프간병보험(0505) · 상품요약서 · 2005-05-01",
+     "insurer": "흥국화재",
+     "title": "무배당 행복한 인생 간병보험 · 상품요약서 · 2013-04-08",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c529568080a36faf96ab028ede888c563fdfbb3dd34fad6cf6438d8774e4f8c6.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95154_0_20050501_file3.pdf",
-     "text_chars": 4660,
-     "indexed_at": "2026-12-08T05:42:14+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/f7d78427520cc22119ee81277dfb52155f1f42154fe1bd332d429123b58f49ff.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1368001392883508.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%96%89%EB%B3%B5%ED%95%9C%EC%9D%B8%EC%83%9D%EA%B0%84%EB%B3%91%EB%B3%B4%ED%97%98+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 22890,
+     "indexed_at": "2026-12-10T02:22:59+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 장기간병 삼성CI보험(0505.2) · 상품요약서 · 2005-05-01",
+     "insurer": "흥국화재",
+     "title": "무배당 행복한 인생 간병보험(1310) · 상품요약서 · 2013-10-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/6dd256b4f669a9e7904580b9518d40f79b7d110a5983f9184d9257d63b5071db.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95139_0_20050501_file3.pdf",
-     "text_chars": 8371,
-     "indexed_at": "2026-12-08T05:42:14+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b45b7d0fc04e6363f454718eb618dfb89f58075848e2cdf72e49bb5feb970573.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1381888485292266.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%96%89%EB%B3%B5%ED%95%9C+%EC%9D%B8%EC%83%9D+%EA%B0%84%EB%B3%91%EB%B3%B4%ED%97%98%281310%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 23650,
+     "indexed_at": "2026-12-10T02:22:58+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 장기간병 삼성라이프케어보험(0505.2) · 상품요약서 · 2005-05-01",
+     "insurer": "흥국화재",
+     "title": "무배당 행복한 인생 간병보험(1404) · 상품요약서 · 2014-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/538e987c6b646d9510d8e9bd75e2849a560835a5a2f963bea065a12351830320.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95136_0_20050501_file3.pdf",
-     "text_chars": 8408,
-     "indexed_at": "2026-12-08T05:42:14+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/e3479c8f74adab69ea45eaa6d182ac0085752a0d71a1e209483ed3725a6b7c83.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1398837946862867.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%96%89%EB%B3%B5%ED%95%9C+%EC%9D%B8%EC%83%9D+%EA%B0%84%EB%B3%91%EB%B3%B4%ED%97%98%281404%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_%EC%9D%B8%EC%87%84%EB%B3%B8_20140429.pdf",
+     "text_chars": 22485,
+     "indexed_at": "2026-12-10T02:19:09+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "세이프 치매 보험 · 상품요약서 · 2010-01-01",
+     "insurer": "흥국화재",
+     "title": "무배당 행복한 인생 간병보험(1407) · 상품요약서 · 2014-07-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/5411a8a5110e5b28b4cfb37d727ee94b7983c93608412647c8cc44a611a5db1f.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=6903&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 1096,
-     "indexed_at": "2026-12-08T05:41:53+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/12f96afa21e6b242514f8c03614ea7ca372f27502f39abae92e474ecd5efb016.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1412153401701519.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%96%89%EB%B3%B5%ED%95%9C+%EC%9D%B8%EC%83%9D+%EA%B0%84%EB%B3%91%EB%B3%B4%ED%97%98%281407%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_20141001.pdf",
+     "text_chars": 18992,
+     "indexed_at": "2026-12-10T02:19:08+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "AIG 치매보험 · 상품요약서 · 2014-02-01",
+     "insurer": "흥국화재",
+     "title": "무배당 행복한 인생 간병보험(1501) · 상품요약서 · 2015-01-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/731c09f7219f21bdf5c8b4e6c76f4784bef000a3d5e3a456e1faf5df507a27cf.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=7119&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 4192,
-     "indexed_at": "2026-12-08T05:41:23+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/6b733e576090d609ce5242fa8d5279add679bb482b650f922f310ed03b6d5027.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F142120291171218.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%96%89%EB%B3%B5%ED%95%9C+%EC%9D%B8%EC%83%9D+%EA%B0%84%EB%B3%91%EB%B3%B4%ED%97%98%281501%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 18103,
+     "indexed_at": "2026-12-10T02:18:58+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "AIG 간병보험 · 상품요약서 · 2014-02-01",
+     "insurer": "흥국화재",
+     "title": "무배당 행복한 인생 간병보험(1504) · 상품요약서 · 2015-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/1be03fcf066218a10a18b917a4fc642e17d415b5bc4717514bba4a83d08ccc1a.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=7116&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 4308,
-     "indexed_at": "2026-12-08T05:41:22+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/fb076222324032098bd4f795de3e7a232dc67701859eb8a31096789d539e8332.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1428926329677800.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9_%ED%96%89%EB%B3%B5%ED%95%9C_%EC%9D%B8%EC%83%9D_%EA%B0%84%EB%B3%91%EB%B3%B4%ED%97%98%281504%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 22855,
+     "indexed_at": "2026-12-10T02:18:57+00:00"
     }
    ]
   },
@@ -3549,7 +3549,7 @@
    "short": "연금·저축",
    "products": 2651,
    "versions": 3113,
-   "documents": 237,
+   "documents": 432,
    "insurers": [
     {
      "insurer": "현대해상",
@@ -3793,84 +3793,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "KB라이프생명",
-     "title": "KB 트리플 레벨업 연금보험 무배당(미보증형) · 상품요약서",
+     "insurer": "흥국화재",
+     "title": "연금저축손해보험 평생행복보험0710 · 상품요약서 · 2007-10-08",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3a8eab67538b0d3c1917088847b6811e3e561ef074630c94e02130ccb9c5c72d.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=42220&seq=4",
-     "text_chars": 20868,
-     "indexed_at": "2026-12-09T22:05:09+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/7da5f1d450fb2913914cdde6bc24ecd760828f4d3ce3fbc646f555dadc9d6d0d.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1478594038806763.pdf&TYPE=filedownX&FILE_EXT_NAME=0710+%EC%97%B0%EA%B8%88%EC%A0%80%EC%B6%95%EC%86%90%ED%95%B4%EB%B3%B4%ED%97%98+%ED%8F%89%EC%83%9D%ED%96%89%EB%B3%B5%EB%B3%B4%ED%97%98+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 8682,
+     "indexed_at": "2026-12-10T02:24:26+00:00"
     },
     {
-     "insurer": "KB라이프생명",
-     "title": "KB 세번의 약속 연금보험 Plus 무배당(보증형) · 상품요약서",
+     "insurer": "흥국화재",
+     "title": "연금저축손해보험 평생행복보험0904 · 상품요약서 · 2009-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9c06b61c11f7d89033a5408a9520789b05e552903ad4b91dedaabc2815f9c2d0.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=42720&seq=4",
-     "text_chars": 21940,
-     "indexed_at": "2026-12-08T22:14:17+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/7545c0f29286b579900a548f0929e7abd343089afc75c6b1bda0997f734743ac.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1239172645088261.pdf&TYPE=filedownX&FILE_EXT_NAME=%EC%97%B0%EA%B8%88%EC%A0%80%EC%B6%95%EC%86%90%ED%95%B4%EB%B3%B4%ED%97%98+%ED%8F%89%EC%83%9D%ED%96%89%EB%B3%B5%EB%B3%B4%ED%97%980904_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 9902,
+     "indexed_at": "2026-12-10T02:24:22+00:00"
     },
     {
-     "insurer": "KB라이프생명",
-     "title": "KB 세번의 약속 e연금보험 Plus 무배당(보증형) · 상품요약서",
+     "insurer": "흥국화재",
+     "title": "무배당 행복을 多주는 어린이 저축보험 · 상품요약서 · 2009-08-10",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/55358e03a7fd1d69f74b6a675e318ade1152644c2e41cc00078e60c265d599cd.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=43301&seq=3",
-     "text_chars": 21927,
-     "indexed_at": "2026-12-08T22:13:25+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/be4bb7d639c3d163be28878531759717f50dad972b9a9571bc973b4b77eff89a.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1249971900463761.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%96%89%EB%B3%B5%EC%9D%84+%EB%8B%A4%28%E5%A4%9A%29%EC%A3%BC%EB%8A%94+%EC%96%B4%EB%A6%B0%EC%9D%B4+%EC%A0%80%EC%B6%95%EB%B3%B4%ED%97%98+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 11718,
+     "indexed_at": "2026-12-10T02:24:20+00:00"
     },
     {
-     "insurer": "흥국생명",
-     "title": "(무)흥국생명 드림저축보험2407 · 상품요약서",
+     "insurer": "흥국화재",
+     "title": "연금저축손해보험 평생행복보험0908 · 상품요약서 · 2009-08-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/1ac5e9b0121f3abdceff647118420a5c6fd22f52c020fa58aabf7812fedb51d3.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=39663&seq=9",
-     "text_chars": 33938,
-     "indexed_at": "2026-12-08T22:09:24+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/95cc5afac717ea24a32ed0b05f5fe6f5e6e693fd415abd2a6c5743b51f90c6ef.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1249878419877117.pdf&TYPE=filedownX&FILE_EXT_NAME=%EC%97%B0%EA%B8%88%EC%A0%80%EC%B6%95%EC%86%90%ED%95%B4%EB%B3%B4%ED%97%98+%ED%8F%89%EC%83%9D%ED%96%89%EB%B3%B5%EB%B3%B4%ED%97%98%280908%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 6594,
+     "indexed_at": "2026-12-10T02:24:20+00:00"
     },
     {
-     "insurer": "교보생명",
-     "title": "개인연금저축교보로연금보험 · 상품요약서",
+     "insurer": "흥국화재",
+     "title": "무배당 스페셜저축보험0908 · 상품요약서 · 2009-08-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/1a4e579b5ae8e8fe2ce4a15ef2183bf4f077efaad3e99123aab29a9c7c74569a.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=13857&seq=19",
-     "text_chars": 17252,
-     "indexed_at": "2026-12-08T22:07:55+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/5170fbaef60bc74d56c3a6aab333c4b64957c4b4782b83a7a91316644a54d531.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1249878963197929.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EC%8A%A4%ED%8E%98%EC%85%9C+%EC%A0%80%EC%B6%95%EB%B3%B4%ED%97%98%280908%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 11379,
+     "indexed_at": "2026-12-10T02:24:19+00:00"
     },
     {
-     "insurer": "교보생명",
-     "title": "(무)교보사랑저축보험 · 상품요약서",
+     "insurer": "흥국화재",
+     "title": "무배당 스페셜저축보험0910 · 상품요약서 · 2009-10-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/32e24d18e843acc98df403ec88a90f27b7ca95caa04d94df9220613f1c637590.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=13863&seq=16",
-     "text_chars": 13087,
-     "indexed_at": "2026-12-08T05:42:26+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/77694e553c88250bd5b2c3e3e66bcce705499dad1b46fe31537b174eae408056.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1267756541085231.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EC%8A%A4%ED%8E%98%EC%85%9C+%EC%A0%80%EC%B6%95%EB%B3%B4%ED%97%98%280910%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 11641,
+     "indexed_at": "2026-12-10T02:24:18+00:00"
     },
     {
-     "insurer": "교보생명",
-     "title": "교보청년저축보험(무배당) · 상품요약서",
+     "insurer": "흥국화재",
+     "title": "무배당 행복적립 저축보험 · 상품요약서 · 2009-10-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/e84a260b4044bda9b164c73fa4ac218d8412f0401b70b13c8c0be060f38aed22.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=37044&seq=7",
-     "text_chars": 13401,
-     "indexed_at": "2026-12-08T05:42:26+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2b45a74867010a34a6aacfcdf80c30174e0068b0b81150e31d5be7cd90f3149c.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1294046465190340.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%96%89%EB%B3%B5%EC%A0%81%EB%A6%BD+%EC%A0%80%EC%B6%95%EB%B3%B4%ED%97%98+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 12857,
+     "indexed_at": "2026-12-10T02:24:16+00:00"
     },
     {
-     "insurer": "삼성생명",
-     "title": "삼성 기업복지연금보험(2601)(무배당) · 상품요약서",
+     "insurer": "흥국화재",
+     "title": "연금저축손해보험 세테크연금보험 · 상품요약서 · 2009-12-08",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/62703c841856a2583bd0020aa58e315e3f40dffe461ca4cae40453e62b26d592.txt",
-     "source_url": "https://pub.insure.or.kr/FileDown.do?fileNo=31629&seq=6",
-     "text_chars": 19325,
-     "indexed_at": "2026-12-08T05:42:26+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d2c9ab869b498d2aec31c3e7a73ef73a6a4865aeff445c1a2ce4a884429ccec7.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1261995138905505.pdf&TYPE=filedownX&FILE_EXT_NAME=%EC%97%B0%EA%B8%88%EC%A0%80%EC%B6%95%EC%86%90%ED%95%B4%EB%B3%B4%ED%97%98+%EC%84%B8%ED%85%8C%ED%81%AC%EC%97%B0%EA%B8%88%EB%B3%B4%ED%97%98+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 7092,
+     "indexed_at": "2026-12-10T02:24:16+00:00"
     }
    ]
   },
@@ -3880,7 +3880,7 @@
    "short": "여행",
    "products": 106,
    "versions": 1749,
-   "documents": 131,
+   "documents": 259,
    "insurers": [
     {
      "insurer": "DB손해보험",
@@ -4064,84 +4064,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "삼성화재",
-     "title": "무배당 절약형 새시대레저보험_2종 · 상품요약서 · 2001-10-08",
+     "insurer": "흥국화재",
+     "title": "국내여행보험 · 상품요약서 · 2009-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8cb2e32e38f6ad0ed4810d382712925527d5b36b2fa827cc0e4857e670dabfd4.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95048_1_20011008_file3.pdf",
-     "text_chars": 1918,
-     "indexed_at": "2026-12-08T05:42:22+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d066af37f4639e488892f9f5fca25812823fa0ca190a7537f4c219279bd7fddc.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F129110074241898.pdf&TYPE=filedownX&FILE_EXT_NAME=%EA%B5%AD%EB%82%B4%EC%97%AC%ED%96%89%EB%B3%B4%ED%97%98_1.%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 3980,
+     "indexed_at": "2026-12-10T02:24:15+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "삼성명품해외여행보험 · 상품요약서 · 2006-04-01",
+     "insurer": "흥국화재",
+     "title": "국내여행보험 · 상품요약서 · 2009-10-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/20b24dae8c5daad29278cbbf16b930d21321c447441b4c720dad049e4c8b6f44.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/50902_0_20060401_file3.pdf",
-     "text_chars": 2032,
-     "indexed_at": "2026-12-08T05:42:13+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b00601279c5c59ecb38a4b999ce1f71393e590258cb15bf6034a819704d00e20.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1291100824925574.pdf&TYPE=filedownX&FILE_EXT_NAME=%EA%B5%AD%EB%82%B4%EC%97%AC%ED%96%89%EB%B3%B4%ED%97%98_1.%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 3876,
+     "indexed_at": "2026-12-10T02:24:15+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "삼성명품국내여행보험 · 상품요약서 · 2006-04-01",
+     "insurer": "흥국화재",
+     "title": "해외여행보험 · 상품요약서 · 2009-12-22",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/82938792e6daa65ccf535a9d8a23b8733a3dc4b70eca981428479de1e526c8d3.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/50901_0_20060401_file3.pdf",
-     "text_chars": 1751,
-     "indexed_at": "2026-12-08T05:42:12+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2ea9f9cf771639b5ea54304e98a553bde93733e0eb9f8df4b302e08fc19e67e1.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1329442768559250.pdf&TYPE=filedownX&FILE_EXT_NAME=141+%ED%95%B4%EC%99%B8%EC%97%AC%ED%96%89+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 3983,
+     "indexed_at": "2026-12-10T02:24:15+00:00"
     },
     {
-     "insurer": "롯데손해보험",
-     "title": "롯데국내여행보험 · 상품요약서 · 2011-04-01",
+     "insurer": "흥국화재",
+     "title": "해외여행보험 · 상품요약서 · 2009-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2615c5a6c8ad5898ae3484319440e8599474ff0a9b3de97dbea9f9aed2d41110.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/FCKFilesFile/sangpum/lotte_tour_20110401_yoy.pdf",
-     "text_chars": 2695,
-     "indexed_at": "2026-12-08T05:41:36+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/ba326f8fb6aeb563d119b993dbc08dd15d37e82bd56d5de861e2fdc5b4ecbfd6.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1291101322867736.pdf&TYPE=filedownX&FILE_EXT_NAME=%ED%95%B4%EC%99%B8%EC%97%AC%ED%96%89%EB%B3%B4%ED%97%98_1.%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 4041,
+     "indexed_at": "2026-12-10T02:24:14+00:00"
     },
     {
-     "insurer": "롯데손해보험",
-     "title": "롯데해외여행보험 · 상품요약서 · 2011-04-01",
+     "insurer": "흥국화재",
+     "title": "국내여행보험 · 상품요약서 · 2010-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/52b3e77218ebd7f239cdf8d462d951403e50781eaee43615a6ee05d197b21393.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/FCKFilesFile/sangpum/lotte_htour_20110401_yoy.pdf",
-     "text_chars": 2707,
-     "indexed_at": "2026-12-08T05:41:36+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/88f0562bfaeae18890363934ebf831a1ed552082ac4370b77450d0730b99552c.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1291097574688182.pdf&TYPE=filedownX&FILE_EXT_NAME=%EA%B5%AD%EB%82%B4%EC%97%AC%ED%96%89%EB%B3%B4%ED%97%98_1.%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 3314,
+     "indexed_at": "2026-12-10T02:23:58+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "트래블가드 차이나 여행보험 · 상품요약서 · 2011-08-01",
+     "insurer": "흥국화재",
+     "title": "해외여행보험 · 상품요약서 · 2010-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d53a71974e6ea08e3a0f0f6411528a3ab9c9350a9b575c751510f916e5bb90ac.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=6780&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 4699,
-     "indexed_at": "2026-12-08T05:41:35+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/693ea047d143a167724f2167316c307675074b1bfb83b022df7eae02f86f57c7.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1291097857091852.pdf&TYPE=filedownX&FILE_EXT_NAME=%ED%95%B4%EC%99%B8%EC%97%AC%ED%96%89%EB%B3%B4%ED%97%98_1.%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 3436,
+     "indexed_at": "2026-12-10T02:23:58+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "트래블가드 여행자 지킴이 보험 · 상품요약서 · 2014-07-15",
+     "insurer": "흥국화재",
+     "title": "국내여행보험 · 상품요약서 · 2011-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/49a3ed52e78da70035191ff0ccc2a419f5afd1abaf1f00a075170dac01bf37a9.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=6840&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 5394,
-     "indexed_at": "2026-12-08T05:41:20+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a64d59e2eb0fd078db55cb711b28c6da9063b8c1b8d70a43855fa8f06e37404c.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1310021816489456.pdf&TYPE=filedownX&FILE_EXT_NAME=142+%EA%B5%AD%EB%82%B4%EC%97%AC%ED%96%89%EB%B3%B4%ED%97%98_1.%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 3303,
+     "indexed_at": "2026-12-10T02:23:26+00:00"
     },
     {
-     "insurer": "KB손해보험",
-     "title": "MyPlan국내여행보험 · 상품요약서 · 2015-03-12",
+     "insurer": "흥국화재",
+     "title": "국내여행보험 · 상품요약서 · 2011-08-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/e9661f109022dc7ad8cd400ffcefff04b2d06b709269378c67a5b4c0b8d2218a.txt",
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20150312_15303_3.pdf",
-     "text_chars": 1950,
-     "indexed_at": "2026-12-08T05:41:13+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/95089c45fe54d08e8828ff3fb36a9662c2e9de36eeb2600becd443ad600f6ded.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1313570603676457.pdf&TYPE=filedownX&FILE_EXT_NAME=%EA%B5%AD%EB%82%B4%EC%97%AC%ED%96%89%EB%B3%B4%ED%97%98_1.%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 3294,
+     "indexed_at": "2026-12-10T02:23:26+00:00"
     }
    ]
   },
@@ -4406,7 +4406,7 @@
    "short": "화재·재물",
    "products": 2953,
    "versions": 6621,
-   "documents": 770,
+   "documents": 1452,
    "insurers": [
     {
      "insurer": "삼성화재",
@@ -4582,84 +4582,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성화재 간편보험 3대질병 치료비(2410.1) 2종(납입면제,해약환급금 미지급형,간편고지) · 보험약관 · 2024-10-02",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b387893cf8439b8d15141159cf586666e890f481ac5e62b87dc0070f317869b6.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB420010_0_20241002_file1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-09T22:07:54+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성화재 건강보험 3대질병 치료비(2410.1) 1종(납입면제,해약환급금 미지급형,일반고지) · 보험약관 · 2024-11-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/5663f0622397c51dd293ec0898e8f8c9e1d4a83284cb086e87d86961bb0f916b.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB419010_0_20241101_file1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-09T22:06:26+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성화재 건강보험 3대질병 치료비(2410.1) 1종(납입면제,해약환급금 미지급형,일반고지) · 보험약관 · 2024-10-02",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2706aecdad2c5b1801f7cc31a3d97eee9a36da33ae4e526c79d152b7998e659b.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB419010_0_20241002_file1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-09T22:05:15+00:00"
-    },
-    {
-     "insurer": "롯데손해보험",
-     "title": "(무) let:care 화재배상책임보험(2604) · 상품요약서 · 2026-04-01",
+     "insurer": "흥국화재",
+     "title": "주택화재보험 · 상품요약서 · 2009-09-15",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a7df4a16e8224198e3c2bbdf6b59798b2e9d40de918a3e23e11b2cee21f2c6ba.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/fire_yoyak.pdf",
-     "text_chars": 9927,
-     "indexed_at": "2026-12-08T22:13:16+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/0713354d3edae4928c09c5400c8b6b393c4afa865e31931a3a0e81fab830d4f6.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1291102801481766.pdf&TYPE=filedownX&FILE_EXT_NAME=%EC%A3%BC%ED%83%9D%ED%99%94%EC%9E%AC%EB%B3%B4%ED%97%98_1.%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 3491,
+     "indexed_at": "2026-12-10T02:24:16+00:00"
     },
     {
-     "insurer": "롯데손해보험",
-     "title": "(무) let:care 화재배상책임보험(2604) · 상품요약서 · 2026-07-01",
+     "insurer": "흥국화재",
+     "title": "주택화재보험 · 상품요약서 · 2009-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/54d6f15751c9cf3b11b49b11166bade82d88608959c5cb92b3c46ff86971c40d.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/care_fireloss(2604B)_yoyak.pdf",
-     "text_chars": 9927,
-     "indexed_at": "2026-12-08T22:09:58+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b0380a382625ecd43f50b65825dbb38a624b8e871e2a74f2a4f1f0b3ef401900.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F129110275662278.pdf&TYPE=filedownX&FILE_EXT_NAME=%EC%A3%BC%ED%83%9D%ED%99%94%EC%9E%AC%EB%B3%B4%ED%97%98_1.%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 3460,
+     "indexed_at": "2026-12-10T02:24:14+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성화재 다이렉트 치아보험(2601.10)(자동갱신형) · 보험약관 · 2026-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3be6858b8210f2547f851c3e62b645c30c1e983c17dd533f506b1be0fa652746.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB212100_0_20260101_file1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-08T22:07:33+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "삼성명품주택화재보험 · 상품요약서 · 2005-07-01",
+     "insurer": "흥국화재",
+     "title": "무배당 스페셜화재저축보험 · 상품요약서 · 2010-10-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/53e058ee02e5ffcd69f0d9dcf0104d244c96f983586fa7ebe451051bf2f430fc.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/01901_0_20050701_file3.pdf",
-     "text_chars": 2969,
-     "indexed_at": "2026-12-08T05:42:13+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/92c729527bbe574ac98123d32064021b2994490805473146a33fd7f0ef32c731.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1291105373535888.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EC%8A%A4%ED%8E%98%EC%85%9C%ED%99%94%EC%9E%AC%EC%A0%80%EC%B6%95%EB%B3%B4%ED%97%98+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 10221,
+     "indexed_at": "2026-12-10T02:24:06+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "[방카]무배당 삼성명품 화재보험Ⅰ(0904) · 상품요약서 · 2009-04-01",
+     "insurer": "흥국화재",
+     "title": "주택화재보험 · 상품요약서 · 2010-04-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/94ec17398a0bd6773784cdebfbd98ba0625204027e08899e22d7fd6d08471491.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/95373_0_20090401_file3.pdf",
-     "text_chars": 3693,
-     "indexed_at": "2026-12-08T05:42:04+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9083c2df26dbee33a699360373642abf765053feff18b3c2d9f92a34d8b74b50.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1291102864562484.pdf&TYPE=filedownX&FILE_EXT_NAME=%EC%A3%BC%ED%83%9D%ED%99%94%EC%9E%AC%EB%B3%B4%ED%97%98_1.%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 3345,
+     "indexed_at": "2026-12-10T02:23:58+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "무배당 뉴스페셜화재저축보험 · 상품요약서 · 2011-01-03",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/622a27a23d832a30707f6ff88a94401c87fab51480cc20e6a5d87cd52ee2787f.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1294296669523529.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EB%89%B4%EC%8A%A4%ED%8E%98%EC%85%9C%ED%99%94%EC%9E%AC%EC%A0%80%EC%B6%95%EB%B3%B4%ED%97%98+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 10743,
+     "indexed_at": "2026-12-10T02:23:57+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "무배당 뉴스페셜 화재저축보험(1106) · 상품요약서 · 2011-06-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/f5ea922864a332835180ad4a91506f41b9b4642ba74526bd9ab59e524361b685.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1308137641132990.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EB%89%B4%EC%8A%A4%ED%8E%98%EC%85%9C+%ED%99%94%EC%9E%AC%EC%A0%80%EC%B6%95%EB%B3%B4%ED%97%98%281106%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 11522,
+     "indexed_at": "2026-12-10T02:23:47+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "무배당 뉴스페셜화재저축보험(1104) · 상품요약서 · 2011-04-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/38e626ea1c71b6c56026c4aab2eebbee19d5f75e86326bf83a87554637643d01.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1305191519302317.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EB%89%B4%EC%8A%A4%ED%8E%98%EC%85%9C%ED%99%94%EC%9E%AC%EC%A0%80%EC%B6%95%EB%B3%B4%ED%97%98%281104%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 11484,
+     "indexed_at": "2026-12-10T02:23:45+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "(무) 뉴스페셜화재저축보험(1108) · 상품요약서 · 2011-08-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/91dd7ce49df572dc92f101abd1a4d8cf361d52ef5c0a2f35652b8b9629633286.txt",
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1312954083776961.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EB%89%B4%EC%8A%A4%ED%8E%98%EC%85%9C+%ED%99%94%EC%9E%AC%EC%A0%80%EC%B6%95%EB%B3%B4%ED%97%98%281108%29+%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf",
+     "text_chars": 10173,
+     "indexed_at": "2026-12-10T02:23:30+00:00"
     }
    ]
   }
