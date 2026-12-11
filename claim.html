@@ -504,6 +504,7 @@ const S = {
   fssQuery: '', fssTopic: '전체', fssLimit: 12,
   trafficCase: null, checked: new Set(), claimOverride: null,
   prodIndex: null, prod: null, prodInsurer: 'insurer-001', prodQuery: '',
+  claimProduct: null,
   prodGroup: '', prodStatus: '', prodLimit: 20, prodOpen: new Set(),
   cats: [], hiddenCats: {}, sec: "", assoc: null, type: null, liveNewDocs: [],
   liveAgency: '전체', liveCat: '전체', liveQuery: '', liveLimit: 12, docNew: []
@@ -1698,12 +1699,42 @@ function bind(){
   };
 }
 
+/* ---------------------------------------------------------------- 상품 맥락 프리필 */
+/* 상품 상세의 "이 상품으로 청구 판정"으로 들어온 경우 — claim.html?product=<KEY>&category=<보종>을
+   읽어 그 상품의 보험사로 1단계를 맞추고, 상품 배너를 1단계 위에 보여준다(사용성 3차 개선 2026-12-11).
+   검수 §6: DB손해보험 상품에서 들어갔는데도 삼성화재·3세대 기본값으로 표시되던 문제를 고친다.
+   세대는 상품에서 알 수 없다(가입 시기 기준) — 기본값 그대로 두고 사용자가 직접 고르게 한다. */
+async function prefillClaimProduct(){
+  const q = new URLSearchParams(location.search);
+  const key = (q.get('product') || '').trim();
+  const catParam = (q.get('category') || '').trim();
+  if (!/^[A-Za-z0-9_-]{8,64}$/.test(key)) return;
+  let d = null;
+  try { const r = await fetch(`data/site/product/${encodeURIComponent(key)}.json`, {cache:'no-cache'}); if (r.ok) d = await r.json(); } catch { /* 상품을 못 읽으면 기본 화면 그대로 둔다 */ }
+  if (!d || !d.n) return;
+  const knownCat = (id) => (S.cats.find(c => c.id === id) || S.hiddenCats[id] || null);
+  const catId = (catParam && knownCat(catParam)) ? catParam : ((d.c && knownCat(d.c)) ? d.c : (catParam || d.c || ''));
+  const catName = (knownCat(catId) || {}).name || catId || '';
+  S.claimProduct = { key, cat: catId, catName, name: d.n, insurer: d.in || '', insurerId: d.i || '' };
+  if (d.i && S.providers.some(p => p.id === d.i)) S.insurer = d.i;
+  const sec = document.querySelector('#myins');
+  if (!sec) return;
+  const banner = document.createElement('div');
+  banner.setAttribute('role', 'status');
+  banner.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:12px 14px;margin-bottom:18px;border:1px solid var(--line-strong);border-radius:10px;font-size:13px;line-height:1.6';
+  const isIndemnity = catId === 'indemnity_health';
+  banner.innerHTML = `<b>이 상품으로 판정 중</b><span>${esc(d.in || '')} · ${esc(d.n)}</span>${catName ? `<span style="border:1px solid var(--line-strong);border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:600">${esc(catName)}</span>` : ''} ${tip('상품 상세에서 들어왔습니다. 보험사는 이 상품의 보험사로 맞췄습니다. 세대는 가입 시기로 직접 고르세요 — 판정은 세대 표준 구조를 기준으로 하며, 실제 계약의 특약·한도는 증권으로 확인해야 합니다.' + (isIndemnity ? '' : ' 이 보종은 실손 세대 계산이 아니라 특약·한도 확인이 중심입니다.'), '상품 맥락')}<a href="product.html?k=${esc(key)}">상품 상세로 돌아가기</a><button type="button" data-clear-claim-product style="background:none;border:none;padding:0;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;font:inherit">상품 선택 해제</button>`;
+  sec.insertBefore(banner, sec.firstChild);
+  banner.querySelector('[data-clear-claim-product]').onclick = () => { location.href = 'claim.html'; };
+}
+
 /* ---------------------------------------------------------------- init */
 (async function init(){
   /* v3.js(공용 심볼 해석표)는 이 스크립트 뒤에 로드된다 — 붙은 뒤에 그린다(§18). */
   for (let i = 0; i < 80 && !window.LI; i += 1) await new Promise((r) => setTimeout(r, 25));
   if (window.LI && window.LI.brandsReady) await window.LI.brandsReady;
   await loadAll();
+  await prefillClaimProduct();
   S.searchIndex = buildSearchIndex();
   bind();
   renderStats();
@@ -1731,6 +1762,26 @@ function bind(){
   renderFssChips();
   renderFss();
   document.documentElement.classList.add('is-ready');
+})();
+
+/* 푸터에 "렛츠 허브로 돌아가기" 링크 추가 (사용성 3차 개선 2026-12-11) —
+   푸터는 js/v3.js가 채우므로, 이미 채워졌으면 바로 붙이고 아니면 채워질 때까지 감시한다. */
+(function addHubLink(){
+  const mount = () => {
+    const f = document.querySelector('#site-footer');
+    if (!f || f.querySelector('[data-hub-link]')) return true;
+    if (!f.children.length && !f.textContent.trim()) return false;
+    const a = document.createElement('a');
+    a.href = 'https://pyw31337.github.io/lets/';
+    a.textContent = '렛츠 허브로 돌아가기';
+    a.setAttribute('data-hub-link', '');
+    f.appendChild(a);
+    return true;
+  };
+  if (!mount()) {
+    const f = document.querySelector('#site-footer');
+    if (f) new MutationObserver((_, obs) => { if (mount()) obs.disconnect(); }).observe(f, { childList: true, subtree: true });
+  }
 })();
 </script>
 <script src="js/v3.js?v=20261209p"></script>

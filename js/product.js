@@ -298,6 +298,7 @@
           </div>
           <div class="pd-head__actions">
             <button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="pickBtn">비교 담기</button>
+            <a class="btn-v3 btn-v3--sm" href="${ROOT}claim.html?product=${esc(d.k)}&category=${esc(d.c)}">이 상품으로 청구 판정</a>
             ${lT || lS ? `<a class="btn-v3 btn-v3--sm" href="${esc((lT || lS).url)}" target="_blank" rel="noopener">최신 원문 열기</a>` : ""}
           </div>
         </div>
@@ -399,7 +400,7 @@
               <div class="pd-card__title">${esc(d.in)} 지급 사례</div>
               <b id="insCaseTitle">보험사별 사례 보기</b>
             </a>
-            <a class="pd-card pd-case-link" href="${ROOT}claim.html">
+            <a class="pd-card pd-case-link" href="${ROOT}claim.html?product=${esc(d.k)}&category=${esc(d.c)}">
               <div class="pd-card__title">내 사고에 해당하나?</div>
               <b>청구 판정에서 확인하기</b>
               <span>판정이 아니라 참고값입니다.</span>
@@ -466,5 +467,26 @@
     setTimeout(fillPub, 0);
   }
 
+  /* 푸터에 "렛츠 허브로 돌아가기" 링크 추가 (사용성 3차 개선 2026-12-11) —
+     푸터는 js/v3.js가 채우므로, 이미 채워졌으면 바로 붙이고 아니면 채워질 때까지 감시한다. */
+  function addHubLink() {
+    const mount = () => {
+      const f = document.querySelector("#site-footer");
+      if (!f || f.querySelector("[data-hub-link]")) return true;
+      if (!f.children.length && !f.textContent.trim()) return false;
+      const a = document.createElement("a");
+      a.href = "https://pyw31337.github.io/lets/";
+      a.textContent = "렛츠 허브로 돌아가기";
+      a.setAttribute("data-hub-link", "");
+      f.appendChild(a);
+      return true;
+    };
+    if (!mount()) {
+      const f = document.querySelector("#site-footer");
+      if (f) new MutationObserver((_, obs) => { if (mount()) obs.disconnect(); }).observe(f, { childList: true, subtree: true });
+    }
+  }
+
   boot();
+  addHubLink();
 })();
