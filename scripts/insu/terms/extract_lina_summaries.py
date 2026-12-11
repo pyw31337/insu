@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""라이나생명 상품요약서 → 텍스트 추출 → 문서 색인(data/insu_document_index.json) 등록.
+
+가입연령·특이사항은 사이트 빌더가 색인된 요약서 텍스트에서 읽는다. 라이나 공시실 수집본(data/terms)의
+상품별 '가장 최근 요약서' 1건씩을 받아(판매중 먼저, 요청 간격 1초, robots.txt 준수) 텍스트로 바꾸고
+색인에 넣는다. 멱등: 이미 색인된 source_url 은 건너뛴다. 원본 PDF 는 WORK_DIR/raw/<sha256>.pdf(커밋 안 함),
+텍스트는 data/insu/document_text/<sha256>.txt(gitignore, 원문은 insu-archive 브랜치 동기화 대상).
+
+사용
+    python3 scripts/insu/terms/extract_lina_summaries.py [--limit N]
+"""
+from __future__ import annotations
+import argparse, hashlib, json, subprocess, sys, tempfile
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import DATA, WORK_DIR, PoliteClient  # noqa: E402
+
+INS = "insurer-023"
+INDEX = DATA / "insu_document_index.json"
+TEXT_DIR = DATA / "insu" / "document_text"
+RAW = WORK_DIR / "raw"
+
+
+def pdf_text(blob: bytes) -> str:
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+        f.write(blob); f.flush()
+        p = subprocess.run(["pdftotext", "-layout", f.name, "-"], capture_output=True, timeout=60)
+    return p.stdout.decode("utf-8", "ignore")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(); ap.add_argument("--limit", type=int, default=100000); a = ap.parse_args()
+    cat = json.loads((DATA / "terms" / f"{INS}.json").read_text(encoding="utf-8"))
+    base = cat["base"].rstrip("/")
+    best: dict[str, dict] = {}
+    for v in cat["versions"]:
+        if "summary" not in (v.get("docs") or {}):
+            continue
+        n = v["product_name"]
+        if n not in best or v["sale_start"] > best[n]["sale_start"]:
+            best[n] = v
+    todo = sorted(best.values(), key=lambda v: (not v.get("on_sale"), v["sale_start"]), reverse=False)
+    idx = json.loads(INDEX.read_text(encoding="utf-8"))
+    docs = idx["documents"]
+    have = {d.get("source_url") for d in docs}
+    client = PoliteClient(min_interval=1.0)
+    TEXT_DIR.mkdir(parents=True, exist_ok=True); RAW.mkdir(parents=True, exist_ok=True)
+    added = 0
+    for v in todo:
+        if added >= a.limit:
+            break
+        url = base + v["docs"]["summary"]
+        if url in have:
+            continue
+        try:
+            _, _, blob = client.request(url, timeout=90)
+        except Exception as e:  # noqa: BLE001 — 한 건 실패는 기록만 하고 다음으로
+            print("건너뜀", url, e.__class__.__name__); continue
+        sha = hashlib.sha256(blob).hexdigest()
+        (RAW / f"{sha}.pdf").write_bytes(blob)
+        text = pdf_text(blob)
+        (TEXT_DIR / f"{sha}.txt").write_text(text, encoding="utf-8")
+        docs.append({
+            "sha256": sha, "title": f"{v['product_name']} · 상품요약서 · {v['sale_start']}",
+            "file_name": url.rsplit("/", 1)[-1], "format": "pdf", "extractor": "pdftotext",
+            "text_chars": len(text), "truncated": False, "bytes": len(blob), "low_value": len(text) < 200,
+            "document_kinds": ["product_summary"], "insurer_id": INS, "insurer": "라이나생명",
+            "product_name": v["product_name"], "product_code": v.get("product_code"), "product_group": "",
+            "doc_kind": "product_summary", "sale_start": v["sale_start"], "sale_end": v.get("sale_end"),
+            "version_status": "판매중" if v.get("on_sale") else "판매중지", "source_url": url,
+            "source_system": "라이나생명 상품공시실", "indexed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "origin": "lina-disclosure", "text_path": f"insu/document_text/{sha}.txt",
+        })
+        have.add(url); added += 1
+        if added % 50 == 0:
+            print(f"{added}건 처리", flush=True)
+    # 색인 집계는 실제 문서 목록에서 다시 센다(RULE #75)
+    idx["count"] = len(docs)
+    c = idx.setdefault("counts", {})
+    c["documents"] = len(docs)
+    c["with_insurer"] = sum(1 for d in docs if d.get("insurer"))
+    c["text_extracted"] = sum(1 for d in docs if d.get("text_chars"))
+    c["low_value"] = sum(1 for d in docs if d.get("low_value"))
+    c["with_product"] = sum(1 for d in docs if d.get("product_name"))
+    c["total_text_chars"] = sum(d.get("text_chars") or 0 for d in docs)
+    c["kinds"] = dict(Counter(d.get("doc_kind") for d in docs))
+    c["by_insurer"] = dict(sorted(Counter(d.get("insurer") for d in docs).items()))
+    INDEX.write_text(json.dumps(idx, ensure_ascii=False, indent=0), encoding="utf-8")
+    print(f"색인 추가 {added}건 · 전체 {len(docs)}건")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
