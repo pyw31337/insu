@@ -74,6 +74,7 @@
     <div class="mp-step" id="s1">
       <div class="mp-step__head"><span class="mp-step__no">01</span><span class="mp-step__title">보험사</span><span class="mp-step__sum" id="sum1"></span></div>
       <div class="mp-chips" id="insurers"><span class="mp-note">불러오는 중…</span></div>
+      <p class="mp-note">목록에 없는 보험사는 아직 상품을 수집하지 못한 곳입니다. <a class="link-quiet" href="coverage.html">수집 현황</a>에서 이유와 공식 공시실 링크를 확인하세요.</p>
     </div>
 
     <div class="mp-step" id="s2" data-locked="1">
@@ -204,6 +205,7 @@
         <a class="mp-btn mp-btn--primary" href="claim.html?from=mypolicy&k=${encodeURIComponent(S.detail.k)}&d=${encodeURIComponent(date)}">이 약관으로 청구 판단하기</a>
         <button class="mp-btn" type="button" id="copyBundle">약관 번들 복사</button>
         <a class="mp-btn" href="${esc(window.LI.productHref(S.detail.k))}">상품 상세</a>
+        <a class="mp-btn" href="guide.html">청구 절차</a>
         <a class="mp-btn" href="compare.html?c=${encodeURIComponent(S.detail.c || "all")}&ids=${encodeURIComponent(S.detail.k)}">타사와 비교</a>
       </div>
       <p class="mp-note" id="copyNote"></p></div>`;
