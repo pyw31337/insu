@@ -30,7 +30,8 @@
 | 푸본현대생명 | — | 자동수집 불가: robots.txt가 전체를 금지 |
 | 한화손해보험 | — | 자동수집 불가: 공시 화면 본문을 난독화 스크립트로 내려보내 브라우저에서 복호화(접근 통제 우회 금지)하고, robots.txt가 허용 목록 밖 경로(목록 요청 포함)를 모두 금지 |
 | 생명보험협회 공시실 | — | robots.txt가 일반 크롤러를 전면 금지해 사용하지 않음 |
-| 그 밖의 20개사 | — | 어댑터 준비 중(공식 공시실 링크로 안내) |
+| 라이나생명 | 공개 JSON(`api.lina.co.kr` 판매 목록 1회 + 판매중지 특약 1회 + 상품군별 판매기간 약 3,100회, 1초 간격·체크포인트). 원문은 `www.lina.co.kr/cms/upload/upload/docs/disclosure/` | 수집 — 7,965개 버전 · 3,127종 · 1988~2026 (2026-12-11, robots.txt 없음 확인) |
+| 그 밖의 19개사 | — | 어댑터 준비 중(공식 공시실 링크로 안내) |
 
 원문 다운로드 기록은 90개 버전이며 SHA-256 기준 고유 PDF 89개가 외장 볼트에 있습니다. 원문이 없는 한화생명 카탈로그는 robots.txt 정책에 따라 PDF를 받지 않고 공식 공시실만 안내합니다.
 
@@ -89,3 +90,8 @@ sqlite3 "$VAULT/services/insu/data/terms_work/terms_fts.sqlite" \
 - 수집 현황 공개: `python3 scripts/insu/build_coverage.py` → `data/site/coverage.json` → `coverage.html`.
   수집 못 하는 보험사(robots.txt 금지·암호화 목록 등)는 접근 통제를 우회하지 않고 공식 공시실 링크로 안내한다.
 - 에이전트용 약관 번들: `python3 scripts/insu/mcp_policy_server.py`(stdio MCP). 도구 `list_insurers`·`search_products`·`get_policy_bundle(product_key, join_date)`.
+
+### 어댑터 준비 중 보험사 점검(2026-12-11, 클라우드 환경 기준)
+- 해외 IP 차단 안내가 뜨거나 연결이 끊겨 맥 수집기에서만 가능: 흥국생명·ABL생명·KDB생명·IBK연금보험·하나손보·카디프생명·메트라이프생명·미래에셋생명(일부는 접속은 되나 목록 API 미확인).
+- 접속 오류(403·400·TLS·연결 초기화): MG손보·NH손보·AIG·농협생명·DB생명·동양생명·iM라이프·하나생명.
+- robots.txt를 확인하지 못해 보류: 신한라이프·KB라이프생명.
