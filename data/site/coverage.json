@@ -1,8 +1,8 @@
 {
  "schema": "letsinsu.coverage.v1",
- "updated_at": "2026-12-11T12:44:06+00:00",
+ "updated_at": "2026-12-11T13:03:02+00:00",
  "basis": {
-  "meta": "2026-12-11T02:26:07+00:00",
+  "meta": "2026-12-11T13:02:45+00:00",
   "stats": "2026-12-11T02:25:18+00:00",
   "terms": "2026-12-11T12:43:54+00:00"
  },
@@ -12,11 +12,23 @@
   "terms_collected": 8,
   "blocked": 4,
   "pending": 20,
-  "products": 3981,
-  "versions": 23549,
+  "products": 4958,
+  "versions": 27824,
   "documents": 5849
  },
  "insurers": [
+  {
+   "id": "insurer-023",
+   "name": "라이나생명",
+   "has_products": true,
+   "products": 1032,
+   "documents": 69,
+   "terms_status": "collected",
+   "terms_status_label": "가입일별 약관 수집 완료",
+   "terms_versions": 7965,
+   "reason": "",
+   "official_url": "https://www.lina.co.kr/disclosure/product-public-announcement/product-on-sales?key=0"
+  },
   {
    "id": "insurer-001",
    "name": "삼성화재",
@@ -148,18 +160,6 @@
    "terms_versions": 0,
    "reason": "",
    "official_url": "https://brand.metlife.co.kr/pn/paReal/insuProductDisclMain.do"
-  },
-  {
-   "id": "insurer-023",
-   "name": "라이나생명",
-   "has_products": true,
-   "products": 55,
-   "documents": 69,
-   "terms_status": "collected",
-   "terms_status_label": "가입일별 약관 수집 완료",
-   "terms_versions": 7965,
-   "reason": "",
-   "official_url": "https://www.lina.co.kr/disclosure/product-public-announcement/product-on-sales?key=0"
   },
   {
    "id": "insurer-014",

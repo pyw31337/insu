@@ -37,6 +37,37 @@ DOC_KEY = {"policy_terms": "t", "business_method": "m", "product_summary": "s",
            "product_description": "p"}
 
 
+# 공시 카탈로그(협회 공시)에 없는 상품·판매기간을 보험사 공시실 직접 수집본(data/terms)으로 보강할 보험사.
+# 2026-12-11 라이나생명: 협회 94종 → 공시실 3,127종(특약 포함). 새 보험사는 여기에 추가한다.
+SUPPLEMENT_FROM_TERMS = {"insurer-023"}
+_TERMS_KIND = {"terms": "policy_terms", "method": "business_method", "summary": "product_summary"}
+
+
+def terms_catalog_products(ins_id: str) -> list[dict]:
+    if ins_id not in SUPPLEMENT_FROM_TERMS:
+        return []
+    cat = load(DATA / "terms" / f"{ins_id}.json", {})
+    base = (cat.get("base") or "").rstrip("/")
+    by_name: dict[str, dict] = {}
+    for v in cat.get("versions") or []:
+        name = (v.get("product_name") or "").strip()
+        if not name or not v.get("sale_start") or v["sale_start"].startswith("0000"):
+            continue
+        p = by_name.setdefault(name, {"code": v.get("product_code") or "", "name": name,
+                                      "group": v.get("line") or "", "kind": "특약" if v.get("line") == "특약" else "",
+                                      "versions": []})
+        docs = []
+        for k, d in (v.get("docs") or {}).items():
+            url = d if isinstance(d, str) else (d or {}).get("url", "")
+            if url.startswith("/"):
+                url = base + url
+            if url.startswith("http") and k in _TERMS_KIND:
+                docs.append({"kind": _TERMS_KIND[k], "url": url})
+        p["versions"].append({"sale_start": v["sale_start"], "sale_end": v.get("sale_end"),
+                              "status": "판매중" if v.get("on_sale") else "판매중지", "docs": docs})
+    return list(by_name.values())
+
+
 def load(path: Path, default):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -381,6 +412,7 @@ def main() -> int:
     for row in index.get("insurers") or []:
         ins_id, ins_name = row["id"], row["insurer"]
         payload = load(DATA / "insu_products" / f"{ins_id}.json", {})
+        payload = {**payload, "products": list(payload.get("products") or []) + terms_catalog_products(ins_id)}
         for p in payload.get("products") or []:
             versions = p.get("versions") or []
             if not versions:
@@ -403,6 +435,12 @@ def main() -> int:
                     url = d.get("url") or ""
                     if url.startswith("http"):
                         docs_v.append({"k": d.get("kind") or "doc", "u": url})
+                same = next((x for x in g["versions"]
+                             if x["s"] == (v.get("sale_start") or "") and x["e"] == (v.get("sale_end") or "")), None)
+                if same and ins_id in SUPPLEMENT_FROM_TERMS:   # 같은 판매기간은 한 버전으로 — 문서만 합친다
+                    have = {d["u"] for d in same["d"]}
+                    same["d"].extend(d for d in docs_v if d["u"] not in have)
+                    continue
                 g["versions"].append({
                     "s": v.get("sale_start") or "", "e": v.get("sale_end") or "",
                     "st": v.get("status") or "", "d": docs_v,
