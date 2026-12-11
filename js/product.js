@@ -150,7 +150,8 @@
     state.cat = null;
     state.peers = [];
     state.caseCat = CASE_CAT[detail.c] || "";
-    /* 비교 담기는 localStorage에 둔다 — 탭을 닫거나 보종을 바꿔도 유지된다. */
+    /* 비교 담기는 localStorage에 두고, 바구니의 보종(pickedCat)을 함께 저장한다.
+       다른 보종 상품을 담으려 하면 pickBtn에서 비울지 먼저 묻는다(비교는 같은 보종끼리만 한다). */
     try { state.picked = new Set(JSON.parse(localStorage.getItem("insu.picked") || "[]").filter((k) => k !== key).slice(0, 3)); } catch (e) { state.picked = new Set(); }
     render();
     applyMeta(detail, null);
@@ -437,10 +438,21 @@
     $("#allPeriods")?.addEventListener("click", () => { state.showAllPeriods = true; render(); });
     $("#pickBtn").addEventListener("click", () => {
       try {
-        const set = new Set(JSON.parse(localStorage.getItem("insu.picked") || "[]"));
-        set.add(d.k);
-        localStorage.setItem("insu.picked", JSON.stringify([...set].slice(0, 4)));
-        localStorage.setItem("insu.pickedCat", d.c);
+        const saved = JSON.parse(localStorage.getItem("insu.picked") || "[]");
+        const savedCat = localStorage.getItem("insu.pickedCat") || "";
+        // 암·뇌심장은 3대 진단비로 접힌다(products.html의 MERGED_INTO와 동일).
+        const norm = (c) => ({ cancer: "critical_illness", brain_heart: "critical_illness" }[c] || c || "");
+        // 비교는 같은 보종끼리만 한다. 다른 보종 상품이 담겨 있으면 비울지 먼저 묻는다.
+        if (saved.length && savedCat && norm(savedCat) !== norm(d.c)) {
+          if (!window.confirm("비교함에는 다른 보종 상품이 담겨 있습니다.\n다른 보종의 상품을 담으면 기존에 담은 상품이 비워집니다.\n비우고 이 상품을 담을까요?")) return;
+          localStorage.setItem("insu.picked", JSON.stringify([d.k]));
+          localStorage.setItem("insu.pickedCat", d.c);
+        } else {
+          const set = new Set(saved);
+          set.add(d.k);
+          localStorage.setItem("insu.picked", JSON.stringify([...set].slice(0, 4)));
+          localStorage.setItem("insu.pickedCat", d.c);
+        }
         $("#pickBtn").textContent = "비교에 담았습니다";
       } catch (e) { /* ignore */ }
     });
