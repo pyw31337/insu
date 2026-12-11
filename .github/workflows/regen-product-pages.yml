@@ -1,6 +1,5 @@
 name: Regenerate product shells
 
-
 # product/*.html 정적 셸 3,004개를 재생성한다.
 # "다음 정기 빌드"는 존재하지 않는다(어느 워크플로·스케줄도 셸을 만들지 않음).
 # 수동 실행(workflow_dispatch)이 유일한 트리거이다.
@@ -8,15 +7,12 @@ name: Regenerate product shells
 on:
   workflow_dispatch:
 
-
 permissions:
   contents: write
-
 
 concurrency:
   group: regen-product-shells
   cancel-in-progress: false
-
 
 jobs:
   regen:
@@ -50,4 +46,3 @@ jobs:
           else
             echo "No changes"
           fi
-
