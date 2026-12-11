@@ -1,5 +1,6 @@
 name: Regenerate product shells
 
+
 # product/*.html 정적 셸 3,004개를 재생성한다.
 # "다음 정기 빌드"는 존재하지 않는다(어느 워크플로·스케줄도 셸을 만들지 않음).
 # 수동 실행(workflow_dispatch)이 유일한 트리거이다.
@@ -7,12 +8,15 @@ name: Regenerate product shells
 on:
   workflow_dispatch:
 
+
 permissions:
   contents: write
+
 
 concurrency:
   group: regen-product-shells
   cancel-in-progress: false
+
 
 jobs:
   regen:
@@ -29,8 +33,8 @@ jobs:
       - name: Verify versions and guard deletions
         run: |
           total=$(ls product/*.html | wc -l)
-          new=$(grep -rl "product.js?v=20261211c" product/*.html | wc -l)
-          echo "shells total=$total with v20261211c=$new"
+          new=$(grep -rl "product.js?v=20261212a" product/*.html | wc -l)
+          echo "shells total=$total with v20261212a=$new"
           if [ "$new" != "$total" ]; then echo "Version mismatch"; exit 1; fi
           deleted=$(git status --porcelain | awk '$1 == "D" {c++} END {print c+0}')
           echo "deleted=$deleted"
@@ -41,8 +45,9 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           if git status --porcelain product/ | grep -q .; then
             git add product/
-            git commit -m "chore(insu): regenerate product shells for product.js v20261211c"
+            git commit -m "chore(insu): regenerate product shells for product.js v20261212a"
             git pull --rebase origin main && git push origin HEAD:main
           else
             echo "No changes"
           fi
+
