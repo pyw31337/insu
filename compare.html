@@ -4,7 +4,7 @@
 <script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
 <script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261211d"></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>보장 비교 — 렛츠인슈</title>
 <meta name="description" content="같은 보종의 상품을 3대 진단비·수술·입원 담보의 보장금액으로 나란히 놓고, 동종 분포에서 상위 몇 %인지 보여줍니다. 가입 조건은 접어 두었습니다.">
@@ -132,6 +132,7 @@
   .cp__idx { grid-column: 2; }
 }
 </style>
+<link rel="stylesheet" href="css/mobile-320-p1p2.css">
 </head>
 <body data-page="compare">
 <div id="site-header"></div>
@@ -525,7 +526,7 @@
     }
     const fams = [...new Set(rows.map(famOf))].sort((a, b) => famOrder(a) - famOrder(b));
     const legend = `<p class="cmpv-legend">${tip('칸의 표기 — 3,000만원: 요약서에 적힌 금액 · 가입금액의 100%: 금액이 설계에 따라 달라지는 담보(지급률) · 이 담보 없음: 요약서 담보 목록에 없음 · 금액 표기 없음: 담보는 있으나 금액 미기재 · 표에 없음: 읽어 낸 표에는 그 담보가 없음 · 담보표 미인식: 요약서는 있으나 담보·금액 표를 읽지 못함 · 요약서 없음: 원문 미확보', '칸 표기')}</p>${hiddenCount ? `<p class="cmp-valued-note">값이 없는 담보 ${hiddenCount}개를 숨겼습니다. 전체 담보는 토글을 끄면 볼 수 있습니다.</p>` : ""}`;
-    return legend + fams.map((fam) => {
+    return legend + `<p class="cmp-hint">표를 좌우로 밀어 보세요</p>` + fams.map((fam) => {
       const keys = rows.filter((k) => famOf(k) === fam);
       return `<section class="cmpv-fam">
         <div class="cmpv-fam__head"><h3>${esc(famName(fam))}</h3><span>${keys.length}개 담보</span></div>
