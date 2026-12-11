@@ -218,7 +218,7 @@
   </div>
   <div class="mobile-menu" data-mobile-menu><div class="container">${mobile}</div></div>
 </header>
-<div style="border-bottom:1px solid #e8e8e8;font-size:12px;color:#666"><div class="container" style="padding-top:6px;padding-bottom:6px"><span data-li-basis></span></div></div>
+
 <div class="search-overlay" data-search-overlay aria-hidden="true">
   <div class="search-panel" role="dialog" aria-modal="true" aria-label="상품 검색">
     <div class="search-panel__bar">
@@ -265,7 +265,7 @@
   }
 
   /* 공시 기준일·보험사 수: 모든 공개 숫자의 단일 출처는 data/site/meta.json이다.
-     헤더 스트립과 푸터의 [data-li-basis]·[data-li-insurers]·[data-li-providers]를 채운다.
+     푸터의 [data-li-basis]·[data-li-insurers]·[data-li-providers]를 채운다.
      "32곳"은 공시 수집 대상, "상품 확보 N곳"은 실제로 상품이 있는 보험사 수다. */
   async function fetchBasis() {
     try {
