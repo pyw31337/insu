@@ -41,7 +41,7 @@ python3 scripts/insu/pull_archive.py --via-raw  # git 없이 raw URL 로
 |---|---|---|---|
 | 홈 | `index.html` | 핵심 검색, 보종 타일 14장, 최근 공시 상품, 협회·감독당국 최신 소식 | `data/site/meta.json`, `data/site/cats.json` |
 | 상품 탐색 | `products.html` | 보종 목록 14장 → 보종별 상품 리스트(3대 진단비는 암·뇌·심장 구획 필터, 보험사·판매상태·검색·정렬, 비교 담기) | `data/site/list/<category>.json` |
-| 상품 상세 | `product.html?k=` | 상품 요약·공시 스펙, **가입시기(판매기간)별 약관·사업방법서·상품요약서 원문**, 유사 상품 | `data/site/product/<key>.json` |
+| 상품 상세 | `product.html?k=` | 상품 요약·**담보 보장표(요약서 표)**, 공시 스펙, **가입시기(판매기간)별 약관·사업방법서·상품요약서 원문**, 유사 상품 | `data/site/product/<key>.json`, `data/site/covdetail/<key>.json` |
 | 스펙 비교 | `compare.html?c=&ids=` | 같은 보종 2~4개 상품을 판매상태·가입연령·판매기간·문서·감액/면책으로 나란히 비교(미확보 표시) | 위 두 파일 |
 | 지급분쟁 사례 | `cases.html` | 금감원 조정결정례·분쟁조정사례·법원 판결에서 뽑은 지급 거절/인정 지점(원문 발췌), 유형·출처 필터 | `data/vendor/insurance_disputes_db.json` ← 렛츠로(`pyw31337/law`) |
 | 순위·통계 | `rankings.html` | 생명보험협회 보험금 지급공시(부지급률·청구이후 해지율·지급기간), **판매실적 순위**(생보 신계약 건수·초회보험료·보험종류 / 손보 종목별 보험료), 공시 카탈로그 기준 보험사·보종 순위 | `data/vendor/klia_payout_disclosure.json`, `data/site/rankings_products.json`, `data/site/list/all.json` |
@@ -57,8 +57,14 @@ python3 scripts/insu/pull_archive.py --via-raw  # git 없이 raw URL 로
 - 같은 이름의 판매기간·상품코드 변형은 한 상품으로 묶고, 상세에서 판매기간별 문서와 동일 상품 유형을 함께 보여줍니다.
 
 ```bash
-python3 scripts/insu/build_site_v3.py   # data/site/ 재생성 (공시 카탈로그 변경 후)
+python3 scripts/insu/build_site_v3.py          # data/site/ 재생성 (공시 카탈로그·요약서 표 변경 후)
+python3 scripts/insu/build_coverage_tables.py  # data/site/covdetail/ — 상품 상세 담보 보장표(요약서 표)
+python3 scripts/insu/build_product_pages.py    # product/*.html 정적 셸 (js/product.js 버전 문자열까지 반영)
 ```
+
+- `data/site/covdetail/<k>.json` 은 상품 상세의 **담보 보장표**다. `data/insu/document_coverages.json`
+  (수십 MB)에서 상품마다 최신 요약서 **한 문서**의 표만 뽑아 담보명·지급사유·지급금액·페이지를
+  계열 9개로 묶는다. 요약서 표가 없는 상품은 파일이 없고, 화면도 그 구획을 그리지 않는다.
 
 ## 정직 표기 원칙 (RULE #75)
 

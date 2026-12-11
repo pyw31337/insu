@@ -87,3 +87,23 @@ python3 scripts/insu/pull_archive.py --via-raw  # git 없이 raw URL 로 다운�
 - **운영 규칙**: PDF 원본은 저장소에 올리지 않는다(`data/insu/raw_documents/` gitignore). 텍스트만 `insu-archive`에 둔다.
   `check_consistency.py`가 상품 카탈로그 건수와 보험사별 파일을 대조하므로, 손으로 `data/insu_products/*.json`을
   고치면 인덱스도 함께 갱신해야 한다.
+
+## 4. 상품 상세 담보 보장표 (2026-12-12 신설)
+
+- **무엇**: 상품 상세(`product/*.html`)에 요약서 담보 표(담보명·지급사유·지급금액)를 보여 주는
+  "담보 보장표" 구획이 생겼다. 요약서 표는 상품마다 수십~수백 행이라 `data/site/product/<k>.json`
+  에는 담기지 않는다(`cov` 는 표준 축 24~36개로 접은 비교용 값).
+- **산출물**: `data/site/covdetail/<k>.json` — 상품마다 **최신 요약서 한 문서**의 표를 계열 9개
+  (암·뇌심장·수술·입원통원·장해사망·생활배상·치아·간병치매·실손·기타)로 묶은 목록.
+  `{k, n(담보 수), a(금액 기재 행 수), u(요약서 URL), s(판매개시), g[{h:계열, rows:[[담보명, 지급사유, 지급금액, 페이지, 금액여부]]}]}`
+- **생성기**: `python3 scripts/insu/build_coverage_tables.py` — `data/insu/document_coverages.json`
+  → `data/site/covdetail/`. 표가 없는 상품은 파일을 만들지 않는다(화면도 구획을 그리지 않음).
+  `--check` 로 현재 파일이 원본과 같은지 볼 수 있고, `--only <k>` 로 한 상품만 만든다.
+- **빌드 순서**: `build_site_v3.py` → `build_coverage_tables.py` → `build_product_pages.py`.
+  마지막 단계가 `product.html` 의 `js/product.js?v=`·`css/insu-v3.css?v=` 를 3,983개 셸에 복사하므로,
+  JS/CSS를 고치면 `product.html` 버전 문자열을 올린 뒤 셸을 다시 만들어야 한다.
+- **화면 규칙**: 구획은 첫 계열만 펼치고 나머지는 접는다(계열당 12행까지, "N개 모두 보기").
+  검색(담보명·지급사유)과 "금액 기재만" 필터는 DOM을 다시 그리지 않고 행만 숨긴다.
+  행 끝 `p.N` 은 `cov_doc#page=N` 으로 요약서 원문 페이지를 연다.
+- **주의**: `data/insu/document_coverages.json` 의 표 추출은 PDF 열 밀림이 있어 담보명에 자간
+  잔재(`갱 신형`, `제 외` 일부)가 남는다. 생성기가 괄호·자리표시자·낱글자 토큰만 정리한다.

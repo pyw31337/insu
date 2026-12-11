@@ -8,7 +8,7 @@
   const key = window.INSU_PRODUCT_KEY || params.get("k") || params.get("id") || "";
   const DOC_LABEL = { t: "약관", m: "사업방법서", s: "상품요약서", p: "상품설명서" };
   const DOC_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M14 3H6v18h12V7l-4-4Z"/><path d="M14 3v4h4"/></svg>';
-  const state = { detail: null, meta: null, cat: null, peers: [], showAllPeriods: false, picked: new Set(), caseCount: null, caseCat: "" };
+  const state = { detail: null, meta: null, cat: null, peers: [], showAllPeriods: false, picked: new Set(), caseCount: null, caseCat: "", cov: null, covUrl: "", covQuery: "", covOnly: false };
   const CASE_CAT = {
     indemnity_health: "실손", cancer: "암·진단비", critical_illness: "암·진단비", brain_heart: "암·진단비",
     dementia_care: "간병·치매", auto: "자동차", auto_driver: "자동차", fire_property: "화재·배상책임",
@@ -204,11 +204,21 @@
     state.cat = null;
     state.peers = [];
     state.caseCat = CASE_CAT[detail.c] || "";
+    // 담보 보장표(요약서 표)는 상세 JSON과 따로 받는다 — 수십~수백 행이라 무거워서, 첫 그림을
+    // 붙잡지 않게 병렬로 출발시키고 도착하면 #covBlock 만 채운다.
+    // 요약서 담보표가 없는 상품(`cov` 가 빈 상품 2,172개)은 요청 자체를 보내지 않는다.
+    const hasCov = !!((detail.cov && Object.keys(detail.cov).length) || (detail.cov_docs || []).length);
+    if (!hasCov) state.cov = false;
+    state.covP = !hasCov ? Promise.resolve(false) : fetchJSON(`${ROOT}data/site/covdetail/${encodeURIComponent(key)}.json`)
+      .then((c) => { state.cov = c && c.g && c.g.length ? c : false; state.covUrl = (c && c.u) || ""; return state.cov; })
+      .catch(() => { state.cov = false; return false; });
     /* 비교 담기는 localStorage에 두고, 바구니의 보종(pickedCat)을 함께 저장한다.
        다른 보종 상품을 담으려 하면 pickBtn에서 비울지 먼저 묻는다(비교는 같은 보종끼리만 한다). */
     try { state.picked = new Set(JSON.parse(localStorage.getItem("insu.picked") || "[]").filter((k) => k !== key).slice(0, 3)); } catch (e) { state.picked = new Set(); }
     render();
     applyMeta(detail, null);
+    // 담보 보장표가 도착하면 그 블록만 채운다(화면 전체를 다시 그리지 않는다)
+    state.covP.then(() => fillCov());
     // 2) 보험사 로고·보종 이름은 뒤이어 받아 화면을 보강한다(없어도 상품 내용은 이미 떠 있다).
     Promise.all([
       fetchJSON(`${ROOT}data/site/meta.json`).catch(() => null),
@@ -308,6 +318,124 @@
       </a>`).join("") : '<div style="font-size:12px;color:var(--ink-3)">비교할 다른 보험사 상품이 없습니다.</div>';
   }
 
+  /* ---------------- 담보 보장표 --------------
+     상품요약서의 담보 표(담보명·지급사유·지급금액)는 상품마다 수십~수백 행이라 상세 JSON(`cov`)에
+     담을 수 없다. 상품별 한 장(`data/site/covdetail/<k>.json`)으로 따로 받아, 표준 담보 계열
+     9개로 묶어 접고·검색해 읽는다. 첫 화면을 붙잡지 않게 다른 데이터와 함께 병렬로 받는다. */
+  const COV_CLIP = 12;
+  function covSectionHTML() {
+    const c = state.cov;
+    if (!c) {
+      return `<div class="pd-block__head"><h2>담보 보장표</h2></div>
+        <div class="cov-skel" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`;
+    }
+    const meta = [`담보 ${fmtNum(c.n)}개`, c.a ? `금액 기재 ${fmtNum(c.a)}개` : "", c.s ? `${fmtDate(c.s)} 요약서` : ""]
+      .filter(Boolean).join(" · ");
+    return `<div class="pd-block__head">
+        <h2>담보 보장표 ${tip("상품요약서의 담보 표를 그대로 옮겼습니다. 지급금액은 요약서 표기 그대로라, 가입금액은 설계(플랜)에 따라 달라집니다. 행 끝의 p.숫자를 누르면 그 담보가 적힌 요약서 페이지가 열립니다.", "담보 보장표 기준")}</h2>
+        <span>${esc(meta)}</span>
+      </div>
+      <div class="cov-bar">
+        <input class="cov-q" type="search" inputmode="search" autocomplete="off" aria-label="담보 검색"
+          placeholder="담보·지급사유 검색 (암, 입원)" value="${esc(state.covQuery)}">
+        ${c.a ? `<button class="cov-only" type="button" aria-pressed="${state.covOnly ? "true" : "false"}">금액 기재만</button>` : ""}
+        <span class="cov-count" hidden></span>
+      </div>
+      <div class="cov-groups">${(c.g || []).map((g, i) => covGroupHTML(g, i)).join("")}</div>`;
+  }
+
+  function covGroupHTML(g, gi) {
+    const rows = g.rows || [];
+    const body = rows.map((r) => {
+      const name = r[0] || "";
+      const reason = r[1] || "";
+      const amount = r[2] || "—";
+      const page = r[3] || 0;
+      const flag = r[4] ? 1 : 0;
+      const src = page && state.covUrl
+        ? `<a class="cov-p" href="${esc(state.covUrl)}#page=${page}" target="_blank" rel="noopener" title="요약서 p.${page} 열기">p.${page}</a>`
+        : "";
+      return `<tr data-i="${gi}" data-s="${esc(`${name} ${reason}`.toLowerCase())}" data-a="${flag}">
+          <th scope="row">${esc(name)}</th>
+          <td class="cov-r">${esc(reason)}</td>
+          <td class="cov-a-cell"><span class="cov-a${flag ? "" : " is-dim"}">${esc(amount)}</span>${src}</td>
+        </tr>`;
+    }).join("");
+    return `<details class="cov-g"${gi === 0 ? " open" : ""}>
+        <summary><b>${esc(g.h || "기타")}</b><span>${fmtNum(rows.length)}개</span></summary>
+        <table class="cov-t">
+          <colgroup><col class="c-n"><col class="c-r"><col class="c-a"></colgroup>
+          <thead><tr><th scope="col">담보</th><th scope="col">지급사유</th><th scope="col">지급금액</th></tr></thead>
+          <tbody>${body}</tbody>
+        </table>
+        ${rows.length > COV_CLIP ? `<button class="cov-more" type="button">${fmtNum(rows.length)}개 모두 보기</button>` : ""}
+      </details>`;
+  }
+
+  /* 검색·금액 필터 — DOM을 다시 그리지 않고 행을 숨긴다(수백 행 재조립은 느리고 스크롤이 튄다). */
+  function applyCovFilter() {
+    const box = $("#covBlock");
+    if (!box) return;
+    const q = (state.covQuery || "").trim().toLowerCase();
+    const only = state.covOnly;
+    const filtering = !!q || only;
+    let shown = 0;
+    $$(".cov-g", box).forEach((g) => {
+      const more = g.querySelector(".cov-more");
+      let n = 0;
+      $$("tbody tr", g).forEach((tr, i) => {
+        const hit = (!q || (tr.dataset.s || "").includes(q)) && (!only || tr.dataset.a === "1");
+        tr.hidden = !hit;
+        // 접힌 구획: 처음 COV_CLIP 행만 남긴다. 검색 중에는 맞는 행을 모두 보여 준다.
+        tr.dataset.clip = hit && !filtering && i >= COV_CLIP ? "1" : "0";
+        if (hit) n += 1;
+      });
+      g.hidden = n === 0;
+      // 검색·필터 중에는 맞는 담보가 듭은 구획을 펼친다(접힌 상태로 두면 결과를 못 본다)
+      if (filtering && n > 0) g.open = true;
+      if (more) more.hidden = filtering || n <= COV_CLIP;
+      const cnt = g.querySelector("summary span");
+      if (cnt) cnt.textContent = `${fmtNum(n)}개`;
+      shown += n;
+    });
+    const label = box.querySelector(".cov-count");
+    if (label) {
+      label.hidden = !filtering;
+      if (filtering) label.textContent = `${fmtNum(shown)}개 담보`;
+    }
+  }
+
+  function bindCov() {
+    const box = $("#covBlock");
+    if (!box) return;
+    const q = box.querySelector(".cov-q");
+    if (q) {
+      q.addEventListener("input", () => { state.covQuery = q.value; applyCovFilter(); });
+      q.addEventListener("search", () => { state.covQuery = q.value; applyCovFilter(); });
+    }
+    const only = box.querySelector(".cov-only");
+    if (only) only.addEventListener("click", () => {
+      state.covOnly = !state.covOnly;
+      only.setAttribute("aria-pressed", state.covOnly ? "true" : "false");
+      applyCovFilter();
+    });
+    $$(".cov-more", box).forEach((b) => b.addEventListener("click", () => {
+      const g = b.closest(".cov-g");
+      b.remove();
+      if (g) $$("tbody tr", g).forEach((tr) => { tr.dataset.clip = "0"; });
+    }));
+    applyCovFilter();
+  }
+
+  function fillCov() {
+    const box = $("#covBlock");
+    if (!box) return;
+    if (!state.cov) { box.remove(); return; }
+    box.innerHTML = covSectionHTML();
+    bindCov();
+    document.documentElement.dataset.insuCov = Math.round(performance.now());
+  }
+
   function fillPub() {
     const box = document.getElementById("pubBlock");
     const p = state.detail && state.detail.pub;
@@ -383,6 +511,8 @@
             ${d.caveat ? `<div class="pd-caveat"><b>공시 원문에서 확인된 감액·면책 문구</b><div class="pd-prose pd-prose--small">${(d.caveat_paras && d.caveat_paras.length ? d.caveat_paras : [d.caveat]).map((x) => `<p>${esc(x)}</p>`).join("")}</div></div>` : ""}
             <div class="pd-tags">${tags.map((t) => `<span class="badge-v3 badge-v3--line">${esc(t)}</span>`).join("")}</div>
           </div>
+
+          ${state.cov === false ? "" : `<div class="pd-block" id="covBlock">${covSectionHTML()}</div>`}
 
           <div class="pd-block" id="periods">
             <div class="pd-block__head"><h2>가입시기별 약관</h2><span>판매기간 ${fmtNum(d.versions.length)}개</span></div>
@@ -522,6 +652,8 @@
     document.documentElement.dataset.insuRendered = Math.round(performance.now());
     // 표준조건 보험료 블록은 첫 페인트 뒤에 — 이 페이지의 첫 렌더를 붙잡지 않게
     setTimeout(fillPub, 0);
+    // 담보 보장표는 이미 받아 둔 경우에만 바로 연결한다(아직이면 covP 가 채운다)
+    if (state.cov) bindCov();
   }
 
   /* 푸터에 "렛츠 허브로 돌아가기" 링크 추가 (사용성 3차 개선 2026-12-11) —

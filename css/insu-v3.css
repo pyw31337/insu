@@ -1119,3 +1119,77 @@ html[data-theme="dark"] .ins-brand__sym { background: #F4F4F5; border-radius: 4p
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity .12s ease, visibility .12s ease; }
 .lds-tip-bubble.on { opacity: 1; visibility: visible; }
+
+/* ---------- 담보 보장표 (2026-12-12) ----------------------------------------
+   상품 상세의 요약서 담보 표. LDS 원칙대로 테두리 박스 없이 헤어라인·여백으로만 나누고,
+   구획은 <details>로 접는다. 표는 table-layout:fixed + overflow-wrap 으로 320px에서도
+   가로 스크롤이 생기지 않게 하고, 560px 이하에서는 행을 세로로 펴서 읽는다. */
+.cov-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.cov-q { flex: 1 1 220px; min-width: 0; height: 40px; padding: 0 14px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--surface); font-family: inherit; font-size: 13.5px; font-weight: 500;
+  color: var(--ink); -webkit-appearance: none; appearance: none; }
+.cov-q::placeholder { color: var(--ink-3); font-weight: 400; }
+.cov-q:focus { outline: 0; border-color: var(--ink-3); }
+.cov-only { height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px;
+  background: transparent; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--ink-2);
+  cursor: pointer; white-space: nowrap; }
+.cov-only[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--ink-inverse); }
+.cov-count { font-size: 12.5px; color: var(--ink-3); font-weight: 600; }
+.cov-count[hidden] { display: none; }
+
+.pd-block__head h2 .lds-i { margin-left: 7px; }
+.cov-g { border-top: 1px solid var(--line); }
+.cov-g[hidden] { display: none; }
+.cov-g > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 11px 0;
+  list-style: none; cursor: pointer; font-size: 15px; font-weight: 720; letter-spacing: -.02em; color: var(--ink); }
+.cov-g > summary::-webkit-details-marker { display: none; }
+.cov-g > summary::before { content: "+"; flex: none; width: 12px; font-size: 13px; font-weight: 500; color: var(--ink-3); }
+.cov-g[open] > summary::before { content: "–"; }
+.cov-g > summary b { font-weight: inherit; }
+.cov-g > summary span { font-size: 12px; font-weight: 500; color: var(--ink-3); letter-spacing: 0; }
+
+.cov-t { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.cov-t col.c-n { width: 33%; }
+.cov-t col.c-r { width: 45%; }
+.cov-t col.c-a { width: 22%; }
+.cov-t th, .cov-t td { text-align: left; vertical-align: top; padding: 11px 12px 11px 0;
+  border-bottom: 1px solid var(--line-soft); font-size: 13px; line-height: 1.62; font-weight: 400;
+  overflow-wrap: anywhere; }
+.cov-t thead th { padding-top: 0; font-size: 12px; font-weight: 500; color: var(--ink-3); border-bottom-color: var(--line); }
+.cov-t tbody th { font-weight: 650; color: var(--ink); letter-spacing: -.01em; }
+.cov-t tbody tr:last-child th, .cov-t tbody tr:last-child td { border-bottom: 0; }
+.cov-t td.cov-r { color: var(--ink-2); }
+.cov-t tbody tr[data-clip="1"] { display: none; }
+.cov-t tbody tr[hidden] { display: none; }
+.cov-a { font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
+.cov-a.is-dim { font-weight: 500; color: var(--ink-3); }
+.cov-p { display: inline-block; margin-left: 7px; padding-left: 1px; font-size: 12px; color: var(--ink-3); font-weight: 500;
+  text-decoration: none; white-space: nowrap; }
+.cov-p::before { content: "·"; margin-right: 4px; color: var(--line-strong); }
+.cov-p:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.cov-more { display: block; width: 100%; min-height: 44px; margin: 2px 0 14px; border: 0; border-top: 1px dashed var(--line);
+  background: transparent; font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--ink-2); cursor: pointer; }
+.cov-more:hover { color: var(--ink); }
+.cov-more[hidden] { display: none; }
+
+.cov-skel { display: grid; gap: 10px; padding: 4px 0 10px; }
+.cov-skel i { display: block; height: 12px; border-radius: 6px; background: var(--muted); }
+.cov-skel i:nth-child(1) { width: 34%; }
+.cov-skel i:nth-child(2) { width: 88%; }
+.cov-skel i:nth-child(3) { width: 76%; }
+.cov-skel i:nth-child(4) { width: 62%; }
+
+@media (max-width: 560px) {
+  #covBlock .pd-block__head { flex-direction: column; align-items: flex-start; gap: 5px; margin-bottom: 14px; }
+  #covBlock .pd-block__head h2 { font-size: 19px; }
+  .cov-t thead { display: none; }
+  .cov-t, .cov-t tbody { display: block; width: 100%; }
+  .cov-t tbody tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+  .cov-t tbody tr:last-child { border-bottom: 0; }
+  .cov-t tbody th, .cov-t tbody td { display: block; padding: 0; border: 0; }
+  .cov-t tbody th { font-size: 14px; line-height: 1.45; }
+  .cov-t td.cov-r { margin-top: 3px; font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
+  .cov-t td.cov-a-cell { margin-top: 6px; font-size: 12.5px; }
+  .cov-q { flex: 1 1 100%; }
+  .cov-only { height: 36px; }
+}
