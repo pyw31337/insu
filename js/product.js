@@ -1,5 +1,5 @@
 (function () {
-  const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, icon, logoHTML, initHeader } = window.LI;
+  const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, tip, icon, logoHTML, initHeader } = window.LI;
   initHeader("products");
   const app = $("#app");
   // product/<k>.html(정적 페이지, 한 단계 아래)에서는 window.INSU_ROOT="../" 로 사이트 루트를 가리킨다
@@ -15,6 +15,60 @@
     civil_liability: "화재·배상책임", life_term: "종신·연금", annuity_saving: "종신·연금",
   };
   const todayISO = window.LI.todayISO;
+
+  /* 보종 확인 다이얼로그 — 네이티브 window.confirm() 대체 (2026-12-11).
+     products.html의 askClearBasket과 같은 동작: confirm()은 자동화·일부 인앱 브라우저에서
+     자동 닫혀 "취소"로 처리돼, 다른 보종 상품 담기가 아무 피드백 없이 실패했다.
+     이 파일만으로 동작해야 한다(정적 셸 3,004개는 이 JS를 ?v=로만 받으므로, 공용 CSS나
+     셸 템플릿을 건드리지 않고 필요한 CSS를 스스로 주입한다). "비우고 담기"만 true를
+     돌려주고, 취소·닫기(×)·바깥 클릭·Esc는 모두 false이다. 포커스는 안전한 기본값인 취소 버튼에 둔다. */
+  const PICK_CONFIRM_CSS = ".pick-confirm{position:fixed;inset:0;z-index:200;display:none;background:rgba(17,24,39,.38);padding:12vh 20px 20px}.pick-confirm.is-open{display:block}.pick-confirm__panel{width:min(420px,100%);margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-3);padding:20px}.pick-confirm__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.pick-confirm__title{font-size:16px;font-weight:700;letter-spacing:-.01em}.pick-confirm__body{margin:10px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-2)}.pick-confirm__actions{display:flex;gap:8px;margin-top:18px}.pick-confirm__actions .btn-v3{flex:1 1 auto}.pick-confirm__x{flex:none;width:32px;height:32px;border:0;background:transparent;color:var(--ink-3);font-size:16px;line-height:1;cursor:pointer;border-radius:8px}.pick-confirm__x:hover{background:var(--muted);color:var(--ink)}.pick-confirm__x:focus-visible{outline:none;box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}";
+  function askClearBasket(cur) {
+    return new Promise((resolve) => {
+      if (!document.getElementById("pickConfirmStyle")) {
+        const st = document.createElement("style");
+        st.id = "pickConfirmStyle";
+        st.textContent = PICK_CONFIRM_CSS;
+        document.head.appendChild(st);
+      }
+      let el = document.getElementById("pickConfirm");
+      if (!el) {
+        el = document.createElement("div");
+        el.className = "pick-confirm";
+        el.id = "pickConfirm";
+        el.innerHTML = `<div class="pick-confirm__panel" role="dialog" aria-modal="true" aria-labelledby="pickConfirmTitle">
+          <div class="pick-confirm__head"><b class="pick-confirm__title" id="pickConfirmTitle">비교함을 비우고 담을까요?</b><button type="button" class="pick-confirm__x" data-pc="cancel" aria-label="닫기">✕</button></div>
+          <p class="pick-confirm__body"></p>
+          <div class="pick-confirm__actions"><button type="button" class="btn-v3" data-pc="yes">비우고 담기</button><button type="button" class="btn-v3 btn-v3--ghost" data-pc="cancel">취소</button></div>
+        </div>`;
+        document.body.appendChild(el);
+      }
+      el.querySelector(".pick-confirm__body").textContent = `비교함에는 ${cur} 상품이 담겨 있습니다. 다른 보종의 상품을 담으면 기존에 담은 상품이 비워집니다.`;
+      let done = false;
+      const close = (ok) => {
+        if (done) return;
+        done = true;
+        el.classList.remove("is-open");
+        document.removeEventListener("keydown", onKey, true);
+        resolve(ok);
+      };
+      const onKey = (e) => {
+        if (e.key === "Escape") { e.stopPropagation(); close(false); return; }
+        if (e.key !== "Tab") return;
+        const f = [...el.querySelectorAll("button")].filter((b) => !b.disabled);
+        if (!f.length) return;
+        const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && (i <= 0)) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && (i === f.length - 1 || i === -1)) { e.preventDefault(); f[0].focus(); }
+      };
+      el.onclick = (e) => { if (e.target === el) close(false); };
+      el.querySelectorAll("[data-pc]").forEach((b) => { b.onclick = () => close(b.dataset.pc === "yes"); });
+      document.addEventListener("keydown", onKey, true);
+      el.classList.add("is-open");
+      const cancelBtn = el.querySelector('[data-pc="cancel"].btn-v3');
+      if (cancelBtn) cancelBtn.focus();
+    });
+  }
 
   function ageText(age) { return age && age.length ? `만 ${age[0]}~${age[1]}세` : "미확보"; }
   function startText(v) {
@@ -150,7 +204,8 @@
     state.cat = null;
     state.peers = [];
     state.caseCat = CASE_CAT[detail.c] || "";
-    /* 비교 담기는 localStorage에 둔다 — 탭을 닫거나 보종을 바꿔도 유지된다. */
+    /* 비교 담기는 localStorage에 두고, 바구니의 보종(pickedCat)을 함께 저장한다.
+       다른 보종 상품을 담으려 하면 pickBtn에서 비울지 먼저 묻는다(비교는 같은 보종끼리만 한다). */
     try { state.picked = new Set(JSON.parse(localStorage.getItem("insu.picked") || "[]").filter((k) => k !== key).slice(0, 3)); } catch (e) { state.picked = new Set(); }
     render();
     applyMeta(detail, null);
@@ -232,12 +287,12 @@
       return "<div style=\"font-size:12.5px;line-height:1.55;margin-top:6px;overflow-wrap:anywhere\"><b>" +
         esc(cv[0]) + "</b> <span class=\"dim\">" + esc(short) + (full.length > 70 ? "…" : "") + "</span></div>";
     }).join("");
-    const sub = "보험다모아 비교공시 · " + esc(p.t || "") + (p.a ? " · 가입연령 " + esc(p.a) + "세" : "");
+    const sub = esc(p.t || "") + (p.a ? " · 가입연령 " + esc(p.a) + "세" : "") + " " + tip("출처: 보험다모아 표준조건 비교공시", "출처");
     return "<div class=\"pd-block\" id=\"pubInner\">" +
       "<div class=\"pd-block__head\"><h2>표준조건 보험료</h2><span>" + sub + "</span></div>" +
       "<div class=\"pd-facts\">" + facts.join("") + "</div>" +
       (tags ? "<div style=\"margin-top:10px\">" + tags + "</div>" : "") +
-      "<p class=\"pd-facts__note\">출처: 보험다모아 표준조건 비교공시(<a href=\"https://www.e-insmarket.or.kr/\" target=\"_blank\" rel=\"noopener\">e-insmarket.or.kr</a>) — 금감원 「상품 비교공시」가 안내하는 곳입니다. 표준조건 예시이므로 실제 가입조건에 따라 달라집니다.</p>" +
+      "<p class=\"pd-facts__note\">표준조건 예시이므로 실제 가입조건에 따라 달라집니다. " + tip("출처: 보험다모아 표준조건 비교공시(e-insmarket.or.kr) — 금감원 「상품 비교공시」가 안내하는 곳입니다.", "출처") + "</p>" +
       "</div>";
   }
 
@@ -297,6 +352,7 @@
           </div>
           <div class="pd-head__actions">
             <button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="pickBtn">비교 담기</button>
+            <a class="btn-v3 btn-v3--sm" href="${ROOT}claim.html?product=${esc(d.k)}&category=${esc(d.c)}">이 상품으로 청구 판정</a>
             ${lT || lS ? `<a class="btn-v3 btn-v3--sm" href="${esc((lT || lS).url)}" target="_blank" rel="noopener">최신 원문 열기</a>` : ""}
           </div>
         </div>
@@ -323,19 +379,19 @@
                   <div><span>가입연령</span><b>${esc(ageText(d.age))}</b></div>
                   <div><span>공시 문서</span><b>약관 ${docs.t} · 사업방법서 ${docs.m} · 요약서 ${docs.s}</b></div>
                 </div>
-                <p class="pd-facts__note">상품요약서 텍스트가 아직 색인되지 않아 문장 요약 대신 공시 정보를 정리했습니다. 가입시기별 약관 원문은 아래에서 바로 열 수 있습니다.</p>`}
+                <p class="pd-facts__note">${tip("상품요약서 텍스트가 아직 색인되지 않아 문장 요약 대신 공시 정보를 정리했습니다. 가입시기별 약관 원문은 아래에서 바로 열 수 있습니다.", "요약이 없는 이유")}</p>`}
             ${d.caveat ? `<div class="pd-caveat"><b>공시 원문에서 확인된 감액·면책 문구</b><div class="pd-prose pd-prose--small">${(d.caveat_paras && d.caveat_paras.length ? d.caveat_paras : [d.caveat]).map((x) => `<p>${esc(x)}</p>`).join("")}</div></div>` : ""}
             <div class="pd-tags">${tags.map((t) => `<span class="badge-v3 badge-v3--line">${esc(t)}</span>`).join("")}</div>
           </div>
 
           <div class="pd-block" id="periods">
-            <div class="pd-block__head"><h2>가입시기별 약관</h2><span>판매기간 ${fmtNum(d.versions.length)}개 · 가입일의 기간을 찾으세요</span></div>
-            <p style="font-size:12.5px;color:var(--ink-3);margin-bottom:14px">같은 상품도 판매기간이 바뀌면 약관이 개정됩니다. 가입일이 포함된 기간의 약관·사업방법서·상품요약서 원문을 보험사 공시실에서 바로 엽니다. 공시실이 세션을 요구해 파일이 열리지 않으면 ‘공시 원문 바로가기’의 공시실 링크를 이용하세요.</p>
+            <div class="pd-block__head"><h2>가입시기별 약관</h2><span>판매기간 ${fmtNum(d.versions.length)}개</span></div>
+            <p style="font-size:12.5px;color:var(--ink-3);margin-bottom:14px">${tip("같은 상품도 판매기간이 바뀌면 약관이 개정됩니다. 가입일이 포함된 기간의 약관·사업방법서·상품요약서 원문을 보험사 공시실에서 바로 엽니다. 공시실이 세션을 요구해 파일이 열리지 않으면 ‘공시 원문 바로가기’의 공시실 링크를 이용하세요.", "가입시기별 약관")}</p>
             ${renderVersions(d)}
           </div>
 
           <div class="pd-block">
-            <div class="pd-block__head"><h2>보장·가입 스펙</h2><span>확보된 값만 표시 · 미확보는 그대로</span></div>
+            <div class="pd-block__head"><h2>보장·가입 스펙</h2><span>${tip("확보된 값만 표시합니다. 미확보인 항목은 그대로 둡니다.", "스펙 표시 범위")}</span></div>
             <table class="spec-table">
               <tbody>
                 <tr><th>보험사</th><td>${esc(d.in)}</td></tr>
@@ -372,7 +428,7 @@
                   ${s.text ? `<a class="doc-btn" href="${esc(s.text)}" target="_blank" rel="noopener">텍스트 원문</a>` : ""}
                   ${s.url ? `<a class="doc-btn" href="${esc(s.url)}" target="_blank" rel="noopener">PDF ↗</a>` : ""}
                 </div>
-              </div>`).join("")}</div>` : '<p style="font-size:12.5px;color:var(--ink-3)">이 상품에 연결된 색인 텍스트가 없습니다. 위 판매기간의 PDF나 보험사 공시실 링크에서 확인하세요.</p>'}
+              </div>`).join("")}</div>` : '<p style="font-size:12.5px;color:var(--ink-3)">${tip("이 상품에 연결된 색인 텍스트가 없습니다. 위 판매기간의 PDF나 보험사 공시실 링크에서 확인하세요.", "색인 텍스트가 없는 이유")}</p>'}
           </div>
         </div>
 
@@ -388,22 +444,20 @@
                 <div><dt>문서</dt><dd>${fmtNum(docs.t + docs.m + docs.s)}건</dd></div>
               </dl>
               <button class="btn-v3" type="button" id="asideCompare">유사 상품 ${state.peers.length}개와 비교</button>
-              <div class="pd-card__note">같은 보종·다른 보험사 상품을 자동으로 골랐습니다. 비교 화면에서 바꿀 수 있습니다.</div>
+              <div class="pd-card__note">${tip("같은 보종·다른 보험사 상품을 자동으로 골랐습니다. 비교 화면에서 바꿀 수 있습니다.", "비교 상품 선택")}</div>
             </div>
             <a class="pd-card pd-case-link" id="caseLink" href="${ROOT}cases.html" hidden>
               <div class="pd-card__title">지급분쟁 사례</div>
               <b>${esc(state.caseCat || "")} 사례 확인</b>
-              <span>금감원 결정·법원 판결에서 이 보종의 지급 거절·인정 지점을 봅니다.</span>
             </a>
             <a class="pd-card pd-case-link" id="insCaseLink" href="${ROOT}cases.html" hidden>
               <div class="pd-card__title">${esc(d.in)} 지급 사례</div>
               <b id="insCaseTitle">보험사별 사례 보기</b>
-              <span>법원 판결·보도에서 이 보험사 이름이 확인된 사건만 모았습니다.</span>
             </a>
-            <a class="pd-card pd-case-link" href="${ROOT}claim.html">
+            <a class="pd-card pd-case-link" href="${ROOT}claim.html?product=${esc(d.k)}&category=${esc(d.c)}">
               <div class="pd-card__title">내 사고에 해당하나?</div>
               <b>청구 판정에서 확인하기</b>
-              <span>이 상품의 약관이 내 사고·진단을 보상하는지 참고 계산으로 봅니다. 판정이 아니라 참고값입니다.</span>
+              <span>판정이 아니라 참고값입니다.</span>
             </a>
             <div class="pd-card">
               <div class="pd-card__title">공시 원문 바로가기</div>
@@ -437,12 +491,26 @@
       if (list) list.hidden = !list.hidden;
     }));
     $("#allPeriods")?.addEventListener("click", () => { state.showAllPeriods = true; render(); });
-    $("#pickBtn").addEventListener("click", () => {
+    $("#pickBtn").addEventListener("click", async () => {
       try {
-        const set = new Set(JSON.parse(localStorage.getItem("insu.picked") || "[]"));
-        set.add(d.k);
-        localStorage.setItem("insu.picked", JSON.stringify([...set].slice(0, 4)));
-        localStorage.setItem("insu.pickedCat", d.c);
+        const saved = JSON.parse(localStorage.getItem("insu.picked") || "[]");
+        const savedCat = localStorage.getItem("insu.pickedCat") || "";
+        // 암·뇌심장은 3대 진단비로 접힌다(products.html의 MERGED_INTO와 동일).
+        const norm = (c) => ({ cancer: "critical_illness", brain_heart: "critical_illness" }[c] || c || "");
+        // 비교는 같은 보종끼리만 한다. 다른 보종 상품이 담겨 있으면 비울지 먼저 묻는다.
+        // 네이티브 confirm() 대신 페이지 안 다이얼로그를 쓴다: confirm()은 자동화·일부 인앱
+        // 브라우저에서 자동 닫혀 "취소"로 처리돼 담기가 아무 피드백 없이 실패했다(2026-12-11).
+        if (saved.length && savedCat && norm(savedCat) !== norm(d.c)) {
+          const ok = await askClearBasket("다른 보종");
+          if (!ok) return;
+          localStorage.setItem("insu.picked", JSON.stringify([d.k]));
+          localStorage.setItem("insu.pickedCat", d.c);
+        } else {
+          const set = new Set(saved);
+          set.add(d.k);
+          localStorage.setItem("insu.picked", JSON.stringify([...set].slice(0, 4)));
+          localStorage.setItem("insu.pickedCat", d.c);
+        }
         $("#pickBtn").textContent = "비교에 담았습니다";
       } catch (e) { /* ignore */ }
     });
@@ -456,5 +524,26 @@
     setTimeout(fillPub, 0);
   }
 
+  /* 푸터에 "렛츠 허브로 돌아가기" 링크 추가 (사용성 3차 개선 2026-12-11) —
+     푸터는 js/v3.js가 채우므로, 이미 채워졌으면 바로 붙이고 아니면 채워질 때까지 감시한다. */
+  function addHubLink() {
+    const mount = () => {
+      const f = document.querySelector("#site-footer");
+      if (!f || f.querySelector("[data-hub-link]")) return true;
+      if (!f.children.length && !f.textContent.trim()) return false;
+      const a = document.createElement("a");
+      a.href = "https://pyw31337.github.io/lets/";
+      a.textContent = "렛츠 허브로 돌아가기";
+      a.setAttribute("data-hub-link", "");
+      f.appendChild(a);
+      return true;
+    };
+    if (!mount()) {
+      const f = document.querySelector("#site-footer");
+      if (f) new MutationObserver((_, obs) => { if (mount()) obs.disconnect(); }).observe(f, { childList: true, subtree: true });
+    }
+  }
+
   boot();
+  addHubLink();
 })();

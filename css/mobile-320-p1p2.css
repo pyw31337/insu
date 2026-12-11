@@ -1,0 +1,129 @@
+/* ============================================================
+   insu — 320px P1/P2 수정 (additive override)
+   저장소 경로: css/mobile-320-p1p2.css  (신규 파일)
+   기준: mobile-320-review/review-insu.md (2026-12-11, main 트리 bda3cd4c)
+   재대조: 2026-12-11 18:11 KST, 현재 main c43c41b25c6a (PR #20 이후).
+   I-P1-3 선택자를 claim.html 실물에 맞춰 nth-child + !important로 교체.
+   나머지 규칙은 main 대조 결과 변경 없음(NOTES.md 재대조 절 참조).
+   이 파일만으로는 안 되는 항목(products.html/compare.html)은
+   products.html.patch / compare.html.patch 참조.
+   적용: 각 HTML의 </head> 직전, 인라인 <style> 뒤에
+         <link rel="stylesheet" href="css/mobile-320-p1p2.css">
+         를 추가한다. (인라인 <style>이 <link> 뒤에 오므로, 이 파일이
+         뒤에 와야 동등 명시도에서 이긴다. height에는 min-height로
+         대응해 인라인 height:34px를 이긴다.)
+   ============================================================ */
+
+/* ---------- I-P1-1 정렬 드롭다운 메뉴 좌측 잘림 ---------- */
+/* 수정 전: right:0 + min-width:190px. 320px에서 정렬 버튼 우변 약 166px
+   → 메뉴 좌변 약 -24px로 화면 밖. 수정 후: 좌측 기준 + 폭 클램프. */
+@media (max-width: 640px) {
+  .select-v3__menu {
+    left: 0;
+    right: auto;
+    min-width: min(190px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+  }
+  /* 메뉴 항목 터치 영역 (I-05): 9px 패딩(약 37px) → 44px */
+  .select-v3__menu button { min-height: 44px; align-items: center; }
+}
+
+/* ---------- I-P1-2 비교 트레이 긴 플래시 메시지 넘침 ---------- */
+/* 수정 전: .compare-tray__txt white-space:nowrap. "최대 4개까지 비교할 수
+   있습니다"(17자, 약 220px)가 트레이 288px 안에서 버튼들과 겹침.
+   수정 후: 플래시 상태(is-flash, products.html.patch에서 토글)에만 줄바꿈 허용.
+   평상시 문구는 그대로 nowrap 유지. */
+.compare-tray.is-flash { align-items: flex-start; }
+.compare-tray.is-flash .compare-tray__txt {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+/* 플래시 2줄 시 트레이가 아래로 자라지 않도록 버튼은 위쪽 정렬 유지 */
+.compare-tray.is-flash .btn-v3,
+.compare-tray.is-flash .compare-tray__clear { flex: none; }
+
+/* ---------- I-P1-3 청구 판정 공시 원문 표 "글자 수" 열 ---------- */
+/* 수정 전: 글자 열 8%(288px 기준 약 23px)에 "12,345"(12px, 약 42px) →
+   옆 "원문" 셀과 겹침. 수정 후: 글자 14%(약 40px) + 원문 18%(약 52px),
+   숫자 줄바꿈 금지 + 표 셀 줄바꿈 허용.
+   ※ 재대조 2026-12-11 (main c43c41b): claim.html에 .col-num/.col-link
+   클래스는 없다. thead th에 인라인 width(글자 8%, 원문 14%)가 있어
+   nth-child + !important로 덮는다. tbody td에는 인라인 폭이 없다.
+   ≤900px에서 종류·날짜 열(.col-hide)이 숨으므로 320px 가시 열은
+   보험사(18%)/문서(auto)/글자/원문 4개, table-layout:fixed(≤760px). */
+@media (max-width: 640px) {
+  .doc-table th:nth-child(5), .doc-table td:nth-child(5) { width: 14% !important; }
+  .doc-table th:nth-child(6), .doc-table td:nth-child(6) { width: 18% !important; }
+  .doc-table td { overflow-wrap: anywhere; }
+  .doc-table td:nth-child(5) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+}
+
+/* ---------- I-08 상품 상세 통계 값 nowrap ---------- */
+/* 수정 전: .pd-stat__v 20px(≤380px 17px) + nowrap. 셀 약 130px에
+   "2026.12.01"(약 110px)·"만 15세 ~ 70세"가 간신히 들어감.
+   수정 후: clamp(15px, 4.5vw, 20px) — 320px에서 15px, 10자 약 82px로 여유.
+   줄바꿈도 허용. */
+@media (max-width: 640px) {
+  .pd-stat__v, .pd-stat__v small { white-space: normal; overflow-wrap: anywhere; }
+  .pd-stat__v { font-size: clamp(15px, 4.5vw, 20px); }
+}
+
+/* ---------- I-05 터치 영역 44px 미만 ---------- */
+/* 원칙: 텍스트 버튼은 min-height:44px(보이는 높이가 44px가 됨 — 목록 행
+   높이가 약간 늘어나지만 핵심 조작의 오탭 방지가 우선).
+   아이콘/(i) 버튼은 시각 크기 유지 + padding·음수 margin으로 히트만 확대. */
+@media (max-width: 640px) {
+  .pick-btn { min-height: 44px; }
+  .btn-v3--sm { min-height: 44px; }
+  .info-only { min-height: 44px; }
+  .seg button { min-height: 44px; }
+  .select-v3__btn { min-height: 44px; }
+  .ins-chip { min-height: 44px; }
+  .hero-search button { min-height: 44px; }
+  .compare-tray .btn-v3 { min-height: 44px; }
+  .hero-quick a { min-height: 44px; display: inline-flex; align-items: center; }
+}
+/* 헤더 아이콘 버튼(검색·햄버거 36px): 시각 36px 유지, 히트만 44px */
+.icon-btn { padding: 4px; margin: -4px; box-sizing: content-box; }
+
+/* ---------- I-06 (i) 툴팁 버튼 18×18px ---------- */
+/* 시각 18px 유지, padding 13px + margin -13px로 히트 44×44px.
+   말풍선(.lds-tip-bubble + js/lds-tip.js) 클램프·뒤집기 로직은 양호하므로
+   위치 로직은 건드리지 않음. */
+.lds-i {
+  box-sizing: content-box;
+  padding: 13px;
+  margin: -13px;
+}
+
+/* ---------- I-07 비교표 가로 스크롤 안내 ---------- */
+/* .cmp-hint는 CSS에만 있고 compare.html에 렌더링이 없음 → 요소 삽입은
+   compare.html.patch 참조. 여기서는 안내 문구 가독성만 보정. */
+@media (max-width: 900px) {
+  .cmp-hint { font-size: 12px; }
+}
+
+/* ---------- I-09 청구 판정 칩·체크 행 + 작은 글자 ---------- */
+@media (max-width: 640px) {
+  .select-sheet button { min-height: 44px; }
+  .factor { min-height: 44px; }
+  .ins-chip { min-height: 44px; }
+  .cp__chip { min-height: 44px; }
+  .cp__tab { min-height: 44px; }
+  .news-filters button { min-height: 44px; }
+}
+.factor input { width: 20px; height: 20px; }
+/* 10~11.5px 보조 텍스트 → 최소 12px */
+.cmpv-rank, .cmp-prod__cc, .m-status, .checkpoint__no,
+.hero-card__sub, .pd-variants, .cmp-hint { font-size: 12px; }
+
+/* ---------- I-10 viewport-fit·safe-area ---------- */
+/* 뷰포트 메타는 products.html.patch 참조(5개 페이지 전부).
+   트레이·토스트 하단에만 safe-area 반영. */
+.compare-tray {
+  bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+}
+.lds-toast-wrap {
+  bottom: max(28px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+}

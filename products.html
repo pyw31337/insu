@@ -2,9 +2,9 @@
 <html lang="ko" data-lets-app="insu">
 <head>
 <script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=dark1"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261211d"></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>상품 탐색 — 렛츠인슈</title>
 <meta name="description" content="14개 보종의 실제 판매 상품을 보험사·판매 상태·키워드로 찾고, 가입시기별 약관과 상품요약서로 바로 이동합니다.">
@@ -12,6 +12,69 @@
 <link rel="stylesheet" href="css/insu-v3.css?v=20261211a">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
+<style>
+/* 비교 담기 텍스트 버튼 + 목록 스켈레톤 (사용성 2차 개선 2026-12-11) — 이 페이지에서만 쓴다.
+   공용 css/insu-v3.css는 건드리지 않는다: 서비스 워커가 정적 자산을 URL 기준 캐시 우선으로
+   두므로 CSS 파일을 바꾸면 정적 상품 셸 3,004개의 ?v=까지 재생성해야 한다. */
+.pick-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  height: 34px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 8px;
+  background: var(--surface); color: var(--ink); font-size: 12.5px; font-weight: 600;
+  white-space: nowrap; cursor: pointer; }
+.pick-btn:hover { background: var(--muted); }
+.pick-btn.is-on { background: var(--ink); border-color: var(--ink); color: var(--ink-inverse); }
+.pick-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+/* 텍스트 버튼이 들어갈 자리 — 마지막 칸 24px → 96px (공용 CSS의 같은 규칙을 이 페이지에서 덮는다) */
+.product-row { grid-template-columns: 64px minmax(0, 1fr) minmax(196px, 268px) 96px; }
+@media (max-width: 1080px) { .product-row { grid-template-columns: 56px minmax(0, 1fr) minmax(168px, 214px) 96px; } }
+/* 320px 안전장치: 이 인라인 4열 규칙이 공용 css/insu-v3.css의 640px 3열 규칙을 캐스케이드로 이겨
+   행이 넘치므로, 640px 이하에서는 이 페이지에서 직접 3열을 지정한다(46px은 640px 로고 폭과 같다). */
+@media (max-width: 640px) { .product-row { grid-template-columns: 46px minmax(0, 1fr) 24px; } }
+.prod-skel { border-top: 1px solid var(--ink); }
+.prod-skel__row { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(196px, 268px) 96px;
+  gap: 16px; align-items: center; padding: 16px 4px; border-bottom: 1px solid var(--line); }
+@media (max-width: 1080px) { .prod-skel__row { grid-template-columns: 56px minmax(0, 1fr) minmax(168px, 214px) 96px; } }
+@media (max-width: 640px) { .prod-skel__row { grid-template-columns: 52px minmax(0, 1fr); } .prod-skel__side { display: none; } }
+/* "정보가 있는 상품만 보기" 토글 (사용성 3차 개선 2026-12-11) — 기본값 꺼짐(목록은 카탈로그라 숨기면 탐색성이 떨어진다). */
+.info-only { display: inline-flex; align-items: center; gap: 6px;
+  height: 34px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 8px;
+  background: var(--surface); color: var(--ink); font-size: 12.5px; font-weight: 600;
+  white-space: nowrap; cursor: pointer; }
+.info-only:hover { background: var(--muted); }
+.info-only.is-on { background: var(--ink); border-color: var(--ink); color: var(--ink-inverse); }
+.info-only:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+/* 작은 화면(640px 이하)에서만 판매 상태 배지 강화 (사용성 3차 개선 2026-12-11).
+   데스크톱은 badge-v3 알약(점 표시 포함)이 이미 또렷하지만, 작은 화면은
+   .product-row__side가 숨고 .m-status 일반 텍스트만 남아 배지가 약하다.
+   카드 좌측에 색 띠를 두고 상태 텍스트를 알약으로 바꾼다. */
+@media (max-width: 640px) {
+  .product-row.is-live, .product-row.is-off { position: relative; }
+  .product-row.is-live::before, .product-row.is-off::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; }
+  .product-row.is-live::before { background: var(--positive); }
+  .product-row.is-off::before { background: var(--ink-3); }
+  .m-status { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .m-status.is-on { background: var(--positive); color: #fff; }
+  .m-status:not(.is-on) { background: var(--muted); color: var(--ink); }
+}
+/* "비교 담기" 보종 확인 다이얼로그 (2026-12-11) — 네이티브 confirm() 대체.
+   confirm()은 자동화·일부 인앱 브라우저에서 자동 닫혀 "취소"로 처리돼, 다른 보종 상품 담기가
+   아무 피드백 없이 실패했다(라이브 검증 2026-12-11 15:27). 페이지 안에서 직접 물으면 자동 닫힘이 없다.
+   공용 css/insu-v3.css는 건드리지 않는다(정적 셸 3,004개 재생성 함정). .search-overlay 패턴을 따른다. */
+.pick-confirm { position: fixed; inset: 0; z-index: 200; display: none;
+  background: rgba(17, 24, 39, .38); padding: 12vh 20px 20px; }
+.pick-confirm.is-open { display: block; }
+.pick-confirm__panel { width: min(420px, 100%); margin: 0 auto; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-3); padding: 20px; }
+.pick-confirm__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.pick-confirm__title { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+.pick-confirm__body { margin: 10px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
+.pick-confirm__actions { display: flex; gap: 8px; margin-top: 18px; }
+.pick-confirm__actions .btn-v3 { flex: 1 1 auto; }
+.pick-confirm__x { flex: none; width: 32px; height: 32px; border: 0; background: transparent;
+  color: var(--ink-3); font-size: 16px; line-height: 1; cursor: pointer; border-radius: 8px; }
+.pick-confirm__x:hover { background: var(--muted); color: var(--ink); }
+.pick-confirm__x:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+</style>
+<link rel="stylesheet" href="css/mobile-320-p1p2.css">
 
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -45,6 +108,7 @@
 <script>
 (function () {
   const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, icon, logoHTML, initHeader, lockPicker } = window.LI;
+  const tip = (t, l) => (window.LI && window.LI.tip ? window.LI.tip(t, l) : "");
   initHeader("products");
 
   const params = new URLSearchParams(location.search);
@@ -64,7 +128,8 @@
     u.searchParams.set("sec", wantSec);
     history.replaceState(null, "", u.pathname + u.search);
   }
-  const state = { rows: [], filtered: [], shown: PAGE, q: initialQ, status: initialQ ? "전체" : "판매중", insurer: "", sort: "latest", picked: new Set(), cat: null, meta: null, logoMap: {}, sec: initialSec };
+  const state = { rows: [], filtered: [], shown: PAGE, q: initialQ, status: initialQ ? "전체" : "판매중", insurer: "", sort: "latest", picked: new Set(), pickedCat: "", cat: null, meta: null, logoMap: {}, sec: initialSec, infoOnly: false };
+  let catNames = {};   // 보종 id → 화면 이름 (바구니 보종 안내 문구용)
   const app = $("#app");
 
   const fmtRange = (a) => a ? `만 ${a[0]}~${a[1]}세` : "";
@@ -76,10 +141,22 @@
     return cat ? (cat.short || cat.name) : "전체 상품";
   }
 
+  function skelRows(n) {
+    return Array.from({ length: n }, () => `<div class="prod-skel__row" aria-hidden="true"><span class="skeleton" style="width:54px;height:34px"></span><span><span class="skeleton" style="display:block;width:min(420px,80%);height:15px"></span><span class="skeleton" style="display:block;width:min(300px,60%);height:11px;margin-top:8px"></span></span><span class="prod-skel__side"><span class="skeleton" style="display:block;width:120px;height:11px;margin-left:auto"></span><span class="skeleton" style="display:block;width:90px;height:11px;margin:8px 0 0 auto"></span></span></div>`).join("");
+  }
+  function skelHTML() {
+    /* 첫 페인트 전에 그린다: meta/cats(약 315KB) + 목록 JSON을 기다리는 동안 #app이 비어 있던 것이
+       첫 진입 5초 빈 화면의 원인이다. 두 번째 보종이 빨리 뜬 것은 브라우저 캐시 재검증이 빨라서이다. */
+    return `<section class="container page-head"><div class="page-head__top"><div><div class="skeleton" style="width:180px;height:12px"></div><div class="skeleton" style="width:min(320px,70%);height:26px;margin-top:12px"></div></div></div></section>
+      <section class="container"><div class="loading-block" role="status">상품 목록을 불러오는 중…</div><div class="prod-skel">${skelRows(6)}</div></section>`;
+  }
+
   async function boot() {
+    app.innerHTML = skelHTML();   // 첫 await 전에 그려 빈 화면을 없앤다
     try {
       const [meta, cats] = await Promise.all([fetchJSON("data/site/meta.json"), fetchJSON("data/site/cats.json")]);
       state.meta = meta;
+      catNames = Object.fromEntries(cats.map((c) => [c.id, c.short || c.name]));
       state.logoMap = Object.fromEntries(meta.insurers.map((x) => [x.id, x]));
       if (!catId) return renderIndex(cats);
       state.cat = cats.find((c) => c.id === catId) || (catId === "all" ? { id: "all", name: "전체 상품", short: "전체 상품", description: "보종에 묶이지 않은 상해·단체·특약까지, 공시 카탈로그의 모든 상품을 검색합니다.", products: meta.counts.products, insurer_count: meta.counts.insurers, subcategories: [] } : null);
@@ -88,6 +165,8 @@
         return renderIndex(cats);
       }
       renderShell();
+      $("#resultMeta").textContent = "상품 목록을 불러오는 중…";
+      $("#list").innerHTML = skelRows(6);
       const rows = await fetchJSON(`data/site/list/${encodeURIComponent(catId)}.json`);
       state.rows = rows;
       if (state.sec && !(state.cat.sections || []).some((s) => s.id === state.sec)) state.sec = "";
@@ -109,7 +188,6 @@
           <div>
             <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>상품 탐색</span></div>
             <h1>어떤 보험이 필요한가요</h1>
-            <p class="page-head__desc">보종을 고르면 공시 카탈로그의 실제 상품이 나옵니다. 상품명에 드러난 구조를 먼저 읽고, 판매기간별 약관과 타사 비교로 이어집니다.</p>
           </div>
           <div class="hero-search" style="margin:0;width:min(420px,100%);height:52px">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" style="color:var(--ink-3);flex:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
@@ -124,7 +202,7 @@
               <span class="cat-index__idx">${String(i + 1).padStart(2, "0")}</span>
               <span>
                 <span class="cat-index__name">${esc(c.name)}</span>
-                <span class="cat-index__sub">${esc(c.description)}${c.scope ? ` · <b class="cat-index__scope">${esc(c.scope)}</b>` : ""}</span>
+                <span class="cat-index__sub">${c.scope ? `<b class="cat-index__scope">${esc(c.scope)}</b>` : ""}</span>
               </span>
               <span class="cat-index__count"><b>${fmtNum(c.products)}</b>개 상품 · ${c.insurer_count}곳</span>
               <span class="cat-index__count cat-index__docs">원문 <b>${fmtNum(c.docs)}</b>건</span>
@@ -132,7 +210,6 @@
             </a>`).join("")}
         </div>
         <div class="cat-all" style="margin-top:22px">
-          <p>여기에 없는 <b>상해·단체·특약</b> 상품 <b>${fmtNum(state.meta.other_count)}</b>개도 있습니다.</p>
           <a class="link-arrow" href="products.html?c=all">전체 상품 보기
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></a>
         </div>
@@ -160,7 +237,6 @@
           <div>
             <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><a href="products.html">상품 탐색</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>${esc(cat.name)}</span></div>
             <h1>${esc(cat.name)}</h1>
-            <p class="page-head__desc">${esc(cat.description || "")}</p>
             <div class="page-head__stats">
               <div class="page-head__stat"><b>${fmtNum(cat.products)}</b>공시 상품</div>
               <div class="page-head__stat"><b>${fmtNum(cat.insurer_count)}</b>보험사</div>
@@ -171,7 +247,6 @@
           <div class="page-head__icon">${icon(cat.id)}</div>
         </div>
         ${(cat.subcategories || []).length ? `<div class="checkpoints">${cat.subcategories.slice(0, 3).map((s, i) => `<div class="checkpoint"><span class="checkpoint__no">0${i + 1}</span><div><b>${esc(s.name)}</b><p>${esc(s.clause || "")}</p></div></div>`).join("")}</div>` : ""}
-        ${catNote(cat)}
       </section>
 
       <div class="toolbar">
@@ -198,6 +273,7 @@
                 <button type="button" data-sort="docs">약관 문서 많은순</button>
               </div>
             </div>
+            <button type="button" class="info-only" id="infoOnly" aria-pressed="false">정보가 있는 상품만 보기</button>${tip("요약서에서 원 단위 금액이 확인된 담보가 1개라도 있는 상품만 보여줍니다. 담보 금액이 확인되지 않은 상품은 비교해도 표가 비어 보일 수 있습니다.", "정보가 있는 상품이란")}
           </div>
           <div class="q-hint" id="qHint" role="status" aria-live="polite" hidden></div>
           <div class="ins-filter is-folded" id="insFilter" role="group" aria-label="보험사 필터"></div>
@@ -229,8 +305,9 @@
       apply();
     }));
     $("#moreBtn").addEventListener("click", () => { state.shown += PAGE; paint(); });
+    $("#infoOnly").addEventListener("click", () => { state.infoOnly = !state.infoOnly; state.shown = PAGE; syncInfoOnly(); apply(); });
     $("#goCompare").addEventListener("click", goCompare);
-    $("#clearPick").addEventListener("click", () => { state.picked.clear(); try { localStorage.removeItem("insu.picked"); } catch (e) { /* ignore */ } paint(); });
+    $("#clearPick").addEventListener("click", () => { state.picked.clear(); state.pickedCat = ""; try { localStorage.removeItem("insu.picked"); localStorage.removeItem("insu.pickedCat"); } catch (e) { /* ignore */ } paint(); });
     $$("[data-status]").forEach((b) => b.classList.toggle("is-on", b.dataset.status === state.status));
     $$("[data-sec]").forEach((b) => {
       b.classList.toggle("is-on", b.dataset.sec === state.sec);
@@ -246,16 +323,6 @@
         apply();
       });
     });
-  }
-
-  function catNote(cat) {
-    const notes = {
-      critical_illness: '3대 진단비는 암·뇌·심장을 한 보종으로 묶었습니다. 위 세부 보종에서 <b>암</b>만, <b>뇌·심장</b>만 골라 볼 수 있습니다. 단독 상품보다 종합건강보험의 특약으로 판매되는 경우가 많으니 <a href="products.html?c=comprehensive_health">종합건강보험</a>에서도 관련 담보를 확인하세요.',
-      brain_heart: '뇌·심장 담보는 종합건강보험에 묶여 판매되는 경우가 많습니다. <a href="products.html?c=comprehensive_health">종합건강보험</a>도 함께 보세요.',
-      civil_liability: '일상생활배상책임은 화재·주택보험의 특약으로 판매되는 경우가 많습니다. <a href="products.html?c=fire_property">화재·재물보험</a>도 함께 보세요.',
-      indemnity_health: '실손은 세대(1~5세대)와 계약전환 유형에 따라 약관이 다릅니다. 가입 시기로 상품을 고른 뒤 판매기간별 약관을 확인하세요.',
-    };
-    return notes[cat.id] ? `<div class="cat-note">${notes[cat.id]}</div>` : "";
   }
 
   /* 보험사 칩은 가로 스크롤 대신 줄바꿈 + 접기(LDS v5 §4).
@@ -322,6 +389,11 @@
     return state.rows.filter((p) => {
       if (opts.status === "판매중" && p.st !== "판매중") return false;
       if (opts.status === "판매중지" && p.st === "판매중") return false;
+      /* 정보가 있는 상품만 보기 (사용성 3차 개선 2026-12-11) — 기준은 비교 화면의
+         valueCount와 같다: 원 단위 금액이 있는 담보 수 = (cc - cp) > 0. cc는 요약서에서
+         읽은 표준 담보 수, cp는 원 금액 없이 가입금액 비율(%)만 있는 담보 수이다.
+         실손 목록에서는 80개 중 8개만 해당한다(2026-12-11 main 데이터 실측). */
+      if (opts.infoOnly && Math.max(0, (p.cc || 0) - (p.cp || 0)) <= 0) return false;
       if (opts.insurer && p.in !== opts.insurer) return false;
       if (opts.sec && p.sec !== opts.sec) return false;
       if (toks.length) { const h = hay(p); if (!toks.every((t) => h.includes(t))) return false; }
@@ -335,6 +407,7 @@
     if (n > 0 || !q) { box.hidden = true; box.innerHTML = ""; return; }
     const acts = [];
     if (state.status !== "전체" && matchRows({ ...state, status: "전체" }).length) acts.push('<button type="button" data-qh="status">판매중지 상품까지 보기</button>');
+    if (state.infoOnly && matchRows({ ...state, infoOnly: false }).length) acts.push('<button type="button" data-qh="info">정보 필터 해제</button>');
     if ((state.insurer || state.sec) && matchRows({ ...state, insurer: "", sec: "" }).length) acts.push('<button type="button" data-qh="filters">보험사·구획 필터 해제</button>');
     if (catId !== "all") acts.push(`<a href="products.html?c=all&q=${encodeURIComponent(q)}">전체 상품에서 ‘${esc(q)}’ 찾기</a>`);
     ["실손", "암", "운전자", "치아"].filter((s) => s !== q).slice(0, 3).forEach((s) => acts.push(`<button type="button" data-qh-q="${esc(s)}">${esc(s)}</button>`));
@@ -344,6 +417,7 @@
     $$("[data-qh]", box).forEach((b) => b.addEventListener("click", () => {
       const k = b.dataset.qh;
       if (k === "status") { state.status = "전체"; $$("[data-status]").forEach((x) => x.classList.toggle("is-on", x.dataset.status === "전체")); }
+      if (k === "info") { state.infoOnly = false; syncInfoOnly(); }
       if (k === "filters") { state.insurer = ""; state.sec = ""; $$("[data-ins]").forEach((x) => { x.classList.toggle("is-on", x.dataset.ins === ""); x.setAttribute("aria-pressed", String(x.dataset.ins === "")); }); $$("[data-sec]").forEach((x) => x.classList.toggle("is-on", x.dataset.sec === "")); }
       if (k === "clear") { state.q = ""; $("#q").value = ""; $("#q").focus(); }
       state.shown = PAGE; apply();
@@ -363,13 +437,20 @@
     rows = [...rows].sort(by);
     state.filtered = rows;
     const secName = (state.cat && (state.cat.sections || []).find((s) => s.id === state.sec) || {}).name || "";
-    $("#resultMeta").innerHTML = `<b>${fmtNum(rows.length)}</b>개 상품${state.status === "전체" ? "" : ` · ${state.status === "판매중" ? "판매중" : "판매중지"}`}${secName ? ` · ${esc(secName)}` : ""}${state.insurer ? ` · ${esc(state.insurer)}` : ""}`;
-    $("#pickMeta").textContent = state.picked.size ? `${state.picked.size}개 비교 담김` : "상품을 눌러 상세로, 체크로 비교 담기";
+    $("#resultMeta").innerHTML = `<b>${fmtNum(rows.length)}</b>개 상품${state.status === "전체" ? "" : ` · ${state.status === "판매중" ? "판매중" : "판매중지"}`}${secName ? ` · ${esc(secName)}` : ""}${state.insurer ? ` · ${esc(state.insurer)}` : ""}${state.infoOnly ? " · 정보 있는 상품만" : ""}`;
+    updatePickMeta();
     renderQHint(rows.length);
     paint();
   }
 
+  /* "N개 비교 담김" 상단 문구 — apply()에서만 갱신하면 togglePick()→paint() 직후 한 박자 늦는다.
+     목록을 다시 그릴 때마다(담기·해제·비우기·더 보기) 함께 갱신한다. */
+  function updatePickMeta() {
+    $("#pickMeta").textContent = state.picked.size ? `${state.picked.size}개 비교 담김` : "상품명을 눌러 상세로 · 비교 담기 버튼으로 담기";
+  }
+
   function paint() {
+    updatePickMeta();
     const rows = state.filtered.slice(0, state.shown);
     $("#list").innerHTML = rows.length ? rows.map((p) => {
       const docs = [];
@@ -379,7 +460,7 @@
       if (!docs.length) docs.push("공시 문서 미확보");
       const on = state.picked.has(p.k);
       return `
-      <div class="product-row">
+      <div class="product-row ${p.st === "판매중" ? "is-live" : "is-off"}">
         <a class="product-row__logo" href="product.html?k=${esc(p.k)}" aria-label="${esc(p.n)}">${logoHTML(Object.assign({ name: p.in }, state.logoMap[p.i] || {}), "", "logo")}</a>
         <div class="product-row__main">
           <a class="product-row__name" href="product.html?k=${esc(p.k)}" title="${esc(p.n)}">${esc(p.n)}</a>
@@ -391,10 +472,7 @@
             <span class="m-status ${p.st === "판매중" ? "is-on" : ""}">${esc(p.st || "상태 미상")}</span>
           </div>
           <div class="product-row__pick-mobile">
-            <button type="button" class="pick ${on ? "is-on" : ""}" data-pick="${esc(p.k)}" aria-label="비교 담기" aria-pressed="${on}">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>
-            </button>
-            <span>비교에 담기</span>
+            <button type="button" class="pick-btn ${on ? "is-on" : ""}" data-pick="${esc(p.k)}" aria-pressed="${on}">${on ? "✓ 담김" : "비교 담기"}</button>
           </div>
         </div>
         <div class="product-row__side">
@@ -402,9 +480,7 @@
           <div class="product-row__status">${statusBadge(p.st)}<div class="product-row__docs">${esc(docs.join(" · "))}</div></div>
         </div>
         <div class="product-row__pick">
-          <button type="button" class="pick ${on ? "is-on" : ""}" data-pick="${esc(p.k)}" aria-label="비교 담기" aria-pressed="${on}">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>
-          </button>
+          <button type="button" class="pick-btn ${on ? "is-on" : ""}" data-pick="${esc(p.k)}" aria-pressed="${on}">${on ? "✓ 담김" : "비교 담기"}</button>
         </div>
       </div>`;
     }).join("") : (state.q.trim() ? '' : '<div class="empty-v3"><b>조건에 맞는 상품이 없습니다</b><span>판매 상태나 보험사 필터를 바꿔 보세요.</span></div>');
@@ -417,10 +493,86 @@
     updateTray();
   }
 
-  function togglePick(k) {
-    if (state.picked.has(k)) state.picked.delete(k);
-    else {
+  /* 보종 확인 다이얼로그 — 네이티브 window.confirm() 대체 (2026-12-11).
+     confirm()은 자동화·일부 인앱 브라우저에서 자동 닫혀 "취소"로 처리돼, 다른 보종 상품 담기가
+     아무 피드백 없이 실패했다(라이브 검증 2026-12-11 15:27: 버튼·개수 변화 없음, 오류·토스트 없음).
+     페이지 안에서 직접 물으면 자동 닫힘이 없다. "비우고 담기"만 true를 돌려주고,
+     취소·닫기(×)·바깥 클릭·Esc는 모두 false이다. 포커스는 안전한 기본값인 취소 버튼에 둔다. */
+  function askClearBasket(cur) {
+    return new Promise((resolve) => {
+      let el = document.getElementById("pickConfirm");
+      if (!el) {
+        el = document.createElement("div");
+        el.className = "pick-confirm";
+        el.id = "pickConfirm";
+        el.innerHTML = `<div class="pick-confirm__panel" role="dialog" aria-modal="true" aria-labelledby="pickConfirmTitle">
+          <div class="pick-confirm__head"><b class="pick-confirm__title" id="pickConfirmTitle">비교함을 비우고 담을까요?</b><button type="button" class="pick-confirm__x" data-pc="cancel" aria-label="닫기">✕</button></div>
+          <p class="pick-confirm__body"></p>
+          <div class="pick-confirm__actions"><button type="button" class="btn-v3" data-pc="yes">비우고 담기</button><button type="button" class="btn-v3 btn-v3--ghost" data-pc="cancel">취소</button></div>
+        </div>`;
+        document.body.appendChild(el);
+      }
+      el.querySelector(".pick-confirm__body").textContent = `비교함에는 ${cur} 상품이 담겨 있습니다. 다른 보종의 상품을 담으면 기존에 담은 상품이 비워집니다.`;
+      let done = false;
+      const close = (ok) => {
+        if (done) return;
+        done = true;
+        el.classList.remove("is-open");
+        document.removeEventListener("keydown", onKey, true);
+        resolve(ok);
+      };
+      const onKey = (e) => {
+        if (e.key === "Escape") { e.stopPropagation(); close(false); return; }
+        if (e.key !== "Tab") return;
+        /* 포커스 가두기: 다이얼로그 안에서만 Tab이 돈다. */
+        const f = [...el.querySelectorAll("button")].filter((b) => !b.disabled);
+        if (!f.length) return;
+        const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && (i <= 0)) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && (i === f.length - 1 || i === -1)) { e.preventDefault(); f[0].focus(); }
+      };
+      el.onclick = (e) => { if (e.target === el) close(false); };
+      el.querySelectorAll("[data-pc]").forEach((b) => { b.onclick = () => close(b.dataset.pc === "yes"); });
+      document.addEventListener("keydown", onKey, true);
+      el.classList.add("is-open");
+      const cancelBtn = el.querySelector('[data-pc="cancel"].btn-v3');
+      if (cancelBtn) cancelBtn.focus();
+    });
+  }
+
+  /* 보종 정규화: 접기 전 링크(c=cancer·brain_heart)는 critical_illness로 접힌다(상단 MERGED_INTO와 동일). */
+  const normCat = (c) => MERGED_INTO[c] || c || "";
+  const catDisplay = (c) => catNames[normCat(c)] || catNames[c] || c || "이 보종";
+  async function togglePick(k) {
+    if (state.picked.has(k)) {
+      state.picked.delete(k);
+      if (!state.picked.size) state.pickedCat = "";
+    } else {
       if (state.picked.size >= 4) return flashTray("최대 4개까지 비교할 수 있습니다");
+      /* 비교는 같은 보종끼리만 한다. 다른 보종 상품을 담으려 하면 기존 바구니를 비울지 먼저 묻는다.
+         묻지 않고 조용히 바꾸면 담은 상품이 사라진 줄 모르고, 그냥 섞으면 비교표에 다른 보종 열이
+         "담보표 미인식"으로 끼어든다(검수 §4).
+         바구니 보종은 목록에서 담긴 키의 보종을 직접 찾는다. c=all 목록에는 전 보종이 들어 있어
+         찾기가 맞고, 보종별 목록에서 찾지 못한 키는 다른 보종이 섞인 것으로 본다.
+         (예전 추정 — 현재 목록에 없는 키가 있으면 섞인 바구니 — 은 c=all에서 전 키가 목록에 있어
+         보종을 알 수 없었다. 옛 저장값처럼 pickedCat이 없을 때만 이 찾기가 보종을 정한다.) */
+      const row = state.rows.find((p) => p.k === k);
+      const rowCat = normCat(row ? row.c : catId);
+      const pickedCats = [...state.picked].map((key) => {
+        const r = state.rows.find((x) => x.k === key);
+        return r ? normCat(r.c) : "";
+      });
+      const foundCats = pickedCats.filter(Boolean);
+      const singleCat = foundCats.length === pickedCats.length && new Set(foundCats).size === 1 ? foundCats[0] : "";
+      const basketCat = singleCat || (state.pickedCat ? normCat(state.pickedCat) : "");
+      const mixed = pickedCats.some((c) => !c) || new Set(foundCats).size > 1;
+      if (state.picked.size && (mixed || (basketCat && basketCat !== rowCat))) {
+        const cur = mixed ? "다른 보종" : catDisplay(basketCat);
+        const ok = await askClearBasket(cur);
+        if (!ok) return;
+        state.picked.clear();
+      }
+      if (!state.picked.size) state.pickedCat = rowCat;
       state.picked.add(k);
     }
     /* 저장된 선택은 첫 진입 때만 복원한다. 여기서 syncPicked()를 부르면 마지막 선택을 해제했을 때 저장값이 되살아난다. 저장은 paint() → updateTray() → persistPicked()가 한다. */
@@ -430,34 +582,74 @@
   function flashTray(msg) {
     const tray = $("#tray");
     $("#trayN").textContent = msg;
-    tray.classList.add("is-on");
+    tray.classList.add("is-flash"); tray.classList.add("is-on");
     clearTimeout(flashTimer);
-    flashTimer = setTimeout(() => { $("#trayN").textContent = state.picked.size; }, 1600);
+    flashTimer = setTimeout(() => { $("#trayN").textContent = state.picked.size; tray.classList.remove("is-flash"); }, 1600);
   }
-  /* 비교 담기는 localStorage에 두고 보종과 무관하게 유지한다.
-     예전에는 복원할 때 현재 보종 목록에 없는 키를 버려서, 보종을 바꾸면 담은 상품이 사라졌다. */
+  /* 비교 담기는 localStorage에 두고, 바구니의 보종(pickedCat)을 함께 저장한다.
+     예전에는 복원할 때 현재 보종 목록에 없는 키를 버려서 보종을 바꾸면 담은 상품이 사라졌고,
+     persistPicked()가 현재 페이지 보종을 그대로 덮어써서 바구니의 실제 보종을 잃었다.
+     옛 저장값에 이미 섞인 키가 있어도 여기서 잘라내지 않는다 — 비교 페이지가 현재 보종과
+     다른 상품을 표에서 빼고 안내한다. */
   function syncPicked() {
     try {
       const saved = JSON.parse(localStorage.getItem("insu.picked") || "[]");
       if (saved.length && !state.picked.size) state.picked = new Set(saved.slice(0, 4));
+      state.pickedCat = localStorage.getItem("insu.pickedCat") || "";
     } catch (e) { /* ignore */ }
   }
   function persistPicked() {
-    try { localStorage.setItem("insu.picked", JSON.stringify([...state.picked])); localStorage.setItem("insu.pickedCat", catId); } catch (e) { /* ignore */ }
+    try {
+      localStorage.setItem("insu.picked", JSON.stringify([...state.picked]));
+      if (state.picked.size && state.pickedCat) localStorage.setItem("insu.pickedCat", state.pickedCat);
+      else localStorage.removeItem("insu.pickedCat");
+    } catch (e) { /* ignore */ }
   }
   function updateTray() {
     const tray = $("#tray");
     if (!tray) return;
     tray.classList.toggle("is-on", state.picked.size > 0);
     $("#trayN").textContent = state.picked.size;
+    /* 2개 이상 담겼으면 CTA에 개수를 넣어 "N개 비교하기"로 보여 준다 (사용성 3차 개선 2026-12-11).
+       1개일 때는 기존 "스펙 비교"를 유지한다 — goCompare()가 2개 미만이면 "2개 이상 담아 주세요"를 띄운다. */
+    const go = $("#goCompare");
+    if (go) go.textContent = state.picked.size >= 2 ? `${state.picked.size}개 비교하기` : "스펙 비교";
     persistPicked();
+  }
+  /* "정보가 있는 상품만 보기" 토글의 표시 상태를 state와 맞춘다 (토글 클릭·검색 힌트 해제 공용). */
+  function syncInfoOnly() {
+    const b = $("#infoOnly");
+    if (!b) return;
+    b.classList.toggle("is-on", state.infoOnly);
+    b.setAttribute("aria-pressed", String(state.infoOnly));
   }
   function goCompare() {
     if (state.picked.size < 2) return flashTray("2개 이상 담아 주세요");
     location.href = `compare.html?c=${encodeURIComponent(catId)}&ids=${encodeURIComponent([...state.picked].join(","))}`;
   }
 
+  /* 푸터에 "렛츠 허브로 돌아가기" 링크 추가 (사용성 3차 개선 2026-12-11) —
+     푸터는 js/v3.js가 채우므로, 이미 채워졌으면 바로 붙이고 아니면 채워질 때까지 감시한다. */
+  function addHubLink() {
+    const mount = () => {
+      const f = document.querySelector("#site-footer");
+      if (!f || f.querySelector("[data-hub-link]")) return true;
+      if (!f.children.length && !f.textContent.trim()) return false;
+      const a = document.createElement("a");
+      a.href = "https://pyw31337.github.io/lets/";
+      a.textContent = "렛츠 허브로 돌아가기";
+      a.setAttribute("data-hub-link", "");
+      f.appendChild(a);
+      return true;
+    };
+    if (!mount()) {
+      const f = document.querySelector("#site-footer");
+      if (f) new MutationObserver((_, obs) => { if (mount()) obs.disconnect(); }).observe(f, { childList: true, subtree: true });
+    }
+  }
+
   boot();
+  addHubLink();
 })();
 </script>
 </body>

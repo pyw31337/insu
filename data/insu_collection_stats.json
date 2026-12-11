@@ -1,6 +1,6 @@
 {
  "schema": "letsinsu.collection_stats.v1",
- "updated_at": "2026-12-10T02:24:28+00:00",
+ "updated_at": "2026-12-11T02:25:18+00:00",
  "documents": {
   "documents": 5849,
   "with_insurer": 5849,
@@ -60,7 +60,7 @@
  "providers_with_products": 27,
  "providers_with_text": 32,
  "providers_without_text": [],
- "new_in_this_build": 426,
+ "new_in_this_build": 0,
  "sources": [
   {
    "name": "삼성화재 상품공시실",

@@ -2,9 +2,9 @@
 <html lang="ko" data-lets-app="insu">
 <head>
 <script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=dark1"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261211d"></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>보장 비교 — 렛츠인슈</title>
 <meta name="description" content="같은 보종의 상품을 3대 진단비·수술·입원 담보의 보장금액으로 나란히 놓고, 동종 분포에서 상위 몇 %인지 보여줍니다. 가입 조건은 접어 두었습니다.">
@@ -69,6 +69,11 @@
 .cmpv-none { font-size: 12px; color: var(--ink-3); line-height: 1.45; }
 .cmp-prod__cc { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; white-space: nowrap; }
 .cmpv-legend { font-size: 12px; color: var(--ink-3); line-height: 1.7; margin: 18px 0 2px; padding-top: 14px; border-top: 2px solid var(--ink); }
+/* 값 있는 담보만 보기 토글 + 다른 보종 제외 안내 (사용성 2차 개선 2026-12-11; 3차에서 토글 기본값 켜짐으로 변경) */
+.cmp-toggle.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.cmp-excluded { margin: 16px 0 0; padding: 13px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--canvas); font-size: 12.5px; line-height: 1.65; color: var(--ink-2); }
+.cmp-excluded b { color: var(--ink); }
+.cmp-valued-note { font-size: 12px; color: var(--ink-3); margin-top: 10px; }
 .cmpv-legend b { font-weight: 700; color: var(--ink-2); }
 .cmpv-note { font-size: 12px; color: var(--ink-3); line-height: 1.65; margin-top: 10px; }
 .cmpv-cond { margin-top: 30px; border-top: 2px solid var(--ink); }
@@ -129,6 +134,7 @@
   .cp__idx { grid-column: 2; }
 }
 </style>
+<link rel="stylesheet" href="css/mobile-320-p1p2.css">
 </head>
 <body data-page="compare">
 <div id="site-header"></div>
@@ -137,7 +143,7 @@
 <script src="js/v3.js?v=20261209p"></script>
 <script>
 (function () {
-  const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, initHeader, logoHTML, insBrand, lockPicker } = window.LI;
+  const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, tip, initHeader, logoHTML, insBrand, lockPicker } = window.LI;
   initHeader("compare");
   const app = $("#app");
   const params = new URLSearchParams(location.search);
@@ -146,6 +152,7 @@
     ids: (params.get("ids") || "").split(",").filter(Boolean).slice(0, 4),
     items: [], list: [], logoMap: {}, nameMap: {}, covMeta: null, covStats: {},
     pub: null, cpTab: "premium", cpCat: "", cpShown: 12, autoPicked: false,
+    excluded: [], showValuedOnly: true,
   };
 
   /* ---------------- 숫자·표기 ---------------- */
@@ -213,7 +220,20 @@
       state.meta = meta; state.cats = cats; state.covMeta = covMeta;
       state.logoMap = Object.fromEntries(meta.insurers.map((x) => [x.id, x]));
       state.nameMap = Object.fromEntries(meta.insurers.map((x) => [x.name, x]));
-      if (!cats.some((c) => c.id === state.catId) && state.catId !== "other") state.catId = cats[0]?.id || "cancer";
+      if (!cats.some((c) => c.id === state.catId) && state.catId !== "other") {
+        /* c=all(목록 "N개 비교하기" 버튼은 페이지 보종 그대로를 c로 보낸다)처럼 보종이 아닌
+           c로 들어오면, ids 첫 상품의 보종을 활성 보종으로 삼는다. 예전에는 무조건
+           cats[0](실손의료비보험)으로 떨어져 ids 전부가 제외되고, 아래 정리 때 바구니까지
+           비워졌다. ids가 섞여 있으면 첫 상품의 보종이 이기고 나머지는 제외 안내를 탄다. */
+        if (state.ids.length) {
+          try {
+            const first = await fetchJSON(`data/site/product/${encodeURIComponent(state.ids[0])}.json`);
+            const dc = normCat(first && first.c);
+            if (dc && (cats.some((c) => c.id === dc) || dc === "other")) state.catId = dc;
+          } catch (e) { /* 상품 조회 실패 — 아래 기존 폴백(cats[0])을 쓴다 */ }
+        }
+        if (!cats.some((c) => c.id === state.catId) && state.catId !== "other") state.catId = cats[0]?.id || "cancer";
+      }
       await loadList();
       await loadCovStats();   // autoPick이 담보 통계를 써야 '값 없는 상품만 뽑히는' 일이 없다
       if (!state.ids.length) {
@@ -225,6 +245,11 @@
       if (!state.ids.length) await autoPick();
       await loadItems();
       render();
+      /* 섞인 주소·저장값을 정리된 비교군으로 바꾼다. 단, ids가 전부 제외돼 남은 것이
+         없으면 정리하지 않는다 — 빈 값으로 덮어쓰면 목록으로 돌아갔을 때 바구니가 0개가 된다.
+         이 경우 원래 주소·저장값이 그대로 남아, 제외 안내의 보종별 링크로 비교할 수 있다.
+         "모두 지우기"·보종 탭 전환은 syncUrl()을 직접 부르므로 이 가드와 무관하다. */
+      if (state.excluded.length && state.ids.length) syncUrl();
       loadPublic();
     } catch (e) {
       app.innerHTML = '<div class="container">' + window.LI.errorHTML("비교 데이터를 불러오지 못했습니다", { style: "margin-top:80px" }) + '</div>';
@@ -244,8 +269,14 @@
     for (const k of uniq) {
       try { out.push(await fetchJSON(`data/site/product/${encodeURIComponent(k)}.json`)); } catch (e) { /* 없는 키는 제외 */ }
     }
-    state.items = out;
-    state.ids = out.map((d) => d.k);
+    /* 비교함은 보종을 가리지 않고 유지되고 비교 주소도 손으로 공유되므로, 다른 보종 상품이
+       섞여 들어올 수 있다. 현재 보종과 다른 상품은 표에서 빼고 excluded에 따로 둔다 —
+       조용히 버리면 담은 상품이 사라진 줄 모르고, 그냥 두면 암 비교표에 실손 열이
+       "담보표 미인식"으로 끼어든다(검수 §4). */
+    const want = normCat(state.catId);
+    state.excluded = out.filter((d) => normCat(d.c) !== want);
+    state.items = out.filter((d) => normCat(d.c) === want);
+    state.ids = state.items.map((d) => d.k);
   }
   function syncUrl() {
     const q = new URLSearchParams();
@@ -297,6 +328,8 @@
   }
 
   function catLabel(id) { const c = state.cats.find((x) => x.id === id); return c ? c.name : (id === "other" ? "기타 상품" : "전체"); }
+  const MERGED_INTO = { cancer: "critical_illness", brain_heart: "critical_illness" };
+  const normCat = (c) => MERGED_INTO[c] || c || "";
 
   /* ---------------- 비교 축 ---------------- */
   // 이 보종의 비교 대상 담보 — coved(통계가 있는 축) + 상품이 가진 축
@@ -355,13 +388,18 @@
     const covered = axis.filter((k) => items.some((d) => (d.cov || {})[k]));
     const multi = covered.filter((k) => items.filter((d) => (d.cov || {})[k]).length >= 2);
     const rows = multi.length >= 3 ? multi : covered;
+    /* 값 있는 담보만 보기: 금액(원)이나 가입금액 지급률(%)이 하나라도 확인된 행만 남긴다.
+       기본값은 켜짐(사용성 3차 개선 2026-12-11 — 검수와 그록 모두 빈 담보 행이 신뢰를 해친다고 지적.
+       실손처럼 값 있는 행이 0개인 비교군은 별도 빈 상태를 보여 주므로 표가 통째로 사라지지 않는다). */
+    const hasValue = (k) => items.some((d) => { const cell = covCell(d, k); return cell && (cell.won != null || cell.pct != null); });
+    const shownRows = state.showValuedOnly ? rows.filter(hasValue) : rows;
+    const hiddenCount = rows.length - shownRows.length;
     const nPeers = Math.max(0, ...axis.map((k) => Math.max(0, ...["total", "daily", "case"].map((u) => ((state.covStats[k] || {})[u] || {}).n || 0))));
 
     app.innerHTML = `
       <section class="container cmp-head">
         <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><a href="products.html">상품 탐색</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>보장 비교</span></div>
         <h1>같은 병에, 누가 더 많이 줍니까</h1>
-        <p>${esc(cat ? cat.name : "보종")} 상품을 <b>담보별 보장금액</b>으로 나란히 놓았습니다. 각 금액 옆에는 같은 보종 전체에서 그 금액이 <b>상위 몇 %</b>인지 표시하고, 가입 조건은 접어 두었습니다.</p>
         ${state.autoPicked ? `<p class="cmp-note">추천 비교군으로 자동 선택했습니다. 담은 상품이 아니라, 이 보종에서 보장표가 많이 읽힌 상품을 골랐습니다. 아래에서 상품을 바꾸거나 빼면 내 선택이 됩니다.</p>` : ""}
       </section>
 
@@ -377,32 +415,33 @@
               </div>
             </div>
           </div>
-          <div style="display:flex;gap:8px;align-items:center">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <button class="btn-v3 btn-v3--ghost btn-v3--sm cmp-toggle ${state.showValuedOnly ? "is-on" : ""}" type="button" id="valuedOnly" aria-pressed="${state.showValuedOnly}">값 있는 담보만 보기</button>
             <button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="autoPick">추천 비교군 자동 선택</button>
             ${items.length ? `<button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="clearAll">모두 지우기</button>` : ""}
           </div>
         </div>
 
+        ${state.excluded.length ? renderExcluded(state.excluded) : ""}
+
         ${items.length < 2 ? `
         <div class="cmp-empty">
           <h2>비교할 상품을 2~4개 골라 주세요</h2>
-          <p>같은 보종의 다른 보험사 상품을 고르면 담보별 보장금액과 동종 위치가 한 표에 정렬됩니다.</p>
           ${items.length === 1 ? `<p style="color:var(--ink-3)">현재 1개 담김 — 아래에서 하나 더 선택하세요.</p>` : ""}
           <button class="btn-v3" type="button" id="emptyAuto">추천 비교군으로 시작</button>
         </div>` : `
         ${renderLead(items, axis)}
-        ${renderCoverage(items, rows, axis)}
+        ${renderCoverage(items, shownRows, axis, rows.length, hiddenCount)}
         ${renderConditions(items)}
         ${renderTerms(items)}
         `}
 
         <div class="cmp-picker">
           <h2>${esc(cat ? cat.name : "")}에서 비교할 상품 ${items.length}/4</h2>
-          <p class="cmp-picker__hint">${fmtNum(state.list.length)}개 상품 · 보장표를 읽은 순서입니다. 체크하면 위 표에 추가됩니다.</p>
           <div class="cmp-picker__grid" id="pickerGrid"></div>
           <div class="load-more"><button class="btn-v3 btn-v3--ghost" type="button" id="morePick">상품 더 보기</button></div>
         </div>
-        <p class="cmp-note">금액은 각 상품 <b>상품요약서에 적힌 지급금액</b>이고, <b>가입금액의 N%</b>는 그 담보의 금액이 설계에 따라 정해지는 상품이라는 뜻입니다. 실제 가입금액은 설계에 따라 달라지므로, 같은 금액이라도 보장 범위·지급 조건이 다를 수 있습니다. ‘동종 상위 %’는 이 보종에서 그 담보 금액이 확인된 상품 ${nPeers ? `최대 ${fmtNum(nPeers)}개` : ""} 중 위치입니다.</p>
+        <p class="cmp-note">${tip('금액은 각 상품 상품요약서에 적힌 지급금액이고, 가입금액의 N%는 그 담보의 금액이 설계에 따라 정해지는 상품이라는 뜻입니다. 실제 가입금액은 설계에 따라 달라지므로, 같은 금액이라도 보장 범위·지급 조건이 다를 수 있습니다. ‘동종 상위 %’는 이 보종에서 그 담보 금액이 확인된 상품 ' + (nPeers ? '최대 ' + fmtNum(nPeers) + '개' : '') + ' 중 위치입니다.', '비교표 읽는 법')}</p>
       </section>
 
       <section class="container cp" id="cp" hidden></section>`;
@@ -414,9 +453,11 @@
       $("#catBox").classList.remove("is-open");
       await loadList(); await loadCovStats(); await autoPick(); await loadItems(); syncUrl(); render();
     }));
+    $("#valuedOnly")?.addEventListener("click", () => { state.showValuedOnly = !state.showValuedOnly; render(); });
+    $("#showAllRows")?.addEventListener("click", () => { state.showValuedOnly = false; render(); });
     $("#autoPick")?.addEventListener("click", async () => { await autoPick(); await loadItems(); syncUrl(); render(); });
     $("#emptyAuto")?.addEventListener("click", async () => { await autoPick(); await loadItems(); syncUrl(); render(); });
-    $("#clearAll")?.addEventListener("click", () => { state.ids = []; state.items = []; state.autoPicked = false; syncUrl(); render(); });
+    $("#clearAll")?.addEventListener("click", () => { state.ids = []; state.items = []; state.excluded = []; state.autoPicked = false; syncUrl(); render(); });
     $$("[data-remove]").forEach((b) => b.addEventListener("click", () => {
       state.ids = state.ids.filter((k) => k !== b.dataset.remove);
       state.items = state.items.filter((d) => d.k !== b.dataset.remove);
@@ -459,17 +500,35 @@
     }).join("")}</div>`;
   }
 
+  /* ----- 다른 보종 제외 안내 ----- */
+  function renderExcluded(list) {
+    // 제외된 상품이 여러 보종이면 보종별로 묶어, 각 보종으로 바로 비교할 수 있는 링크를 준다.
+    const groups = {};
+    list.forEach((d) => { const c = normCat(d.c); (groups[c] = groups[c] || []).push(d); });
+    const links = Object.entries(groups).map(([c, ds]) =>
+      `<a class="link-quiet" href="compare.html?c=${encodeURIComponent(c)}&ids=${encodeURIComponent(ds.map((d) => d.k).join(","))}">${esc(catLabel(c))}로 비교하기 (${ds.length}개)</a>`).join(" · ");
+    return `<div class="cmp-excluded" role="status"><b>다른 보종 상품 ${list.length}개는 이 표에서 뺐습니다.</b> ${list.map((d) => esc(d.n)).join(" · ")} — 같은 보종끼리만 비교합니다. ${tip("비교함은 보종과 무관하게 유지돼, 다른 보종에서 담은 상품이 비교 주소에 함께 들어올 수 있습니다. 현재 보종과 다른 상품은 표에서 제외하고 여기에 따로 보여 줍니다.", "왜 제외됐나")}<br>${links}</div>`;
+  }
+
   /* ----- 2. 보장 비교표(주 축) ----- */
-  function renderCoverage(items, rows, axis) {
+  function renderCoverage(items, rows, axis, origCount = 0, hiddenCount = 0) {
     if (!rows.length) {
+      if (origCount > 0) {
+        // 값 있는 담보만 보기를 켰는데 값 있는 행이 하나도 없을 때 — 표 자체가 비어 있는 게 아니다.
+        return `<div class="cmp-empty" style="border-top:2px solid var(--ink);padding:44px 16px">
+          <h2>값 있는 담보가 없습니다</h2>
+          <p>이 비교군에서는 모든 담보에 금액이 확인되지 않았습니다. 토글을 끄면 전체 담보를 볼 수 있습니다.</p>
+          <button class="btn-v3" type="button" id="showAllRows">전체 담보 보기</button>
+        </div>`;
+      }
       return `<div class="cmp-empty" style="border-top:2px solid var(--ink);padding:44px 16px">
         <h2>이 보종은 담보별 금액을 아직 읽지 못했습니다</h2>
-        <p>${esc(catLabel(state.catId))}의 상품요약서에는 담보·지급금액 표가 없는 양식이 많습니다(실손·자동차 등). 가입 조건은 아래에 접어 두었습니다.</p>
+        <p>${tip(catLabel(state.catId) + '의 상품요약서에는 담보·지급금액 표가 없는 양식이 많습니다(실손·자동차 등). 가입 조건은 아래에 접어 두었습니다.', '담보표가 없는 이유')}</p>
       </div>`;
     }
     const fams = [...new Set(rows.map(famOf))].sort((a, b) => famOrder(a) - famOrder(b));
-    const legend = `<p class="cmpv-legend">칸의 표기 — <b>3,000만원</b> 요약서에 적힌 금액 · <b>가입금액의 100%</b> 금액이 설계에 따라 달라지는 담보(지급률) · <b>이 담보 없음</b> 요약서 담보 목록에 없음 · <b>금액 표기 없음</b> 담보는 있으나 금액 미기재 · <b>표에 없음</b> 읽어 낸 표에는 그 담보가 없음 · <b>담보표 미인식</b> 요약서는 있으나 담보·금액 표를 읽지 못함 · <b>요약서 없음</b> 원문 미확보</p>`;
-    return legend + fams.map((fam) => {
+    const legend = `<p class="cmpv-legend">${tip('칸의 표기 — 3,000만원: 요약서에 적힌 금액 · 가입금액의 100%: 금액이 설계에 따라 달라지는 담보(지급률) · 이 담보 없음: 요약서 담보 목록에 없음 · 금액 표기 없음: 담보는 있으나 금액 미기재 · 표에 없음: 읽어 낸 표에는 그 담보가 없음 · 담보표 미인식: 요약서는 있으나 담보·금액 표를 읽지 못함 · 요약서 없음: 원문 미확보', '칸 표기')}</p>${hiddenCount ? `<p class="cmp-valued-note">값이 없는 담보 ${hiddenCount}개를 숨겼습니다. 전체 담보는 토글을 끄면 볼 수 있습니다.</p>` : ""}`;
+    return legend + `<p class="cmp-hint">표를 좌우로 밀어 보세요</p>` + fams.map((fam) => {
       const keys = rows.filter((k) => famOf(k) === fam);
       return `<section class="cmpv-fam">
         <div class="cmpv-fam__head"><h3>${esc(famName(fam))}</h3><span>${keys.length}개 담보</span></div>
@@ -552,17 +611,17 @@
     const renew = (d) => (d.renew || "").trim();
     const age = (d) => (d.age && d.age.length ? `만 ${d.age[0]}~${d.age[1]}세` : "");
     if (has((d) => reduce(d))) rows.push(["감액", items.map((d) => reduce(d) ? `<span class="cmpv-none" style="color:var(--ink-2)">${esc(reduce(d))}</span>` : '<span class="cmpv-none">확인되지 않음</span>')]);
-    if (has((d) => caveat(d))) rows.push(["면책·제한", items.map((d) => caveat(d) ? `<span class="cmp-quote" style="font-size:11.5px">${esc(caveat(d))}</span>` : '<span class="cmpv-none">확인되지 않음</span>')]);
+    if (has((d) => caveat(d))) rows.push(["면책·제한", items.map((d) => caveat(d) ? `<span class="cmp-quote" style="font-size:12px">${esc(caveat(d))}</span>` : '<span class="cmpv-none">확인되지 않음</span>')]);
     if (has((d) => renew(d))) rows.push(["갱신 여부", items.map((d) => renew(d) ? `<b>${esc(renew(d))}</b>` : '<span class="cmpv-none">확인되지 않음</span>')]);
     if (has((d) => age(d))) rows.push(["가입연령", items.map((d) => age(d) ? esc(age(d)) : '<span class="cmpv-none">확인되지 않음</span>')]);
     if (!rows.length) return "";
     return `<section class="cmpv-cond">
       <h3>받을 수 있는지가 갈리는 조건</h3>
       <div class="cmp-scroll"><table>
-        <thead><tr><th scope="col">항목</th>${items.map((d) => `<th scope="col" style="font-size:11.5px;color:var(--ink-2);font-weight:650">${esc(d.n)}</th>`).join("")}</tr></thead>
+        <thead><tr><th scope="col">항목</th>${items.map((d) => `<th scope="col" style="font-size:12px;color:var(--ink-2);font-weight:650">${esc(d.n)}</th>`).join("")}</tr></thead>
         <tbody>${rows.map(([label, cells]) => `<tr><th scope="row">${esc(label)}</th>${cells.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
       </table></div>
-      <p class="cmpv-note">감액은 “계약 후 1년 안에 진단받으면 절반만” 같은 조건입니다. 표의 담보 금액은 감액 이후(정상 지급) 금액입니다.</p>
+      <p class="cmpv-note">${tip('감액은 “계약 후 1년 안에 진단받으면 절반만” 같은 조건입니다. 표의 담보 금액은 감액 이후(정상 지급) 금액입니다.', '감액이란')}</p>
     </section>`;
   }
 
@@ -575,7 +634,7 @@
     };
     const r = (label, fn) => `<tr><th scope="row">${esc(label)}</th>${items.map((d) => `<td>${fn(d)}</td>`).join("")}</tr>`;
     return `<details class="cmpv-terms">
-      <summary>가입 조건 보기 <span>가입연령·납입기간·보험기간·갱신주기·문서 — 판단의 중심이 아닌 참고 항목입니다</span></summary>
+      <summary>가입 조건 보기 ${tip('가입연령·납입기간·보험기간·갱신주기·문서 — 판단의 중심이 아닌 참고 항목입니다', '가입 조건 범위')}</summary>
       <table>
         ${r("보험사", (d) => insBrand(d.in, { cls: "ins-brand--sm" }))}
         ${r("판매 상태", (d) => statusBadge(d.status))}
@@ -633,11 +692,11 @@
                 ${(x.c || []).length ? `<div class="cp__cov">${x.c.slice(0, 3).map((cv) => `<span>${esc(cv[0])} <b style="color:var(--ink-2);font-weight:650">${esc(cv[1])}</b></span>`).join("")}${x.c.length > 3 ? `<span>외 ${x.c.length - 3}개 담보</span>` : ""}</div>` : '<div class="cp__cov"><span>담보 표기 없음</span></div>'}
               </div>
               <div class="cp__prem">${x.p == null ? "미확보" : fmtNum(x.p) + "원"}<small>${esc(cat.note || "")}</small></div>
-              <div class="cp__meta">${x.a ? `만 ${esc(x.a)}세` : "미확보"}${x.ch ? `<small style="display:block;color:var(--ink-3);font-size:10px">${esc(x.ch)}</small>` : ""}</div>
+              <div class="cp__meta">${x.a ? `만 ${esc(x.a)}세` : "미확보"}${x.ch ? `<small style="display:block;color:var(--ink-3);font-size:12px">${esc(x.ch)}</small>` : ""}</div>
               <div class="cp__idx">${x.x != null ? `${x.x}<small>100=업계평균</small>` : '<span style="color:var(--ink-3);font-weight:500">미확보</span>'}</div>
             </div>`).join("");
         if (cat.p.length > state.cpShown) more = `<button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="cpMore">${fmtNum(cat.p.length - state.cpShown)}개 더 보기</button>`;
-        else if (cat.p.length < (cat.t || 0)) more = `<p class="cp__src" style="margin-top:10px">보험다모아 표기 ${fmtNum(cat.t)}건 중 ${fmtNum(cat.p.length)}건 수집 — 나머지는 표준조건 밖이거나 중복입니다.</p>`;
+        else if (cat.p.length < (cat.t || 0)) more = `<p class="cp__src" style="margin-top:10px">${tip('보험다모아 표기 ' + fmtNum(cat.t) + '건 중 ' + fmtNum(cat.p.length) + '건 수집 — 나머지는 표준조건 밖이거나 중복입니다.', '수집 범위')}</p>`;
       }
     } else if (state.cpTab === "saving") {
       const rows = (p.saving || []).slice(0, state.cpShown);
@@ -680,14 +739,14 @@
     el.innerHTML = `
       <div class="cp__head">
         <h2>보험료와 공시이율은 실제로 얼마인가</h2>
-        <p>금감원 「상품 비교공시」가 안내하는 두 곳을 직접 읽어 왔습니다. <b>보험다모아</b>는 표준조건에서 상품별 보험료·보장내용을, <b>생·손보협회 공시실</b>은 상품별 공시이율·최저보증이율·유지기간별 해지환급금(적립금)·사업비를 공시합니다. 값이 없는 칸은 채우지 않고 ‘미확보’로 두었습니다.</p>
+        <p>${tip('금감원 「상품 비교공시」가 안내하는 두 곳을 직접 읽어 왔습니다. 보험다모아는 표준조건에서 상품별 보험료·보장내용을, 생·손보협회 공시실은 상품별 공시이율·최저보증이율·유지기간별 해지환급금(적립금)·사업비를 공시합니다. 값이 없는 칸은 채우지 않고 ‘미확보’로 두었습니다.', '비교공시 원천')}</p>
       </div>
       <div class="cp__tabs">${tabs.map(([id, label]) => `<button type="button" class="cp__tab ${state.cpTab === id ? "is-on" : ""}" data-cptab="${id}">${esc(label)}</button>`).join("")}</div>
       ${state.cpTab === "premium" ? cpChips(cats, state.cpCat) : ""}
       ${cond ? `<p class="cp__cond">${cond}</p>` : ""}
       ${body || '<p class="cp__none">이 항목은 아직 수집된 값이 없습니다.</p>'}
       ${more ? `<div class="cp__more">${more}</div>` : ""}
-      <p class="cp__src">출처: ${state.cpTab === "premium" || state.cpTab === "pension" ? srcBrand("org-insmarket", p.sources.insmarket.name, p.sources.insmarket.url) : state.cpTab === "assurance" ? srcBrand("org-klia", p.sources.klia.name, p.sources.klia.url) : `${srcBrand("org-klia", "생명보험협회", p.sources.klia.url)} · ${srcBrand("org-knia", "손해보험협회", p.sources.kpub.url)}`} · 수집 ${esc((p.generated || "").replace("T", " ").slice(0, 16))} · ${srcBrand("org-fss", "금감원 상품 비교공시 안내", p.sources.fss.url)}<br>비교공시는 표준조건 예시입니다. 실제 가입조건(나이·성별·차량·납입기간)에 따라 달라지므로 가입 전 보험회사에 확인하세요.</p>`;
+      <p class="cp__src">비교공시는 표준조건 예시입니다. 실제 가입조건(나이·성별·차량·납입기간)에 따라 달라지므로 가입 전 보험회사에 확인하세요. ${tip('출처: ' + (state.cpTab === "premium" || state.cpTab === "pension" ? p.sources.insmarket.name : state.cpTab === "assurance" ? p.sources.klia.name : "생명보험협회 · 손해보험협회") + ' · 금감원 상품 비교공시 안내 · 수집 ' + (p.generated || "").replace("T", " ").slice(0, 16), '출처·수집일')}</p>`;
     $$("[data-cptab]", el).forEach((b) => b.addEventListener("click", () => { state.cpTab = b.dataset.cptab; state.cpShown = 12; renderPublic(); }));
     $$("[data-cpcat]", el).forEach((b) => b.addEventListener("click", () => { state.cpCat = b.dataset.cpcat; state.cpShown = 12; renderPublic(); }));
     $("#cpMore", el)?.addEventListener("click", () => { state.cpShown += 24; renderPublic(); });
@@ -729,7 +788,28 @@
     $("#morePick").onclick = () => { pickShown += 40; renderPicker(); };
   }
 
+  /* 푸터에 "렛츠 허브로 돌아가기" 링크 추가 (사용성 3차 개선 2026-12-11) —
+     푸터는 js/v3.js가 채우므로, 이미 채워졌으면 바로 붙이고 아니면 채워질 때까지 감시한다. */
+  function addHubLink() {
+    const mount = () => {
+      const f = document.querySelector("#site-footer");
+      if (!f || f.querySelector("[data-hub-link]")) return true;
+      if (!f.children.length && !f.textContent.trim()) return false;
+      const a = document.createElement("a");
+      a.href = "https://pyw31337.github.io/lets/";
+      a.textContent = "렛츠 허브로 돌아가기";
+      a.setAttribute("data-hub-link", "");
+      f.appendChild(a);
+      return true;
+    };
+    if (!mount()) {
+      const f = document.querySelector("#site-footer");
+      if (f) new MutationObserver((_, obs) => { if (mount()) obs.disconnect(); }).observe(f, { childList: true, subtree: true });
+    }
+  }
+
   boot();
+  addHubLink();
 })();
 </script>
 </body>

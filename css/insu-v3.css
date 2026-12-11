@@ -1093,7 +1093,7 @@ html[data-theme="dark"] .ins-brand__sym { background: #F4F4F5; border-radius: 4p
 .q-hint__acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .q-hint__acts button, .q-hint__acts a { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 13px; display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; }
 
-/* ===== LDS v5.6 하한 보정 (2026-12-11) ===========================================
+/* ===== LDS v5.6 하한 보정 (2026-12-11) ====================================
    글자는 12px 미만 금지(§2 caption), 눌러야 하는 것은 44px(§6). 모양은 그대로 두고 눌리는 영역만 넓힌다. */
 @media (pointer: coarse), (max-width: 900px) {
   .icon-btn, .nav-toggle { min-width: 44px; min-height: 44px; }
@@ -1101,3 +1101,21 @@ html[data-theme="dark"] .ins-brand__sym { background: #F4F4F5; border-radius: 4p
   .site-footer a { display: inline-block; padding-block: 12px; }
 }
 .cat-card, .featured-row, .product-row { transition: background-color var(--lds-dur-fast, 140ms) ease; }
+=======
+/* ---------- ⓘ — 상시 문구 대신 눌러서 보는 정보(롤오버·포커스·탭) ----------
+   말풍선은 body 에 붙는 position:fixed(.lds-tip-bubble)이고, 위치는 js/lds-tip.js가
+   잡는다. 고정 헤더·하단 메뉴보다 위(z 2147483000)에 뜨고, 아래 공간이 모자라면
+   위로 뒤집히며, 좌우 끝에서도 화면 밖으로 잘리지 않는다. */
+.lds-i { position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; flex: 0 0 auto; padding: 0; border: 1px solid currentColor; background: none;
+  color: var(--ink-3, #666); cursor: help; vertical-align: -4px; border-radius: 50%;
+  font: italic 700 12px/1 Georgia, "Times New Roman", serif;
+  -webkit-tap-highlight-color: transparent; }
+.lds-i:hover, .lds-i.open { color: var(--ink, #111); }
+.lds-tip-bubble { position: fixed; z-index: 2147483000; box-sizing: border-box;
+  padding: 9px 11px; background: #0D0D0D; color: #fff; font-size: 12px; font-weight: 500;
+  line-height: 1.55; letter-spacing: -0.005em; white-space: pre-line; text-align: left;
+  border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, .28);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .12s ease, visibility .12s ease; }
+.lds-tip-bubble.on { opacity: 1; visibility: visible; }

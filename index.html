@@ -2,9 +2,9 @@
 <html lang="ko" data-lets-app="insu">
 <head>
 <script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=dark1"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261211d"></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>렛츠인슈 — 보험은 가입 전에 스펙부터</title>
 <meta name="description" content="공시 수집 대상 32곳의 생·손보사 공시 원문으로 14개 보종의 상품을 찾고, 판매기간별 약관과 상품요약서를 내려받고, 타사 유사 상품의 스펙을 나란히 비교합니다.">
@@ -36,6 +36,7 @@
 <meta name="twitter:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
+<link rel="stylesheet" href="css/mobile-320-p1p2.css">
 </head>
 <body data-page="home">
 <div id="site-header"></div>
@@ -45,12 +46,8 @@
   <section class="hero-v3">
     <div class="container hero-v3__grid">
       <div>
-        <div class="eyebrow hero-v3__eyebrow"><span class="dot"></span> 공시 원문 · 공시 수집 대상 32곳 · 실측 카탈로그</div>
+        <div class="eyebrow hero-v3__eyebrow"><span class="dot"></span> 실측 카탈로그</div>
         <h1>보험은,<br>가입 전에 <span class="accent">스펙</span>부터.</h1>
-        <p class="hero-v3__lead">
-          실손부터 3대 진단비·치매·펫까지 <b id="heroCats">14</b>개 보종의 실제 판매 상품을 찾고,
-          <b>가입시기별 약관</b>과 상품요약서를 내려받고, 타사 유사 상품과 <b>다나와처럼</b> 스펙을 나란히 봅니다.
-        </p>
         <form class="hero-search" id="heroForm" role="search">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" style="color:var(--ink-3);flex:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
           <input id="heroQuery" type="search" placeholder="상품명·보험사로 검색" aria-label="상품 검색" autocomplete="off">
@@ -68,14 +65,14 @@
       </div>
 
       <aside class="hero-figure" aria-label="최근 판매 개시 상품">
-        <div class="hero-figure__label"><b>최근 판매 개시</b><span>공시 카탈로그</span></div>
+        <div class="hero-figure__label"><b>최근 판매 개시</b></div>
         <div class="hero-figure__list" id="heroFigure">
           <div class="skeleton" style="height:54px;margin:8px 0"></div>
           <div class="skeleton" style="height:54px;margin:8px 0"></div>
           <div class="skeleton" style="height:54px;margin:8px 0"></div>
         </div>
         <div class="hero-figure__more">
-          <span id="figureNote">판매 중인 상품 중 최근 개시순</span>
+          <span id="figureNote"></span>
           <a class="link-arrow" href="products.html?c=all">전체 상품
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg>
           </a>
@@ -99,7 +96,6 @@
       <div class="sec-head-v3__text">
         <div class="eyebrow">보종별 찾기</div>
         <h2>내가 필요한 보험은,<br>어느 보종에 있나</h2>
-        <p>14개 보종을 고르면 실제 판매 중이거나 판매된 상품이 보험사·판매기간과 함께 나옵니다. 상품을 누르면 그 상품 하나의 약관과 스펙을, 비교를 누르면 타사 상품과 나란히 볼 수 있습니다.</p>
       </div>
       <div class="sec-head-v3__side"><a class="link-arrow" href="products.html">보종 전체 보기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></a>
@@ -138,19 +134,16 @@
       <a class="step-card" href="products.html">
         <span class="step-card__no">01</span>
         <h3>보종에서 상품 찾기</h3>
-        <p>보험사·판매 상태·키워드로 좁힙니다. 상품명에 드러난 갱신형·간편심사·해약환급금 구조를 배지로 먼저 봅니다.</p>
         <span class="step-card__link">상품 탐색 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></span>
       </a>
       <a class="step-card" href="product.html?k=953d1af0118186">
         <span class="step-card__no">02</span>
         <h3>상세에서 약관 내려받기</h3>
-        <p>가입한 시기의 판매기간을 찾아 약관·사업방법서·상품요약서 원문을 엽니다. 요약서에서 확인된 가입연령과 감액 문구도 함께 표시합니다.</p>
         <span class="step-card__link">상세 예시 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></span>
       </a>
       <a class="step-card" href="compare.html">
         <span class="step-card__no">03</span>
         <h3>타사 상품과 스펙 비교</h3>
-        <p>같은 보종의 유사 상품 2~4개를 골라 판매 상태·가입연령·문서·유형을 나란히 봅니다. 확보되지 않은 항목은 ‘미확보’로 남깁니다.</p>
         <span class="step-card__link">스펙 비교 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></span>
       </a>
     </div>
@@ -162,7 +155,6 @@
       <div class="sec-head-v3__text">
         <div class="eyebrow">협회·감독당국 소식</div>
         <h2>약관 밖에서 바뀌는 것</h2>
-        <p>금융감독원·생명보험협회·보험연구원의 보도·공지·분쟁 안내를 게시일 순으로 모았습니다.</p>
       </div>
       <div class="sec-head-v3__side"><a class="link-arrow" href="news.html">소식 전체
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></a>
@@ -187,7 +179,6 @@
 
   fetchJSON("data/site/meta.json").then((meta) => {
     const c = meta.counts;
-    $("#heroCats").textContent = c.categories;
     $("#statProducts").innerHTML = `${fmtNum(c.products)}<small>개</small>`;
     $("#statVersions").innerHTML = `${fmtNum(c.versions)}<small>개</small>`;
     $("#statDocs").innerHTML = `${fmtNum(c.documents)}<small>건</small>`;
@@ -243,14 +234,31 @@
         </span>
       </a>`).join("") + `
       <div class="cat-all">
-        <p>보종에 묶이지 않은 <b>상해·단체·특약</b> 상품 <b id="otherCount">—</b>개도 검색으로 찾을 수 있습니다.</p>
         <a class="link-arrow" href="products.html?c=all">전체 상품 검색
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></a>
       </div>`;
-    fetchJSON("data/site/meta.json").then((m) => { $("#otherCount").textContent = fmtNum(m.other_count); }).catch(() => { $("#otherCount").textContent = "여러"; });
   }).catch(() => {
     $("#catGrid").innerHTML = window.LI.errorHTML("보종 목록을 불러오지 못했습니다");
   });
+  /* 푸터에 "렛츠 허브로 돌아가기" 링크 추가 (사용성 3차 개선 2026-12-11) —
+     푸터는 js/v3.js가 채우므로, 이미 채워졌으면 바로 붙이고 아니면 채워질 때까지 감시한다. */
+  (function addHubLink() {
+    const mount = () => {
+      const f = document.querySelector("#site-footer");
+      if (!f || f.querySelector("[data-hub-link]")) return true;
+      if (!f.children.length && !f.textContent.trim()) return false;
+      const a = document.createElement("a");
+      a.href = "https://pyw31337.github.io/lets/";
+      a.textContent = "렛츠 허브로 돌아가기";
+      a.setAttribute("data-hub-link", "");
+      f.appendChild(a);
+      return true;
+    };
+    if (!mount()) {
+      const f = document.querySelector("#site-footer");
+      if (f) new MutationObserver((_, obs) => { if (mount()) obs.disconnect(); }).observe(f, { childList: true, subtree: true });
+    }
+  })();
 })();
 </script>
 </body>
