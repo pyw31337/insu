@@ -29,8 +29,8 @@ jobs:
       - name: Verify versions and guard deletions
         run: |
           total=$(ls product/*.html | wc -l)
-          new=$(grep -rl "product.js?v=20261211c" product/*.html | wc -l)
-          echo "shells total=$total with v20261211c=$new"
+          new=$(grep -rl "product.js?v=20261212a" product/*.html | wc -l)
+          echo "shells total=$total with v20261212a=$new"
           if [ "$new" != "$total" ]; then echo "Version mismatch"; exit 1; fi
           deleted=$(git status --porcelain | awk '$1 == "D" {c++} END {print c+0}')
           echo "deleted=$deleted"
@@ -41,7 +41,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           if git status --porcelain product/ | grep -q .; then
             git add product/
-            git commit -m "chore(insu): regenerate product shells for product.js v20261211c"
+            git commit -m "chore(insu): regenerate product shells for product.js v20261212a"
             git pull --rebase origin main && git push origin HEAD:main
           else
             echo "No changes"
