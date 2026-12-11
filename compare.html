@@ -67,6 +67,11 @@
 .cmpv-none { font-size: 11.5px; color: var(--ink-3); line-height: 1.45; }
 .cmp-prod__cc { display: block; margin-top: 4px; font-size: 10px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; white-space: nowrap; }
 .cmpv-legend { font-size: 11.5px; color: var(--ink-3); line-height: 1.7; margin: 18px 0 2px; padding-top: 14px; border-top: 2px solid var(--ink); }
+/* 값 있는 담보만 보기 토글 + 다른 보종 제외 안내 (사용성 2차 개선 2026-12-11) */
+.cmp-toggle.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.cmp-excluded { margin: 16px 0 0; padding: 13px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--canvas); font-size: 12.5px; line-height: 1.65; color: var(--ink-2); }
+.cmp-excluded b { color: var(--ink); }
+.cmp-valued-note { font-size: 11.5px; color: var(--ink-3); margin-top: 10px; }
 .cmpv-legend b { font-weight: 700; color: var(--ink-2); }
 .cmpv-note { font-size: 11.5px; color: var(--ink-3); line-height: 1.65; margin-top: 10px; }
 .cmpv-cond { margin-top: 30px; border-top: 2px solid var(--ink); }
@@ -144,6 +149,7 @@
     ids: (params.get("ids") || "").split(",").filter(Boolean).slice(0, 4),
     items: [], list: [], logoMap: {}, nameMap: {}, covMeta: null, covStats: {},
     pub: null, cpTab: "premium", cpCat: "", cpShown: 12, autoPicked: false,
+    excluded: [], showValuedOnly: false,
   };
 
   /* ---------------- 숫자·표기 ---------------- */
@@ -223,6 +229,7 @@
       if (!state.ids.length) await autoPick();
       await loadItems();
       render();
+      if (state.excluded.length) syncUrl();   // 섞인 주소·저장값을 정리된 비교군으로 바꾼다
       loadPublic();
     } catch (e) {
       app.innerHTML = '<div class="container">' + window.LI.errorHTML("비교 데이터를 불러오지 못했습니다", { style: "margin-top:80px" }) + '</div>';
@@ -242,8 +249,14 @@
     for (const k of uniq) {
       try { out.push(await fetchJSON(`data/site/product/${encodeURIComponent(k)}.json`)); } catch (e) { /* 없는 키는 제외 */ }
     }
-    state.items = out;
-    state.ids = out.map((d) => d.k);
+    /* 비교함은 보종을 가리지 않고 유지되고 비교 주소도 손으로 공유되므로, 다른 보종 상품이
+       섞여 들어올 수 있다. 현재 보종과 다른 상품은 표에서 빼고 excluded에 따로 둔다 —
+       조용히 버리면 담은 상품이 사라진 줄 모르고, 그냥 두면 암 비교표에 실손 열이
+       "담보표 미인식"으로 끼어든다(검수 §4). */
+    const want = normCat(state.catId);
+    state.excluded = out.filter((d) => normCat(d.c) !== want);
+    state.items = out.filter((d) => normCat(d.c) === want);
+    state.ids = state.items.map((d) => d.k);
   }
   function syncUrl() {
     const q = new URLSearchParams();
@@ -295,6 +308,8 @@
   }
 
   function catLabel(id) { const c = state.cats.find((x) => x.id === id); return c ? c.name : (id === "other" ? "기타 상품" : "전체"); }
+  const MERGED_INTO = { cancer: "critical_illness", brain_heart: "critical_illness" };
+  const normCat = (c) => MERGED_INTO[c] || c || "";
 
   /* ---------------- 비교 축 ---------------- */
   // 이 보종의 비교 대상 담보 — coved(통계가 있는 축) + 상품이 가진 축
@@ -353,6 +368,11 @@
     const covered = axis.filter((k) => items.some((d) => (d.cov || {})[k]));
     const multi = covered.filter((k) => items.filter((d) => (d.cov || {})[k]).length >= 2);
     const rows = multi.length >= 3 ? multi : covered;
+    /* 값 있는 담보만 보기: 금액(원)이나 가입금액 지급률(%)이 하나라도 확인된 행만 남긴다.
+       기본값은 끔(기존 표시 유지) — 첫 방문부터 행이 사라지면 표가 왜 줄었는지 알 수 없다. */
+    const hasValue = (k) => items.some((d) => { const cell = covCell(d, k); return cell && (cell.won != null || cell.pct != null); });
+    const shownRows = state.showValuedOnly ? rows.filter(hasValue) : rows;
+    const hiddenCount = rows.length - shownRows.length;
     const nPeers = Math.max(0, ...axis.map((k) => Math.max(0, ...["total", "daily", "case"].map((u) => ((state.covStats[k] || {})[u] || {}).n || 0))));
 
     app.innerHTML = `
@@ -374,11 +394,14 @@
               </div>
             </div>
           </div>
-          <div style="display:flex;gap:8px;align-items:center">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <button class="btn-v3 btn-v3--ghost btn-v3--sm cmp-toggle ${state.showValuedOnly ? "is-on" : ""}" type="button" id="valuedOnly" aria-pressed="${state.showValuedOnly}">값 있는 담보만 보기</button>
             <button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="autoPick">추천 비교군 자동 선택</button>
             ${items.length ? `<button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="clearAll">모두 지우기</button>` : ""}
           </div>
         </div>
+
+        ${state.excluded.length ? renderExcluded(state.excluded) : ""}
 
         ${items.length < 2 ? `
         <div class="cmp-empty">
@@ -387,7 +410,7 @@
           <button class="btn-v3" type="button" id="emptyAuto">추천 비교군으로 시작</button>
         </div>` : `
         ${renderLead(items, axis)}
-        ${renderCoverage(items, rows, axis)}
+        ${renderCoverage(items, shownRows, axis, rows.length, hiddenCount)}
         ${renderConditions(items)}
         ${renderTerms(items)}
         `}
@@ -409,9 +432,11 @@
       $("#catBox").classList.remove("is-open");
       await loadList(); await loadCovStats(); await autoPick(); await loadItems(); syncUrl(); render();
     }));
+    $("#valuedOnly")?.addEventListener("click", () => { state.showValuedOnly = !state.showValuedOnly; render(); });
+    $("#showAllRows")?.addEventListener("click", () => { state.showValuedOnly = false; render(); });
     $("#autoPick")?.addEventListener("click", async () => { await autoPick(); await loadItems(); syncUrl(); render(); });
     $("#emptyAuto")?.addEventListener("click", async () => { await autoPick(); await loadItems(); syncUrl(); render(); });
-    $("#clearAll")?.addEventListener("click", () => { state.ids = []; state.items = []; state.autoPicked = false; syncUrl(); render(); });
+    $("#clearAll")?.addEventListener("click", () => { state.ids = []; state.items = []; state.excluded = []; state.autoPicked = false; syncUrl(); render(); });
     $$("[data-remove]").forEach((b) => b.addEventListener("click", () => {
       state.ids = state.ids.filter((k) => k !== b.dataset.remove);
       state.items = state.items.filter((d) => d.k !== b.dataset.remove);
@@ -454,16 +479,34 @@
     }).join("")}</div>`;
   }
 
+  /* ----- 다른 보종 제외 안내 ----- */
+  function renderExcluded(list) {
+    // 제외된 상품이 여러 보종이면 보종별로 묶어, 각 보종으로 바로 비교할 수 있는 링크를 준다.
+    const groups = {};
+    list.forEach((d) => { const c = normCat(d.c); (groups[c] = groups[c] || []).push(d); });
+    const links = Object.entries(groups).map(([c, ds]) =>
+      `<a class="link-quiet" href="compare.html?c=${encodeURIComponent(c)}&ids=${encodeURIComponent(ds.map((d) => d.k).join(","))}">${esc(catLabel(c))}로 비교하기 (${ds.length}개)</a>`).join(" · ");
+    return `<div class="cmp-excluded" role="status"><b>다른 보종 상품 ${list.length}개는 이 표에서 뺐습니다.</b> ${list.map((d) => esc(d.n)).join(" · ")} — 같은 보종끼리만 비교합니다. ${tip("비교함은 보종과 무관하게 유지돼, 다른 보종에서 담은 상품이 비교 주소에 함께 들어올 수 있습니다. 현재 보종과 다른 상품은 표에서 제외하고 여기에 따로 보여 줍니다.", "왜 제외됐나")}<br>${links}</div>`;
+  }
+
   /* ----- 2. 보장 비교표(주 축) ----- */
-  function renderCoverage(items, rows, axis) {
+  function renderCoverage(items, rows, axis, origCount = 0, hiddenCount = 0) {
     if (!rows.length) {
+      if (origCount > 0) {
+        // 값 있는 담보만 보기를 켰는데 값 있는 행이 하나도 없을 때 — 표 자체가 비어 있는 게 아니다.
+        return `<div class="cmp-empty" style="border-top:2px solid var(--ink);padding:44px 16px">
+          <h2>값 있는 담보가 없습니다</h2>
+          <p>이 비교군에서는 모든 담보에 금액이 확인되지 않았습니다. 토글을 끄면 전체 담보를 볼 수 있습니다.</p>
+          <button class="btn-v3" type="button" id="showAllRows">전체 담보 보기</button>
+        </div>`;
+      }
       return `<div class="cmp-empty" style="border-top:2px solid var(--ink);padding:44px 16px">
         <h2>이 보종은 담보별 금액을 아직 읽지 못했습니다</h2>
         <p>${tip(catLabel(state.catId) + '의 상품요약서에는 담보·지급금액 표가 없는 양식이 많습니다(실손·자동차 등). 가입 조건은 아래에 접어 두었습니다.', '담보표가 없는 이유')}</p>
       </div>`;
     }
     const fams = [...new Set(rows.map(famOf))].sort((a, b) => famOrder(a) - famOrder(b));
-    const legend = `<p class="cmpv-legend">${tip('칸의 표기 — 3,000만원: 요약서에 적힌 금액 · 가입금액의 100%: 금액이 설계에 따라 달라지는 담보(지급률) · 이 담보 없음: 요약서 담보 목록에 없음 · 금액 표기 없음: 담보는 있으나 금액 미기재 · 표에 없음: 읽어 낸 표에는 그 담보가 없음 · 담보표 미인식: 요약서는 있으나 담보·금액 표를 읽지 못함 · 요약서 없음: 원문 미확보', '칸 표기')}</p>`;
+    const legend = `<p class="cmpv-legend">${tip('칸의 표기 — 3,000만원: 요약서에 적힌 금액 · 가입금액의 100%: 금액이 설계에 따라 달라지는 담보(지급률) · 이 담보 없음: 요약서 담보 목록에 없음 · 금액 표기 없음: 담보는 있으나 금액 미기재 · 표에 없음: 읽어 낸 표에는 그 담보가 없음 · 담보표 미인식: 요약서는 있으나 담보·금액 표를 읽지 못함 · 요약서 없음: 원문 미확보', '칸 표기')}</p>${hiddenCount ? `<p class="cmp-valued-note">값이 없는 담보 ${hiddenCount}개를 숨겼습니다. 전체 담보는 토글을 끄면 볼 수 있습니다.</p>` : ""}`;
     return legend + fams.map((fam) => {
       const keys = rows.filter((k) => famOf(k) === fam);
       return `<section class="cmpv-fam">
