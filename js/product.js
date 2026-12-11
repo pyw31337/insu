@@ -16,6 +16,60 @@
   };
   const todayISO = window.LI.todayISO;
 
+  /* 보종 확인 다이얼로그 — 네이티브 window.confirm() 대체 (2026-12-11).
+     products.html의 askClearBasket과 같은 동작: confirm()은 자동화·일부 인앱 브라우저에서
+     자동 닫혀 "취소"로 처리돼, 다른 보종 상품 담기가 아무 피드백 없이 실패했다.
+     이 파일만으로 동작해야 한다(정적 셸 3,004개는 이 JS를 ?v=로만 받으므로, 공용 CSS나
+     셸 템플릿을 건드리지 않고 필요한 CSS를 스스로 주입한다). "비우고 담기"만 true를
+     돌려주고, 취소·닫기(×)·바깥 클릭·Esc는 모두 false이다. 포커스는 안전한 기본값인 취소 버튼에 둔다. */
+  const PICK_CONFIRM_CSS = ".pick-confirm{position:fixed;inset:0;z-index:200;display:none;background:rgba(17,24,39,.38);padding:12vh 20px 20px}.pick-confirm.is-open{display:block}.pick-confirm__panel{width:min(420px,100%);margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-3);padding:20px}.pick-confirm__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.pick-confirm__title{font-size:16px;font-weight:700;letter-spacing:-.01em}.pick-confirm__body{margin:10px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-2)}.pick-confirm__actions{display:flex;gap:8px;margin-top:18px}.pick-confirm__actions .btn-v3{flex:1 1 auto}.pick-confirm__x{flex:none;width:32px;height:32px;border:0;background:transparent;color:var(--ink-3);font-size:16px;line-height:1;cursor:pointer;border-radius:8px}.pick-confirm__x:hover{background:var(--muted);color:var(--ink)}.pick-confirm__x:focus-visible{outline:none;box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}";
+  function askClearBasket(cur) {
+    return new Promise((resolve) => {
+      if (!document.getElementById("pickConfirmStyle")) {
+        const st = document.createElement("style");
+        st.id = "pickConfirmStyle";
+        st.textContent = PICK_CONFIRM_CSS;
+        document.head.appendChild(st);
+      }
+      let el = document.getElementById("pickConfirm");
+      if (!el) {
+        el = document.createElement("div");
+        el.className = "pick-confirm";
+        el.id = "pickConfirm";
+        el.innerHTML = `<div class="pick-confirm__panel" role="dialog" aria-modal="true" aria-labelledby="pickConfirmTitle">
+          <div class="pick-confirm__head"><b class="pick-confirm__title" id="pickConfirmTitle">비교함을 비우고 담을까요?</b><button type="button" class="pick-confirm__x" data-pc="cancel" aria-label="닫기">✕</button></div>
+          <p class="pick-confirm__body"></p>
+          <div class="pick-confirm__actions"><button type="button" class="btn-v3" data-pc="yes">비우고 담기</button><button type="button" class="btn-v3 btn-v3--ghost" data-pc="cancel">취소</button></div>
+        </div>`;
+        document.body.appendChild(el);
+      }
+      el.querySelector(".pick-confirm__body").textContent = `비교함에는 ${cur} 상품이 담겨 있습니다. 다른 보종의 상품을 담으면 기존에 담은 상품이 비워집니다.`;
+      let done = false;
+      const close = (ok) => {
+        if (done) return;
+        done = true;
+        el.classList.remove("is-open");
+        document.removeEventListener("keydown", onKey, true);
+        resolve(ok);
+      };
+      const onKey = (e) => {
+        if (e.key === "Escape") { e.stopPropagation(); close(false); return; }
+        if (e.key !== "Tab") return;
+        const f = [...el.querySelectorAll("button")].filter((b) => !b.disabled);
+        if (!f.length) return;
+        const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && (i <= 0)) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && (i === f.length - 1 || i === -1)) { e.preventDefault(); f[0].focus(); }
+      };
+      el.onclick = (e) => { if (e.target === el) close(false); };
+      el.querySelectorAll("[data-pc]").forEach((b) => { b.onclick = () => close(b.dataset.pc === "yes"); });
+      document.addEventListener("keydown", onKey, true);
+      el.classList.add("is-open");
+      const cancelBtn = el.querySelector('[data-pc="cancel"].btn-v3');
+      if (cancelBtn) cancelBtn.focus();
+    });
+  }
+
   function ageText(age) { return age && age.length ? `만 ${age[0]}~${age[1]}세` : "미확보"; }
   function startText(v) {
     if (!v) return "";
@@ -437,15 +491,18 @@
       if (list) list.hidden = !list.hidden;
     }));
     $("#allPeriods")?.addEventListener("click", () => { state.showAllPeriods = true; render(); });
-    $("#pickBtn").addEventListener("click", () => {
+    $("#pickBtn").addEventListener("click", async () => {
       try {
         const saved = JSON.parse(localStorage.getItem("insu.picked") || "[]");
         const savedCat = localStorage.getItem("insu.pickedCat") || "";
         // 암·뇌심장은 3대 진단비로 접힌다(products.html의 MERGED_INTO와 동일).
         const norm = (c) => ({ cancer: "critical_illness", brain_heart: "critical_illness" }[c] || c || "");
         // 비교는 같은 보종끼리만 한다. 다른 보종 상품이 담겨 있으면 비울지 먼저 묻는다.
+        // 네이티브 confirm() 대신 페이지 안 다이얼로그를 쓴다: confirm()은 자동화·일부 인앱
+        // 브라우저에서 자동 닫혀 "취소"로 처리돼 담기가 아무 피드백 없이 실패했다(2026-12-11).
         if (saved.length && savedCat && norm(savedCat) !== norm(d.c)) {
-          if (!window.confirm("비교함에는 다른 보종 상품이 담겨 있습니다.\n다른 보종의 상품을 담으면 기존에 담은 상품이 비워집니다.\n비우고 이 상품을 담을까요?")) return;
+          const ok = await askClearBasket("다른 보종");
+          if (!ok) return;
           localStorage.setItem("insu.picked", JSON.stringify([d.k]));
           localStorage.setItem("insu.pickedCat", d.c);
         } else {
