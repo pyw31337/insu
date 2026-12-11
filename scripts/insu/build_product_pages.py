@@ -112,7 +112,10 @@ def asset_versions() -> dict[str, str]:
         "CSS_LDS": grab("css/lds-v2.css", "css/lds-v2.css"),
         "CSS_INSU": grab("css/insu-v3.css", "css/insu-v3.css"),
         "JS_V3": grab("js/v3.js", "js/v3.js"),
-        "JS_PRODUCT": "js/product.js?v=20261211c",
+        # product.html(L59)의 product.js 버전 쿼리를 그대로 따라간다.
+        # 이전에는 "js/product.js?v=20261211c"로 하드코드돼 있어 product.html만
+        # 올리면 정적 셸이 옛 버전을 계속 쓰는 탈동이 생겼다(PR #17 당시 수동 동반 수정 필요).
+        "JS_PRODUCT": grab("js/product.js", "js/product.js?v=20261211c"),
     }
 
 
