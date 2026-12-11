@@ -5,7 +5,7 @@
    ========================================================================== */
 
 :root {
-  --v3-max: 1200px;
+  --v3-max: 1440px;
   --v3-header: 66px;
   --v3-sticky: calc(var(--v3-header) + 1px); /* 헤더 하단 1px 구분선까지 포함한 실제 높이 */
   --accent-2: #0f766e;
@@ -112,14 +112,14 @@ body.no-scroll { overflow: hidden; }
 
 /* ------------------------------------------------------------------ hero */
 .hero-v3 { padding: 64px 0 0; }
-.hero-v3__grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 64px; align-items: start; }
+.hero-v3__grid { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 48px; align-items: start; }
 .hero-v3__eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; }
 .hero-v3 h1 {
   font-size: clamp(38px, 5vw, 58px); line-height: 1.06; letter-spacing: -0.045em;
   font-weight: 780; max-width: none; text-wrap: balance; word-break: keep-all;
 }
 .hero-v3 h1 .accent { color: var(--accent); }
-.hero-v3__lead { margin: 22px 0 0; max-width: 520px; font-size: 16.5px; line-height: 1.66; color: var(--ink-2); }
+.hero-v3__lead { margin: 22px 0 0; max-width: 640px; font-size: 16.5px; line-height: 1.66; color: var(--ink-2); }
 .hero-search {
   display: flex; align-items: center; gap: 10px; margin-top: 30px;
   height: 58px; padding: 0 8px 0 18px; background: var(--surface);
@@ -227,7 +227,7 @@ body.no-scroll { overflow: hidden; }
 .news-strip { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 0; border-top: 1px solid var(--line); }
 .news-cell { padding: 20px 22px 20px 0; border-right: 1px solid var(--line-soft); }
 .news-cell:last-child { border-right: 0; padding-right: 0; }
-.news-cell + .news-cell { padding-left: 22px; }
+.news-cell + .news-cell:not(:nth-child(4n+1)) { padding-left: 22px; }
 .news-cell__meta { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--ink-3); }
 .news-cell__agency { color: var(--accent); font-weight: 650; }
 .news-cell__title { margin-top: 8px; font-size: 14px; font-weight: 600; line-height: 1.45; letter-spacing: -.012em;
@@ -561,7 +561,7 @@ body.no-scroll { overflow: hidden; }
 /* ------------------------------------------------------------------ responsive */
 @media (max-width: 1080px) {
   .cat-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
-  .hero-v3__grid { grid-template-columns: minmax(0,1fr) 330px; gap: 40px; }
+  .hero-v3__grid { grid-template-columns: minmax(0,1fr) 360px; gap: 32px; }
   .pd-layout { grid-template-columns: minmax(0,1fr) 300px; gap: 36px; }
   .product-row { grid-template-columns: 48px minmax(0,1fr) minmax(168px, 214px) 22px; gap: 13px; }
   .product-row__logo .logo, .product-row__logo img, .product-row__logo .logo-fallback { width: 48px; height: 32px; }
@@ -571,7 +571,7 @@ body.no-scroll { overflow: hidden; }
   .nav-toggle { display: inline-flex; }
   .hero-v3 { padding-top: 44px; }
   .hero-v3__grid { grid-template-columns: 1fr; gap: 38px; }
-  .hero-figure { max-width: 520px; }
+  .hero-figure { max-width: none; }
   .statband-v3__in { grid-template-columns: repeat(2, 1fr); }
   .statband-v3__cell:nth-child(3) { border-left: 0; padding-left: 0; }
   .statband-v3__cell:nth-child(-n+2) { border-bottom: 1px solid var(--line-soft); }
@@ -579,7 +579,7 @@ body.no-scroll { overflow: hidden; }
   .news-strip { grid-template-columns: repeat(2, 1fr); }
   .news-cell { padding: 18px 18px 18px 0; border-bottom: 1px solid var(--line-soft); }
   .news-cell:nth-child(2n) { border-right: 0; padding-right: 0; }
-  .news-cell + .news-cell { padding-left: 18px; }
+  .news-cell + .news-cell:not(:nth-child(odd)) { padding-left: 18px; }
   .featured-row { grid-template-columns: 40px minmax(0,1fr) 100px 22px; }
   .featured-row__tags { display: none; }
   .pd-layout { grid-template-columns: 1fr; }
@@ -1042,7 +1042,7 @@ body.no-scroll { overflow: hidden; }
 
 /* ── LDS v5.2 §13 수직 레일 ─────────────────────────────────────────────
    머리말(.site-header__in)과 본문 컨테이너(.container)는 같은 --gutter(24px)와
-   --v3-max(1200px)를 쓴다. 페이지 머리에서 좌우를 0으로 덮어쓰지 않는다
+   --v3-max(1440px)를 쓴다. 페이지 머리에서 좌우를 0으로 덮어쓰지 않는다
    (padding-block 만). 제목은 폭이 남으면 한 줄이다. */
 .page-head h1, .cmp-head h1, .terms-body h1 { max-width: none; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 .page-head__desc { overflow-wrap: anywhere; }
