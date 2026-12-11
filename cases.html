@@ -38,7 +38,7 @@
 <script src="js/v3.js?v=20261209p"></script>
 <script>
 (function () {
-  const { $, $$, esc, fmtDate, fmtNum, fetchJSON, icon, initHeader, insBrand, brandsReady } = window.LI;
+  const { $, $$, esc, fmtDate, fmtNum, fetchJSON, tip, icon, initHeader, insBrand, brandsReady } = window.LI;
   initHeader("cases");
 
   const app = $("#app");
@@ -127,7 +127,6 @@
           <div>
             <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>지급분쟁 사례</span></div>
             <h1>보험금이 끊긴 지점</h1>
-            <p class="page-head__desc">금융분쟁조정위원회의 조정결정서, 금감원 분쟁조정사례, 법원 판결에서 <b>왜 지급이 거절됐고 무엇이 인정됐는지</b> 원문 문구 그대로 모았습니다. 보험사가 약관을 어떻게 읽는지 먼저 보는 것이 가입 전 확인의 지름길입니다.</p>
             <div class="page-head__stats">
               <div class="page-head__stat"><b>${fmtNum(d.counts.total || d.cases.length)}</b>수집 사례</div>
               <div class="page-head__stat"><b>${fmtNum(d.counts.fss_decision || 0)}</b>금감원 결정</div>
@@ -136,9 +135,7 @@
             </div>
           </div>
           <div class="page-head__side-note">
-            <div class="note-line"><span>기준일</span><b>${esc(fmtDate(d.as_of) || d.as_of || "—")}</b></div>
-            <div class="note-line"><span>수집</span><b>렛츠로 → 렛츠인슈</b></div>
-            <div class="note-line"><span>원칙</span><b>원문 발췌·출처 링크</b></div>
+            <div class="note-line"><span>기준일</span><b>${esc(fmtDate(d.as_of) || d.as_of || "—")}</b> ${tip('기준일: ' + (fmtDate(d.as_of) || d.as_of || '—') + ' · 수집: 렛츠로 → 렛츠인슈 · 원칙: 원문 발췌·출처 링크', '사례 수집 기준')}</div>
           </div>
         </div>
       </section>
@@ -160,14 +157,14 @@
         <section class="case-ins-sec" id="insSec" hidden>
           <div class="case-ins-head">
             <h2>보험사별 사례 — 실명이 확인된 건</h2>
-            <p>법원 판결과 보도에서 <b>보험사 이름이 확인되는</b> 사건만 보험사별로 묶었습니다. 금감원 결정문은 원문이 보험사명을 ●●로 비공개해 여기에 넣지 않았습니다.</p>
+            <p>${tip('법원 판결과 보도에서 보험사 이름이 확인되는 사건만 보험사별로 묶었습니다. 금감원 결정문은 원문이 보험사명을 ●●로 비공개해 여기에 넣지 않았습니다.', '보험사별 사례 범위')}</p>
           </div>
           <div class="case-ins-chips" id="insChips"></div>
           <div class="case-ins-list" id="insList"></div>
         </section>
 
         <div class="case-sum" id="caseSum"></div>
-        <div class="list-meta"><span id="resultMeta">—</span><span>행을 누르면 원문 발췌가 열립니다</span></div>
+        <div class="list-meta"><span id="resultMeta">—</span></div>
         <div class="case-list" id="list"></div>
         <div class="load-more" id="moreWrap" hidden><button class="btn-v3 btn-v3--ghost" id="moreBtn" type="button">더 보기</button></div>
         <details class="case-notice fineprint" id="insNotice" hidden>
@@ -178,7 +175,6 @@
           <a class="pd-card pd-case-link" href="rankings.html">
             <div class="pd-card__title">보험사별 지급 지표</div>
             <b>부지급률·청구이후 해지율·지급기간 순위 →</b>
-            <span>생명보험협회 공시(2025 하반기) 22개사 지표를 같은 기준으로 정렬했습니다.</span>
           </a>
         </div>
         <details class="case-notice fineprint">
@@ -281,7 +277,7 @@
       </button>`;
     }).join("");
     $("#caseSum").innerHTML = `
-      <div class="sum-head"><b>유형별 지급 결과</b><span>막대의 진한 부분이 지급 인정, 회색이 부지급입니다. 오른쪽은 그 유형에서 자주 등장한 쟁점.</span></div>
+      <div class="sum-head"><b>유형별 지급 결과</b>${tip('막대의 진한 부분이 지급 인정, 회색이 부지급입니다. 오른쪽은 그 유형에서 자주 등장한 쟁점.', '막대 읽는 법')}</div>
       <div class="sum-list">${list}</div>`;
     $$("[data-cat]").forEach((b) => b.addEventListener("click", (e) => {
       if (e.target.closest("[data-cat]") !== b) return;
