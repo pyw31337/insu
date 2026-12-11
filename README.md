@@ -39,6 +39,9 @@ python3 scripts/insu/pull_archive.py --via-raw  # git 없이 raw URL 로
 
 | 메뉴 | 경로 | 내용 | 데이터 |
 |---|---|---|---|
+| 내 보험 약관 | `mypolicy.html` | 보험사 → 상품 → 가입일로 그날 적용 약관·사업방법서·상품요약서 찾기, 청구 판단 연결, 약관 번들(JSON) 복사 | `data/site/list/all.json`, `data/site/product/<key>.json` |
+| 수집 현황 | `coverage.html` | 32개 보험사별 상품·원문 확보 현황, 수집 불가 사유, 공식 공시실 링크 | `data/site/coverage.json` ← `scripts/insu/build_coverage.py` |
+| 청구 절차 | `guide.html` | 청구 순서·서류·시효·거절 시 이의제기 일반 안내 | — |
 | 홈 | `index.html` | 핵심 검색, 보종 타일 14장, 최근 공시 상품, 협회·감독당국 최신 소식 | `data/site/meta.json`, `data/site/cats.json` |
 | 상품 탐색 | `products.html` | 보종 목록 14장 → 보종별 상품 리스트(3대 진단비는 암·뇌·심장 구획 필터, 보험사·판매상태·검색·정렬, 비교 담기) | `data/site/list/<category>.json` |
 | 상품 상세 | `product.html?k=` | 상품 요약·공시 스펙, **가입시기(판매기간)별 약관·사업방법서·상품요약서 원문**, 유사 상품 | `data/site/product/<key>.json` |
@@ -121,3 +124,8 @@ python3 scripts/insu/check_consistency.py                       # 배포 전 정
 
 - 약관 원장: `urn:insu:policy:{insurer}:{product_code}:{effective_year}`
 - 분쟁조정례: `urn:insu:dispute:{fss_case_id}`
+
+
+## 에이전트 연동
+
+`python3 scripts/insu/mcp_policy_server.py` — stdio MCP 서버. `get_policy_bundle(product_key, join_date)` 로 가입일에 적용되던 약관·사업방법서·상품요약서 링크(색인된 원문 텍스트 주소 포함)를 반환합니다. 지급 여부는 판정하지 않습니다. 자세한 내용은 `docs/terms-collection.md`.

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
 <link rel="stylesheet" href="css/insu.css">
 <link rel="stylesheet" href="css/lds-controls.css">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261209p">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261211q">
 
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -43,6 +43,7 @@
 <div id="site-header"></div>
 
 <main id="top">
+  <div id="fromPolicy" class="container" hidden style="padding-top:16px"></div>
 
   <!-- ============================= PAGE HEAD ============================= -->
   <section class="container page-head claim-head">
@@ -1785,7 +1786,19 @@ async function prefillClaimProduct(){
   }
 })();
 </script>
-<script src="js/v3.js?v=20261209p"></script>
+<script src="js/v3.js?v=20261211q"></script>
+<script>
+/* mypolicy.html 에서 넘어온 경우: 선택한 상품·가입일과 약관 링크를 상단에 표시 */
+(function(){
+  var p=new URLSearchParams(location.search);if(p.get("from")!=="mypolicy"||!p.get("k"))return;
+  var k=p.get("k"),d=p.get("d")||"",box=document.getElementById("fromPolicy");
+  var e=function(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+  fetch("data/site/product/"+encodeURIComponent(k)+".json").then(function(r){return r.json()}).then(function(x){
+    box.hidden=false;
+    box.innerHTML='<div style="border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.6"><b>내 보험</b> · '+e(x.in)+' · '+e(x.n)+(d?' · 가입일 '+e(d):'')+' — <a href="mypolicy.html?k='+encodeURIComponent(k)+(d?'&d='+encodeURIComponent(d):'')+'">그날의 약관 원문 다시 보기</a><br><span style="color:var(--ink-3);font-size:12.5px">아래 청구 판정은 일반 시나리오 기준입니다. 위 약관의 해당 조항과 꼭 대조하세요.</span></div>';
+  }).catch(function(){});
+})();
+</script>
 <script>window.LI && window.LI.initHeader("claim");</script>
 <script src="js/lds-controls.js"></script>
 </body>

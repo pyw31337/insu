@@ -80,3 +80,12 @@ sqlite3 "$VAULT/services/insu/data/terms_work/terms_fts.sqlite" \
    - 공통 체크포인트는 `adapters.Checkpoint`(보관소 `terms_work/<이름>_checkpoint.json`)를 씁니다. 제한·장애(`STOP_ERRORS`)가 오면 저장 후 멈추고, 받은 만큼을 `partial`로 남깁니다.
 5. 받을 때마다 보험사에 경로를 물어야 하는 문서는 docs 에 id만 두고 `adapters.resolve_doc`에서 실제 주소로 바꿉니다(현대해상 `hi_apnfl`).
 6. 목록은 허용되지만 원문 서버가 robots.txt로 막힌 곳은 문서 링크 없이 카탈로그만 만들고 `common.DOCS_BLOCKED`에 사유를 적습니다(한화생명).
+
+
+## 약관 사본 R2 업로드 · 에이전트 연동 (2026-12-11)
+
+- `python3 scripts/insu/terms/upload_vault_r2.py --dry-run` — 로컬에 받아 둔 `<sha256>.pdf` 중 R2에 안 올라간 건수만 센다.
+  자격증명(`R2_ACCOUNT_ID`·`R2_ACCESS_KEY_ID`·`R2_SECRET_ACCESS_KEY`·`R2_BUCKET`)이 있으면 하루 예산(`INSU_R2_DAILY_LIMIT`, 기본 500건)만큼 `att/v1/blobs/<sha256>.pdf` 로 올린다. 외부 의존 지점: R2.
+- 수집 현황 공개: `python3 scripts/insu/build_coverage.py` → `data/site/coverage.json` → `coverage.html`.
+  수집 못 하는 보험사(robots.txt 금지·암호화 목록 등)는 접근 통제를 우회하지 않고 공식 공시실 링크로 안내한다.
+- 에이전트용 약관 번들: `python3 scripts/insu/mcp_policy_server.py`(stdio MCP). 도구 `list_insurers`·`search_products`·`get_policy_bundle(product_key, join_date)`.

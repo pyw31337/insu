@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko" data-lets-app="insu">
+<head>
+<script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261211d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>수집 현황 — 렛츠인슈</title>
+<meta name="description" content="32개 보험사 공시실 중 어디까지 수집했는지 보험사별로 공개합니다. 수집하지 못한 곳은 이유와 공식 공시실 링크를 함께 보여 드립니다.">
+<link rel="canonical" href="https://pyw31337.github.io/insu/coverage.html">
+<link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261211q">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+.cv-body{padding-block:26px 90px}
+.cv-stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:22px}
+.cv-stats b{display:block;font-size:22px;font-weight:760;letter-spacing:-.02em}
+.cv-stats span{font-size:12.5px;color:var(--ink-3)}
+.cv-filter{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.cv-filter button{padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+.cv-filter button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cv-table{width:100%;border-collapse:collapse;font-size:14px}
+.cv-table th{text-align:left;font-size:12px;color:var(--ink-3);font-weight:600;padding:10px 8px;border-bottom:1px solid var(--ink)}
+.cv-table td{padding:13px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.cv-table td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cv-name{display:flex;align-items:center;gap:9px;font-weight:620}
+.cv-name .logo,.cv-name .logo-fallback{width:20px;height:20px;display:inline-grid;place-items:center;overflow:hidden;font-size:8px}
+.cv-name .logo-img{width:20px;height:20px;object-fit:contain}
+.cv-tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.cv-tag--ok{border-color:#1a7f4b;color:#1a7f4b}
+.cv-tag--warn{border-color:#b26a00;color:#b26a00}
+.cv-reason{display:block;margin-top:5px;font-size:12.5px;line-height:1.55;color:var(--ink-3)}
+.cv-note{margin-top:22px;font-size:12.5px;line-height:1.7;color:var(--ink-3)}
+@media(max-width:700px){.cv-table .hide-m{display:none}}
+</style>
+</head>
+<body data-page="coverage">
+<div id="site-header"></div>
+<main>
+  <section class="container page-head">
+    <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>수집 현황</span></div>
+    <h1>어느 보험사까지<br>수집했나요</h1>
+    <p class="page-head__desc">공시 대상 보험사별로 상품·원문 확보 현황을 있는 그대로 공개합니다. 확보하지 못한 곳은 이유와 공식 공시실 링크를 함께 적었습니다.</p>
+    <div class="cv-stats" id="stats"></div>
+  </section>
+  <section class="container cv-body">
+    <div class="cv-filter" id="filter" role="group" aria-label="상태 필터"></div>
+    <div id="out"><div class="loading-block">불러오는 중…</div></div>
+    <p class="cv-note" id="note"></p>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="js/v3.js?v=20261211q"></script>
+<script>
+(function(){
+  const {$,esc,fmtNum,fmtDate,fetchJSON,logoHTML,initHeader}=window.LI;
+  initHeader("coverage");
+  const FILTERS=[["all","전체"],["has","상품 확보"],["collected","약관 카탈로그 완료"],["gap","확보 못한 곳"]];
+  let data,cur="all";
+  const safe=u=>{try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:""}catch(e){return ""}};
+  function render(){
+    const rows=data.insurers.filter(r=>cur==="all"||(cur==="has"&&r.has_products)||(cur==="collected"&&r.terms_status==="collected")||(cur==="gap"&&(!r.has_products||r.terms_status!=="collected")));
+    $("#filter").innerHTML=FILTERS.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===cur}">${l}</button>`).join("");
+    $("#out").innerHTML=`<table class="cv-table"><thead><tr><th>보험사</th><th>수집 상태</th><th class="n hide-m">상품</th><th class="n hide-m">원문 문서</th><th class="n hide-m">약관 판매기간</th><th>공시실</th></tr></thead><tbody>`+rows.map(r=>{
+      const cls=r.terms_status==="collected"?"cv-tag--ok":(r.terms_status==="blocked"?"cv-tag--warn":"");
+      const u=safe(r.official_url);
+      return `<tr><td><span class="cv-name">${logoHTML({name:r.name,id:r.id})}${esc(r.name)}</span></td>
+      <td><span class="cv-tag ${cls}">${esc(r.terms_status_label)}</span>${r.reason?`<span class="cv-reason">${esc(r.reason)}</span>`:""}${r.has_products?"":'<span class="cv-reason">아직 상품 목록이 없습니다.</span>'}</td>
+      <td class="n hide-m">${r.has_products?fmtNum(r.products):"—"}</td><td class="n hide-m">${fmtNum(r.documents)}</td><td class="n hide-m">${r.terms_versions?fmtNum(r.terms_versions):"—"}</td>
+      <td>${u?`<a class="link-quiet" href="${esc(u)}" target="_blank" rel="noopener">공식 ↗</a>`:"—"}</td></tr>`}).join("")+"</tbody></table>";
+  }
+  fetchJSON("data/site/coverage.json").then(d=>{
+    data=d;const t=d.totals;
+    $("#stats").innerHTML=[["공시 대상",t.providers+"곳"],["상품 확보",t.with_products+"곳"],["약관 카탈로그 완료",t.terms_collected+"곳"],["자동 수집 불가",t.blocked+"곳"],["준비 중",t.pending+"곳"]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join("");
+    $("#note").textContent=d.policy_note+" 기준일: "+(fmtDate((d.basis.meta||"").slice(0,10))||"—")+" (상품·문서), "+(fmtDate((d.basis.terms||"").slice(0,10))||"—")+" (약관 카탈로그).";
+    render();
+    $("#filter").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){cur=b.dataset.f;render()}});
+  }).catch(()=>{$("#out").innerHTML=window.LI.errorHTML("수집 현황을 불러오지 못했습니다")});
+})();
+</script>
+</body>
+</html>

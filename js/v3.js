@@ -183,6 +183,7 @@
 
   /* 메뉴는 2자 명사 하나로. 홈은 상단 로고를 눌러 이동한다(LDS v4 머리말 규칙). */
   const NAV = [
+    ["mypolicy", "mypolicy.html", "내 보험"],
     ["products", "products.html", "탐색"],
     ["compare", "compare.html", "비교"],
     ["cases", "cases.html", "사례"],
@@ -250,6 +251,8 @@
       <a href="${BASE}cases.html">지급분쟁 사례</a>
       <a href="${BASE}rankings.html">순위·통계</a>
       <a href="${BASE}terms.html">가입일별 약관</a>
+      <a href="${BASE}coverage.html">수집 현황</a>
+      <a href="${BASE}guide.html">청구 절차</a>
       <a href="${BASE}news.html">협회·소식</a>
       <a href="${BASE}claim.html">청구 판정</a>
     </div>
