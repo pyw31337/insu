@@ -67,7 +67,7 @@
 .cmpv-none { font-size: 11.5px; color: var(--ink-3); line-height: 1.45; }
 .cmp-prod__cc { display: block; margin-top: 4px; font-size: 10px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; white-space: nowrap; }
 .cmpv-legend { font-size: 11.5px; color: var(--ink-3); line-height: 1.7; margin: 18px 0 2px; padding-top: 14px; border-top: 2px solid var(--ink); }
-/* 값 있는 담보만 보기 토글 + 다른 보종 제외 안내 (사용성 2차 개선 2026-12-11) */
+/* 값 있는 담보만 보기 토글 + 다른 보종 제외 안내 (사용성 2차 개선 2026-12-11; 3차에서 토글 기본값 켜짐으로 변경) */
 .cmp-toggle.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
 .cmp-excluded { margin: 16px 0 0; padding: 13px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--canvas); font-size: 12.5px; line-height: 1.65; color: var(--ink-2); }
 .cmp-excluded b { color: var(--ink); }
@@ -149,7 +149,7 @@
     ids: (params.get("ids") || "").split(",").filter(Boolean).slice(0, 4),
     items: [], list: [], logoMap: {}, nameMap: {}, covMeta: null, covStats: {},
     pub: null, cpTab: "premium", cpCat: "", cpShown: 12, autoPicked: false,
-    excluded: [], showValuedOnly: false,
+    excluded: [], showValuedOnly: true,
   };
 
   /* ---------------- 숫자·표기 ---------------- */
@@ -369,7 +369,8 @@
     const multi = covered.filter((k) => items.filter((d) => (d.cov || {})[k]).length >= 2);
     const rows = multi.length >= 3 ? multi : covered;
     /* 값 있는 담보만 보기: 금액(원)이나 가입금액 지급률(%)이 하나라도 확인된 행만 남긴다.
-       기본값은 끔(기존 표시 유지) — 첫 방문부터 행이 사라지면 표가 왜 줄었는지 알 수 없다. */
+       기본값은 켜짐(사용성 3차 개선 2026-12-11 — 검수와 그록 모두 빈 담보 행이 신뢰를 해친다고 지적.
+       실손처럼 값 있는 행이 0개인 비교군은 별도 빈 상태를 보여 주므로 표가 통째로 사라지지 않는다). */
     const hasValue = (k) => items.some((d) => { const cell = covCell(d, k); return cell && (cell.won != null || cell.pct != null); });
     const shownRows = state.showValuedOnly ? rows.filter(hasValue) : rows;
     const hiddenCount = rows.length - shownRows.length;
@@ -767,7 +768,28 @@
     $("#morePick").onclick = () => { pickShown += 40; renderPicker(); };
   }
 
+  /* 푸터에 "렛츠 허브로 돌아가기" 링크 추가 (사용성 3차 개선 2026-12-11) —
+     푸터는 js/v3.js가 채우므로, 이미 채워졌으면 바로 붙이고 아니면 채워질 때까지 감시한다. */
+  function addHubLink() {
+    const mount = () => {
+      const f = document.querySelector("#site-footer");
+      if (!f || f.querySelector("[data-hub-link]")) return true;
+      if (!f.children.length && !f.textContent.trim()) return false;
+      const a = document.createElement("a");
+      a.href = "https://pyw31337.github.io/lets/";
+      a.textContent = "렛츠 허브로 돌아가기";
+      a.setAttribute("data-hub-link", "");
+      f.appendChild(a);
+      return true;
+    };
+    if (!mount()) {
+      const f = document.querySelector("#site-footer");
+      if (f) new MutationObserver((_, obs) => { if (mount()) obs.disconnect(); }).observe(f, { childList: true, subtree: true });
+    }
+  }
+
   boot();
+  addHubLink();
 })();
 </script>
 </body>

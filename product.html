@@ -56,7 +56,7 @@
   }
   function loadDynamic() {
     const s = document.createElement("script");
-    s.src = "js/product.js?v=20261211a";
+    s.src = "js/product.js?v=20261211b";
     s.onerror = function () { showEmpty("상품 정보를 불러오지 못했습니다", '주소가 올바른지 확인하거나 <a class="link-quiet" href="products.html">상품 탐색</a>에서 다시 찾아 주세요.'); };
     document.body.appendChild(s);
   }
@@ -75,6 +75,26 @@
       showEmpty("상품을 찾을 수 없습니다", '주소가 올바른지 확인하거나 <a class="link-quiet" href="products.html">상품 탐색</a>에서 다시 찾아 주세요.');
     })
     .catch(function () { loadDynamic(); });
+  /* 푸터에 "렛츠 허브로 돌아가기" 링크 추가 (사용성 3차 개선 2026-12-11) —
+     푸터는 js/v3.js가 채우므로, 이미 채워졌으면 바로 붙이고 아니면 채워질 때까지 감시한다. */
+  addHubLink();
+  function addHubLink() {
+    var mount = function () {
+      var f = document.querySelector("#site-footer");
+      if (!f || f.querySelector("[data-hub-link]")) return true;
+      if (!f.children.length && !f.textContent.trim()) return false;
+      var a = document.createElement("a");
+      a.href = "https://pyw31337.github.io/lets/";
+      a.textContent = "렛츠 허브로 돌아가기";
+      a.setAttribute("data-hub-link", "");
+      f.appendChild(a);
+      return true;
+    };
+    if (!mount()) {
+      var f = document.querySelector("#site-footer");
+      if (f) new MutationObserver(function (_, obs) { if (mount()) obs.disconnect(); }).observe(f, { childList: true, subtree: true });
+    }
+  }
 })();
 </script>
 </body>
