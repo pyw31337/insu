@@ -43,6 +43,7 @@
 .mp-row{display:flex;align-items:center;gap:10px;width:100%;padding:12px 2px;border:0;border-bottom:1px solid var(--line-soft,var(--line));background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
 .mp-row:hover{background:var(--canvas,#f7f7f7)}
 .mp-row__n{flex:1;min-width:0;font-size:14px;line-height:1.45}
+.mp-tag{display:inline-block;margin-right:7px;padding:1px 7px;border:1px solid var(--line);border-radius:999px;font-size:11px;color:var(--ink-3);vertical-align:1px}
 .mp-row__s{flex:none;font-size:12px;color:var(--ink-3)}
 .mp-note{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink-3)}
 .mp-note--warn{color:#8a5a00}
@@ -81,7 +82,7 @@
       <div class="mp-step__head"><span class="mp-step__no">02</span><span class="mp-step__title">상품</span><span class="mp-step__sum" id="sum2"></span></div>
       <input class="mp-field" id="q" type="search" placeholder="상품명 일부를 입력 — 예: 실손, 운전자, 종신" aria-label="상품명 검색" autocomplete="off">
       <div class="mp-list" id="plist" aria-live="polite"></div>
-      <p class="mp-note">증권이나 가입설계서의 상품명을 그대로 입력하면 가장 잘 찾아집니다. 같은 이름의 변형 상품은 한 상품으로 묶여 있습니다.</p>
+      <p class="mp-note">증권이나 가입설계서의 상품명을 그대로 입력하면 가장 잘 찾아집니다. 같은 이름의 변형 상품은 한 상품으로 묶여 있습니다. 특약은 주계약 뒤에 “특약” 표시와 함께 나옵니다.</p>
     </div>
 
     <div class="mp-step" id="s3" data-locked="1">
@@ -136,10 +137,11 @@
     if (!S.ins || !S.all) { $("#plist").innerHTML = ""; return; }
     const q = $("#q").value.trim().toLowerCase().replace(/\s+/g, "");
     const rows = S.all.filter((p) => p.i === S.ins.id && (!q || (p.n || "").toLowerCase().replace(/\s+/g, "").includes(q)));
-    rows.sort((a, b) => (a.st === "판매중" ? 0 : 1) - (b.st === "판매중" ? 0 : 1) || (b.d || "").localeCompare(a.d || ""));
+    const rider = (p) => /특약|특별약관/.test(p.n || "");   // 주계약 먼저, 특약은 뒤로
+    rows.sort((a, b) => rider(a) - rider(b) || (a.st === "판매중" ? 0 : 1) - (b.st === "판매중" ? 0 : 1) || (b.d || "").localeCompare(a.d || ""));
     const shown = rows.slice(0, 40);
     $("#plist").innerHTML = shown.length
-      ? shown.map((p) => `<button class="mp-row" type="button" data-k="${esc(p.k)}"><span class="mp-row__n">${esc(p.n)}</span><span class="mp-row__s">${esc(p.st || "")} · 판매기간 ${p.v || 0}개</span></button>`).join("")
+      ? shown.map((p) => `<button class="mp-row" type="button" data-k="${esc(p.k)}"><span class="mp-row__n">${rider(p) ? '<span class="mp-tag">특약</span>' : ""}${esc(p.n)}</span><span class="mp-row__s">${esc(p.st || "")} · 판매기간 ${p.v || 0}개</span></button>`).join("")
         + (rows.length > shown.length ? `<p class="mp-note">${fmtNum(rows.length)}개 중 40개만 표시합니다. 상품명을 더 입력해 좁혀 보세요.</p>` : "")
       : `<div class="mp-empty">‘${esc($("#q").value)}’에 맞는 상품이 없습니다. 다른 단어로 찾거나 <a class="link-quiet" href="products.html?c=all&q=${encodeURIComponent($("#q").value)}">전체 상품 검색</a>에서 확인하세요.</div>`;
   }
