@@ -1110,3 +1110,17 @@ html[data-theme="dark"] .ins-brand__sym { background: #F4F4F5; border-radius: 4p
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity .12s ease, visibility .12s ease; }
 .lds-tip-bubble.on { opacity: 1; visibility: visible; }
+
+/* 홈 히어로 두 갈래 진입(내 보험 / 가입 고민) · 4단계 이용 순서 — 2026-12-11 */
+.hero-paths { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; max-width: 520px; }
+.hero-path { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; }
+.hero-path b { font-size: 15px; letter-spacing: -.02em; }
+.hero-path span { font-size: 12.5px; color: var(--ink-3); }
+.hero-path:hover { border-color: var(--ink); }
+.hero-path--primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hero-path--primary span { color: rgba(255,255,255,.82); }
+.hero-path--primary:hover { filter: brightness(.95); border-color: var(--accent); }
+.steps-v3--4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.hero-v3 h1 { font-size: clamp(30px, 4.2vw, 48px); }
+@media (max-width: 900px) { .steps-v3--4 { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .hero-paths { grid-template-columns: 1fr; } }

@@ -183,6 +183,7 @@
 
   /* 메뉴는 2자 명사 하나로. 홈은 상단 로고를 눌러 이동한다(LDS v4 머리말 규칙). */
   const NAV = [
+    ["mypolicy", "mypolicy.html", "내 보험"],
     ["products", "products.html", "탐색"],
     ["compare", "compare.html", "비교"],
     ["cases", "cases.html", "사례"],
