@@ -24,6 +24,9 @@
 /* 텍스트 버튼이 들어갈 자리 — 마지막 칸 24px → 96px (공용 CSS의 같은 규칙을 이 페이지에서 덮는다) */
 .product-row { grid-template-columns: 64px minmax(0, 1fr) minmax(196px, 268px) 96px; }
 @media (max-width: 1080px) { .product-row { grid-template-columns: 56px minmax(0, 1fr) minmax(168px, 214px) 96px; } }
+/* 320px 안전장치: 이 인라인 4열 규칙이 공용 css/insu-v3.css의 640px 3열 규칙을 캐스케이드로 이겨
+   행이 넘치므로, 640px 이하에서는 이 페이지에서 직접 3열을 지정한다(46px은 640px 로고 폭과 같다). */
+@media (max-width: 640px) { .product-row { grid-template-columns: 46px minmax(0, 1fr) 24px; } }
 .prod-skel { border-top: 1px solid var(--ink); }
 .prod-skel__row { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(196px, 268px) 96px;
   gap: 16px; align-items: center; padding: 16px 4px; border-bottom: 1px solid var(--line); }
