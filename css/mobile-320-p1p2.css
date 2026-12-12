@@ -101,7 +101,7 @@
 /* .cmp-hint는 CSS에만 있고 compare.html에 렌더링이 없음 → 요소 삽입은
    compare.html.patch 참조. 여기서는 안내 문구 가독성만 보정. */
 @media (max-width: 900px) {
-  .cmp-hint { font-size: 12px; }
+  .cmp-hint { font-size: var(--lds-fs-caption, 12px); }
 }
 
 /* ---------- I-09 청구 판정 칩·체크 행 + 작은 글자 ---------- */
@@ -116,7 +116,7 @@
 .factor input { width: 20px; height: 20px; }
 /* 10~11.5px 보조 텍스트 → 최소 12px */
 .cmpv-rank, .cmp-prod__cc, .m-status, .checkpoint__no,
-.hero-card__sub, .pd-variants, .cmp-hint { font-size: 12px; }
+.hero-card__sub, .pd-variants, .cmp-hint { font-size: var(--lds-fs-caption, 12px); }
 
 /* ---------- I-10 viewport-fit·safe-area ---------- */
 /* 뷰포트 메타는 products.html.patch 참조(5개 페이지 전부).

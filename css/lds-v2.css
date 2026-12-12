@@ -17,21 +17,21 @@
 
 :root {
   /* ---- Surface ---------------------------------------------------------- */
-  --surface: #ffffff;
-  --canvas: #f7f8fa;
-  --muted: #f1f3f6;
-  --surface-inverse: #111827;
+  --surface: var(--lds-surface, #ffffff);
+  --canvas: var(--lds-bg, #f8fafc);
+  --muted: var(--lds-surface-2, #f1f5f9);
+  --surface-inverse: var(--lds-ink, #0f172a);
 
   /* ---- Ink -------------------------------------------------------------- */
-  --ink: #111827;
-  --ink-2: #4b5563;
-  --ink-3: #6a6e76;
-  --ink-inverse: #ffffff;
+  --ink: var(--lds-ink, #0f172a);
+  --ink-2: var(--lds-ink-2, #334155);
+  --ink-3: var(--lds-muted, #64748b);
+  --ink-inverse: var(--lds-surface, #ffffff);
 
   /* ---- Line ------------------------------------------------------------- */
-  --line: #e5e7eb;
-  --line-soft: #f3f4f6;
-  --line-strong: #d1d5db;
+  --line: var(--lds-line, #e2e8f0);
+  --line-soft: var(--lds-surface-2, #f1f5f9);
+  --line-strong: var(--lds-line-strong, #cbd5e1);
 
   /* ---- Accent (개념별로 오버라이드) -------------------------------------- */
   --accent: #1b64da;
@@ -40,63 +40,62 @@
   --accent-line: #cddffa;
 
   /* ---- Status (텍스트·미세 뱃지에만) ------------------------------------ */
-  --positive: #0b7a5c;
-  --positive-soft: #eaf5f1;
-  --caution: #9a5b06;
-  --caution-soft: #fbf3e6;
-  --negative: #b42318;
-  --negative-soft: #fdeeec;
+  --positive: var(--lds-ok, #117c49);
+  --positive-soft: var(--lds-ok-soft, #e6f4ec);
+  --caution: var(--lds-warn, #b7791f);
+  --caution-soft: var(--lds-warn-soft, #faf0dc);
+  --negative: var(--lds-danger, #d33a3a);
+  --negative-soft: var(--lds-danger-soft, #fbeaea);
 
   /* ---- Type ------------------------------------------------------------- */
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
-    "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
-  --font-serif: "Noto Serif CJK KR", "Nanum Myeongjo", Georgia, serif;
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  --font-sans: var(--lds-font-sans, "Pretendard Variable", Pretendard, sans-serif);
+  --font-serif: var(--lds-font-serif, "Noto Serif KR", serif);
+  --font-mono: var(--lds-font-mono, ui-monospace, monospace);
 
-  --fs-display: 52px;
-  --fs-h1: 32px;
-  --fs-h2: 22px;
-  --fs-h3: 17px;
-  --fs-body: 15px;
-  --fs-sm: 13.5px;
-  --fs-caption: 12.5px;
-  --fs-micro: 11.5px;
+  --fs-display: var(--lds-fs-display, clamp(32px, 5vw, 48px));
+  --fs-h1: var(--lds-fs-h1, 32px);
+  --fs-h2: var(--lds-fs-h2, 24px);
+  --fs-h3: var(--lds-fs-h3, 20px);
+  --fs-body: var(--lds-fs-body, 15px);
+  --fs-sm: var(--lds-fs-sm, 13px);
+  --fs-caption: var(--lds-fs-caption, 12px);
+  --fs-micro: var(--lds-fs-caption, 12px);
 
-  --lh-display: 1.08;
-  --lh-h1: 1.22;
-  --lh-h2: 1.34;
-  --lh-body: 1.62;
+  --lh-display: var(--lds-lh-tight, 1.3);
+  --lh-h1: var(--lds-lh-tight, 1.3);
+  --lh-h2: var(--lds-lh-tight, 1.3);
+  --lh-body: var(--lds-lh-body, 1.6);
 
   /* ---- Space (4px 기반) ------------------------------------------------- */
-  --s-1: 4px;
-  --s-2: 8px;
-  --s-3: 12px;
-  --s-4: 16px;
-  --s-5: 20px;
-  --s-6: 24px;
-  --s-7: 32px;
-  --s-8: 40px;
-  --s-9: 48px;
-  --s-10: 64px;
+  --s-1: var(--lds-sp-1, 4px);
+  --s-2: var(--lds-sp-2, 8px);
+  --s-3: var(--lds-sp-3, 12px);
+  --s-4: var(--lds-sp-4, 16px);
+  --s-5: var(--lds-sp-5, 20px);
+  --s-6: var(--lds-sp-6, 24px);
+  --s-7: var(--lds-sp-8, 32px);
+  --s-8: var(--lds-sp-10, 40px);
+  --s-9: var(--lds-sp-12, 48px);
+  --s-10: var(--lds-sp-16, 64px);
   --s-11: 80px;
-  --s-12: 96px;
+  --s-12: var(--lds-sec-gap, clamp(40px, 6vw, 72px));
   --s-13: 128px;
 
   /* ---- Radius ----------------------------------------------------------- */
-  --r-4: 4px;
-  --r-8: 8px;
-  --r-12: 12px;
-  --r-16: 16px;
-  --r-20: 20px;
-  --r-pill: 999px;
+  --r-4: var(--lds-r-sm, 6px);
+  --r-8: var(--lds-r-md, 10px);
+  --r-12: var(--lds-r-lg, 16px);
+  --r-16: var(--lds-r-lg, 16px);
+  --r-20: var(--lds-r-xl, 24px);
+  --r-pill: var(--lds-r-full, 999px);
 
   /* ---- Elevation (아껴서) ------------------------------------------------ */
-  --shadow-1: 0 1px 2px rgba(17, 24, 39, 0.04);
-  --shadow-2: 0 2px 8px rgba(17, 24, 39, 0.05), 0 1px 2px rgba(17, 24, 39, 0.04);
+  --shadow-1: var(--lds-shadow-sm, 0 1px 2px rgba(15, 23, 42, .06));
+  --shadow-2: var(--lds-shadow-md, 0 4px 16px rgba(15, 23, 42, .08));
   --shadow-3: 0 18px 48px -24px rgba(17, 24, 39, 0.22), 0 2px 6px rgba(17, 24, 39, 0.05);
 
-  --container: 1200px;
-  --gutter: 24px;
+  --container: var(--lds-page-max, 1320px);
+  --gutter: var(--lds-gutter, clamp(16px, 4vw, 32px));
 }
 
 /* ---- Reset -------------------------------------------------------------- */
@@ -168,7 +167,7 @@ input, select { font: inherit; color: inherit; }
 .h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); letter-spacing: -0.024em; font-weight: 600; }
 .h3 { font-size: var(--fs-h3); line-height: 1.4; letter-spacing: -0.018em; font-weight: 600; }
 
-.lead { font-size: 17px; line-height: 1.66; color: var(--ink-2); letter-spacing: -0.012em; }
+.lead { font-size: var(--lds-fs-lg, 17px); line-height: 1.66; color: var(--ink-2); letter-spacing: -0.012em; }
 .body-sm { font-size: var(--fs-sm); line-height: 1.58; color: var(--ink-2); }
 .caption { font-size: var(--fs-caption); line-height: 1.5; color: var(--ink-3); letter-spacing: -0.004em; }
 .micro { font-size: var(--fs-micro); line-height: 1.45; color: var(--ink-3); }
@@ -205,7 +204,7 @@ input, select { font: inherit; color: inherit; }
 .text-link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--lds-sp-2, 8px);
   font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--ink-2);
@@ -234,11 +233,11 @@ input, select { font: inherit; color: inherit; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 18px;
+  gap: var(--lds-sp-2, 8px);
+  height: var(--lds-hit, 44px);
+  padding: 0 var(--lds-sp-5, 20px);
   border-radius: var(--r-12);
-  font-size: 14.5px;
+  font-size: var(--lds-fs-body, 15px);
   font-weight: 600;
   letter-spacing: -0.012em;
   white-space: nowrap;
@@ -250,7 +249,7 @@ input, select { font: inherit; color: inherit; }
 .btn--ghost:hover { border-color: var(--line-strong); background: var(--canvas); }
 .btn--quiet { background: var(--muted); color: var(--ink); }
 .btn--quiet:hover { background: #e9ecf1; }
-.btn--sm { height: 36px; padding: 0 14px; font-size: 13.5px; border-radius: var(--r-8); }
+.btn--sm { height: 36px; padding: 0 var(--lds-sp-4, 16px); font-size: var(--lds-fs-sm, 13px); border-radius: var(--r-8); }
 .btn--block { width: 100%; }
 
 /* ---- Chips / segmented -------------------------------------------------- */
@@ -259,13 +258,13 @@ input, select { font: inherit; color: inherit; }
   line-height:1;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--lds-sp-2, 8px);
   min-height:34px;
-  padding: 0 13px;
+  padding: 0 var(--lds-sp-3, 12px);
   border-radius: var(--r-pill);
   background: var(--muted);
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: var(--lds-fs-sm, 13px);
   font-weight: 500;
   letter-spacing: -0.008em;
   white-space: nowrap;
@@ -278,7 +277,7 @@ input, select { font: inherit; color: inherit; }
 }
 .chip--accent.is-active { background: var(--accent); color: var(--ink-inverse); }
 
-.chip-num { font-variant-numeric: tabular-nums; opacity: 0.62; font-size: 12px; }
+.chip-num { font-variant-numeric: tabular-nums; opacity: 0.62; font-size: var(--lds-fs-caption, 12px); }
 
 /* ---- Badge -------------------------------------------------------------- */
 .badge {
@@ -286,11 +285,11 @@ input, select { font: inherit; color: inherit; }
   line-height:1;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--lds-sp-1, 4px);
   min-height:24px;
-  padding: 0 9px;
+  padding: 0 var(--lds-sp-2, 8px);
   border-radius: var(--r-8);
-  font-size: 12px;
+  font-size: var(--lds-fs-caption, 12px);
   font-weight: 600;
   letter-spacing: -0.006em;
   white-space: nowrap;
@@ -311,8 +310,8 @@ input, select { font: inherit; color: inherit; }
 }
 .tab {
   position: relative;
-  padding: 0 0 13px;
-  font-size: 14px;
+  padding: 0 0 var(--lds-sp-3, 12px);
+  font-size: var(--lds-fs-body, 15px);
   font-weight: 500;
   color: var(--ink-3);
   white-space: nowrap;
@@ -330,7 +329,7 @@ input, select { font: inherit; color: inherit; }
   background: var(--ink);
   border-radius: 2px;
 }
-.tab .tab__count { font-variant-numeric: tabular-nums; color: var(--ink-3); font-weight: 500; margin-left: 5px; }
+.tab .tab__count { font-variant-numeric: tabular-nums; color: var(--ink-3); font-weight: 500; margin-left: var(--lds-sp-1, 4px); }
 .tab.is-active .tab__count { color: var(--accent); }
 
 /* ---- Tables ------------------------------------------------------------- */
@@ -341,11 +340,11 @@ input, select { font: inherit; color: inherit; }
   font-weight: 500;
   color: var(--ink-3);
   letter-spacing: 0.01em;
-  padding: 0 0 12px;
+  padding: 0 0 var(--lds-sp-3, 12px);
   border-bottom: 1px solid var(--line);
 }
 .table td {
-  padding: 17px 0;
+  padding: var(--lds-sp-4, 16px) 0;
   border-bottom: 1px solid var(--line-soft);
   vertical-align: middle;
   color: var(--ink-2);
@@ -361,27 +360,27 @@ input, select { font: inherit; color: inherit; }
   align-items: baseline;
   justify-content: space-between;
   gap: var(--s-5);
-  padding: 12px 0;
+  padding: var(--lds-sp-3, 12px) 0;
   border-bottom: 1px solid var(--line-soft);
 }
 .dl-rows > div:last-child { border-bottom: 0; }
-.dl-rows dt { font-size: 13.5px; color: var(--ink-2); }
-.dl-rows dd { font-size: 14px; font-weight: 600; letter-spacing: -0.014em; }
+.dl-rows dt { font-size: var(--lds-fs-sm, 13px); color: var(--ink-2); }
+.dl-rows dd { font-size: var(--lds-fs-body, 15px); font-weight: 600; letter-spacing: -0.014em; }
 
 /* ---- Chart frame -------------------------------------------------------- */
 .chart { width: 100%; height: auto; overflow: visible; }
 .chart text { font-family: var(--font-sans); }
-.chart .axis-label { font-size: 12px; fill: var(--ink-3); letter-spacing: 0; }
+.chart .axis-label { font-size: var(--lds-fs-caption, 12px); fill: var(--ink-3); letter-spacing: 0; }
 .chart .axis-label--strong { fill: var(--ink-2); font-weight: 500; }
 .chart .grid-line { stroke: #f1f5f9; stroke-width: 1; }
 .chart .baseline { stroke: var(--line); stroke-width: 1; }
-.chart .series-label { font-size: 12px; fill: var(--ink-2); font-weight: 600; }
-.chart .value-label { font-size: 12px; fill: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.chart .series-label { font-size: var(--lds-fs-caption, 12px); fill: var(--ink-2); font-weight: 600; }
+.chart .value-label { font-size: var(--lds-fs-caption, 12px); fill: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .chart .bar { transition: opacity 0.15s ease; }
 .chart .bar:hover { opacity: 0.82; }
 
 .legend { display: flex; flex-wrap: wrap; gap: var(--s-4); }
-.legend__item { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-2); }
+.legend__item { display: inline-flex; align-items: center; gap: var(--lds-sp-2, 8px); font-size: var(--lds-fs-caption, 12px); color: var(--ink-2); }
 .legend__swatch { width: 9px; height: 9px; border-radius: 2px; flex: none; }
 
 /* ---- Comparison bar (얇은 진행선) -------------------------------------- */
@@ -391,9 +390,9 @@ input, select { font: inherit; color: inherit; }
 /* ---- Footnote ----------------------------------------------------------- */
 .footnote {
   display: flex;
-  gap: 8px;
+  gap: var(--lds-sp-2, 8px);
   align-items: flex-start;
-  font-size: 12px;
+  font-size: var(--lds-fs-caption, 12px);
   line-height: 1.55;
   color: var(--ink-3);
 }
@@ -414,11 +413,11 @@ input, select { font: inherit; color: inherit; }
   align-items: center;
   gap: var(--s-7);
 }
-.brand { display: flex; align-items: center; gap: 10px; }
+.brand { display: flex; align-items: center; gap: var(--lds-sp-3, 12px); }
 .brand__mark {
   width: 30px;
   height: 30px;
-  border-radius: 9px;
+  border-radius: var(--lds-r-md, 10px);
   background: var(--accent);
   color: var(--ink-inverse);
   display: grid;
@@ -426,18 +425,18 @@ input, select { font: inherit; color: inherit; }
 }
 .brand__mark svg { width: 17px; height: 17px; stroke-width: 1.6; }
 .brand__word {
-  font-size: 17.5px;
+  font-size: var(--lds-fs-lg, 17px);
   font-weight: 700;
   letter-spacing: -0.03em;
 }
 
-.nav { display: flex; align-items: center; gap: 26px; }
+.nav { display: flex; align-items: center; gap: var(--lds-sp-6, 24px); }
 .nav__link {
   position: relative;
-  font-size: 14px;
+  font-size: var(--lds-fs-body, 15px);
   font-weight: 500;
   color: var(--ink-2);
-  padding: 24px 0;
+  padding: var(--lds-sp-6, 24px) 0;
   white-space: nowrap;
 }
 .nav__link:hover { color: var(--ink); }
@@ -469,13 +468,13 @@ input, select { font: inherit; color: inherit; }
   justify-content: center;
   min-width: 22px;
   height: 22px;
-  padding: 0 5px;
+  padding: 0 var(--lds-sp-1, 4px);
   border: 1px solid var(--line);
   border-bottom-color: var(--line-strong);
-  border-radius: 5px;
+  border-radius: var(--lds-r-sm, 6px);
   background: var(--surface);
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: var(--lds-fs-caption, 12px);
   font-weight: 500;
   color: var(--ink-3);
   line-height: 1;
@@ -484,8 +483,8 @@ input, select { font: inherit; color: inherit; }
 /* ---- Footer ------------------------------------------------------------- */
 .footer { border-top: 1px solid var(--line); padding: var(--s-10) 0 var(--s-8); }
 .footer__grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: var(--s-7); }
-.footer__title { font-size: 12.5px; font-weight: 600; color: var(--ink); margin-bottom: 12px; }
-.footer__link { display: block; font-size: 12.5px; color: var(--ink-3); padding: 4px 0; }
+.footer__title { font-size: var(--lds-fs-caption, 12px); font-weight: 600; color: var(--ink); margin-bottom: var(--lds-sp-3, 12px); }
+.footer__link { display: block; font-size: var(--lds-fs-caption, 12px); color: var(--ink-3); padding: var(--lds-sp-1, 4px) 0; }
 .footer__link:hover { color: var(--ink-2); }
 .footer__base {
   margin-top: var(--s-8);
@@ -494,7 +493,7 @@ input, select { font: inherit; color: inherit; }
   display: flex;
   justify-content: space-between;
   gap: var(--s-5);
-  font-size: 12px;
+  font-size: var(--lds-fs-caption, 12px);
   color: var(--ink-3);
   line-height: 1.6;
 }
