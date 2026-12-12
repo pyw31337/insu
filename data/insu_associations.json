@@ -1,29 +1,28 @@
 {
  "schema": "letsinsu.associations.v1",
- "updated_at": "2026-12-08T15:42:22+09:00",
+ "updated_at": "2026-12-11T22:24:50+00:00",
  "counts": {
-  "items": 384,
+  "items": 355,
   "by_agency": {
-   "금융감독원": 194,
+   "금융감독원": 196,
+   "생명보험협회": 104,
    "보험개발원": 20,
    "보험연구원": 20,
-   "생명보험협회": 104,
-   "생명보험협회 소비자포털": 15,
-   "손해보험협회": 31
+   "생명보험협회 소비자포털": 15
   },
   "by_category": {
-   "보도자료": 43,
-   "연구·통계": 20,
-   "공지": 22,
+   "보도자료": 45,
    "소비자안내": 60,
    "업계동향": 40,
+   "연구·통계": 20,
+   "공지": 12,
    "공시": 16,
    "분쟁·판례": 109,
    "통계": 21,
    "보험사기": 3,
-   "자료": 50
+   "자료": 29
   },
-  "sources_ok": 24,
+  "sources_ok": 22,
   "sources_error": 0
  },
  "sources": [
@@ -32,7 +31,7 @@
    "agency_key": "fss",
    "board": "보도자료",
    "url": "https://www.fss.or.kr/fss/bbs/B0000188/list.do?menuNo=200218",
-   "items": 3,
+   "items": 5,
    "status": "ok",
    "error": null
   },
@@ -224,24 +223,6 @@
    "items": 10,
    "status": "ok",
    "error": null
-  },
-  {
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "url": "https://www.knia.or.kr/data/etc",
-   "items": 10,
-   "status": "ok",
-   "error": null
-  },
-  {
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "공지",
-   "url": "https://www.knia.or.kr/data/notice",
-   "items": 10,
-   "status": "ok",
-   "error": null
   }
  ],
  "blocked": [
@@ -260,14 +241,245 @@
  ],
  "items": [
   {
-   "id": "fss:8/view.do?nttId=250359&menuNo=200218&pageIndex=1",
+   "id": "fss:8/view.do?nttId=250450&menuNo=200218&pageIndex=1",
+   "agency": "금융감독원",
+   "agency_key": "fss",
+   "board": "보도자료",
+   "category": "보도자료",
+   "title": "26.9월말 기준 보험회사 지급여력비율 현황",
+   "published_at": "2026-12-10",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250450&menuNo=200218&pageIndex=1",
+   "department": "계리리스크감독국"
+  },
+  {
+   "id": "fss:8/view.do?nttId=250425&menuNo=200218&pageIndex=1",
+   "agency": "금융감독원",
+   "agency_key": "fss",
+   "board": "보도자료",
+   "category": "보도자료",
+   "title": "26년 하반기 보험회사 내부통제 워크숍 개최",
+   "published_at": "2026-12-09",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250425&menuNo=200218&pageIndex=1",
+   "department": "보험검사1국/보험검사2국"
+  },
+  {
+   "id": "fss:8/view.do?nttId=250376&menuNo=200218&pageIndex=2",
+   "agency": "금융감독원",
+   "agency_key": "fss",
+   "board": "보도자료",
+   "category": "보도자료",
+   "title": "보험회사의 경영공시를 개선하여 시장에 대한 충실한 정보제공과 이를 통한 스스로의 위험관리 역량 강화를 유도하겠습니다",
+   "published_at": "2026-12-08",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250376&menuNo=200218&pageIndex=2",
+   "department": "계리리스크감독국"
+  },
+  {
+   "id": "fss:5/view.do?nttId=250373&menuNo=200204&pageIndex=1",
+   "agency": "금융감독원",
+   "agency_key": "fss",
+   "board": "소비자경보",
+   "category": "소비자안내",
+   "title": "(소비자경보 2026-29호) \"OO증권 최이사입니다. 오늘의 추천 종목은...\" 금융회사를 사칭한 가짜 주식거래 앱을 조심하세요!",
+   "published_at": "2026-12-08",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000175/view.do?nttId=250373&menuNo=200204&pageIndex=1",
+   "department": "민생침해대응총괄국"
+  },
+  {
+   "id": "klia:oard/3/view.do?boardNo=123872&boardMngNo=3&seq=1",
+   "agency": "생명보험협회",
+   "agency_key": "klia",
+   "board": "회원사소식",
+   "category": "업계동향",
+   "title": "한화생명, 자립준비·가족돌봄청년 ‘첫 목돈’ 마련 지원",
+   "published_at": "2026-12-08",
+   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123872&boardMngNo=3&seq=1",
+   "department": null
+  },
+  {
+   "id": "klia:oard/3/view.do?boardNo=123871&boardMngNo=3&seq=1",
+   "agency": "생명보험협회",
+   "agency_key": "klia",
+   "board": "회원사소식",
+   "category": "업계동향",
+   "title": "한화생명, 증여 자산관리 앱 ‘PLUS 파이’ 전면 개편",
+   "published_at": "2026-12-08",
+   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123871&boardMngNo=3&seq=1",
+   "department": null
+  },
+  {
+   "id": "klia:oard/3/view.do?boardNo=123870&boardMngNo=3&seq=1",
+   "agency": "생명보험협회",
+   "agency_key": "klia",
+   "board": "회원사소식",
+   "category": "업계동향",
+   "title": "삼성생명, ‘청년희망터’ 5기 성과공유회 개최",
+   "published_at": "2026-12-08",
+   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123870&boardMngNo=3&seq=1",
+   "department": null
+  },
+  {
+   "id": "klia:oard/3/view.do?boardNo=123869&boardMngNo=3&seq=1",
+   "agency": "생명보험협회",
+   "agency_key": "klia",
+   "board": "회원사소식",
+   "category": "업계동향",
+   "title": "삼성생명 컨설턴트, 직업 만족도 73.2%... ‘일과 가정 병행·평생직업 매력’",
+   "published_at": "2026-12-08",
+   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123869&boardMngNo=3&seq=1",
+   "department": null
+  },
+  {
+   "id": "klia:oard/3/view.do?boardNo=123868&boardMngNo=3&seq=1",
+   "agency": "생명보험협회",
+   "agency_key": "klia",
+   "board": "회원사소식",
+   "category": "업계동향",
+   "title": "교보생명, 퇴직연금 DC·IRP 장단기 수익률 모두 1위",
+   "published_at": "2026-12-08",
+   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123868&boardMngNo=3&seq=1",
+   "department": null
+  },
+  {
+   "id": "klia:oard/3/view.do?boardNo=123867&boardMngNo=3&seq=1",
+   "agency": "생명보험협회",
+   "agency_key": "klia",
+   "board": "회원사소식",
+   "category": "업계동향",
+   "title": "교보생명, 보호아동과 함께 베트남서 ‘사랑의 집짓기’ 봉사 펼쳐",
+   "published_at": "2026-12-08",
+   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123867&boardMngNo=3&seq=1",
+   "department": null
+  },
+  {
+   "id": "klia:oard/3/view.do?boardNo=123866&boardMngNo=3&seq=1",
+   "agency": "생명보험협회",
+   "agency_key": "klia",
+   "board": "회원사소식",
+   "category": "업계동향",
+   "title": "iM라이프, 영업조직 남산서 플로깅 봉사 진행",
+   "published_at": "2026-12-08",
+   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123866&boardMngNo=3&seq=1",
+   "department": null
+  },
+  {
+   "id": "klia:oard/3/view.do?boardNo=123865&boardMngNo=3&seq=1",
+   "agency": "생명보험협회",
+   "agency_key": "klia",
+   "board": "회원사소식",
+   "category": "업계동향",
+   "title": "iM라이프, 박경원 대표 ‘사람 살리는 금융’ 릴레이 캠페인 동참",
+   "published_at": "2026-12-08",
+   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123865&boardMngNo=3&seq=1",
+   "department": null
+  },
+  {
+   "id": "klia:oard/3/view.do?boardNo=123864&boardMngNo=3&seq=1",
+   "agency": "생명보험협회",
+   "agency_key": "klia",
+   "board": "회원사소식",
+   "category": "업계동향",
+   "title": "DB생명, ‘2026 한국의 소비자보호지수(KCPI)’ 우수기업 4년 연속 선정",
+   "published_at": "2026-12-08",
+   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123864&boardMngNo=3&seq=1",
+   "department": null
+  },
+  {
+   "id": "klia:oard/3/view.do?boardNo=123863&boardMngNo=3&seq=1",
+   "agency": "생명보험협회",
+   "agency_key": "klia",
+   "board": "회원사소식",
+   "category": "업계동향",
+   "title": "동양생명, KCGS ESG 평가 사회 부문 ‘A’ 등급 획득",
+   "published_at": "2026-12-08",
+   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123863&boardMngNo=3&seq=1",
+   "department": null
+  },
+  {
+   "id": "klia:oard/3/view.do?boardNo=123862&boardMngNo=3&seq=1",
+   "agency": "생명보험협회",
+   "agency_key": "klia",
+   "board": "회원사소식",
+   "category": "업계동향",
+   "title": "메트라이프생명, 고객 서비스 주간 맞아 고객 옹호 활동 성과 조명",
+   "published_at": "2026-12-08",
+   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123862&boardMngNo=3&seq=1",
+   "department": null
+  },
+  {
+   "id": "klia:oard/3/view.do?boardNo=123861&boardMngNo=3&seq=1",
+   "agency": "생명보험협회",
+   "agency_key": "klia",
+   "board": "회원사소식",
+   "category": "업계동향",
+   "title": "메트라이프생명 사회공헌재단, ‘꽃보다 시니어 나들이 DAY’ 통해 10년째 어르신 지원",
+   "published_at": "2026-12-08",
+   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123861&boardMngNo=3&seq=1",
+   "department": null
+  },
+  {
+   "id": "klia:oard/3/view.do?boardNo=123860&boardMngNo=3&seq=1",
+   "agency": "생명보험협회",
+   "agency_key": "klia",
+   "board": "회원사소식",
+   "category": "업계동향",
+   "title": "신한라이프, 소비자권익보호위원회 외부 전문위원 위촉... 소비자보호 정책 강화",
+   "published_at": "2026-12-08",
+   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123860&boardMngNo=3&seq=1",
+   "department": null
+  },
+  {
+   "id": "klia:oard/3/view.do?boardNo=123859&boardMngNo=3&seq=1",
+   "agency": "생명보험협회",
+   "agency_key": "klia",
+   "board": "회원사소식",
+   "category": "업계동향",
+   "title": "신한라이프, ‘따뜻한 채움’ 실천... 학교 담장에 꿈과 희망 그린다.",
+   "published_at": "2026-12-08",
+   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123859&boardMngNo=3&seq=1",
+   "department": null
+  },
+  {
+   "id": "klia:oard/3/view.do?boardNo=123858&boardMngNo=3&seq=1",
+   "agency": "생명보험협회",
+   "agency_key": "klia",
+   "board": "회원사소식",
+   "category": "업계동향",
+   "title": "라이나생명, ‘(무)신경계질환통합진단특약’ 배타적사용권 획득",
+   "published_at": "2026-12-08",
+   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123858&boardMngNo=3&seq=1",
+   "department": null
+  },
+  {
+   "id": "klia:oard/3/view.do?boardNo=123857&boardMngNo=3&seq=1",
+   "agency": "생명보험협회",
+   "agency_key": "klia",
+   "board": "회원사소식",
+   "category": "업계동향",
+   "title": "NH농협생명, ‘같이 일해, 가치 더해’ 운영",
+   "published_at": "2026-12-08",
+   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123857&boardMngNo=3&seq=1",
+   "department": null
+  },
+  {
+   "id": "klia:oard/3/view.do?boardNo=123856&boardMngNo=3&seq=1",
+   "agency": "생명보험협회",
+   "agency_key": "klia",
+   "board": "회원사소식",
+   "category": "업계동향",
+   "title": "NH농협생명, 대한적십자사와 ‘사랑의 김장 나눔’ 실시",
+   "published_at": "2026-12-08",
+   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123856&boardMngNo=3&seq=1",
+   "department": null
+  },
+  {
+   "id": "fss:8/view.do?nttId=250359&menuNo=200218&pageIndex=2",
    "agency": "금융감독원",
    "agency_key": "fss",
    "board": "보도자료",
    "category": "보도자료",
    "title": "보험약관, 내가 가입한 것만 담아 얇아지고 쉬워집니다.",
    "published_at": "2026-12-07",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250359&menuNo=200218&pageIndex=1",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250359&menuNo=200218&pageIndex=2",
    "department": "보험상품분쟁1국/보험감독국/보험상품분쟁2국"
   },
   {
@@ -282,26 +494,15 @@
    "department": null
   },
   {
-   "id": "fss:8/view.do?nttId=250317&menuNo=200218&pageIndex=2",
+   "id": "fss:8/view.do?nttId=250317&menuNo=200218&pageIndex=3",
    "agency": "금융감독원",
    "agency_key": "fss",
    "board": "보도자료",
    "category": "보도자료",
    "title": "실손보험 백서 정책 토론회 개최",
    "published_at": "2026-12-03",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250317&menuNo=200218&pageIndex=2",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250317&menuNo=200218&pageIndex=3",
    "department": "보험상품분쟁2국"
-  },
-  {
-   "id": "fss:8/view.do?nttId=250314&menuNo=200218&pageIndex=2",
-   "agency": "금융감독원",
-   "agency_key": "fss",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "퇴직연금 IRP, 개설방식에 따라 수수료가 달라질 수 있습니다",
-   "published_at": "2026-12-03",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250314&menuNo=200218&pageIndex=2",
-   "department": "연금감독실"
   },
   {
    "id": "kiri:cId=909439&catId=4&searchCon=&searchWord=&page=1",
@@ -524,17 +725,6 @@
    "department": null
   },
   {
-   "id": "klia:oard/3/view.do?boardNo=123836&boardMngNo=3&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "회원사소식",
-   "category": "업계동향",
-   "title": "NH농협생명, ‘신계약 CSM 1조 추진 선포식’ 개최",
-   "published_at": "2026-11-06",
-   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123836&boardMngNo=3&seq=1",
-   "department": null
-  },
-  {
    "id": "klia:oard/1/view.do?boardNo=123833&boardMngNo=1&seq=1",
    "agency": "생명보험협회",
    "agency_key": "klia",
@@ -632,160 +822,6 @@
    "published_at": "2026-10-22",
    "url": "https://www.fss.or.kr/fss/bbs/B0000175/view.do?nttId=243305&menuNo=200204&pageIndex=1",
    "department": "가상자산조사국"
-  },
-  {
-   "id": "klia:oard/3/view.do?boardNo=123824&boardMngNo=3&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "회원사소식",
-   "category": "업계동향",
-   "title": "한화생명, 세브란스병원과 협력하여 ‘치매 케어 컨설턴트 양성 과정’ 개설",
-   "published_at": "2026-10-07",
-   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123824&boardMngNo=3&seq=1",
-   "department": null
-  },
-  {
-   "id": "klia:oard/3/view.do?boardNo=123823&boardMngNo=3&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "회원사소식",
-   "category": "업계동향",
-   "title": "한화생명, 아부다비와 ‘디지털 에셋 실크로드’ 구축",
-   "published_at": "2026-10-07",
-   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123823&boardMngNo=3&seq=1",
-   "department": null
-  },
-  {
-   "id": "klia:oard/3/view.do?boardNo=123822&boardMngNo=3&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "회원사소식",
-   "category": "업계동향",
-   "title": "삼성생명, 제2회 ‘금융소비자의 날’ 행사 개최",
-   "published_at": "2026-10-07",
-   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123822&boardMngNo=3&seq=1",
-   "department": null
-  },
-  {
-   "id": "klia:oard/3/view.do?boardNo=123821&boardMngNo=3&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "회원사소식",
-   "category": "업계동향",
-   "title": "교보생명, 고용노동부 주관 ‘2026 노사문화 우수기업’ 선정",
-   "published_at": "2026-10-07",
-   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123821&boardMngNo=3&seq=1",
-   "department": null
-  },
-  {
-   "id": "klia:oard/3/view.do?boardNo=123820&boardMngNo=3&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "회원사소식",
-   "category": "업계동향",
-   "title": "교보생명, 기후부와 함께 ‘제4회 지구하다 페스티벌’ 개최",
-   "published_at": "2026-10-07",
-   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123820&boardMngNo=3&seq=1",
-   "department": null
-  },
-  {
-   "id": "klia:oard/3/view.do?boardNo=123819&boardMngNo=3&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "회원사소식",
-   "category": "업계동향",
-   "title": "동양생명, ‘With 우리 수호천사 프로젝트’ 2차년도 사업 실시",
-   "published_at": "2026-10-07",
-   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123819&boardMngNo=3&seq=1",
-   "department": null
-  },
-  {
-   "id": "klia:oard/3/view.do?boardNo=123818&boardMngNo=3&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "회원사소식",
-   "category": "업계동향",
-   "title": "동양생명, ABL생명과 양사 임원 대상 ‘AI Agent 생성 실습 교육’ 실시",
-   "published_at": "2026-10-07",
-   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123818&boardMngNo=3&seq=1",
-   "department": null
-  },
-  {
-   "id": "klia:oard/3/view.do?boardNo=123817&boardMngNo=3&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "회원사소식",
-   "category": "업계동향",
-   "title": "메트라이프생명, ‘360Health 치료지원팩’ 출시",
-   "published_at": "2026-10-07",
-   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123817&boardMngNo=3&seq=1",
-   "department": null
-  },
-  {
-   "id": "klia:oard/3/view.do?boardNo=123816&boardMngNo=3&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "회원사소식",
-   "category": "업계동향",
-   "title": "메트라이프생명, 느린학습자 아동 대상 맞춤형 금융교육 실시",
-   "published_at": "2026-10-07",
-   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123816&boardMngNo=3&seq=1",
-   "department": null
-  },
-  {
-   "id": "klia:oard/3/view.do?boardNo=123815&boardMngNo=3&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "회원사소식",
-   "category": "업계동향",
-   "title": "신한라이프, FDS 론칭",
-   "published_at": "2026-10-07",
-   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123815&boardMngNo=3&seq=1",
-   "department": null
-  },
-  {
-   "id": "klia:oard/3/view.do?boardNo=123814&boardMngNo=3&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "회원사소식",
-   "category": "업계동향",
-   "title": "신한라이프, ‘시니어 주거의 새로운 기준’ 만든다",
-   "published_at": "2026-10-07",
-   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123814&boardMngNo=3&seq=1",
-   "department": null
-  },
-  {
-   "id": "klia:oard/3/view.do?boardNo=123813&boardMngNo=3&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "회원사소식",
-   "category": "업계동향",
-   "title": "NH농협생명, 추석 맞아 지역사회에 ‘한가위 송편 나눔’ 실시",
-   "published_at": "2026-10-07",
-   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123813&boardMngNo=3&seq=1",
-   "department": null
-  },
-  {
-   "id": "klia:oard/3/view.do?boardNo=123812&boardMngNo=3&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "회원사소식",
-   "category": "업계동향",
-   "title": "NH농협생명, 부모님 안부·인지건강 살피는 ‘안심돌봄 콜’ 시범 운영",
-   "published_at": "2026-10-07",
-   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123812&boardMngNo=3&seq=1",
-   "department": null
-  },
-  {
-   "id": "klia:oard/3/view.do?boardNo=123811&boardMngNo=3&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "회원사소식",
-   "category": "업계동향",
-   "title": "RGA재보험 한국지점, ‘추석 마중 봉사활동’ 실시",
-   "published_at": "2026-10-07",
-   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123811&boardMngNo=3&seq=1",
-   "department": null
   },
   {
    "id": "fss:5/view.do?nttId=237975&menuNo=200204&pageIndex=1",
@@ -907,28 +943,6 @@
    "published_at": "2026-09-11",
    "url": "https://www.fss.or.kr/fss/bbs/B0000115/view.do?nttId=227751&menuNo=200143&pageIndex=1",
    "department": "보험상품분쟁1국"
-  },
-  {
-   "id": "klia:oard/3/view.do?boardNo=123787&boardMngNo=3&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "회원사소식",
-   "category": "업계동향",
-   "title": "한화생명, ‘고객신뢰PLUS Frontier’ 발대식",
-   "published_at": "2026-09-09",
-   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123787&boardMngNo=3&seq=1",
-   "department": null
-  },
-  {
-   "id": "klia:oard/3/view.do?boardNo=123786&boardMngNo=3&seq=1",
-   "agency": "생명보험협회",
-   "agency_key": "klia",
-   "board": "회원사소식",
-   "category": "업계동향",
-   "title": "한화생명, 한화금융 브랜드 ‘PLUS’로 통합",
-   "published_at": "2026-09-09",
-   "url": "https://www.klia.or.kr/board/3/view.do?boardNo=123786&boardMngNo=3&seq=1",
-   "department": null
   },
   {
    "id": "klia:oard/2/view.do?boardNo=123774&boardMngNo=2&seq=1",
@@ -1206,14 +1220,14 @@
    "department": null
   },
   {
-   "id": "fss:5/view.do?nttId=218863&menuNo=200204&pageIndex=1",
+   "id": "fss:5/view.do?nttId=218863&menuNo=200204&pageIndex=2",
    "agency": "금융감독원",
    "agency_key": "fss",
    "board": "소비자경보",
    "category": "소비자안내",
    "title": "(소비자경보 2026-19호) 주차비, 출장비도 이자였어? 고금리 변종 차량담보대출은 절대 이용하지 마세요!",
    "published_at": "2026-06-26",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000175/view.do?nttId=218863&menuNo=200204&pageIndex=1",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000175/view.do?nttId=218863&menuNo=200204&pageIndex=2",
    "department": "민생침해대응총괄국"
   },
   {
@@ -1426,14 +1440,14 @@
    "department": "서민금융보호국"
   },
   {
-   "id": "fss:5/view.do?nttId=214966&menuNo=200204&pageIndex=2",
+   "id": "fss:5/view.do?nttId=214966&menuNo=200204&pageIndex=3",
    "agency": "금융감독원",
    "agency_key": "fss",
    "board": "소비자경보",
    "category": "소비자안내",
    "title": "(소비자경보 2026-9호) 중동 상황 등 국제 정세가 불안한 틈을 노린 보이스피싱에 주의하세요!",
    "published_at": "2026-03-16",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000175/view.do?nttId=214966&menuNo=200204&pageIndex=2",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000175/view.do?nttId=214966&menuNo=200204&pageIndex=3",
    "department": "금융사기대응단"
   },
   {
@@ -1952,17 +1966,6 @@
    "published_at": "2025-12-03",
    "url": "https://www.klia.or.kr/board/2/view.do?boardNo=123593&boardMngNo=2&seq=1",
    "department": null
-  },
-  {
-   "id": "fss:5/view.do?nttId=207853&menuNo=200204&pageIndex=3",
-   "agency": "금융감독원",
-   "agency_key": "fss",
-   "board": "소비자경보",
-   "category": "소비자안내",
-   "title": "(소비자경보 2025-27호) 쿠팡 개인정보 유출사고에 따른 보이스피싱·스미싱 등 피해에 주의하세요.",
-   "published_at": "2025-12-02",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000175/view.do?nttId=207853&menuNo=200204&pageIndex=3",
-   "department": "금융사기대응단"
   },
   {
    "id": "klia:oard/2/view.do?boardNo=123590&boardMngNo=2&seq=1",
@@ -4141,347 +4144,6 @@
    "published_at": null,
    "url": "https://consumer.insure.or.kr/counselCase/dispute/view.do?no=108",
    "department": "판례 · 청구·지급 · 후유장해보험금"
-  },
-  {
-   "id": "knia:732d3c5c7bf5",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "손해보험협회, 「사람 살리는 금융」 릴레이 캠페인 동참",
-   "published_at": "2026-12-02",
-   "url": "https://www.knia.or.kr/data/news/content?index=88779",
-   "department": null
-  },
-  {
-   "id": "knia:dcc31f706392",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "국회 교통안전포럼·함안군·손해보험협회·한국교통안전공단, 「고령자 교통안전 강화 위한 업무협약」 체결",
-   "published_at": "2026-11-30",
-   "url": "https://www.knia.or.kr/data/news/content?index=88777",
-   "department": null
-  },
-  {
-   "id": "knia:74ec6d8e389f",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "손해보험협회, 「자동차보험 경상환자 보상처리 피해 신고센터」 운영",
-   "published_at": "2026-10-08",
-   "url": "https://www.knia.or.kr/data/news/content?index=88765",
-   "department": null
-  },
-  {
-   "id": "knia:efb214d4e96b",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "손해보험 상위 1% 모집종사자 최고의 영예, 「2026 블루리본 컨설턴트」 1,602명 선정",
-   "published_at": "2026-09-30",
-   "url": "https://www.knia.or.kr/data/news/content?index=88762",
-   "department": null
-  },
-  {
-   "id": "knia:f9b09842d07b",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "TS-손보, 안전한 고향길 오늘도 무사고 캠페인 전개",
-   "published_at": "2026-09-22",
-   "url": "https://www.knia.or.kr/data/news/content?index=88760",
-   "department": null
-  },
-  {
-   "id": "knia:a95e0ab7859b",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "「내보험 찾아줌」 이용 시 생명·손해보험협회 운영 여부를 확인하세요",
-   "published_at": "2026-09-22",
-   "url": "https://www.knia.or.kr/data/news/content?index=88759",
-   "department": null
-  },
-  {
-   "id": "knia:bb32a5d2354e",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "「도로교통안전특별회계 도입」위한 입법토론회 개최",
-   "published_at": "2026-09-21",
-   "url": "https://www.knia.or.kr/data/news/content?index=88758",
-   "department": null
-  },
-  {
-   "id": "knia:6f8558a74ab1",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "추석 귀성길, 올해는 9월23일 가장 조심하세요",
-   "published_at": "2026-09-21",
-   "url": "https://www.knia.or.kr/data/news/content?index=88756",
-   "department": null
-  },
-  {
-   "id": "knia:35c8ecdb89a9",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "「국회 보험범죄 방지 연구 포럼」 발족식 및 세미나 개최",
-   "published_at": "2026-09-17",
-   "url": "https://www.knia.or.kr/data/news/content?index=88755",
-   "department": null
-  },
-  {
-   "id": "knia:04e19ae39e8d",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "손해보험협회, 전주지부 개소",
-   "published_at": "2026-09-08",
-   "url": "https://www.knia.or.kr/data/news/content?index=88754",
-   "department": null
-  },
-  {
-   "id": "knia:eacca4a48140",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "공지",
-   "category": "공지",
-   "title": "[채용공고] 2027년도 상반기 손해보험협회 신입직원 채용",
-   "published_at": "2026-12-08",
-   "url": "https://www.knia.or.kr/data/notice/content?index=88783",
-   "department": null
-  },
-  {
-   "id": "knia:88aa7b635ee7",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "공지",
-   "category": "공지",
-   "title": "[채용공고] 손해보험협회 보험설계사 자격시험 외부 부감독관 공모",
-   "published_at": "2026-12-07",
-   "url": "https://www.knia.or.kr/data/notice/content?index=88782",
-   "department": null
-  },
-  {
-   "id": "knia:011436605b7c",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "공지",
-   "category": "공지",
-   "title": "[입찰공고] 판매위탁리스크 측정 지원 시스템 구축",
-   "published_at": "2026-12-07",
-   "url": "https://www.knia.or.kr/data/notice/content?index=88781",
-   "department": null
-  },
-  {
-   "id": "knia:d9324c0d549d",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "공지",
-   "category": "공지",
-   "title": "[안내] 초기 실손보험 가입자 대상 「선택형 할인특약」 및 「계약전환 할인」 제도 시행",
-   "published_at": "2026-11-18",
-   "url": "https://www.knia.or.kr/data/notice/content?index=88773",
-   "department": null
-  },
-  {
-   "id": "knia:cadcabc9bb1a",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "공지",
-   "category": "공지",
-   "title": "[안내] 판매수수료 개편사항 이행 지원센터 운영",
-   "published_at": "2026-07-01",
-   "url": "https://www.knia.or.kr/data/notice/content?index=88726",
-   "department": null
-  },
-  {
-   "id": "knia:a1ebaca6f4d3",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "공지",
-   "category": "공지",
-   "title": "자동차 보험사기 근절 홍보(자동차 보험사기 특별신고·포상기간 안내)",
-   "published_at": "2026-04-01",
-   "url": "https://www.knia.or.kr/data/notice/content?index=88700",
-   "department": null
-  },
-  {
-   "id": "knia:c848503d6b44",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "공지",
-   "category": "공지",
-   "title": "[안내] 웹브라우저(크롬, 엣지) 팝업 차단 해제 방법 안내",
-   "published_at": "2023-04-20",
-   "url": "https://www.knia.or.kr/data/notice/content?index=88362",
-   "department": null
-  },
-  {
-   "id": "knia:f26d04c7a6db",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "공지",
-   "category": "공지",
-   "title": "[안내] 보험설계사 해촉신청서 내용증명 발송처 관련 안내",
-   "published_at": "2022-06-20",
-   "url": "https://www.knia.or.kr/data/notice/content?index=88268",
-   "department": null
-  },
-  {
-   "id": "knia:c916d80688b9",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "공지",
-   "category": "공지",
-   "title": "[안내] 금리인하요구권 법제화",
-   "published_at": "2019-06-11",
-   "url": "https://www.knia.or.kr/data/notice/content?index=87618",
-   "department": null
-  },
-  {
-   "id": "knia:6e056f267ee0",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "공지",
-   "category": "공지",
-   "title": "[안내] 금융거래수반 주소 일괄변경 서비스",
-   "published_at": "2016-01-21",
-   "url": "https://www.knia.or.kr/data/notice/content?index=43625",
-   "department": null
-  },
-  {
-   "id": "knia:34c85441d100",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "新제도(IFRS17 감독회계 및 K-ICS) 지원 실무협의체 질의회신자료(2022년도)",
-   "published_at": "2022-12-21",
-   "url": "https://www.knia.or.kr/data/ifrs17/content?index=88317&pidx=0",
-   "department": null
-  },
-  {
-   "id": "knia:2836a4f49f03",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "손해보험 소비자상담 주요 사례집(6차)",
-   "published_at": "2025-12-18",
-   "url": "https://www.knia.or.kr/data/etc/content?index=88663&pidx=0",
-   "department": null
-  },
-  {
-   "id": "knia:7e58446dbb99",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "보험대리점이 꼭 알아야 할 완전판매 매뉴얼북(2025)",
-   "published_at": "2025-12-05",
-   "url": "https://www.knia.or.kr/data/etc/content?index=88654&pidx=0",
-   "department": null
-  },
-  {
-   "id": "knia:15fdf44a2464",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "개인채무자보호법 금융위 Q&A자료",
-   "published_at": "2025-05-20",
-   "url": "https://www.knia.or.kr/data/etc/content?index=88599&pidx=0",
-   "department": null
-  },
-  {
-   "id": "knia:c98a21508ece",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "보험 판매채널 규제 핸드북(2025)",
-   "published_at": "2025-02-26",
-   "url": "https://www.knia.or.kr/data/etc/content?index=88568&pidx=0",
-   "department": null
-  },
-  {
-   "id": "knia:10f246e19bbb",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "손해보험 소비자상담 주요 사례집(4차)",
-   "published_at": "2023-12-22",
-   "url": "https://www.knia.or.kr/data/etc/content?index=88427&pidx=0",
-   "department": null
-  },
-  {
-   "id": "knia:7f6dddea247e",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "손해보험 소비자상담 주요 사례집(3차)",
-   "published_at": "2022-12-21",
-   "url": "https://www.knia.or.kr/data/etc/content?index=88316&pidx=0",
-   "department": null
-  },
-  {
-   "id": "knia:7c9537505bfd",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "손해보험 소비자상담 주요 사례집(2차)",
-   "published_at": "2021-12-20",
-   "url": "https://www.knia.or.kr/data/etc/content?index=88226&pidx=0",
-   "department": null
-  },
-  {
-   "id": "knia:344ca32e63b1",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "자동차사고 과실비율분쟁 심의사례집(2020)",
-   "published_at": "2020-11-12",
-   "url": "https://www.knia.or.kr/data/etc/content?index=87965&pidx=0",
-   "department": null
-  },
-  {
-   "id": "knia:ae7f8bc7973a",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "자동차사고 과실비율분쟁 상담 사례집",
-   "published_at": "2020-08-26",
-   "url": "https://www.knia.or.kr/data/etc/content?index=87934&pidx=0",
-   "department": null
-  },
-  {
-   "id": "knia:e1b7b2722646",
-   "agency": "손해보험협회",
-   "agency_key": "knia",
-   "board": "자료",
-   "category": "자료",
-   "title": "손해보험 소비자상담 주요 사례집",
-   "published_at": "2020-08-21",
-   "url": "https://www.knia.or.kr/data/etc/content?index=87932&pidx=0",
-   "department": null
   }
  ]
 }
