@@ -3,10 +3,10 @@
  "service_id": "insu",
  "service_name": "렛츠인슈",
  "repo": "pyw31337/insu",
- "generated_at": "2026-12-11T15:00:53+00:00",
+ "generated_at": "2026-12-12T09:31:47+00:00",
  "build": {
-  "id": "59bf018877fc",
-  "built_at": "2026-12-11T15:00:53+00:00"
+  "id": "6d943b5ff598",
+  "built_at": "2026-12-12T09:31:47+00:00"
  },
  "overall": {
   "level": "ok",
@@ -53,7 +53,7 @@
    "bytes": 8712095,
    "records": 5849,
    "last_at": "2026-12-11T02:25:18+00:00",
-   "age_hours": 12.6,
+   "age_hours": 31.1,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -66,8 +66,8 @@
    "files": 1,
    "bytes": 10036,
    "records": 32,
-   "last_at": "2026-12-11T17:51:19.428245+09:00",
-   "age_hours": 6.2,
+   "last_at": "2026-12-12T18:07:43.425061+09:00",
+   "age_hours": 0.4,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -78,10 +78,10 @@
    "label": "금감원·실시간 인텔",
    "paths": "data/insu_live_intel.json",
    "files": 1,
-   "bytes": 173220,
+   "bytes": 173203,
    "records": null,
-   "last_at": "2026-12-11T17:49:48.264625+09:00",
-   "age_hours": 6.2,
+   "last_at": "2026-12-12T18:06:21.939336+09:00",
+   "age_hours": 0.4,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -94,8 +94,8 @@
    "files": 1,
    "bytes": 188416,
    "records": 16,
-   "last_at": "2026-12-11T08:51:23Z",
-   "age_hours": 6.2,
+   "last_at": "2026-12-12T09:07:47Z",
+   "age_hours": 0.4,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -108,8 +108,8 @@
    "files": 1,
    "bytes": 188416,
    "records": 323,
-   "last_at": "2026-12-11T08:51:23Z",
-   "age_hours": 6.2,
+   "last_at": "2026-12-12T09:07:47Z",
+   "age_hours": 0.4,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -123,7 +123,7 @@
    "bytes": 31205,
    "records": 16,
    "last_at": "2026-12-05T19:26:35.057947+09:00",
-   "age_hours": 148.6,
+   "age_hours": 167.1,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -137,7 +137,7 @@
    "bytes": 9983,
    "records": 11,
    "last_at": "2026-11-26T08:56:11.976831+09:00",
-   "age_hours": 375.1,
+   "age_hours": 393.6,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -151,7 +151,7 @@
    "bytes": 46114,
    "records": 16,
    "last_at": "2026-12-07T06:47:51+09:00",
-   "age_hours": 113.2,
+   "age_hours": 131.7,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -165,7 +165,7 @@
    "bytes": 11458,
    "records": 4,
    "last_at": "2026-11-18T13:29:00+09:00",
-   "age_hours": 562.5,
+   "age_hours": 581.0,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -184,7 +184,7 @@
    "id": "documents-fresh",
    "label": "보험 문서 색인 — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 13시간 전"
+   "detail": "마지막 커밋 31시간 전"
   },
   {
    "id": "providers",
@@ -196,7 +196,7 @@
    "id": "providers-fresh",
    "label": "보험사 목록 — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 6시간 전"
+   "detail": "마지막 커밋 0시간 전"
   },
   {
    "id": "intel",
@@ -208,7 +208,7 @@
    "id": "intel-fresh",
    "label": "금감원·실시간 인텔 — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 6시간 전"
+   "detail": "마지막 커밋 0시간 전"
   },
   {
    "id": "claim-rules",
@@ -250,7 +250,7 @@
    "id": "obs",
    "label": "관측 원장(허브가 읽는 파일) 형식",
    "ok": true,
-   "detail": "schema=lets_observability_v1 · run_id=insu-20261211T085122Z"
+   "detail": "schema=lets_observability_v1 · run_id=insu-20261212T090746Z"
   }
  ],
  "coverage": [],
@@ -278,10 +278,10 @@
     "artifact": true
    }
   },
-  "last_success_at": "2026-12-11T08:51:22.506970+00:00",
-  "age_hours": 6.2,
-  "observed_at": "2026-12-11T08:51:22.506970+00:00",
-  "run_id": "insu-20261211T085122Z",
+  "last_success_at": "2026-12-12T09:07:46.376090+00:00",
+  "age_hours": 0.4,
+  "observed_at": "2026-12-12T09:07:46.376090+00:00",
+  "run_id": "insu-20261212T090746Z",
   "counts": {
    "records": 6280,
    "external_fetched": 388,
@@ -298,13 +298,13 @@
  "workflow_filter": "Ingestion|Deploy",
  "issues": [],
  "storage": {
-  "bytes": 189644152,
+  "bytes": 206129212,
   "limit_bytes": 1000000000,
   "breakdown": {
    "청구 규칙 원장 DB": 188416,
-   "수집 자료(JSON)": 9491874,
+   "수집 자료(JSON)": 9491857,
    "관측": 1542,
-   "기타": 179962320
+   "기타": 196447397
   }
  },
  "links": {
