@@ -1,6 +1,6 @@
 {
   "schema": "letsinsu.live_intel.v1",
-  "updated_at": "2026-12-11T17:49:48.264625+09:00",
+  "updated_at": "2026-12-12T18:06:21.939336+09:00",
   "counts": {
     "fss_live_notices": 319,
     "insurers_catalog": 32,
@@ -3403,6 +3403,70 @@
     ],
     "bills": [
       {
+        "id": "bill:2223872",
+        "bill_no": "2223872",
+        "bill_name": "의료기기법 일부개정법률안",
+        "propose_dt": "2026-12-10",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_FCEEF7886E3A407680213119B7FB81&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223867",
+        "bill_no": "2223867",
+        "bill_name": "의료급여법 일부개정법률안",
+        "propose_dt": "2026-12-10",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Q2O6O0M9V2V0T1U9T5T5R3N0O3M8M3&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223862",
+        "bill_no": "2223862",
+        "bill_name": "의료법 일부개정법률안",
+        "propose_dt": "2026-12-10",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E12C19B755BD42D08C289B35785E6C&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223861",
+        "bill_no": "2223861",
+        "bill_name": "산업재해보상보험법 일부개정법률안",
+        "propose_dt": "2026-12-10",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2U6T0T9R0S1Q1M1N3L8L2K8L5J1R8&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223823",
+        "bill_no": "2223823",
+        "bill_name": "무역보험법 일부개정법률안",
+        "propose_dt": "2026-12-10",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_68933E05309F428CAF7D17923A7CAE&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223813",
+        "bill_no": "2223813",
+        "bill_name": "보건의료기술 진흥법 일부개정법률안",
+        "propose_dt": "2026-12-10",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_2EF8F6B5AC66431EAD421B2D684BB4&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223674",
+        "bill_no": "2223674",
+        "bill_name": "국민건강보험법 일부개정법률안",
+        "propose_dt": "2026-12-08",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_7F9BE5B9CEE04FF591AF3CCF19F737&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223659",
+        "bill_no": "2223659",
+        "bill_name": "보험업법 일부개정법률안",
+        "propose_dt": "2026-12-08",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B780574D0FDB41C4A69DD7EC18EEB8&ageFrom=22&ageTo=22"
+      },
+      {
         "id": "bill:2223628",
         "bill_no": "2223628",
         "bill_name": "응급의료에 관한 법률 일부개정법률안",
@@ -3657,70 +3721,6 @@
         "propose_dt": "2026-07-16",
         "proc_result": "계류",
         "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F2F6D0E7Z0Y7Z0X9X5V1X3E3F5D0B2&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2219462",
-        "bill_no": "2219462",
-        "bill_name": "보험업법 일부개정법률안",
-        "propose_dt": "2026-06-24",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_I2H6F0O6N2M2U1S7R1Q8R5M4L7K1I0&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2219388",
-        "bill_no": "2219388",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-06-19",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2Z6I0J6I0O8N1M6L4T7S1R3L1N7V0&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2219326",
-        "bill_no": "2219326",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-06-18",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_O2N6M0T6R0Q4X0X8R5Q4P3X4W1V4C4&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2219323",
-        "bill_no": "2219323",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-06-18",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_L2J6K0R4Q2R0P1Q1O0O9W3X1V0U2U0&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2218477",
-        "bill_no": "2218477",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-04-21",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Q2R6P0O4P2N0O1V6U5V0T2U0S8S5B0&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2218361",
-        "bill_no": "2218361",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-04-15",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_P2N6O0W4U1V4T1U5S0T4B0Z3A0Y9Z7&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2218144",
-        "bill_no": "2218144",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-04-07",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_J2I6I0G4P0P3N1O7M2N7M0H6I1G0H3&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2217968",
-        "bill_no": "2217968",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-03-31",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_P2N4N1V2W2U7V1U3S1S9A5B8Z9A6Y8&ageFrom=22&ageTo=22"
       }
     ]
   }
