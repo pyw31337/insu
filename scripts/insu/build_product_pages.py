@@ -44,6 +44,8 @@ PAGE = """<!DOCTYPE html>
 <title>__TITLE__</title>
 <meta name="description" content="__DESC__">
 <link rel="canonical" href="__URL__">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
 <link rel="stylesheet" href="../__CSS_LDS__">
 <link rel="stylesheet" href="../__CSS_INSU__">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
@@ -75,10 +77,10 @@ PAGE = """<!DOCTYPE html>
   <div class="container">
     <div class="loading-block">상품을 불러오는 중…</div>
     <noscript>
-      <div class="container" style="padding-block:32px">
-        <h1 style="font-size:26px;line-height:1.25;margin:0 0 10px">__H1__</h1>
-        <p style="margin:0 0 6px;color:var(--ink-2)">__SUBLINE__</p>
-        <p style="margin:0 0 18px"><a class="link-quiet" href="../products.html">상품 탐색으로 이동</a></p>
+      <div class="container" style="padding-block:var(--lds-sp-8, 32px)">
+        <h1 style="font-size:var(--lds-fs-h2, 24px);line-height:1.3;margin:0 0 var(--lds-sp-3, 12px)">__H1__</h1>
+        <p style="margin:0 0 var(--lds-sp-2, 8px);color:var(--ink-2)">__SUBLINE__</p>
+        <p style="margin:0 0 var(--lds-sp-5, 20px)"><a class="link-quiet" href="../products.html">상품 탐색으로 이동</a></p>
       </div>
     </noscript>
   </div>
