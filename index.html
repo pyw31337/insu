@@ -9,7 +9,7 @@
 <title>렛츠인슈 — 보험은 가입 전에 스펙부터</title>
 <meta name="description" content="공시 수집 대상 32곳의 생·손보사 공시 원문으로 14개 보종의 상품을 찾고, 판매기간별 약관과 상품요약서를 내려받고, 타사 유사 상품의 스펙을 나란히 비교합니다.">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261211a">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261212a">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 
@@ -106,6 +106,19 @@
     </div>
   </section>
 
+  <!-- INSIGHT -->
+  <section data-reveal class="section-v3 container" id="insight" style="padding-top:0">
+    <div class="sec-head-v3">
+      <div class="sec-head-v3__text">
+        <div class="eyebrow">분석</div>
+        <h2>공시로 본 보험사 성적표</h2>
+      </div>
+    </div>
+    <div class="insight-strip" id="insightStrip">
+      <div class="skeleton" style="height:132px"></div><div class="skeleton" style="height:132px"></div><div class="skeleton" style="height:132px"></div><div class="skeleton" style="height:132px"></div>
+    </div>
+  </section>
+
   <!-- FEATURED -->
   <section data-reveal class="section-v3 section-v3--canvas">
     <div class="container">
@@ -168,7 +181,7 @@
 <script src="js/v3.js?v=20261209p"></script>
 <script>
 (function () {
-  const { $, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, icon, logoHTML, initHeader } = window.LI;
+  const { $, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, tip, icon, logoHTML, initHeader } = window.LI;
   initHeader("home");
 
   document.getElementById("heroForm").addEventListener("submit", (e) => {
@@ -217,6 +230,85 @@
   }).catch(() => {
     $("#featuredList").innerHTML = window.LI.errorHTML("공시 데이터를 불러오지 못했습니다");
     ["statProducts", "statVersions", "statDocs", "statInsurers"].forEach((id) => { const el = $("#" + id); if (el) el.innerHTML = '<span class="stat-na" title="데이터를 불러오지 못했습니다">확인 불가</span>'; });
+  });
+
+  /* 홈 분석 인사이트: 전용 페이지(rankings/cases/compare)의 분석 결과를 한 줄씩 끌어온다.
+     출처·기준일·주의 문구는 (i) 뒤에 둔다. 파일별 실패는 해당 카드만 비운다. */
+  const insightCard = (label, tipText, href, value, sub, linkText) => `
+    <article class="insight-cell">
+      <div class="insight-cell__meta"><span class="insight-cell__label">${esc(label)}</span>${tip(tipText, label + " 출처·기준")}</div>
+      <a class="insight-cell__main" href="${esc(href)}">
+        <span class="insight-cell__value">${value}</span>
+        <span class="insight-cell__sub">${sub}</span>
+        <span class="insight-cell__go">${esc(linkText)} →</span>
+      </a>
+    </article>`;
+
+  const insightPayout = (d) => {
+    const all = (d && d.rows) || [];
+    const rows = all.filter((r) => r.insurer !== "합계" && !(r.no_pay_rate === 0 && r.fast_pay_ratio === 0))
+      .sort((a, b) => a.no_pay_rate - b.no_pay_rate);
+    const total = all.find((r) => r.insurer === "합계");
+    if (!rows.length || !total) return "";
+    const low = rows[0];
+    return insightCard("보험금 부지급률",
+      `${d.source} ${d.as_of} · ${d.basis}. ${d.metric_note} ${d.caveat}`,
+      "rankings.html",
+      `${esc(low.insurer)} <b>${low.no_pay_rate.toFixed(2)}%</b>`,
+      `가장 낮음 · 전체 합계 ${total.no_pay_rate.toFixed(2)}%`,
+      "순위 전체 보기");
+  };
+
+  const insightSales = (d) => {
+    const top = d && d.life && d.life.rankings && d.life.rankings.contracts_personal
+      && d.life.rankings.contracts_personal.rows && d.life.rankings.contracts_personal.rows[0];
+    if (!top) return "";
+    return insightCard("생보 신계약 1위",
+      `${d.life.source.name} · ${d.life.period.label}. 개인보험(보장성+저축성) 신계약 건수 기준입니다.`,
+      "rankings.html",
+      `${esc(top.insurer)} <b>${fmtNum(top.value)}건</b>`,
+      `개인보험 신계약 · 점유율 ${Number(top.share).toFixed(1)}%`,
+      "판매실적 순위 보기");
+  };
+
+  const insightCases = (d) => {
+    const cases = ((d && d.cases) || []).slice().sort((a, b) => String(b.decided || "").localeCompare(String(a.decided || "")));
+    if (!cases.length || !d.counts) return "";
+    const c = cases[0];
+    return insightCard("지급분쟁 사례",
+      `${d.method} ${d.notice}`,
+      "cases.html",
+      `실명 확인 <b>${fmtNum(d.counts.cases)}건</b> · ${fmtNum(d.counts.insurers)}개사`,
+      `${esc((c.insurer || []).join("·"))} — ${esc(c.title)}`,
+      "분쟁 사례 보기");
+  };
+
+  const insightCoverage = (d) => {
+    const items = (d && d.items) || [];
+    const cov = (d && d.coverage && d.coverage.comprehensive_health) || {};
+    const labelOf = Object.fromEntries(items.map((x) => [x.key, x.label]));
+    const best = Object.entries(cov)
+      .map(([key, v]) => ({ key, n: (v && (v.total || v.daily)) || 0 }))
+      .sort((a, b) => b.n - a.n)[0];
+    if (!items.length || !best || !best.n) return "";
+    return insightCard("담보 금액 비교",
+      `상품 공시 원문에서 담보 금액을 읽은 상품만 셉니다. 금액이 확인되지 않은 상품은 비교에서 빠지므로, 담보별 확인 건수가 다릅니다.`,
+      "compare.html",
+      `담보 <b>${fmtNum(items.length)}종</b>`,
+      `종합건강 ${esc(labelOf[best.key] || best.key)} 금액 확인 ${fmtNum(best.n)}개 상품`,
+      "담보 비교하기");
+  };
+
+  Promise.allSettled([
+    fetchJSON("data/vendor/klia_payout_disclosure.json").then(insightPayout),
+    fetchJSON("data/site/rankings_products.json").then(insightSales),
+    fetchJSON("data/vendor/insurer_cases.json").then(insightCases),
+    fetchJSON("data/site/cov/meta.json").then(insightCoverage),
+  ]).then((rs) => {
+    const cards = rs.map((r) => (r.status === "fulfilled" ? r.value : "")).filter(Boolean);
+    const strip = $("#insightStrip");
+    if (cards.length) strip.innerHTML = cards.join("");
+    else document.getElementById("insight").hidden = true;
   });
 
   fetchJSON("data/site/cats.json").then((cats) => {
