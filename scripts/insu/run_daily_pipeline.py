@@ -130,6 +130,11 @@ def main() -> int:
         steps.append(step("아카이브 텍스트 업로드",
                           [sys.executable, "scripts/insu/sync_archive.py"], timeout=900))
     steps.append(step("정합성 검사", [sys.executable, "scripts/insu/check_consistency.py"], timeout=300))
+    # 수집 실측 원장(data/observability/latest.json)을 이 수집 실행 직후에 다시 쓴다.
+    # 지금까지는 GitHub 워크플로(daily_ingest.yml)만 원장을 썼고, 그 스케줄은 지연이 커서
+    # 하루 로컬 수집이 끝나도 허브의 원장 신선도가 12~16시간 늘어졌다(2026-12-14).
+    # 원장 수치는 이 시점의 실제 파일(문서 색인·상품 원장·live intel)에서 다시 센다.
+    steps.append(step("관측 원장 기록", [sys.executable, "scripts/record_observability.py"], timeout=300))
     if args.publish:
         steps.append(step("배포(main 커밋·푸시)", ["git", "add", "data", "product"], timeout=300))
         msg = f"chore(insu): daily harvest {datetime.now(timezone.utc):%Y-%m-%d %H:%M}Z"
