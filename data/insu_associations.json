@@ -1,17 +1,17 @@
 {
  "schema": "letsinsu.associations.v1",
- "updated_at": "2026-12-11T22:24:50+00:00",
+ "updated_at": "2026-12-13T22:13:50+00:00",
  "counts": {
-  "items": 355,
+  "items": 354,
   "by_agency": {
-   "금융감독원": 196,
+   "금융감독원": 195,
    "생명보험협회": 104,
    "보험개발원": 20,
    "보험연구원": 20,
    "생명보험협회 소비자포털": 15
   },
   "by_category": {
-   "보도자료": 45,
+   "보도자료": 44,
    "소비자안내": 60,
    "업계동향": 40,
    "연구·통계": 20,
@@ -31,7 +31,7 @@
    "agency_key": "fss",
    "board": "보도자료",
    "url": "https://www.fss.or.kr/fss/bbs/B0000188/list.do?menuNo=200218",
-   "items": 5,
+   "items": 4,
    "status": "ok",
    "error": null
   },
@@ -252,14 +252,14 @@
    "department": "계리리스크감독국"
   },
   {
-   "id": "fss:8/view.do?nttId=250425&menuNo=200218&pageIndex=1",
+   "id": "fss:8/view.do?nttId=250425&menuNo=200218&pageIndex=2",
    "agency": "금융감독원",
    "agency_key": "fss",
    "board": "보도자료",
    "category": "보도자료",
    "title": "26년 하반기 보험회사 내부통제 워크숍 개최",
    "published_at": "2026-12-09",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250425&menuNo=200218&pageIndex=1",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250425&menuNo=200218&pageIndex=2",
    "department": "보험검사1국/보험검사2국"
   },
   {
@@ -492,17 +492,6 @@
    "published_at": "2026-12-07",
    "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072650",
    "department": null
-  },
-  {
-   "id": "fss:8/view.do?nttId=250317&menuNo=200218&pageIndex=3",
-   "agency": "금융감독원",
-   "agency_key": "fss",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "실손보험 백서 정책 토론회 개최",
-   "published_at": "2026-12-03",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250317&menuNo=200218&pageIndex=3",
-   "department": "보험상품분쟁2국"
   },
   {
    "id": "kiri:cId=909439&catId=4&searchCon=&searchWord=&page=1",
