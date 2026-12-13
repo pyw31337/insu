@@ -1,10 +1,10 @@
 {
   "schema": "letsinsu.live_intel.v1",
-  "updated_at": "2026-12-12T18:06:21.939336+09:00",
+  "updated_at": "2026-12-13T16:16:49.720067+09:00",
   "counts": {
     "fss_live_notices": 319,
     "insurers_catalog": 32,
-    "official_policy_docs": 5849,
+    "official_policy_docs": 5938,
     "law_crosslinked_precedents": 29,
     "law_crosslinked_bills": 40,
     "curated_claim_terms": 11
@@ -3403,6 +3403,22 @@
     ],
     "bills": [
       {
+        "id": "bill:2223888",
+        "bill_no": "2223888",
+        "bill_name": "의료기기법 일부개정법률안",
+        "propose_dt": "2026-12-11",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C50F585323C8434EBA431994FF16B7&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223881",
+        "bill_no": "2223881",
+        "bill_name": "보건의료기본법 일부개정법률안",
+        "propose_dt": "2026-12-11",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_BED21417ECA246118D6DB6D7C776ED&ageFrom=22&ageTo=22"
+      },
+      {
         "id": "bill:2223872",
         "bill_no": "2223872",
         "bill_name": "의료기기법 일부개정법률안",
@@ -3705,22 +3721,6 @@
         "propose_dt": "2026-08-11",
         "proc_result": "계류",
         "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B2Z6A0V3X0V6V1T4U4S1T2B7Z4A8Y0&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2220157",
-        "bill_no": "2220157",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-07-24",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Q2P6X0X7V2W4U1V1T4B3C0A7B1Z0A9&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2220001",
-        "bill_no": "2220001",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-07-16",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F2F6D0E7Z0Y7Z0X9X5V1X3E3F5D0B2&ageFrom=22&ageTo=22"
       }
     ]
   }
