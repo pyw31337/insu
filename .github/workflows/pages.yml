@@ -4,6 +4,14 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_run:
+    workflows: ["24/7 Daily Policy Terms Ingestion", "Regenerate product shells"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    # Backup deploy after the daily ingest (18:00 UTC) and shell regeneration,
+    # in case a workflow_run trigger is missed.
+    - cron: "0 20 * * *"
 
 permissions:
   contents: read
@@ -16,15 +24,37 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Smoke test deployed site
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          base="${PAGE_URL%/}"
+          for attempt in $(seq 1 12); do
+            if curl -fsSL --max-time 20 "$base/" -o /tmp/index.html \
+               && curl -fsSL --max-time 20 "$base/data/site/meta.json?smoke=${GITHUB_RUN_ID}-${attempt}" -o /tmp/meta.json \
+               && grep -q '"updated_at"' /tmp/meta.json; then
+              echo "Smoke test passed for $base"
+              grep '"updated_at"' /tmp/meta.json || true
+              exit 0
+            fi
+            echo "Smoke test attempt $attempt failed; retrying in 10s..."
+            sleep 10
+          done
+          echo "::error::Smoke test failed for $base"
+          exit 1
