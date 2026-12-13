@@ -175,6 +175,7 @@ def tags_for(name: str) -> list[str]:
 
 
 AGE_RE = re.compile(r"(?:만\s*)?(\d{1,2})\s*세\s*(?:~|～|-|∼|부터|이상)?\s*(?:만\s*)?(\d{2,3})\s*세")
+TILDE_AGE_RE = re.compile(r"(?<![\d/])(\d{1,2})\s*[~∼～]\s*(\d{2,3})(?![\d년개월])")
 
 
 def age_range(text: str):
@@ -195,6 +196,17 @@ def age_range(text: str):
                 continue
             if 0 <= lo < hi <= 110:
                 pairs.append((lo, hi))
+    if not pairs:
+        # 표 형식('가입나이(세)' 아래 '20~60' 처럼 '세' 없이 물결표로 쓴 범위) — 같은 문맥 안에서만 읽는다
+        for m in re.finditer(r"가입\s*(?:나이|연령)\s*\(\s*세\s*\)", text):
+            segment = text[m.end(): m.end() + 900]
+            cut = segment.find("가입나이", 20)
+            if cut > 0:
+                segment = segment[:cut]
+            for a, b in TILDE_AGE_RE.findall(segment):
+                lo, hi = int(a), int(b)
+                if 0 <= lo < hi <= 110:
+                    pairs.append((lo, hi))
     if not pairs:
         return None
     return [min(p[0] for p in pairs), max(p[1] for p in pairs)]
@@ -595,6 +607,12 @@ def main() -> int:
                 excerpt = clean_text(body, 620)
             if not caveat:
                 caveat = caveat_for(text)
+        if not age:   # 요약서에 없으면 사업방법서의 가입나이 표에서 읽는다(요약서가 공시되지 않는 특약 등)
+            for s in [d for d in matched_docs if d.get("doc_kind") == "business_method"][:3]:
+                got = age_range(doc_text(s))
+                if got:
+                    age, age_kind, age_src = got, "사업방법서", s
+                    break
         if not caveat:
             for s in matched_docs[:3]:
                 text = doc_text(s)

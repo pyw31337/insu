@@ -32,14 +32,27 @@ def pdf_text(blob: bytes) -> str:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(); ap.add_argument("--limit", type=int, default=100000); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--limit", type=int, default=100000)
+    ap.add_argument("--kind", choices=["summary", "method"], default="summary", help="받을 문서 종류(method=사업방법서)")
+    ap.add_argument("--only-missing-age", action="store_true", help="사이트 목록에서 가입연령이 비어 있는 상품만")
+    a = ap.parse_args()
+    kd = a.kind
+    label, dkind = ("상품요약서", "product_summary") if kd == "summary" else ("사업방법서", "business_method")
+    skip_names = None
+    if a.only_missing_age:
+        import re
+        nn = lambda x: re.sub(r"[^0-9A-Za-z가-힣]", "", re.sub(r"\[[^\]]*\]|\([^)]*\)", "", x or "")).lower()
+        lst = json.loads((DATA / "site" / "list" / "all.json").read_text(encoding="utf-8"))
+        skip_names = {nn(x["n"]) for x in lst if x["i"] == INS and not x.get("age")}
     cat = json.loads((DATA / "terms" / f"{INS}.json").read_text(encoding="utf-8"))
     base = cat["base"].rstrip("/")
     best: dict[str, dict] = {}
     for v in cat["versions"]:
-        if "summary" not in (v.get("docs") or {}):
+        if kd not in (v.get("docs") or {}):
             continue
         n = v["product_name"]
+        if skip_names is not None and nn(n) not in skip_names:
+            continue
         if n not in best or v["sale_start"] > best[n]["sale_start"]:
             best[n] = v
     todo = sorted(best.values(), key=lambda v: (not v.get("on_sale"), v["sale_start"]), reverse=False)
@@ -52,7 +65,7 @@ def main() -> int:
     for v in todo:
         if added >= a.limit:
             break
-        url = base + v["docs"]["summary"]
+        url = base + v["docs"][kd]
         if url in have:
             continue
         try:
@@ -64,12 +77,12 @@ def main() -> int:
         text = pdf_text(blob)
         (TEXT_DIR / f"{sha}.txt").write_text(text, encoding="utf-8")
         docs.append({
-            "sha256": sha, "title": f"{v['product_name']} · 상품요약서 · {v['sale_start']}",
+            "sha256": sha, "title": f"{v['product_name']} · {label} · {v['sale_start']}",
             "file_name": url.rsplit("/", 1)[-1], "format": "pdf", "extractor": "pdftotext",
             "text_chars": len(text), "truncated": False, "bytes": len(blob), "low_value": len(text) < 200,
-            "document_kinds": ["product_summary"], "insurer_id": INS, "insurer": "라이나생명",
+            "document_kinds": [dkind], "insurer_id": INS, "insurer": "라이나생명",
             "product_name": v["product_name"], "product_code": v.get("product_code"), "product_group": "",
-            "doc_kind": "product_summary", "sale_start": v["sale_start"], "sale_end": v.get("sale_end"),
+            "doc_kind": dkind, "sale_start": v["sale_start"], "sale_end": v.get("sale_end"),
             "version_status": "판매중" if v.get("on_sale") else "판매중지", "source_url": url,
             "source_system": "라이나생명 상품공시실", "indexed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "origin": "lina-disclosure", "text_path": f"insu/document_text/{sha}.txt",
