@@ -31,12 +31,23 @@ def resolve(base: str, spec) -> tuple[str, bytes | None, dict | None, str]:
     문자열은 base 상대경로 GET, {url, form} 은 공시실 다운로드 폼 POST(흥국화재 등).
     POST 는 같은 URL 에 폼이 여러 개라서 색인 키에 폼 값을 붙여 유일하게 만든다."""
     import urllib.parse
+    if isinstance(spec, dict) and spec.get("hi_apnfl"):      # 현대해상: 받기 직전에 실제 경로를 묻는다(fetch 단계)
+        return f'hi_apnfl:{spec["hi_apnfl"]}', None, None, f'{spec["hi_apnfl"]}.pdf'
     if isinstance(spec, dict):
         q = urllib.parse.urlencode(spec["form"])
         return f'{spec["url"]}?{q}', q.encode(), {"Content-Type": "application/x-www-form-urlencoded"}, \
             spec["form"].get("fileRealName") or spec["form"].get("fileSaveName") or "doc.pdf"
     url = base + spec
     return url, None, None, url.rsplit("/", 1)[-1]
+
+
+def fetch(client, spec, url, body, hdrs):
+    """문서 1건을 받는다. 현대해상 첨부 id 는 adapters.resolve_doc 로 실제 주소를 얻은 뒤 받는다."""
+    if isinstance(spec, dict) and spec.get("hi_apnfl"):
+        from adapters import resolve_doc, download_spec
+        u, b, h = download_spec(resolve_doc(client, spec))
+        return client.request(u, data=b, headers=h or None, timeout=90)
+    return client.request(url.split("?", 1)[0] if body else url, data=body, headers=hdrs, timeout=90)
 
 
 def pdf_text(blob: bytes) -> str:
@@ -91,7 +102,7 @@ def main() -> int:
         if url in have:
             continue
         try:
-            _, _, blob = client.request(url.split("?", 1)[0] if body else url, data=body, headers=hdrs, timeout=90)
+            _, _, blob = fetch(client, v["docs"][kd], url, body, hdrs)
         except Exception as e:  # noqa: BLE001 — 한 건 실패는 기록만 하고 다음으로
             print("건너뜀", url, e.__class__.__name__); continue
         if not blob.startswith(b"%PDF"):

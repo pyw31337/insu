@@ -116,3 +116,8 @@ OCR 로도 쓰레기 글자가 나온다(이미지 PDF 가 아님). 추출 환�
 국내 IP 전용 차단으로 보이며 우회하지 않는다. 가입연령 보강(미확보 385건)은 국내 IP 맥 수집기에서
 `python3 scripts/insu/terms/extract_terms_docs.py --insurer insurer-008 --kind summary --only-missing-age` 를 돌려야 하는데,
 `extract_terms_docs.py` 는 POST 폼 문서(`{url, form}`)도 받도록 확장했다(색인 키는 `url?폼값`, PDF 시그니처 검사). 로컬 모의 서버로 POST 본문·헤더 전달까지만 시험했고, 흥국화재 실서버 다운로드는 맥에서 처음 확인해야 한다.
+
+### 2026-12-14 현대해상 상품요약서 가입연령 보강 (맥에서 실행)
+현대해상(`www.hi.co.kr`)도 이 클라우드 환경에서는 TLS 단계에서 끊겨 받지 못했다(curl 35). `extract_terms_docs.py` 가
+현대해상 첨부 id(`hi_apnfl`)를 받기 직전에 `adapters.resolve_doc` 로 실제 경로를 물어 받도록 확장했다(색인 키 `hi_apnfl:<id>`).
+이 경로의 실서버 다운로드는 맥에서 처음 확인해야 한다. 요약서가 있는 버전 6,215/6,977.
