@@ -34,7 +34,7 @@ def ocr(sha: str) -> str:
 
 def main() -> int:
     idx = json.loads(INDEX.read_text(encoding="utf-8"))
-    todo = [d for d in idx["documents"] if d.get("origin") == "lina-disclosure" and d.get("text_chars", 0) < 500
+    todo = [d for d in idx["documents"] if d.get("origin") in ("lina-disclosure", "terms-catalog") and d.get("text_chars", 0) < 500
             and d.get("extractor") != "pdf_ocr"]
     print(f"OCR 대상 {len(todo)}건", flush=True)
 
