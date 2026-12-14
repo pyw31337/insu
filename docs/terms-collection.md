@@ -110,3 +110,9 @@ sqlite3 "$VAULT/services/insu/data/terms_work/terms_fts.sqlite" \
 OCR 로도 쓰레기 글자가 나온다(이미지 PDF 가 아님). 추출 환경에 `poppler-data` 를 설치한 뒤
 `python3 scripts/insu/terms/reextract_pdftotext.py --insurer <id>` 로 재추출한다. 삼성화재 1,100건 중 437건이 이 방법으로 늘었다.
 가입연령 표 형식은 상품마다 달라 빌더 정규식이 읽지 못하는 문서가 남아 있다(삼성화재 가입연령 미확보 409/891).
+
+### 2026-12-14 흥국화재 상품요약서 재수집 시도 (이 클라우드 환경)
+흥국화재(`www.heungkukfire.co.kr`)는 첫 화면·robots.txt·`/common/download.do` 모두 TLS 연결 단계에서 끊긴다(curl 35, 연결 재설정).
+국내 IP 전용 차단으로 보이며 우회하지 않는다. 가입연령 보강(미확보 385건)은 국내 IP 맥 수집기에서
+`python3 scripts/insu/terms/extract_terms_docs.py --insurer insurer-008 --kind summary --only-missing-age` 를 돌려야 하는데,
+이 스크립트는 아직 흥국화재의 POST 폼 문서(`{url, form}`)를 받지 못한다(상대경로 문서만 지원) — 맥 실행 전에 확장이 필요하다.
