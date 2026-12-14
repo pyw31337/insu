@@ -86,7 +86,7 @@ def main() -> int:
         text = pdf_text(blob)
         (TEXT_DIR / f"{sha}.txt").write_text(text, encoding="utf-8")
         docs.append({
-            "sha256": sha, "title": f"{v['product_name']} · {label} · {v['sale_start']}",
+            "sha256": sha, "title": f"{v['product_name']} · {label} · {v.get('sale_start') or ''}",
             "file_name": url.rsplit("/", 1)[-1], "format": "pdf", "extractor": "pdftotext",
             "text_chars": len(text), "truncated": False, "bytes": len(blob), "low_value": len(text) < 200,
             "document_kinds": [dkind], "insurer_id": INS, "insurer": INS_NAME,
