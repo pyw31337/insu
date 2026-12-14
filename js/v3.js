@@ -428,5 +428,18 @@
 
   function productHref(k) { return `product.html?k=${encodeURIComponent(k)}`; }
 
-  window.LI = { errorHTML, $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, tip, icon, logoHTML, insBrand, brandFor, brandsReady, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id) };
+  /* 분석 정직 표기 가드 — 분모(n) 기준: n<10 값 미표시, 10~29 약화 표시·순위 제외, n>=30 정상. 분모 미공개면 약화 표시하고 순위에서 제외한다. */
+  function sampleGuard(n) {
+    const v = n == null || n === "" ? NaN : Number(n);
+    if (!Number.isFinite(v)) return { level: "unknown", n: null, showValue: true, rankable: false, weak: true, label: "분모 미공개" };
+    if (v < 10) return { level: "suppress", n: v, showValue: false, rankable: false, weak: true, label: "표본 부족 · n=" + fmtNum(v) };
+    if (v < 30) return { level: "weak", n: v, showValue: true, rankable: false, weak: true, label: "소표본 · n=" + fmtNum(v) };
+    return { level: "ok", n: v, showValue: true, rankable: true, weak: false, label: "n=" + fmtNum(v) };
+  }
+  function payoutDenominator(r) {
+    if (!r) return null;
+    const v = r.claim_count != null ? r.claim_count : r.claims != null ? r.claims : r.denominator != null ? r.denominator : r.n;
+    return v == null ? null : Number(v);
+  }
+  window.LI = { sampleGuard, payoutDenominator, errorHTML, $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, tip, icon, logoHTML, insBrand, brandFor, brandsReady, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id) };
 })();
