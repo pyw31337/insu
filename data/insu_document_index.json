@@ -14,9 +14,9 @@
 "documents": 9822,
 "with_insurer": 9822,
 "text_extracted": 9818,
-"low_value": 1705,
+"low_value": 1270,
 "with_product": 9549,
-"total_text_chars": 268667825,
+"total_text_chars": 271321897,
 "kinds": {
 "null": 273,
 "product_summary": 6692,
@@ -258001,10 +258001,10 @@
 "file_name": "20016_0_19990824_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 4,
+"text_chars": 4783,
 "truncated": false,
 "bytes": 17210,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258028,11 +258028,11 @@
 "title": "무배당 가화만사성보험 · 상품요약서 · 2000-04-17",
 "file_name": "95007_0_20000417_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 52,
+"extractor": "pdftotext",
+"text_chars": 6863,
 "truncated": false,
 "bytes": 30784,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258056,11 +258056,11 @@
 "title": "무배당 마이홈안심보험 · 상품요약서 · 2000-04-17",
 "file_name": "95004_0_20000417_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 9,
+"extractor": "pdftotext",
+"text_chars": 5050,
 "truncated": false,
 "bytes": 29235,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258084,11 +258084,11 @@
 "title": "무배당 참여성건강보험 · 상품요약서 · 2000-04-17",
 "file_name": "95002_0_20000417_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 9,
+"extractor": "pdftotext",
+"text_chars": 5390,
 "truncated": false,
 "bytes": 29075,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258112,11 +258112,11 @@
 "title": "프라임 내사랑자녀보험 · 상품요약서 · 2000-04-17",
 "file_name": "94006_0_20000417_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 76,
+"extractor": "pdftotext",
+"text_chars": 6026,
 "truncated": false,
 "bytes": 29459,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258140,11 +258140,11 @@
 "title": "프라임 밀레니엄리더스클럽보험 · 상품요약서 · 2000-04-17",
 "file_name": "94005_0_20000417_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 37,
+"extractor": "pdftotext",
+"text_chars": 6291,
 "truncated": false,
 "bytes": 29527,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258168,11 +258168,11 @@
 "title": "무배당 누구나만족보험 · 상품요약서 · 2000-05-01",
 "file_name": "95011_0_20000501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 11,
+"extractor": "pdftotext",
+"text_chars": 7621,
 "truncated": false,
 "bytes": 37771,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258196,11 +258196,11 @@
 "title": "무배당 삼성메디컬자녀보험_2종 · 상품요약서 · 2000-05-01",
 "file_name": "95010_2_20000501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 12,
+"extractor": "pdftotext",
+"text_chars": 5261,
 "truncated": false,
 "bytes": 28768,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258224,11 +258224,11 @@
 "title": "무배당 삼성80평생보험 · 상품요약서 · 2001-01-15",
 "file_name": "95017_0_20010115_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 57,
+"extractor": "pdftotext",
+"text_chars": 9594,
 "truncated": false,
 "bytes": 34817,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258252,11 +258252,11 @@
 "title": "프라임 내사랑자녀보험Ⅱ · 상품요약서 · 2001-03-02",
 "file_name": "94007_0_20010302_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 115,
+"extractor": "pdftotext",
+"text_chars": 5789,
 "truncated": false,
 "bytes": 32227,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258280,11 +258280,11 @@
 "title": "무배당 가화만사성보험Ⅱ · 상품요약서 · 2001-04-02",
 "file_name": "95019_0_20010402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 35,
+"extractor": "pdftotext",
+"text_chars": 6658,
 "truncated": false,
 "bytes": 31783,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258308,11 +258308,11 @@
 "title": "무배당 누구나만족보험Ⅱ · 상품요약서 · 2001-04-02",
 "file_name": "95020_0_20010402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 99,
+"extractor": "pdftotext",
+"text_chars": 7235,
 "truncated": false,
 "bytes": 31856,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258336,11 +258336,11 @@
 "title": "무배당 마이홈안심보험Ⅱ · 상품요약서 · 2001-04-02",
 "file_name": "95025_0_20010402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 76,
+"extractor": "pdftotext",
+"text_chars": 6127,
 "truncated": false,
 "bytes": 28501,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258364,11 +258364,11 @@
 "title": "무배당 빅세이브보험Ⅱ_2종 · 상품요약서 · 2001-04-02",
 "file_name": "95029_2_20010402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 4572,
 "truncated": false,
 "bytes": 27070,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258392,11 +258392,11 @@
 "title": "무배당 삼성80평생보험Ⅱ · 상품요약서 · 2001-04-02",
 "file_name": "95024_0_20010402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 83,
+"extractor": "pdftotext",
+"text_chars": 9611,
 "truncated": false,
 "bytes": 34743,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258420,11 +258420,11 @@
 "title": "무배당 삼성메디컬자녀보험Ⅱ_2종 · 상품요약서 · 2001-04-02",
 "file_name": "95021_2_20010402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 85,
+"extractor": "pdftotext",
+"text_chars": 5754,
 "truncated": false,
 "bytes": 29459,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258448,11 +258448,11 @@
 "title": "무배당 삼성명품운전자보험Ⅱ_2종 · 상품요약서 · 2001-04-02",
 "file_name": "95030_2_20010402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 17,
+"extractor": "pdftotext",
+"text_chars": 7498,
 "truncated": false,
 "bytes": 23270,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258476,11 +258476,11 @@
 "title": "무배당 센스있는 여성운전자Ⅱ_2종 · 상품요약서 · 2001-04-02",
 "file_name": "95031_2_20010402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 9,
+"extractor": "pdftotext",
+"text_chars": 6748,
 "truncated": false,
 "bytes": 79815,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258504,11 +258504,11 @@
 "title": "무배당 애니카운전자Ⅱ_2종 · 상품요약서 · 2001-04-02",
 "file_name": "95028_2_20010402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 13,
+"extractor": "pdftotext",
+"text_chars": 5281,
 "truncated": false,
 "bytes": 19324,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258532,11 +258532,11 @@
 "title": "무배당 업그레이드암보험Ⅱ · 상품요약서 · 2001-04-02",
 "file_name": "95026_0_20010402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 5672,
 "truncated": false,
 "bytes": 28558,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258560,11 +258560,11 @@
 "title": "무배당 오너플러스안심보험Ⅱ_2종 · 상품요약서 · 2001-04-02",
 "file_name": "95009_2_20010402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 172,
+"extractor": "pdftotext",
+"text_chars": 7537,
 "truncated": false,
 "bytes": 32850,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258588,11 +258588,11 @@
 "title": "프라임 에이스운전자보험Ⅲ · 상품요약서 · 2001-04-02",
 "file_name": "94008_0_20010402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 15,
+"extractor": "pdftotext",
+"text_chars": 4485,
 "truncated": false,
 "bytes": 16362,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258616,11 +258616,11 @@
 "title": "무배당 캐치투보장보험_1종 · 상품요약서 · 2001-05-01",
 "file_name": "95032_1_20010501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 23,
+"extractor": "pdftotext",
+"text_chars": 3049,
 "truncated": false,
 "bytes": 15135,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258644,11 +258644,11 @@
 "title": "무배당 캐치투보장보험_2종 · 상품요약서 · 2001-05-01",
 "file_name": "95032_2_20010501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 23,
+"extractor": "pdftotext",
+"text_chars": 3065,
 "truncated": false,
 "bytes": 15185,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258672,11 +258672,11 @@
 "title": "무배당 절약형 새시대레저보험_2종 · 상품요약서 · 2001-10-08",
 "file_name": "95048_2_20011008_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 11,
+"extractor": "pdftotext",
+"text_chars": 3892,
 "truncated": false,
 "bytes": 25579,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258700,11 +258700,11 @@
 "title": "[TM]무배당 더블세이프 상해보험 · 상품요약서 · 2002-05-01",
 "file_name": "95033_0_20020501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 27,
+"extractor": "pdftotext",
+"text_chars": 3444,
 "truncated": false,
 "bytes": 25061,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258728,11 +258728,11 @@
 "title": "무배당 가화만사성보험Ⅲ · 상품요약서 · 2002-05-01",
 "file_name": "95039_0_20020501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 38,
+"extractor": "pdftotext",
+"text_chars": 7648,
 "truncated": false,
 "bytes": 34424,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258756,11 +258756,11 @@
 "title": "무배당 누구나만족보험Ⅲ · 상품요약서 · 2002-05-01",
 "file_name": "95034_0_20020501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 86,
+"extractor": "pdftotext",
+"text_chars": 5068,
 "truncated": false,
 "bytes": 28218,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258784,11 +258784,11 @@
 "title": "무배당 마이홈안심보험Ⅲ · 상품요약서 · 2002-05-01",
 "file_name": "95042_0_20020501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 47,
+"extractor": "pdftotext",
+"text_chars": 7730,
 "truncated": false,
 "bytes": 34382,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258812,11 +258812,11 @@
 "title": "무배당 빅세이브보험Ⅲ_2종 · 상품요약서 · 2002-05-01",
 "file_name": "95041_2_20020501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 5783,
 "truncated": false,
 "bytes": 32008,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258840,11 +258840,11 @@
 "title": "무배당 삼성80평생보험Ⅲ · 상품요약서 · 2002-05-01",
 "file_name": "95038_0_20020501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 12,
+"extractor": "pdftotext",
+"text_chars": 10285,
 "truncated": false,
 "bytes": 42388,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258868,11 +258868,11 @@
 "title": "무배당 삼성메디컬자녀보험Ⅲ · 상품요약서 · 2002-05-01",
 "file_name": "95037_0_20020501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 69,
+"extractor": "pdftotext",
+"text_chars": 6846,
 "truncated": false,
 "bytes": 34832,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258896,11 +258896,11 @@
 "title": "무배당 삼성명품운전자보험Ⅲ_2종 · 상품요약서 · 2002-05-01",
 "file_name": "95035_2_20020501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 19,
+"extractor": "pdftotext",
+"text_chars": 5096,
 "truncated": false,
 "bytes": 71883,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258924,11 +258924,11 @@
 "title": "무배당 삼성의료간병(실버플랜)보험 · 상품요약서 · 2002-05-01",
 "file_name": "95053_0_20020501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 13,
+"extractor": "pdftotext",
+"text_chars": 5983,
 "truncated": false,
 "bytes": 34235,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258952,11 +258952,11 @@
 "title": "무배당 삼성의료간병(중년플랜)보험 · 상품요약서 · 2002-05-01",
 "file_name": "95054_0_20020501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 9,
+"extractor": "pdftotext",
+"text_chars": 6871,
 "truncated": false,
 "bytes": 34514,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -258980,11 +258980,11 @@
 "title": "무배당 오너플러스안심보험Ⅲ_2종 · 상품요약서 · 2002-05-01",
 "file_name": "95044_2_20020501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 8,
+"extractor": "pdftotext",
+"text_chars": 8136,
 "truncated": false,
 "bytes": 37776,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259008,11 +259008,11 @@
 "title": "무배당 유비무암보험 · 상품요약서 · 2002-05-01",
 "file_name": "95051_0_20020501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 16,
+"extractor": "pdftotext",
+"text_chars": 5741,
 "truncated": false,
 "bytes": 22377,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259036,11 +259036,11 @@
 "title": "무배당 주부센스리모델링보험 · 상품요약서 · 2002-05-01",
 "file_name": "95052_0_20020501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 20,
+"extractor": "pdftotext",
+"text_chars": 7020,
 "truncated": false,
 "bytes": 34682,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259064,11 +259064,11 @@
 "title": "무배당 캐치투보장보험Ⅱ_1종 · 상품요약서 · 2002-05-01",
 "file_name": "95045_1_20020501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 16,
+"extractor": "pdftotext",
+"text_chars": 4946,
 "truncated": false,
 "bytes": 28064,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259092,11 +259092,11 @@
 "title": "무배당 캐치투보장보험Ⅱ_2종 · 상품요약서 · 2002-05-01",
 "file_name": "95045_2_20020501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 12,
+"extractor": "pdftotext",
+"text_chars": 4974,
 "truncated": false,
 "bytes": 27978,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259120,11 +259120,11 @@
 "title": "프라임 에이스운전자보험Ⅳ · 상품요약서 · 2002-05-01",
 "file_name": "94011_0_20020501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 16,
+"extractor": "pdftotext",
+"text_chars": 7477,
 "truncated": false,
 "bytes": 35184,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259148,11 +259148,11 @@
 "title": "무배당 i-touch부부운전자보험 · 상품요약서 · 2002-05-20",
 "file_name": "95055_0_20020520_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 34,
+"extractor": "pdftotext",
+"text_chars": 6558,
 "truncated": false,
 "bytes": 20713,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259176,11 +259176,11 @@
 "title": "무배당 i-touch자녀보험 · 상품요약서 · 2002-05-20",
 "file_name": "95056_0_20020520_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 21,
+"extractor": "pdftotext",
+"text_chars": 5877,
 "truncated": false,
 "bytes": 29544,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259204,11 +259204,11 @@
 "title": "[TM]무배당 쿼터백 상해보험 · 상품요약서 · 2002-08-01",
 "file_name": "95062_0_20020801_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 29,
+"extractor": "pdftotext",
+"text_chars": 3402,
 "truncated": false,
 "bytes": 18460,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259232,11 +259232,11 @@
 "title": "무배당 누구나만족보험Ⅳ · 상품요약서 · 2002-08-01",
 "file_name": "95058_0_20020801_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 6697,
 "truncated": false,
 "bytes": 33043,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259260,11 +259260,11 @@
 "title": "무배당 삼성메디컬자녀보험Ⅳ · 상품요약서 · 2002-08-01",
 "file_name": "95059_0_20020801_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 71,
+"extractor": "pdftotext",
+"text_chars": 7311,
 "truncated": false,
 "bytes": 33627,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259288,11 +259288,11 @@
 "title": "무배당 삼성장기주택마련저축보험 · 상품요약서 · 2002-08-01",
 "file_name": "95061_0_20020801_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 23,
+"extractor": "pdftotext",
+"text_chars": 6354,
 "truncated": false,
 "bytes": 32634,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259316,11 +259316,11 @@
 "title": "무배당 여성천하건강보험 · 상품요약서 · 2002-08-01",
 "file_name": "95060_0_20020801_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 13,
+"extractor": "pdftotext",
+"text_chars": 9108,
 "truncated": false,
 "bytes": 41455,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259344,11 +259344,11 @@
 "title": "애니카비즈니스자동차보험 · 상품요약서 · 2002-09-01",
 "file_name": "20023_0_20020901_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 4783,
 "truncated": false,
 "bytes": 17210,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259372,11 +259372,11 @@
 "title": "무배당 삼성의료간병(실버플랜)보험Ⅱ · 상품요약서 · 2003-01-01",
 "file_name": "95076_0_20030101_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 12,
+"extractor": "pdftotext",
+"text_chars": 5791,
 "truncated": false,
 "bytes": 29253,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259400,11 +259400,11 @@
 "title": "무배당 i-touch부부운전자보험Ⅱ · 상품요약서 · 2003-04-01",
 "file_name": "95082_0_20030401_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 42,
+"extractor": "pdftotext",
+"text_chars": 7445,
 "truncated": false,
 "bytes": 34639,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259428,11 +259428,11 @@
 "title": "무배당 i-touch자녀보험Ⅱ · 상품요약서 · 2003-04-01",
 "file_name": "95083_0_20030401_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 11,
+"extractor": "pdftotext",
+"text_chars": 5783,
 "truncated": false,
 "bytes": 31955,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259456,11 +259456,11 @@
 "title": "무배당 삼성명품운전자보험Ⅳ_2종 · 상품요약서 · 2003-04-01",
 "file_name": "95084_2_20030401_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 19,
+"extractor": "pdftotext",
+"text_chars": 7381,
 "truncated": false,
 "bytes": 33211,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259485,10 +259485,10 @@
 "file_name": "95081_0_20030401_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 6,
+"text_chars": 9141,
 "truncated": false,
 "bytes": 39968,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259512,11 +259512,11 @@
 "title": "무배당 유비무암보험Ⅱ · 상품요약서 · 2003-04-01",
 "file_name": "95085_0_20030401_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 13,
+"extractor": "pdftotext",
+"text_chars": 5681,
 "truncated": false,
 "bytes": 23005,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259540,11 +259540,11 @@
 "title": "[TM]무배당 더블세이프 상해보험 Ⅱ · 상품요약서 · 2003-10-01",
 "file_name": "95101_0_20031001_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 23,
+"extractor": "pdftotext",
+"text_chars": 2655,
 "truncated": false,
 "bytes": 14601,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259568,11 +259568,11 @@
 "title": "[TM]무배당 쿼터백 상해보험Ⅱ · 상품요약서 · 2003-10-01",
 "file_name": "95100_0_20031001_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 29,
+"extractor": "pdftotext",
+"text_chars": 3423,
 "truncated": false,
 "bytes": 18944,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259596,11 +259596,11 @@
 "title": "무배당 마이홈안심보험Ⅳ · 상품요약서 · 2003-10-01",
 "file_name": "95096_0_20031001_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 52,
+"extractor": "pdftotext",
+"text_chars": 7228,
 "truncated": false,
 "bytes": 23377,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259624,11 +259624,11 @@
 "title": "무배당 삼성명품운전자보험Ⅴ_2종 · 상품요약서 · 2003-10-01",
 "file_name": "95087_2_20031001_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 19,
+"extractor": "pdftotext",
+"text_chars": 6248,
 "truncated": false,
 "bytes": 22350,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259652,11 +259652,11 @@
 "title": "무배당 삼성장기주택마련저축보험Ⅱ · 상품요약서 · 2003-10-01",
 "file_name": "95103_0_20031001_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 45,
+"extractor": "pdftotext",
+"text_chars": 6248,
 "truncated": false,
 "bytes": 21927,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259680,11 +259680,11 @@
 "title": "무배당 삼성애니원상해보험_3종 · 상품요약서 · 2003-11-05",
 "file_name": "95105_3_20031105_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 13,
+"extractor": "pdftotext",
+"text_chars": 6518,
 "truncated": false,
 "bytes": 21631,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259708,11 +259708,11 @@
 "title": "[방카]무배당 삼성애니카저축보험_2종 · 상품요약서 · 2003-12-04",
 "file_name": "95106_2_20031204_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 12,
+"extractor": "pdftotext",
+"text_chars": 5935,
 "truncated": false,
 "bytes": 23206,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259736,11 +259736,11 @@
 "title": "무배당 오너플러스안심보험Ⅳ_2종 · 상품요약서 · 2004-04-20",
 "file_name": "95097_2_20040420_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 55,
+"extractor": "pdftotext",
+"text_chars": 7198,
 "truncated": false,
 "bytes": 23077,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259764,11 +259764,11 @@
 "title": "[방카]무배당 명품애니카보험_3종 · 상품요약서 · 2004-06-21",
 "file_name": "95113_3_20040621_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 15,
+"extractor": "pdftotext",
+"text_chars": 4841,
 "truncated": false,
 "bytes": 72748,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259792,11 +259792,11 @@
 "title": "무배당 빅세이브보험Ⅳ_2종 · 상품요약서 · 2004-07-26",
 "file_name": "95089_2_20040726_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 52,
+"extractor": "pdftotext",
+"text_chars": 5814,
 "truncated": false,
 "bytes": 19706,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259820,11 +259820,11 @@
 "title": "[방카]무배당 명품애니카보험 0412.2 (6종) · 상품요약서 · 2004-12-02",
 "file_name": "95117_6_20041202_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 6729,
 "truncated": false,
 "bytes": 74792,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259848,11 +259848,11 @@
 "title": "[방카]무배당 명품애니카보험 0412.2 (7종) · 상품요약서 · 2004-12-02",
 "file_name": "95117_7_20041202_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 16,
+"extractor": "pdftotext",
+"text_chars": 4671,
 "truncated": false,
 "bytes": 70216,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259876,11 +259876,11 @@
 "title": "[TM]무배당 쿼터백 상해보험(0505.3) · 상품요약서 · 2005-04-01",
 "file_name": "95131_0_20050401_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 31,
+"extractor": "pdftotext",
+"text_chars": 3829,
 "truncated": false,
 "bytes": 20860,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259904,11 +259904,11 @@
 "title": "[TM]무배당 더블세이프 상해보험(0505.3) · 상품요약서 · 2005-05-01",
 "file_name": "95132_0_20050501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 81,
+"extractor": "pdftotext",
+"text_chars": 3238,
 "truncated": false,
 "bytes": 20625,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259932,11 +259932,11 @@
 "title": "[방카]무배당 삼성명품 애니카보험(고보장형,0505)_2종 · 상품요약서 · 2005-05-01",
 "file_name": "95152_2_20050501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 62,
+"extractor": "pdftotext",
+"text_chars": 8666,
 "truncated": false,
 "bytes": 28566,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -259988,11 +259988,11 @@
 "title": "무배당 빅세이브보험(0505.5)_2종 · 상품요약서 · 2005-05-01",
 "file_name": "95123_2_20050501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 58,
+"extractor": "pdftotext",
+"text_chars": 7188,
 "truncated": false,
 "bytes": 28475,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260017,10 +260017,10 @@
 "file_name": "95146_0_20050501_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 7,
+"text_chars": 7228,
 "truncated": false,
 "bytes": 28010,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260044,11 +260044,11 @@
 "title": "무배당 삼성명품애니라이프상해보험 (리더스형,0505) · 상품요약서 · 2005-05-01",
 "file_name": "95145_0_20050501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 7114,
 "truncated": false,
 "bytes": 27962,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260072,11 +260072,11 @@
 "title": "무배당 삼성명품애니라이프상해보험 (실버형,0505) · 상품요약서 · 2005-05-01",
 "file_name": "95144_0_20050501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 62,
+"extractor": "pdftotext",
+"text_chars": 6480,
 "truncated": false,
 "bytes": 25664,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260100,11 +260100,11 @@
 "title": "무배당 삼성명품운전자보험(0505.6)_2종 · 상품요약서 · 2005-05-01",
 "file_name": "95121_2_20050501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 17,
+"extractor": "pdftotext",
+"text_chars": 12434,
 "truncated": false,
 "bytes": 37089,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260128,11 +260128,11 @@
 "title": "무배당 삼성명품운전자보험(0505.6)_3종 · 상품요약서 · 2005-05-01",
 "file_name": "95121_3_20050501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 12,
+"extractor": "pdftotext",
+"text_chars": 7387,
 "truncated": false,
 "bytes": 26552,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260156,11 +260156,11 @@
 "title": "무배당 삼성장기주택마련저축보험(0505.3) · 상품요약서 · 2005-05-01",
 "file_name": "95133_0_20050501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 61,
+"extractor": "pdftotext",
+"text_chars": 7521,
 "truncated": false,
 "bytes": 30451,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260184,11 +260184,11 @@
 "title": "무배당 캐치투보장보험(0505.4) · 상품요약서 · 2005-05-01",
 "file_name": "95130_0_20050501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 8,
+"extractor": "pdftotext",
+"text_chars": 6750,
 "truncated": false,
 "bytes": 26159,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260212,11 +260212,11 @@
 "title": "프라임 에이스운전자보험(0505.6)_2종 · 상품요약서 · 2005-05-01",
 "file_name": "94013_2_20050501_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 51,
+"extractor": "pdftotext",
+"text_chars": 8644,
 "truncated": false,
 "bytes": 30943,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260241,10 +260241,10 @@
 "file_name": "95158_0_20050912_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 18,
+"text_chars": 19463,
 "truncated": false,
 "bytes": 58062,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260268,11 +260268,11 @@
 "title": "[방카]무배당 삼성명품 애니카보험(0509)_2종 (고보장플랜 부부형) · 상품요약서 · 2005-09-29",
 "file_name": "95162_2_20050929_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 49,
+"extractor": "pdftotext",
+"text_chars": 8389,
 "truncated": false,
 "bytes": 29858,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260296,11 +260296,11 @@
 "title": "[방카]무배당 삼성명품 애니카보험(0509)_3종 (표준플랜 개인형) · 상품요약서 · 2005-09-29",
 "file_name": "95162_3_20050929_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 51,
+"extractor": "pdftotext",
+"text_chars": 7263,
 "truncated": false,
 "bytes": 28411,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260324,11 +260324,11 @@
 "title": "[방카]무배당 삼성명품 애니카보험(0509)_5종 (실속플랜 개인형) · 상품요약서 · 2005-09-29",
 "file_name": "95162_5_20050929_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 50,
+"extractor": "pdftotext",
+"text_chars": 6647,
 "truncated": false,
 "bytes": 26835,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260352,11 +260352,11 @@
 "title": "무배당 삼성명품 리더스애니케어보험(0509)_2종(실속형) · 상품요약서 · 2005-09-29",
 "file_name": "95160_2_20050929_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 37,
+"extractor": "pdftotext",
+"text_chars": 7968,
 "truncated": false,
 "bytes": 30953,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260380,11 +260380,11 @@
 "title": "무배당 삼성명품애니라이프상해보험(0509)_4종(누구나만족형) · 상품요약서 · 2005-09-29",
 "file_name": "95161_4_20050929_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 32,
+"extractor": "pdftotext",
+"text_chars": 7040,
 "truncated": false,
 "bytes": 28040,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260408,11 +260408,11 @@
 "title": "무배당 삼성올라이프 메디플러스 자녀보험(0509.2)_2종 · 상품요약서 · 2005-09-30",
 "file_name": "95159_2_20050930_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 23,
+"extractor": "pdftotext",
+"text_chars": 13739,
 "truncated": false,
 "bytes": 47044,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260436,11 +260436,11 @@
 "title": "무배당 삼성올라이프 안심보험(0509,1)_2종 · 상품요약서 · 2005-09-30",
 "file_name": "95156_2_20050930_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 13,
+"extractor": "pdftotext",
+"text_chars": 16138,
 "truncated": false,
 "bytes": 44553,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260520,11 +260520,11 @@
 "title": "무배당 삼성올라이프 빅세이브보험(0512.6)_2종 · 상품요약서 · 2005-12-23",
 "file_name": "95168_2_20051223_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 47,
+"extractor": "pdftotext",
+"text_chars": 6775,
 "truncated": false,
 "bytes": 26757,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260548,11 +260548,11 @@
 "title": "무배당 삼성올라이프 빅세이브보험(0512.6)_4종 · 상품요약서 · 2005-12-23",
 "file_name": "95169_4_20051223_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 47,
+"extractor": "pdftotext",
+"text_chars": 6039,
 "truncated": false,
 "bytes": 25222,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260576,11 +260576,11 @@
 "title": "[방카]무배당 삼성명품 애니카보험(0512)_2종(표준형) · 상품요약서 · 2006-01-02",
 "file_name": "95166_2_20060102_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 51,
+"extractor": "pdftotext",
+"text_chars": 7303,
 "truncated": false,
 "bytes": 34175,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260604,11 +260604,11 @@
 "title": "[방카]무배당 삼성명품 애니카보험(0512)_3종(실속형) · 상품요약서 · 2006-01-02",
 "file_name": "95166_3_20060102_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 50,
+"extractor": "pdftotext",
+"text_chars": 6652,
 "truncated": false,
 "bytes": 32488,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260632,11 +260632,11 @@
 "title": "무배당 삼성명품 리더스애니케어보험 (0512)_2종(실속형) · 상품요약서 · 2006-01-02",
 "file_name": "95164_2_20060102_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 37,
+"extractor": "pdftotext",
+"text_chars": 8059,
 "truncated": false,
 "bytes": 31597,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260661,10 +260661,10 @@
 "file_name": "95167_2_20060102_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 9,
+"text_chars": 10905,
 "truncated": false,
 "bytes": 34826,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260688,11 +260688,11 @@
 "title": "무배당 삼성명품애니라이프상해보험 (0512)_4종(누구나만족형) · 상품요약서 · 2006-01-02",
 "file_name": "95165_4_20060102_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 32,
+"extractor": "pdftotext",
+"text_chars": 7116,
 "truncated": false,
 "bytes": 28665,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260717,10 +260717,10 @@
 "file_name": "95158_1_20060116_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 22,
+"text_chars": 23923,
 "truncated": false,
 "bytes": 68075,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260744,11 +260744,11 @@
 "title": "무배당 삼성올라이프 보장보험(0601.2) (2011년 4월 이후 갱신도래건) · 상품요약서 · 2006-01-16",
 "file_name": "95158_2_20060116_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 33,
+"extractor": "pdftotext",
+"text_chars": 23923,
 "truncated": false,
 "bytes": 68075,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260772,11 +260772,11 @@
 "title": "[TM]무배당 더블세이프 상해보험(0604.4) · 상품요약서 · 2006-04-03",
 "file_name": "95179_0_20060403_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 77,
+"extractor": "pdftotext",
+"text_chars": 3384,
 "truncated": false,
 "bytes": 19876,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260800,11 +260800,11 @@
 "title": "[TM]무배당 우리집 행복만들기보험(0604.1) · 상품요약서 · 2006-04-03",
 "file_name": "95197_0_20060403_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 44,
+"extractor": "pdftotext",
+"text_chars": 15434,
 "truncated": false,
 "bytes": 170826,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260828,11 +260828,11 @@
 "title": "[TM]무배당 쿼터백 상해보험(0604.4) · 상품요약서 · 2006-04-03",
 "file_name": "95178_0_20060403_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 30,
+"extractor": "pdftotext",
+"text_chars": 3949,
 "truncated": false,
 "bytes": 20886,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260856,11 +260856,11 @@
 "title": "[방카]무배당 삼성명품 뉴애니케어보험(0604)_4종~6종 · 상품요약서 · 2006-04-03",
 "file_name": "95190_2_20060403_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 47,
+"extractor": "pdftotext",
+"text_chars": 36290,
 "truncated": false,
 "bytes": 96229,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260884,11 +260884,11 @@
 "title": "무배당 삼성명품뉴애니라이프보험(0604) 5종~7종 · 상품요약서 · 2006-04-03",
 "file_name": "95191_2_20060403_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 87,
+"extractor": "pdftotext",
+"text_chars": 24031,
 "truncated": false,
 "bytes": 73395,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260913,10 +260913,10 @@
 "file_name": "95175_0_20060403_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 7,
+"text_chars": 11313,
 "truncated": false,
 "bytes": 37060,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260941,10 +260941,10 @@
 "file_name": "95174_0_20060403_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 8,
+"text_chars": 13667,
 "truncated": false,
 "bytes": 47909,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260968,11 +260968,11 @@
 "title": "무배당 삼성올라이프 메디플러스자녀보험(0604.3) · 상품요약서 · 2006-04-03",
 "file_name": "95188_0_20060403_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 14,
+"extractor": "pdftotext",
+"text_chars": 12490,
 "truncated": false,
 "bytes": 40767,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -260996,11 +260996,11 @@
 "title": "무배당 삼성올라이프 보장보험(0604.3) · 상품요약서 · 2006-04-03",
 "file_name": "95187_0_20060403_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 35,
+"extractor": "pdftotext",
+"text_chars": 23986,
 "truncated": false,
 "bytes": 67542,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261024,11 +261024,11 @@
 "title": "무배당 삼성올라이프 빅세이브보험(0604.7)_2종 · 상품요약서 · 2006-04-03",
 "file_name": "95192_2_20060403_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 46,
+"extractor": "pdftotext",
+"text_chars": 6974,
 "truncated": false,
 "bytes": 28242,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261052,11 +261052,11 @@
 "title": "무배당 삼성올라이프 빅세이브보험(0604.7)_4종 · 상품요약서 · 2006-04-03",
 "file_name": "95193_4_20060403_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 45,
+"extractor": "pdftotext",
+"text_chars": 6168,
 "truncated": false,
 "bytes": 25843,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261080,11 +261080,11 @@
 "title": "무배당 삼성올라이프 안심보험(0604.2)_2종 · 상품요약서 · 2006-04-03",
 "file_name": "95186_2_20060403_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 13,
+"extractor": "pdftotext",
+"text_chars": 16317,
 "truncated": false,
 "bytes": 44027,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261109,10 +261109,10 @@
 "file_name": "95173_0_20060403_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 10,
+"text_chars": 15102,
 "truncated": false,
 "bytes": 41056,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261136,11 +261136,11 @@
 "title": "무배당 삼성장기주택마련저축보험(0604.4) · 상품요약서 · 2006-04-03",
 "file_name": "95195_0_20060403_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 62,
+"extractor": "pdftotext",
+"text_chars": 8359,
 "truncated": false,
 "bytes": 32041,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261164,11 +261164,11 @@
 "title": "무배당 캐치투보장보험(0604.5)_1종 · 상품요약서 · 2006-04-03",
 "file_name": "95177_1_20060403_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 9,
+"extractor": "pdftotext",
+"text_chars": 5056,
 "truncated": false,
 "bytes": 24463,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261192,11 +261192,11 @@
 "title": "무배당 캐치투보장보험(0604.5)_2종 · 상품요약서 · 2006-04-03",
 "file_name": "95177_2_20060403_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 5083,
 "truncated": false,
 "bytes": 25504,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261220,11 +261220,11 @@
 "title": "프라임 에이스 운전자보험(0604.7)_2종 · 상품요약서 · 2006-04-03",
 "file_name": "94014_2_20060403_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 51,
+"extractor": "pdftotext",
+"text_chars": 8717,
 "truncated": false,
 "bytes": 149450,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261248,11 +261248,11 @@
 "title": "[방카]무배당 삼성명품 패밀리가드보험I(0604) · 상품요약서 · 2006-04-17",
 "file_name": "95201_0_20060417_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 18,
+"extractor": "pdftotext",
+"text_chars": 4522,
 "truncated": false,
 "bytes": 23885,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261277,10 +261277,10 @@
 "file_name": "95202_0_20060417_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 9,
+"text_chars": 6030,
 "truncated": false,
 "bytes": 86034,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261305,10 +261305,10 @@
 "file_name": "95900_0_20060607_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 30,
+"text_chars": 36459,
 "truncated": false,
 "bytes": 206524,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261333,10 +261333,10 @@
 "file_name": "95203_1_20060713_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 9,
+"text_chars": 12556,
 "truncated": false,
 "bytes": 161898,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261361,10 +261361,10 @@
 "file_name": "95204_4_20060713_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 8,
+"text_chars": 11017,
 "truncated": false,
 "bytes": 34395,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261389,10 +261389,10 @@
 "file_name": "95210_0_20060718_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 9,
+"text_chars": 13816,
 "truncated": false,
 "bytes": 39412,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261416,11 +261416,11 @@
 "title": "무배당 삼성올라이프 명가(名家)보험(0610.1) · 상품요약서 · 2006-10-23",
 "file_name": "95212_0_20061023_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 58,
+"extractor": "pdftotext",
+"text_chars": 10483,
 "truncated": false,
 "bytes": 35047,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261444,11 +261444,11 @@
 "title": "[TM]무배당 더블세이프 상해보험(0704.5) · 상품요약서 · 2007-04-02",
 "file_name": "95229_0_20070402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 77,
+"extractor": "pdftotext",
+"text_chars": 3384,
 "truncated": false,
 "bytes": 20839,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261473,10 +261473,10 @@
 "file_name": "95232_0_20070402_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 12,
+"text_chars": 16827,
 "truncated": false,
 "bytes": 163162,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261500,11 +261500,11 @@
 "title": "[TM]무배당 우리집 행복만들기보험(0704.2) · 상품요약서 · 2007-04-02",
 "file_name": "95231_0_20070402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 47,
+"extractor": "pdftotext",
+"text_chars": 16740,
 "truncated": false,
 "bytes": 172475,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261528,11 +261528,11 @@
 "title": "[TM]무배당 캐치투보장보험(0704.6)_1종 · 상품요약서 · 2007-04-02",
 "file_name": "95227_1_20070402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 9,
+"extractor": "pdftotext",
+"text_chars": 5053,
 "truncated": false,
 "bytes": 24239,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261556,11 +261556,11 @@
 "title": "[TM]무배당 캐치투보장보험(0704.6)_2종 · 상품요약서 · 2007-04-02",
 "file_name": "95227_2_20070402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 5077,
 "truncated": false,
 "bytes": 24215,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261584,11 +261584,11 @@
 "title": "[TM]무배당 쿼터백 상해보험(0704.5) · 상품요약서 · 2007-04-02",
 "file_name": "95228_0_20070402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 33,
+"extractor": "pdftotext",
+"text_chars": 3948,
 "truncated": false,
 "bytes": 21629,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261612,11 +261612,11 @@
 "title": "[방카]무배당 삼성명품 운전자보험(0704) · 상품요약서 · 2007-04-02",
 "file_name": "95238_0_20070402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 53,
+"extractor": "pdftotext",
+"text_chars": 28400,
 "truncated": false,
 "bytes": 220553,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261641,10 +261641,10 @@
 "file_name": "95222_0_20070402_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 8,
+"text_chars": 12085,
 "truncated": false,
 "bytes": 83024,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261669,10 +261669,10 @@
 "file_name": "95221_0_20070402_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 11,
+"text_chars": 16517,
 "truncated": false,
 "bytes": 53692,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261696,11 +261696,11 @@
 "title": "무배당 삼성올라이프 메디플러스자녀보험(0704.4) · 상품요약서 · 2007-04-02",
 "file_name": "95215_0_20070402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 68,
+"extractor": "pdftotext",
+"text_chars": 16918,
 "truncated": false,
 "bytes": 48695,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261724,11 +261724,11 @@
 "title": "무배당 삼성올라이프 명가(名家)보험(0704.2) · 상품요약서 · 2007-04-02",
 "file_name": "95223_0_20070402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 11,
+"extractor": "pdftotext",
+"text_chars": 11618,
 "truncated": false,
 "bytes": 84623,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261752,11 +261752,11 @@
 "title": "무배당 삼성올라이프 빅세이브보험(0704.8)_2종 · 상품요약서 · 2007-04-02",
 "file_name": "95224_2_20070402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 63,
+"extractor": "pdftotext",
+"text_chars": 6312,
 "truncated": false,
 "bytes": 26308,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261780,11 +261780,11 @@
 "title": "무배당 삼성올라이프 빅세이브보험(0704.8)_4종 · 상품요약서 · 2007-04-02",
 "file_name": "95225_4_20070402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 43,
+"extractor": "pdftotext",
+"text_chars": 5763,
 "truncated": false,
 "bytes": 24256,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261808,11 +261808,11 @@
 "title": "무배당 삼성올라이프 의료보험(0704.7) · 상품요약서 · 2007-04-02",
 "file_name": "95216_0_20070402_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 75,
+"extractor": "pdftotext",
+"text_chars": 18038,
 "truncated": false,
 "bytes": 45104,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261837,10 +261837,10 @@
 "file_name": "95213_4_20070402_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 9,
+"text_chars": 10691,
 "truncated": false,
 "bytes": 33813,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261865,10 +261865,10 @@
 "file_name": "94015_2_20070402_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 7,
+"text_chars": 8698,
 "truncated": false,
 "bytes": 31023,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261892,11 +261892,11 @@
 "title": "[방카]무배당 삼성명품 자녀보장보험(0705) · 상품요약서 · 2007-06-04",
 "file_name": "95236_0_20070604_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 74,
+"extractor": "pdftotext",
+"text_chars": 21058,
 "truncated": false,
 "bytes": 185471,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261921,10 +261921,10 @@
 "file_name": "95217_2_20070702_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 21,
+"text_chars": 26993,
 "truncated": false,
 "bytes": 100298,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261948,11 +261948,11 @@
 "title": "[TM]무배당 우리집 행복만들기보험(0707.3) · 상품요약서 · 2007-07-12",
 "file_name": "95243_0_20070712_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 27,
+"extractor": "pdftotext",
+"text_chars": 9400,
 "truncated": false,
 "bytes": 153752,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -261977,10 +261977,10 @@
 "file_name": "95259_0_20071001_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 12,
+"text_chars": 16837,
 "truncated": false,
 "bytes": 44504,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262004,11 +262004,11 @@
 "title": "[TM]무배당 캐치투보장보험(0710.7)_1종 · 상품요약서 · 2007-10-01",
 "file_name": "95257_1_20071001_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 9,
+"extractor": "pdftotext",
+"text_chars": 5052,
 "truncated": false,
 "bytes": 24082,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262032,11 +262032,11 @@
 "title": "[TM]무배당 캐치투보장보험(0710.7)_2종 · 상품요약서 · 2007-10-01",
 "file_name": "95257_2_20071001_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 5075,
 "truncated": false,
 "bytes": 24915,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262061,10 +262061,10 @@
 "file_name": "95265_1_20071001_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 27,
+"text_chars": 26548,
 "truncated": false,
 "bytes": 102015,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262089,10 +262089,10 @@
 "file_name": "95266_1_20071001_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 24,
+"text_chars": 27121,
 "truncated": false,
 "bytes": 94016,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262116,11 +262116,11 @@
 "title": "[방카]무배당 삼성명품 자녀보장보험(0710) · 상품요약서 · 2007-10-01",
 "file_name": "95264_0_20071001_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 46,
+"extractor": "pdftotext",
+"text_chars": 22836,
 "truncated": false,
 "bytes": 188154,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262145,10 +262145,10 @@
 "file_name": "95252_0_20071001_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 11,
+"text_chars": 16534,
 "truncated": false,
 "bytes": 180203,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262172,11 +262172,11 @@
 "title": "무배당 삼성올라이프 메디플러스자녀보험(0710.5) · 상품요약서 · 2007-10-01",
 "file_name": "95247_0_20071001_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 68,
+"extractor": "pdftotext",
+"text_chars": 17066,
 "truncated": false,
 "bytes": 49845,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262201,10 +262201,10 @@
 "file_name": "95248_1_20071001_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 21,
+"text_chars": 26984,
 "truncated": false,
 "bytes": 208696,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262229,10 +262229,10 @@
 "file_name": "95248_2_20071001_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 21,
+"text_chars": 26984,
 "truncated": false,
 "bytes": 208696,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262257,10 +262257,10 @@
 "file_name": "95246_2_20071001_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 9,
+"text_chars": 11020,
 "truncated": false,
 "bytes": 156429,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262285,10 +262285,10 @@
 "file_name": "94016_2_20071001_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 9,
+"text_chars": 8616,
 "truncated": false,
 "bytes": 90490,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262313,10 +262313,10 @@
 "file_name": "95267_2_20071015_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 31,
+"text_chars": 31979,
 "truncated": false,
 "bytes": 120411,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262341,10 +262341,10 @@
 "file_name": "95268_2_20071015_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 27,
+"text_chars": 31141,
 "truncated": false,
 "bytes": 108173,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262368,11 +262368,11 @@
 "title": "무배당 삼성 신장기주택마련저축보험(0710.1) · 상품요약서 · 2007-10-15",
 "file_name": "95255_0_20071015_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 59,
+"extractor": "pdftotext",
+"text_chars": 9262,
 "truncated": false,
 "bytes": 34211,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262397,10 +262397,10 @@
 "file_name": "95253_0_20071015_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 8,
+"text_chars": 12313,
 "truncated": false,
 "bytes": 108363,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262424,11 +262424,11 @@
 "title": "무배당 삼성올라이프 빅세이브플러스보험(0710.1)_2종 연동형비운전자용 · 상품요약서 · 2007-10-15",
 "file_name": "95254_2_20071015_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 63,
+"extractor": "pdftotext",
+"text_chars": 7023,
 "truncated": false,
 "bytes": 28517,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262452,11 +262452,11 @@
 "title": "무배당 삼성올라이프 빅세이브플러스보험(0710.1)_4종 확정형비운전자용 · 상품요약서 · 2007-10-15",
 "file_name": "95272_4_20071015_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 43,
+"extractor": "pdftotext",
+"text_chars": 5818,
 "truncated": false,
 "bytes": 25075,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262481,10 +262481,10 @@
 "file_name": "95270_0_20071015_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 9,
+"text_chars": 13018,
 "truncated": false,
 "bytes": 109260,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262509,10 +262509,10 @@
 "file_name": "95274_1_20080225_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 27,
+"text_chars": 28718,
 "truncated": false,
 "bytes": 106439,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262537,10 +262537,10 @@
 "file_name": "95275_2_20080225_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 31,
+"text_chars": 33994,
 "truncated": false,
 "bytes": 122025,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262564,11 +262564,11 @@
 "title": "[TM]무배당 더블세이프 상해보험(0804.6) · 상품요약서 · 2008-04-01",
 "file_name": "95293_0_20080401_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 77,
+"extractor": "pdftotext",
+"text_chars": 3395,
 "truncated": false,
 "bytes": 19906,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262592,11 +262592,11 @@
 "title": "[TM]무배당 캐치투보장보험(0804.8)_1종 · 상품요약서 · 2008-04-01",
 "file_name": "95294_1_20080401_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 4945,
 "truncated": false,
 "bytes": 24498,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262620,11 +262620,11 @@
 "title": "[TM]무배당 캐치투보장보험(0804.8)_2종 · 상품요약서 · 2008-04-01",
 "file_name": "95294_2_20080401_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 9,
+"extractor": "pdftotext",
+"text_chars": 5114,
 "truncated": false,
 "bytes": 24670,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262648,11 +262648,11 @@
 "title": "[TM]무배당 쿼터백 상해보험(0804.6) · 상품요약서 · 2008-04-01",
 "file_name": "95292_0_20080401_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 33,
+"extractor": "pdftotext",
+"text_chars": 3969,
 "truncated": false,
 "bytes": 20973,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262677,10 +262677,10 @@
 "file_name": "95302_1_20080401_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 27,
+"text_chars": 28727,
 "truncated": false,
 "bytes": 107846,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262705,10 +262705,10 @@
 "file_name": "95303_2_20080401_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 31,
+"text_chars": 33832,
 "truncated": false,
 "bytes": 122873,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262732,11 +262732,11 @@
 "title": "[방카]무배당 삼성명품 화재보험Ⅰ(0804) · 상품요약서 · 2008-04-01",
 "file_name": "95306_0_20080401_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 19,
+"extractor": "pdftotext",
+"text_chars": 4255,
 "truncated": false,
 "bytes": 23833,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262760,11 +262760,11 @@
 "title": "[방카]무배당 삼성명품 화재보험Ⅱ(0804) · 상품요약서 · 2008-04-01",
 "file_name": "95307_0_20080401_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 15,
+"extractor": "pdftotext",
+"text_chars": 6100,
 "truncated": false,
 "bytes": 26689,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262788,11 +262788,11 @@
 "title": "무배당 삼성 신장기주택마련저축보험(0804.2) · 상품요약서 · 2008-04-01",
 "file_name": "95290_0_20080401_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 59,
+"extractor": "pdftotext",
+"text_chars": 9228,
 "truncated": false,
 "bytes": 37208,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262817,10 +262817,10 @@
 "file_name": "95901_0_20080401_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 26,
+"text_chars": 51053,
 "truncated": false,
 "bytes": 204068,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262845,10 +262845,10 @@
 "file_name": "95286_0_20080401_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 8,
+"text_chars": 11732,
 "truncated": false,
 "bytes": 34838,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262873,10 +262873,10 @@
 "file_name": "95285_0_20080401_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 11,
+"text_chars": 16917,
 "truncated": false,
 "bytes": 51895,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262928,11 +262928,11 @@
 "title": "무배당 삼성올라이프 빅세이브플러스보험(0804.2)_2종 연동형비운전자용 · 상품요약서 · 2008-04-01",
 "file_name": "95288_2_20080401_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 63,
+"extractor": "pdftotext",
+"text_chars": 6923,
 "truncated": false,
 "bytes": 28595,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262956,11 +262956,11 @@
 "title": "무배당 삼성올라이프 빅세이브플러스보험(0804.2)_4종 확정형비운전자용 · 상품요약서 · 2008-04-01",
 "file_name": "95289_4_20080401_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 43,
+"extractor": "pdftotext",
+"text_chars": 5769,
 "truncated": false,
 "bytes": 141122,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -262985,10 +262985,10 @@
 "file_name": "95291_0_20080401_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 9,
+"text_chars": 12529,
 "truncated": false,
 "bytes": 37059,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -263013,10 +263013,10 @@
 "file_name": "95276_2_20080401_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 9,
+"text_chars": 11190,
 "truncated": false,
 "bytes": 31941,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -263041,10 +263041,10 @@
 "file_name": "94017_2_20080401_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 7,
+"text_chars": 8694,
 "truncated": false,
 "bytes": 30713,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -263069,10 +263069,10 @@
 "file_name": "95315_2_20080901_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 12,
+"text_chars": 29571,
 "truncated": false,
 "bytes": 163948,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -263097,10 +263097,10 @@
 "file_name": "95902_0_20081104_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 26,
+"text_chars": 51954,
 "truncated": false,
 "bytes": 215095,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -263124,11 +263124,11 @@
 "title": "무배당 삼성 신장기주택마련저축보험(0811.3) · 상품요약서 · 2008-12-29",
 "file_name": "95326_0_20081229_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 61,
+"extractor": "pdftotext",
+"text_chars": 9530,
 "truncated": false,
 "bytes": 33412,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -263152,11 +263152,11 @@
 "title": "무배당 삼성올라이프 빅세이브플러스보험(0811.3)_2종 연동형비운전자용 · 상품요약서 · 2008-12-29",
 "file_name": "95324_2_20081229_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 63,
+"extractor": "pdftotext",
+"text_chars": 6976,
 "truncated": false,
 "bytes": 28880,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -263180,11 +263180,11 @@
 "title": "무배당 삼성올라이프 빅세이브플러스보험(0811.3)_4종 확정형비운전자용 · 상품요약서 · 2008-12-29",
 "file_name": "95325_4_20081229_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 43,
+"extractor": "pdftotext",
+"text_chars": 5800,
 "truncated": false,
 "bytes": 27562,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -263209,10 +263209,10 @@
 "file_name": "95323_0_20081229_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 9,
+"text_chars": 12535,
 "truncated": false,
 "bytes": 85625,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -263237,10 +263237,10 @@
 "file_name": "95337_1_20090202_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 27,
+"text_chars": 53614,
 "truncated": false,
 "bytes": 116998,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -263265,10 +263265,10 @@
 "file_name": "95338_2_20090202_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 31,
+"text_chars": 61187,
 "truncated": false,
 "bytes": 135964,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -263292,11 +263292,11 @@
 "title": "[방카]무배당 삼성명품 화재보험Ⅰ(0902) · 상품요약서 · 2009-02-02",
 "file_name": "95340_0_20090202_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 13,
+"extractor": "pdftotext",
+"text_chars": 8759,
 "truncated": false,
 "bytes": 66647,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -263320,11 +263320,11 @@
 "title": "[방카]무배당 삼성명품 화재보험Ⅱ(0902) · 상품요약서 · 2009-02-02",
 "file_name": "95341_0_20090202_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 15,
+"extractor": "pdftotext",
+"text_chars": 11303,
 "truncated": false,
 "bytes": 29253,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -264665,10 +264665,10 @@
 "file_name": "95464_2_20100412_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 11,
+"text_chars": 15666,
 "truncated": false,
 "bytes": 366549,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -264721,10 +264721,10 @@
 "file_name": "95463_1_20100701_file3.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 13,
+"text_chars": 16682,
 "truncated": false,
 "bytes": 411363,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -266120,11 +266120,11 @@
 "title": "무배당 캐치투보장보험(1106.13)_2종_비운전자 · 상품요약서 · 2012-01-01",
 "file_name": "95572_2_20120101_file3.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 5702,
 "truncated": false,
 "bytes": 162116,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "product_summary"
 ],
@@ -271693,7 +271693,7 @@
 "file_name": "98001_0_19990401_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 973,
+"text_chars": 9339,
 "truncated": false,
 "bytes": 119237,
 "low_value": false,
@@ -271721,7 +271721,7 @@
 "file_name": "98002_0_20050401_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 973,
+"text_chars": 8580,
 "truncated": false,
 "bytes": 118205,
 "low_value": false,
@@ -271777,10 +271777,10 @@
 "file_name": "95867_1_20150101_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 4,
+"text_chars": 2137,
 "truncated": false,
 "bytes": 59908,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -271804,11 +271804,11 @@
 "title": "무배당 캐치투보장보험(1501.17) 2종 · 사업방법서 · 2015-01-01",
 "file_name": "95867_2_20150101_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 2137,
 "truncated": false,
 "bytes": 59908,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -277489,10 +277489,10 @@
 "file_name": "20006_0_20150601_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 16,
+"text_chars": 12600,
 "truncated": false,
 "bytes": 400268,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -277600,11 +277600,11 @@
 "title": "무배당 가화만사성보험 · 사업방법서 · 2000-04-17",
 "file_name": "95007_0_20000417_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 783,
 "truncated": false,
 "bytes": 14393,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -277628,11 +277628,11 @@
 "title": "무배당 마이홈안심보험 · 사업방법서 · 2000-04-17",
 "file_name": "95004_0_20000417_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 8,
+"extractor": "pdftotext",
+"text_chars": 466,
 "truncated": false,
 "bytes": 13155,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -277656,11 +277656,11 @@
 "title": "무배당 베스트플랜보험 · 사업방법서 · 2000-04-17",
 "file_name": "95005_0_20000417_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 4,
+"extractor": "pdftotext",
+"text_chars": 1635,
 "truncated": false,
 "bytes": 117143,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -277684,11 +277684,11 @@
 "title": "무배당 삼성의료보장보험 · 사업방법서 · 2000-04-17",
 "file_name": "95003_0_20000417_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 2,
+"extractor": "pdftotext",
+"text_chars": 661,
 "truncated": false,
 "bytes": 14115,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -277712,11 +277712,11 @@
 "title": "무배당 아이니즈닷컴보험 · 사업방법서 · 2000-04-17",
 "file_name": "95006_0_20000417_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 614,
 "truncated": false,
 "bytes": 14005,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -277740,11 +277740,11 @@
 "title": "무배당 참여성건강보험 · 사업방법서 · 2000-04-17",
 "file_name": "95002_0_20000417_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 8,
+"extractor": "pdftotext",
+"text_chars": 674,
 "truncated": false,
 "bytes": 14081,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -277768,11 +277768,11 @@
 "title": "프라임 21세기건강생활보험 · 사업방법서 · 2000-04-17",
 "file_name": "94001_0_20000417_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 447,
 "truncated": false,
 "bytes": 45361,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -277796,11 +277796,11 @@
 "title": "프라임 내사랑자녀보험 · 사업방법서 · 2000-04-17",
 "file_name": "94006_0_20000417_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 12,
+"extractor": "pdftotext",
+"text_chars": 665,
 "truncated": false,
 "bytes": 14182,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -277824,11 +277824,11 @@
 "title": "프라임 밀레니엄리더스클럽보험 · 사업방법서 · 2000-04-17",
 "file_name": "94005_0_20000417_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 14,
+"extractor": "pdftotext",
+"text_chars": 1219,
 "truncated": false,
 "bytes": 17733,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -277852,11 +277852,11 @@
 "title": "프라임 프리미엄교통상해보험 · 사업방법서 · 2000-04-17",
 "file_name": "94004_0_20000417_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 5,
+"extractor": "pdftotext",
+"text_chars": 733,
 "truncated": false,
 "bytes": 14168,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -277880,11 +277880,11 @@
 "title": "무배당 누구나만족보험 · 사업방법서 · 2000-05-01",
 "file_name": "95011_0_20000501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 1621,
 "truncated": false,
 "bytes": 17869,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -277908,11 +277908,11 @@
 "title": "무배당 삼성메디컬자녀보험_2종 · 사업방법서 · 2000-05-01",
 "file_name": "95010_2_20000501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 2,
+"extractor": "pdftotext",
+"text_chars": 836,
 "truncated": false,
 "bytes": 11778,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -277936,11 +277936,11 @@
 "title": "무배당 업그레이드암보험 · 사업방법서 · 2000-05-01",
 "file_name": "95012_0_20000501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 1078,
 "truncated": false,
 "bytes": 14823,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -277964,11 +277964,11 @@
 "title": "세제지원개인연금 노후안심보험Ⅱ · 사업방법서 · 2000-05-01",
 "file_name": "93001_0_20000501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 2429,
 "truncated": false,
 "bytes": 18736,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -277992,11 +277992,11 @@
 "title": "세제지원개인연금 실버그린보험Ⅱ · 사업방법서 · 2000-05-01",
 "file_name": "93004_0_20000501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 1440,
 "truncated": false,
 "bytes": 18057,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278020,11 +278020,11 @@
 "title": "세제지원개인연금 홈런인생보험Ⅱ · 사업방법서 · 2000-05-01",
 "file_name": "93003_0_20000501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 1483,
 "truncated": false,
 "bytes": 18218,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278049,10 +278049,10 @@
 "file_name": "95013_2_20000901_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 4,
+"text_chars": 792,
 "truncated": false,
 "bytes": 50844,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278077,10 +278077,10 @@
 "file_name": "95014_2_20000901_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 794,
 "truncated": false,
 "bytes": 51627,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278105,10 +278105,10 @@
 "file_name": "91024_0_20001106_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 4,
+"text_chars": 646,
 "truncated": false,
 "bytes": 43828,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278132,11 +278132,11 @@
 "title": "무배당 안심재테크보험 · 사업방법서 · 2000-11-06",
 "file_name": "95016_0_20001106_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 573,
 "truncated": false,
 "bytes": 13858,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278160,11 +278160,11 @@
 "title": "무배당 빅세이브보험_2종 · 사업방법서 · 2001-01-08",
 "file_name": "95015_2_20010108_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 576,
 "truncated": false,
 "bytes": 13857,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278188,11 +278188,11 @@
 "title": "무배당 오너플러스안심보험_2종 · 사업방법서 · 2001-01-08",
 "file_name": "95009_2_20010108_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 2,
+"extractor": "pdftotext",
+"text_chars": 481,
 "truncated": false,
 "bytes": 13647,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278216,11 +278216,11 @@
 "title": "프라임 내사랑자녀보험Ⅱ · 사업방법서 · 2001-03-02",
 "file_name": "94007_0_20010302_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 12,
+"extractor": "pdftotext",
+"text_chars": 722,
 "truncated": false,
 "bytes": 14291,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278244,11 +278244,11 @@
 "title": "프라임 밀레니엄리더스클럽보험Ⅱ · 사업방법서 · 2001-03-02",
 "file_name": "94005_0_20010302_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 14,
+"extractor": "pdftotext",
+"text_chars": 1267,
 "truncated": false,
 "bytes": 17837,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278272,11 +278272,11 @@
 "title": "무배당 가화만사성보험Ⅱ · 사업방법서 · 2001-04-02",
 "file_name": "95019_0_20010402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 780,
 "truncated": false,
 "bytes": 14404,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278300,11 +278300,11 @@
 "title": "무배당 누구나만족보험Ⅱ · 사업방법서 · 2001-04-02",
 "file_name": "95020_0_20010402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 8,
+"extractor": "pdftotext",
+"text_chars": 1609,
 "truncated": false,
 "bytes": 17428,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278328,11 +278328,11 @@
 "title": "무배당 마이홈안심보험Ⅱ · 사업방법서 · 2001-04-02",
 "file_name": "95025_0_20010402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 8,
+"extractor": "pdftotext",
+"text_chars": 479,
 "truncated": false,
 "bytes": 13775,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278356,11 +278356,11 @@
 "title": "무배당 빅세이브보험Ⅱ_2종 · 사업방법서 · 2001-04-02",
 "file_name": "95029_2_20010402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 567,
 "truncated": false,
 "bytes": 13835,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278384,11 +278384,11 @@
 "title": "무배당 삼성메디컬자녀보험Ⅱ_2종 · 사업방법서 · 2001-04-02",
 "file_name": "95021_2_20010402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 937,
 "truncated": false,
 "bytes": 13764,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278412,11 +278412,11 @@
 "title": "무배당 삼성명품운전자보험Ⅱ_2종 · 사업방법서 · 2001-04-02",
 "file_name": "95030_2_20010402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 753,
 "truncated": false,
 "bytes": 7617,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278441,10 +278441,10 @@
 "file_name": "95031_2_20010402_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 756,
 "truncated": false,
 "bytes": 50722,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278468,11 +278468,11 @@
 "title": "무배당 애니카운전자Ⅱ_2종 · 사업방법서 · 2001-04-02",
 "file_name": "95028_2_20010402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 2,
+"extractor": "pdftotext",
+"text_chars": 708,
 "truncated": false,
 "bytes": 7348,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278496,11 +278496,11 @@
 "title": "무배당 업그레이드암보험Ⅱ · 사업방법서 · 2001-04-02",
 "file_name": "95026_0_20010402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 5,
+"extractor": "pdftotext",
+"text_chars": 1092,
 "truncated": false,
 "bytes": 14840,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278524,11 +278524,11 @@
 "title": "무배당 오너플러스안심보험Ⅱ_2종 · 사업방법서 · 2001-04-02",
 "file_name": "95009_2_20010402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 2,
+"extractor": "pdftotext",
+"text_chars": 464,
 "truncated": false,
 "bytes": 13596,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278552,11 +278552,11 @@
 "title": "무배당 참여성건강보험Ⅱ · 사업방법서 · 2001-04-02",
 "file_name": "95018_0_20010402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 8,
+"extractor": "pdftotext",
+"text_chars": 659,
 "truncated": false,
 "bytes": 14039,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278580,11 +278580,11 @@
 "title": "프라임 내사랑자녀보험Ⅲ · 사업방법서 · 2001-04-02",
 "file_name": "94010_0_20010402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 12,
+"extractor": "pdftotext",
+"text_chars": 722,
 "truncated": false,
 "bytes": 14291,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278608,11 +278608,11 @@
 "title": "프라임 밀레니엄리더스클럽보험Ⅲ · 사업방법서 · 2001-04-02",
 "file_name": "94009_0_20010402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 14,
+"extractor": "pdftotext",
+"text_chars": 1271,
 "truncated": false,
 "bytes": 17850,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278636,11 +278636,11 @@
 "title": "프라임 에이스운전자보험Ⅲ · 사업방법서 · 2001-04-02",
 "file_name": "94008_0_20010402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 4,
+"extractor": "pdftotext",
+"text_chars": 536,
 "truncated": false,
 "bytes": 7106,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278692,11 +278692,11 @@
 "title": "무배당 베스트플랜보험Ⅱ · 사업방법서 · 2001-05-01",
 "file_name": "95027_0_20010501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 5,
+"extractor": "pdftotext",
+"text_chars": 1503,
 "truncated": false,
 "bytes": 117421,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278749,10 +278749,10 @@
 "file_name": "95032_1_20010501_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 1,
+"text_chars": 598,
 "truncated": false,
 "bytes": 5452,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278776,11 +278776,11 @@
 "title": "무배당 캐치투보장보험_2종 · 사업방법서 · 2001-05-01",
 "file_name": "95032_2_20010501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 6,
+"extractor": "pdftotext",
+"text_chars": 598,
 "truncated": false,
 "bytes": 5452,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278805,10 +278805,10 @@
 "file_name": "95040_0_20010901_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 502,
 "truncated": false,
 "bytes": 47144,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278832,11 +278832,11 @@
 "title": "무배당 업그레이드암보험Ⅲ · 사업방법서 · 2001-09-10",
 "file_name": "95036_0_20010910_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 5,
+"extractor": "pdftotext",
+"text_chars": 1092,
 "truncated": false,
 "bytes": 14840,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278860,11 +278860,11 @@
 "title": "무배당 절약형 가정안심보험 · 사업방법서 · 2001-10-08",
 "file_name": "95049_0_20011008_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 4,
+"extractor": "pdftotext",
+"text_chars": 599,
 "truncated": false,
 "bytes": 7614,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278888,11 +278888,11 @@
 "title": "무배당 절약형 상해보험 · 사업방법서 · 2001-10-08",
 "file_name": "95050_0_20011008_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 4,
+"extractor": "pdftotext",
+"text_chars": 1122,
 "truncated": false,
 "bytes": 15069,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278916,11 +278916,11 @@
 "title": "무배당 절약형 새시대레저보험_2종 · 사업방법서 · 2001-10-08",
 "file_name": "95048_2_20011008_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 618,
 "truncated": false,
 "bytes": 14236,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278944,11 +278944,11 @@
 "title": "무배당 절약형운전자보험 · 사업방법서 · 2001-10-08",
 "file_name": "95047_0_20011008_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 2,
+"extractor": "pdftotext",
+"text_chars": 556,
 "truncated": false,
 "bytes": 7321,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -278972,11 +278972,11 @@
 "title": "무배당 베스트플랜보험Ⅲ · 사업방법서 · 2002-04-01",
 "file_name": "95043_0_20020401_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 4,
+"extractor": "pdftotext",
+"text_chars": 1397,
 "truncated": false,
 "bytes": 117830,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279000,11 +279000,11 @@
 "title": "[TM]무배당 더블세이프 상해보험 · 사업방법서 · 2002-05-01",
 "file_name": "95033_0_20020501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 6,
+"extractor": "pdftotext",
+"text_chars": 620,
 "truncated": false,
 "bytes": 5519,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279028,11 +279028,11 @@
 "title": "무배당 가화만사성보험Ⅲ · 사업방법서 · 2002-05-01",
 "file_name": "95039_0_20020501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 783,
 "truncated": false,
 "bytes": 14356,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279056,11 +279056,11 @@
 "title": "무배당 누구나만족보험Ⅲ · 사업방법서 · 2002-05-01",
 "file_name": "95034_0_20020501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 8,
+"extractor": "pdftotext",
+"text_chars": 1120,
 "truncated": false,
 "bytes": 17278,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279084,11 +279084,11 @@
 "title": "무배당 마이홈안심보험Ⅲ · 사업방법서 · 2002-05-01",
 "file_name": "95042_0_20020501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 474,
 "truncated": false,
 "bytes": 11713,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279112,11 +279112,11 @@
 "title": "무배당 빅세이브보험Ⅲ_2종 · 사업방법서 · 2002-05-01",
 "file_name": "95041_2_20020501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 566,
 "truncated": false,
 "bytes": 11786,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279140,11 +279140,11 @@
 "title": "무배당 삼성메디컬자녀보험Ⅲ · 사업방법서 · 2002-05-01",
 "file_name": "95037_0_20020501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 5,
+"extractor": "pdftotext",
+"text_chars": 902,
 "truncated": false,
 "bytes": 14752,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279168,11 +279168,11 @@
 "title": "무배당 삼성명품운전자보험Ⅲ_2종 · 사업방법서 · 2002-05-01",
 "file_name": "95035_2_20020501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 6,
+"extractor": "pdftotext",
+"text_chars": 753,
 "truncated": false,
 "bytes": 50665,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279196,11 +279196,11 @@
 "title": "무배당 삼성의료간병(실버플랜)보험 · 사업방법서 · 2002-05-01",
 "file_name": "95053_0_20020501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 17,
+"extractor": "pdftotext",
+"text_chars": 1978,
 "truncated": false,
 "bytes": 18406,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279224,11 +279224,11 @@
 "title": "무배당 삼성의료간병(중년플랜)보험 · 사업방법서 · 2002-05-01",
 "file_name": "95054_0_20020501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 14,
+"extractor": "pdftotext",
+"text_chars": 1804,
 "truncated": false,
 "bytes": 18546,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279252,11 +279252,11 @@
 "title": "무배당 오너플러스안심보험Ⅲ_2종 · 사업방법서 · 2002-05-01",
 "file_name": "95044_2_20020501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 4,
+"extractor": "pdftotext",
+"text_chars": 463,
 "truncated": false,
 "bytes": 11485,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279280,11 +279280,11 @@
 "title": "무배당 유비무암보험 · 사업방법서 · 2002-05-01",
 "file_name": "95051_0_20020501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 1068,
 "truncated": false,
 "bytes": 9993,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279308,11 +279308,11 @@
 "title": "무배당 주부센스리모델링보험 · 사업방법서 · 2002-05-01",
 "file_name": "95052_0_20020501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 738,
 "truncated": false,
 "bytes": 12096,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279337,10 +279337,10 @@
 "file_name": "95045_1_20020501_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 1,
+"text_chars": 675,
 "truncated": false,
 "bytes": 12060,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279364,11 +279364,11 @@
 "title": "무배당 캐치투보장보험Ⅱ_2종 · 사업방법서 · 2002-05-01",
 "file_name": "95045_2_20020501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 4,
+"extractor": "pdftotext",
+"text_chars": 675,
 "truncated": false,
 "bytes": 12060,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279392,11 +279392,11 @@
 "title": "프라임 에이스운전자보험Ⅳ · 사업방법서 · 2002-05-01",
 "file_name": "94011_0_20020501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 614,
 "truncated": false,
 "bytes": 11957,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279420,11 +279420,11 @@
 "title": "무배당 i-touch부부운전자보험 · 사업방법서 · 2002-05-20",
 "file_name": "95055_0_20020520_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 4,
+"extractor": "pdftotext",
+"text_chars": 553,
 "truncated": false,
 "bytes": 7316,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279448,11 +279448,11 @@
 "title": "무배당 i-touch자녀보험 · 사업방법서 · 2002-05-20",
 "file_name": "95056_0_20020520_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 4,
+"extractor": "pdftotext",
+"text_chars": 902,
 "truncated": false,
 "bytes": 14618,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279476,11 +279476,11 @@
 "title": "[TM]무배당 쿼터백 상해보험 · 사업방법서 · 2002-08-01",
 "file_name": "95062_0_20020801_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 580,
 "truncated": false,
 "bytes": 7145,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279504,11 +279504,11 @@
 "title": "무배당 가화만사성보험Ⅳ · 사업방법서 · 2002-08-01",
 "file_name": "95057_0_20020801_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 709,
 "truncated": false,
 "bytes": 8010,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279533,10 +279533,10 @@
 "file_name": "95058_0_20020801_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 1,
+"text_chars": 1012,
 "truncated": false,
 "bytes": 14057,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279560,11 +279560,11 @@
 "title": "무배당 삼성메디컬자녀보험Ⅳ · 사업방법서 · 2002-08-01",
 "file_name": "95059_0_20020801_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 5,
+"extractor": "pdftotext",
+"text_chars": 879,
 "truncated": false,
 "bytes": 12479,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279588,11 +279588,11 @@
 "title": "무배당 여성천하건강보험 · 사업방법서 · 2002-08-01",
 "file_name": "95060_0_20020801_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 912,
 "truncated": false,
 "bytes": 14762,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279644,11 +279644,11 @@
 "title": "무배당 베스트플랜보험Ⅳ · 사업방법서 · 2002-12-31",
 "file_name": "95079_0_20021231_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 8,
+"extractor": "pdftotext",
+"text_chars": 1629,
 "truncated": false,
 "bytes": 16139,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279672,11 +279672,11 @@
 "title": "무배당 삼성의료간병(실버플랜)보험Ⅱ · 사업방법서 · 2003-01-01",
 "file_name": "95076_0_20030101_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 13,
+"extractor": "pdftotext",
+"text_chars": 1624,
 "truncated": false,
 "bytes": 18532,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279700,11 +279700,11 @@
 "title": "무배당 삼성의료간병(중년플랜)보험Ⅱ · 사업방법서 · 2003-01-01",
 "file_name": "95077_0_20030101_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 8,
+"extractor": "pdftotext",
+"text_chars": 1725,
 "truncated": false,
 "bytes": 18718,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279728,11 +279728,11 @@
 "title": "무배당 여성천하건강보험Ⅱ · 사업방법서 · 2003-01-01",
 "file_name": "95074_0_20030101_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 2,
+"extractor": "pdftotext",
+"text_chars": 908,
 "truncated": false,
 "bytes": 14559,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279756,11 +279756,11 @@
 "title": "무배당 i-touch부부운전자보험Ⅱ · 사업방법서 · 2003-04-01",
 "file_name": "95082_0_20030401_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 2,
+"extractor": "pdftotext",
+"text_chars": 659,
 "truncated": false,
 "bytes": 12153,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279784,11 +279784,11 @@
 "title": "무배당 i-touch자녀보험Ⅱ · 사업방법서 · 2003-04-01",
 "file_name": "95083_0_20030401_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 933,
 "truncated": false,
 "bytes": 12434,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279812,11 +279812,11 @@
 "title": "무배당 누구나만족보험Ⅴ · 사업방법서 · 2003-04-01",
 "file_name": "95073_0_20030401_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 4,
+"extractor": "pdftotext",
+"text_chars": 1042,
 "truncated": false,
 "bytes": 12537,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279840,11 +279840,11 @@
 "title": "무배당 삼성명품운전자보험Ⅳ_2종 · 사업방법서 · 2003-04-01",
 "file_name": "95084_2_20030401_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 892,
 "truncated": false,
 "bytes": 13217,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279868,11 +279868,11 @@
 "title": "무배당 삼성애니카운전자상해보험 · 사업방법서 · 2003-04-01",
 "file_name": "95081_0_20030401_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 5,
+"extractor": "pdftotext",
+"text_chars": 733,
 "truncated": false,
 "bytes": 12348,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279897,10 +279897,10 @@
 "file_name": "95085_0_20030401_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 4,
+"text_chars": 795,
 "truncated": false,
 "bytes": 47540,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279924,11 +279924,11 @@
 "title": "무배당 베스트플랜보험Ⅴ · 사업방법서 · 2003-09-30",
 "file_name": "95098_0_20030930_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 8,
+"extractor": "pdftotext",
+"text_chars": 1815,
 "truncated": false,
 "bytes": 121678,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279953,10 +279953,10 @@
 "file_name": "95101_0_20031001_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 1,
+"text_chars": 1094,
 "truncated": false,
 "bytes": 10656,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -279980,11 +279980,11 @@
 "title": "[TM]무배당 쿼터백 상해보험Ⅱ · 사업방법서 · 2003-10-01",
 "file_name": "95100_0_20031001_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 2,
+"extractor": "pdftotext",
+"text_chars": 1033,
 "truncated": false,
 "bytes": 13391,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280008,11 +280008,11 @@
 "title": "무배당 i-touch부부운전자보험Ⅲ · 사업방법서 · 2003-10-01",
 "file_name": "95092_0_20031001_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 1146,
 "truncated": false,
 "bytes": 12527,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280036,11 +280036,11 @@
 "title": "무배당 i-touch자녀보험Ⅲ · 사업방법서 · 2003-10-01",
 "file_name": "95093_0_20031001_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 6,
+"extractor": "pdftotext",
+"text_chars": 1188,
 "truncated": false,
 "bytes": 8732,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280065,10 +280065,10 @@
 "file_name": "95096_0_20031001_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 1,
+"text_chars": 853,
 "truncated": false,
 "bytes": 10468,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280092,11 +280092,11 @@
 "title": "무배당 삼성메디컬자녀보험Ⅴ · 사업방법서 · 2003-10-01",
 "file_name": "95090_0_20031001_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 1281,
 "truncated": false,
 "bytes": 11922,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280120,11 +280120,11 @@
 "title": "무배당 삼성명품운전자보험Ⅴ_2종 · 사업방법서 · 2003-10-01",
 "file_name": "95087_2_20031001_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 1275,
 "truncated": false,
 "bytes": 12539,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280148,11 +280148,11 @@
 "title": "무배당 삼성애니카운전자상해보험 Ⅱ · 사업방법서 · 2003-10-01",
 "file_name": "95088_0_20031001_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 2,
+"extractor": "pdftotext",
+"text_chars": 1100,
 "truncated": false,
 "bytes": 13417,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280176,11 +280176,11 @@
 "title": "무배당 유비무암보험Ⅲ · 사업방법서 · 2003-10-01",
 "file_name": "95095_0_20031001_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 9,
+"extractor": "pdftotext",
+"text_chars": 1455,
 "truncated": false,
 "bytes": 12397,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280204,11 +280204,11 @@
 "title": "무배당 주부센스리모델링보험Ⅱ · 사업방법서 · 2003-10-01",
 "file_name": "95102_0_20031001_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 2,
+"extractor": "pdftotext",
+"text_chars": 1140,
 "truncated": false,
 "bytes": 10766,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280232,11 +280232,11 @@
 "title": "무배당 캐치투보장보험Ⅲ_1종 · 사업방법서 · 2003-10-01",
 "file_name": "95099_1_20031001_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 8,
+"extractor": "pdftotext",
+"text_chars": 1068,
 "truncated": false,
 "bytes": 10777,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280261,10 +280261,10 @@
 "file_name": "94012_0_20031001_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 1,
+"text_chars": 984,
 "truncated": false,
 "bytes": 10786,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280288,11 +280288,11 @@
 "title": "무배당 삼성애니원상해보험_3종 · 사업방법서 · 2003-11-05",
 "file_name": "95105_3_20031105_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 8,
+"extractor": "pdftotext",
+"text_chars": 1975,
 "truncated": false,
 "bytes": 14994,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280316,11 +280316,11 @@
 "title": "무배당 베스트파트너보험Ⅱ · 사업방법서 · 2003-12-01",
 "file_name": "95104_0_20031201_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 868,
 "truncated": false,
 "bytes": 9829,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280344,11 +280344,11 @@
 "title": "[방카]무배당 삼성애니카저축보험_2종 · 사업방법서 · 2003-12-04",
 "file_name": "95106_2_20031204_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 6,
+"extractor": "pdftotext",
+"text_chars": 1753,
 "truncated": false,
 "bytes": 16467,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280372,11 +280372,11 @@
 "title": "[방카]무배당 삼성자녀사랑저축보험 · 사업방법서 · 2003-12-04",
 "file_name": "95107_0_20031204_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 9,
+"extractor": "pdftotext",
+"text_chars": 1259,
 "truncated": false,
 "bytes": 12061,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280400,11 +280400,11 @@
 "title": "무배당 오너플러스안심보험Ⅳ_2종 · 사업방법서 · 2004-04-20",
 "file_name": "95097_2_20040420_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 877,
 "truncated": false,
 "bytes": 10667,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280428,11 +280428,11 @@
 "title": "[방카]무배당 명품애니카보험_3종 · 사업방법서 · 2004-06-21",
 "file_name": "95113_3_20040621_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 991,
 "truncated": false,
 "bytes": 53263,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280456,11 +280456,11 @@
 "title": "무배당 빅세이브보험Ⅳ_2종 · 사업방법서 · 2004-07-26",
 "file_name": "95089_2_20040726_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 5,
+"extractor": "pdftotext",
+"text_chars": 980,
 "truncated": false,
 "bytes": 54273,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280485,10 +280485,10 @@
 "file_name": "95117_5_20041202_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 4,
+"text_chars": 1032,
 "truncated": false,
 "bytes": 53321,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280513,10 +280513,10 @@
 "file_name": "95117_6_20041202_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 4,
+"text_chars": 1032,
 "truncated": false,
 "bytes": 53321,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280540,11 +280540,11 @@
 "title": "[방카]무배당 명품애니카보험 0412.2 (7종) · 사업방법서 · 2004-12-02",
 "file_name": "95117_7_20041202_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 1032,
 "truncated": false,
 "bytes": 53321,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280568,11 +280568,11 @@
 "title": "[TM]무배당 쿼터백 상해보험(0505.3) · 사업방법서 · 2005-04-01",
 "file_name": "95131_0_20050401_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 1420,
 "truncated": false,
 "bytes": 119739,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280596,11 +280596,11 @@
 "title": "[TM]무배당 더블세이프 상해보험(0505.3) · 사업방법서 · 2005-05-01",
 "file_name": "95132_0_20050501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 1600,
 "truncated": false,
 "bytes": 13973,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280625,10 +280625,10 @@
 "file_name": "95152_2_20050501_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 3364,
 "truncated": false,
 "bytes": 23451,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280681,10 +280681,10 @@
 "file_name": "95128_0_20050501_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 5,
+"text_chars": 1019,
 "truncated": false,
 "bytes": 120085,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280708,11 +280708,11 @@
 "title": "무배당 마이홈안심보험(0505.5) · 사업방법서 · 2005-05-01",
 "file_name": "95127_0_20050501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 8,
+"extractor": "pdftotext",
+"text_chars": 1531,
 "truncated": false,
 "bytes": 17969,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280736,11 +280736,11 @@
 "title": "무배당 베스트파트너보험(0505.3) · 사업방법서 · 2005-05-01",
 "file_name": "95134_0_20050501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 2868,
 "truncated": false,
 "bytes": 62281,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280764,11 +280764,11 @@
 "title": "무배당 베스트플랜보험(0505.6) · 사업방법서 · 2005-05-01",
 "file_name": "95129_0_20050501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 3995,
 "truncated": false,
 "bytes": 67035,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280792,11 +280792,11 @@
 "title": "무배당 빅세이브보험(0505.5)_2종 · 사업방법서 · 2005-05-01",
 "file_name": "95123_2_20050501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 5,
+"extractor": "pdftotext",
+"text_chars": 976,
 "truncated": false,
 "bytes": 50631,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280820,11 +280820,11 @@
 "title": "무배당 삼성메디플러스자녀보험(0505.1) · 사업방법서 · 2005-05-01",
 "file_name": "95124_0_20050501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 16,
+"extractor": "pdftotext",
+"text_chars": 2693,
 "truncated": false,
 "bytes": 14984,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280849,10 +280849,10 @@
 "file_name": "95148_0_20050501_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 5,
+"text_chars": 2334,
 "truncated": false,
 "bytes": 126551,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280876,11 +280876,11 @@
 "title": "무배당 삼성명품애니라이프상해보험 (누구나만족형,0505) · 사업방법서 · 2005-05-01",
 "file_name": "95146_0_20050501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 3001,
 "truncated": false,
 "bytes": 14284,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280905,10 +280905,10 @@
 "file_name": "95145_0_20050501_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 5,
+"text_chars": 3006,
 "truncated": false,
 "bytes": 123402,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280933,10 +280933,10 @@
 "file_name": "95144_0_20050501_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 7,
+"text_chars": 2933,
 "truncated": false,
 "bytes": 123969,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280961,10 +280961,10 @@
 "file_name": "95143_0_20050501_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 2,
+"text_chars": 2792,
 "truncated": false,
 "bytes": 14305,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -280989,10 +280989,10 @@
 "file_name": "95121_2_20050501_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 2,
+"text_chars": 1904,
 "truncated": false,
 "bytes": 13544,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281016,11 +281016,11 @@
 "title": "무배당 삼성명품운전자보험(0505.6)_3종 · 사업방법서 · 2005-05-01",
 "file_name": "95121_3_20050501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 4,
+"extractor": "pdftotext",
+"text_chars": 1904,
 "truncated": false,
 "bytes": 13544,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281044,11 +281044,11 @@
 "title": "무배당 애니카운전자상해보험(0505.3) · 사업방법서 · 2005-05-01",
 "file_name": "95122_0_20050501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 8,
+"extractor": "pdftotext",
+"text_chars": 1622,
 "truncated": false,
 "bytes": 50505,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281072,11 +281072,11 @@
 "title": "무배당 캐치투보장보험(0505.4) · 사업방법서 · 2005-05-01",
 "file_name": "95130_0_20050501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 1677,
 "truncated": false,
 "bytes": 22649,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281100,11 +281100,11 @@
 "title": "프라임 에이스운전자보험(0505.6)_2종 · 사업방법서 · 2005-05-01",
 "file_name": "94013_2_20050501_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 1142,
 "truncated": false,
 "bytes": 10982,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281129,10 +281129,10 @@
 "file_name": "01901_0_20050701_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 609,
 "truncated": false,
 "bytes": 90967,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281157,10 +281157,10 @@
 "file_name": "95162_2_20050929_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 3543,
 "truncated": false,
 "bytes": 23790,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281185,10 +281185,10 @@
 "file_name": "95162_3_20050929_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 3543,
 "truncated": false,
 "bytes": 23790,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281213,10 +281213,10 @@
 "file_name": "95162_5_20050929_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 3543,
 "truncated": false,
 "bytes": 23790,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281241,10 +281241,10 @@
 "file_name": "95160_2_20050929_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 2,
+"text_chars": 2085,
 "truncated": false,
 "bytes": 16510,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281269,10 +281269,10 @@
 "file_name": "95161_4_20050929_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 3286,
 "truncated": false,
 "bytes": 24900,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281296,11 +281296,11 @@
 "title": "무배당 삼성올라이프 메디플러스 자녀보험(0509.2)_2종 · 사업방법서 · 2005-09-30",
 "file_name": "95159_2_20050930_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 9,
+"extractor": "pdftotext",
+"text_chars": 3541,
 "truncated": false,
 "bytes": 127920,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281324,11 +281324,11 @@
 "title": "무배당 삼성올라이프 안심보험(0509,1)_2종 · 사업방법서 · 2005-09-30",
 "file_name": "95156_2_20050930_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 11,
+"extractor": "pdftotext",
+"text_chars": 3116,
 "truncated": false,
 "bytes": 13054,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281409,10 +281409,10 @@
 "file_name": "95168_2_20051223_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 4,
+"text_chars": 984,
 "truncated": false,
 "bytes": 51069,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281436,11 +281436,11 @@
 "title": "무배당 삼성올라이프 빅세이브보험(0512.6)_4종 · 사업방법서 · 2005-12-23",
 "file_name": "95169_4_20051223_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 5,
+"extractor": "pdftotext",
+"text_chars": 984,
 "truncated": false,
 "bytes": 51069,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281465,10 +281465,10 @@
 "file_name": "95166_2_20060102_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 3191,
 "truncated": false,
 "bytes": 23338,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281493,10 +281493,10 @@
 "file_name": "95166_3_20060102_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 3191,
 "truncated": false,
 "bytes": 23338,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281521,10 +281521,10 @@
 "file_name": "95164_2_20060102_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 2,
+"text_chars": 2085,
 "truncated": false,
 "bytes": 125641,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281549,10 +281549,10 @@
 "file_name": "95167_2_20060102_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 5,
+"text_chars": 2518,
 "truncated": false,
 "bytes": 65277,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281577,10 +281577,10 @@
 "file_name": "95165_4_20060102_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 3508,
 "truncated": false,
 "bytes": 132827,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281633,10 +281633,10 @@
 "file_name": "50901_0_20060401_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 1,
+"text_chars": 504,
 "truncated": false,
 "bytes": 7018,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281661,10 +281661,10 @@
 "file_name": "50902_0_20060401_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 1,
+"text_chars": 696,
 "truncated": false,
 "bytes": 7378,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281688,11 +281688,11 @@
 "title": "[TM]무배당 더블세이프 상해보험(0604.4) · 사업방법서 · 2006-04-03",
 "file_name": "95179_0_20060403_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 6,
+"extractor": "pdftotext",
+"text_chars": 1103,
 "truncated": false,
 "bytes": 112782,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281716,11 +281716,11 @@
 "title": "[TM]무배당 우리집 행복만들기보험(0604.1) · 사업방법서 · 2006-04-03",
 "file_name": "95197_0_20060403_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 5,
+"extractor": "pdftotext",
+"text_chars": 434,
 "truncated": false,
 "bytes": 110809,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281744,11 +281744,11 @@
 "title": "[TM]무배당 쿼터백 상해보험(0604.4) · 사업방법서 · 2006-04-03",
 "file_name": "95178_0_20060403_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 1126,
 "truncated": false,
 "bytes": 9352,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281773,10 +281773,10 @@
 "file_name": "95190_2_20060403_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 4420,
 "truncated": false,
 "bytes": 29041,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281800,11 +281800,11 @@
 "title": "무배당 삼성명품 의료보장보험(0604.1) · 사업방법서 · 2006-04-03",
 "file_name": "95196_0_20060403_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 9,
+"extractor": "pdftotext",
+"text_chars": 3309,
 "truncated": false,
 "bytes": 15634,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281829,10 +281829,10 @@
 "file_name": "95191_2_20060403_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 3912,
 "truncated": false,
 "bytes": 27247,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281856,11 +281856,11 @@
 "title": "무배당 삼성명품모아드림보험(0604)_1종~4종 · 사업방법서 · 2006-04-03",
 "file_name": "95198_0_20060403_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 1954,
 "truncated": false,
 "bytes": 10058,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281884,11 +281884,11 @@
 "title": "무배당 삼성올라이프 CI보험(0604.3) · 사업방법서 · 2006-04-03",
 "file_name": "95183_0_20060403_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 11,
+"extractor": "pdftotext",
+"text_chars": 3907,
 "truncated": false,
 "bytes": 108639,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281913,10 +281913,10 @@
 "file_name": "95175_0_20060403_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 1,
+"text_chars": 663,
 "truncated": false,
 "bytes": 113909,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281940,11 +281940,11 @@
 "title": "무배당 삼성올라이프 마이홈안심보험(0604.6) · 사업방법서 · 2006-04-03",
 "file_name": "95174_0_20060403_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 9,
+"extractor": "pdftotext",
+"text_chars": 1974,
 "truncated": false,
 "bytes": 11101,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281968,11 +281968,11 @@
 "title": "무배당 삼성올라이프 메디플러스자녀보험(0604.3) · 사업방법서 · 2006-04-03",
 "file_name": "95188_0_20060403_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 3229,
 "truncated": false,
 "bytes": 16056,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -281996,11 +281996,11 @@
 "title": "무배당 삼성올라이프 베스트파트너보험(0604.4) · 사업방법서 · 2006-04-03",
 "file_name": "95180_0_20060403_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 2891,
 "truncated": false,
 "bytes": 12711,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282025,10 +282025,10 @@
 "file_name": "95192_2_20060403_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 5,
+"text_chars": 985,
 "truncated": false,
 "bytes": 51016,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282053,10 +282053,10 @@
 "file_name": "95193_4_20060403_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 5,
+"text_chars": 985,
 "truncated": false,
 "bytes": 51016,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282080,11 +282080,11 @@
 "title": "무배당 삼성올라이프 안심보험(0604.2)_2종 · 사업방법서 · 2006-04-03",
 "file_name": "95186_2_20060403_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 9,
+"extractor": "pdftotext",
+"text_chars": 3260,
 "truncated": false,
 "bytes": 15150,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282108,11 +282108,11 @@
 "title": "무배당 삼성올라이프 운전자상해보험(0604.4) · 사업방법서 · 2006-04-03",
 "file_name": "95172_0_20060403_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 8,
+"extractor": "pdftotext",
+"text_chars": 1608,
 "truncated": false,
 "bytes": 11388,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282136,11 +282136,11 @@
 "title": "무배당 삼성올라이프 웰빙종합보험(0604.3) · 사업방법서 · 2006-04-03",
 "file_name": "95182_0_20060403_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 12,
+"extractor": "pdftotext",
+"text_chars": 2998,
 "truncated": false,
 "bytes": 13476,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282164,11 +282164,11 @@
 "title": "무배당 삼성올라이프 의료보험(0604.6) · 사업방법서 · 2006-04-03",
 "file_name": "95173_0_20060403_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 9,
+"extractor": "pdftotext",
+"text_chars": 3299,
 "truncated": false,
 "bytes": 15658,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282192,11 +282192,11 @@
 "title": "무배당 삼성해피콜보험(0604.3) · 사업방법서 · 2006-04-03",
 "file_name": "95189_0_20060403_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 2,
+"extractor": "pdftotext",
+"text_chars": 798,
 "truncated": false,
 "bytes": 8341,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282221,10 +282221,10 @@
 "file_name": "95177_1_20060403_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 2,
+"text_chars": 1351,
 "truncated": false,
 "bytes": 12018,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282248,11 +282248,11 @@
 "title": "무배당 캐치투보장보험(0604.5)_2종 · 사업방법서 · 2006-04-03",
 "file_name": "95177_2_20060403_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 1351,
 "truncated": false,
 "bytes": 12018,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282276,11 +282276,11 @@
 "title": "프라임 에이스 운전자보험(0604.7)_2종 · 사업방법서 · 2006-04-03",
 "file_name": "94014_2_20060403_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 883,
 "truncated": false,
 "bytes": 8905,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282304,11 +282304,11 @@
 "title": "[방카]무배당 삼성명품 패밀리가드보험I(0604) · 사업방법서 · 2006-04-17",
 "file_name": "95201_0_20060417_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 5,
+"extractor": "pdftotext",
+"text_chars": 1021,
 "truncated": false,
 "bytes": 118794,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282332,11 +282332,11 @@
 "title": "[방카]무배당 삼성명품 패밀리가드보험II(0604) · 사업방법서 · 2006-04-17",
 "file_name": "95202_0_20060417_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 5,
+"extractor": "pdftotext",
+"text_chars": 1044,
 "truncated": false,
 "bytes": 118518,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282361,10 +282361,10 @@
 "file_name": "95203_1_20060713_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 2,
+"text_chars": 1843,
 "truncated": false,
 "bytes": 11719,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282388,11 +282388,11 @@
 "title": "무배당 삼성올라이프 탑운전자보험(0607.1)_4종 금리연동형-영업용운전자 · 사업방법서 · 2006-07-13",
 "file_name": "95204_4_20060713_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 6,
+"extractor": "pdftotext",
+"text_chars": 1843,
 "truncated": false,
 "bytes": 11719,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282416,11 +282416,11 @@
 "title": "[TM]무배당 삼성명품 의료보험(0607.1) · 사업방법서 · 2006-07-18",
 "file_name": "95210_0_20060718_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 8,
+"extractor": "pdftotext",
+"text_chars": 2680,
 "truncated": false,
 "bytes": 12864,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282444,11 +282444,11 @@
 "title": "무배당 삼성올라이프 명가(名家)보험(0610.1) · 사업방법서 · 2006-10-23",
 "file_name": "95212_0_20061023_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 6,
+"extractor": "pdftotext",
+"text_chars": 1452,
 "truncated": false,
 "bytes": 10029,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282472,11 +282472,11 @@
 "title": "[TM]무배당 더블세이프 상해보험(0704.5) · 사업방법서 · 2007-04-02",
 "file_name": "95229_0_20070402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 6,
+"extractor": "pdftotext",
+"text_chars": 1125,
 "truncated": false,
 "bytes": 117852,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282500,11 +282500,11 @@
 "title": "[TM]무배당 삼성명품 의료보험(0704.2) · 사업방법서 · 2007-04-02",
 "file_name": "95232_0_20070402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 3407,
 "truncated": false,
 "bytes": 124842,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282528,11 +282528,11 @@
 "title": "[TM]무배당 우리집 행복만들기보험(0704.2) · 사업방법서 · 2007-04-02",
 "file_name": "95231_0_20070402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 5,
+"extractor": "pdftotext",
+"text_chars": 434,
 "truncated": false,
 "bytes": 110182,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282557,10 +282557,10 @@
 "file_name": "95227_1_20070402_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 2,
+"text_chars": 1127,
 "truncated": false,
 "bytes": 118513,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282584,11 +282584,11 @@
 "title": "[TM]무배당 캐치투보장보험(0704.6)_2종 · 사업방법서 · 2007-04-02",
 "file_name": "95227_2_20070402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 1127,
 "truncated": false,
 "bytes": 118513,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282612,11 +282612,11 @@
 "title": "[TM]무배당 쿼터백 상해보험(0704.5) · 사업방법서 · 2007-04-02",
 "file_name": "95228_0_20070402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 1126,
 "truncated": false,
 "bytes": 9581,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282641,10 +282641,10 @@
 "file_name": "95238_0_20070402_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 5,
+"text_chars": 7018,
 "truncated": false,
 "bytes": 177956,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282669,10 +282669,10 @@
 "file_name": "95239_0_20070402_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 2,
+"text_chars": 1172,
 "truncated": false,
 "bytes": 121348,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282697,10 +282697,10 @@
 "file_name": "95240_0_20070402_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 2,
+"text_chars": 1219,
 "truncated": false,
 "bytes": 121434,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282725,10 +282725,10 @@
 "file_name": "95222_0_20070402_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 1,
+"text_chars": 663,
 "truncated": false,
 "bytes": 114984,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282752,11 +282752,11 @@
 "title": "무배당 삼성올라이프 마이홈안심보험(0704.7) · 사업방법서 · 2007-04-02",
 "file_name": "95221_0_20070402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 2122,
 "truncated": false,
 "bytes": 11367,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282780,11 +282780,11 @@
 "title": "무배당 삼성올라이프 메디플러스자녀보험(0704.4) · 사업방법서 · 2007-04-02",
 "file_name": "95215_0_20070402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 13,
+"extractor": "pdftotext",
+"text_chars": 4808,
 "truncated": false,
 "bytes": 18200,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282808,11 +282808,11 @@
 "title": "무배당 삼성올라이프 명가(名家)보험(0704.2) · 사업방법서 · 2007-04-02",
 "file_name": "95223_0_20070402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 6,
+"extractor": "pdftotext",
+"text_chars": 1410,
 "truncated": false,
 "bytes": 10015,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282837,10 +282837,10 @@
 "file_name": "95224_2_20070402_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 2,
+"text_chars": 966,
 "truncated": false,
 "bytes": 9933,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282864,11 +282864,11 @@
 "title": "무배당 삼성올라이프 빅세이브보험(0704.8)_4종 · 사업방법서 · 2007-04-02",
 "file_name": "95225_4_20070402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 5,
+"extractor": "pdftotext",
+"text_chars": 966,
 "truncated": false,
 "bytes": 9933,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282892,11 +282892,11 @@
 "title": "무배당 삼성올라이프 의료보험(0704.7) · 사업방법서 · 2007-04-02",
 "file_name": "95216_0_20070402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 5,
+"extractor": "pdftotext",
+"text_chars": 4229,
 "truncated": false,
 "bytes": 16006,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282921,10 +282921,10 @@
 "file_name": "95214_1_20070402_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 2,
+"text_chars": 1799,
 "truncated": false,
 "bytes": 11652,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282948,11 +282948,11 @@
 "title": "무배당 삼성올라이프 탑운전자보험(0704.2)_4종 금리연동형-영업용운전자 · 사업방법서 · 2007-04-02",
 "file_name": "95213_4_20070402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 1799,
 "truncated": false,
 "bytes": 11652,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -282976,11 +282976,11 @@
 "title": "프라임 에이스 운전자보험(0704.8)_2종 · 사업방법서 · 2007-04-02",
 "file_name": "94015_2_20070402_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 899,
 "truncated": false,
 "bytes": 9074,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283004,11 +283004,11 @@
 "title": "[방카]무배당 삼성명품 자녀보장보험(0705) · 사업방법서 · 2007-06-04",
 "file_name": "95236_0_20070604_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 3665,
 "truncated": false,
 "bytes": 24510,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283060,11 +283060,11 @@
 "title": "[TM]무배당 우리집 행복만들기보험(0707.3) · 사업방법서 · 2007-07-12",
 "file_name": "95243_0_20070712_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 4,
+"extractor": "pdftotext",
+"text_chars": 450,
 "truncated": false,
 "bytes": 109720,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283117,10 +283117,10 @@
 "file_name": "95257_1_20071001_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 2,
+"text_chars": 1203,
 "truncated": false,
 "bytes": 10421,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283144,11 +283144,11 @@
 "title": "[TM]무배당 캐치투보장보험(0710.7)_2종 · 사업방법서 · 2007-10-01",
 "file_name": "95257_2_20071001_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 1203,
 "truncated": false,
 "bytes": 10421,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283173,10 +283173,10 @@
 "file_name": "95265_1_20071001_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 5,
+"text_chars": 5795,
 "truncated": false,
 "bytes": 41994,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283201,10 +283201,10 @@
 "file_name": "95266_1_20071001_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 7,
+"text_chars": 8753,
 "truncated": false,
 "bytes": 185046,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283229,10 +283229,10 @@
 "file_name": "95264_0_20071001_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 3855,
 "truncated": false,
 "bytes": 28522,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283256,11 +283256,11 @@
 "title": "무배당 삼성올라이프 마이홈안심보험(0710.8) · 사업방법서 · 2007-10-01",
 "file_name": "95252_0_20071001_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 2062,
 "truncated": false,
 "bytes": 122779,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283284,11 +283284,11 @@
 "title": "무배당 삼성올라이프 메디플러스자녀보험(0710.5) · 사업방법서 · 2007-10-01",
 "file_name": "95247_0_20071001_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 9,
+"extractor": "pdftotext",
+"text_chars": 4315,
 "truncated": false,
 "bytes": 129616,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283340,11 +283340,11 @@
 "title": "무배당 삼성올라이프 탑운전자보험(0710.3)_2종 금리연동형-영업용운전자 · 사업방법서 · 2007-10-01",
 "file_name": "95246_2_20071001_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 4,
+"extractor": "pdftotext",
+"text_chars": 1701,
 "truncated": false,
 "bytes": 187273,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283368,11 +283368,11 @@
 "title": "프라임 에이스 운전자보험(0710.9)_2종 · 사업방법서 · 2007-10-01",
 "file_name": "94016_2_20071001_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 4,
+"extractor": "pdftotext",
+"text_chars": 926,
 "truncated": false,
 "bytes": 116550,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283397,10 +283397,10 @@
 "file_name": "95267_2_20071015_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 5,
+"text_chars": 5795,
 "truncated": false,
 "bytes": 41994,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283425,10 +283425,10 @@
 "file_name": "95268_2_20071015_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 7,
+"text_chars": 8753,
 "truncated": false,
 "bytes": 185046,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283452,11 +283452,11 @@
 "title": "무배당 삼성 신장기주택마련저축보험(0710.1) · 사업방법서 · 2007-10-15",
 "file_name": "95255_0_20071015_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 9,
+"extractor": "pdftotext",
+"text_chars": 2699,
 "truncated": false,
 "bytes": 14190,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283481,10 +283481,10 @@
 "file_name": "95253_0_20071015_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 1,
+"text_chars": 576,
 "truncated": false,
 "bytes": 112240,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283509,10 +283509,10 @@
 "file_name": "95254_2_20071015_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 2785,
 "truncated": false,
 "bytes": 14054,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283536,11 +283536,11 @@
 "title": "무배당 삼성올라이프 빅세이브플러스보험(0710.1)_4종 확정형비운전자용 · 사업방법서 · 2007-10-15",
 "file_name": "95272_4_20071015_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 6,
+"extractor": "pdftotext",
+"text_chars": 2785,
 "truncated": false,
 "bytes": 14054,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283565,10 +283565,10 @@
 "file_name": "95270_0_20071015_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 2127,
 "truncated": false,
 "bytes": 125328,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283592,11 +283592,11 @@
 "title": "[방카]연금저축손해보험 삼성명품 행복한노후보험(0711) · 사업방법서 · 2007-11-05",
 "file_name": "93031_0_20071105_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 5333,
 "truncated": false,
 "bytes": 17805,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283621,10 +283621,10 @@
 "file_name": "60901_0_20080214_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 2,
+"text_chars": 906,
 "truncated": false,
 "bytes": 174462,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283649,10 +283649,10 @@
 "file_name": "95274_1_20080225_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 5,
+"text_chars": 6519,
 "truncated": false,
 "bytes": 160612,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283677,10 +283677,10 @@
 "file_name": "95275_2_20080225_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 5,
+"text_chars": 6519,
 "truncated": false,
 "bytes": 160612,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283704,11 +283704,11 @@
 "title": "[TM]무배당 더블세이프 상해보험(0804.6) · 사업방법서 · 2008-04-01",
 "file_name": "95293_0_20080401_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 6,
+"extractor": "pdftotext",
+"text_chars": 1232,
 "truncated": false,
 "bytes": 9659,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283760,11 +283760,11 @@
 "title": "[TM]무배당 우리집 행복만들기보험(0804.4) · 사업방법서 · 2008-04-01",
 "file_name": "95296_0_20080401_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 6,
+"extractor": "pdftotext",
+"text_chars": 468,
 "truncated": false,
 "bytes": 7627,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283789,10 +283789,10 @@
 "file_name": "95294_1_20080401_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 2,
+"text_chars": 1241,
 "truncated": false,
 "bytes": 10349,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283816,11 +283816,11 @@
 "title": "[TM]무배당 캐치투보장보험(0804.8)_2종 · 사업방법서 · 2008-04-01",
 "file_name": "95294_2_20080401_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 1241,
 "truncated": false,
 "bytes": 10349,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283844,11 +283844,11 @@
 "title": "[TM]무배당 쿼터백 상해보험(0804.6) · 사업방법서 · 2008-04-01",
 "file_name": "95292_0_20080401_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 7,
+"extractor": "pdftotext",
+"text_chars": 1236,
 "truncated": false,
 "bytes": 9649,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283873,10 +283873,10 @@
 "file_name": "95302_1_20080401_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 5,
+"text_chars": 6573,
 "truncated": false,
 "bytes": 160142,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283901,10 +283901,10 @@
 "file_name": "95303_2_20080401_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 5,
+"text_chars": 6573,
 "truncated": false,
 "bytes": 160142,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283929,10 +283929,10 @@
 "file_name": "95305_1_20080401_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 6,
+"text_chars": 8380,
 "truncated": false,
 "bytes": 179027,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283957,10 +283957,10 @@
 "file_name": "95304_2_20080401_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 6,
+"text_chars": 8380,
 "truncated": false,
 "bytes": 179027,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -283984,11 +283984,11 @@
 "title": "[방카]무배당 삼성명품 자녀보장보험(0804) · 사업방법서 · 2008-04-01",
 "file_name": "95301_0_20080401_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 23,
+"extractor": "pdftotext",
+"text_chars": 7434,
 "truncated": false,
 "bytes": 135989,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284013,10 +284013,10 @@
 "file_name": "95306_0_20080401_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 2,
+"text_chars": 1164,
 "truncated": false,
 "bytes": 119976,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284041,10 +284041,10 @@
 "file_name": "95307_0_20080401_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 2,
+"text_chars": 1227,
 "truncated": false,
 "bytes": 120327,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284068,11 +284068,11 @@
 "title": "무배당 삼성 신장기주택마련저축보험(0804.2) · 사업방법서 · 2008-04-01",
 "file_name": "95290_0_20080401_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 5,
+"extractor": "pdftotext",
+"text_chars": 2706,
 "truncated": false,
 "bytes": 14174,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284097,10 +284097,10 @@
 "file_name": "95286_0_20080401_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 1,
+"text_chars": 576,
 "truncated": false,
 "bytes": 7021,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284124,11 +284124,11 @@
 "title": "무배당 삼성올라이프 마이홈안심보험(0804.9) · 사업방법서 · 2008-04-01",
 "file_name": "95285_0_20080401_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 4,
+"extractor": "pdftotext",
+"text_chars": 2294,
 "truncated": false,
 "bytes": 10491,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284180,11 +284180,11 @@
 "title": "무배당 삼성올라이프 명가(名家)보험(0804.3) · 사업방법서 · 2008-04-01",
 "file_name": "95287_0_20080401_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 3,
+"extractor": "pdftotext",
+"text_chars": 1424,
 "truncated": false,
 "bytes": 10457,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284209,10 +284209,10 @@
 "file_name": "95288_2_20080401_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 2785,
 "truncated": false,
 "bytes": 14080,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284236,11 +284236,11 @@
 "title": "무배당 삼성올라이프 빅세이브플러스보험(0804.2)_4종 확정형비운전자용 · 사업방법서 · 2008-04-01",
 "file_name": "95289_4_20080401_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 6,
+"extractor": "pdftotext",
+"text_chars": 2785,
 "truncated": false,
 "bytes": 14080,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284293,10 +284293,10 @@
 "file_name": "95291_0_20080401_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 2127,
 "truncated": false,
 "bytes": 11639,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284348,11 +284348,11 @@
 "title": "무배당 삼성올라이프 탑운전자보험(0804.4)_2종 -영업용운전자 · 사업방법서 · 2008-04-01",
 "file_name": "95276_2_20080401_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 11,
+"extractor": "pdftotext",
+"text_chars": 1518,
 "truncated": false,
 "bytes": 10842,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284376,11 +284376,11 @@
 "title": "프라임 에이스 운전자보험(0804.10)_2종 · 사업방법서 · 2008-04-01",
 "file_name": "94017_2_20080401_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 4,
+"extractor": "pdftotext",
+"text_chars": 1007,
 "truncated": false,
 "bytes": 9885,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284460,11 +284460,11 @@
 "title": "무배당 삼성올라이프 탑운전자보험(0809.5)_2종 -영업용운전자 · 사업방법서 · 2008-09-01",
 "file_name": "95315_2_20080901_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 10,
+"extractor": "pdftotext",
+"text_chars": 5234,
 "truncated": false,
 "bytes": 128804,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284517,10 +284517,10 @@
 "file_name": "95333_1_20081229_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 5,
+"text_chars": 6506,
 "truncated": false,
 "bytes": 44597,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284545,10 +284545,10 @@
 "file_name": "95334_2_20081229_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 5,
+"text_chars": 6506,
 "truncated": false,
 "bytes": 44597,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284572,11 +284572,11 @@
 "title": "무배당 삼성 신장기주택마련저축보험(0811.3) · 사업방법서 · 2008-12-29",
 "file_name": "95326_0_20081229_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 5,
+"extractor": "pdftotext",
+"text_chars": 2707,
 "truncated": false,
 "bytes": 13682,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284601,10 +284601,10 @@
 "file_name": "95322_3_20081229_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 8,
+"text_chars": 8711,
 "truncated": false,
 "bytes": 28901,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284629,10 +284629,10 @@
 "file_name": "95324_2_20081229_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 2786,
 "truncated": false,
 "bytes": 14263,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284656,11 +284656,11 @@
 "title": "무배당 삼성올라이프 빅세이브플러스보험(0811.3)_4종 확정형비운전자용 · 사업방법서 · 2008-12-29",
 "file_name": "95325_4_20081229_file2.pdf",
 "format": "pdf",
-"extractor": "pdf_ocr",
-"text_chars": 6,
+"extractor": "pdftotext",
+"text_chars": 2786,
 "truncated": false,
 "bytes": 14263,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284685,10 +284685,10 @@
 "file_name": "95323_0_20081229_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 2127,
 "truncated": false,
 "bytes": 11652,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284713,10 +284713,10 @@
 "file_name": "95337_1_20090202_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 8,
+"text_chars": 11024,
 "truncated": false,
 "bytes": 101448,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284741,10 +284741,10 @@
 "file_name": "95338_2_20090202_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 8,
+"text_chars": 11024,
 "truncated": false,
 "bytes": 101448,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284769,10 +284769,10 @@
 "file_name": "95339_0_20090202_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 3,
+"text_chars": 8124,
 "truncated": false,
 "bytes": 45025,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284797,10 +284797,10 @@
 "file_name": "95340_0_20090202_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 2,
+"text_chars": 3032,
 "truncated": false,
 "bytes": 15725,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],
@@ -284825,10 +284825,10 @@
 "file_name": "95341_0_20090202_file2.pdf",
 "format": "pdf",
 "extractor": "pdftotext",
-"text_chars": 5,
+"text_chars": 3047,
 "truncated": false,
 "bytes": 61202,
-"low_value": true,
+"low_value": false,
 "document_kinds": [
 "business_method"
 ],

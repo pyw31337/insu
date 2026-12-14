@@ -104,3 +104,9 @@ sqlite3 "$VAULT/services/insu/data/terms_work/terms_fts.sqlite" \
   `hp/cdhi0030.do`(판매중)는 상품 목록을 JS로 그리고(분류·상품명·판매기간·요약서/방법서/약관 버튼),
   파일은 `/repo/DigitalPlattform/cdh/cdhi/gd/pr/__media|__etc/…pdf` 정적 경로이며 버튼 `data-url` 에 들어 있다.
   행의 "상세내용 보기"를 펼치면 판매기간별 이력이 나오는데 그 요청은 아직 확인하지 못했다(목록은 별도 XHR 없이 렌더링).
+
+## 2026-12-14 PDF 텍스트 추출 주의 (한글 글꼴 미내장 문서)
+삼성화재 등 일부 PDF 는 한글 글꼴을 내장하지 않아 poppler-data(한글 CMap)가 없으면 `pdftotext` 가 빈 글자를 내고,
+OCR 로도 쓰레기 글자가 나온다(이미지 PDF 가 아님). 추출 환경에 `poppler-data` 를 설치한 뒤
+`python3 scripts/insu/terms/reextract_pdftotext.py --insurer <id>` 로 재추출한다. 삼성화재 1,100건 중 437건이 이 방법으로 늘었다.
+가입연령 표 형식은 상품마다 달라 빌더 정규식이 읽지 못하는 문서가 남아 있다(삼성화재 가입연령 미확보 409/891).
