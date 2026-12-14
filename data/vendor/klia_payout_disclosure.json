@@ -28,8 +28,8 @@
   {"insurer":"메트라이프생명","no_pay_rate":1.38,"cancel_after_claim":0.25,"fast_pay_ratio":94.9,"fast_pay_days":0.67,"extra_pay_ratio":3.80,"extra_pay_days":9.26},
   {"insurer":"동양생명","no_pay_rate":0.99,"cancel_after_claim":0.71,"fast_pay_ratio":90.9,"fast_pay_days":0.90,"extra_pay_ratio":7.55,"extra_pay_days":5.96},
   {"insurer":"처브라이프생명","no_pay_rate":0.00,"cancel_after_claim":0.00,"fast_pay_ratio":90.0,"fast_pay_days":0.58,"extra_pay_ratio":10.00,"extra_pay_days":8.50},
-  {"insurer":"BNP파리바카디프생명","no_pay_rate":19.05,"cancel_after_claim":19.05,"fast_pay_ratio":58.8,"fast_pay_days":1.30,"extra_pay_ratio":41.18,"extra_pay_days":10.29},
+  {"insurer":"BNP파리바카디프생명","small_sample":true,"no_pay_rate":19.05,"cancel_after_claim":19.05,"fast_pay_ratio":58.8,"fast_pay_days":1.30,"extra_pay_ratio":41.18,"extra_pay_days":10.29},
   {"insurer":"합계","no_pay_rate":1.03,"cancel_after_claim":0.54,"fast_pay_ratio":93.3,"fast_pay_days":0.72,"extra_pay_ratio":3.44,"extra_pay_days":6.18}
  ],
- "caveat": "표본이 작은 회사(예: 카디프생명)의 비율은 몇 건 차이로 크게 흔들립니다. 순위는 회사 간 비교가 아니라 규모 대비 추세를 보는 참고값입니다."
+ "caveat": "표본이 작은 회사(예: 카디프생명)의 비율은 몇 건 차이로 크게 흔들립니다. 청구건수(분모)가 공개되지 않아 분모 미공개로 병기하고, 소표본으로 확인된 회사는 부지급률 순위에서 제외해 약화 표시합니다. 순위는 회사 간 비교가 아니라 규모 대비 추세를 보는 참고값입니다."
 }
