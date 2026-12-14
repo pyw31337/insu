@@ -180,10 +180,10 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261209p"></script>
+<script src="js/v3.js?v=20261215b"></script>
 <script>
 (function () {
-  const { $, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, tip, icon, logoHTML, initHeader } = window.LI;
+  const { $, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, tip, icon, logoHTML, initHeader, sampleGuard, payoutDenominator } = window.LI;
   initHeader("home");
 
   document.getElementById("heroForm").addEventListener("submit", (e) => {
@@ -247,8 +247,8 @@
     </article>`;
 
   const insightPayout = (d) => {
-    const all = (d && d.rows) || [];
-    const rows = all.filter((r) => r.insurer !== "합계" && !(r.no_pay_rate === 0 && r.fast_pay_ratio === 0))
+    const all = (d && d.rows) || [];    // 분석 정직 표기 가드: 소표본(small_sample·분모 n<30)은 부지급률 순위에서 제외한다.
+    const rows = all.filter((r) => r.insurer !== "합계" && !(r.no_pay_rate === 0 && r.fast_pay_ratio === 0) && !r.small_sample && sampleGuard(payoutDenominator(r)).level !== "suppress" && sampleGuard(payoutDenominator(r)).level !== "weak")
       .sort((a, b) => a.no_pay_rate - b.no_pay_rate);
     const total = all.find((r) => r.insurer === "합계");
     if (!rows.length || !total) return "";
@@ -257,7 +257,7 @@
       `${d.source} ${d.as_of} · ${d.basis}. ${d.metric_note} ${d.caveat}`,
       "rankings.html",
       `${esc(low.insurer)} <b>${low.no_pay_rate.toFixed(2)}%</b>`,
-      `가장 낮음 · 전체 합계 ${total.no_pay_rate.toFixed(2)}%`,
+      `가장 낮음(소표본 순위 제외) · 전체 합계 ${total.no_pay_rate.toFixed(2)}% · 분모(청구건수) ${payoutDenominator(low) == null ? "미공개" : "n=" + fmtNum(payoutDenominator(low)) + "건"}`,
       "순위 전체 보기");
   };
 
@@ -269,7 +269,7 @@
       `${d.life.source.name} · ${d.life.period.label}. 개인보험(보장성+저축성) 신계약 건수 기준입니다.`,
       "rankings.html",
       `${esc(top.insurer)} <b>${fmtNum(top.value)}건</b>`,
-      `개인보험 신계약 · 점유율 ${Number(top.share).toFixed(1)}%`,
+      `개인보험 신계약 · 점유율 ${Number(top.share).toFixed(1)}%(분모: 전체 개인보험 신계약)`,
       "판매실적 순위 보기");
   };
 

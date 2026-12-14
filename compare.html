@@ -142,10 +142,10 @@
 <div id="site-header"></div>
 <main id="app"><div class="container"><div class="loading-block">보장 데이터를 불러오는 중…</div></div></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261209p"></script>
+<script src="js/v3.js?v=20261215b"></script>
 <script>
 (function () {
-  const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, tip, initHeader, logoHTML, insBrand, lockPicker } = window.LI;
+  const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, tip, initHeader, logoHTML, insBrand, lockPicker, sampleGuard } = window.LI;
   initHeader("compare");
   const app = $("#app");
   const params = new URLSearchParams(location.search);
@@ -371,8 +371,7 @@
       const cell = covCell(d, key);
       if (!cell) { missing.push(key); continue; }
       if (!cell.stat) continue;
-      const p = cell.stat.topPct;
-      if (cell.stat.n < 5) continue; // 표본이 너무 적으면 장단점으로 말하지 않는다
+      const p = cell.stat.topPct;      if (!sampleGuard(cell.stat.n).showValue) continue; // 분석 정직 표기 가드: 분모 n<10이면 장단점으로 말하지 않는다
       if (p <= 25) good.push({ key, cell, p });
       else if (p >= 60) bad.push({ key, cell, p });
     }
@@ -475,14 +474,12 @@
       const s = strengths(d, axis);
       const lines = [];
       s.good.slice(0, 2).forEach(({ key, cell }) => {
-        const r = rankLabel(cell.stat);
-        lines.push(`<div class="cmpv-line cmpv-line--good"><i>▲</i><span><b>${esc(labelOf(key))}</b> ${fmtWon(cell.won, cell.unit)} — ${r.text}</span></div>`);
+        const r = rankLabel(cell.stat);        lines.push(`<div class="cmpv-line cmpv-line--good"${sampleGuard(cell.stat.n).level === "weak" ? ' style="opacity:.55"' : ""}><i>▲</i><span><b>${esc(labelOf(key))}</b> ${fmtWon(cell.won, cell.unit)} — ${r.text} (분모 n=${fmtNum(cell.stat.n)}개${sampleGuard(cell.stat.n).level === "weak" ? " · 소표본" : ""})</span></div>`);
       });
       s.bad.slice(0, 2).forEach(({ key, cell }) => {
         const r = rankLabel(cell.stat);
         const ratio = cell.stat.med ? Math.round((cell.won / cell.stat.med) * 100) : null;
-        const gap = ratio && Math.abs(ratio - 100) >= 15 ? ` (중앙값의 ${ratio}%)` : "";
-        lines.push(`<div class="cmpv-line cmpv-line--bad"><i>▼</i><span><b>${esc(labelOf(key))}</b> ${fmtWon(cell.won, cell.unit)} — ${r.text}${gap}</span></div>`);
+        const gap = ratio && Math.abs(ratio - 100) >= 15 ? ` (중앙값의 ${ratio}%)` : "";        lines.push(`<div class="cmpv-line cmpv-line--bad"${sampleGuard(cell.stat.n).level === "weak" ? ' style="opacity:.55"' : ""}><i>▼</i><span><b>${esc(labelOf(key))}</b> ${fmtWon(cell.won, cell.unit)} — ${r.text} (분모 n=${fmtNum(cell.stat.n)}개${sampleGuard(cell.stat.n).level === "weak" ? " · 소표본" : ""})${gap}</span></div>`);
       });
       if (!s.hasAny) {
         lines.push(`<div class="cmpv-line cmpv-line--none"><i>·</i><span>요약서 보장표를 아직 읽지 못했습니다 — 아래 표에서 담보별로 확인되지 않은 이유가 표시됩니다.</span></div>`);
@@ -576,16 +573,19 @@
     }
     const st = cell.stat;
     let badge = "";
-    let barCls = "";
-    if (st) {
-      const r = rankLabel(st);
-      badge = `<span class="cmpv-rank cmpv-rank--${r.cls === "top" ? "top" : r.cls === "low" ? "low" : "mid"}">${r.text}</span>`;
-      barCls = r.cls === "top" ? "is-top" : r.cls === "low" ? "is-low" : "";
+    let barCls = "";    if (st) {
+      const g = sampleGuard(st.n); // 분석 정직 표기 가드: 분모 n<10 동종 위치 미표시, 10~29 약화 표시, 분모 병기
+      if (!g.showValue) {
+        badge = `<span class="cmpv-rank cmpv-rank--mid" style="opacity:.55">표본 부족 · 분모 n=${fmtNum(st.n)}개 · 동종 위치 미표시</span>`;
+      } else {
+        const r = rankLabel(st);
+        badge = `<span class="cmpv-rank cmpv-rank--${r.cls === "top" ? "top" : r.cls === "low" ? "low" : "mid"}"${g.level === "weak" ? ' style="opacity:.55"' : ""}>${r.text} · 분모 n=${fmtNum(st.n)}개${g.level === "weak" ? " · 소표본" : ""}</span>`;
+        barCls = r.cls === "top" ? "is-top" : r.cls === "low" ? "is-low" : "";
+      }
     }
     const pct = st && st.max ? Math.max(4, Math.round((cell.won / st.max) * 100)) : 0;
     const link = cell.page && d.cov_doc ? `<a class="cmpv-src" href="${esc(d.cov_doc)}#page=${cell.page}" target="_blank" rel="noopener">요약서 p.${cell.page}</a>` : "";
-    const note = cell.note ? `<div class="cmpv-none" style="margin-top:4px">${esc(cell.note)}</div>` : "";
-    const med = st && st.med ? `<div class="cmpv-none" style="margin-top:4px">중앙값 ${fmtWon(st.med, cell.unit)}</div>` : "";
+    const note = cell.note ? `<div class="cmpv-none" style="margin-top:4px">${esc(cell.note)}</div>` : "";    const med = st && st.med && sampleGuard(st.n).showValue ? `<div class="cmpv-none" style="margin-top:4px${sampleGuard(st.n).level === "weak" ? ";opacity:.55" : ""}">중앙값 ${fmtWon(st.med, cell.unit)} (분모 n=${fmtNum(st.n)}개${sampleGuard(st.n).level === "weak" ? " · 소표본" : ""})</div>` : "";
     return `<div class="cmpv-cov">${fmtWon(cell.won, cell.unit)}</div>
       ${badge}${barCls || st ? `<div class="cmpv-bar"><i class="${barCls}" style="width:${pct}%"></i></div>` : ""}
       ${med}${note}${link}`;
