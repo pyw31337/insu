@@ -67213,5 +67213,725 @@
   "etag": null,
   "last_modified": null,
   "error": "HTTPSConnectionPool(host='www.kbinsure.co.kr', port=443): Max retries exceeded with url: /CG802030003.ec?fileNm=20260101_15202_1.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kbinsure."
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=489338&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": null,
+  "status": "error",
+  "bytes": null,
+  "at": "2026-12-14T22:05:37+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": "HTTPSConnectionPool(host='www.aig.co.kr', port=443): Max retries exceeded with url: /downLoadFiles.do?fileId=489338&fileSeq=1&fileType=&fileGb=&viewType= (Caused by NameResolutionError(\"HTTPSConnectio"
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/d879e34c19f7a6cc2721afb7dd96b28c.pdf": {
+  "sha256": "30222345eb837226f139d997d1086ae6f08c309847c7bd0118a0abe5fa43024f",
+  "status": "ok",
+  "bytes": 2545554,
+  "at": "2026-12-14T22:05:38+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=15296&seq=5": {
+  "sha256": "14e6372cdb85ffe30d58fce9d97ed49e2ddd9fb5dfc1e3e25d543ce0178a3429",
+  "status": "ok",
+  "bytes": 90799,
+  "at": "2026-12-14T22:05:40+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/CM_C_YAK.pdf": {
+  "sha256": "07caee056eddf7c1e6cd4552c58192f01165ec9cd599851775dc8353eb87cfe4",
+  "status": "ok",
+  "bytes": 5050468,
+  "at": "2026-12-14T22:05:41+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31290%2800%29_20261101.pdf": {
+  "sha256": "0b3c758d40cf4b68c938b68a3cfcceda65dd5e7eefe3308595780b2d8b68e7db",
+  "status": "ok",
+  "bytes": 5665798,
+  "at": "2026-12-14T22:05:44+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31265%2801%29_20261101.pdf": {
+  "sha256": "973eef8977b9ccfdc440e4123134e3344e9bdee6997470a97eb719a913cc7e64",
+  "status": "ok",
+  "bytes": 4222324,
+  "at": "2026-12-14T22:05:52+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20072_0_20261111_file1.pdf": {
+  "sha256": "a73534710fc941f8af448eec761732e765ad87b778f8fb2514e5855bf10903c3",
+  "status": "ok",
+  "bytes": 12825359,
+  "at": "2026-12-14T22:05:55+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/c628655a1dc091cb87aaf97100d95544.pdf": {
+  "sha256": "b7784e0d2f9108e6b6070745f667012a42fcf0427727ce0b09d195598aec0fd1",
+  "status": "ok",
+  "bytes": 1318807,
+  "at": "2026-12-14T22:05:57+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=489341&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": null,
+  "status": "error",
+  "bytes": null,
+  "at": "2026-12-14T22:06:00+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": "HTTPSConnectionPool(host='www.aig.co.kr', port=443): Max retries exceeded with url: /downLoadFiles.do?fileId=489341&fileSeq=1&fileType=&fileGb=&viewType= (Caused by NameResolutionError(\"HTTPSConnectio"
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/3n5_a_yak.pdf": {
+  "sha256": "ce70ce8afc1b599c6fc31bf180be65b9dc2024930a3a2e83a6a86361a50c64d9",
+  "status": "ok",
+  "bytes": 31386582,
+  "at": "2026-12-14T22:06:01+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=45599&seq=1": {
+  "sha256": "7b757c74cb781798a2f00fc8001825a6b251279ad561e8043456afd1d8c77373",
+  "status": "ok",
+  "bytes": 169588,
+  "at": "2026-12-14T22:06:02+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20082_0_20261111_file1.pdf": {
+  "sha256": "a73534710fc941f8af448eec761732e765ad87b778f8fb2514e5855bf10903c3",
+  "status": "ok",
+  "bytes": 12825359,
+  "at": "2026-12-14T22:06:08+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31289%2800%29_20261101.pdf": {
+  "sha256": "a4bb9574fd6cf5aa9713cac1255dedd2bfe145cf18c5c406896573b6a283a6ac",
+  "status": "ok",
+  "bytes": 5665479,
+  "at": "2026-12-14T22:06:17+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20051_0_20261111_file1.pdf": {
+  "sha256": "ca7f8fd3beb10b1eaba4d0acc54e930c8fd9ae15ee0b578b7796c6e1eec722d4",
+  "status": "ok",
+  "bytes": 5834339,
+  "at": "2026-12-14T22:06:25+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/87b95b099ee79988d448e40c25848a98.pdf": {
+  "sha256": "b4823d3a6ac49365965bb42e2686aeb181d463d8d41917fb541e64cad03a3785",
+  "status": "ok",
+  "bytes": 812356,
+  "at": "2026-12-14T22:06:28+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/3N10_A_YAK.pdf": {
+  "sha256": "665c73203baebad436cd4afd137ab96bc5cce7d2c7f26c972158022aa0233584",
+  "status": "ok",
+  "bytes": 30316538,
+  "at": "2026-12-14T22:06:31+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=478005&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "0b37a78b70155781964fb4afbd900724870c219b5b481250e91ca713202ab935",
+  "status": "ok",
+  "bytes": 9949266,
+  "at": "2026-12-14T22:06:56+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F179661319169795.pdf&TYPE=filedownX&FILE_EXT_NAME=%EC%8B%A4%EC%86%90%EC%9D%98%EB%A3%8C%EB%B9%84%EB%B3%B4%EC%9E%A5+%EA%B3%84%EC%95%BD%EC%A0%84%ED%99%98%EC%A0%9C%EB%8F%84%E2%85%A3%2826.11%29+%ED%8A%B9%EB%B3%84%EC%95%BD%EA%B4%80.pdf": {
+  "sha256": null,
+  "status": "error",
+  "bytes": null,
+  "at": "2026-12-14T22:07:31+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": "HTTPSConnectionPool(host='www.heungkukfire.co.kr', port=443): Max retries exceeded with url: /common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F179661319169795.pdf&"
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=42570&seq=6": {
+  "sha256": "97eb90d872cb0f44d8d5de93be2d9969d6bff8314186fa81972a2d2d391bbabc",
+  "status": "ok",
+  "bytes": 169176,
+  "at": "2026-12-14T22:07:32+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20260312_15202_1.pdf": {
+  "sha256": null,
+  "status": "error",
+  "bytes": null,
+  "at": "2026-12-14T22:07:37+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": "HTTPSConnectionPool(host='www.kbinsure.co.kr', port=443): Max retries exceeded with url: /CG802030003.ec?fileNm=20260312_15202_1.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kbinsure."
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31257%2801%29_20261101.pdf": {
+  "sha256": "1b93e4cebf2d5ab7c1878c7cdad06b7715946d3480c29f5f09569c6d9150b59e",
+  "status": "ok",
+  "bytes": 4222758,
+  "at": "2026-12-14T22:07:41+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1794469363254312.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5Good+%EA%B3%A0%EB%8B%B9%EC%A7%80+3.10.5+%EA%B0%84%ED%8E%B8%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%98%2826.11%29+2%EC%A2%85_%EC%95%BD%EA%B4%80.pdf": {
+  "sha256": null,
+  "status": "error",
+  "bytes": null,
+  "at": "2026-12-14T22:07:41+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": "HTTPSConnectionPool(host='www.heungkukfire.co.kr', port=443): Max retries exceeded with url: /common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1794469363254312.pdf"
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/de6ca7ff012ca89b005ee382d4d33664.pdf": {
+  "sha256": "205d683ea4ea8703364e1cd41f10713048e40dcd565640f1df5aae03074b0358",
+  "status": "ok",
+  "bytes": 1958881,
+  "at": "2026-12-14T22:07:46+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20071_0_20261111_file1.pdf": {
+  "sha256": "ca7f8fd3beb10b1eaba4d0acc54e930c8fd9ae15ee0b578b7796c6e1eec722d4",
+  "status": "ok",
+  "bytes": 5834339,
+  "at": "2026-12-14T22:07:48+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20260507_15202_1.pdf": {
+  "sha256": null,
+  "status": "error",
+  "bytes": null,
+  "at": "2026-12-14T22:08:00+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": "HTTPSConnectionPool(host='www.kbinsure.co.kr', port=443): Max retries exceeded with url: /CG802030003.ec?fileNm=20260507_15202_1.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kbinsure."
+ },
+ "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1794469261607402.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5Good+%EA%B3%A0%EB%8B%B9%EC%A7%80+3.10.5+%EA%B0%84%ED%8E%B8%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%98%2826.11%29+1%EC%A2%85_%EC%95%BD%EA%B4%80.pdf": {
+  "sha256": null,
+  "status": "error",
+  "bytes": null,
+  "at": "2026-12-14T22:08:08+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": "HTTPSConnectionPool(host='www.heungkukfire.co.kr', port=443): Max retries exceeded with url: /common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1794469261607402.pdf"
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=45149&seq=3": {
+  "sha256": "228783af0e44213d523c80b3b1263dabcb06fad8bd839bf1b47fa00aa36b0f0a",
+  "status": "ok",
+  "bytes": 169994,
+  "at": "2026-12-14T22:08:09+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/3N10_Y_YAK.pdf": {
+  "sha256": "7d8fb8acb47beb0f55ce756d0b5ab6f50d9c60e7d3e9b07c7f088e426fd58190",
+  "status": "ok",
+  "bytes": 30033086,
+  "at": "2026-12-14T22:08:10+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=478008&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "0b37a78b70155781964fb4afbd900724870c219b5b481250e91ca713202ab935",
+  "status": "ok",
+  "bytes": 9949266,
+  "at": "2026-12-14T22:08:13+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_30591%2816%29_20260701.pdf": {
+  "sha256": "e080fd19f4cf51559e7a168528fe3afe9758f73deddcfdff967e7ae4edeca27e",
+  "status": "ok",
+  "bytes": 2495966,
+  "at": "2026-12-14T22:08:14+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/a35a1310ff6d791d34810fae19cde29c.pdf": {
+  "sha256": "d61d99b6f703c0926eb74830a1ad6e323146d8a754210f7b02af11f8523ea8f7",
+  "status": "ok",
+  "bytes": 1556305,
+  "at": "2026-12-14T22:10:00+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31011%2811%29_20260701.pdf": {
+  "sha256": "e080fd19f4cf51559e7a168528fe3afe9758f73deddcfdff967e7ae4edeca27e",
+  "status": "ok",
+  "bytes": 2495966,
+  "at": "2026-12-14T22:10:01+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://pub.insure.or.kr/FileDown.do?fileNo=46480&seq=1": {
+  "sha256": "ada6c3229657e0671572b549570920a3473c4ac9b7df544a2271e201e1d09c0b",
+  "status": "ok",
+  "bytes": 169199,
+  "at": "2026-12-14T22:10:02+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20081_0_20261111_file1.pdf": {
+  "sha256": "ca7f8fd3beb10b1eaba4d0acc54e930c8fd9ae15ee0b578b7796c6e1eec722d4",
+  "status": "ok",
+  "bytes": 5834339,
+  "at": "2026-12-14T22:10:08+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/forman_yak_08.pdf": {
+  "sha256": "c7d381f8a0d20f52f17c722a941d48f65ebecdaa88e0e6357a4435f0ae9859fe",
+  "status": "ok",
+  "bytes": 25792719,
+  "at": "2026-12-14T22:10:10+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_30565%2816%29_20260701.pdf": {
+  "sha256": "045dd5140f47319b7845d96e520a2f59b9ae41235efcc58e69d4eed16e20f867",
+  "status": "ok",
+  "bytes": 5131200,
+  "at": "2026-12-14T22:10:11+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/5f6fcf5718d85d608a7e67a0df77d457.pdf": {
+  "sha256": "13d70a356ff30b34306aaeecbc0f7c8f6f38f5a5605c8f932e1d37753a26f54d",
+  "status": "ok",
+  "bytes": 306116,
+  "at": "2026-12-14T22:10:13+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/BABY_YAK.pdf": {
+  "sha256": "8ef47192365aa242674a7c72b420b104af0af7d758957d10b9cdb8a3a6343db5",
+  "status": "ok",
+  "bytes": 3575984,
+  "at": "2026-12-14T22:10:14+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/21001_0_20261111_file1.pdf": {
+  "sha256": "ca7f8fd3beb10b1eaba4d0acc54e930c8fd9ae15ee0b578b7796c6e1eec722d4",
+  "status": "ok",
+  "bytes": 5834339,
+  "at": "2026-12-14T22:10:19+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=478011&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "0b37a78b70155781964fb4afbd900724870c219b5b481250e91ca713202ab935",
+  "status": "ok",
+  "bytes": 9949266,
+  "at": "2026-12-14T22:10:34+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=478015&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "5ab818f265a0914c8dc2991b3d6b04032cae2b82ef1e62c7517a02fb377fae54",
+  "status": "ok",
+  "bytes": 9905138,
+  "at": "2026-12-14T22:10:39+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_30727%2813%29_20260701.pdf": {
+  "sha256": "aa3259221686912fff9300abc09945c50f5fcdec6dd67e830f6394a28b42268d",
+  "status": "ok",
+  "bytes": 2470672,
+  "at": "2026-12-14T22:10:40+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20058_0_20261111_file1.pdf": {
+  "sha256": "a73534710fc941f8af448eec761732e765ad87b778f8fb2514e5855bf10903c3",
+  "status": "ok",
+  "bytes": 12825359,
+  "at": "2026-12-14T22:10:56+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/d72639b95fe873c32baafbd827865655.pdf": {
+  "sha256": "c5ffcb5d405c0eac31b630aaef88e8674431b13340f4b241b8cda23b57506edf",
+  "status": "ok",
+  "bytes": 2244268,
+  "at": "2026-12-14T22:11:02+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/FTER_YAK.pdf": {
+  "sha256": "5ccd34314d3a0ee367a8f26f51f1ee9924ed9a0587bee1bdb6fdcbf7bd57b383",
+  "status": "ok",
+  "bytes": 4461584,
+  "at": "2026-12-14T22:11:03+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=480009&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "ad440363a65e6f33143df846f6abc7e10d1d5156898daa2fc8d79fa7e9155d6d",
+  "status": "ok",
+  "bytes": 7824194,
+  "at": "2026-12-14T22:11:22+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1794469334980643.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5Good+%EB%93%A0%EB%93%A0%ED%95%9C+325+%EC%95%94%EB%A7%8C%EC%83%9D%EA%B0%81%ED%95%B4%EB%8F%84+%EA%B0%84%ED%8E%B8%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%98%2826.11%29+2%EC%A2%85_%EC%95%BD%EA%B4%80.pdf": {
+  "sha256": null,
+  "status": "error",
+  "bytes": null,
+  "at": "2026-12-14T22:11:55+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": "HTTPSConnectionPool(host='www.heungkukfire.co.kr', port=443): Max retries exceeded with url: /common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1794469334980643.pdf"
+ },
+ "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20260606_15202_1.pdf": {
+  "sha256": null,
+  "status": "error",
+  "bytes": null,
+  "at": "2026-12-14T22:12:00+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": "HTTPSConnectionPool(host='www.kbinsure.co.kr', port=443): Max retries exceeded with url: /CG802030003.ec?fileNm=20260606_15202_1.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kbinsure."
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31062%2807%29_20260701.pdf": {
+  "sha256": "aa3259221686912fff9300abc09945c50f5fcdec6dd67e830f6394a28b42268d",
+  "status": "ok",
+  "bytes": 2470672,
+  "at": "2026-12-14T22:12:00+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20075_0_20261025_file1.pdf": {
+  "sha256": "9e163a3b856ae035e07addf3ef63e92e4d0fda1a60f663a9be432d022713f45c",
+  "status": "ok",
+  "bytes": 6434571,
+  "at": "2026-12-14T22:12:08+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/CM_INJ_YAK.pdf": {
+  "sha256": "e0b497f68023a545b1d6e2d0427dee22402ece27f8ee61ebbc2f092f150fa32f",
+  "status": "ok",
+  "bytes": 3429313,
+  "at": "2026-12-14T22:14:19+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31232%2800%29_20261123.pdf": {
+  "sha256": "fcb0360227515d487960c5eea4295c85c2c75b2657cdd7b8e894d029f14d21b2",
+  "status": "ok",
+  "bytes": 5028669,
+  "at": "2026-12-14T22:14:20+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/d57baa3e5bea813761a46efa6b5ef21d.pdf": {
+  "sha256": "be0da31d96d596fb06e3b660f46f90cda72de1730f1b5960dfc60e459a54a214",
+  "status": "ok",
+  "bytes": 2147309,
+  "at": "2026-12-14T22:14:22+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20005_0_20261025_file1.pdf": {
+  "sha256": "9e163a3b856ae035e07addf3ef63e92e4d0fda1a60f663a9be432d022713f45c",
+  "status": "ok",
+  "bytes": 6434571,
+  "at": "2026-12-14T22:14:23+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=480012&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "e1bf9f04036667fb1c50cab323ca79bc9359ba2950b2155d611a91df09cc1558",
+  "status": "ok",
+  "bytes": 7824194,
+  "at": "2026-12-14T22:14:28+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/6734ccec6379e0778728e756a492d316.pdf": {
+  "sha256": "692425cba0cf3b69b5407063d5ee3a0ce3767cac1def51aa95fd83d1c659b1bc",
+  "status": "ok",
+  "bytes": 2150303,
+  "at": "2026-12-14T22:14:33+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20085_0_20261025_file1.pdf": {
+  "sha256": "9e163a3b856ae035e07addf3ef63e92e4d0fda1a60f663a9be432d022713f45c",
+  "status": "ok",
+  "bytes": 6434571,
+  "at": "2026-12-14T22:14:34+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/1_care_silson_5_2605_yak.pdf": {
+  "sha256": "023947e205911a371a23cda48aaa27ced410f3a8989431bd42586b2a90bbec78",
+  "status": "ok",
+  "bytes": 3623168,
+  "at": "2026-12-14T22:14:36+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31228%2800%29_20260701.pdf": {
+  "sha256": "48c5f155a61892605c1c81abfc46213c74ef8c0486bad2bfdb36e8154faaf223",
+  "status": "ok",
+  "bytes": 5003336,
+  "at": "2026-12-14T22:14:37+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31227%2800%29_20260701.pdf": {
+  "sha256": "48c5f155a61892605c1c81abfc46213c74ef8c0486bad2bfdb36e8154faaf223",
+  "status": "ok",
+  "bytes": 5003336,
+  "at": "2026-12-14T22:14:46+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=480015&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "920f8d26d3db2fd789038c6782e6942360ce83289d41a9626a22309b7c335624",
+  "status": "ok",
+  "bytes": 7824194,
+  "at": "2026-12-14T22:14:52+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20095_0_20261025_file1.pdf": {
+  "sha256": "4bd99e422a754b71179bfcf990197cd626070dae2af0fd5a98a495130e2ffd1e",
+  "status": "ok",
+  "bytes": 6291295,
+  "at": "2026-12-14T22:15:00+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/62439030bd31ced995b8642f9b382af6.pdf": {
+  "sha256": "a39835a4203f35e0fac94d5be347bb62f822ff52e591c3ec98973c8be6537ff7",
+  "status": "ok",
+  "bytes": 1754440,
+  "at": "2026-12-14T22:15:05+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/2_care_silson_5_yeon_2605_yak.pdf": {
+  "sha256": "2f7d6b255ac80ee39c749bee3332e5e4b0d516a4f1c69ec1d6d7bdb0d94b8a3d",
+  "status": "ok",
+  "bytes": 3949391,
+  "at": "2026-12-14T22:15:07+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=480019&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "15c947e8bd78155332b4a606f4e85d3f23c858697fe1a31aded0ffc2028e5834",
+  "status": "ok",
+  "bytes": 7799485,
+  "at": "2026-12-14T22:15:28+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1794469499011314.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5Good+%EB%93%A0%EB%93%A0%ED%95%9C+325+%EC%95%94%EB%A7%8C%EC%83%9D%EA%B0%81%ED%95%B4%EB%8F%84+%EA%B0%84%ED%8E%B8%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%98%2826.11%29+1%EC%A2%85_%EC%95%BD%EA%B4%80.pdf": {
+  "sha256": null,
+  "status": "error",
+  "bytes": null,
+  "at": "2026-12-14T22:16:10+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": "HTTPSConnectionPool(host='www.heungkukfire.co.kr', port=443): Max retries exceeded with url: /common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1794469499011314.pdf"
+ },
+ "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20261030_15202_1.pdf": {
+  "sha256": null,
+  "status": "error",
+  "bytes": null,
+  "at": "2026-12-14T22:16:19+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": "HTTPSConnectionPool(host='www.kbinsure.co.kr', port=443): Max retries exceeded with url: /CG802030003.ec?fileNm=20261030_15202_1.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kbinsure."
+ },
+ "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1794469309189894.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5Good+%EB%93%A0%EB%93%A0%ED%95%9C+3N5+%EA%B0%84%ED%8E%B8%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%98%2826.11%29+2%EC%A2%85_%EC%95%BD%EA%B4%80.pdf": {
+  "sha256": null,
+  "status": "error",
+  "bytes": null,
+  "at": "2026-12-14T22:16:22+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": "HTTPSConnectionPool(host='www.heungkukfire.co.kr', port=443): Max retries exceeded with url: /common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1794469309189894.pdf"
+ },
+ "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20260101_15219_1[0].pdf": {
+  "sha256": null,
+  "status": "error",
+  "bytes": null,
+  "at": "2026-12-14T22:16:36+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": "HTTPSConnectionPool(host='www.kbinsure.co.kr', port=443): Max retries exceeded with url: /CG802030003.ec?fileNm=20260101_15219_1%5B0%5D.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kb"
+ },
+ "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1794469286953712.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5Good+%EB%93%A0%EB%93%A0%ED%95%9C+3N5+%EA%B0%84%ED%8E%B8%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%98%2826.11%29+1%EC%A2%85_%EC%95%BD%EA%B4%80.pdf": {
+  "sha256": null,
+  "status": "error",
+  "bytes": null,
+  "at": "2026-12-14T22:16:46+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": "HTTPSConnectionPool(host='www.heungkukfire.co.kr', port=443): Max retries exceeded with url: /common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1794469286953712.pdf"
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/c530898beaa6421a1679ce3b724597ab.pdf": {
+  "sha256": "f17441791fb1d89637b55ec0e0760a6a2ba4f74926d93908a4518c5836ff958f",
+  "status": "ok",
+  "bytes": 1692872,
+  "at": "2026-12-14T22:18:41+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/3_care_silson_5_trans_2605_yak.pdf": {
+  "sha256": "613aa817893cb1726691b9b8993e0a8e034d003ed865a208db1e8636bda31e02",
+  "status": "ok",
+  "bytes": 3886675,
+  "at": "2026-12-14T22:18:46+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31281%2800%29_20261123.pdf": {
+  "sha256": "a109b8d9520fe2eca686b578c6a44ab22d59a35e7f978d5949f3927d8a721b6f",
+  "status": "ok",
+  "bytes": 5039095,
+  "at": "2026-12-14T22:18:49+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20094_0_20261025_file1.pdf": {
+  "sha256": "4bd99e422a754b71179bfcf990197cd626070dae2af0fd5a98a495130e2ffd1e",
+  "status": "ok",
+  "bytes": 6291295,
+  "at": "2026-12-14T22:18:50+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=480082&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "f962061d4baf48ff5c767a871df73abbbecf6dbb123b4ba6516659ae97a96a3c",
+  "status": "ok",
+  "bytes": 6910116,
+  "at": "2026-12-14T22:18:52+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31230%2801%29_20261123.pdf": {
+  "sha256": "3bf4786eb069410c99828d65b17b93a2c2fd1de0eae8e28602ba0b2e33f062c0",
+  "status": "ok",
+  "bytes": 5040871,
+  "at": "2026-12-14T22:18:58+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20093_0_20261025_file1.pdf": {
+  "sha256": "4bd99e422a754b71179bfcf990197cd626070dae2af0fd5a98a495130e2ffd1e",
+  "status": "ok",
+  "bytes": 6291295,
+  "at": "2026-12-14T22:19:00+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1794469383396757.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5Good+%EB%AA%A8%EB%91%90+%EB%8B%B4%EC%9D%80+%EC%95%94%EB%B3%B4%ED%97%98PLUS%2826.11%29+2%EC%A2%85_%EC%95%BD%EA%B4%80.pdf": {
+  "sha256": null,
+  "status": "error",
+  "bytes": null,
+  "at": "2026-12-14T22:20:36+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": "HTTPSConnectionPool(host='www.heungkukfire.co.kr', port=443): Max retries exceeded with url: /common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1794469383396757.pdf"
+ },
+ "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20260312_15219_1.pdf": {
+  "sha256": null,
+  "status": "error",
+  "bytes": null,
+  "at": "2026-12-14T22:20:41+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": "HTTPSConnectionPool(host='www.kbinsure.co.kr', port=443): Max retries exceeded with url: /CG802030003.ec?fileNm=20260312_15219_1.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kbinsure."
+ },
+ "https://www.heungkukfire.co.kr/common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1794469549292647.pdf&TYPE=filedownX&FILE_EXT_NAME=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5Good+%EB%AA%A8%EB%91%90+%EB%8B%B4%EC%9D%80+%EC%95%94%EB%B3%B4%ED%97%98PLUS%2826.11%29+1%EC%A2%85_%EC%95%BD%EA%B4%80.pdf": {
+  "sha256": null,
+  "status": "error",
+  "bytes": null,
+  "at": "2026-12-14T22:20:49+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": "HTTPSConnectionPool(host='www.heungkukfire.co.kr', port=443): Max retries exceeded with url: /common/download.do?URL=%2Fcommon%2Fdownload.do&FILE_NAME=%2FUpload%2Fgongsi%2Fgoods%2F1794469549292647.pdf"
  }
 }
