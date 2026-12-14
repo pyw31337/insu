@@ -1,12 +1,29 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-07T00:18:40.272929+00:00",
-  "documents": [],
+  "updated_at": "2026-12-14T08:00:06.753159+00:00",
+  "documents": [
+    {
+      "sha256": "462b83a8fe5a7e70e355bac73d99f8ad145935a97af28319be087695ede3791b",
+      "raw_path": "raw_documents/462b83a8fe5a7e70e355bac73d99f8ad145935a97af28319be087695ede3791b.bin",
+      "text_path": "document_text/462b83a8fe5a7e70e355bac73d99f8ad145935a97af28319be087695ede3791b.txt",
+      "format": "html_or_binary",
+      "extractor": "html_text",
+      "text_chars": 435,
+      "ocr_used": false,
+      "document_kinds": [
+        "policy_terms"
+      ],
+      "date_candidates": [
+        "2017-67"
+      ],
+      "indexed_at": "2026-12-14T08:00:06.753149+00:00"
+    }
+  ],
   "counts": {
-    "raw_documents": 0,
-    "text_extracted": 0,
+    "raw_documents": 1,
+    "text_extracted": 1,
     "pdfs": 0,
     "ocr_documents": 0,
-    "classified": 0
+    "classified": 1
   }
 }

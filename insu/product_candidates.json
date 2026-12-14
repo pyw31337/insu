@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T00:18:40.170371+00:00",
+  "updated_at": "2026-12-14T08:00:04.887195+00:00",
   "providers": [
     {
       "provider_id": "insurer-001",
@@ -13,7 +13,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-07T00:18:26.175217+00:00"
+      "discovered_at": "2026-12-14T07:59:49.621922+00:00"
     },
     {
       "provider_id": "insurer-002",
@@ -312,21 +312,13 @@
           "verified": false
         }
       ],
-      "discovered_at": "2026-12-07T00:18:26.034000+00:00"
+      "discovered_at": "2026-12-14T07:59:49.402217+00:00"
     },
     {
       "provider_id": "insurer-004",
       "insurer": "KB손해보험",
       "source_url": "https://www.kbinsure.co.kr/CG802030001.ec",
-      "candidate_links": [
-        {
-          "url": "https://www.kbinsure.co.kr/CG802030001.ec",
-          "label": "공식 상품·약관 공시 페이지(렌더링 후보)",
-          "verified": false,
-          "kind": "catalog_page"
-        }
-      ],
-      "discovered_at": "2026-12-07T00:18:25.107508+00:00"
+      "error": "<urlopen error timed out>"
     },
     {
       "provider_id": "insurer-005",
@@ -340,7 +332,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-07T00:18:24.812107+00:00"
+      "discovered_at": "2026-12-14T07:59:48.447062+00:00"
     },
     {
       "provider_id": "insurer-006",
@@ -354,7 +346,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-07T00:18:25.443170+00:00"
+      "discovered_at": "2026-12-14T07:59:49.004485+00:00"
     },
     {
       "provider_id": "insurer-007",
@@ -368,7 +360,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-07T00:18:25.892977+00:00"
+      "discovered_at": "2026-12-14T07:59:49.540064+00:00"
     },
     {
       "provider_id": "insurer-008",
@@ -380,54 +372,7 @@
       "provider_id": "insurer-009",
       "insurer": "MG손해보험",
       "source_url": "https://www.mggeneralins.com/PB031210DM.scp?menuId=MN0803006",
-      "candidate_links": [
-        {
-          "url": "https://www.mggeneralins.com/PB011010DM.scp?menuId=MN0801000",
-          "label": "공시실",
-          "verified": false
-        },
-        {
-          "url": "javascript:",
-          "label": "관련공시정보",
-          "verified": false
-        },
-        {
-          "url": "https://www.mggeneralins.com/PB051010DM.scp?menuId=MN0805000",
-          "label": "모집수수료율공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.mggeneralins.com/PB031230DM.scp?menuId=MN0803007",
-          "label": "보험가격공시실",
-          "verified": false
-        },
-        {
-          "url": "https://www.mggeneralins.com/PB031010DM.scp?menuId=MN0803001",
-          "label": "공시이용메뉴얼",
-          "verified": false
-        },
-        {
-          "url": "https://www.mggeneralins.com/PB021010DM.scp?menuId=MN0802001",
-          "label": "경영공시실",
-          "verified": false
-        },
-        {
-          "url": "https://www.mggeneralins.com/LG041050DM.scp?menuId=MN0103005",
-          "label": "신용정보활용체제공시",
-          "verified": false
-        },
-        {
-          "url": "https://www.mggeneralins.com/LG041080DM.scp?menuId=MN0104001",
-          "label": "회원이용약관",
-          "verified": false
-        },
-        {
-          "url": "https://www.mggeneralins.com/LG041090DM.scp?menuId=MN0104002",
-          "label": "전자금융거래이용약관",
-          "verified": false
-        }
-      ],
-      "discovered_at": "2026-12-07T00:18:27.367493+00:00"
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "provider_id": "insurer-010",
@@ -453,7 +398,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-07T00:18:27.486237+00:00"
+      "discovered_at": "2026-12-14T07:59:53.977618+00:00"
     },
     {
       "provider_id": "insurer-013",
@@ -467,7 +412,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-07T00:18:26.774508+00:00"
+      "discovered_at": "2026-12-14T07:59:50.477968+00:00"
     },
     {
       "provider_id": "insurer-014",
@@ -479,15 +424,7 @@
       "provider_id": "insurer-015",
       "insurer": "교보생명",
       "source_url": "https://www.kyobo.com/dgt/web/product-official/all-product/search",
-      "candidate_links": [
-        {
-          "url": "https://www.kyobo.com/dgt/web/product-official/all-product/search",
-          "label": "공식 상품·약관 공시 페이지(렌더링 후보)",
-          "verified": false,
-          "kind": "catalog_page"
-        }
-      ],
-      "discovered_at": "2026-12-07T00:18:27.962986+00:00"
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "provider_id": "insurer-016",
@@ -499,7 +436,15 @@
       "provider_id": "insurer-017",
       "insurer": "메트라이프생명",
       "source_url": "https://brand.metlife.co.kr/pn/paReal/insuProductDisclMain.do",
-      "error": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nSecurity Redirect"
+      "candidate_links": [
+        {
+          "url": "https://brand.metlife.co.kr/pn/paReal/insuProductDisclMain.do",
+          "label": "공식 상품·약관 공시 페이지(렌더링 후보)",
+          "verified": false,
+          "kind": "catalog_page"
+        }
+      ],
+      "discovered_at": "2026-12-14T07:59:52.097670+00:00"
     },
     {
       "provider_id": "insurer-018",
@@ -513,7 +458,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-07T00:18:28.850618+00:00"
+      "discovered_at": "2026-12-14T07:59:52.821333+00:00"
     },
     {
       "provider_id": "insurer-019",
@@ -533,7 +478,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-07T00:18:28.641884+00:00"
+      "discovered_at": "2026-12-14T07:59:53.104096+00:00"
     },
     {
       "provider_id": "insurer-021",
@@ -571,7 +516,7 @@
           "verified": false
         }
       ],
-      "discovered_at": "2026-12-07T00:18:29.142185+00:00"
+      "discovered_at": "2026-12-14T07:59:56.099898+00:00"
     },
     {
       "provider_id": "insurer-022",
@@ -585,7 +530,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-07T00:18:29.634824+00:00"
+      "discovered_at": "2026-12-14T07:59:53.993016+00:00"
     },
     {
       "provider_id": "insurer-023",
@@ -599,7 +544,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-07T00:18:31.200350+00:00"
+      "discovered_at": "2026-12-14T07:59:55.313695+00:00"
     },
     {
       "provider_id": "insurer-024",
@@ -758,7 +703,7 @@
           "verified": false
         }
       ],
-      "discovered_at": "2026-12-07T00:18:30.863339+00:00"
+      "discovered_at": "2026-12-14T07:59:58.748931+00:00"
     },
     {
       "provider_id": "insurer-026",
@@ -772,7 +717,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-07T00:18:32.014400+00:00"
+      "discovered_at": "2026-12-14T07:59:56.888768+00:00"
     },
     {
       "provider_id": "insurer-027",
@@ -792,7 +737,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-07T00:18:32.961463+00:00"
+      "discovered_at": "2026-12-14T07:59:57.043146+00:00"
     },
     {
       "provider_id": "insurer-029",
@@ -806,7 +751,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-07T00:18:33.501771+00:00"
+      "discovered_at": "2026-12-14T07:59:57.733762+00:00"
     },
     {
       "provider_id": "insurer-030",
@@ -820,7 +765,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-07T00:18:33.760450+00:00"
+      "discovered_at": "2026-12-14T07:59:58.223364+00:00"
     },
     {
       "provider_id": "insurer-031",
@@ -849,7 +794,7 @@
           "verified": false
         }
       ],
-      "discovered_at": "2026-12-07T00:18:34.786453+00:00"
+      "discovered_at": "2026-12-14T07:59:59.430448+00:00"
     }
   ]
 }

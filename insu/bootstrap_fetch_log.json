@@ -1,4 +1,15 @@
 {
-  "updated_at": "2026-12-07T00:18:40.234505+00:00",
-  "items": []
+  "updated_at": "2026-12-14T08:00:06.714436+00:00",
+  "items": [
+    {
+      "url": "https://brand.metlife.co.kr/pn/paReal/insuProductDisclMain.do",
+      "insurer": "메트라이프생명",
+      "label": "공식 상품·약관 공시 페이지(렌더링 후보)",
+      "sha256": "462b83a8fe5a7e70e355bac73d99f8ad145935a97af28319be087695ede3791b",
+      "bytes": 6171,
+      "content_type": "text/html",
+      "fetched_at": "2026-12-14T08:00:06.713725+00:00",
+      "path": "raw_documents/462b83a8fe5a7e70e355bac73d99f8ad145935a97af28319be087695ede3791b.bin"
+    }
+  ]
 }

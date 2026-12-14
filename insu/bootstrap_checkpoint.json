@@ -141,7 +141,8 @@
     "https://www.lotteins.co.kr/web/C/D/H/cdh190.jsp": {
       "error": "<urlopen error timed out>",
       "at": "2026-11-18T05:30:39.700930+00:00"
-    }
+    },
+    "https://brand.metlife.co.kr/pn/paReal/insuProductDisclMain.do": "462b83a8fe5a7e70e355bac73d99f8ad145935a97af28319be087695ede3791b"
   },
   "batches": [
     {
@@ -178,6 +179,11 @@
       "at": "2026-12-07T00:18:40.234202+00:00",
       "requested": 0,
       "results": 0
+    },
+    {
+      "at": "2026-12-14T08:00:06.714034+00:00",
+      "requested": 1,
+      "results": 1
     }
   ]
 }
