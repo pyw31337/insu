@@ -39,10 +39,10 @@
 <div id="site-header"></div>
 <main id="app"></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261209p"></script>
+<script src="js/v3.js?v=20261215b"></script>
 <script>
 (function () {
-  const { $, $$, esc, fmtDate, fmtNum, fetchJSON, tip, icon, initHeader, insBrand, brandsReady } = window.LI;
+  const { $, $$, esc, fmtDate, fmtNum, fetchJSON, tip, icon, initHeader, insBrand, brandsReady, sampleGuard } = window.LI;
   initHeader("cases");
 
   const app = $("#app");
@@ -268,20 +268,20 @@
       if (c.outcome === "지급") r.pay++;
       if (c.outcome === "부지급") r.deny++;
       (c.tags || []).forEach((t) => { r.tags[t] = (r.tags[t] || 0) + 1; });
-    });
-    const list = order.filter((k) => by[k]).map((k) => {
+    });    const list = order.filter((k) => by[k]).map((k) => {
       const r = by[k];
+      const g = sampleGuard(r.n); // 분석 정직 표기 가드: n<10 비율 미표시, 10~29 약화 표시, 분모 n 병기
       const top = Object.entries(r.tags).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([t]) => t);
-      return `<button class="sum-row" type="button" data-cat="${k}">
+      return `<button class="sum-row" type="button" data-cat="${k}"${g.level === "weak" || g.level === "suppress" ? ' style="opacity:.55"' : ""}>
         <span class="sum-cat">${esc(k)}</span>
-        <span class="sum-n">${fmtNum(r.n)}</span>
-        <span class="sum-split"><i class="s-pay" style="width:${(r.pay / r.n) * 100}%"></i><i class="s-deny" style="width:${(r.deny / r.n) * 100}%"></i></span>
-        <span class="sum-tags">${top.map((t) => `<em>${esc(t)}</em>`).join("") || '<em class="dim">쟁점 표기 없음</em>'}</span>
+        <span class="sum-n">n=${fmtNum(r.n)}건</span>
+        ${g.showValue ? `<span class="sum-split"><i class="s-pay" style="width:${(r.pay / r.n) * 100}%"></i><i class="s-deny" style="width:${(r.deny / r.n) * 100}%"></i></span>` : '<span class="sum-split">표본 부족 · 비율 미표시</span>'}
+        <span class="sum-tags">${g.level === "weak" ? "<em>소표본 · 해석 주의</em>" : g.level === "suppress" ? "<em>표본 부족</em>" : ""}${top.map((t) => `<em>${esc(t)}</em>`).join("") || '<em class="dim">쟁점 표기 없음</em>'}</span>
         <span class="sum-go">→</span>
       </button>`;
     }).join("");
     $("#caseSum").innerHTML = `
-      <div class="sum-head"><b>유형별 지급 결과</b>${tip('막대의 진한 부분이 지급 인정, 회색이 부지급입니다. 오른쪽은 그 유형에서 자주 등장한 쟁점.', '막대 읽는 법')}</div>
+      <div class="sum-head"><b>유형별 지급 결과</b><span>분모 n 병기</span>${tip('막대의 진한 부분이 지급 인정, 회색이 부지급입니다. 숫자는 분모(n, 해당 유형 수집 사례 수)입니다. n<10은 비율 막대를 표시하지 않고, 10~29는 소표본으로 약화 표시합니다. 오른쪽은 그 유형에서 자주 등장한 쟁점.', '막대 읽는 법')}</div>
       <div class="sum-list">${list}</div>`;
     $$("[data-cat]").forEach((b) => b.addEventListener("click", (e) => {
       if (e.target.closest("[data-cat]") !== b) return;
