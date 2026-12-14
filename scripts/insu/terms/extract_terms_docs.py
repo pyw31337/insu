@@ -26,6 +26,19 @@ TEXT_DIR = DATA / "insu" / "document_text"
 RAW = WORK_DIR / "raw"
 
 
+def resolve(base: str, spec) -> tuple[str, bytes | None, dict | None, str]:
+    """카탈로그 문서 항목 → (색인 키 URL, POST 본문, 헤더, 파일명).
+    문자열은 base 상대경로 GET, {url, form} 은 공시실 다운로드 폼 POST(흥국화재 등).
+    POST 는 같은 URL 에 폼이 여러 개라서 색인 키에 폼 값을 붙여 유일하게 만든다."""
+    import urllib.parse
+    if isinstance(spec, dict):
+        q = urllib.parse.urlencode(spec["form"])
+        return f'{spec["url"]}?{q}', q.encode(), {"Content-Type": "application/x-www-form-urlencoded"}, \
+            spec["form"].get("fileRealName") or spec["form"].get("fileSaveName") or "doc.pdf"
+    url = base + spec
+    return url, None, None, url.rsplit("/", 1)[-1]
+
+
 def pdf_text(blob: bytes) -> str:
     with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
         f.write(blob); f.flush()
@@ -74,20 +87,22 @@ def main() -> int:
     for v in todo:
         if added >= a.limit:
             break
-        url = base + v["docs"][kd]
+        url, body, hdrs, fname = resolve(base, v["docs"][kd])
         if url in have:
             continue
         try:
-            _, _, blob = client.request(url, timeout=90)
+            _, _, blob = client.request(url.split("?", 1)[0] if body else url, data=body, headers=hdrs, timeout=90)
         except Exception as e:  # noqa: BLE001 — 한 건 실패는 기록만 하고 다음으로
             print("건너뜀", url, e.__class__.__name__); continue
+        if not blob.startswith(b"%PDF"):
+            print("PDF 아님, 건너뜀", url[:120]); continue
         sha = hashlib.sha256(blob).hexdigest()
         (RAW / f"{sha}.pdf").write_bytes(blob)
         text = pdf_text(blob)
         (TEXT_DIR / f"{sha}.txt").write_text(text, encoding="utf-8")
         docs.append({
             "sha256": sha, "title": f"{v['product_name']} · {label} · {v.get('sale_start') or ''}",
-            "file_name": url.rsplit("/", 1)[-1], "format": "pdf", "extractor": "pdftotext",
+            "file_name": fname, "format": "pdf", "extractor": "pdftotext",
             "text_chars": len(text), "truncated": False, "bytes": len(blob), "low_value": len(text) < 200,
             "document_kinds": [dkind], "insurer_id": INS, "insurer": INS_NAME,
             "product_name": v["product_name"], "product_code": v.get("product_code"), "product_group": "",

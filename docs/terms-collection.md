@@ -115,4 +115,4 @@ OCR 로도 쓰레기 글자가 나온다(이미지 PDF 가 아님). 추출 환�
 흥국화재(`www.heungkukfire.co.kr`)는 첫 화면·robots.txt·`/common/download.do` 모두 TLS 연결 단계에서 끊긴다(curl 35, 연결 재설정).
 국내 IP 전용 차단으로 보이며 우회하지 않는다. 가입연령 보강(미확보 385건)은 국내 IP 맥 수집기에서
 `python3 scripts/insu/terms/extract_terms_docs.py --insurer insurer-008 --kind summary --only-missing-age` 를 돌려야 하는데,
-이 스크립트는 아직 흥국화재의 POST 폼 문서(`{url, form}`)를 받지 못한다(상대경로 문서만 지원) — 맥 실행 전에 확장이 필요하다.
+`extract_terms_docs.py` 는 POST 폼 문서(`{url, form}`)도 받도록 확장했다(색인 키는 `url?폼값`, PDF 시그니처 검사). 로컬 모의 서버로 POST 본문·헤더 전달까지만 시험했고, 흥국화재 실서버 다운로드는 맥에서 처음 확인해야 한다.
