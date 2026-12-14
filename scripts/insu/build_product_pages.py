@@ -34,10 +34,10 @@ META_MAX = 200
 LEAD_MAX = 110
 
 PAGE = """<!DOCTYPE html>
-<html lang="ko" data-lets-app="insu" data-product="__KEY__">
+<html lang="ko" data-lets-app="insu" data-product="__KEY__" data-lets-nobell>
 <head>
 <script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=dark1"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
