@@ -62,9 +62,9 @@ def main() -> int:
         n = v["product_name"]
         if skip_names is not None and nn(n) not in skip_names:
             continue
-        if n not in best or v["sale_start"] > best[n]["sale_start"]:
+        if n not in best or (v.get("sale_start") or "") > (best[n].get("sale_start") or ""):
             best[n] = v
-    todo = sorted(best.values(), key=lambda v: (not v.get("on_sale"), v["sale_start"]), reverse=False)
+    todo = sorted(best.values(), key=lambda v: (not v.get("on_sale"), (v.get("sale_start") or "")), reverse=False)
     idx = json.loads(INDEX.read_text(encoding="utf-8"))
     docs = idx["documents"]
     have = {d.get("source_url") for d in docs}
@@ -91,7 +91,7 @@ def main() -> int:
             "text_chars": len(text), "truncated": False, "bytes": len(blob), "low_value": len(text) < 200,
             "document_kinds": [dkind], "insurer_id": INS, "insurer": INS_NAME,
             "product_name": v["product_name"], "product_code": v.get("product_code"), "product_group": "",
-            "doc_kind": dkind, "sale_start": v["sale_start"], "sale_end": v.get("sale_end"),
+            "doc_kind": dkind, "sale_start": (v.get("sale_start") or ""), "sale_end": v.get("sale_end"),
             "version_status": "판매중" if v.get("on_sale") else "판매중지", "source_url": url,
             "source_system": f"{INS_NAME} 상품공시실", "indexed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "origin": ORIGIN, "text_path": f"insu/document_text/{sha}.txt",
