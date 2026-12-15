@@ -1,15 +1,24 @@
 {
   "schema": "letsinsu.live_intel.v1",
-  "updated_at": "2026-12-11T17:49:48.264625+09:00",
+  "updated_at": "2026-12-14T16:20:58.676614+09:00",
   "counts": {
-    "fss_live_notices": 319,
+    "fss_live_notices": 320,
     "insurers_catalog": 32,
-    "official_policy_docs": 5849,
+    "official_policy_docs": 5985,
     "law_crosslinked_precedents": 29,
     "law_crosslinked_bills": 40,
     "curated_claim_terms": 11
   },
   "fss_notices": [
+    {
+      "id": "fss:250493",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "250493",
+      "title": "보험 상품설명서, 중요한 정보부터 알기 쉽게 안내합니다",
+      "keyword": "보험",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250493&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=1",
+      "provenance": "external_live_fss"
+    },
     {
       "id": "fss:250450",
       "source": "fss.or.kr/B0000188",
@@ -97,7 +106,7 @@
       "source_id": "250011",
       "title": "2026년 1~9월 보험회사 경영실적(잠정)",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250011&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=1",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250011&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=2",
       "provenance": "external_live_fss"
     },
     {
@@ -187,7 +196,7 @@
       "source_id": "247619",
       "title": "보험사기 연루 보험업종사자에 대한 등록취소, 업무정지 등 제재",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=247619&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=2",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=247619&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=3",
       "provenance": "external_live_fss"
     },
     {
@@ -277,7 +286,7 @@
       "source_id": "228414",
       "title": "보험권 소비자보호,보상담당 부서장 확대 간담회 개최",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=228414&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=3",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=228414&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=4",
       "provenance": "external_live_fss"
     },
     {
@@ -367,7 +376,7 @@
       "source_id": "219004",
       "title": "금융기관보험대리점 판매비중 규제개선 등 혁신금융서비스 31건 신규 지정 의결",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=219004&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=4",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=219004&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=5",
       "provenance": "external_live_fss"
     },
     {
@@ -457,7 +466,7 @@
       "source_id": "218711",
       "title": "보험금 심사기준 변경 사실을 사전에 안내하여 소비자 피해와 분쟁을 예방하겠습니다",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218711&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=5",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218711&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=6",
       "provenance": "external_live_fss"
     },
     {
@@ -547,7 +556,7 @@
       "source_id": "217719",
       "title": "25.12월말 기준 보험회사 지급여력비율 현황",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217719&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=6",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217719&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=7",
       "provenance": "external_live_fss"
     },
     {
@@ -637,7 +646,7 @@
       "source_id": "217278",
       "title": "최근 민원사례로 알아보는 종신보험 가입시 유의사항",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217278&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=7",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217278&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=8",
       "provenance": "external_live_fss"
     },
     {
@@ -727,7 +736,7 @@
       "source_id": "214172",
       "title": "2026년 보험 부문 금융감독 업무설명회 개최",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=214172&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=8",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=214172&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=9",
       "provenance": "external_live_fss"
     },
     {
@@ -817,7 +826,7 @@
       "source_id": "209033",
       "title": "보험상품의 엄밀한 계리가정 수립과 관리,감독 체계를 구축하여 공정하고 객관적인 보험부채 평가 관행을 확립하겠습니다.",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=209033&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=9",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=209033&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=10",
       "provenance": "external_live_fss"
     },
     {
@@ -907,7 +916,7 @@
       "source_id": "208245",
       "title": "2025년도 제31회 보험중개사 시험 최종 합격자 발표",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=208245&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=10",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=208245&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=11",
       "provenance": "external_live_fss"
     },
     {
@@ -997,7 +1006,7 @@
       "source_id": "207611",
       "title": "대형 법인보험대리점(GA)의 2024년도 내부통제 실태 평가 결과",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=207611&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=11",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=207611&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=12",
       "provenance": "external_live_fss"
     },
     {
@@ -1082,21 +1091,21 @@
       "provenance": "external_live_fss"
     },
     {
-      "id": "fss:205742",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "205742",
-      "title": "실손보험 청구 전산화가 의원, 약국을 포함하여 확대 시행됩니다",
-      "keyword": "실손",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=205742&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=2",
-      "provenance": "external_live_fss"
-    },
-    {
       "id": "fss:232597",
       "source": "fss.or.kr/B0000188",
       "source_id": "232597",
       "title": "의료계,플랫폼 협력으로 “실손24” 연계율 제고 나선다.",
       "keyword": "실손",
       "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=232597&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=1",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:205742",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "205742",
+      "title": "실손보험 청구 전산화가 의원, 약국을 포함하여 확대 시행됩니다",
+      "keyword": "실손",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=205742&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=2",
       "provenance": "external_live_fss"
     },
     {
@@ -3403,6 +3412,86 @@
     ],
     "bills": [
       {
+        "id": "bill:2223888",
+        "bill_no": "2223888",
+        "bill_name": "의료기기법 일부개정법률안",
+        "propose_dt": "2026-12-11",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C50F585323C8434EBA431994FF16B7&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223881",
+        "bill_no": "2223881",
+        "bill_name": "보건의료기본법 일부개정법률안",
+        "propose_dt": "2026-12-11",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_BED21417ECA246118D6DB6D7C776ED&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223872",
+        "bill_no": "2223872",
+        "bill_name": "의료기기법 일부개정법률안",
+        "propose_dt": "2026-12-10",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_FCEEF7886E3A407680213119B7FB81&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223867",
+        "bill_no": "2223867",
+        "bill_name": "의료급여법 일부개정법률안",
+        "propose_dt": "2026-12-10",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Q2O6O0M9V2V0T1U9T5T5R3N0O3M8M3&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223862",
+        "bill_no": "2223862",
+        "bill_name": "의료법 일부개정법률안",
+        "propose_dt": "2026-12-10",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E12C19B755BD42D08C289B35785E6C&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223861",
+        "bill_no": "2223861",
+        "bill_name": "산업재해보상보험법 일부개정법률안",
+        "propose_dt": "2026-12-10",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2U6T0T9R0S1Q1M1N3L8L2K8L5J1R8&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223823",
+        "bill_no": "2223823",
+        "bill_name": "무역보험법 일부개정법률안",
+        "propose_dt": "2026-12-10",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_68933E05309F428CAF7D17923A7CAE&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223813",
+        "bill_no": "2223813",
+        "bill_name": "보건의료기술 진흥법 일부개정법률안",
+        "propose_dt": "2026-12-10",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_2EF8F6B5AC66431EAD421B2D684BB4&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223674",
+        "bill_no": "2223674",
+        "bill_name": "국민건강보험법 일부개정법률안",
+        "propose_dt": "2026-12-08",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_7F9BE5B9CEE04FF591AF3CCF19F737&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223659",
+        "bill_no": "2223659",
+        "bill_name": "보험업법 일부개정법률안",
+        "propose_dt": "2026-12-08",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B780574D0FDB41C4A69DD7EC18EEB8&ageFrom=22&ageTo=22"
+      },
+      {
         "id": "bill:2223628",
         "bill_no": "2223628",
         "bill_name": "응급의료에 관한 법률 일부개정법률안",
@@ -3641,86 +3730,6 @@
         "propose_dt": "2026-08-11",
         "proc_result": "계류",
         "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B2Z6A0V3X0V6V1T4U4S1T2B7Z4A8Y0&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2220157",
-        "bill_no": "2220157",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-07-24",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Q2P6X0X7V2W4U1V1T4B3C0A7B1Z0A9&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2220001",
-        "bill_no": "2220001",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-07-16",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F2F6D0E7Z0Y7Z0X9X5V1X3E3F5D0B2&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2219462",
-        "bill_no": "2219462",
-        "bill_name": "보험업법 일부개정법률안",
-        "propose_dt": "2026-06-24",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_I2H6F0O6N2M2U1S7R1Q8R5M4L7K1I0&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2219388",
-        "bill_no": "2219388",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-06-19",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2Z6I0J6I0O8N1M6L4T7S1R3L1N7V0&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2219326",
-        "bill_no": "2219326",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-06-18",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_O2N6M0T6R0Q4X0X8R5Q4P3X4W1V4C4&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2219323",
-        "bill_no": "2219323",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-06-18",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_L2J6K0R4Q2R0P1Q1O0O9W3X1V0U2U0&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2218477",
-        "bill_no": "2218477",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-04-21",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Q2R6P0O4P2N0O1V6U5V0T2U0S8S5B0&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2218361",
-        "bill_no": "2218361",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-04-15",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_P2N6O0W4U1V4T1U5S0T4B0Z3A0Y9Z7&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2218144",
-        "bill_no": "2218144",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-04-07",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_J2I6I0G4P0P3N1O7M2N7M0H6I1G0H3&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2217968",
-        "bill_no": "2217968",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-03-31",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_P2N4N1V2W2U7V1U3S1S9A5B8Z9A6Y8&ageFrom=22&ageTo=22"
       }
     ]
   }

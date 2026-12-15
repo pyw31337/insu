@@ -1,15 +1,19 @@
 <!DOCTYPE html>
-<html lang="ko" data-lets-app="insu">
+<html lang="ko" data-lets-app="insu" data-lets-nobell>
 <head>
 <script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261211d"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>상품 탐색 — 렛츠인슈</title>
 <meta name="description" content="14개 보종의 실제 판매 상품을 보험사·판매 상태·키워드로 찾고, 가입시기별 약관과 상품요약서로 바로 이동합니다.">
-<link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261211q">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+<link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261215c">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
+<script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 <style>
 /* 비교 담기 텍스트 버튼 + 목록 스켈레톤 (사용성 2차 개선 2026-12-11) — 이 페이지에서만 쓴다.
    공용 css/insu-v3.css는 건드리지 않는다: 서비스 워커가 정적 자산을 URL 기준 캐시 우선으로
@@ -49,7 +53,7 @@
   .product-row.is-live::before, .product-row.is-off::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; }
   .product-row.is-live::before { background: var(--positive); }
   .product-row.is-off::before { background: var(--ink-3); }
-  .m-status { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .m-status { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
   .m-status.is-on { background: var(--positive); color: #fff; }
   .m-status:not(.is-on) { background: var(--muted); color: var(--ink); }
 }
@@ -72,6 +76,7 @@
 .pick-confirm__x:hover { background: var(--muted); color: var(--ink); }
 .pick-confirm__x:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
 </style>
+<link rel="stylesheet" href="css/mobile-320-p1p2.css">
 
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -101,7 +106,7 @@
 <div id="site-header"></div>
 <main id="app"></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261211q"></script>
+<script src="js/v3.js?v=20261215c"></script>
 <script>
 (function () {
   const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, icon, logoHTML, initHeader, lockPicker } = window.LI;
@@ -579,9 +584,9 @@
   function flashTray(msg) {
     const tray = $("#tray");
     $("#trayN").textContent = msg;
-    tray.classList.add("is-on");
+    tray.classList.add("is-flash"); tray.classList.add("is-on");
     clearTimeout(flashTimer);
-    flashTimer = setTimeout(() => { $("#trayN").textContent = state.picked.size; }, 1600);
+    flashTimer = setTimeout(() => { $("#trayN").textContent = state.picked.size; tray.classList.remove("is-flash"); }, 1600);
   }
   /* 비교 담기는 localStorage에 두고, 바구니의 보종(pickedCat)을 함께 저장한다.
      예전에는 복원할 때 현재 보종 목록에 없는 키를 버려서 보종을 바꾸면 담은 상품이 사라졌고,
@@ -625,28 +630,8 @@
     location.href = `compare.html?c=${encodeURIComponent(catId)}&ids=${encodeURIComponent([...state.picked].join(","))}`;
   }
 
-  /* 푸터에 "렛츠 허브로 돌아가기" 링크 추가 (사용성 3차 개선 2026-12-11) —
-     푸터는 js/v3.js가 채우므로, 이미 채워졌으면 바로 붙이고 아니면 채워질 때까지 감시한다. */
-  function addHubLink() {
-    const mount = () => {
-      const f = document.querySelector("#site-footer");
-      if (!f || f.querySelector("[data-hub-link]")) return true;
-      if (!f.children.length && !f.textContent.trim()) return false;
-      const a = document.createElement("a");
-      a.href = "https://pyw31337.github.io/lets/";
-      a.textContent = "렛츠 허브로 돌아가기";
-      a.setAttribute("data-hub-link", "");
-      f.appendChild(a);
-      return true;
-    };
-    if (!mount()) {
-      const f = document.querySelector("#site-footer");
-      if (f) new MutationObserver((_, obs) => { if (mount()) obs.disconnect(); }).observe(f, { childList: true, subtree: true });
-    }
-  }
-
   boot();
-  addHubLink();
+  
 })();
 </script>
 </body>

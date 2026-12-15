@@ -34,18 +34,22 @@ META_MAX = 200
 LEAD_MAX = 110
 
 PAGE = """<!DOCTYPE html>
-<html lang="ko" data-lets-app="insu" data-product="__KEY__">
+<html lang="ko" data-lets-app="insu" data-product="__KEY__" data-lets-nobell>
 <head>
 <script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=dark1"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>__TITLE__</title>
 <meta name="description" content="__DESC__">
 <link rel="canonical" href="__URL__">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
 <link rel="stylesheet" href="../__CSS_LDS__">
 <link rel="stylesheet" href="../__CSS_INSU__">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
+<script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -73,10 +77,10 @@ PAGE = """<!DOCTYPE html>
   <div class="container">
     <div class="loading-block">상품을 불러오는 중…</div>
     <noscript>
-      <div class="container" style="padding-block:32px">
-        <h1 style="font-size:26px;line-height:1.25;margin:0 0 10px">__H1__</h1>
-        <p style="margin:0 0 6px;color:var(--ink-2)">__SUBLINE__</p>
-        <p style="margin:0 0 18px"><a class="link-quiet" href="../products.html">상품 탐색으로 이동</a></p>
+      <div class="container" style="padding-block:var(--lds-sp-8, 32px)">
+        <h1 style="font-size:var(--lds-fs-h2, 24px);line-height:1.3;margin:0 0 var(--lds-sp-3, 12px)">__H1__</h1>
+        <p style="margin:0 0 var(--lds-sp-2, 8px);color:var(--ink-2)">__SUBLINE__</p>
+        <p style="margin:0 0 var(--lds-sp-5, 20px)"><a class="link-quiet" href="../products.html">상품 탐색으로 이동</a></p>
       </div>
     </noscript>
   </div>
@@ -112,7 +116,10 @@ def asset_versions() -> dict[str, str]:
         "CSS_LDS": grab("css/lds-v2.css", "css/lds-v2.css"),
         "CSS_INSU": grab("css/insu-v3.css", "css/insu-v3.css"),
         "JS_V3": grab("js/v3.js", "js/v3.js"),
-        "JS_PRODUCT": "js/product.js?v=20261211c",
+        # product.html(L59)의 product.js 버전 쿼리를 그대로 따라간다.
+        # 이전에는 "js/product.js?v=20261211c"로 하드코드돼 있어 product.html만
+        # 올리면 정적 셸이 옛 버전을 계속 쓰는 탈동이 생겼다(PR #17 당시 수동 동반 수정 필요).
+        "JS_PRODUCT": grab("js/product.js", "js/product.js?v=20261211c"),
     }
 
 

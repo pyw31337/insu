@@ -1,15 +1,19 @@
 <!DOCTYPE html>
-<html lang="ko" data-lets-app="insu">
+<html lang="ko" data-lets-app="insu" data-lets-nobell>
 <head>
 <script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261211d"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>지급분쟁 사례 — 렛츠인슈</title>
 <meta name="description" content="금융감독원 금융분쟁조정위원회 조정결정례·분쟁조정사례와 법원 판결에서 보험금 지급이 끊긴 지점을 원문 그대로 모았습니다.">
-<link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261211q">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+<link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261215c">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
+<script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -35,10 +39,10 @@
 <div id="site-header"></div>
 <main id="app"></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261211q"></script>
+<script src="js/v3.js?v=20261215c"></script>
 <script>
 (function () {
-  const { $, $$, esc, fmtDate, fmtNum, fetchJSON, tip, icon, initHeader, insBrand, brandsReady } = window.LI;
+  const { $, $$, esc, fmtDate, fmtNum, fetchJSON, tip, icon, initHeader, insBrand, brandsReady, sampleGuard } = window.LI;
   initHeader("cases");
 
   const app = $("#app");
@@ -264,20 +268,20 @@
       if (c.outcome === "지급") r.pay++;
       if (c.outcome === "부지급") r.deny++;
       (c.tags || []).forEach((t) => { r.tags[t] = (r.tags[t] || 0) + 1; });
-    });
-    const list = order.filter((k) => by[k]).map((k) => {
+    });    const list = order.filter((k) => by[k]).map((k) => {
       const r = by[k];
+      const g = sampleGuard(r.n); // 분석 정직 표기 가드: n<10 비율 미표시, 10~29 약화 표시, 분모 n 병기
       const top = Object.entries(r.tags).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([t]) => t);
-      return `<button class="sum-row" type="button" data-cat="${k}">
+      return `<button class="sum-row" type="button" data-cat="${k}"${g.level === "weak" || g.level === "suppress" ? ' style="opacity:.55"' : ""}>
         <span class="sum-cat">${esc(k)}</span>
-        <span class="sum-n">${fmtNum(r.n)}</span>
-        <span class="sum-split"><i class="s-pay" style="width:${(r.pay / r.n) * 100}%"></i><i class="s-deny" style="width:${(r.deny / r.n) * 100}%"></i></span>
-        <span class="sum-tags">${top.map((t) => `<em>${esc(t)}</em>`).join("") || '<em class="dim">쟁점 표기 없음</em>'}</span>
+        <span class="sum-n">n=${fmtNum(r.n)}건</span>
+        ${g.showValue ? `<span class="sum-split"><i class="s-pay" style="width:${(r.pay / r.n) * 100}%"></i><i class="s-deny" style="width:${(r.deny / r.n) * 100}%"></i></span>` : '<span class="sum-split">표본 부족 · 비율 미표시</span>'}
+        <span class="sum-tags">${g.level === "weak" ? "<em>소표본 · 해석 주의</em>" : g.level === "suppress" ? "<em>표본 부족</em>" : ""}${top.map((t) => `<em>${esc(t)}</em>`).join("") || '<em class="dim">쟁점 표기 없음</em>'}</span>
         <span class="sum-go">→</span>
       </button>`;
     }).join("");
     $("#caseSum").innerHTML = `
-      <div class="sum-head"><b>유형별 지급 결과</b>${tip('막대의 진한 부분이 지급 인정, 회색이 부지급입니다. 오른쪽은 그 유형에서 자주 등장한 쟁점.', '막대 읽는 법')}</div>
+      <div class="sum-head"><b>유형별 지급 결과</b><span>분모 n 병기</span>${tip('막대의 진한 부분이 지급 인정, 회색이 부지급입니다. 숫자는 분모(n, 해당 유형 수집 사례 수)입니다. n<10은 비율 막대를 표시하지 않고, 10~29는 소표본으로 약화 표시합니다. 오른쪽은 그 유형에서 자주 등장한 쟁점.', '막대 읽는 법')}</div>
       <div class="sum-list">${list}</div>`;
     $$("[data-cat]").forEach((b) => b.addEventListener("click", (e) => {
       if (e.target.closest("[data-cat]") !== b) return;

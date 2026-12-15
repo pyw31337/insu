@@ -219,7 +219,7 @@
   </div>
   <div class="mobile-menu" data-mobile-menu><div class="container">${mobile}</div></div>
 </header>
-<div style="border-bottom:1px solid #e8e8e8;font-size:12px;color:#666"><div class="container" style="padding-top:6px;padding-bottom:6px"><span data-li-basis></span></div></div>
+
 <div class="search-overlay" data-search-overlay aria-hidden="true">
   <div class="search-panel" role="dialog" aria-modal="true" aria-label="상품 검색">
     <div class="search-panel__bar">
@@ -268,7 +268,7 @@
   }
 
   /* 공시 기준일·보험사 수: 모든 공개 숫자의 단일 출처는 data/site/meta.json이다.
-     헤더 스트립과 푸터의 [data-li-basis]·[data-li-insurers]·[data-li-providers]를 채운다.
+     푸터의 [data-li-basis]·[data-li-insurers]·[data-li-providers]를 채운다.
      "32곳"은 공시 수집 대상, "상품 확보 N곳"은 실제로 상품이 있는 보험사 수다. */
   async function fetchBasis() {
     try {
@@ -279,6 +279,9 @@
       $$("[data-li-basis]").forEach((el) => { el.innerHTML = tip(basis + def, "공시 기준일"); });
       $$("[data-li-insurers]").forEach((el) => { el.textContent = meta.counts ? fmtNum(meta.counts.insurers) : "—"; });
       $$("[data-li-providers]").forEach((el) => { el.textContent = meta.counts ? fmtNum(meta.counts.providers) : "—"; });
+      /* LDS §24.2 갱신 지연: 일일 수집 주기(36h)의 1.5배를 넘기면 상단에 한 줄로 알린다. 허브 레이어가 없으면 건너뛴다. */
+      const main = document.querySelector("main");
+      if (main && window.LdsStates && meta.updated_at) window.LdsStates.stale(main, { updatedAt: meta.updated_at, cadenceHours: 36, label: "보험 공시" });
     } catch (e) {
       $$("[data-li-basis]").forEach((el) => { el.innerHTML = tip("공시 기준일을 불러오지 못했습니다", "공시 기준일"); });
     }
@@ -428,5 +431,18 @@
 
   function productHref(k) { return `product.html?k=${encodeURIComponent(k)}`; }
 
-  window.LI = { errorHTML, $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, tip, icon, logoHTML, insBrand, brandFor, brandsReady, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id) };
+  /* 분석 정직 표기 가드 — 분모(n) 기준: n<10 값 미표시, 10~29 약화 표시·순위 제외, n>=30 정상. 분모 미공개면 약화 표시하고 순위에서 제외한다. */
+  function sampleGuard(n) {
+    const v = n == null || n === "" ? NaN : Number(n);
+    if (!Number.isFinite(v)) return { level: "unknown", n: null, showValue: true, rankable: false, weak: true, label: "분모 미공개" };
+    if (v < 10) return { level: "suppress", n: v, showValue: false, rankable: false, weak: true, label: "표본 부족 · n=" + fmtNum(v) };
+    if (v < 30) return { level: "weak", n: v, showValue: true, rankable: false, weak: true, label: "소표본 · n=" + fmtNum(v) };
+    return { level: "ok", n: v, showValue: true, rankable: true, weak: false, label: "n=" + fmtNum(v) };
+  }
+  function payoutDenominator(r) {
+    if (!r) return null;
+    const v = r.claim_count != null ? r.claim_count : r.claims != null ? r.claims : r.denominator != null ? r.denominator : r.n;
+    return v == null ? null : Number(v);
+  }
+  window.LI = { sampleGuard, payoutDenominator, errorHTML, $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, tip, icon, logoHTML, insBrand, brandFor, brandsReady, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id) };
 })();

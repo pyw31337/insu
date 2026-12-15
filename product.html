@@ -1,16 +1,20 @@
 <!DOCTYPE html>
-<html lang="ko" data-lets-app="insu">
+<html lang="ko" data-lets-app="insu" data-lets-nobell>
 <head>
 <script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261211d"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>상품 상세 — 렛츠인슈</title>
 <meta name="description" content="상품의 핵심 요약, 가입시기(판매기간)별 약관·상품요약서·사업방법서 원문, 가입 조건과 주요 스펙을 확인합니다.">
 <link rel="canonical" href="https://pyw31337.github.io/insu/products.html">
-<link rel="stylesheet" href="css/lds-v2.css?v=20261208b">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261211q">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+<link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261215c">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
+<script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -35,12 +39,13 @@
 <meta name="twitter:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
+<link rel="stylesheet" href="css/mobile-320-p1p2.css">
 </head>
 <body data-page="products">
 <div id="site-header"></div>
 <main id="app"><div class="container"><div class="loading-block">상품을 불러오는 중…</div></div></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261211q"></script>
+<script src="js/v3.js?v=20261215c"></script>
 <script>
 /* 상품 상세는 상품마다 정적 HTML(product/<k>.html)로 만들어 둔다(공유 카드·크롤러용 OG 메타).
    예전 링크 product.html?k=… 또는 ?id=… 는 정적 페이지가 있으면 그곳으로 넘기고,
@@ -56,7 +61,7 @@
   }
   function loadDynamic() {
     const s = document.createElement("script");
-    s.src = "js/product.js?v=20261211c";
+    s.src = "js/product.js?v=20261212a";
     s.onerror = function () { showEmpty("상품 정보를 불러오지 못했습니다", '주소가 올바른지 확인하거나 <a class="link-quiet" href="products.html">상품 탐색</a>에서 다시 찾아 주세요.'); };
     document.body.appendChild(s);
   }
@@ -75,26 +80,6 @@
       showEmpty("상품을 찾을 수 없습니다", '주소가 올바른지 확인하거나 <a class="link-quiet" href="products.html">상품 탐색</a>에서 다시 찾아 주세요.');
     })
     .catch(function () { loadDynamic(); });
-  /* 푸터에 "렛츠 허브로 돌아가기" 링크 추가 (사용성 3차 개선 2026-12-11) —
-     푸터는 js/v3.js가 채우므로, 이미 채워졌으면 바로 붙이고 아니면 채워질 때까지 감시한다. */
-  addHubLink();
-  function addHubLink() {
-    var mount = function () {
-      var f = document.querySelector("#site-footer");
-      if (!f || f.querySelector("[data-hub-link]")) return true;
-      if (!f.children.length && !f.textContent.trim()) return false;
-      var a = document.createElement("a");
-      a.href = "https://pyw31337.github.io/lets/";
-      a.textContent = "렛츠 허브로 돌아가기";
-      a.setAttribute("data-hub-link", "");
-      f.appendChild(a);
-      return true;
-    };
-    if (!mount()) {
-      var f = document.querySelector("#site-footer");
-      if (f) new MutationObserver(function (_, obs) { if (mount()) obs.disconnect(); }).observe(f, { childList: true, subtree: true });
-    }
-  }
 })();
 </script>
 </body>
