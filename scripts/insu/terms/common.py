@@ -60,7 +60,7 @@ MIN_INTERVAL = float(os.environ.get("INSU_MIN_INTERVAL", "0.6"))
 HOST_INTERVAL = {"www.meritzfire.com": 3.0, "www.heungkukfire.co.kr": 1.2,
                  # 2026-12-06 어댑터 추가분: 요청이 많은 곳(KB·한화생명·교보)은 1초 간격
                  "www.hi.co.kr": 1.0, "www.kbinsure.co.kr": 1.0, "www.lotteins.co.kr": 1.0,
-                 "www.hanwhalife.com": 1.0, "www.kyobo.com": 1.0}
+                 "www.hanwhalife.com": 1.0, "www.kyobo.com": 1.0, "api.lina.co.kr": 1.0}
 
 
 class Throttled(RuntimeError):

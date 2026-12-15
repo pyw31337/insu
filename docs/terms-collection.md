@@ -30,7 +30,8 @@
 | 푸본현대생명 | — | 자동수집 불가: robots.txt가 전체를 금지 |
 | 한화손해보험 | — | 자동수집 불가: 공시 화면 본문을 난독화 스크립트로 내려보내 브라우저에서 복호화(접근 통제 우회 금지)하고, robots.txt가 허용 목록 밖 경로(목록 요청 포함)를 모두 금지 |
 | 생명보험협회 공시실 | — | robots.txt가 일반 크롤러를 전면 금지해 사용하지 않음 |
-| 그 밖의 20개사 | — | 어댑터 준비 중(공식 공시실 링크로 안내) |
+| 라이나생명 | 공개 JSON(`api.lina.co.kr` 판매 목록 1회 + 판매중지 특약 1회 + 상품군별 판매기간 약 3,100회, 1초 간격·체크포인트). 원문은 `www.lina.co.kr/cms/upload/upload/docs/disclosure/` | 수집 — 7,965개 버전 · 3,127종 · 1988~2026 (2026-12-11, robots.txt 없음 확인) |
+| 그 밖의 19개사 | — | 어댑터 준비 중(공식 공시실 링크로 안내) |
 
 원문 다운로드 기록은 90개 버전이며 SHA-256 기준 고유 PDF 89개가 외장 볼트에 있습니다. 원문이 없는 한화생명 카탈로그는 robots.txt 정책에 따라 PDF를 받지 않고 공식 공시실만 안내합니다.
 
@@ -80,3 +81,51 @@ sqlite3 "$VAULT/services/insu/data/terms_work/terms_fts.sqlite" \
    - 공통 체크포인트는 `adapters.Checkpoint`(보관소 `terms_work/<이름>_checkpoint.json`)를 씁니다. 제한·장애(`STOP_ERRORS`)가 오면 저장 후 멈추고, 받은 만큼을 `partial`로 남깁니다.
 5. 받을 때마다 보험사에 경로를 물어야 하는 문서는 docs 에 id만 두고 `adapters.resolve_doc`에서 실제 주소로 바꿉니다(현대해상 `hi_apnfl`).
 6. 목록은 허용되지만 원문 서버가 robots.txt로 막힌 곳은 문서 링크 없이 카탈로그만 만들고 `common.DOCS_BLOCKED`에 사유를 적습니다(한화생명).
+
+
+## 약관 사본 R2 업로드 · 에이전트 연동 (2026-12-11)
+
+- `python3 scripts/insu/terms/upload_vault_r2.py --dry-run` — 로컬에 받아 둔 `<sha256>.pdf` 중 R2에 안 올라간 건수만 센다.
+  자격증명(`R2_ACCOUNT_ID`·`R2_ACCESS_KEY_ID`·`R2_SECRET_ACCESS_KEY`·`R2_BUCKET`)이 있으면 하루 예산(`INSU_R2_DAILY_LIMIT`, 기본 500건)만큼 `att/v1/blobs/<sha256>.pdf` 로 올린다. 외부 의존 지점: R2.
+- 수집 현황 공개: `python3 scripts/insu/build_coverage.py` → `data/site/coverage.json` → `coverage.html`.
+  수집 못 하는 보험사(robots.txt 금지·암호화 목록 등)는 접근 통제를 우회하지 않고 공식 공시실 링크로 안내한다.
+- 에이전트용 약관 번들: `python3 scripts/insu/mcp_policy_server.py`(stdio MCP). 도구 `list_insurers`·`search_products`·`get_policy_bundle(product_key, join_date)`.
+
+### 어댑터 준비 중 보험사 점검(2026-12-11, 클라우드 환경 기준)
+- 해외 IP 차단 안내가 뜨거나 연결이 끊겨 맥 수집기에서만 가능: 흥국생명·ABL생명·KDB생명·IBK연금보험·하나손보·카디프생명·메트라이프생명·미래에셋생명(일부는 접속은 되나 목록 API 미확인).
+- 접속 오류(403·400·TLS·연결 초기화): MG손보·NH손보·AIG·농협생명·DB생명·동양생명·iM라이프·하나생명.
+- robots.txt를 확인하지 못해 보류: 신한라이프·KB라이프생명.
+
+### 어댑터 준비 중 보험사 재점검 (2026-12-14, 클라우드 환경)
+- **해외 IP 차단 안내 화면이 뜨는 곳(접근 통제라 우회하지 않음, 맥 수집기에서만):** 흥국생명·ABL생명·메트라이프생명·처브라이프·미래에셋생명(개인정보 유출 안내 화면)·KDB생명·IBK연금보험·하나손보·카디프생명(점검 화면).
+- **게이트웨이 502로 접속 불가:** KB라이프생명·DB생명·농협생명·동양생명·iM라이프생명·하나생명.
+- **신한라이프(`insurer-025`)만 화면은 열린다.** 그러나 `robots.txt` 요청이 응답 없이 멈춰 허용 여부를 확인할 수 없어 여기서는 수집하지 않았다.
+  맥에서 robots.txt 를 읽을 수 있을 때 붙이는 데 필요한 관찰:
+  `hp/cdhi0030.do`(판매중)는 상품 목록을 JS로 그리고(분류·상품명·판매기간·요약서/방법서/약관 버튼),
+  파일은 `/repo/DigitalPlattform/cdh/cdhi/gd/pr/__media|__etc/…pdf` 정적 경로이며 버튼 `data-url` 에 들어 있다.
+  행의 "상세내용 보기"를 펼치면 판매기간별 이력이 나오는데 그 요청은 아직 확인하지 못했다(목록은 별도 XHR 없이 렌더링).
+
+## 2026-12-14 PDF 텍스트 추출 주의 (한글 글꼴 미내장 문서)
+삼성화재 등 일부 PDF 는 한글 글꼴을 내장하지 않아 poppler-data(한글 CMap)가 없으면 `pdftotext` 가 빈 글자를 내고,
+OCR 로도 쓰레기 글자가 나온다(이미지 PDF 가 아님). 추출 환경에 `poppler-data` 를 설치한 뒤
+`python3 scripts/insu/terms/reextract_pdftotext.py --insurer <id>` 로 재추출한다. 삼성화재 1,100건 중 437건이 이 방법으로 늘었다.
+가입연령 표 형식은 상품마다 달라 빌더 정규식이 읽지 못하는 문서가 남아 있다(삼성화재 가입연령 미확보 409/891).
+
+### 2026-12-14 흥국화재 상품요약서 재수집 시도 (이 클라우드 환경)
+흥국화재(`www.heungkukfire.co.kr`)는 첫 화면·robots.txt·`/common/download.do` 모두 TLS 연결 단계에서 끊긴다(curl 35, 연결 재설정).
+국내 IP 전용 차단으로 보이며 우회하지 않는다. 가입연령 보강(미확보 385건)은 국내 IP 맥 수집기에서
+`python3 scripts/insu/terms/extract_terms_docs.py --insurer insurer-008 --kind summary --only-missing-age` 를 돌려야 하는데,
+`extract_terms_docs.py` 는 POST 폼 문서(`{url, form}`)도 받도록 확장했다(색인 키는 `url?폼값`, PDF 시그니처 검사). 로컬 모의 서버로 POST 본문·헤더 전달까지만 시험했고, 흥국화재 실서버 다운로드는 맥에서 처음 확인해야 한다.
+
+### 2026-12-14 현대해상 상품요약서 가입연령 보강 (맥에서 실행)
+현대해상(`www.hi.co.kr`)도 이 클라우드 환경에서는 TLS 단계에서 끊겨 받지 못했다(curl 35). `extract_terms_docs.py` 가
+현대해상 첨부 id(`hi_apnfl`)를 받기 직전에 `adapters.resolve_doc` 로 실제 경로를 물어 받도록 확장했다(색인 키 `hi_apnfl:<id>`).
+이 경로의 실서버 다운로드는 맥에서 처음 확인해야 한다. 요약서가 있는 버전 6,215/6,977.
+
+### 2026-12-15 롯데손해보험·신한라이프 어댑터 점검
+- **롯데손해보험(insurer-007)**: 어댑터는 이미 있고 카탈로그(4,457버전)도 수집돼 있다. 클라우드에서는 PDF 요청이 연결 재설정되지만,
+  국내 IP 기기(iMac)에서는 `robots.txt`(Disallow: /web/C/D/H/cdh_center_intro.jsp, /mobile/)와 응답이 정상(200)이다.
+  요약서 보강은 `extract_terms_docs.py --insurer insurer-007 --kind summary --only-missing-age` 를 국내 IP 기기에서 돌리면 된다.
+- **신한라이프**: 공시 목록 페이지(`/hp/cdhi0030.do`)는 응답할 때도 있으나, `robots.txt`·첫 화면 요청은 시간 초과가 반복된다.
+  수집기 식별 UA 요청만 선택적으로 막히는지는 확인하지 못했고, 막힌 것이라면 우회(UA 위장 등)는 하지 않는다.
+  robots.txt 를 확인할 수 없으므로 어댑터는 붙이지 않았다. 사이트 운영사에 수집 허용 여부를 문의하는 것이 먼저다.

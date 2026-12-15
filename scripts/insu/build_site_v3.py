@@ -37,6 +37,37 @@ DOC_KEY = {"policy_terms": "t", "business_method": "m", "product_summary": "s",
            "product_description": "p"}
 
 
+# 공시 카탈로그(협회 공시)에 없는 상품·판매기간을 보험사 공시실 직접 수집본(data/terms)으로 보강할 보험사.
+# 2026-12-11 라이나생명: 협회 94종 → 공시실 3,127종(특약 포함). 새 보험사는 여기에 추가한다.
+SUPPLEMENT_FROM_TERMS = {"insurer-023"}
+_TERMS_KIND = {"terms": "policy_terms", "method": "business_method", "summary": "product_summary"}
+
+
+def terms_catalog_products(ins_id: str) -> list[dict]:
+    if ins_id not in SUPPLEMENT_FROM_TERMS:
+        return []
+    cat = load(DATA / "terms" / f"{ins_id}.json", {})
+    base = (cat.get("base") or "").rstrip("/")
+    by_name: dict[str, dict] = {}
+    for v in cat.get("versions") or []:
+        name = (v.get("product_name") or "").strip()
+        if not name or not v.get("sale_start") or v["sale_start"].startswith("0000"):
+            continue
+        p = by_name.setdefault(name, {"code": v.get("product_code") or "", "name": name,
+                                      "group": v.get("line") or "", "kind": "특약" if v.get("line") == "특약" else "",
+                                      "versions": []})
+        docs = []
+        for k, d in (v.get("docs") or {}).items():
+            url = d if isinstance(d, str) else (d or {}).get("url", "")
+            if url.startswith("/"):
+                url = base + url
+            if url.startswith("http") and k in _TERMS_KIND:
+                docs.append({"kind": _TERMS_KIND[k], "url": url})
+        p["versions"].append({"sale_start": v["sale_start"], "sale_end": v.get("sale_end"),
+                              "status": "판매중" if v.get("on_sale") else "판매중지", "docs": docs})
+    return list(by_name.values())
+
+
 def load(path: Path, default):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -143,7 +174,17 @@ def tags_for(name: str) -> list[str]:
     return found
 
 
-AGE_RE = re.compile(r"(?:만\s*)?(\d{1,2})\s*세\s*(?:~|～|-|∼|부터|이상)?\s*(?:만\s*)?(\d{2,3})\s*세")
+AGE_RE = re.compile(r"(?:만\s*)?(\d{1,2})\s*세(?!\s*만\s*기)\s*(?:~|～|-|∼|부터|이상)?\s*(?:만\s*)?(\d{2,3})\s*세(?!\s*만\s*기)")
+# '20세 ~ 최대 85세'(흥국화재 유병자 등) — 가입나이 표의 상한을 '최대'로 쓴 형식
+MAX_AGE_RE = re.compile(r"(\d{1,2})\s*세\s*[~∼～]\s*최대\s*(\d{2,3})\s*세")
+# pdftotext -layout 은 표 칸이 섞여 '20세 ~' 와 '최대 85세' 사이에 다른 칸 글자가 끼기도 한다 — 물결표 뒤 80자 안에서 다시 물결표 없이 '최대 N세' 가 나올 때만 인정
+MAX_AGE_SPLIT_RE = re.compile(r"(\d{1,2})\s*세\s*[~∼～]\s*(?!\d+\s*세)[^~]{1,80}?최대\s*(\d{2,3})\s*세")
+TILDE_AGE_RE = re.compile(r"(?<![\d/])(\d{1,2})\s*[~∼～]\s*(\d{2,3})(?![\d년개월])")
+
+
+# '가입연령 가입대상' 머리글의 표(흥국화재 장기 상품): 칸마다 '세 15~50' 또는 '15~45세' 로 쓴 범위가 여러 줄 이어진다
+TABLE_HEAD_RE = re.compile(r"가입\s*연령\s*가입\s*대상")
+TABLE_RANGE_RE = re.compile(r"(?<![\d~∼～/])(\d{1,2})\s*[~∼～]\s*(\d{2,3})\s*세?(?![\d년개월])")
 
 
 def age_range(text: str):
@@ -157,13 +198,35 @@ def age_range(text: str):
         cut = segment.find("◆", 20)
         if cut > 0:
             segment = segment[:cut]
-        for a, b in AGE_RE.findall(segment):
+        # '20세 ~ 최대 85세' 처럼 최대 나이를 명시한 표현이 있으면 그것만 쓴다('80세 90세' 같은 갱신종료나이 열 나열과 섞이지 않게)
+        found = MAX_AGE_RE.findall(segment) or MAX_AGE_SPLIT_RE.findall(segment) or AGE_RE.findall(segment)
+        for a, b in found:
             try:
                 lo, hi = int(a), int(b)
             except ValueError:
                 continue
             if 0 <= lo < hi <= 110:
                 pairs.append((lo, hi))
+    if not pairs:
+        # 표 형식('가입나이(세)' 아래 '20~60' 처럼 '세' 없이 물결표로 쓴 범위) — 같은 문맥 안에서만 읽는다
+        for m in re.finditer(r"가입\s*(?:나이|연령)\s*\(\s*세\s*\)", text):
+            segment = text[m.end(): m.end() + 900]
+            cut = segment.find("가입나이", 20)
+            if cut > 0:
+                segment = segment[:cut]
+            for a, b in TILDE_AGE_RE.findall(segment):
+                lo, hi = int(a), int(b)
+                if 0 <= lo < hi <= 110:
+                    pairs.append((lo, hi))
+    if not pairs:
+        # 머리글 뒤 900자 안에서 물결표 범위가 3개 이상 이어질 때만 표로 인정한다(문장 속 나이와 섞이지 않게)
+        squeezed = re.sub(r"[ \t\u00a0]{2,}", " ", text)   # -layout 텍스트의 긴 칸 공백이 900자 창을 먹지 않게
+        for m in TABLE_HEAD_RE.finditer(squeezed):
+            seg = [(int(a), int(b)) for a, b in TABLE_RANGE_RE.findall(squeezed[m.end(): m.end() + 900])
+                   if 0 <= int(a) < int(b) <= 110]
+            if len(seg) >= 3:
+                pairs.extend(seg)
+                break
     if not pairs:
         return None
     return [min(p[0] for p in pairs), max(p[1] for p in pairs)]
@@ -381,6 +444,7 @@ def main() -> int:
     for row in index.get("insurers") or []:
         ins_id, ins_name = row["id"], row["insurer"]
         payload = load(DATA / "insu_products" / f"{ins_id}.json", {})
+        payload = {**payload, "products": list(payload.get("products") or []) + terms_catalog_products(ins_id)}
         for p in payload.get("products") or []:
             versions = p.get("versions") or []
             if not versions:
@@ -403,6 +467,12 @@ def main() -> int:
                     url = d.get("url") or ""
                     if url.startswith("http"):
                         docs_v.append({"k": d.get("kind") or "doc", "u": url})
+                same = next((x for x in g["versions"]
+                             if x["s"] == (v.get("sale_start") or "") and x["e"] == (v.get("sale_end") or "")), None)
+                if same and ins_id in SUPPLEMENT_FROM_TERMS:   # 같은 판매기간은 한 버전으로 — 문서만 합친다
+                    have = {d["u"] for d in same["d"]}
+                    same["d"].extend(d for d in docs_v if d["u"] not in have)
+                    continue
                 g["versions"].append({
                     "s": v.get("sale_start") or "", "e": v.get("sale_end") or "",
                     "st": v.get("status") or "", "d": docs_v,
@@ -557,6 +627,12 @@ def main() -> int:
                 excerpt = clean_text(body, 620)
             if not caveat:
                 caveat = caveat_for(text)
+        if not age:   # 요약서에 없으면 사업방법서의 가입나이 표에서 읽는다(요약서가 공시되지 않는 특약 등)
+            for s in [d for d in matched_docs if d.get("doc_kind") == "business_method"][:3]:
+                got = age_range(doc_text(s))
+                if got:
+                    age, age_kind, age_src = got, "사업방법서", s
+                    break
         if not caveat:
             for s in matched_docs[:3]:
                 text = doc_text(s)

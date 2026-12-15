@@ -1,15 +1,15 @@
 {
  "schema": "letsinsu.terms_summary.v1",
- "updated_at": "2026-12-06T09:55:07+00:00",
+ "updated_at": "2026-12-11T12:43:54+00:00",
  "totals": {
-  "insurers_collected": 7,
+  "insurers_collected": 8,
   "insurers_blocked": 4,
   "insurers_in_progress": 1,
-  "insurers_pending": 20,
-  "versions": 50587,
-  "products": 17153,
+  "insurers_pending": 19,
+  "versions": 58552,
+  "products": 20280,
   "fetched_terms": 90,
-  "date_searchable": 50512,
+  "date_searchable": 58477,
   "undated_versions": 7,
   "invalid_periods": 68
  },
@@ -294,8 +294,28 @@
   },
   "insurer-023": {
    "insurer": "라이나생명",
-   "status": "adapter_pending",
-   "official_url": "https://www.lina.co.kr/disclosure/product-public-announcement/product-on-sales?key=0"
+   "status": "collected",
+   "collected_at": "2026-12-11T12:43:53+00:00",
+   "versions": 7965,
+   "products": 3127,
+   "on_sale": 3112,
+   "with_terms_pdf": 7963,
+   "fetched_terms": 0,
+   "date_searchable": 7965,
+   "undated_versions": 0,
+   "invalid_periods": 0,
+   "earliest_sale_start": "1988-02-01",
+   "latest_sale_start": "2026-11-23",
+   "topics": {
+    "암·3대진단": 3949,
+    "상해·질병": 2304,
+    "기타": 1454,
+    "치매·간병": 1333,
+    "종신·정기": 425,
+    "치아": 172,
+    "실손의료비": 10
+   },
+   "file": "data/terms/insurer-023.json"
   },
   "insurer-024": {
    "insurer": "푸본현대생명",
@@ -344,5 +364,10 @@
    "official_url": "https://www.cardif.co.kr/disclosure/papag101.do"
   }
  },
- "http_last_run": null
+ "http_last_run": {
+  "requests": 3130,
+  "ok": 3129,
+  "errors": 0,
+  "robots_blocked": 0
+ }
 }
