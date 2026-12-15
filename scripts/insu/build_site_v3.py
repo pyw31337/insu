@@ -220,8 +220,9 @@ def age_range(text: str):
                     pairs.append((lo, hi))
     if not pairs:
         # 머리글 뒤 900자 안에서 물결표 범위가 3개 이상 이어질 때만 표로 인정한다(문장 속 나이와 섞이지 않게)
-        for m in TABLE_HEAD_RE.finditer(text):
-            seg = [(int(a), int(b)) for a, b in TABLE_RANGE_RE.findall(text[m.end(): m.end() + 900])
+        squeezed = re.sub(r"[ \t\u00a0]{2,}", " ", text)   # -layout 텍스트의 긴 칸 공백이 900자 창을 먹지 않게
+        for m in TABLE_HEAD_RE.finditer(squeezed):
+            seg = [(int(a), int(b)) for a, b in TABLE_RANGE_RE.findall(squeezed[m.end(): m.end() + 900])
                    if 0 <= int(a) < int(b) <= 110]
             if len(seg) >= 3:
                 pairs.extend(seg)
