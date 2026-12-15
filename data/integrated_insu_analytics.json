@@ -1,9 +1,9 @@
 {
   "schema": "letsinsu.integrated_analytics.v1",
-  "generated_at": "2026-12-14T16:22:38.612013+09:00",
+  "generated_at": "2026-12-15T22:41:03.403150+09:00",
   "totals": {
     "insurers_catalog": 32,
-    "official_policy_docs": 5985,
+    "official_policy_docs": 12060,
     "fss_advisories": 320,
     "linked_precedents": 29,
     "linked_bills": 40,
@@ -13,16 +13,16 @@
     "기타": 32
   },
   "top_documented_insurers": {
-    "흥국화재": 2160,
-    "삼성화재": 1097,
-    "AIG손해보험": 686,
-    "롯데손해보험": 462,
-    "DB손해보험": 285,
-    "KB손해보험": 260,
-    "라이나생명": 87,
+    "라이나생명": 2966,
+    "흥국화재": 2630,
+    "삼성화재": 2200,
+    "현대해상": 1090,
+    "롯데손해보험": 871,
+    "AIG손해보험": 693,
+    "KB손해보험": 427,
+    "DB손해보험": 294,
     "신한라이프": 83,
-    "한화생명": 83,
-    "교보생명": 82
+    "한화생명": 83
   },
   "coverage_analytics": [
     {
@@ -30,7 +30,7 @@
       "label": "실손의료비(1~4세대)",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 611,
+        "official_policy_docs": 1499,
         "fss_advisories": 106,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -60,7 +60,7 @@
       "label": "3대진단비(암·뇌·심장)",
       "risk_level": "보통(상시점검)",
       "counts": {
-        "official_policy_docs": 401,
+        "official_policy_docs": 1804,
         "fss_advisories": 2,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -85,7 +85,7 @@
       "label": "일상생활배상책임",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 87,
+        "official_policy_docs": 136,
         "fss_advisories": 6,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -115,7 +115,7 @@
       "label": "자동차·운전자",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 607,
+        "official_policy_docs": 1025,
         "fss_advisories": 16,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -135,7 +135,7 @@
         {
           "title": "2026년 상반기 자동차보험 사업실적(잠정)",
           "date": null,
-          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=228597&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=3"
+          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=228597&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=4"
         }
       ],
       "sample_precedents": []
@@ -145,7 +145,7 @@
       "label": "치매·간병·고령",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 499,
+        "official_policy_docs": 1310,
         "fss_advisories": 5,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -160,7 +160,7 @@
         {
           "title": "정부, 전국 요양시설 종신보험 가입실태 전수조사 실시 및 관리 강화",
           "date": null,
-          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217290&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=7"
+          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217290&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=8"
         },
         {
           "title": "(노후,유병력자) 실손보험의 가입연령과 보장연령을 확대하여 고령화 시대의 의료비 보장 기능을 강화합니다.",
@@ -175,7 +175,7 @@
       "label": "생명·재해·후유장해",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 862,
+        "official_policy_docs": 1364,
         "fss_advisories": 11,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -185,7 +185,7 @@
         {
           "title": "정부, 전국 요양시설 종신보험 가입실태 전수조사 실시 및 관리 강화",
           "date": null,
-          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217290&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=7"
+          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217290&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=8"
         },
         {
           "title": "최근 민원사례로 알아보는 종신보험 가입시 유의사항",
@@ -195,7 +195,7 @@
         {
           "title": "'26.1.2일 전 생보사에서 사망보험금 유동화 상품 출시",
           "date": null,
-          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=208321&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=10"
+          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=208321&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=11"
         }
       ],
       "sample_precedents": []
