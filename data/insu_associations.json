@@ -1,19 +1,18 @@
 {
  "schema": "letsinsu.associations.v1",
- "updated_at": "2026-12-13T22:13:50+00:00",
+ "updated_at": "2026-12-15T22:34:05+00:00",
  "counts": {
-  "items": 354,
+  "items": 337,
   "by_agency": {
-   "금융감독원": 195,
+   "금융감독원": 198,
    "생명보험협회": 104,
-   "보험개발원": 20,
    "보험연구원": 20,
    "생명보험협회 소비자포털": 15
   },
   "by_category": {
-   "보도자료": 44,
+   "보도자료": 37,
    "소비자안내": 60,
-   "업계동향": 40,
+   "업계동향": 30,
    "연구·통계": 20,
    "공지": 12,
    "공시": 16,
@@ -22,8 +21,8 @@
    "보험사기": 3,
    "자료": 29
   },
-  "sources_ok": 22,
-  "sources_error": 0
+  "sources_ok": 19,
+  "sources_error": 3
  },
  "sources": [
   {
@@ -31,7 +30,7 @@
    "agency_key": "fss",
    "board": "보도자료",
    "url": "https://www.fss.or.kr/fss/bbs/B0000188/list.do?menuNo=200218",
-   "items": 4,
+   "items": 7,
    "status": "ok",
    "error": null
   },
@@ -166,9 +165,9 @@
    "agency_key": "kidi",
    "board": "보도자료",
    "url": "https://www.kidi.or.kr/user/nd11592.do",
-   "items": 20,
-   "status": "ok",
-   "error": null
+   "items": 0,
+   "status": "error",
+   "error": "HTTPSConnectionPool(host='www.kidi.or.kr', port=443): Max retries exceeded with url: /user/nd11592.do?pageIndex=1 (Cause"
   },
   {
    "agency": "보험개발원",
@@ -176,17 +175,17 @@
    "board": "공지사항",
    "url": "https://www.kidi.or.kr/user/nd29455.do",
    "items": 0,
-   "status": "ok",
-   "error": null
+   "status": "error",
+   "error": "HTTPSConnectionPool(host='www.kidi.or.kr', port=443): Max retries exceeded with url: /user/nd29455.do?pageIndex=1 (Cause"
   },
   {
    "agency": "보험개발원",
    "agency_key": "kidi",
    "board": "보험뉴스",
    "url": "https://www.kidi.or.kr/user/nd6941.do",
-   "items": 20,
-   "status": "ok",
-   "error": null
+   "items": 0,
+   "status": "error",
+   "error": "HTTPSConnectionPool(host='www.kidi.or.kr', port=443): Max retries exceeded with url: /user/nd6941.do?pageIndex=1 (Caused"
   },
   {
    "agency": "보험연구원",
@@ -241,36 +240,80 @@
  ],
  "items": [
   {
-   "id": "fss:8/view.do?nttId=250450&menuNo=200218&pageIndex=1",
+   "id": "fss:8/view.do?nttId=250506&menuNo=200218&pageIndex=1",
+   "agency": "금융감독원",
+   "agency_key": "fss",
+   "board": "보도자료",
+   "category": "보도자료",
+   "title": "보험사기 「특별 신고 포상 기간」 운영 성과 및 향후 계획",
+   "published_at": "2026-12-15",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250506&menuNo=200218&pageIndex=1",
+   "department": "보험사기대응단"
+  },
+  {
+   "id": "fss:8/view.do?nttId=250505&menuNo=200218&pageIndex=1",
+   "agency": "금융감독원",
+   "agency_key": "fss",
+   "board": "보도자료",
+   "category": "보도자료",
+   "title": "이용자 눈높이에 맞게 확 바뀐 통합연금포털을 통해 내 연금을 CARE하세요",
+   "published_at": "2026-12-15",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250505&menuNo=200218&pageIndex=1",
+   "department": "연금감독실/정보화전략국"
+  },
+  {
+   "id": "fss:8/view.do?nttId=250493&menuNo=200218&pageIndex=1",
+   "agency": "금융감독원",
+   "agency_key": "fss",
+   "board": "보도자료",
+   "category": "보도자료",
+   "title": "보험 상품설명서, 중요한 정보부터 알기 쉽게 안내합니다",
+   "published_at": "2026-12-14",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250493&menuNo=200218&pageIndex=1",
+   "department": "보험감독국"
+  },
+  {
+   "id": "fss:5/view.do?nttId=250489&menuNo=200204&pageIndex=1",
+   "agency": "금융감독원",
+   "agency_key": "fss",
+   "board": "소비자경보",
+   "category": "소비자안내",
+   "title": "(소비자경보 2026-30호) 택배·교통범칙금 사칭 스미싱 증가 「소비자경보」 발령",
+   "published_at": "2026-12-14",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000175/view.do?nttId=250489&menuNo=200204&pageIndex=1",
+   "department": "여신금융감독국"
+  },
+  {
+   "id": "fss:8/view.do?nttId=250450&menuNo=200218&pageIndex=2",
    "agency": "금융감독원",
    "agency_key": "fss",
    "board": "보도자료",
    "category": "보도자료",
    "title": "26.9월말 기준 보험회사 지급여력비율 현황",
    "published_at": "2026-12-10",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250450&menuNo=200218&pageIndex=1",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250450&menuNo=200218&pageIndex=2",
    "department": "계리리스크감독국"
   },
   {
-   "id": "fss:8/view.do?nttId=250425&menuNo=200218&pageIndex=2",
+   "id": "fss:8/view.do?nttId=250425&menuNo=200218&pageIndex=3",
    "agency": "금융감독원",
    "agency_key": "fss",
    "board": "보도자료",
    "category": "보도자료",
    "title": "26년 하반기 보험회사 내부통제 워크숍 개최",
    "published_at": "2026-12-09",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250425&menuNo=200218&pageIndex=2",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250425&menuNo=200218&pageIndex=3",
    "department": "보험검사1국/보험검사2국"
   },
   {
-   "id": "fss:8/view.do?nttId=250376&menuNo=200218&pageIndex=2",
+   "id": "fss:8/view.do?nttId=250376&menuNo=200218&pageIndex=3",
    "agency": "금융감독원",
    "agency_key": "fss",
    "board": "보도자료",
    "category": "보도자료",
    "title": "보험회사의 경영공시를 개선하여 시장에 대한 충실한 정보제공과 이를 통한 스스로의 위험관리 역량 강화를 유도하겠습니다",
    "published_at": "2026-12-08",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250376&menuNo=200218&pageIndex=2",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250376&menuNo=200218&pageIndex=3",
    "department": "계리리스크감독국"
   },
   {
@@ -472,26 +515,15 @@
    "department": null
   },
   {
-   "id": "fss:8/view.do?nttId=250359&menuNo=200218&pageIndex=2",
+   "id": "fss:8/view.do?nttId=250359&menuNo=200218&pageIndex=3",
    "agency": "금융감독원",
    "agency_key": "fss",
    "board": "보도자료",
    "category": "보도자료",
    "title": "보험약관, 내가 가입한 것만 담아 얇아지고 쉬워집니다.",
    "published_at": "2026-12-07",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250359&menuNo=200218&pageIndex=2",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250359&menuNo=200218&pageIndex=3",
    "department": "보험상품분쟁1국/보험감독국/보험상품분쟁2국"
-  },
-  {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072650",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "보험개발원, 사랑의 연탄 배달 봉사로 지역사회에 온기 전해",
-   "published_at": "2026-12-07",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072650",
-   "department": null
   },
   {
    "id": "kiri:cId=909439&catId=4&searchCon=&searchWord=&page=1",
@@ -524,17 +556,6 @@
    "title": "실손보험 선택형 할인특약/계약전환 할인 내 실손의료보험료, 내 선택으로 가벼워집니다",
    "published_at": "2026-11-20",
    "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123853&boardMngNo=1&seq=3",
-   "department": null
-  },
-  {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072586",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "보험개발원, 2026 아시아보험포럼(IIRFA)서 \"지속가능한 보험산업을 위한 솔루션\" 논의",
-   "published_at": "2026-11-20",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072586",
    "department": null
   },
   {
@@ -769,17 +790,6 @@
    "department": null
   },
   {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072486",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "보험개발원, 대전장애인종합복지관에 장애인 이동용 차량 기부",
-   "published_at": "2026-10-29",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072486",
-   "department": null
-  },
-  {
    "id": "klia:oard/1/view.do?boardNo=123831&boardMngNo=1&seq=2",
    "agency": "생명보험협회",
    "agency_key": "klia",
@@ -824,17 +834,6 @@
    "department": "금융사기대응단"
   },
   {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072381",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "보험개발원, 글로벌 리더들과 보험의 미래 패러다임 전환 논의",
-   "published_at": "2026-10-06",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072381",
-   "department": null
-  },
-  {
    "id": "kiri:cId=882439&catId=7&searchCon=&searchWord=&page=1",
    "agency": "보험연구원",
    "agency_key": "kiri",
@@ -854,17 +853,6 @@
    "title": "[권호 : 2026-03] 해약환급금준비금 이슈와 과제",
    "published_at": "2026-10-01",
    "url": "https://www.kiri.or.kr/report/reportList.do?docId=873439&catId=7&searchCon=&searchWord=&page=1",
-   "department": null
-  },
-  {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072348",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "추석 귀성길, 올해는 9월 23일 가장 조심하세요",
-   "published_at": "2026-09-28",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072348",
    "department": null
   },
   {
@@ -975,17 +963,6 @@
    "title": "제 11회 금융의 날 정부포상 후보자 공개검증 ( 접수마감: 26.9.7.)",
    "published_at": "2026-08-24",
    "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123772&boardMngNo=1&seq=1",
-   "department": null
-  },
-  {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072110",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "폭염태풍 등 자연재해와 일상생활 중 각종 사고, 정부가 지원하는 보험상품을 활용하세요",
-   "published_at": "2026-08-18",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072110",
    "department": null
   },
   {
@@ -1110,50 +1087,6 @@
    "department": "소비자소통국"
   },
   {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072052",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "보험개발원, 말레이시아 보험서비스원(ISM)과 '공동워크숍' 개최",
-   "published_at": "2026-07-13",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072052",
-   "department": null
-  },
-  {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072051",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "[보도자료] 보험개발원, 말레이시아 ISM과 쿠알라룸푸르서‘공동워크숍’개최",
-   "published_at": "2026-07-13",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072051",
-   "department": null
-  },
-  {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072002",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "공학적 사고원인 분석으로 자동차 보험사기 잡아낸다",
-   "published_at": "2026-07-08",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072002",
-   "department": null
-  },
-  {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072001",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "보험개발원은 침수위험지역에 주차된 차량을 신속히 대피시킬수 있도록 ‘긴급대피 알림서비스’를 운영하고 있습니다",
-   "published_at": "2026-07-08",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072001",
-   "department": null
-  },
-  {
    "id": "fss:5/view.do?nttId=219072&menuNo=200204&pageIndex=1",
    "agency": "금융감독원",
    "agency_key": "fss",
@@ -1165,14 +1098,14 @@
    "department": "중소금융검사3국"
   },
   {
-   "id": "fss:5/view.do?nttId=219009&menuNo=200204&pageIndex=1",
+   "id": "fss:5/view.do?nttId=219009&menuNo=200204&pageIndex=2",
    "agency": "금융감독원",
    "agency_key": "fss",
    "board": "소비자경보",
    "category": "소비자안내",
    "title": "(소비자경보 2026-20호) 「보험점검센터」는 공공기관이 아닙니다! 개인정보 제공 동의 요청에 유의하세요.",
    "published_at": "2026-07-02",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000175/view.do?nttId=219009&menuNo=200204&pageIndex=1",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000175/view.do?nttId=219009&menuNo=200204&pageIndex=2",
    "department": "보험검사3국"
   },
   {
@@ -1418,14 +1351,14 @@
    "department": "민생침해대응총괄국"
   },
   {
-   "id": "fss:5/view.do?nttId=216588&menuNo=200204&pageIndex=2",
+   "id": "fss:5/view.do?nttId=216588&menuNo=200204&pageIndex=3",
    "agency": "금융감독원",
    "agency_key": "fss",
    "board": "소비자경보",
    "category": "소비자안내",
    "title": "(소비자경보 2026-10호) '코인 보내면 빚 깎아 드립니다' - 대부업체를 사칭한 사기 메일 주의!! 소비자경보 발령",
    "published_at": "2026-03-27",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000175/view.do?nttId=216588&menuNo=200204&pageIndex=2",
+   "url": "https://www.fss.or.kr/fss/bbs/B0000175/view.do?nttId=216588&menuNo=200204&pageIndex=3",
    "department": "서민금융보호국"
   },
   {
@@ -1922,17 +1855,6 @@
    "published_at": "2025-12-30",
    "url": "https://www.klia.or.kr/board/2/view.do?boardNo=123609&boardMngNo=2&seq=1",
    "department": null
-  },
-  {
-   "id": "fss:5/view.do?nttId=208247&menuNo=200204&pageIndex=3",
-   "agency": "금융감독원",
-   "agency_key": "fss",
-   "board": "소비자경보",
-   "category": "소비자안내",
-   "title": "(소비자경보 2025-28호) 쿠팡 개인정보 유출사고를 빙자한 보이스피싱·스미싱 피해사례가 확인됨에 따라 소비자경보를 상향합니다!!",
-   "published_at": "2025-12-19",
-   "url": "https://www.fss.or.kr/fss/bbs/B0000175/view.do?nttId=208247&menuNo=200204&pageIndex=3",
-   "department": "금융사기대응단"
   },
   {
    "id": "klia:oard/2/view.do?boardNo=123608&boardMngNo=2&seq=1",
@@ -2584,28 +2506,6 @@
    "department": null
   },
   {
-   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00070072",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보험뉴스",
-   "category": "업계동향",
-   "title": "추석연휴 기간 자동차보험 대인사고 발생동향",
-   "published_at": "2024-09-10",
-   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00070072",
-   "department": null
-  },
-  {
-   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069945",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보험뉴스",
-   "category": "업계동향",
-   "title": "항공기 지연·결항 때 증빙자료 제출없이 보험금 받는다",
-   "published_at": "2024-07-15",
-   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069945",
-   "department": null
-  },
-  {
    "id": "fss:/view.do?prcdntSlno=13&menuNo=201194&pageIndex=1",
    "agency": "금융감독원",
    "agency_key": "fss",
@@ -2749,17 +2649,6 @@
    "department": null
   },
   {
-   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069915",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보험뉴스",
-   "category": "업계동향",
-   "title": "폭우 때 차량 결함으로 침수…보상받기 어려워",
-   "published_at": "2024-07-04",
-   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069915",
-   "department": null
-  },
-  {
    "id": "fss:6/view.do?nttId=136216&menuNo=200200&pageIndex=1",
    "agency": "금융감독원",
    "agency_key": "fss",
@@ -2769,83 +2658,6 @@
    "published_at": "2024-05-27",
    "url": "https://www.fss.or.kr/fss/bbs/B0000186/view.do?nttId=136216&menuNo=200200&pageIndex=1",
    "department": "금융민원국"
-  },
-  {
-   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069723",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보험뉴스",
-   "category": "업계동향",
-   "title": "MZ외국인에게 꼭 필요한 '이것' ... 외국인 보험 가입자 41% 돌파",
-   "published_at": "2024-05-20",
-   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069723",
-   "department": null
-  },
-  {
-   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069689",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보험뉴스",
-   "category": "업계동향",
-   "title": "5∼6월 어린이 교통사고 피해 최다…주의·서행운전 필요",
-   "published_at": "2024-05-03",
-   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069689",
-   "department": null
-  },
-  {
-   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069688",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보험뉴스",
-   "category": "업계동향",
-   "title": "재난안전의무보험 종합정보시스템 개통…보상 사각지대 개선",
-   "published_at": "2024-05-03",
-   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069688",
-   "department": null
-  },
-  {
-   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069433",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보험뉴스",
-   "category": "업계동향",
-   "title": "보험개발원 \"데이터 혁신 플랫폼으로 도약\"",
-   "published_at": "2024-02-02",
-   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069433",
-   "department": null
-  },
-  {
-   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069406",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보험뉴스",
-   "category": "업계동향",
-   "title": "日대형 보험사 ‘요양업’ 진출 속도… 韓도 올해부터 본격화",
-   "published_at": "2024-01-23",
-   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069406",
-   "department": null
-  },
-  {
-   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069290",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보험뉴스",
-   "category": "업계동향",
-   "title": "'상생금융' 압박… 결국, 自保 불똥 \"자보료 인하폭 1.5% → 3%?\"",
-   "published_at": "2023-11-28",
-   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069290",
-   "department": null
-  },
-  {
-   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069289",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보험뉴스",
-   "category": "업계동향",
-   "title": "\"변액보험, 원금손실 가능성 잊지마세요\"",
-   "published_at": "2023-11-28",
-   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069289",
-   "department": null
   },
   {
    "id": "fss:0/view.do?nttId=131672&menuNo=201193&pageIndex=1",
