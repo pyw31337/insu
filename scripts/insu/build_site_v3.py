@@ -174,7 +174,9 @@ def tags_for(name: str) -> list[str]:
     return found
 
 
-AGE_RE = re.compile(r"(?:만\s*)?(\d{1,2})\s*세\s*(?:~|～|-|∼|부터|이상)?\s*(?:만\s*)?(\d{2,3})\s*세")
+AGE_RE = re.compile(r"(?:만\s*)?(\d{1,2})\s*세(?!\s*만기)\s*(?:~|～|-|∼|부터|이상)?\s*(?:만\s*)?(\d{2,3})\s*세(?!\s*만기)")
+# '20세 ~ 최대 85세'(흥국화재 유병자 등) — 가입나이 표의 상한을 '최대'로 쓴 형식
+MAX_AGE_RE = re.compile(r"(\d{1,2})\s*세\s*[~∼～]\s*최대\s*(\d{2,3})\s*세")
 TILDE_AGE_RE = re.compile(r"(?<![\d/])(\d{1,2})\s*[~∼～]\s*(\d{2,3})(?![\d년개월])")
 
 
@@ -189,7 +191,7 @@ def age_range(text: str):
         cut = segment.find("◆", 20)
         if cut > 0:
             segment = segment[:cut]
-        for a, b in AGE_RE.findall(segment):
+        for a, b in AGE_RE.findall(segment) + MAX_AGE_RE.findall(segment):
             try:
                 lo, hi = int(a), int(b)
             except ValueError:
