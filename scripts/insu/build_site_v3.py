@@ -182,6 +182,11 @@ MAX_AGE_SPLIT_RE = re.compile(r"(\d{1,2})\s*세\s*[~∼～]\s*(?!\d+\s*세)[^~]{
 TILDE_AGE_RE = re.compile(r"(?<![\d/])(\d{1,2})\s*[~∼～]\s*(\d{2,3})(?![\d년개월])")
 
 
+# '가입연령 가입대상' 머리글의 표(흥국화재 장기 상품): 칸마다 '세 15~50' 또는 '15~45세' 로 쓴 범위가 여러 줄 이어진다
+TABLE_HEAD_RE = re.compile(r"가입\s*연령\s*가입\s*대상")
+TABLE_RANGE_RE = re.compile(r"(?<![\d~∼～/])(\d{1,2})\s*[~∼～]\s*(\d{2,3})\s*세?(?![\d년개월])")
+
+
 def age_range(text: str):
     """상품요약서의 '가입나이·가입연령·가입자격' 문맥에서만 나이 범위를 읽는다.
     문서 어디에나 있는 보험료 예시 나이를 가입연령으로 오인하지 않기 위함."""
@@ -213,6 +218,14 @@ def age_range(text: str):
                 lo, hi = int(a), int(b)
                 if 0 <= lo < hi <= 110:
                     pairs.append((lo, hi))
+    if not pairs:
+        # 머리글 뒤 900자 안에서 물결표 범위가 3개 이상 이어질 때만 표로 인정한다(문장 속 나이와 섞이지 않게)
+        for m in TABLE_HEAD_RE.finditer(text):
+            seg = [(int(a), int(b)) for a, b in TABLE_RANGE_RE.findall(text[m.end(): m.end() + 900])
+                   if 0 <= int(a) < int(b) <= 110]
+            if len(seg) >= 3:
+                pairs.extend(seg)
+                break
     if not pairs:
         return None
     return [min(p[0] for p in pairs), max(p[1] for p in pairs)]
