@@ -177,6 +177,8 @@ def tags_for(name: str) -> list[str]:
 AGE_RE = re.compile(r"(?:만\s*)?(\d{1,2})\s*세(?!\s*만\s*기)\s*(?:~|～|-|∼|부터|이상)?\s*(?:만\s*)?(\d{2,3})\s*세(?!\s*만\s*기)")
 # '20세 ~ 최대 85세'(흥국화재 유병자 등) — 가입나이 표의 상한을 '최대'로 쓴 형식
 MAX_AGE_RE = re.compile(r"(\d{1,2})\s*세\s*[~∼～]\s*최대\s*(\d{2,3})\s*세")
+# pdftotext -layout 은 표 칸이 섞여 '20세 ~' 와 '최대 85세' 사이에 다른 칸 글자가 끼기도 한다 — 물결표 뒤 80자 안에서 다시 물결표 없이 '최대 N세' 가 나올 때만 인정
+MAX_AGE_SPLIT_RE = re.compile(r"(\d{1,2})\s*세\s*[~∼～]\s*(?!\d+\s*세)[^~]{1,80}?최대\s*(\d{2,3})\s*세")
 TILDE_AGE_RE = re.compile(r"(?<![\d/])(\d{1,2})\s*[~∼～]\s*(\d{2,3})(?![\d년개월])")
 
 
@@ -192,7 +194,7 @@ def age_range(text: str):
         if cut > 0:
             segment = segment[:cut]
         # '20세 ~ 최대 85세' 처럼 최대 나이를 명시한 표현이 있으면 그것만 쓴다('80세 90세' 같은 갱신종료나이 열 나열과 섞이지 않게)
-        found = MAX_AGE_RE.findall(segment) or AGE_RE.findall(segment)
+        found = MAX_AGE_RE.findall(segment) or MAX_AGE_SPLIT_RE.findall(segment) or AGE_RE.findall(segment)
         for a, b in found:
             try:
                 lo, hi = int(a), int(b)
