@@ -28,7 +28,7 @@
 .cv-table{width:100%;border-collapse:collapse;font-size:14px}
 .cv-table th{text-align:left;font-size:12px;color:var(--ink-3);font-weight:600;padding:10px 8px;border-bottom:1px solid var(--ink)}
 .cv-table td{padding:13px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-.cv-table td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cv-table td{overflow-wrap:anywhere}.cv-table td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cv-name{display:flex;align-items:center;gap:9px;font-weight:620}
 .cv-name .logo,.cv-name .logo-fallback{width:20px;height:20px;display:inline-grid;place-items:center;overflow:hidden;font-size:8px}
 .cv-name .logo-img{width:20px;height:20px;object-fit:contain}
@@ -67,13 +67,13 @@
   function render(){
     const rows=data.insurers.filter(r=>cur==="all"||(cur==="has"&&r.has_products)||(cur==="collected"&&r.terms_status==="collected")||(cur==="gap"&&(!r.has_products||r.terms_status!=="collected")));
     $("#filter").innerHTML=FILTERS.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===cur}">${l}</button>`).join("");
-    $("#out").innerHTML=`<table class="cv-table"><thead><tr><th>보험사</th><th>수집 상태</th><th class="n hide-m">상품</th><th class="n hide-m">원문 문서</th><th class="n hide-m">약관 판매기간</th><th>공시실</th></tr></thead><tbody>`+rows.map(r=>{
+    $("#out").innerHTML=`<div style="overflow-x:auto"><table class="cv-table"><thead><tr><th>보험사</th><th>수집 상태</th><th class="n hide-m">상품</th><th class="n hide-m">원문 문서</th><th class="n hide-m">약관 판매기간</th><th>공시실</th></tr></thead><tbody>`+rows.map(r=>{
       const cls=r.terms_status==="collected"?"cv-tag--ok":(r.terms_status==="blocked"?"cv-tag--warn":"");
       const u=safe(r.official_url);
       return `<tr><td><span class="cv-name">${logoHTML({name:r.name,id:r.id})}${esc(r.name)}</span></td>
       <td><span class="cv-tag ${cls}">${esc(r.terms_status_label)}</span>${r.reason?`<span class="cv-reason">${esc(r.reason)}</span>`:""}${r.has_products?"":'<span class="cv-reason">아직 상품 목록이 없습니다.</span>'}</td>
       <td class="n hide-m">${r.has_products?fmtNum(r.products):"—"}</td><td class="n hide-m">${fmtNum(r.documents)}</td><td class="n hide-m">${r.terms_versions?fmtNum(r.terms_versions):"—"}</td>
-      <td>${u?`<a class="link-quiet" href="${esc(u)}" target="_blank" rel="noopener">공식 ↗</a>`:"—"}</td></tr>`}).join("")+"</tbody></table>";
+      <td>${u?`<a class="link-quiet" href="${esc(u)}" target="_blank" rel="noopener">공식 ↗</a>`:"—"}</td></tr>`}).join("")+"</tbody></table></div>";
   }
   fetchJSON("data/site/coverage.json").then(d=>{
     data=d;const t=d.totals;
