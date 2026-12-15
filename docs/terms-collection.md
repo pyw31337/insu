@@ -129,3 +129,10 @@ OCR 로도 쓰레기 글자가 나온다(이미지 PDF 가 아님). 추출 환�
 - **신한라이프**: 공시 목록 페이지(`/hp/cdhi0030.do`)는 응답할 때도 있으나, `robots.txt`·첫 화면 요청은 시간 초과가 반복된다.
   수집기 식별 UA 요청만 선택적으로 막히는지는 확인하지 못했고, 막힌 것이라면 우회(UA 위장 등)는 하지 않는다.
   robots.txt 를 확인할 수 없으므로 어댑터는 붙이지 않았다. 사이트 운영사에 수집 허용 여부를 문의하는 것이 먼저다.
+
+### 2026-12-15 생명보험협회 공시실 수집 중단 (robots.txt 전면 금지)
+- `pub.insure.or.kr`(공시실)·`consumer.insure.or.kr`(소비자포털)의 `robots.txt` 는 `User-agent:*  Disallow:/` 이다(Yeti·daumoa 만 허용).
+  위 "생명보험협회 공시실 — 사용하지 않음" 방침과 달리 `harvest.py` 가 2026-12-06~07 에 이 호스트에서 생보 18개사 상품·요약서를 받아 갔음을 확인했다.
+- 조치: `scripts/insu/robots_block.py` 에 금지 호스트를 두고 `harvest.py`(klia_pub·klia_standards 중단), `collect_compare_public.py`(협회 요약공시 목록 제외),
+  `fetch_coverage.py`(요약서 후보 제외), `collect_associations.py`(소비자포털 분쟁사례 제외) 가 요청 전에 걸러 낸다. 더 이상 이 호스트로 요청하지 않는다.
+- 이미 수집된 자료(상품 1,214개·문서 816건, 생보 21개사 중 협회 출처 100%)는 이 변경으로 지우지 않았다. 유지·삭제는 별도 결정 사항이다.

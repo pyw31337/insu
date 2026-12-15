@@ -98,6 +98,10 @@ ASSOC_PAGES = [
     ("kpub_saving_summary", KPUB + "/savingDisc/savingDisc/savingDiscSummary.do", "손해보험협회 저축성 요약공시"),
 ]
 
+from robots_block import is_blocked  # noqa: E402
+
+ASSOC_PAGES = [p for p in ASSOC_PAGES if not is_blocked(p[1])]  # robots.txt 금지 호스트 제외
+
 
 # ------------------------------------------------------------------ helpers
 def log(msg: str) -> None:

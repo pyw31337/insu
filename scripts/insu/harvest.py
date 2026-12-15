@@ -895,9 +895,10 @@ def main() -> int:
         results["samsungfire"] = cached("samsungfire", lambda: harvest_samsungfire(s))
     if not wanted or "dbins" in wanted:
         results["dbins"] = cached("dbins", lambda: harvest_dbins(s))
-    if not wanted or "klia_pub" in wanted:
+    # 생명보험협회 공시실·소비자포털은 robots.txt 가 전면 금지 — scripts/insu/robots_block.py
+    if False and (not wanted or "klia_pub" in wanted):
         results["klia_pub"] = cached("klia_pub", lambda: harvest_klia_pub(s))
-    if not wanted or "klia_standards" in wanted:
+    if False and (not wanted or "klia_standards" in wanted):
         results["klia_standards"] = cached("klia_standards", lambda: harvest_klia_standards(s))
     if not wanted or "html" in wanted:
         results["html"] = cached("html_links", lambda: harvest_html_links(s))

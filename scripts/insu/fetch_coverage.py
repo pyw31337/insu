@@ -251,7 +251,8 @@ def main() -> int:
     docs = [d for d in index.get("documents") or [] if not d.get("low_value")]
     groups = build_groups()
     covered = covered_keys(groups, docs)
-    cands = pick_candidates(groups, checkpoint, covered)
+    from robots_block import is_blocked  # noqa: PLC0415
+    cands = [c for c in pick_candidates(groups, checkpoint, covered) if not is_blocked(c["url"])]
     print(f"상품 그룹 {len(groups):,} · 문서 있는 그룹 {len(covered):,} "
           f"({len(covered) / max(len(groups), 1) * 100:.1f}%) · 받을 요약서 {len(cands):,}")
     if args.plan or not cands:

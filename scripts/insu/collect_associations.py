@@ -29,6 +29,8 @@ from urllib.parse import urljoin
 
 import requests
 
+from robots_block import is_blocked
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 OUT = DATA / "insu_associations.json"
@@ -320,7 +322,8 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001
             add("금융감독원", "fss", label, category, [], FSS + path, False, str(e)[:120])
 
-    for board, label, category, _pages in KLIA_BOARDS:
+    # robots.txt 가 전면 금지한 협회 호스트는 요청하지 않는다(scripts/insu/robots_block.py)
+    for board, label, category, _pages in ([] if is_blocked(KLIA) else KLIA_BOARDS):
         try:
             rows = klia_rows(s, board)
             add("생명보험협회", "klia", label, category, rows, f"{KLIA}/board/{board}/list.do")
@@ -328,6 +331,8 @@ def main() -> int:
             add("생명보험협회", "klia", label, category, [], f"{KLIA}/board/{board}/list.do", False, str(e)[:120])
 
     try:
+        if is_blocked(CONSUMER):
+            raise RuntimeError("robots.txt 전면 금지 — 수집 안 함")
         rows = consumer_dispute_rows(s)
         add("생명보험협회 소비자포털", "consumer", "분쟁사례 및 판례", "분쟁·판례", rows,
             f"{CONSUMER}/counselCase/dispute/list.do")
