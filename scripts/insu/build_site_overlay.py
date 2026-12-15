@@ -26,6 +26,16 @@ def head(f: str):
         return None
 
 
+def restore_blank(new: dict, old: dict) -> int:
+    """새 빌드에서 값이 비었는데 HEAD 에는 값이 있으면 HEAD 값을 되살린다(원문 텍스트가 이 환경에 없을 때의 손실 방지).
+    새 값이 있으면 그대로 둔다 — 값을 '바꾸는' 일은 하지 않고, '비우는' 일만 막는다."""
+    n = 0
+    for k, v in old.items():
+        if v and not new.get(k):
+            new[k] = v; n += 1
+    return n
+
+
 def changed() -> list[str]:
     out = []
     for line in sh("git", "status", "--short", "-uall", "data/site", "product").splitlines():
@@ -35,6 +45,15 @@ def changed() -> list[str]:
 
 def main(ins: str) -> int:
     subprocess.check_call([sys.executable, "scripts/insu/build_site_v3.py"], cwd=R, stdout=subprocess.DEVNULL)
+    # 상품 JSON: 대상 보험사 상품은 비워진 값만 HEAD 에서 되살린 뒤 상품 페이지(HTML)를 만든다
+    restored = 0
+    for f in changed():
+        p = R / f
+        if f.startswith("data/site/product/") and p.exists():
+            d = json.loads(p.read_text(encoding="utf-8"))
+            if d.get("i") == ins and head(f) is not None:
+                restored += restore_blank(d, json.loads(head(f)))
+                p.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     subprocess.check_call([sys.executable, "scripts/insu/build_product_pages.py"], cwd=R, stdout=subprocess.DEVNULL)
     keys: set[str] = set()
     for f in changed():
@@ -53,7 +72,13 @@ def main(ins: str) -> int:
         if f.startswith("data/site/list/") and head(f) is not None and p.exists():
             old = {e["k"]: e for e in json.loads(head(f))}
             new = json.loads(p.read_text(encoding="utf-8"))
-            merged = [e if e.get("i") == ins else old.get(e["k"], e) for e in new]
+            def pick(e):
+                if e.get("i") != ins:
+                    return old.get(e["k"], e)
+                if e["k"] in old:
+                    restore_blank(e, old[e["k"]])
+                return e
+            merged = [pick(e) for e in new]
             p.write_text(json.dumps(merged, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
             continue
         if f in ("data/site/meta.json", "data/site/cats.json"):
@@ -64,7 +89,7 @@ def main(ins: str) -> int:
         else:
             p.write_bytes(old)
         skipped += 1
-    print(f"{ins}: 상품 {len(keys)}개 반영, 그 밖의 변경 {skipped}건은 되돌림")
+    print(f"{ins}: 상품 {len(keys)}개 반영, 그 밖의 변경 {skipped}건은 되돌림, 비워진 값 {restored}건 HEAD 에서 유지")
     return 0
 
 
