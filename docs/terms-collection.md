@@ -121,3 +121,11 @@ OCR 로도 쓰레기 글자가 나온다(이미지 PDF 가 아님). 추출 환�
 현대해상(`www.hi.co.kr`)도 이 클라우드 환경에서는 TLS 단계에서 끊겨 받지 못했다(curl 35). `extract_terms_docs.py` 가
 현대해상 첨부 id(`hi_apnfl`)를 받기 직전에 `adapters.resolve_doc` 로 실제 경로를 물어 받도록 확장했다(색인 키 `hi_apnfl:<id>`).
 이 경로의 실서버 다운로드는 맥에서 처음 확인해야 한다. 요약서가 있는 버전 6,215/6,977.
+
+### 2026-12-15 롯데손해보험·신한라이프 어댑터 점검
+- **롯데손해보험(insurer-007)**: 어댑터는 이미 있고 카탈로그(4,457버전)도 수집돼 있다. 클라우드에서는 PDF 요청이 연결 재설정되지만,
+  국내 IP 기기(iMac)에서는 `robots.txt`(Disallow: /web/C/D/H/cdh_center_intro.jsp, /mobile/)와 응답이 정상(200)이다.
+  요약서 보강은 `extract_terms_docs.py --insurer insurer-007 --kind summary --only-missing-age` 를 국내 IP 기기에서 돌리면 된다.
+- **신한라이프**: 공시 목록 페이지(`/hp/cdhi0030.do`)는 응답할 때도 있으나, `robots.txt`·첫 화면 요청은 시간 초과가 반복된다.
+  수집기 식별 UA 요청만 선택적으로 막히는지는 확인하지 못했고, 막힌 것이라면 우회(UA 위장 등)는 하지 않는다.
+  robots.txt 를 확인할 수 없으므로 어댑터는 붙이지 않았다. 사이트 운영사에 수집 허용 여부를 문의하는 것이 먼저다.
