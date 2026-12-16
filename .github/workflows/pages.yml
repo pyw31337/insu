@@ -17,6 +17,8 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  # 업로드한 github-pages 아티팩트 목록을 읽고(wait) 이 실행에 남은 중복본을 지운다(delete).
+  actions: write
 
 concurrency:
   group: pages
@@ -34,9 +36,44 @@ jobs:
         with:
           ref: main
       - uses: actions/configure-pages@v5
+      # 재실행하면 upload-pages-artifact 가 같은 실행(run id)에 github-pages 아티팩트를 또 만들어
+      # deploy-pages 가 'Multiple artifacts named "github-pages"' 로 실패한다(2026-12-16 09:00 KST).
+      # 업로드 전에 이 실행에 남아 있는 이전 아티팩트를 지운다.
+      - name: 이 실행에 남은 github-pages 아티팩트 정리
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          ids=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?per_page=100" \
+                 --jq '[.artifacts[] | select(.name == "github-pages") | .id] | .[]' 2>/dev/null || true)
+          for id in ${ids}; do
+            echo "이전 github-pages 아티팩트 ${id} 삭제"
+            gh api -X DELETE "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts/${id}" \
+              || echo "::warning::아티팩트 ${id} 를 지우지 못했습니다 (actions: write 권한 확인)"
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # 2026-12-14 21:23 · 12-15 14:56 UTC 두 번, 업로드는 성공했는데 deploy-pages 가
+      # 바로 다음 초에 아티팩트 목록을 읽어 'Found 0 artifact(s)'로 실패했다(메타 전파 지연).
+      # 아티팩트가 API에 보일 때까지 기다린 뒤 배포한다.
+      - name: github-pages 아티팩트가 보일 때까지 대기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 24); do
+            n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?per_page=100" \
+                  --jq '[.artifacts[] | select(.name == "github-pages" and (.expired | not))] | length')
+            echo "시도 ${i}: github-pages 아티팩트 ${n}개"
+            if [ "${n}" -ge 1 ]; then
+              if [ "${n}" -gt 1 ]; then echo "::warning::github-pages 아티팩트가 ${n}개입니다 — 중복 정리 단계를 확인하세요."; fi
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::github-pages 아티팩트가 2분 안에 보이지 않았습니다"
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
       - name: Smoke test deployed site
