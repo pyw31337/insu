@@ -507,7 +507,7 @@
                   <div><span>가입연령</span><b>${esc(ageText(d.age))}</b></div>
                   <div><span>공시 문서</span><b>약관 ${docs.t} · 사업방법서 ${docs.m} · 요약서 ${docs.s}</b></div>
                 </div>
-                <p class="pd-facts__note">${tip("상품요약서 텍스트가 아직 색인되지 않아 문장 요약 대신 공시 정보를 정리했습니다. 가입시기별 약관 원문은 아래에서 바로 열 수 있습니다.", "요약이 없는 이유")}</p>`}
+                <p class="pd-facts__note">요약이 없는 이유 ${tip("상품요약서 텍스트가 아직 색인되지 않아 문장 요약 대신 공시 정보를 정리했습니다. 가입시기별 약관 원문은 아래에서 바로 열 수 있습니다.", "요약이 없는 이유")}</p>`}
             ${d.caveat ? `<div class="pd-caveat"><b>공시 원문에서 확인된 감액·면책 문구</b><div class="pd-prose pd-prose--small">${(d.caveat_paras && d.caveat_paras.length ? d.caveat_paras : [d.caveat]).map((x) => `<p>${esc(x)}</p>`).join("")}</div></div>` : ""}
             <div class="pd-tags">${tags.map((t) => `<span class="badge-v3 badge-v3--line">${esc(t)}</span>`).join("")}</div>
           </div>
@@ -515,8 +515,7 @@
           ${state.cov === false ? "" : `<div class="pd-block" id="covBlock">${covSectionHTML()}</div>`}
 
           <div class="pd-block" id="periods">
-            <div class="pd-block__head"><h2>가입시기별 약관</h2><span>판매기간 ${fmtNum(d.versions.length)}개</span></div>
-            <p style="font-size:12.5px;color:var(--ink-3);margin-bottom:14px">${tip("같은 상품도 판매기간이 바뀌면 약관이 개정됩니다. 가입일이 포함된 기간의 약관·사업방법서·상품요약서 원문을 보험사 공시실에서 바로 엽니다. 공시실이 세션을 요구해 파일이 열리지 않으면 ‘공시 원문 바로가기’의 공시실 링크를 이용하세요.", "가입시기별 약관")}</p>
+            <div class="pd-block__head"><h2>가입시기별 약관 ${tip("같은 상품도 판매기간이 바뀌면 약관이 개정됩니다. 가입일이 포함된 기간의 약관·사업방법서·상품요약서 원문을 보험사 공시실에서 바로 엽니다. 공시실이 세션을 요구해 파일이 열리지 않으면 ‘공시 원문 바로가기’의 공시실 링크를 이용하세요.", "가입시기별 약관")}</h2><span>판매기간 ${fmtNum(d.versions.length)}개</span></div>
             ${renderVersions(d)}
           </div>
 
@@ -558,7 +557,7 @@
                   ${s.text ? `<a class="doc-btn" href="${esc(s.text)}" target="_blank" rel="noopener">텍스트 원문</a>` : ""}
                   ${s.url ? `<a class="doc-btn" href="${esc(s.url)}" target="_blank" rel="noopener">PDF ↗</a>` : ""}
                 </div>
-              </div>`).join("")}</div>` : '<p style="font-size:12.5px;color:var(--ink-3)">${tip("이 상품에 연결된 색인 텍스트가 없습니다. 위 판매기간의 PDF나 보험사 공시실 링크에서 확인하세요.", "색인 텍스트가 없는 이유")}</p>'}
+              </div>`).join("")}</div>` : `<p style="font-size:12.5px;color:var(--ink-3)">색인 텍스트가 없는 이유 ${tip("이 상품에 연결된 색인 텍스트가 없습니다. 위 판매기간의 PDF나 보험사 공시실 링크에서 확인하세요.", "색인 텍스트가 없는 이유")}</p>`}
           </div>
         </div>
 
@@ -574,7 +573,7 @@
                 <div><dt>문서</dt><dd>${fmtNum(docs.t + docs.m + docs.s)}건</dd></div>
               </dl>
               <button class="btn-v3" type="button" id="asideCompare">유사 상품 ${state.peers.length}개와 비교</button>
-              <div class="pd-card__note">${tip("같은 보종·다른 보험사 상품을 자동으로 골랐습니다. 비교 화면에서 바꿀 수 있습니다.", "비교 상품 선택")}</div>
+              <div class="pd-card__note">비교 상품 선택 ${tip("같은 보종·다른 보험사 상품을 자동으로 골랐습니다. 비교 화면에서 바꿀 수 있습니다.", "비교 상품 선택")}</div>
             </div>
             <a class="pd-card pd-case-link" id="caseLink" href="${ROOT}cases.html" hidden>
               <div class="pd-card__title">지급분쟁 사례</div>
@@ -636,7 +635,7 @@
           localStorage.setItem("insu.picked", JSON.stringify([d.k]));
           localStorage.setItem("insu.pickedCat", d.c);
         } else {
-          const set = new Set(saved);
+          if (!saved.includes(d.k) && saved.length >= 4) { $("#pickBtn").textContent = "비교는 최대 4개까지 담을 수 있습니다"; return; } const set = new Set(saved);
           set.add(d.k);
           localStorage.setItem("insu.picked", JSON.stringify([...set].slice(0, 4)));
           localStorage.setItem("insu.pickedCat", d.c);
