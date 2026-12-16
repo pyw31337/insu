@@ -276,7 +276,7 @@
     if (!v) return '';
     var p = v.split('-');
     if (p.length !== 3) return v;
-    return p[0] + '. ' + (+p[1]) + '. ' + (+p[2]) + '.';
+    return p[0] + '.' + p[1] + '.' + p[2] + ' (' + '일월화수목금토'.charAt(new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()) + ')'; /* LDS §27 */
   }
   var CAL_ICON = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="14" height="12" rx="2.5"/><path d="M3 9h14M7 3v3M13 3v3"/></svg>';
   var PREV = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 5-5 5 5 5"/></svg>';
