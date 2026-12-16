@@ -11,7 +11,7 @@
   const fmtDate = (v) => {
     if (!v || !/^\d{4}-\d{2}-\d{2}/.test(v)) return "";
     const [y, m, d] = v.slice(0, 10).split("-");
-    return `${y}.${m}.${d}`;
+    return `${y}.${m}.${d} (${["일","월","화","수","목","금","토"][new Date(Date.UTC(+y, +m - 1, +d)).getUTCDay()]})`; /* LDS §27 */
   };
   const fmtNum = (n) => Number(n || 0).toLocaleString("ko-KR");
   const fmtSaleDate = (v) => {

@@ -521,7 +521,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 const won = n => Math.round(n).toLocaleString('ko-KR');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shortWon = n => n >= 1e8 ? (n/1e8).toFixed(1).replace('.0','') + '억' : n >= 1e4 ? (n/1e4).toFixed(n%1e4===0?0:1).replace('.0','') + '만' : String(n);
-const fmtDate = d => d ? d.replaceAll('-', '.') : '';
+const fmtDate = d => { const m = d && String(d).match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[1]}.${m[2]}.${m[3]} (${['일','월','화','수','목','금','토'][new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()]})` : (d || ''); }; /* LDS §27 */
 
 async function loadAll(){
   const files = {
