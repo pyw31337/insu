@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261215c">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261217a">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 
@@ -142,7 +142,7 @@
 <div id="site-header"></div>
 <main id="app"><div class="container"><div class="loading-block">보장 데이터를 불러오는 중…</div></div></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261215c"></script>
+<script src="js/v3.js?v=20261217a"></script>
 <script>
 (function () {
   const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, tip, initHeader, logoHTML, insBrand, lockPicker, sampleGuard } = window.LI;
@@ -439,10 +439,10 @@
 
         <div class="cmp-picker">
           <h2>${esc(cat ? cat.name : "")}에서 비교할 상품 ${items.length}/4</h2>
-          <div class="cmp-picker__grid" id="pickerGrid"></div>
+          <p class="cmp-note" id="pickNote" role="status" aria-live="polite" hidden></p>           <div class="cmp-picker__grid" id="pickerGrid"></div>
           <div class="load-more"><button class="btn-v3 btn-v3--ghost" type="button" id="morePick">상품 더 보기</button></div>
         </div>
-        <p class="cmp-note">${tip('금액은 각 상품 상품요약서에 적힌 지급금액이고, 가입금액의 N%는 그 담보의 금액이 설계에 따라 정해지는 상품이라는 뜻입니다. 실제 가입금액은 설계에 따라 달라지므로, 같은 금액이라도 보장 범위·지급 조건이 다를 수 있습니다. ‘동종 상위 %’는 이 보종에서 그 담보 금액이 확인된 상품 ' + (nPeers ? '최대 ' + fmtNum(nPeers) + '개' : '') + ' 중 위치입니다.', '비교표 읽는 법')}</p>
+        <p class="cmp-note">비교표 읽는 법 ${tip('금액은 각 상품 상품요약서에 적힌 지급금액이고, 가입금액의 N%는 그 담보의 금액이 설계에 따라 정해지는 상품이라는 뜻입니다. 실제 가입금액은 설계에 따라 달라지므로, 같은 금액이라도 보장 범위·지급 조건이 다를 수 있습니다. ‘동종 상위 %’는 이 보종에서 그 담보 금액이 확인된 상품 ' + (nPeers ? '최대 ' + fmtNum(nPeers) + '개' : '') + ' 중 위치입니다.', '비교표 읽는 법')}</p>
       </section>
 
       <section class="container cp" id="cp" hidden></section>`;
@@ -521,12 +521,11 @@
         </div>`;
       }
       return `<div class="cmp-empty" style="border-top:2px solid var(--ink);padding:44px 16px">
-        <h2>이 보종은 담보별 금액을 아직 읽지 못했습니다</h2>
-        <p>${tip(catLabel(state.catId) + '의 상품요약서에는 담보·지급금액 표가 없는 양식이 많습니다(실손·자동차 등). 가입 조건은 아래에 접어 두었습니다.', '담보표가 없는 이유')}</p>
+        <h2>이 보종은 담보별 금액을 아직 읽지 못했습니다 ${tip(catLabel(state.catId) + '의 상품요약서에는 담보·지급금액 표가 없는 양식이 많습니다(실손·자동차 등). 가입 조건은 아래에 접어 두었습니다.', '담보표가 없는 이유')}</h2>
       </div>`;
     }
     const fams = [...new Set(rows.map(famOf))].sort((a, b) => famOrder(a) - famOrder(b));
-    const legend = `<p class="cmpv-legend">${tip('칸의 표기 — 3,000만원: 요약서에 적힌 금액 · 가입금액의 100%: 금액이 설계에 따라 달라지는 담보(지급률) · 이 담보 없음: 요약서 담보 목록에 없음 · 금액 표기 없음: 담보는 있으나 금액 미기재 · 표에 없음: 읽어 낸 표에는 그 담보가 없음 · 담보표 미인식: 요약서는 있으나 담보·금액 표를 읽지 못함 · 요약서 없음: 원문 미확보', '칸 표기')}</p>${hiddenCount ? `<p class="cmp-valued-note">값이 없는 담보 ${hiddenCount}개를 숨겼습니다. 전체 담보는 토글을 끄면 볼 수 있습니다.</p>` : ""}`;
+    const legend = `<p class="cmpv-legend">칸 표기 ${tip('칸의 표기 — 3,000만원: 요약서에 적힌 금액 · 가입금액의 100%: 금액이 설계에 따라 달라지는 담보(지급률) · 이 담보 없음: 요약서 담보 목록에 없음 · 금액 표기 없음: 담보는 있으나 금액 미기재 · 표에 없음: 읽어 낸 표에는 그 담보가 없음 · 담보표 미인식: 요약서는 있으나 담보·금액 표를 읽지 못함 · 요약서 없음: 원문 미확보', '칸 표기')}</p>${hiddenCount ? `<p class="cmp-valued-note">값이 없는 담보 ${hiddenCount}개를 숨겼습니다. 전체 담보는 토글을 끄면 볼 수 있습니다.</p>` : ""}`;
     return legend + `<p class="cmp-hint">표를 좌우로 밀어 보세요</p>` + fams.map((fam) => {
       const keys = rows.filter((k) => famOf(k) === fam);
       return `<section class="cmpv-fam">
@@ -623,7 +622,7 @@
         <thead><tr><th scope="col">항목</th>${items.map((d) => `<th scope="col" style="font-size:12px;color:var(--ink-2);font-weight:650">${esc(d.n)}</th>`).join("")}</tr></thead>
         <tbody>${rows.map(([label, cells]) => `<tr><th scope="row">${esc(label)}</th>${cells.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
       </table></div>
-      <p class="cmpv-note">${tip('감액은 “계약 후 1년 안에 진단받으면 절반만” 같은 조건입니다. 표의 담보 금액은 감액 이후(정상 지급) 금액입니다.', '감액이란')}</p>
+      <p class="cmpv-note">감액이란 ${tip('감액은 “계약 후 1년 안에 진단받으면 절반만” 같은 조건입니다. 표의 담보 금액은 감액 이후(정상 지급) 금액입니다.', '감액이란')}</p>
     </section>`;
   }
 
@@ -698,7 +697,7 @@
               <div class="cp__idx">${x.x != null ? `${x.x}<small>100=업계평균</small>` : '<span style="color:var(--ink-3);font-weight:500">미확보</span>'}</div>
             </div>`).join("");
         if (cat.p.length > state.cpShown) more = `<button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="cpMore">${fmtNum(cat.p.length - state.cpShown)}개 더 보기</button>`;
-        else if (cat.p.length < (cat.t || 0)) more = `<p class="cp__src" style="margin-top:10px">${tip('보험다모아 표기 ' + fmtNum(cat.t) + '건 중 ' + fmtNum(cat.p.length) + '건 수집 — 나머지는 표준조건 밖이거나 중복입니다.', '수집 범위')}</p>`;
+        else if (cat.p.length < (cat.t || 0)) more = `<p class="cp__src" style="margin-top:10px">수집 범위 ${tip('보험다모아 표기 ' + fmtNum(cat.t) + '건 중 ' + fmtNum(cat.p.length) + '건 수집 — 나머지는 표준조건 밖이거나 중복입니다.', '수집 범위')}</p>`;
       }
     } else if (state.cpTab === "saving") {
       const rows = (p.saving || []).slice(0, state.cpShown);
@@ -740,8 +739,7 @@
 
     el.innerHTML = `
       <div class="cp__head">
-        <h2>보험료와 공시이율은 실제로 얼마인가</h2>
-        <p>${tip('금감원 「상품 비교공시」가 안내하는 두 곳을 직접 읽어 왔습니다. 보험다모아는 표준조건에서 상품별 보험료·보장내용을, 생·손보협회 공시실은 상품별 공시이율·최저보증이율·유지기간별 해지환급금(적립금)·사업비를 공시합니다. 값이 없는 칸은 채우지 않고 ‘미확보’로 두었습니다.', '비교공시 원천')}</p>
+        <h2>보험료와 공시이율은 실제로 얼마인가 ${tip('금감원 「상품 비교공시」가 안내하는 두 곳을 직접 읽어 왔습니다. 보험다모아는 표준조건에서 상품별 보험료·보장내용을, 생·손보협회 공시실은 상품별 공시이율·최저보증이율·유지기간별 해지환급금(적립금)·사업비를 공시합니다. 값이 없는 칸은 채우지 않고 ‘미확보’로 두었습니다.', '비교공시 원천')}</h2>
       </div>
       <div class="cp__tabs">${tabs.map(([id, label]) => `<button type="button" class="cp__tab ${state.cpTab === id ? "is-on" : ""}" data-cptab="${id}">${esc(label)}</button>`).join("")}</div>
       ${state.cpTab === "premium" ? cpChips(cats, state.cpCat) : ""}
@@ -780,7 +778,7 @@
         state.ids = state.ids.filter((x) => x !== k);
         state.items = state.items.filter((d) => d.k !== k);
       } else {
-        if (state.ids.length >= 4) return;
+        if (state.ids.length >= 4) { const note = $("#pickNote"); if (note) { note.hidden = false; note.textContent = "비교는 최대 4개까지 담을 수 있습니다. 하나를 빼면 다른 상품을 담을 수 있습니다."; } return; }
         state.ids.push(k);
         try { state.items.push(await fetchJSON(`data/site/product/${encodeURIComponent(k)}.json`)); } catch (e) { return; }
       }
