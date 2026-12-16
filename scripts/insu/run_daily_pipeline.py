@@ -117,13 +117,13 @@ def main() -> int:
                            "--once", "--limit", str(args.coverage_limit),
                            "--workers", "4", "--doc-timeout", "90"],
                           timeout=1500))
-    # 새로 색인된 문서가 16개 보종 탐색 화면(data/insu_type_coverage.json)에 매일 반영되도록
-    # build_index 뒤에 반드시 실행한다(색인·상품 카탈로그를 읽어 실측 계산).
-    steps.append(step("보종별 커버리지 재계산",
-                      [sys.executable, "-u", "scripts/insu/build_type_coverage.py"], timeout=600))
     # v3 화면(data/site)도 같은 원천에서 매일 다시 만든다. 원문 텍스트가 있는 로컬(맥)에서만 실행한다.
     steps.append(step("v3 사이트 데이터 재생성",
                       [sys.executable, "-u", "scripts/insu/build_site_v3.py"], timeout=1200))
+    # type_coverage는 화면 상품 모집단 기준이라 v3 사이트 데이터 뒤에 실행한다.
+    # 홈 타일 원천 cats.json·meta.json과 어긋나면 빌더가 실패한다.
+    steps.append(step("보종별 커버리지 재집계(화면 상품)",
+                      [sys.executable, "-u", "scripts/insu/build_type_coverage.py"], timeout=600))
     steps.append(step("판매실적 순위 데이터 재생성",
                       [sys.executable, "-u", "scripts/insu/build_sales_rankings.py"], timeout=600))
     if not args.skip_archive:
