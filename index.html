@@ -286,13 +286,13 @@
   const insightCases = (d) => {
     const cases = ((d && d.cases) || []).slice().sort((a, b) => String(b.decided || "").localeCompare(String(a.decided || "")));
     if (!cases.length || !d.counts) return "";
-    const c = cases[0];
+    const outcomeOf = (x) => /원고 승소/.test(x.outcome || "") ? "원고 승소" : /(원고 패소|보험사 승소)/.test(x.outcome || "") ? "원고 패소" : "일부 파기"; const byOutcome = ["원고 승소", "원고 패소", "일부 파기"].map((k) => `${k} ${cases.filter((x) => outcomeOf(x) === k).length}건`).join(" · "); const c = cases[0];
     return insightCard("지급분쟁 사례",
-      `${d.method} ${d.notice}`,
-      "cases.html",
-      `실명 확인 <b>${fmtNum(d.counts.cases)}건</b> · ${fmtNum(d.counts.insurers)}개사`,
-      `${esc((c.insurer || []).join("·"))} — ${esc(c.title)}`,
-      "분쟁 사례 보기");
+      `법원 판결을 보험사 귀속 대신 원고 승소·원고 패소·일부 파기로 분류했습니다. ${d.notice}`,
+      "cases.html#courtOutcomeSec",
+      `법원 결과 <b>${fmtNum(d.counts.cases)}건</b> 분류`,
+      `${esc(byOutcome)} — ${esc(c.title)}`,
+      "법원 결과 분류 보기");
   };
 
   const insightCoverage = (d) => {
