@@ -256,19 +256,19 @@
         el.hidden = false;
       }
     } catch (e) { /* 사례 링크는 없어도 상세는 표시 */ }
-    loadInsurerCases();
+    loadCourtOutcomeCases();
   }
 
-  async function loadInsurerCases() {
+  async function loadCourtOutcomeCases() {
     const d = state.detail;
     if (!d) return;
     try {
       const data = await fetchJSON(`${ROOT}data/vendor/insurer_cases.json?v=20261208`);
-      const mine = (data.cases || []).filter((c) => (c.insurer || []).includes(d.in));
+      const cases = data.cases || []; const outcomeOf = (x) => /원고 승소/.test(x.outcome || "") ? "원고 승소" : /(원고 패소|보험사 승소)/.test(x.outcome || "") ? "원고 패소" : "일부 파기"; const byOutcome = ["원고 승소", "원고 패소", "일부 파기"].map((k) => `${k} ${cases.filter((x) => outcomeOf(x) === k).length}건`).join(" · ");
       const el = $("#insCaseLink");
-      if (el && mine.length) {
-        $("#insCaseTitle").textContent = `${d.in} 사례 ${mine.length}건`;
-        el.setAttribute("href", `${ROOT}cases.html?ins=${encodeURIComponent(d.in)}`);
+      if (el && cases.length) {
+        $("#insCaseTitle").textContent = `법원 결과 분류 ${cases.length}건 — ${byOutcome}`;
+        el.setAttribute("href", `${ROOT}cases.html#courtOutcomeSec`);
         el.hidden = false;
       }
     } catch (e) { /* 없으면 표시하지 않음 */ }
@@ -580,8 +580,8 @@
               <b>${esc(state.caseCat || "")} 사례 확인</b>
             </a>
             <a class="pd-card pd-case-link" id="insCaseLink" href="${ROOT}cases.html" hidden>
-              <div class="pd-card__title">${esc(d.in)} 지급 사례</div>
-              <b id="insCaseTitle">보험사별 사례 보기</b>
+              <div class="pd-card__title">법원 결과 분류</div>
+              <b id="insCaseTitle">법원 결과 분류 보기</b>
             </a>
             <a class="pd-card pd-case-link" href="${ROOT}claim.html?product=${esc(d.k)}&category=${esc(d.c)}">
               <div class="pd-card__title">내 사고에 해당하나?</div>
