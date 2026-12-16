@@ -10,12 +10,18 @@ TCP 연결이 끊깁니다**(2026-12-06 실측, 우회하지 않음). 클라우�
 `data/insu_associations.json` 의 `blocked` 에 기록만 합니다. 한국 회선(집 아이맥·회사 맥미니)에서
 `scripts/insu/collect_kr_local.py` 를 실행하면 같은 원천을 수집해 **정본 형식 그대로 병합**합니다.
 
+**보험사 카탈로그 중 KB손해보험(`www.kbinsure.co.kr`)·롯데손해보험(`www.lotteins.co.kr`)도
+같은 이유로 해외 IP에서 막힙니다**(2026-12-16 실측: KB는 연결 타임아웃, 롯데는 빈 응답). 2026-12-16부터
+클라우드는 이 두 원천이 막히면 **그 원천만 건너뛰고**(`harvest.py` 의 `KOREAN_IP_ONLY`) 나머지 수집·색인·배포를
+계속합니다. 이전에는 첫 접속 타임아웃이 예외로 올라와 수집 전체가 멈췄습니다.
+
 ## 2. 역할 분담
 
 | 주체 | 실행 시각 | 담당 | 원천 |
 |---|---|---|---|
-| 클라우드(피클) | 매일 07:00 | `run_daily_pipeline.py` — 카탈로그·PDF·색인·보종 커버리지·아카이브·정합성 | 삼성화재·DB손보·KB손보·롯데손보·AIG·생보협회 |
+| 클라우드(피클) | 매일 07:00 | `run_daily_pipeline.py` — 카탈로그·PDF·색인·보종 커버리지·아카이브·정합성 | 삼성화재·DB손보·AIG·생보협회 |
 | 맥(아이맥/맥미니) | 매일 09:20 (기본) | `collect_kr_local.py --pipeline` | 손해보험협회·보험다모아·현대해상·메리츠화재·한화손보·MG손보·하나손보·삼성생명·한화생명·교보생명·DB생명·IBK연금보험 |
+| 맥(아이맥/맥미니) | 주 1회 권장 | `harvest.py --only kbins,lotte --kr-local` | KB손해보험·롯데손해보험 카탈로그(판매기간·약관 PDF 링크) |
 
 - 맥은 **한 대만** 등록합니다(중복 실행 방지). 두 대를 쓰면 실행 시각을 09:20 / 09:50처럼 나눠 주세요.
 - 클라우드는 맥이 수집한 문서 링크를 다음 날 증분 수집에서 그대로 이어받습니다(같은 정본 파일).
@@ -47,6 +53,19 @@ bash scripts/insu/install_mac_launchagent.sh --uninstall
 # 또는
 launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.pyw31337.letsinsu.kr-collect.plist
 ```
+
+### 한국 IP 전용 카탈로그(KB손보·롯데손보)
+
+```bash
+cd ~/Developer/insu && git pull --ff-only
+python3 scripts/insu/harvest.py --only kbins,lotte --kr-local
+python3 scripts/insu/build_type_coverage.py && python3 scripts/insu/check_consistency.py
+git add data && git commit -m "data(insu): KB손보·롯데손보 카탈로그 — 한국 IP 맥 수집" && git push
+```
+
+- `--kr-local` 은 산출물의 `source` 를 `KR-local: …` 로 표시합니다. 그래야 다음 날 클라우드 재수집이
+  `merge_kr_local_extras()` 로 **이 결과를 지우지 않고 이어받습니다**.
+- 실행 후 문서 링크는 클라우드 `fetch_docs.py` 가 다음 날 증분으로 내려받습니다(PDF는 맥에서 안 받아도 됩니다).
 
 ### 설치 스크립트 옵션
 
