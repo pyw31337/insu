@@ -1,22 +1,22 @@
 {
  "schema": "letsinsu.products_index.v1",
- "updated_at": "2026-12-10T08:49:38+09:00",
+ "updated_at": "2026-12-16T11:24:07+09:00",
  "counts": {
   "insurers": 27,
-  "products": 9674,
-  "versions": 27774,
-  "documents": 75168
+  "products": 9677,
+  "versions": 27794,
+  "documents": 75226
  },
  "insurers": [
   {
    "id": "insurer-001",
    "insurer": "삼성화재",
-   "products": 2910,
-   "versions": 9638,
-   "documents": 27491,
+   "products": 2912,
+   "versions": 9643,
+   "documents": 27513,
    "sale_status": {
-    "판매중": 325,
-    "판매중지": 9313
+    "판매중": 328,
+    "판매중지": 9315
    },
    "sources": [
     "삼성화재 상품공시실"
@@ -34,17 +34,18 @@
    },
    "sources": [
     "현대해상 상품공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-003",
    "insurer": "DB손해보험",
    "products": 226,
-   "versions": 2559,
-   "documents": 6831,
+   "versions": 2571,
+   "documents": 6861,
    "sale_status": {
-    "판매중": 225,
-    "판매중지": 2334
+    "판매중": 226,
+    "판매중지": 2345
    },
    "sources": [
     "DB손해보험 상품목록 및 기초서류(보험약관)"
@@ -62,7 +63,8 @@
    },
    "sources": [
     "KB손해보험 상품목록(약관)"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-007",
@@ -90,17 +92,18 @@
    },
    "sources": [
     "흥국화재 보험상품공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-011",
    "insurer": "AIG손해보험",
-   "products": 668,
-   "versions": 2028,
-   "documents": 5895,
+   "products": 669,
+   "versions": 2031,
+   "documents": 5901,
    "sale_status": {
-    "판매중": 69,
-    "판매중지": 1959
+    "판매중": 70,
+    "판매중지": 1961
    },
    "sources": [
     "AIG손해보험 상품공시 API"
@@ -118,7 +121,8 @@
    },
    "sources": [
     "생명보험협회 공시실 상품비교공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-014",
@@ -132,7 +136,8 @@
    },
    "sources": [
     "생명보험협회 공시실 상품비교공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-015",
@@ -146,7 +151,8 @@
    },
    "sources": [
     "생명보험협회 공시실 상품비교공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-016",
@@ -160,7 +166,8 @@
    },
    "sources": [
     "생명보험협회 공시실 상품비교공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-017",
@@ -174,7 +181,8 @@
    },
    "sources": [
     "생명보험협회 공시실 상품비교공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-018",
@@ -188,7 +196,8 @@
    },
    "sources": [
     "생명보험협회 공시실 상품비교공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-019",
@@ -202,7 +211,8 @@
    },
    "sources": [
     "생명보험협회 공시실 상품비교공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-020",
@@ -216,7 +226,8 @@
    },
    "sources": [
     "생명보험협회 공시실 상품비교공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-021",
@@ -230,7 +241,8 @@
    },
    "sources": [
     "생명보험협회 공시실 상품비교공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-022",
@@ -244,7 +256,8 @@
    },
    "sources": [
     "생명보험협회 공시실 상품비교공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-023",
@@ -258,7 +271,8 @@
    },
    "sources": [
     "생명보험협회 공시실 상품비교공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-024",
@@ -272,7 +286,8 @@
    },
    "sources": [
     "생명보험협회 공시실 상품비교공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-025",
@@ -286,7 +301,8 @@
    },
    "sources": [
     "생명보험협회 공시실 상품비교공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-026",
@@ -300,7 +316,8 @@
    },
    "sources": [
     "생명보험협회 공시실 상품비교공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-027",
@@ -314,7 +331,8 @@
    },
    "sources": [
     "생명보험협회 공시실 상품비교공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-028",
@@ -328,7 +346,8 @@
    },
    "sources": [
     "생명보험협회 공시실 상품비교공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-029",
@@ -342,7 +361,8 @@
    },
    "sources": [
     "생명보험협회 공시실 상품비교공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-030",
@@ -356,7 +376,8 @@
    },
    "sources": [
     "생명보험협회 공시실 상품비교공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-031",
@@ -370,7 +391,8 @@
    },
    "sources": [
     "생명보험협회 공시실 상품비교공시"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-032",
@@ -384,7 +406,8 @@
    },
    "sources": [
     "생명보험협회 공시실 상품비교공시"
-   ]
+   ],
+   "carried_over": true
   }
  ],
  "sources": [

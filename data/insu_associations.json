@@ -1,28 +1,28 @@
 {
  "schema": "letsinsu.associations.v1",
- "updated_at": "2026-12-15T22:34:05+00:00",
+ "updated_at": "2026-12-16T02:36:14+00:00",
  "counts": {
-  "items": 337,
+  "items": 342,
   "by_agency": {
    "금융감독원": 198,
    "생명보험협회": 104,
-   "보험연구원": 20,
-   "생명보험협회 소비자포털": 15
+   "보험개발원": 20,
+   "보험연구원": 20
   },
   "by_category": {
-   "보도자료": 37,
+   "보도자료": 47,
    "소비자안내": 60,
-   "업계동향": 30,
+   "업계동향": 40,
    "연구·통계": 20,
    "공지": 12,
    "공시": 16,
-   "분쟁·판례": 109,
+   "분쟁·판례": 94,
    "통계": 21,
    "보험사기": 3,
    "자료": 29
   },
-  "sources_ok": 19,
-  "sources_error": 3
+  "sources_ok": 21,
+  "sources_error": 1
  },
  "sources": [
   {
@@ -156,18 +156,18 @@
    "agency_key": "consumer",
    "board": "분쟁사례 및 판례",
    "url": "https://consumer.insure.or.kr/counselCase/dispute/list.do",
-   "items": 15,
-   "status": "ok",
-   "error": null
+   "items": 0,
+   "status": "error",
+   "error": "robots.txt 전면 금지 — 수집 안 함"
   },
   {
    "agency": "보험개발원",
    "agency_key": "kidi",
    "board": "보도자료",
    "url": "https://www.kidi.or.kr/user/nd11592.do",
-   "items": 0,
-   "status": "error",
-   "error": "HTTPSConnectionPool(host='www.kidi.or.kr', port=443): Max retries exceeded with url: /user/nd11592.do?pageIndex=1 (Cause"
+   "items": 20,
+   "status": "ok",
+   "error": null
   },
   {
    "agency": "보험개발원",
@@ -175,17 +175,17 @@
    "board": "공지사항",
    "url": "https://www.kidi.or.kr/user/nd29455.do",
    "items": 0,
-   "status": "error",
-   "error": "HTTPSConnectionPool(host='www.kidi.or.kr', port=443): Max retries exceeded with url: /user/nd29455.do?pageIndex=1 (Cause"
+   "status": "ok",
+   "error": null
   },
   {
    "agency": "보험개발원",
    "agency_key": "kidi",
    "board": "보험뉴스",
    "url": "https://www.kidi.or.kr/user/nd6941.do",
-   "items": 0,
-   "status": "error",
-   "error": "HTTPSConnectionPool(host='www.kidi.or.kr', port=443): Max retries exceeded with url: /user/nd6941.do?pageIndex=1 (Caused"
+   "items": 20,
+   "status": "ok",
+   "error": null
   },
   {
    "agency": "보험연구원",
@@ -526,6 +526,17 @@
    "department": "보험상품분쟁1국/보험감독국/보험상품분쟁2국"
   },
   {
+   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072650",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보도자료",
+   "category": "보도자료",
+   "title": "보험개발원, 사랑의 연탄 배달 봉사로 지역사회에 온기 전해",
+   "published_at": "2026-12-07",
+   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072650",
+   "department": null
+  },
+  {
    "id": "kiri:cId=909439&catId=4&searchCon=&searchWord=&page=1",
    "agency": "보험연구원",
    "agency_key": "kiri",
@@ -556,6 +567,17 @@
    "title": "실손보험 선택형 할인특약/계약전환 할인 내 실손의료보험료, 내 선택으로 가벼워집니다",
    "published_at": "2026-11-20",
    "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123853&boardMngNo=1&seq=3",
+   "department": null
+  },
+  {
+   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072586",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보도자료",
+   "category": "보도자료",
+   "title": "보험개발원, 2026 아시아보험포럼(IIRFA)서 \"지속가능한 보험산업을 위한 솔루션\" 논의",
+   "published_at": "2026-11-20",
+   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072586",
    "department": null
   },
   {
@@ -790,6 +812,17 @@
    "department": null
   },
   {
+   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072486",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보도자료",
+   "category": "보도자료",
+   "title": "보험개발원, 대전장애인종합복지관에 장애인 이동용 차량 기부",
+   "published_at": "2026-10-29",
+   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072486",
+   "department": null
+  },
+  {
    "id": "klia:oard/1/view.do?boardNo=123831&boardMngNo=1&seq=2",
    "agency": "생명보험협회",
    "agency_key": "klia",
@@ -834,6 +867,17 @@
    "department": "금융사기대응단"
   },
   {
+   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072381",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보도자료",
+   "category": "보도자료",
+   "title": "보험개발원, 글로벌 리더들과 보험의 미래 패러다임 전환 논의",
+   "published_at": "2026-10-06",
+   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072381",
+   "department": null
+  },
+  {
    "id": "kiri:cId=882439&catId=7&searchCon=&searchWord=&page=1",
    "agency": "보험연구원",
    "agency_key": "kiri",
@@ -853,6 +897,17 @@
    "title": "[권호 : 2026-03] 해약환급금준비금 이슈와 과제",
    "published_at": "2026-10-01",
    "url": "https://www.kiri.or.kr/report/reportList.do?docId=873439&catId=7&searchCon=&searchWord=&page=1",
+   "department": null
+  },
+  {
+   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072348",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보도자료",
+   "category": "보도자료",
+   "title": "추석 귀성길, 올해는 9월 23일 가장 조심하세요",
+   "published_at": "2026-09-28",
+   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072348",
    "department": null
   },
   {
@@ -963,6 +1018,17 @@
    "title": "제 11회 금융의 날 정부포상 후보자 공개검증 ( 접수마감: 26.9.7.)",
    "published_at": "2026-08-24",
    "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123772&boardMngNo=1&seq=1",
+   "department": null
+  },
+  {
+   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072110",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보도자료",
+   "category": "보도자료",
+   "title": "폭염태풍 등 자연재해와 일상생활 중 각종 사고, 정부가 지원하는 보험상품을 활용하세요",
+   "published_at": "2026-08-18",
+   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072110",
    "department": null
   },
   {
@@ -1085,6 +1151,50 @@
    "published_at": "2026-07-20",
    "url": "https://www.fss.or.kr/fss/bbs/B0000186/view.do?nttId=219272&menuNo=200200&pageIndex=1",
    "department": "소비자소통국"
+  },
+  {
+   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072052",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보도자료",
+   "category": "보도자료",
+   "title": "보험개발원, 말레이시아 보험서비스원(ISM)과 '공동워크숍' 개최",
+   "published_at": "2026-07-13",
+   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072052",
+   "department": null
+  },
+  {
+   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072051",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보도자료",
+   "category": "보도자료",
+   "title": "[보도자료] 보험개발원, 말레이시아 ISM과 쿠알라룸푸르서‘공동워크숍’개최",
+   "published_at": "2026-07-13",
+   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072051",
+   "department": null
+  },
+  {
+   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072002",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보도자료",
+   "category": "보도자료",
+   "title": "공학적 사고원인 분석으로 자동차 보험사기 잡아낸다",
+   "published_at": "2026-07-08",
+   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072002",
+   "department": null
+  },
+  {
+   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072001",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보도자료",
+   "category": "보도자료",
+   "title": "보험개발원은 침수위험지역에 주차된 차량을 신속히 대피시킬수 있도록 ‘긴급대피 알림서비스’를 운영하고 있습니다",
+   "published_at": "2026-07-08",
+   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072001",
+   "department": null
   },
   {
    "id": "fss:5/view.do?nttId=219072&menuNo=200204&pageIndex=1",
@@ -2506,6 +2616,28 @@
    "department": null
   },
   {
+   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00070072",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보험뉴스",
+   "category": "업계동향",
+   "title": "추석연휴 기간 자동차보험 대인사고 발생동향",
+   "published_at": "2024-09-10",
+   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00070072",
+   "department": null
+  },
+  {
+   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069945",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보험뉴스",
+   "category": "업계동향",
+   "title": "항공기 지연·결항 때 증빙자료 제출없이 보험금 받는다",
+   "published_at": "2024-07-15",
+   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069945",
+   "department": null
+  },
+  {
    "id": "fss:/view.do?prcdntSlno=13&menuNo=201194&pageIndex=1",
    "agency": "금융감독원",
    "agency_key": "fss",
@@ -2649,6 +2781,17 @@
    "department": null
   },
   {
+   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069915",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보험뉴스",
+   "category": "업계동향",
+   "title": "폭우 때 차량 결함으로 침수…보상받기 어려워",
+   "published_at": "2024-07-04",
+   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069915",
+   "department": null
+  },
+  {
    "id": "fss:6/view.do?nttId=136216&menuNo=200200&pageIndex=1",
    "agency": "금융감독원",
    "agency_key": "fss",
@@ -2658,6 +2801,83 @@
    "published_at": "2024-05-27",
    "url": "https://www.fss.or.kr/fss/bbs/B0000186/view.do?nttId=136216&menuNo=200200&pageIndex=1",
    "department": "금융민원국"
+  },
+  {
+   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069723",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보험뉴스",
+   "category": "업계동향",
+   "title": "MZ외국인에게 꼭 필요한 '이것' ... 외국인 보험 가입자 41% 돌파",
+   "published_at": "2024-05-20",
+   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069723",
+   "department": null
+  },
+  {
+   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069689",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보험뉴스",
+   "category": "업계동향",
+   "title": "5∼6월 어린이 교통사고 피해 최다…주의·서행운전 필요",
+   "published_at": "2024-05-03",
+   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069689",
+   "department": null
+  },
+  {
+   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069688",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보험뉴스",
+   "category": "업계동향",
+   "title": "재난안전의무보험 종합정보시스템 개통…보상 사각지대 개선",
+   "published_at": "2024-05-03",
+   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069688",
+   "department": null
+  },
+  {
+   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069433",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보험뉴스",
+   "category": "업계동향",
+   "title": "보험개발원 \"데이터 혁신 플랫폼으로 도약\"",
+   "published_at": "2024-02-02",
+   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069433",
+   "department": null
+  },
+  {
+   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069406",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보험뉴스",
+   "category": "업계동향",
+   "title": "日대형 보험사 ‘요양업’ 진출 속도… 韓도 올해부터 본격화",
+   "published_at": "2024-01-23",
+   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069406",
+   "department": null
+  },
+  {
+   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069290",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보험뉴스",
+   "category": "업계동향",
+   "title": "'상생금융' 압박… 결국, 自保 불똥 \"자보료 인하폭 1.5% → 3%?\"",
+   "published_at": "2023-11-28",
+   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069290",
+   "department": null
+  },
+  {
+   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069289",
+   "agency": "보험개발원",
+   "agency_key": "kidi",
+   "board": "보험뉴스",
+   "category": "업계동향",
+   "title": "\"변액보험, 원금손실 가능성 잊지마세요\"",
+   "published_at": "2023-11-28",
+   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069289",
+   "department": null
   },
   {
    "id": "fss:0/view.do?nttId=131672&menuNo=201193&pageIndex=1",
@@ -3584,17 +3804,6 @@
    "department": "소비자보호총괄국"
   },
   {
-   "id": "consumer:.insure.or.kr/counselCase/dispute/view.do?no=118",
-   "agency": "생명보험협회 소비자포털",
-   "agency_key": "consumer",
-   "board": "분쟁사례 및 판례",
-   "category": "분쟁·판례",
-   "title": "타인의 사망보험계약에서 피보험자 동의의 철회 가부(대법원 2013.11.14.선고 2011다101520 판결)",
-   "published_at": "2013-11-14",
-   "url": "https://consumer.insure.or.kr/counselCase/dispute/view.do?no=118",
-   "department": "판례 · 유지·관리 · 계약내용 변경"
-  },
-  {
    "id": "fss:74/view.do?nttId=19294&menuNo=200671&pageIndex=2",
    "agency": "금융감독원",
    "agency_key": "fss",
@@ -3791,160 +4000,6 @@
    "published_at": "2011-12-30",
    "url": "https://www.fss.or.kr/fss/bbs/B0000174/view.do?nttId=19284&menuNo=200671&pageIndex=3",
    "department": "소비자보호감독국"
-  },
-  {
-   "id": "consumer:.insure.or.kr/counselCase/dispute/view.do?no=107",
-   "agency": "생명보험협회 소비자포털",
-   "agency_key": "consumer",
-   "board": "분쟁사례 및 판례",
-   "category": "분쟁·판례",
-   "title": "산업재해보상보험에서 척추 동일부위에 대한 장해급여 인정 여부(대법원2001.12.24.선고 2000두9656 판결)",
-   "published_at": "2001-12-24",
-   "url": "https://consumer.insure.or.kr/counselCase/dispute/view.do?no=107",
-   "department": "판례 · 청구·지급 · 후유장해보험금"
-  },
-  {
-   "id": "consumer:.insure.or.kr/counselCase/dispute/view.do?no=106",
-   "agency": "생명보험협회 소비자포털",
-   "agency_key": "consumer",
-   "board": "분쟁사례 및 판례",
-   "category": "분쟁·판례",
-   "title": "가중장해에 대한 판단기준 등(대법원 2001.12.24. 선고 2000두598)",
-   "published_at": "2001-12-24",
-   "url": "https://consumer.insure.or.kr/counselCase/dispute/view.do?no=106",
-   "department": "판례 · 청구·지급 · 후유장해보험금"
-  },
-  {
-   "id": "consumer:.insure.or.kr/counselCase/dispute/view.do?no=120",
-   "agency": "생명보험협회 소비자포털",
-   "agency_key": "consumer",
-   "board": "분쟁사례 및 판례",
-   "category": "분쟁·판례",
-   "title": "보험계약 청약시 태아의 선천성 심장 기형 가능성을 알리지 않은 것이 계약 전 알릴 의무 위반에 해당하는지 여부(2017.3.14. 제2017-1호)",
-   "published_at": null,
-   "url": "https://consumer.insure.or.kr/counselCase/dispute/view.do?no=120",
-   "department": "분쟁조정 · 모집·체결 · 부당모집행위"
-  },
-  {
-   "id": "consumer:.insure.or.kr/counselCase/dispute/view.do?no=119",
-   "agency": "생명보험협회 소비자포털",
-   "agency_key": "consumer",
-   "board": "분쟁사례 및 판례",
-   "category": "분쟁·판례",
-   "title": "‘경막외신경감압(성형)술’이 보험약관 수술분류표상 신경관혈수술에 해당하는지 여부(2012.1.31. 제2012-3호)",
-   "published_at": null,
-   "url": "https://consumer.insure.or.kr/counselCase/dispute/view.do?no=119",
-   "department": "분쟁조정 · 청구·지급 · 수술보험금"
-  },
-  {
-   "id": "consumer:.insure.or.kr/counselCase/dispute/view.do?no=117",
-   "agency": "생명보험협회 소비자포털",
-   "agency_key": "consumer",
-   "board": "분쟁사례 및 판례",
-   "category": "분쟁·판례",
-   "title": "사고발생의 위험이 현저하게 변경 또는 증가된 사실’ 및 ‘그 사실을 안 때’의 의미(대법원 2014.7.24. 선고 2012다62318)",
-   "published_at": null,
-   "url": "https://consumer.insure.or.kr/counselCase/dispute/view.do?no=117",
-   "department": "판례 · 청구·지급 · 계약후 알릴의무"
-  },
-  {
-   "id": "consumer:.insure.or.kr/counselCase/dispute/view.do?no=116",
-   "agency": "생명보험협회 소비자포털",
-   "agency_key": "consumer",
-   "board": "분쟁사례 및 판례",
-   "category": "분쟁·판례",
-   "title": "당뇨병 합병증 치료를 위한 레이저 광응고술이 당뇨병 치료를 직접목적으로 한 것인지 여부 등(대법원 2015.5.28. 선고 2012다50087)",
-   "published_at": null,
-   "url": "https://consumer.insure.or.kr/counselCase/dispute/view.do?no=116",
-   "department": "판례 · 청구·지급 · 수술보험금"
-  },
-  {
-   "id": "consumer:.insure.or.kr/counselCase/dispute/view.do?no=115",
-   "agency": "생명보험협회 소비자포털",
-   "agency_key": "consumer",
-   "board": "분쟁사례 및 판례",
-   "category": "분쟁·판례",
-   "title": "질병분류표 변경시 보험금 지급기준[2](’11.5.31. 결정 제11-35호)",
-   "published_at": null,
-   "url": "https://consumer.insure.or.kr/counselCase/dispute/view.do?no=115",
-   "department": "분쟁조정 · 청구·지급 · 진단보험금"
-  },
-  {
-   "id": "consumer:.insure.or.kr/counselCase/dispute/view.do?no=114",
-   "agency": "생명보험협회 소비자포털",
-   "agency_key": "consumer",
-   "board": "분쟁사례 및 판례",
-   "category": "분쟁·판례",
-   "title": "보험료 미납에 따른 계약해지전 보험사고 발생 사실이 보험계약 부활거절 사유에 해당하는지 여부(’11.11.22. 결정 제11-60호)",
-   "published_at": null,
-   "url": "https://consumer.insure.or.kr/counselCase/dispute/view.do?no=114",
-   "department": "분쟁조정 · 유지·관리 · 보험계약의 부활"
-  },
-  {
-   "id": "consumer:.insure.or.kr/counselCase/dispute/view.do?no=113",
-   "agency": "생명보험협회 소비자포털",
-   "agency_key": "consumer",
-   "board": "분쟁사례 및 판례",
-   "category": "분쟁·판례",
-   "title": "질병분류표 변경시 보험금 지급기준[1](’12.3.27. 결정 제12-14호)",
-   "published_at": null,
-   "url": "https://consumer.insure.or.kr/counselCase/dispute/view.do?no=113",
-   "department": "분쟁조정 · 청구·지급 · 진단보험금"
-  },
-  {
-   "id": "consumer:.insure.or.kr/counselCase/dispute/view.do?no=112",
-   "agency": "생명보험협회 소비자포털",
-   "agency_key": "consumer",
-   "board": "분쟁사례 및 판례",
-   "category": "분쟁·판례",
-   "title": "계단추락으로 인한 질식사는 재해사망에 해당(’12.12.18. 결정 제12-35호)",
-   "published_at": null,
-   "url": "https://consumer.insure.or.kr/counselCase/dispute/view.do?no=112",
-   "department": "분쟁조정 · 청구·지급 · 재해사망보험금"
-  },
-  {
-   "id": "consumer:.insure.or.kr/counselCase/dispute/view.do?no=111",
-   "agency": "생명보험협회 소비자포털",
-   "agency_key": "consumer",
-   "board": "분쟁사례 및 판례",
-   "category": "분쟁·판례",
-   "title": "건강확인서 서명을 피보험자 서면동의로 볼 수 있는지(’13.6.25. 결정 제13-16호)",
-   "published_at": null,
-   "url": "https://consumer.insure.or.kr/counselCase/dispute/view.do?no=111",
-   "department": "분쟁조정 · 모집·체결 · 자필서명 미이행"
-  },
-  {
-   "id": "consumer:.insure.or.kr/counselCase/dispute/view.do?no=110",
-   "agency": "생명보험협회 소비자포털",
-   "agency_key": "consumer",
-   "board": "분쟁사례 및 판례",
-   "category": "분쟁·판례",
-   "title": "피보험자 서면동의는 개별적이어야 하며, 계약의 추인은 불가하고 제지급금을 받은 경우도 동일(대법원 2006.9.22. 선고 2004다56677)",
-   "published_at": null,
-   "url": "https://consumer.insure.or.kr/counselCase/dispute/view.do?no=110",
-   "department": "판례 · 모집·체결 · 자필서명 미이행"
-  },
-  {
-   "id": "consumer:.insure.or.kr/counselCase/dispute/view.do?no=109",
-   "agency": "생명보험협회 소비자포털",
-   "agency_key": "consumer",
-   "board": "분쟁사례 및 판례",
-   "category": "분쟁·판례",
-   "title": "가입자 서면동의 없는 보험계약은 무효, 가입 후에 계약을 추인했더라도 유효안 돼(대법원 2010.2.11. 선고 2009다74007)",
-   "published_at": null,
-   "url": "https://consumer.insure.or.kr/counselCase/dispute/view.do?no=109",
-   "department": "판례 · 모집·체결 · 자필서명 미이행"
-  },
-  {
-   "id": "consumer:.insure.or.kr/counselCase/dispute/view.do?no=108",
-   "agency": "생명보험협회 소비자포털",
-   "agency_key": "consumer",
-   "board": "분쟁사례 및 판례",
-   "category": "분쟁·판례",
-   "title": "척추 동일부위에 대한 장해보험금 지급책임(서울중앙지방법원 2011.8.26. 선고 2010가단448169)",
-   "published_at": null,
-   "url": "https://consumer.insure.or.kr/counselCase/dispute/view.do?no=108",
-   "department": "판례 · 청구·지급 · 후유장해보험금"
   }
  ]
 }
