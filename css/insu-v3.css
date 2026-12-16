@@ -594,7 +594,7 @@ body.no-scroll { overflow: hidden; }
 }
 @media (max-width: 640px) {
   :root { --v3-header: 60px; }
-  .container { padding-inline: var(--lds-sp-4, 16px); }
+  .container { padding-inline: var(--lds-sp-5, 20px); }
   .section-v3 { padding-block: var(--lds-sp-12, 48px); }
   .sec-head-v3 { flex-direction: column; align-items: flex-start; gap: var(--lds-sp-3, 12px); margin-bottom: var(--lds-sp-6, 24px); }
   .hero-v3 h1 { font-size: var(--lds-fs-h1, 32px); }
@@ -1047,7 +1047,7 @@ body.no-scroll { overflow: hidden; }
 .page-head h1, .cmp-head h1, .terms-body h1 { max-width: none; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 .page-head__desc { overflow-wrap: anywhere; }
 .container.page-head, .container.cmp-head { padding-inline: var(--gutter); }
-@media (max-width: 640px) { .container.page-head, .container.cmp-head { padding-inline: var(--lds-sp-4, 16px); } }
+@media (max-width: 640px) { .container.page-head, .container.cmp-head { padding-inline: var(--lds-sp-5, 20px); } }
 
 /* 모바일에서도 헤더 우측 액션([검색][로그인])을 오른쪽 끝에 붙인다 */
 .header-tools { margin-left: auto; }
