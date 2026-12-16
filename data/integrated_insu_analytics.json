@@ -1,9 +1,9 @@
 {
   "schema": "letsinsu.integrated_analytics.v1",
-  "generated_at": "2026-12-16T17:21:10.738942+09:00",
+  "generated_at": "2026-12-17T08:44:57.067597+09:00",
   "totals": {
     "insurers_catalog": 32,
-    "official_policy_docs": 8814,
+    "official_policy_docs": 8835,
     "fss_advisories": 320,
     "linked_precedents": 29,
     "linked_bills": 40,
@@ -14,13 +14,13 @@
   },
   "top_documented_insurers": {
     "흥국화재": 2189,
-    "삼성화재": 2073,
-    "롯데손해보험": 893,
-    "현대해상": 829,
-    "AIG손해보험": 717,
+    "삼성화재": 2078,
+    "롯데손해보험": 898,
+    "현대해상": 834,
+    "AIG손해보험": 720,
     "라이나생명": 492,
     "KB손해보험": 425,
-    "DB손해보험": 307,
+    "DB손해보험": 310,
     "신한라이프": 83,
     "한화생명": 83
   },
@@ -30,7 +30,7 @@
       "label": "실손의료비(1~4세대)",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 1030,
+        "official_policy_docs": 1032,
         "fss_advisories": 106,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -60,7 +60,7 @@
       "label": "3대진단비(암·뇌·심장)",
       "risk_level": "보통(상시점검)",
       "counts": {
-        "official_policy_docs": 708,
+        "official_policy_docs": 710,
         "fss_advisories": 2,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -115,7 +115,7 @@
       "label": "자동차·운전자",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 868,
+        "official_policy_docs": 869,
         "fss_advisories": 16,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -175,7 +175,7 @@
       "label": "생명·재해·후유장해",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 1206,
+        "official_policy_docs": 1210,
         "fss_advisories": 11,
         "court_precedents": 0,
         "assembly_bills": 0,
