@@ -1,0 +1,161 @@
+{
+  "updated_at": "2026-12-15T21:40:34.961767+00:00",
+  "latest": {
+    "insurer-001": "928b27a6546b26bcdf8e4955b198ae65e2d9a7ed71afafacc9e8582a4072ccf8",
+    "insurer-002": "fb8945fee78af83502390251355467c9c052a55faa6b68013ab2a1e0bc10718b",
+    "insurer-003": "40843e64e8818fd4806a35b042880946504114229f24200ec3741d4573d24711",
+    "insurer-004": "597f4b56b25d991cab663c31b3b802db735b42263978250a6b2b84de40441dac",
+    "insurer-005": "66190edb93373fd839646f8d66dd52aa8e26070bca5b3b0d34e25a95f8f1fbcf",
+    "insurer-006": "89b92b39754dbe7f3292082b7dbccf63a3f212a35ed247d5634e163a705bedf1",
+    "insurer-007": "776d7f91f45078ecf8f29234ba7a61fc5338102e89eedf27a59926a57c466820",
+    "insurer-008": "8542de2a0cb1c32341934ee0081e25738382c7dc197716eef79e240f7ea081c9",
+    "insurer-009": "90a085a25b4c0230dae217b5f23bcf390d99f4f4b87401ce13c7397e4a8ee552",
+    "insurer-010": "a321b887cf0406c2b97ce4bf7a3509f57a43581fa09b965dac15e17102a238f7",
+    "insurer-012": "fa03f62a6186767ebffab14c719f429e2e2790210e17719063ec3ef19ab686f4",
+    "insurer-013": "5631d16bc91c091a7ba2cd4d83160df2392c3301ff799274b3893c57382c01a0",
+    "insurer-014": "4859e115781427235e5aa8bd5d712418ace37f55a26302209021449d6964c2f9",
+    "insurer-015": "985b916eedd407b6806db9ae97a79fad4dc4945e2f3f03f42014ab33c146fc10",
+    "insurer-017": "d0b5778d8b42de01721f9007c04d859e2b9ae786b7492c5d7dae5c623203c757",
+    "insurer-018": "08458b0a066e8c3e6b337dea4b4ac1d5dff0298de235561e02f84e507406284e",
+    "insurer-020": "7911b388ce5be18dd9ec136c3cbdd678d9927eab55fc7f2ba2e7be8155ef5105",
+    "insurer-021": "9a2a50eacfe9ad91c32df364939d014407f154d500757c44af869538e1cdcbeb",
+    "insurer-022": "e0514feb6bf28f8faa2d986fa6f95777b08ce59623dff4cb7dece888af96c224",
+    "insurer-023": "030d1002029ad5c9c363f8b312b9365de66e01e1fbaace5280a0b71047a392d1",
+    "insurer-025": "65f633a779c2ff348e536bfdfacc3fd64bf0bc3cecbf4db1ca87300e57bb4180",
+    "insurer-026": "99ba4b21c25639706a9f747b42704447c56cd369fc2cf98e7b785278eb0c6eda",
+    "insurer-028": "ebc0017610ec79a43f10efd3f70577d803df9a2959bc2dea0d28401cba58c5ad",
+    "insurer-029": "d5edb29715def1e706a0a5d39f8a1a5fedba1eb0f611f35d23e4f9fb3d84e8a2",
+    "insurer-030": "92bf84509c38cf671b4d13afea22d465c39cbbf2a19dcfda4ecc4ac23f17edd2",
+    "insurer-032": "c07a5e82074f88d6a8dacc9c6a602e840c2dbf4a5024bdd39f58d37673185efb"
+  },
+  "changes": [
+    {
+      "id": "insurer-001",
+      "kind": "CHANGED",
+      "old_sha256": "9609b9d9dfcf276c97f6585fc41734c96a08d39e83b6d06bd18497456d6de624",
+      "new_sha256": "928b27a6546b26bcdf8e4955b198ae65e2d9a7ed71afafacc9e8582a4072ccf8",
+      "detected_at": "2026-12-15T21:40:34.961732+00:00",
+      "source_url": "https://www.samsungfire.com/vh/page/VH.REIF0011.do"
+    },
+    {
+      "id": "insurer-002",
+      "kind": "CHANGED",
+      "old_sha256": "82d3f6d046558e12f6ee76ca2a85aee1ab5a8dae9266084a3345bf06488ee0f1",
+      "new_sha256": "fb8945fee78af83502390251355467c9c052a55faa6b68013ab2a1e0bc10718b",
+      "detected_at": "2026-12-15T21:40:34.961744+00:00",
+      "source_url": "https://www.hi.co.kr/serviceAction.do?menuId=100932"
+    },
+    {
+      "id": "insurer-003",
+      "kind": "CHANGED",
+      "old_sha256": "7efee015a0e186bdf9cb4f3290c78530c8526031740a8833cd9782aa9610b6bb",
+      "new_sha256": "40843e64e8818fd4806a35b042880946504114229f24200ec3741d4573d24711",
+      "detected_at": "2026-12-15T21:40:34.961746+00:00",
+      "source_url": "https://www.idbins.com/FWMAIV1534.do"
+    },
+    {
+      "id": "insurer-005",
+      "kind": "CHANGED",
+      "old_sha256": "696e3b7bcb0c489ba5f17bf2b607e8ed8ed1065ad0017a5db57968e449a986d9",
+      "new_sha256": "66190edb93373fd839646f8d66dd52aa8e26070bca5b3b0d34e25a95f8f1fbcf",
+      "detected_at": "2026-12-15T21:40:34.961748+00:00",
+      "source_url": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do#!/"
+    },
+    {
+      "id": "insurer-006",
+      "kind": "CHANGED",
+      "old_sha256": "9f717a94de71b54da7bae164a730c13a56ed6cf103ac14087be7cea096aed275",
+      "new_sha256": "89b92b39754dbe7f3292082b7dbccf63a3f212a35ed247d5634e163a705bedf1",
+      "detected_at": "2026-12-15T21:40:34.961749+00:00",
+      "source_url": "https://www.hwgeneralins.com/notice/ir/product-ing01.do"
+    },
+    {
+      "id": "insurer-007",
+      "kind": "CHANGED",
+      "old_sha256": "b203ce11bfdd91151a472d41d337ed7c4c6523d85cde8adc0ad41bf1323a7378",
+      "new_sha256": "776d7f91f45078ecf8f29234ba7a61fc5338102e89eedf27a59926a57c466820",
+      "detected_at": "2026-12-15T21:40:34.961751+00:00",
+      "source_url": "https://www.lotteins.co.kr/web/C/D/H/cdh190.jsp"
+    },
+    {
+      "id": "insurer-012",
+      "kind": "CHANGED",
+      "old_sha256": "5e5e496155ca4e63073690b43d3e9317d6275008c0c77d7c189dc8a2d4a03cbb",
+      "new_sha256": "fa03f62a6186767ebffab14c719f429e2e2790210e17719063ec3ef19ab686f4",
+      "detected_at": "2026-12-15T21:40:34.961752+00:00",
+      "source_url": "https://www.hanainsure.co.kr/w/disclosure/product/saleProduct"
+    },
+    {
+      "id": "insurer-013",
+      "kind": "CHANGED",
+      "old_sha256": "00e7f06660edea18d64180a8c0d1d3d235aa5097c875bd7b2679d7471351bd1e",
+      "new_sha256": "5631d16bc91c091a7ba2cd4d83160df2392c3301ff799274b3893c57382c01a0",
+      "detected_at": "2026-12-15T21:40:34.961753+00:00",
+      "source_url": "https://www.samsunglife.com/individual/products/disclosure/sales/PDO-PRPRI010110M"
+    },
+    {
+      "id": "insurer-017",
+      "kind": "CHANGED",
+      "old_sha256": "197855abc59676b1757c1e109f035bb54803ffe33f8b4e23996c62278262556b",
+      "new_sha256": "d0b5778d8b42de01721f9007c04d859e2b9ae786b7492c5d7dae5c623203c757",
+      "detected_at": "2026-12-15T21:40:34.961755+00:00",
+      "source_url": "https://brand.metlife.co.kr/pn/paReal/insuProductDisclMain.do"
+    },
+    {
+      "id": "insurer-018",
+      "kind": "CHANGED",
+      "old_sha256": "fe53d4745c3ed0628f5ae429f833e2185c472cfb82b095c261a390c2172dbb49",
+      "new_sha256": "08458b0a066e8c3e6b337dea4b4ac1d5dff0298de235561e02f84e507406284e",
+      "detected_at": "2026-12-15T21:40:34.961756+00:00",
+      "source_url": "https://www.kdblife.co.kr/ajax.do?scrId=HDLMA002M02P"
+    },
+    {
+      "id": "insurer-021",
+      "kind": "CHANGED",
+      "old_sha256": "1df2973c373fc423df624de98445738593daf910616c325131d074529618c7e8",
+      "new_sha256": "9a2a50eacfe9ad91c32df364939d014407f154d500757c44af869538e1cdcbeb",
+      "detected_at": "2026-12-15T21:40:34.961757+00:00",
+      "source_url": "https://pbano.myangel.co.kr/paging/WE_AC_WEPAAP020100L"
+    },
+    {
+      "id": "insurer-022",
+      "kind": "CHANGED",
+      "old_sha256": "55ecd0d6e0dcba4f90c00140f7b3096c663a12f23bdfdd071a021e76dbf53679",
+      "new_sha256": "e0514feb6bf28f8faa2d986fa6f95777b08ce59623dff4cb7dece888af96c224",
+      "detected_at": "2026-12-15T21:40:34.961759+00:00",
+      "source_url": "https://life.miraeasset.com/micro/disclosure/product/PC-HO-080301-000000.do"
+    },
+    {
+      "id": "insurer-023",
+      "kind": "CHANGED",
+      "old_sha256": "09954516ac7734b58fd44a7d8c0aa70f2094897df4c783e507ffc401ec837c93",
+      "new_sha256": "030d1002029ad5c9c363f8b312b9365de66e01e1fbaace5280a0b71047a392d1",
+      "detected_at": "2026-12-15T21:40:34.961760+00:00",
+      "source_url": "https://www.lina.co.kr/disclosure/product-public-announcement/product-on-sales?key=0"
+    },
+    {
+      "id": "insurer-025",
+      "kind": "CHANGED",
+      "old_sha256": "9282efac922641a25a1a9115ba67942711c1de81a27dbe37d34fd83b18ed6f07",
+      "new_sha256": "65f633a779c2ff348e536bfdfacc3fd64bf0bc3cecbf4db1ca87300e57bb4180",
+      "detected_at": "2026-12-15T21:40:34.961761+00:00",
+      "source_url": "https://www.shinhanlife.co.kr/hp/cdhi0030.do"
+    },
+    {
+      "id": "insurer-026",
+      "kind": "CHANGED",
+      "old_sha256": "72f27abe398c1e6ed634b53113cd3ed446883e82ef50bb9795ec1057b58309f1",
+      "new_sha256": "99ba4b21c25639706a9f747b42704447c56cd369fc2cf98e7b785278eb0c6eda",
+      "detected_at": "2026-12-15T21:40:34.961762+00:00",
+      "source_url": "https://www.abllife.co.kr/st/pban/prdtPban/whlPrdt/whlPrdt1/whlPrdt11?page=index"
+    },
+    {
+      "id": "insurer-032",
+      "kind": "CHANGED",
+      "old_sha256": "e983e16fff96c92e6c613b7cff6650da033da531f455df137ed32ee33bb50382",
+      "new_sha256": "c07a5e82074f88d6a8dacc9c6a602e840c2dbf4a5024bdd39f58d37673185efb",
+      "detected_at": "2026-12-15T21:40:34.961765+00:00",
+      "source_url": "https://www.cardif.co.kr/disclosure/papag101.do"
+    }
+  ]
+}

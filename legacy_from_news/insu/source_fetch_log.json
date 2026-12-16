@@ -1,0 +1,257 @@
+{
+  "updated_at": "2026-12-15T21:40:34.912017+00:00",
+  "items": [
+    {
+      "id": "insurer-001",
+      "url": "https://www.samsungfire.com/vh/page/VH.REIF0011.do",
+      "sha256": "928b27a6546b26bcdf8e4955b198ae65e2d9a7ed71afafacc9e8582a4072ccf8",
+      "bytes": 19731,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-15T21:40:24.086831+00:00",
+      "path": "raw_sources/insurer-001-928b27a6546b.bin"
+    },
+    {
+      "id": "insurer-002",
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932",
+      "sha256": "fb8945fee78af83502390251355467c9c052a55faa6b68013ab2a1e0bc10718b",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-15T21:40:25.811484+00:00",
+      "path": "raw_sources/insurer-002-fb8945fee78a.bin"
+    },
+    {
+      "id": "insurer-003",
+      "url": "https://www.idbins.com/FWMAIV1534.do",
+      "sha256": "40843e64e8818fd4806a35b042880946504114229f24200ec3741d4573d24711",
+      "bytes": 426565,
+      "content_type": "text/html;charset=utf-8",
+      "fetched_at": "2026-12-15T21:40:23.386877+00:00",
+      "path": "raw_sources/insurer-003-40843e64e881.bin"
+    },
+    {
+      "id": "insurer-004",
+      "url": "https://www.kbinsure.co.kr/CG802030001.ec",
+      "status": "ERROR",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "insurer-005",
+      "url": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do#!/",
+      "sha256": "66190edb93373fd839646f8d66dd52aa8e26070bca5b3b0d34e25a95f8f1fbcf",
+      "bytes": 42321,
+      "content_type": "text/html;charset=UTF-8",
+      "fetched_at": "2026-12-15T21:40:22.494313+00:00",
+      "path": "raw_sources/insurer-005-66190edb9337.bin"
+    },
+    {
+      "id": "insurer-006",
+      "url": "https://www.hwgeneralins.com/notice/ir/product-ing01.do",
+      "sha256": "89b92b39754dbe7f3292082b7dbccf63a3f212a35ed247d5634e163a705bedf1",
+      "bytes": 250321,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-15T21:40:23.031366+00:00",
+      "path": "raw_sources/insurer-006-89b92b39754d.bin"
+    },
+    {
+      "id": "insurer-007",
+      "url": "https://www.lotteins.co.kr/web/C/D/H/cdh190.jsp",
+      "sha256": "776d7f91f45078ecf8f29234ba7a61fc5338102e89eedf27a59926a57c466820",
+      "bytes": 80702,
+      "content_type": "text/html; charset=EUC-KR",
+      "fetched_at": "2026-12-15T21:40:23.221787+00:00",
+      "path": "raw_sources/insurer-007-776d7f91f450.bin"
+    },
+    {
+      "id": "insurer-008",
+      "url": "https://www.heungkukfire.co.kr/FRW/announce/insGoodsGongsiSale.do",
+      "status": "ERROR",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "insurer-009",
+      "url": "https://www.mggeneralins.com/PB031210DM.scp?menuId=MN0803006",
+      "status": "ERROR",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "insurer-010",
+      "url": "https://www.nhfire.co.kr/disclosure/product-disclosure/ins-product",
+      "status": "ERROR",
+      "error": "HTTP Error 400: Bad Request"
+    },
+    {
+      "id": "insurer-011",
+      "url": "https://www.aig.co.kr/wo/dpwot001.html?menuId=MS702",
+      "status": "ERROR",
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:1011)>"
+    },
+    {
+      "id": "insurer-012",
+      "url": "https://www.hanainsure.co.kr/w/disclosure/product/saleProduct",
+      "sha256": "fa03f62a6186767ebffab14c719f429e2e2790210e17719063ec3ef19ab686f4",
+      "bytes": 13495,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-15T21:40:24.155790+00:00",
+      "path": "raw_sources/insurer-012-fa03f62a6186.bin"
+    },
+    {
+      "id": "insurer-013",
+      "url": "https://www.samsunglife.com/individual/products/disclosure/sales/PDO-PRPRI010110M",
+      "sha256": "5631d16bc91c091a7ba2cd4d83160df2392c3301ff799274b3893c57382c01a0",
+      "bytes": 3668,
+      "content_type": "text/html",
+      "fetched_at": "2026-12-15T21:40:23.980910+00:00",
+      "path": "raw_sources/insurer-013-5631d16bc91c.bin"
+    },
+    {
+      "id": "insurer-014",
+      "url": "https://www.hanwhalife.com//main/disclosure/goods/disclosurenotice/DF_GDDN000_P10000.do?MENU_ID1=DF_GDGL000",
+      "status": "ERROR",
+      "error": "The read operation timed out"
+    },
+    {
+      "id": "insurer-015",
+      "url": "https://www.kyobo.com/dgt/web/product-official/all-product/search",
+      "status": "ERROR",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "insurer-016",
+      "url": "https://www.nhlife.co.kr/ho/on/HOON0004M00.nhl",
+      "status": "ERROR",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "insurer-017",
+      "url": "https://brand.metlife.co.kr/pn/paReal/insuProductDisclMain.do",
+      "sha256": "d0b5778d8b42de01721f9007c04d859e2b9ae786b7492c5d7dae5c623203c757",
+      "bytes": 6022,
+      "content_type": "text/html",
+      "fetched_at": "2026-12-15T21:40:25.307816+00:00",
+      "path": "raw_sources/insurer-017-d0b5778d8b42.bin"
+    },
+    {
+      "id": "insurer-018",
+      "url": "https://www.kdblife.co.kr/ajax.do?scrId=HDLMA002M02P",
+      "sha256": "08458b0a066e8c3e6b337dea4b4ac1d5dff0298de235561e02f84e507406284e",
+      "bytes": 21553,
+      "content_type": "text/html",
+      "fetched_at": "2026-12-15T21:40:24.956187+00:00",
+      "path": "raw_sources/insurer-018-08458b0a066e.bin"
+    },
+    {
+      "id": "insurer-019",
+      "url": "https://www.idblife.com/notice/product/sale",
+      "status": "ERROR",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "id": "insurer-020",
+      "url": "https://www.heungkuklife.co.kr/front/public/saleProduct.do?searchFlgSale=Y",
+      "sha256": "7911b388ce5be18dd9ec136c3cbdd678d9927eab55fc7f2ba2e7be8155ef5105",
+      "bytes": 2276,
+      "content_type": "text/html; charset=utf-8",
+      "fetched_at": "2026-12-15T21:40:25.519136+00:00",
+      "path": "raw_sources/insurer-020-7911b388ce5b.bin"
+    },
+    {
+      "id": "insurer-021",
+      "url": "https://pbano.myangel.co.kr/paging/WE_AC_WEPAAP020100L",
+      "sha256": "9a2a50eacfe9ad91c32df364939d014407f154d500757c44af869538e1cdcbeb",
+      "bytes": 56033,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-15T21:40:26.005161+00:00",
+      "path": "raw_sources/insurer-021-9a2a50eacfe9.bin"
+    },
+    {
+      "id": "insurer-022",
+      "url": "https://life.miraeasset.com/micro/disclosure/product/PC-HO-080301-000000.do",
+      "sha256": "e0514feb6bf28f8faa2d986fa6f95777b08ce59623dff4cb7dece888af96c224",
+      "bytes": 6486,
+      "content_type": "text/html",
+      "fetched_at": "2026-12-15T21:40:25.892731+00:00",
+      "path": "raw_sources/insurer-022-e0514feb6bf2.bin"
+    },
+    {
+      "id": "insurer-023",
+      "url": "https://www.lina.co.kr/disclosure/product-public-announcement/product-on-sales?key=0",
+      "sha256": "030d1002029ad5c9c363f8b312b9365de66e01e1fbaace5280a0b71047a392d1",
+      "bytes": 35586,
+      "content_type": "text/html; charset=utf-8",
+      "fetched_at": "2026-12-15T21:40:26.402454+00:00",
+      "path": "raw_sources/insurer-023-030d1002029a.bin"
+    },
+    {
+      "id": "insurer-024",
+      "url": "https://www.fubonhyundai.com/#CUSI150102010101",
+      "status": "ERROR",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "insurer-025",
+      "url": "https://www.shinhanlife.co.kr/hp/cdhi0030.do",
+      "sha256": "65f633a779c2ff348e536bfdfacc3fd64bf0bc3cecbf4db1ca87300e57bb4180",
+      "bytes": 44139,
+      "content_type": "text/html; charset=utf-8",
+      "fetched_at": "2026-12-15T21:40:26.901163+00:00",
+      "path": "raw_sources/insurer-025-65f633a779c2.bin"
+    },
+    {
+      "id": "insurer-026",
+      "url": "https://www.abllife.co.kr/st/pban/prdtPban/whlPrdt/whlPrdt1/whlPrdt11?page=index",
+      "sha256": "99ba4b21c25639706a9f747b42704447c56cd369fc2cf98e7b785278eb0c6eda",
+      "bytes": 1479,
+      "content_type": "text/html; charset=utf-8",
+      "fetched_at": "2026-12-15T21:40:27.071225+00:00",
+      "path": "raw_sources/insurer-026-99ba4b21c256.bin"
+    },
+    {
+      "id": "insurer-027",
+      "url": "https://www.dgbfnlife.com/BA/BA_A020.do",
+      "status": "ERROR",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "insurer-028",
+      "url": "https://www.kblife.co.kr/customer-common/productList.do",
+      "sha256": "ebc0017610ec79a43f10efd3f70577d803df9a2959bc2dea0d28401cba58c5ad",
+      "bytes": 2821,
+      "content_type": "text/html",
+      "fetched_at": "2026-12-15T21:40:27.456080+00:00",
+      "path": "raw_sources/insurer-028-ebc0017610ec.bin"
+    },
+    {
+      "id": "insurer-029",
+      "url": "https://www.ibki.co.kr/process/HP_PBANO_PDT_SP_INDV",
+      "sha256": "d5edb29715def1e706a0a5d39f8a1a5fedba1eb0f611f35d23e4f9fb3d84e8a2",
+      "bytes": 31474,
+      "content_type": "text/html; charset=utf-8",
+      "fetched_at": "2026-12-15T21:40:27.901044+00:00",
+      "path": "raw_sources/insurer-029-d5edb29715de.bin"
+    },
+    {
+      "id": "insurer-030",
+      "url": "https://www.chubblife.co.kr/front/official/sale/listSale.do",
+      "sha256": "92bf84509c38cf671b4d13afea22d465c39cbbf2a19dcfda4ecc4ac23f17edd2",
+      "bytes": 5547,
+      "content_type": "text/html",
+      "fetched_at": "2026-12-15T21:40:28.575915+00:00",
+      "path": "raw_sources/insurer-030-92bf84509c38.bin"
+    },
+    {
+      "id": "insurer-031",
+      "url": "https://www.hanalife.co.kr/anm/product/allProduct.do?status=on",
+      "status": "ERROR",
+      "error": "Remote end closed connection without response"
+    },
+    {
+      "id": "insurer-032",
+      "url": "https://www.cardif.co.kr/disclosure/papag101.do",
+      "sha256": "c07a5e82074f88d6a8dacc9c6a602e840c2dbf4a5024bdd39f58d37673185efb",
+      "bytes": 773607,
+      "content_type": "text/html;charset=UTF-8",
+      "fetched_at": "2026-12-15T21:40:30.803524+00:00",
+      "path": "raw_sources/insurer-032-c07a5e82074f.bin"
+    }
+  ]
+}
