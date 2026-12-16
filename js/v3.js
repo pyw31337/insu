@@ -445,3 +445,11 @@
   }
   window.LI = { sampleGuard, payoutDenominator, errorHTML, $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, tip, icon, logoHTML, insBrand, brandFor, brandsReady, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id) };
 })();
+
+/* 서비스 워커 등록 — /insu/ 스코프. product/*.html 은 window.INSU_ROOT="../" 를 쓴다. */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var base = window.INSU_ROOT || '';
+  var go = function () { navigator.serviceWorker.register(base + 'sw.js').catch(function () {}); };
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();
