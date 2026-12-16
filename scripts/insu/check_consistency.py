@@ -128,6 +128,23 @@ for ref in set(re.findall(r'(?:href|src)="(?!https?:|#|mailto:)([^"]+)"', html))
     if not (ROOT / path).exists():
         errors.append(f"index.html references missing file: {ref}")
 
+# ---------- type_coverage vs 화면 상품 모집단 (홈 타일 cats.json·meta.json)
+_cov = load("insu_type_coverage.json")
+_cats = {c["id"]: c for c in load("site/cats.json")}
+_meta_counts = (load("site/meta.json").get("counts") or {})
+if (_cov.get("population") or {}).get("basis") != "screen_products":
+    errors.append("type_coverage population.basis != screen_products")
+for _label in ("products", "categorized", "versions", "insurers", "documents"):
+    if (_cov.get("counts") or {}).get(_label) != _meta_counts.get(_label):
+        errors.append(f"type_coverage counts.{_label} != site/meta.json")
+for _row in _cov.get("categories") or []:
+    _cat = _cats.get(_row.get("id"))
+    if not _cat:
+        errors.append(f"type_coverage unknown category: {_row.get("id")}")
+        continue
+    if (_row.get("products"), _row.get("versions"), _row.get("insurer_count"), _row.get("documents")) != (_cat.get("products"), _cat.get("versions"), _cat.get("insurer_count"), _cat.get("docs")):
+        errors.append(f"type_coverage {_row.get("id")} != site/cats.json")
+
 print(json.dumps({
     "providers": len(providers),
     "logos_collected": collected,

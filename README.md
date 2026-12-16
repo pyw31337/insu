@@ -16,7 +16,7 @@
 |---|---|
 | 문서 색인(보험사·상품·판매기간·종류·`text_path`·`archive_raw_url`) | `data/insu_document_index.json` |
 | 보험사별 상품·판매기간·약관/요약서/사업방법서 **원문 링크** | `data/insu_products_index.json`, `data/insu_products/{insurer_id}.json` |
-| 16보종 실측 커버리지 | `data/insu_type_coverage.json` |
+| 16보종 커버리지 (화면 상품 모집단) | `data/insu_type_coverage.json` |
 | v3 화면용 보종 카드(14장)·상품 목록·상품 상세 | `data/site/` (`build_site_v3.py` 로 재생성) |
 | 협회·감독당국 보도·공지·분쟁례 | `data/insu_associations.json` |
 | 원문 텍스트 | `insu-archive` 브랜치 `insu/document_text/<sha256>.txt` (색인의 `archive_raw_url`) |
@@ -90,7 +90,7 @@ python3 scripts/insu/run_daily_pipeline.py --backfill --budget 1200  # 초기 1�
 | 1 | `scripts/insu/harvest.py` | 상품·판매기간·문서 링크 카탈로그 수집 → `data/insu_products_index.json`, `data/insu_products/{insurer_id}.json` |
 | 2 | `scripts/insu/fetch_docs.py` | 미수집 PDF 내려받기(체크포인트·예산) → `data/insu/document_text/<sha>.txt` · `--backfill` 은 할당량 4배. 빈약 보종(어린이·뇌심장·치아·펫) 우선 점수 |
 | 3 | `scripts/insu/build_index.py` | 기존 색인 + 새 문서 병합 → `data/insu_document_index.json`(`text_path`·`archive_raw_url` 포함), `data/insu_collection_stats.json` |
-| 4 | `scripts/insu/build_type_coverage.py` | 새 문서를 16보종 탐색 화면 데이터 `data/insu_type_coverage.json` 에 반영 |
+| 4 | `scripts/insu/build_type_coverage.py` | 화면 상품(data/site/list/all.json) 모집단으로 16보종 커버리지 재집계 → `data/insu_type_coverage.json` (build_site_v3 뒤 실행, 홈 타일 원천 cats.json과 대조) |
 | 5 | `scripts/insu/sync_archive.py` | 새 텍스트를 `insu-archive` 브랜치로 푸시 후 원격 재검증(색인 누락 0) |
 | 6 | `scripts/insu/check_consistency.py` | 배포 전 정합성 게이트(Pages 배포 실패 방지) |
 
