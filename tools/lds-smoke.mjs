@@ -54,6 +54,27 @@ const shotDir = path.join(OUT_DIR, `lds-smoke-${today}`);
 const jsonPath = path.join(OUT_DIR, `lds-smoke-${today}.json`);
 
 /* ── 검사 정의. 각 검사는 { ok, detail } 를 돌려준다. */
+/* 렛츠카트 헤더 읽기 — page.evaluate 로 넘기므로 바깥 변수를 참조하지 않는다. */
+function cartRead() {
+  const vis = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
+  const heads = [...document.querySelectorAll('header')];
+  const head = heads.filter(vis)[0] || document.body;
+  const items = [...head.querySelectorAll('button, a, [role="button"]')].filter(vis).map((el) => ({
+    name: (el.getAttribute('aria-label') || el.innerText || el.title || '').replace(/\s+/g, ' ').trim(),
+  }));
+  // 로그인 전에는 계정 진입 버튼이 없고 본문에 통합 로그인 안내가 뜬다(2026-12-13 개편).
+  const loginCta = [...document.querySelectorAll('main button, main a, #main button, #main a')].filter(vis)
+    .filter((el) => /^(통합 로그인|로그인)$/.test((el.getAttribute('aria-label') || el.innerText || '').replace(/\s+/g, ' ').trim())).length;
+  return {
+    headerCount: heads.length,
+    search: items.filter((x) => /검색/.test(x.name)),
+    account: items.filter((x) => /^(나|로그인|마이페이지|계정)/.test(x.name) || /계정/.test(x.name)),
+    month: (document.querySelector('#monthBox')?.innerText || '').replace(/\s+/g, ' ').trim(),
+    loginCta,
+    loginWall: /cloudflare|access|로그인 필요|Sign in/i.test(document.title + ' ' + document.body.innerText.slice(0, 200)),
+  };
+}
+
 const CHECKS = {
   cctv: {
     label: '렛츠뷰 · 지도 CCTV (카카오 SDK async 회귀)',
@@ -107,60 +128,39 @@ const CHECKS = {
   },
 
   cart: {
-    label: '렛츠카트 허브 · 헤더 중복 0 · 이번 달 지출',
+    label: '렛츠카트 내 것 · 헤더 중복 0 · 이번 달 지출',
     async run(page) {
+      // 2026-12-13 렛츠 시리즈 통합으로 개인 허브가 /hub/ → /me/ 로 옮겼다.
+      // GitHub Pages 미러의 /cart/hub/ 는 이제 '내 것'으로 보내는 안내 껍데기라 검사할 헤더가 없다.
       await page.goto(CART_HUB, { waitUntil: 'domcontentloaded', timeout: 60000 });
       await page.waitForTimeout(4500);
-      const hdr = await page.evaluate(() => {
-        const vis = (el) => {
-          const r = el.getBoundingClientRect();
-          const s = getComputedStyle(el);
-          return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
-        };
-        const head = document.querySelector('header') || document.body;
-        const items = [...head.querySelectorAll('button, a, [role="button"]')].filter(vis).map((el) => {
-          const name = (el.getAttribute('aria-label') || el.innerText || el.title || '').replace(/\s+/g, ' ').trim();
-          const cls = String(el.className || '');
-          return { name, cls: cls.slice(0, 60) };
-        });
-        const search = items.filter((x) => /검색/.test(x.name));
-        const account = items.filter((x) => /^(나|로그인|마이페이지|계정)/.test(x.name) || /계정/.test(x.name));
-        const month = (document.querySelector('#monthBox')?.innerText || '').replace(/\s+/g, ' ').trim();
-        return { search, account, month, loginWall: /cloudflare|access|로그인 필요|Sign in/i.test(document.title + ' ' + document.body.innerText.slice(0, 200)) };
-      });
+      let h = await page.evaluate(cartRead);
       const problems = [];
       let note = '';
-      let h = hdr;
-      if (hdr.loginWall && !CART_COOKIE) {
-        // Access 뒤 허브는 공개 미러(GitHub Pages /cart/hub/)에서 헤더(SDK 통합 바)만 검사한다
-        await page.goto(`${BASE}/cart/hub/`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+      if (h.loginWall && !CART_COOKIE) {
+        // Access 로그인 화면을 만났으면 공개 미러(/cart/me/)에서 헤더(SDK 통합 바)만 검사한다
+        await page.goto(`${BASE}/cart/me/`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
         await page.waitForTimeout(3500);
-        h = await page.evaluate(() => {
-          const vis = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
-          const head = document.querySelector('header') || document.body;
-          const items = [...head.querySelectorAll('button, a, [role="button"]')].filter(vis).map((el) => ({ name: (el.getAttribute('aria-label') || el.innerText || el.title || '').replace(/\s+/g, ' ').trim() }));
-          return {
-            search: items.filter((x) => /검색/.test(x.name)),
-            account: items.filter((x) => /^(나|로그인|마이페이지|계정)/.test(x.name) || /계정/.test(x.name)),
-            month: '',
-            loginWall: false,
-          };
-        });
+        h = await page.evaluate(cartRead);
         note = ' · 이번 달 금액은 Access 세션(--cart-cookie)이 있어야 확인합니다';
       }
-      hdr.search = h.search; hdr.account = h.account; hdr.loginWall = h.loginWall;
-      if (hdr.loginWall) problems.push('Cloudflare Access 로그인 화면(쿠키를 넘겼는데도 막힘)');
-      if (hdr.search.length !== 1) problems.push(`검색 버튼 ${hdr.search.length}개`);
-      if (hdr.account.length !== 1) problems.push(`계정 진입 ${hdr.account.length}개`);
-      if ((CART_SUM || CART_COUNT) && hdr.month) {
+      if (h.loginWall) problems.push('Cloudflare Access 로그인 화면(쿠키를 넘겼는데도 막힘)');
+      if (h.headerCount !== 1) problems.push(`헤더 ${h.headerCount}개`);
+      if (h.search.length !== 1) problems.push(`검색 버튼 ${h.search.length}개`);
+      if (h.account.length > 1) problems.push(`계정 진입 ${h.account.length}개`);
+      if (h.account.length === 0 && h.loginCta === 0) problems.push('계정 진입도 로그인 안내도 없음');
+      if (h.account.length === 0 && h.loginCta > 0 && !note) note = ' · 로그인 전 공개 화면이라 계정 진입 대신 로그인 안내를 확인';
+      if ((CART_SUM || CART_COUNT) && h.month) {
         const num = (s) => (s || '').replace(/[^\d]/g, '');
-        if (CART_SUM && !hdr.month.includes(Number(CART_SUM).toLocaleString('ko-KR'))) problems.push(`이번 달 금액이 ${Number(CART_SUM).toLocaleString('ko-KR')}원과 다름`);
-        if (CART_COUNT && !num(hdr.month).includes(String(CART_COUNT))) problems.push(`이번 달 주문 건이 ${CART_COUNT}건과 다름`);
+        if (CART_SUM && !h.month.includes(Number(CART_SUM).toLocaleString('ko-KR'))) problems.push(`이번 달 금액이 ${Number(CART_SUM).toLocaleString('ko-KR')}원과 다름`);
+        if (CART_COUNT && !num(h.month).includes(String(CART_COUNT))) problems.push(`이번 달 주문 건이 ${CART_COUNT}건과 다름`);
       }
       return {
         ok: problems.length === 0,
-        detail: (problems.length ? problems.join(' · ') : `검색 1개 · 계정 1개 · 카드 "${(hdr.month || '—').slice(0, 60)}"`) + note,
-        extra: { search: hdr.search.map((x) => x.name), account: hdr.account.map((x) => x.name) },
+        detail: (problems.length
+          ? problems.join(' · ')
+          : `헤더 1개 · 검색 1개 · 계정 ${h.account.length}개${h.loginCta ? ` · 로그인 안내 ${h.loginCta}` : ''} · 카드 "${(h.month || '—').slice(0, 60)}"`) + note,
+        extra: { search: h.search.map((x) => x.name), account: h.account.map((x) => x.name), loginCta: h.loginCta },
       };
     },
   },
