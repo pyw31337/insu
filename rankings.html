@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261215c">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261217a">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 <!-- brand:brand-2026-12-07 -->
@@ -31,7 +31,7 @@
 <div id="site-header"></div>
 <main id="app"></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261215c"></script>
+<script src="js/v3.js?v=20261217a"></script>
 <script>
 (function () {
   const { $, $$, esc, fmtNum, fetchJSON, tip, initHeader, insBrand, brandsReady, sampleGuard, payoutDenominator } = window.LI;
@@ -77,8 +77,7 @@
       <section class="container rank-wrap">
         <div class="rank-sec">
           <div class="rank-head">
-            <h2>보험금 부지급률 — 낮은 순</h2>
-            <p>${tip('생명보험협회 공시실 「보험금 지급관련 비교공시」 ' + state.payout.as_of + ' · 부지급률은 청구건수(분모) 대비 부지급건수입니다. 분모 n<10은 값을 표시하지 않고, 10~29와 소표본으로 확인된 곳은 약화 표시하며 순위에서 제외합니다. 분모가 공개되지 않은 곳은 그 사실을 값 옆에 적습니다.', '부지급률 기준')}</p>
+            <h2>보험금 부지급률 — 낮은 순 ${tip('생명보험협회 공시실 「보험금 지급관련 비교공시」 ' + state.payout.as_of + ' · 부지급률은 청구건수(분모) 대비 부지급건수입니다. 분모 n<10은 값을 표시하지 않고, 10~29와 소표본으로 확인된 곳은 약화 표시하며 순위에서 제외합니다. 분모가 공개되지 않은 곳은 그 사실을 값 옆에 적습니다.', '부지급률 기준')}</h2>
           </div>
           <div class="rank-table" id="payoutTable"></div>
           <div class="rank-note">
@@ -91,8 +90,7 @@
 
         <div class="rank-sec">
           <div class="rank-head">
-            <h2>공시 카탈로그 순위</h2>
-            <p>${tip('가입자 수가 아니라 공시실에 올라 있는 판매중 상품 기준입니다. 판매를 많이 한 것과는 다릅니다.', '카탈로그 순위 기준')}</p>
+            <h2>공시 카탈로그 순위 ${tip('가입자 수가 아니라 공시실에 올라 있는 판매중 상품 기준입니다. 판매를 많이 한 것과는 다릅니다.', '카탈로그 순위 기준')}</h2>
           </div>
           <div class="seg rank-tabs" role="group">
             <button type="button" data-tab="products">보험사별 판매중 상품</button>
@@ -104,11 +102,10 @@
 
         <div class="rank-sec">
           <div class="rank-head">
-            <h2>판매실적 — 무엇이 공개되고 무엇이 없는가</h2>
-            <p>${tip('협회 집계표는 보종(상품종류) 단위까지만 공개합니다. 상품 한 개씩의 계약건수는 공개 자료가 없어 만들지 않았습니다.', '판매실적 공개 범위')}</p>
+            <h2>판매실적 — 무엇이 공개되고 무엇이 없는가 ${tip('협회 집계표는 보종(상품종류) 단위까지만 공개합니다. 상품 한 개씩의 계약건수는 공개 자료가 없어 만들지 않았습니다.', '판매실적 공개 범위')}</h2>
           </div>
           <div class="status-table" id="salesStatus"></div>
-          <p class="rank-foot">${tip('숫자는 협회 통계연보·손해보험통계 원본 표에서 단위만 맞춰 옮겼습니다. 추정·보간으로 빈칸을 채우지 않았고, 수집하지 못한 원천은 이유와 함께 아래에 적었습니다.', '판매실적 출처·방법')}</p>
+          <p class="rank-foot">판매실적 출처·방법 ${tip('숫자는 협회 통계연보·손해보험통계 원본 표에서 단위만 맞춰 옮겼습니다. 추정·보간으로 빈칸을 채우지 않았고, 수집하지 못한 원천은 이유와 함께 아래에 적었습니다.', '판매실적 출처·방법')}</p>
         </div>
       </section>`;
     $$("[data-tab]").forEach((b) => b.addEventListener("click", () => {
@@ -160,7 +157,7 @@
         <div class="rk-row rk-row--sales rk-row--head"><span>순위</span><span>보험사</span><span>보험료(억원)</span><span>비중(분모: 합계)</span></div>
         ${rows.map((r, i) => `<div class="rk-row rk-row--sales"><span class="rk-no">${i + 1}</span><span class="rk-name">${insBrand(r.insurer, { cls: "ins-brand--sm" })}</span><span class="rk-val"><b>${fmtNum(r.value)}<small>억</small></b>${bar(r.value, mx)}</span><span>${r.share}%</span></div>`).join("")}
         <div class="rk-row rk-row--sales rk-row--total"><span></span><span class="rk-name">${rk.sample}개사 합계</span><span class="rk-val"><b>${fmtNum(rk.sum)}<small>억</small></b></span><span>100%</span></div>
-        <p class="rank-foot" style="margin-top:14px">${tip('일반손해보험(자동차·화재·책임 등)과 장기손해보험(질병·상해·종합)을 합한 보험료입니다. 회사별 일반/장기 분해는 데이터에 함께 담았습니다.', '손보 보험료 범위')}</p>`;
+        <p class="rank-foot" style="margin-top:14px">손보 보험료 범위 ${tip('일반손해보험(자동차·화재·책임 등)과 장기손해보험(질병·상해·종합)을 합한 보험료입니다. 회사별 일반/장기 분해는 데이터에 함께 담았습니다.', '손보 보험료 범위')}</p>`;
     } else {
       const rk = life.rankings[active.id];
       const rows = (rk && rk.rows) || [];
@@ -173,8 +170,7 @@
     }
     box.innerHTML = `
       <div class="rank-head">
-        <h2>많이 가입한 상품 — 판매실적 순위</h2>
-        <p>${tip(src.name + ' ' + period + ' · ' + (isNL ? '종목별 보험료(원수보험료)를 억원으로 환산한 값' : active.id === 'premium_total' ? '계약 첫 해에 들어온 보험료(초회보험료)를 원천 백만원에서 억원으로 환산한 값' : '원천 표의 신계약 건수') + '입니다. ' + (isNL ? '보험사 ' + (non.companies || []).length + '곳' : '보험사 ' + life.companies.length + '곳') + '.', '판매실적 출처·방법')}</p>
+        <h2>많이 가입한 상품 — 판매실적 순위 ${tip(src.name + ' ' + period + ' · ' + (isNL ? '종목별 보험료(원수보험료)를 억원으로 환산한 값' : active.id === 'premium_total' ? '계약 첫 해에 들어온 보험료(초회보험료)를 원천 백만원에서 억원으로 환산한 값' : '원천 표의 신계약 건수') + '입니다. ' + (isNL ? '보험사 ' + (non.companies || []).length + '곳' : '보험사 ' + life.companies.length + '곳') + '.', '판매실적 출처·방법')}</h2>
       </div>
       <div class="seg rank-tabs" role="group">
         ${tabs.map((t) => `<button type="button" data-stab="${t.id}" class="${t.id === active.id ? "is-on" : ""}">${t.label}</button>`).join("")}

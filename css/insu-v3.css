@@ -1107,11 +1107,11 @@ html[data-theme="dark"] .ins-brand__sym { background: #F4F4F5; border-radius: va
    잡는다. 고정 헤더·하단 메뉴보다 위(z 2147483000)에 뜨고, 아래 공간이 모자라면
    위로 뒤집히며, 좌우 끝에서도 화면 밖으로 잘리지 않는다. */
 .lds-i { position: relative; display: inline-flex; align-items: center; justify-content: center;
-  width: 18px; height: 18px; flex: 0 0 auto; padding: 0; border: 1px solid currentColor; background: none;
-  color: var(--ink-3, #666); cursor: help; vertical-align: -4px; border-radius: 50%;
+  width: 20px; height: 20px; flex: 0 0 auto; margin: 0 2px 0 6px; padding: 0; border: 1px solid currentColor; background: none;
+  color: var(--ink-2, #444); cursor: help; vertical-align: -5px; border-radius: 50%;
   font: italic 700 12px/1 Georgia, "Times New Roman", serif;
   -webkit-tap-highlight-color: transparent; }
-.lds-i:hover, .lds-i.open { color: var(--ink, #111); }
+.lds-i:hover, .lds-i.open { color: var(--ink, #111); } .lds-i:first-child { margin-left: 0; } .lds-i:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; } .lds-i::after { content: ""; position: absolute; inset: -6px; }
 .lds-tip-bubble { position: fixed; z-index: 2147483000; box-sizing: border-box;
   padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px); background: #0D0D0D; color: #fff; font-size: var(--lds-fs-caption, 12px); font-weight: 500;
   line-height: 1.55; letter-spacing: -0.005em; white-space: pre-line; text-align: left;
