@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -48,9 +49,57 @@ def run(cmd, cwd=None, check=True):
     return p
 
 
+def _git_dir() -> Path:
+    p = run(["git", "rev-parse", "--git-dir"], cwd=ROOT, check=False)
+    gd = Path((p.stdout or "").strip() or ".git")
+    return gd if gd.is_absolute() else ROOT / gd
+
+
+def unstick_locks(max_age_s: int = 300) -> list[str]:
+    """중단된 실행이 남긴 ref 잠금 파일을 지운다.
+
+    2026-12-11 이후 300초 시간초과로 죽은 실행이 .git/refs/remotes/origin/insu-archive.lock 을 남겼고,
+    그 뒤로 fetch 가 'unable to update local ref' 로 조용히 실패해(check=False) origin/insu-archive 가
+    낡은 재로 박혀 푸시가 계속 non-fast-forward 로 거절됐다.
+    """
+    gdir = _git_dir()
+    removed: list[str] = []
+    for rel in (f"refs/remotes/origin/{BRANCH}.lock", "packed-refs.lock", "shallow.lock", "HEAD.lock"):
+        p = gdir / rel
+        try:
+            if p.exists() and (time.time() - p.stat().st_mtime) > max_age_s:
+                p.unlink()
+                removed.append(rel)
+        except OSError:
+            pass
+    return removed
+
+
+def fetch_archive(cwd=None) -> bool:
+    """origin/{BRANCH} 를 받아온다. 실패하면 잠금을 풀고 다시 시도한다."""
+    refspec = f"+refs/heads/{BRANCH}:refs/remotes/origin/{BRANCH}"
+    for attempt in range(3):
+        p = run(["git", "fetch", "origin", refspec], cwd=cwd or ROOT, check=False)
+        if p.returncode == 0:
+            return True
+        err = (p.stderr or "").strip()
+        print(f"아카이브 fetch 실패 {attempt + 1}/3: {err[:200]}")
+        if "unable to update local ref" in err or ".lock" in err:
+            gone = unstick_locks()
+            print(f"잠금 파일 정리: {', '.join(gone) or '없음'}")
+        time.sleep(2)
+    return False
+
+
+def remote_archive_head(cwd=None) -> str:
+    p = run(["git", "ls-remote", "origin", f"refs/heads/{BRANCH}"], cwd=cwd or ROOT, check=False)
+    line = (p.stdout or "").strip().splitlines()
+    return line[0].split("\t")[0] if line else ""
+
+
 def verify_archive() -> int:
     """푸시 후 원격 아카이브를 다시 읽어 색인 대조 결과를 남긴다(부분 푸시·이력 재작성 감지)."""
-    run(["git", "fetch", "origin", f"+refs/heads/{BRANCH}:refs/remotes/origin/{BRANCH}"], cwd=ROOT, check=False)
+    fetch_archive()
     p = run(["git", "ls-tree", "-r", "--name-only", f"origin/{BRANCH}"], cwd=ROOT, check=False)
     have = {x.split("/")[-1][:-4] for x in (p.stdout or "").splitlines() if x.endswith(".txt")}
     miss, recoverable = index_missing(have)
@@ -65,7 +114,15 @@ def main() -> int:
     if not TEXT_DIR.exists():
         print("no text dir")
         return 0
-    run(["git", "fetch", "origin", f"+refs/heads/{BRANCH}:refs/remotes/origin/{BRANCH}"], cwd=ROOT, check=False)
+    run(["git", "worktree", "prune"], cwd=ROOT, check=False)  # 시간초과로 죽은 실행의 작업 트리 정리
+    if not fetch_archive():
+        print("::error::아카이브 원격을 받지 못했습니다 — 잠금/네트워크 확인 필요")
+        return 1
+    local_head = (run(["git", "rev-parse", f"origin/{BRANCH}"], cwd=ROOT, check=False).stdout or "").strip()
+    remote_head = remote_archive_head()
+    if remote_head and local_head != remote_head:
+        print(f"::error::origin/{BRANCH} 가 원격과 달랐습니다(로컬 {local_head[:8]} · 원격 {remote_head[:8]})")
+        return 1
     WORK_PARENT.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="insu-arch-", dir=WORK_PARENT))
     wt = tmp / "arch"
@@ -101,13 +158,21 @@ def main() -> int:
                 return verify_archive()
             print(f"푸시 재시도 {attempt+1}: {p.stderr.strip()[:160]}")
             # shallow graft 없이 받아 rebase 한다(깊이 제한 fetch 는 이력을 재작성해 원격을 밀어낸다).
-            run(["git", "fetch", "origin", f"+refs/heads/{BRANCH}:refs/remotes/origin/{BRANCH}"], cwd=wt, check=False)
-            run(["git", "rebase", f"origin/{BRANCH}"], cwd=wt, check=False)
+            # fetch 가 잠금으로 실패하면 origin/{BRANCH} 가 낡은 재로 박혀 계속 non-fast-forward 가 난다.
+            if not fetch_archive(wt):
+                print("::warning::아카이브 fetch 실패 — 푸시를 이어갈 수 없습니다")
+                break
+            rb = run(["git", "rebase", f"origin/{BRANCH}"], cwd=wt, check=False)
+            if rb.returncode != 0:
+                print(f"::warning::rebase 실패: {(rb.stderr or '').strip()[:200]}")
+                run(["git", "rebase", "--abort"], cwd=wt, check=False)
+                break
         print("푸시 실패 — 다음 실행에서 재시도")
         return 1
     finally:
         run(["git", "worktree", "remove", "--force", str(wt)], cwd=ROOT, check=False)
         shutil.rmtree(tmp, ignore_errors=True)
+        run(["git", "worktree", "prune"], cwd=ROOT, check=False)
 
 
 if __name__ == "__main__":

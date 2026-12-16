@@ -526,7 +526,19 @@ def _kb_form(**kw) -> dict:
 
 def harvest_kbins(s: requests.Session) -> dict:
     """KB손해보험 상품목록(약관) — 10건 단위 목록 POST + 상품별 판매기간·약관/사업방법서/상품요약서 PDF."""
-    s.get(f"{KB_BASE}/CG802030001.ec", timeout=40)
+    # 해외 IP 는 연결 자체가 막힌다(타임아웃). 두 번만 시도하고, 그래도 안 되면 원천을 건너뛴다.
+    last: Exception | None = None
+    for attempt in range(2):
+        try:
+            s.get(f"{KB_BASE}/CG802030001.ec", timeout=(8, 40))
+            last = None
+            break
+        except Exception as e:  # noqa: BLE001
+            last = e
+            log(f"[KB손보] 목록 페이지 접속 실패 {attempt + 1}/2: {type(e).__name__}: {str(e)[:120]}")
+            time.sleep(2)
+    if last is not None:
+        raise last
     list_path = CACHE / "kbins_products.json"
     detail_path = CACHE / "kbins_detail.json"
     if list_path.exists():
@@ -804,6 +816,14 @@ INSURERS = {}
 
 KR_SOURCE_PREFIX = "KR-local"
 
+# 해외 IP 에서 접속이 막혀 한국 IP(집 맥)에서만 수집되는 원천.
+# 2026-12-16 실측(해외 러너): www.kbinsure.co.kr 연결 타임아웃, www.lotteins.co.kr 빈 응답.
+# 우회(VPN·프록시)하지 않는다 — 맥의 collect_kr_local.py / `harvest.py --only <name> --kr-local` 담당.
+KOREAN_IP_ONLY = {
+    "kbins": "www.kbinsure.co.kr",
+    "lotte": "www.lotteins.co.kr",
+}
+
 
 def merge_kr_local_extras(iid: str, products: list[dict], new_docs: list[dict]) -> tuple[list[dict], list[dict]]:
     """기존 보험사 파일의 KR-local(맥 수집) 산출물을 새 수집 결과에 병합한다.
@@ -875,6 +895,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="", help="쉼표 구분: samsungfire,dbins,klia_pub,klia_standards,html,kbins,lotte,aig")
     ap.add_argument("--reuse-cache", action="store_true", help="원천 캐시가 있으면 재수집 생략")
+    ap.add_argument("--kr-local", action="store_true",
+                    help="한국 IP(집 맥)에서 수집한 결과로 표시 — source 에 KR-local 접두어를 붙여 "
+                         "클라우드 재수집이 지우지 않게 한다(merge_kr_local_extras)")
     args = ap.parse_args()
     wanted = {x.strip() for x in args.only.split(",") if x.strip()}
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -887,26 +910,40 @@ def main() -> int:
         if args.reuse_cache and path.exists():
             log(f"[cache] {name} 재사용")
             return json.loads(path.read_text(encoding="utf-8"))
-        data = fn()
+        # 한 원천이 막혀도 나머지 원천·색인·배포를 막지 않는다(2026-12-16 kbins 타임아웃으로
+        # 수집 전체가 멈춰 문서 색인이 8,770건에 머문 사고). 실패는 그 원천만 건너뛰고 남긴다.
+        try:
+            data = fn()
+        except Exception as e:  # noqa: BLE001
+            log(f"[{name}] 수집 실패 — 이 원천만 건너뛴다: {type(e).__name__}: {str(e)[:160]}")
+            if name in KOREAN_IP_ONLY:
+                log(f"[{name}] {KOREAN_IP_ONLY[name]} 은 해외 IP 접속이 막히는 원천이다 — "
+                    f"한국 IP 맥에서 `python3 scripts/insu/harvest.py --only {name} --kr-local` 로 수집한다.")
+            return None
         path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         return data
 
+    def add(name: str, fn) -> None:
+        d = cached(name, fn)
+        if d:
+            results[name] = d
+
     if not wanted or "samsungfire" in wanted:
-        results["samsungfire"] = cached("samsungfire", lambda: harvest_samsungfire(s))
+        add("samsungfire", lambda: harvest_samsungfire(s))
     if not wanted or "dbins" in wanted:
-        results["dbins"] = cached("dbins", lambda: harvest_dbins(s))
+        add("dbins", lambda: harvest_dbins(s))
     if not wanted or "klia_pub" in wanted:
-        results["klia_pub"] = cached("klia_pub", lambda: harvest_klia_pub(s))
+        add("klia_pub", lambda: harvest_klia_pub(s))
     if not wanted or "klia_standards" in wanted:
-        results["klia_standards"] = cached("klia_standards", lambda: harvest_klia_standards(s))
+        add("klia_standards", lambda: harvest_klia_standards(s))
     if not wanted or "html" in wanted:
-        results["html"] = cached("html_links", lambda: harvest_html_links(s))
+        add("html", lambda: harvest_html_links(s))
     if not wanted or "kbins" in wanted:
-        results["kbins"] = cached("kbins", lambda: harvest_kbins(s))
+        add("kbins", lambda: harvest_kbins(s))
     if not wanted or "lotte" in wanted:
-        results["lotte"] = cached("lotte", lambda: harvest_lotte(s))
+        add("lotte", lambda: harvest_lotte(s))
     if not wanted or "aig" in wanted:
-        results["aig"] = cached("aig", lambda: harvest_aig(s))
+        add("aig", lambda: harvest_aig(s))
 
     catalog = load_catalog()
     by_insurer: dict[str, dict] = {}
@@ -915,21 +952,26 @@ def main() -> int:
         b = by_insurer.setdefault(iid, {"insurer_id": iid, "insurer": insurer, "products": [], "sources": set()})
         return b
 
+    def src(d: dict) -> str:
+        """원천 이름. --kr-local 로 돌린 결과는 KR-local 로 표시해 클라우드 재수집에서 살아남게 한다."""
+        s = d["source"]
+        return f"{KR_SOURCE_PREFIX}: {s}" if args.kr_local and not s.startswith(KR_SOURCE_PREFIX) else s
+
     # 삼성화재
     if "samsungfire" in results:
         d = results["samsungfire"]
         b = bucket(d["insurer_id"], d["insurer"])
-        b["sources"].add(d["source"])
+        b["sources"].add(src(d))
         for p in d["products"]:
-            b["products"].append({**p, "source": d["source"]})
+            b["products"].append({**p, "source": src(d)})
 
     # DB손보
     if "dbins" in results:
         d = results["dbins"]
         b = bucket(d["insurer_id"], d["insurer"])
-        b["sources"].add(d["source"])
+        b["sources"].add(src(d))
         for p in d["products"]:
-            b["products"].append({**p, "source": d["source"]})
+            b["products"].append({**p, "source": src(d)})
 
     # KB손보·롯데손보·AIG손해보험 (2026-12-07 추가 수집 경로)
     for key in ("kbins", "lotte", "aig"):
@@ -937,9 +979,9 @@ def main() -> int:
             continue
         d = results[key]
         b = bucket(d["insurer_id"], d["insurer"])
-        b["sources"].add(d["source"])
+        b["sources"].add(src(d))
         for p in d["products"]:
-            b["products"].append({**p, "source": d["source"]})
+            b["products"].append({**p, "source": src(d)})
 
     # 생보협회: 보험사별 분배
     if "klia_pub" in results:
@@ -1037,6 +1079,21 @@ def main() -> int:
                            "sources": sorted(b["sources"])})
 
     index_rows.sort(key=lambda r: r["id"])
+    if wanted:
+        # --only 로 일부 원천만 돌았으면 기존 색인의 나머지 보험사 행을 이어받는다.
+        # (맥에서 `--only kbins --kr-local` 처럼 원천 하나만 돌려도 색인이 그 하나로 덮어쓰이지 않게)
+        try:
+            old = json.loads(OUT_INDEX.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            old = {}
+        done = {r["id"] for r in index_rows}
+        kept = [r for r in (old.get("insurers") or []) if r.get("id") not in done]
+        if kept:
+            index_rows = sorted(index_rows + kept, key=lambda r: r["id"])
+            total_products = sum(r["products"] for r in index_rows)
+            total_versions = sum(r["versions"] for r in index_rows)
+            total_docs = sum(r["documents"] for r in index_rows)
+            log(f"[--only] 기존 색인에서 보험사 {len(kept)}곳을 이어받음")
     index = {
         "schema": "letsinsu.products_index.v1",
         "updated_at": KST_now(),
