@@ -1077,21 +1077,22 @@ def main() -> int:
                            "sources": sorted(b["sources"])})
 
     index_rows.sort(key=lambda r: r["id"])
-    if wanted:
-        # --only 로 일부 원천만 돌았으면 기존 색인의 나머지 보험사 행을 이어받는다.
-        # (맥에서 `--only kbins --kr-local` 처럼 원천 하나만 돌려도 색인이 그 하나로 덮어쓰이지 않게)
-        try:
-            old = json.loads(OUT_INDEX.read_text(encoding="utf-8"))
-        except Exception:  # noqa: BLE001
-            old = {}
-        done = {r["id"] for r in index_rows}
-        kept = [r for r in (old.get("insurers") or []) if r.get("id") not in done]
-        if kept:
-            index_rows = sorted(index_rows + kept, key=lambda r: r["id"])
-            total_products = sum(r["products"] for r in index_rows)
-            total_versions = sum(r["versions"] for r in index_rows)
-            total_docs = sum(r["documents"] for r in index_rows)
-            log(f"[--only] 기존 색인에서 보험사 {len(kept)}곳을 이어받음")
+    # 이번 실행이 새로 수집한 보험사만 색인 행을 새로 쓰고, 수집하지 않은 보험사는 기존 행을 유지한다.
+    # (원천 하나가 막혔거나 robots.txt 로 수집을 멈춘 원천만 있던 보험사가 목록에서 사라지지 않게 —
+    #  2026-12-16 생명보험협회 공시실 수집 중단, 같은 날 kbins 타임아웃, 맥의 `--only kbins --kr-local`)
+    try:
+        old = json.loads(OUT_INDEX.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        old = {}
+    done = {r["id"] for r in index_rows}
+    kept = [{**r, "carried_over": True} for r in (old.get("insurers") or []) if r.get("id") not in done]
+    if kept:
+        index_rows = sorted(index_rows + kept, key=lambda r: r["id"])
+        total_products = sum(r["products"] for r in index_rows)
+        total_versions = sum(r["versions"] for r in index_rows)
+        total_docs = sum(r["documents"] for r in index_rows)
+        log(f"[carry-over] 이번에 수집하지 않은 보험사 {len(kept)}곳은 기존 색인 행 유지: "
+            + ", ".join(r["insurer"] for r in kept[:6]) + ("…" if len(kept) > 6 else ""))
     index = {
         "schema": "letsinsu.products_index.v1",
         "updated_at": KST_now(),
