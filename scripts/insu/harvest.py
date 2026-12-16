@@ -932,10 +932,8 @@ def main() -> int:
         add("samsungfire", lambda: harvest_samsungfire(s))
     if not wanted or "dbins" in wanted:
         add("dbins", lambda: harvest_dbins(s))
-    if not wanted or "klia_pub" in wanted:
-        add("klia_pub", lambda: harvest_klia_pub(s))
-    if not wanted or "klia_standards" in wanted:
-        add("klia_standards", lambda: harvest_klia_standards(s))
+    # 생명보험협회 공시실·소비자포털은 robots.txt 가 일반 크롤러를 전면 금지한다(docs/terms-collection.md).
+    # 이미 수집한 데이터는 그대로 두고, 새 요청만 보내지 않는다 — scripts/insu/robots_block.py
     if not wanted or "html" in wanted:
         add("html", lambda: harvest_html_links(s))
     if not wanted or "kbins" in wanted:
