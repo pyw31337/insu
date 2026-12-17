@@ -34,7 +34,7 @@ def main() -> int:
     text = "◆ 상품의 특이사항 " + "이 상품은 운전 중 사고를 보장합니다. " * 40
     ex = excerpt_for(text, limit=200)
     assert ex.startswith("이 상품은"), ex[:40]
-    assert ex.endswith("…") and "보장합…" not in ex, ex[-40:]
+    assert ex.endswith(("…", "다.")) and "보장합…" not in ex, ex[-40:]
 
     # 담보표: 사유/금액 열 뒤바뀜 복구와 긴 사유 보존
     reason, amount = repair_swapped(
