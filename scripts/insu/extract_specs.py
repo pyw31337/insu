@@ -221,12 +221,12 @@ def spec_from_rows(rows: list[str]) -> dict:
         # 납입기간: "10 년납", "전기납", "일시납" 처럼 표기 자체로 판별되는 토큰
         for m in re.finditer(r"(\d{1,2}\s*년\s*납|전기납|일시\s*납|\d{1,2}\s*회\s*납)", line):
             v = re.sub(r"\s+", "", m.group(1))
-            if v and v not in pay and len(pay) < 4:
+            if v and v not in pay and len(pay) < 6:
                 pay.append(v)
         if "납입기간" in line.replace(" ", ""):
             for m in re.finditer(r"(\d{1,2})\s*년(?!\s*만기|\s*납)", line):
                 v = f"{int(m.group(1))}년납"
-                if 1 <= int(m.group(1)) <= 40 and v not in pay and len(pay) < 4:
+                if 1 <= int(m.group(1)) <= 40 and v not in pay and len(pay) < 6:
                     pay.append(v)
         if "보험기간" in line or "만기" in line:
             if "종신" in line and "종신" not in term:
@@ -247,9 +247,9 @@ def spec_from_rows(rows: list[str]) -> dict:
         if not renew and RENEW_RE.search(line):
             m = RENEW_RE.search(line)
             renew = re.sub(r"\s+", "", m.group(0))
-        if len(pay) >= 4 and len(term) >= 3 and renew:
+        if len(pay) >= 6 and len(term) >= 6 and renew:
             break
-    return {"pay": pay[:4], "term": list(dict.fromkeys(term))[:3], "renew": renew}
+    return {"pay": pay[:6], "term": list(dict.fromkeys(term))[:6], "renew": renew}
 
 
 def caveat_for(text: str) -> tuple[str, str]:
@@ -304,6 +304,9 @@ def excerpt_for(text: str, limit: int = 620) -> str:
         r"상품(?:의)?\s*특징(?:\s*및\s*주요\s*내용)?", r"Q\s*[).:：]\s*이\s*상품", r"Q\s*[).:：]", r"상품\s*개요", r"이\s*상품은",
         r"\[\s*상품의\s*주요\s*내용\s*\]", r"■\s*상품(?:의)?\s*특이사항",
     ]
+    _q = re.search(r"어떤 상품입니까\?\s*", body[:6000])
+    if _q:
+        body = body[_q.end():]
     best = None
     for pat in marks:
         m = re.search(pat, body)
@@ -312,8 +315,7 @@ def excerpt_for(text: str, limit: int = 620) -> str:
     if best:
         body = body[best:]
     else:
-        _m = re.search(r"(?:이 상품은|본 상품은|이 보험은|본 보험은)[^
-]{20,}", body[:8000])
+        _m = re.search(r"(?:이 상품은|본 상품은|이 보험은|본 보험은)[\s\S]{20,}", body[:8000])
         if _m:
             body = body[_m.start():]
     body = re.sub(r"[ \t]+", " ", body)
