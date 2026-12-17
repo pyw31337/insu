@@ -1232,3 +1232,39 @@ html[data-theme="dark"] .ins-brand__sym { background: #F4F4F5; border-radius: va
   .insight-strip { grid-template-columns: 1fr; }
   .insight-cell { border-right: 0; padding: var(--lds-sp-4, 16px) 0 !important; }
 }
+
+/* ------------------------------------------------------------------ claim visibility
+   라이트 전용 페이지: 외부 LDS/테마 토큰이 다크·저대비 값으로 바뀌어도
+   배경·글자 대비가 무너지지 않도록 핵심 토큰을 로컬 값으로 고정한다.
+   보조 글자(--ink-3)는 흰 배경·연한 배경 모두에서 읽히는 대비로 둔다. */
+:root {
+  --bg: #f7f9fc !important;
+  --surface: #ffffff !important;
+  --muted: #edf1f7 !important;
+  --ink: #0f172a !important;
+  --ink-2: #2f3f55 !important;
+  --ink-3: #465c78 !important;
+  --ink-inverse: #ffffff !important;
+  --line: #cfdae8 !important;
+  --line-soft: #dde5f0 !important;
+  --line-strong: #a9bcd4 !important;
+  --lds-bg: #f7f9fc !important;
+  --lds-surface: #ffffff !important;
+  --lds-surface-2: #edf1f7 !important;
+  --lds-surface-3: #e2eaf4 !important;
+  --lds-ink: #0f172a !important;
+  --lds-ink-2: #2f3f55 !important;
+  --lds-ink-3: #465c78 !important;
+  --lds-muted: #465c78 !important;
+  --lds-text-faint: #465c78 !important;
+  --lds-line: #cfdae8 !important;
+  --lds-line-strong: #a9bcd4 !important;
+}
+body { background: var(--bg); color: var(--ink-2); }
+::placeholder { color: #465c78; opacity: 1; }
+input, select, textarea { color: var(--ink); background-color: var(--surface); }
+.breadcrumb, .page-head__stat, .claim-head__aside, .hero-search svg { opacity: 1; }
+.breadcrumb, .page-head__stat, .cat-card__idx, .cat-card__meta,
+.type-row__m, .type-row__ins, .section-head__meta, .caption { color: var(--ink-3); font-weight: 500; }
+.page-head__stat b, .breadcrumb a:hover { color: var(--ink); }
+.claim-head__aside, .cat-card, .hero-search { background: var(--surface); border-color: var(--line); }
