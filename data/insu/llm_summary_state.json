@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T22:28:56+00:00",
+ "updated_at": "2026-12-17T22:42:18+00:00",
  "runs": [
   {
    "at": "2026-12-17T21:34:17+00:00",
@@ -84,6 +84,34 @@
    "verified": 16,
    "dropped": 29,
    "seconds": 362
+  },
+  {
+   "at": "2026-12-17T22:32:24+00:00",
+   "model": "gemma3:4b",
+   "limit": 1,
+   "host": "bag-yeong-uui-iMac.local",
+   "tried": 1,
+   "written": 1,
+   "no_gain": 0,
+   "llm_failed": 0,
+   "review": 1,
+   "verified": 6,
+   "dropped": 16,
+   "seconds": 62
+  },
+  {
+   "at": "2026-12-17T22:33:31+00:00",
+   "model": "gemma3:4b",
+   "limit": 8,
+   "host": "bag-yeong-uui-iMac.local",
+   "tried": 8,
+   "written": 5,
+   "no_gain": 1,
+   "llm_failed": 2,
+   "review": 4,
+   "verified": 30,
+   "dropped": 54,
+   "seconds": 527
   }
  ]
 }
