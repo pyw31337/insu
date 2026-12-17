@@ -42,9 +42,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 SITE_SUMMARY = DATA / "site" / "summary"
-TEXT_DIR = DATA / "insu" / "document_text"
+TEXT_DIR = Path(os.environ.get("INSU_TEXT_DIR") or (DATA / "insu" / "document_text"))
 RAW_DIR = DATA / "insu" / "raw_documents"
 STATE = DATA / "insu" / "llm_summary_state.json"
+DOC_INDEX = DATA / "insu" / "llm_doc_index.json"     # {sha: [공백비율, 글자수]} — 아이맥엔 원문 파일이 없다
+TEXT_CACHE = Path(os.environ.get("INSU_TEXT_CACHE", str(Path.home() / ".cache" / "insu_text")))
 ARCHIVE_BRANCH = "origin/insu-archive"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -135,13 +137,9 @@ def doc_text(sha: str, summary: dict) -> tuple[str, str]:
                     return text, "text"
             except Exception:  # noqa: BLE001
                 pass
-        try:
-            p = subprocess.run(["git", "show", f"{ARCHIVE_BRANCH}:insu/document_text/{sha}.txt"],
-                               cwd=ROOT, capture_output=True, timeout=30)
-            if p.returncode == 0 and p.stdout:
-                return p.stdout.decode("utf-8", "ignore").strip(), "archive"
-        except Exception:  # noqa: BLE001
-            pass
+        text = archive_text(sha).strip()
+        if text:
+            return text, "archive"
     # 마지막 수단 — 규칙 파서가 되살린 구획(문단+표)
     parts = [sec.get("h") or "" for sec in summary.get("sections") or []]
     for sec in summary.get("sections") or []:
@@ -179,13 +177,12 @@ def tables_of(sha: str, summary: dict) -> list[list[list[str]]]:
     return out
 
 
-def needs_llm(summary: dict, text: str) -> str:
+def needs_llm(summary: dict, ratio: float, chars: int) -> str:
     """LLM 이 필요한 문서인가 — 이유 문자열 또는 빈 문자열."""
     if (summary.get("src") or {}).get("match") == "other":
         return ""       # 남의 상품 요약서는 손대지 않는다
-    if len(norm_text(text)) < 200:
+    if chars < 200:
         return ""
-    ratio = space_ratio(text)
     bens = len(summary.get("benefits") or [])
     rows = sum(len(tb) for sec in summary.get("sections") or [] for tb in (sec.get("t") or []))
     if ratio < NOSPACE_RATIO:
@@ -409,25 +406,86 @@ def merge_fields(rule: dict, llm: dict) -> tuple[dict, int]:
 
 
 # ---------------------------------------------------------------- 대상 선정
-def cheap_text(summary: dict) -> str:
-    """대상 선정용 경량 텍스트 — 로컬 텍스트 파일만 보고, 없으면 규칙 구획으로 대신한다.
+IDX: dict[str, list] = {}
+IDX_DIRTY = False
 
-    PDF 조판 파싱은 비싸므로(3천 건 처리에 수 분) 후보를 고른 뒤 실제 프롬프트를 만들 때만 쓴다.
+
+def load_index() -> None:
+    global IDX
+    if IDX:
+        return
+    try:
+        IDX = {k: v for k, v in (json.loads(DOC_INDEX.read_text(encoding="utf-8")).get("docs") or {}).items()}
+    except Exception:  # noqa: BLE001
+        IDX = {}
+
+
+def save_index() -> None:
+    """공백 비율 색인 저장 — 문서마다 원문을 다시 열지 않게 한다(아이맥 증분)."""
+    if not IDX_DIRTY:
+        return
+    DOC_INDEX.parent.mkdir(parents=True, exist_ok=True)
+    DOC_INDEX.write_text(json.dumps({"updated_at": now_iso(), "docs": IDX},
+                                    ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def archive_text(sha: str) -> str:
+    """insu-archive 브랜치의 원문 텍스트 — 클라우드 밖(아이맥)에서는 이 경로가 유일하다.
+
+    한 번 읽은 텍스트는 ~/.cache/insu_text 에 캐시한다(부분 클론의 blob 재요청 방지).
     """
-    sha = (summary.get("src") or {}).get("sha") or ""
+    if not sha:
+        return ""
+    c = TEXT_CACHE / f"{sha}.txt"
+    if c.exists():
+        try:
+            return c.read_text(encoding="utf-8", errors="ignore")
+        except Exception:  # noqa: BLE001
+            pass
+    try:
+        p = subprocess.run(["git", "show", f"{ARCHIVE_BRANCH}:insu/document_text/{sha}.txt"],
+                           cwd=ROOT, capture_output=True, timeout=60)
+        if p.returncode == 0 and p.stdout:
+            text = p.stdout.decode("utf-8", "ignore")
+            try:
+                TEXT_CACHE.mkdir(parents=True, exist_ok=True)
+                c.write_text(text, encoding="utf-8")
+            except Exception:  # noqa: BLE001
+                pass
+            return text
+    except Exception:  # noqa: BLE001
+        pass
+    return ""
+
+
+def doc_stats(sha: str, summary: dict) -> tuple[float, int]:
+    """(공백 비율, 글자수) — 원문 파일 → 색인 → 아카이브 순으로 확인하고 색인에 남긴다."""
+    global IDX_DIRTY
+    load_index()
+    if sha and sha in IDX:
+        v = IDX[sha] or [0, 0]
+        return float(v[0]), int(v[1])
+    text = ""
     if sha:
         p = TEXT_DIR / f"{sha}.txt"
         if p.exists():
             try:
-                with p.open(encoding="utf-8", errors="ignore") as fh:
-                    return fh.read(8000)
+                text = p.read_text(encoding="utf-8", errors="ignore")
             except Exception:  # noqa: BLE001
-                pass
-    parts: list[str] = []
-    for sec in summary.get("sections") or []:
-        parts.append(sec.get("h") or "")
-        parts.extend(sec.get("p") or [])
-    return "\n".join(x for x in parts if x)
+                text = ""
+        if not text:
+            text = archive_text(sha)
+    if not text:
+        parts: list[str] = []
+        for sec in summary.get("sections") or []:
+            parts.append(sec.get("h") or "")
+            parts.extend(sec.get("p") or [])
+        text = "\n".join(x for x in parts if x)
+    ratio, chars = round(space_ratio(text), 4), len(text)
+    if sha:
+        IDX[sha] = [ratio, chars]
+        IDX_DIRTY = True
+    return ratio, chars
 
 
 def candidates(args) -> list[dict]:
@@ -445,12 +503,13 @@ def candidates(args) -> list[dict]:
             continue
         if args.k and k not in args.k:
             continue
-        text = cheap_text(summary)
-        reason = needs_llm(summary, text)
+        sha = (summary.get("src") or {}).get("sha") or ""
+        ratio, chars = doc_stats(sha, summary)
+        reason = needs_llm(summary, ratio, chars)
         if not reason:
             continue
-        rows.append({"k": k, "path": f, "summary": summary, "text": text,
-                     "reason": reason, "ratio": round(space_ratio(text), 4),
+        rows.append({"k": k, "path": f, "summary": summary, "sha": sha,
+                     "reason": reason, "ratio": ratio,
                      "sale": sale_rank(summary), "score": summary.get("score") or 0})
     rows.sort(key=lambda r: (r["sale"], 0 if r["reason"] == "nospace" else 1, r["score"], r["k"]))
     return rows
@@ -460,18 +519,19 @@ def stats(args) -> int:
     rows = candidates(argparse.Namespace(**{**vars(args), "limit": 0}))
     reasons: dict[str, int] = {}
     srcs: dict[str, int] = {}
+    load_index()
     for r in rows:
         reasons[r["reason"]] = reasons.get(r["reason"], 0) + 1
-        sha = (r["summary"].get("src") or {}).get("sha") or ""
-        has_pdf = bool(sha) and (RAW_DIR / f"{sha}.bin").exists()
+        sha = r.get("sha") or ""
         has_txt = bool(sha) and (TEXT_DIR / f"{sha}.txt").exists()
-        key = "pdf+text" if (has_pdf and has_txt) else ("pdf" if has_pdf else ("text" if has_txt else "sections"))
+        key = "local_text" if has_txt else ("index" if sha in IDX else "archive")
         srcs[key] = srcs.get(key, 0) + 1
     total = len(list(SITE_SUMMARY.glob("*.json")))
     llm = sum(1 for f in SITE_SUMMARY.glob("*.json")
               if (load_json(f, {}).get("src") or {}).get("method") == "llm")
     log(json.dumps({"summaries": total, "already_llm": llm, "candidates": len(rows),
-                    "by_reason": reasons, "by_input": srcs}, ensure_ascii=False))
+                    "by_reason": reasons, "by_ratio_source": srcs,
+                    "indexed_docs": len(IDX), "has_pdf": sum(1 for _ in RAW_DIR.glob("*.bin"))}, ensure_ascii=False))
     return 0
 
 
@@ -564,6 +624,7 @@ def run(args) -> int:
             f"(버림 {len(verifier.dropped)}) 점수 {r['summary'].get('score')}→{new_score}"
             + (" [review]" if merged.get("review") else ""))
 
+    save_index()
     run_rec["seconds"] = round(time.time() - t0)
     runs = (runs + [run_rec])[-20:]
     STATE.parent.mkdir(parents=True, exist_ok=True)
@@ -574,6 +635,31 @@ def run(args) -> int:
                                    "seconds")}}, ensure_ascii=False))
     if args.write and run_rec["written"] == 0:
         log("이번 실행에서 승급된 상품이 없습니다.")
+    return 0
+
+
+def build_index(args) -> int:
+    """클라우드에서 공백 비율 색인을 만든다 — 아이맥에는 원문 텍스트 파일이 없다."""
+    global IDX_DIRTY
+    load_index()
+    added = 0
+    for f in sorted(SITE_SUMMARY.glob("*.json")):
+        summary = load_json(f, {})
+        sha = (summary.get("src") or {}).get("sha") or ""
+        if not sha or sha in IDX:
+            continue
+        p = TEXT_DIR / f"{sha}.txt"
+        if not p.exists():
+            continue
+        try:
+            text = p.read_text(encoding="utf-8", errors="ignore")
+        except Exception:  # noqa: BLE001
+            continue
+        IDX[sha] = [round(space_ratio(text), 4), len(text)]
+        IDX_DIRTY = True
+        added += 1
+    save_index()
+    log(json.dumps({"ok": True, "docs_indexed": len(IDX), "added": added}, ensure_ascii=False))
     return 0
 
 
@@ -588,10 +674,13 @@ def main() -> int:
     ap.add_argument("--write", action="store_true", help="검증 통과 결과를 data/site/summary 에 저장")
     ap.add_argument("--dry-run", action="store_true", help="첫 대상의 프롬프트만 출력")
     ap.add_argument("--stats", action="store_true", help="대상 규모만 집계")
+    ap.add_argument("--index", action="store_true", help="공백 비율 색인만 갱신(클라우드)")
     ap.add_argument("--refresh", action="store_true", help="이미 llm 으로 승급된 상품도 다시")
     ap.add_argument("--only", default="", help="상품 키 하나만")
     ap.add_argument("--k", action="append", default=[], help="상품 키 여러 개(반복)")
     args = ap.parse_args()
+    if args.index:
+        return build_index(args)
     if args.stats:
         return stats(args)
     return run(args)
