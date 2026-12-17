@@ -1,0 +1,61 @@
+{
+ "updated_at": "2026-12-17T22:20:14+00:00",
+ "runs": [
+  {
+   "at": "2026-12-17T21:34:17+00:00",
+   "model": "gemma3:4b",
+   "limit": 2,
+   "host": "bag-yeong-uui-iMac.local",
+   "tried": 2,
+   "written": 1,
+   "no_gain": 1,
+   "llm_failed": 0,
+   "review": 0,
+   "verified": 21,
+   "dropped": 22,
+   "seconds": 230
+  },
+  {
+   "at": "2026-12-17T21:38:09+00:00",
+   "model": "gemma3:12b",
+   "limit": 2,
+   "host": "bag-yeong-uui-iMac.local",
+   "tried": 2,
+   "written": 0,
+   "no_gain": 0,
+   "llm_failed": 2,
+   "review": 0,
+   "verified": 0,
+   "dropped": 0,
+   "seconds": 600
+  },
+  {
+   "at": "2026-12-17T22:10:15+00:00",
+   "model": "gemma3:4b",
+   "limit": 3,
+   "host": "bag-yeong-uui-iMac.local",
+   "tried": 3,
+   "written": 1,
+   "no_gain": 2,
+   "llm_failed": 0,
+   "review": 0,
+   "verified": 26,
+   "dropped": 26,
+   "seconds": 148
+  },
+  {
+   "at": "2026-12-17T22:17:30+00:00",
+   "model": "gemma3:4b",
+   "limit": 3,
+   "host": "bag-yeong-uui-iMac.local",
+   "tried": 3,
+   "written": 1,
+   "no_gain": 2,
+   "llm_failed": 0,
+   "review": 0,
+   "verified": 26,
+   "dropped": 29,
+   "seconds": 164
+  }
+ ]
+}
