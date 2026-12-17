@@ -25,6 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from text_layout import normalize as _typo_norm, to_paragraphs as _typo_paras  # noqa: E402
+from extract_specs import excerpt_for as _excerpt_for, spec_from_rows as _spec_from_rows  # noqa: E402
 from coverage_normalize import Taxonomy, collect as _collect_cov, collect_detail as _collect_detail  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -608,7 +609,7 @@ def main() -> int:
                 caveat = sp["caveat"]
         # 스펙 파일이 없는 문서(예전 색인)는 기존 방식으로 텍스트에서 직접 읽는다
         for s in summaries[:4]:
-            if age and excerpt and caveat:
+            if age and excerpt and caveat and pay and term and renew:
                 break
             text = doc_text(s)
             if not text:
@@ -619,12 +620,16 @@ def main() -> int:
                     age = got
                     age_kind = "요약서"
                     age_src = s
-            if not excerpt:
+            if not excerpt or not (pay and term and renew):
                 body = text
                 m = re.search(r"◆\s*상품(?:의)?\s*특이사항|◆\s*주요\s*내용|Q\.\s", body)
                 if m and m.start() < 4000:
                     body = body[m.start():]
-                excerpt = clean_text(body, 620)
+                excerpt = excerpt or _excerpt_for(text)
+                _sp = _spec_from_rows(text.splitlines())
+                pay = pay or _sp["pay"]
+                term = term or _sp["term"]
+                renew = renew or _sp["renew"]
             if not caveat:
                 caveat = caveat_for(text)
         if not age:   # 요약서에 없으면 사업방법서의 가입나이 표에서 읽는다(요약서가 공시되지 않는 특약 등)
