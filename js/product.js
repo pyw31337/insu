@@ -469,6 +469,7 @@
     + ".pd-sum__facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-bottom:6px}"
     + ".pd-sum__fact{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px;min-width:0}"
     + ".pd-sum__fact span{color:var(--ink-3);flex:none}.pd-sum__fact b{font-weight:600;text-align:right;word-break:keep-all;overflow-wrap:anywhere}"
+    + ".pd-sum__fact--wide{grid-column:1/-1;flex-direction:column;align-items:flex-start;gap:4px}.pd-sum__fact--wide b{text-align:left;font-weight:500;line-height:1.7;font-size:13px;color:var(--ink-2)}"
     + "@media(max-width:640px){.pd-sum__facts{grid-template-columns:1fr}}"
     + ".pd-sum__sec{margin-top:22px}.pd-sum__sec>h3{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}"
     + ".pd-sum__sec>h3 em{font-style:normal;font-weight:600;font-size:11.5px;color:var(--ink-3)}"
@@ -511,7 +512,7 @@
     if (!rows.length && d.age) rows.push(["가입연령", ageText(d.age)]);
     if (!rows.length) return "";
     return `<div class="pd-sum__facts">${rows.slice(0, 4).map(([k, v]) =>
-      `<div class="pd-sum__fact"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>`;
+      `<div class="pd-sum__fact${String(v).length > 55 ? " pd-sum__fact--wide" : ""}"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>`;
   }
 
   function sumSec(title, items, opt = {}) {
