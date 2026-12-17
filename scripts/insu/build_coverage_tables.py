@@ -218,12 +218,33 @@ def rows_of(items: list[dict]) -> list[tuple[str, str, str, int, int]]:
     return out
 
 
-def build_one(taxo: Taxonomy, covs: dict, detail: dict, fam_order: dict) -> dict | None:
+def summary_rows(summary: dict | None) -> list[list]:
+    """상품 요약(요약서 구조화)에서 읽은 핵심 담보 행 — 표준 축에 없는 담보를 살린다.
+
+    2026-12-18: 자동차보험 대인배상·대물배상처럼 표준 축 24개에 없는 담보가 '사망 1건'만
+    남던 문제를 막는다. 요약서가 지급사유·지급금액을 적어 둔 행만 담는다.
+    """
+    if not summary:
+        return []
+    out: list[list] = []
+    for b in summary.get("benefits") or []:
+        name = tidy(b.get("n") or "", 40)
+        if not name or len(name) < 2:
+            continue
+        reason = tidy(b.get("d") or "", 220)
+        amount = tidy(b.get("a") or "", 60)
+        if not reason and not amount:
+            continue
+        out.append([name, reason, amount or "—", 0, 1 if amount else 0])
+    return out[:14]
+
+
+def build_one(taxo: Taxonomy, covs: dict, detail: dict, fam_order: dict,
+              summary: dict | None = None) -> dict | None:
     sha, doc = pick_doc(covs, detail)
-    if not doc:
-        return None
-    rows = rows_of(doc.get("items") or [])
-    if not rows:
+    rows = rows_of((doc or {}).get("items") or [])
+    srows = summary_rows(summary)
+    if not rows and not srows:
         return None
     groups: dict[str, list[list]] = {}
     amt = 0
@@ -231,16 +252,24 @@ def build_one(taxo: Taxonomy, covs: dict, detail: dict, fam_order: dict) -> dict
         fam = family_of(taxo, name)
         amt += flag
         groups.setdefault(fam, []).append([name, reason, amount, page, flag])
+    # 요약서에서 읽은 담보를 앞에 붙인다(이름이 같은 행은 기존 표를 그대로 둔다)
+    have = {re.sub(r"\s+", "", r[0]) for r in rows}
+    extra = [r for r in srows if re.sub(r"\s+", "", r[0]) not in have]
     payload_groups = []
+    if extra:
+        amt += sum(r[4] for r in extra)
+        payload_groups.append({"h": "요약서 담보", "f": "summary", "rows": extra})
     for fam in sorted(groups, key=lambda f: (fam_order.get(f, 99), f)):
         label = FAMILY_LABEL.get(fam, "기타")
         payload_groups.append({"h": label, "f": fam, "rows": groups[fam]})
+    if not payload_groups:
+        return None
     return {
         "k": detail["k"],
-        "n": len(rows),
+        "n": len(rows) + len(extra),
         "a": amt,
-        "u": doc.get("source_url") or "",
-        "s": doc.get("sale_start") or "",
+        "u": (doc or {}).get("source_url") or (summary or {}).get("src", {}).get("url") or "",
+        "s": (doc or {}).get("sale_start") or (summary or {}).get("src", {}).get("sale") or "",
         "g": payload_groups,
     }
 
@@ -274,12 +303,16 @@ def main() -> None:
     keep: set[str] = set()
     for path in sorted(PRODUCT.glob("*.json")):
         detail = load(path, {})
-        if not detail or not detail.get("cov_docs"):
+        if not detail:
             skipped += 1
             continue
         if only and detail.get("k") != only:
             continue
-        payload = build_one(taxo, covs, detail, fam_order)
+        summary = load(OUT.parent / "summary" / f"{detail.get('k')}.json", {})
+        if not detail.get("cov_docs") and not summary:
+            skipped += 1
+            continue
+        payload = build_one(taxo, covs, detail, fam_order, summary)
         if not payload:
             skipped += 1
             continue

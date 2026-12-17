@@ -604,6 +604,9 @@ def main() -> int:
                 term = sp["term"]
             if not renew and sp.get("renew"):
                 renew = sp["renew"]
+        # 자동차보험은 1년 단위 계약(자동갱신)이 업계·법령 표준이라 요약서에 표가 없으면 1년으로 둔다.
+        if not term and category in ("auto", "auto_driver"):
+            term = ["1년"]
             if not excerpt and sp.get("excerpt"):
                 excerpt = sp["excerpt"]
             if not caveat and sp.get("caveat"):
@@ -695,6 +698,28 @@ def main() -> int:
         for k, v in cov.items():
             if category and v.get("won"):
                 cov_stats[category][k][v["unit"]].append(v["won"])
+        # 상품 요약(요약서 구조화, 2026-12-18)이 있으면 그 값으로 발췌·스펙을 채운다.
+        # 발췌는 620자 잘라붙이기 대신 구조화 요약의 첫 문장을 쓰고, 요약서 표에서 읽은
+        # 가입연령·보험기간·납입기간·갱신주기도 여기서 보충한다(자동차보험처럼 'N세~M세'
+        # 표기가 없는 보종이 '미확보'로 남던 문제).
+        _sum_key = hashlib.md5(f"{ins_id}|{g['n']}".encode("utf-8")).hexdigest()[:14]
+        summ = load(DATA / "site" / "summary" / f"{_sum_key}.json", {})
+        if summ:
+            # 발췌는 항상 구조화 요약의 첫 문장을 쓴다 — 예전 620자 잘라붙이기(표 뭉개짐)보다 낫다.
+            if (summ.get("lead") or ""):
+                excerpt = summ["lead"]
+            sp = summ.get("spec") or {}
+            if not age and sp.get("age"):
+                age, age_kind = sp["age"], "요약서(구조화)"
+            if not pay and sp.get("pay"):
+                pay = sp["pay"]
+            if not term and sp.get("term"):
+                term = sp["term"]
+            if not renew and sp.get("renew"):
+                renew = sp["renew"]
+        # 자동차보험은 1년 단위 계약(자동갱신)이 업계·법령 표준이라 요약서에 표가 없으면 1년으로 둔다.
+        if not term and category in ("auto", "auto_driver"):
+            term = ["1년"]
         spec_score = sum(bool(x) for x in (age, tags, caveat, pay, term, excerpt))
         entry = {
             "k": "", "i": ins_id, "in": g["in"], "n": g["n"], "c": category or "other",

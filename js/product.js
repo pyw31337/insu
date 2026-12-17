@@ -8,7 +8,7 @@
   const key = window.INSU_PRODUCT_KEY || params.get("k") || params.get("id") || "";
   const DOC_LABEL = { t: "약관", m: "사업방법서", s: "상품요약서", p: "상품설명서" };
   const DOC_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M14 3H6v18h12V7l-4-4Z"/><path d="M14 3v4h4"/></svg>';
-  const state = { detail: null, meta: null, cat: null, peers: [], showAllPeriods: false, picked: new Set(), caseCount: null, caseCat: "", cov: null, covUrl: "", covQuery: "", covOnly: false };
+  const state = { detail: null, meta: null, cat: null, peers: [], showAllPeriods: false, picked: new Set(), caseCount: null, caseCat: "", cov: null, covUrl: "", covQuery: "", covOnly: false, sum: null };
   const CASE_CAT = {
     indemnity_health: "실손", cancer: "암·진단비", critical_illness: "암·진단비", brain_heart: "암·진단비",
     dementia_care: "간병·치매", auto: "자동차", auto_driver: "자동차", fire_property: "화재·배상책임",
@@ -70,7 +70,11 @@
     });
   }
 
-  function ageText(age) { return age && age.length ? `만 ${age[0]}~${age[1]}세` : "미확보"; }
+  function ageText(age) {
+    if (!age || !age.length) return "미확보";
+    if (!age[1]) return `만 ${age[0]}세 이상`;
+    return `만 ${age[0]}~${age[1]}세`;
+  }
   function startText(v) {
     if (!v) return "";
     const d = String(v).slice(0, 10);
@@ -203,6 +207,12 @@
       return;
     }
     state.detail = detail;
+    // 상품 요약(요약서 구조화)은 상세 JSON과 따로 받는다 — 도착하면 요약 블록만 다시 채운다.
+    state.sum = null;
+    fetchJSON(`${ROOT}data/site/summary/${encodeURIComponent(key)}.json`)
+      .then((s) => { state.sum = (s && (s.lead || (s.sections || []).length || (s.benefits || []).length)) ? s : null; })
+      .catch(() => { state.sum = null; })
+      .then(() => fillSum());
     state.meta = { insurers: [] };
     state.cat = null;
     state.peers = [];
@@ -449,6 +459,137 @@
     } catch (e) { /* 표시만 건너뛴다 */ }
   }
 
+  /* ── 상품 요약 (2026-12-18) ────────────────────────────────────────────────
+     예전: 요약서 텍스트를 620자에서 잘라 그대로 던졌다(표가 뭉개지고 문장이 끊김).
+     지금: `data/site/summary/<k>.json`(요약서를 가입대상·핵심보장·한도·면책·감액·유의로
+     구조화한 것)을 따로 받아 그린다. '전문 보기'는 잘린 발췌가 아니라 요약서 구획 전체다.
+     CSS는 이 파일이 주입한다 — 공용 CSS 파일은 다른 작업이 만지고 있어 건드리지 않는다. */
+  const SUM_CSS = ".pd-sum__skel{padding:18px 0;font-size:13px;color:var(--ink-3)}"
+    + ".pd-sum__lead{margin:2px 0 18px;font-size:15px;line-height:1.8;color:var(--ink);font-weight:500;word-break:keep-all}"
+    + ".pd-sum__facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-bottom:6px}"
+    + ".pd-sum__fact{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px;min-width:0}"
+    + ".pd-sum__fact span{color:var(--ink-3);flex:none}.pd-sum__fact b{font-weight:600;text-align:right;word-break:keep-all;overflow-wrap:anywhere}"
+    + "@media(max-width:640px){.pd-sum__facts{grid-template-columns:1fr}}"
+    + ".pd-sum__sec{margin-top:22px}.pd-sum__sec>h3{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px}"
+    + ".pd-sum__sec>h3 em{font-style:normal;font-weight:600;font-size:11.5px;color:var(--ink-3)}"
+    + ".pd-sum__sec ul{margin:0;padding:0;list-style:none}"
+    + ".pd-sum__sec li{position:relative;padding:0 0 0 12px;margin:8px 0;font-size:13.5px;line-height:1.75;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}"
+    + ".pd-sum__sec li::before{content:'';position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--ink-3)}"
+    + ".pd-sum__ben{border-bottom:1px solid var(--line-soft);padding:11px 0}"
+    + ".pd-sum__ben:last-child{border-bottom:0}.pd-sum__ben-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}"
+    + ".pd-sum__ben-h b{font-size:13.5px;font-weight:650;letter-spacing:-.01em}.pd-sum__ben-h em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--accent-ink,#0f766e);margin-left:auto;text-align:right}"
+    + ".pd-sum__ben p{margin:4px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink-3);word-break:keep-all;overflow-wrap:anywhere}"
+    + ".pd-sum__tag{display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:6px;font-size:10.5px;font-weight:700;letter-spacing:.02em;background:var(--caution-soft);color:#7a4a06}"
+    + ".pd-sum__tag--excl{background:rgba(220,38,38,.08);color:#b42318}"
+    + ".pd-sum__full{margin-top:24px;border-top:1px solid var(--line);padding-top:14px}"
+    + ".pd-sum__full>summary{cursor:pointer;font-size:13px;font-weight:650;color:var(--ink);list-style:none;display:flex;align-items:center;gap:6px}"
+    + ".pd-sum__full>summary::-webkit-details-marker{display:none}.pd-sum__full>summary::before{content:'＋';font-weight:600;color:var(--ink-3)}.pd-sum__full[open]>summary::before{content:'−'}"
+    + ".pd-sum__doc{margin-top:14px;max-height:520px;overflow:auto;padding-right:6px}"
+    + ".pd-sum__doc h4{margin:18px 0 6px;font-size:12.5px;font-weight:700;color:var(--ink)}.pd-sum__doc h4:first-child{margin-top:0}"
+    + ".pd-sum__doc p{margin:0 0 8px;font-size:13px;line-height:1.78;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}"
+    + ".pd-sum__doc td,.pd-sum__doc th{font-size:12px;padding:6px 8px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top;word-break:keep-all}"
+    + ".pd-sum__doc td:first-child{white-space:normal;font-weight:600;min-width:88px}"
+    + ".pd-sum__doc table{width:100%;border-collapse:collapse;margin:6px 0 14px;table-layout:fixed}"
+    + ".pd-sum__doc td+td,.pd-sum__doc th+th{padding-left:10px}"
+    + ".pd-sum__foot{margin-top:14px;font-size:11.5px;line-height:1.7;color:var(--ink-3)}"
+    + ".pd-sum__foot a{color:inherit;text-decoration:underline;text-underline-offset:2px}";
+  if (!document.getElementById("pdSumStyle")) {
+    const st = document.createElement("style");
+    st.id = "pdSumStyle";
+    st.textContent = SUM_CSS;
+    document.head.appendChild(st);
+  }
+
+  function sumFacts(s, d) {
+    const rows = [];
+    if (s.elig && s.elig.length) rows.push(["가입 대상", s.elig[0]]);
+    const sp = s.spec || {};
+    if (sp.term && sp.term.length) rows.push(["보험기간", sp.term.join(" · ")]);
+    if (sp.pay && sp.pay.length) rows.push(["납입기간", sp.pay.join(" · ")]);
+    if (sp.renew) rows.push(["갱신", sp.renew]);
+    if (!rows.length && d.age) rows.push(["가입연령", ageText(d.age)]);
+    if (!rows.length) return "";
+    return `<div class="pd-sum__facts">${rows.slice(0, 4).map(([k, v]) =>
+      `<div class="pd-sum__fact"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>`;
+  }
+
+  function sumSec(title, items, opt = {}) {
+    if (!items || !items.length) return "";
+    const max = opt.max || 4;
+    const body = items.slice(0, max).map((x) => `<li>${esc(x)}</li>`).join("");
+    const more = items.length > max ? `<p class="pd-sum__foot">외 ${items.length - max}건은 아래 전문 보기에 있습니다.</p>` : "";
+    const tag = opt.tag ? `<em class="pd-sum__tag${opt.tagClass ? " " + opt.tagClass : ""}">${esc(opt.tag)}</em>` : "";
+    return `<section class="pd-sum__sec"><h3>${esc(title)}${tag}${opt.count ? `<em>${items.length}건</em>` : ""}</h3><ul>${body}</ul>${more}</section>`;
+  }
+
+  function sumHTML(s, d) {
+    const parts = [];
+    parts.push(sumFacts(s, d));
+    if (s.lead) parts.push(`<p class="pd-sum__lead">${esc(s.lead)}</p>`);
+    const bens = (s.benefits || []).filter((b) => b && b.n);
+    if (bens.length) {
+      parts.push(`<section class="pd-sum__sec"><h3>핵심 보장<em>${bens.length}개</em></h3>${bens.slice(0, 7).map((b) =>
+        `<div class="pd-sum__ben"><div class="pd-sum__ben-h"><b>${esc(b.n)}</b>${b.a ? `<em>${esc(b.a)}</em>` : ""}</div>${b.d ? `<p>${esc(b.d)}</p>` : ""}</div>`).join("")}</section>`);
+    }
+    parts.push(sumSec("지급 한도·자기부담금", s.limits, { max: 3 }));
+    parts.push(sumSec("주요 면책", s.excl, { max: 3, tag: "보장하지 않음", tagClass: "pd-sum__tag--excl", count: true }));
+    parts.push(sumSec("감액·대기기간", s.reduc, { max: 2, count: true }));
+    parts.push(sumSec("가입 전 유의사항", s.caution, { max: 2 }));
+    parts.push(sumSec("상품 특이사항", s.feat, { max: 2 }));
+    if ((s.sections || []).length) {
+      parts.push(`<details class="pd-sum__full" id="sumFull"><summary>전문 보기 — 상품요약서 전체 구조</summary><div class="pd-sum__doc" id="sumDoc"><p class="pd-sum__skel">불러오는 중…</p></div></details>`);
+    }
+    const src = s.src || {};
+    parts.push(`<p class="pd-sum__foot">출처: ${esc(src.kind || "상품요약서")}${src.sale ? " · " + esc(src.sale) + " 기준" : ""}${src.url ? ` · <a href="${esc(src.url)}" target="_blank" rel="noopener">PDF 원문</a>` : ""}${src.text ? ` · <a href="${esc(src.text)}" target="_blank" rel="noopener">추출 텍스트</a>` : ""}<br>요약은 원문 문장을 그대로 옮겨 구조만 잡았습니다. 가입 전 약관 원문을 확인하세요.</p>`);
+    return parts.join("");
+  }
+
+  function sumDocHTML(s) {
+    const blocks = (s.sections || []).map((sec) => {
+      const head = sec.h ? `<h4>${esc(sec.h)}</h4>` : "";
+      const paras = (sec.p || []).map((p) => `<p>${esc(p)}</p>`).join("");
+      const tables = (sec.t || []).map((rows) => {
+        const body = rows.slice(0, 14).map((r, i) => {
+          const cells = r.filter((c) => c !== "").slice(0, 4);
+          if (!cells.length) return "";
+          return `<tr>${cells.map((c, j) => (i === 0 && j === 0 ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`)).join("")}</tr>`;
+        }).join("");
+        return `<table><tbody>${body}</tbody></table>`;
+      }).join("");
+      if (!head && !paras && !tables) return "";
+      return `<section>${head}${paras}${tables}</section>`;
+    }).join("");
+    return blocks || `<p class="pd-sum__skel">요약서에서 구획을 찾지 못했습니다. 위 PDF 원문을 확인하세요.</p>`;
+  }
+
+  function fillSum() {
+    const body = document.getElementById("sumBody");
+    const srcEl = document.getElementById("sumSrc");
+    if (!body || !state.detail) return;
+    const s = state.sum;
+    if (!s) {
+      const d = state.detail;
+      body.innerHTML = `<div class="pd-sum__facts">
+          <div class="pd-sum__fact"><span>판매 상태</span><b>${esc(d.status || "—")}</b></div>
+          <div class="pd-sum__fact"><span>공시 분류</span><b>${esc([d.group, d.kind].filter(Boolean).join(" · ") || "미확보")}</b></div>
+          <div class="pd-sum__fact"><span>가입연령</span><b>${esc(ageText(d.age))}</b></div>
+        </div>
+        <p class="pd-sum__foot">이 상품의 요약서 텍스트를 아직 구조화하지 못했습니다. ${tip("상품요약서 PDF가 아직 색인되지 않았거나, PDF에 글자 정보가 없어(스캔본) 구조화하지 못한 경우입니다. 아래 가입시기별 약관에서 원문을 열 수 있습니다.", "요약이 없는 이유")} 원문은 아래 '가입시기별 약관'에서 바로 열 수 있습니다.</p>`;
+      if (srcEl) srcEl.textContent = "요약서 구조화 전";
+      return;
+    }
+    body.innerHTML = sumHTML(s, state.detail);
+    if (srcEl) srcEl.textContent = `${s.src.kind || "상품요약서"}${s.src.sale ? " " + s.src.sale : ""} · 구조화 요약`;
+    const det = document.getElementById("sumFull");
+    if (det) det.addEventListener("toggle", () => {
+      const doc = document.getElementById("sumDoc");
+      if (det.open && doc && doc.dataset.done !== "1") {
+        doc.innerHTML = sumDocHTML(s);
+        doc.dataset.done = "1";
+      }
+    });
+  }
+
   function render() {
     const d = state.detail, cat = state.cat;
     const docs = { t: 0, m: 0, s: 0 };
@@ -499,19 +640,9 @@
 
       <section class="container pd-layout">
         <div>
-          <div class="pd-block">
-            <div class="pd-block__head"><h2>상품 요약</h2><span>${d.excerpt ? "상품요약서 발췌 · 문장 단위로 끊어 읽기" : "요약서 텍스트 미색인"}</span></div>
-            ${d.excerpt ? `${parasHTML(d.excerpt_paras && d.excerpt_paras.length ? d.excerpt_paras : [d.excerpt_norm || d.excerpt], "is-clamped", "excerpt")}
-              ${((d.excerpt_paras || []).length > 3 || (d.excerpt || "").length > 420) ? `<button class="link-arrow" type="button" id="moreExcerpt" style="margin-top:12px">전문 보기
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>` : ""}`
-              : `<div class="pd-facts">
-                  <div><span>판매 상태</span><b>${esc(d.status || "—")}${d.versions[0]?.s ? ` · ${startText(d.versions[0].s)}` : ""}</b></div>
-                  <div><span>공시 분류</span><b>${esc([d.group, d.kind].filter(Boolean).join(" · ") || "미확보")}</b></div>
-                  <div><span>가입연령</span><b>${esc(ageText(d.age))}</b></div>
-                  <div><span>공시 문서</span><b>약관 ${docs.t} · 사업방법서 ${docs.m} · 요약서 ${docs.s}</b></div>
-                </div>
-                <p class="pd-facts__note">요약이 없는 이유 ${tip("상품요약서 텍스트가 아직 색인되지 않아 문장 요약 대신 공시 정보를 정리했습니다. 가입시기별 약관 원문은 아래에서 바로 열 수 있습니다.", "요약이 없는 이유")}</p>`}
-            ${d.caveat ? `<div class="pd-caveat"><b>공시 원문에서 확인된 감액·면책 문구</b><div class="pd-prose pd-prose--small">${(d.caveat_paras && d.caveat_paras.length ? d.caveat_paras : [d.caveat]).map((x) => `<p>${esc(x)}</p>`).join("")}</div></div>` : ""}
+          <div class="pd-block" id="sumBlock">
+            <div class="pd-block__head"><h2>상품 요약</h2><span id="sumSrc">상품요약서 구조화</span></div>
+            <div id="sumBody"></div>
             <div class="pd-tags">${tags.map((t) => `<span class="badge-v3 badge-v3--line">${esc(t)}</span>`).join("")}</div>
           </div>
 
@@ -650,6 +781,8 @@
       const ids = [d.k, ...state.peers.map((p) => p.k)].slice(0, 4);
       location.href = `${ROOT}compare.html?c=${encodeURIComponent(d.c)}&ids=${encodeURIComponent(ids.join(","))}`;
     });
+    // 요약 블록은 렌더 뒤에 채운다(요약 JSON이 늦게 와도 화면은 이미 떠 있다)
+    fillSum();
     // 렌더 경과를 페이지에 남긴다(운영 점검용 — 첫 화면이 언제 그려졌는지)
     document.documentElement.dataset.insuRendered = Math.round(performance.now());
     // 표준조건 보험료 블록은 첫 페인트 뒤에 — 이 페이지의 첫 렌더를 붙잡지 않게

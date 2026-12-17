@@ -9,3 +9,6 @@ data/insu/document_text/
 data/insu/new_documents.json
 data/insu/source_cache/
 data/insu/terms_work/
+
+# 상품 요약 문서 캐시(파생물 — 사이트 산출물은 data/site/summary/)
+data/insu/document_summaries.json
