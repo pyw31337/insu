@@ -80,9 +80,13 @@ def now_iso() -> str:
 
 
 def norm_text(s: str) -> str:
-    """비교용 정규화 — NFKC + 모든 공백 제거. 표기가 같은지만 본다."""
+    """비교용 정규화 — NFKC + 공백·문장부호·기호 제거. 글자와 숫자만 남겨 '같은 문장인가'를 본다.
+
+    PDF 조판에서 붙는 기호(▶ ● ㆍ ·, ①)와 조판 줄바꿈은 원문에 없는 글자가 아니라 표기 차이이므로
+    검증에서 무시한다. 반대로 단어·숫자가 달라지면(환각) 남는 글자가 달라져 통과하지 못한다.
+    """
     s = unicodedata.normalize("NFKC", s or "")
-    return re.sub(r"[\s\u200b\u00a0]+", "", s)
+    return re.sub(r"[^0-9A-Za-z가-힣]", "", s)
 
 
 def nums_in(s: str) -> set[str]:
