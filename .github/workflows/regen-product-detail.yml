@@ -6,7 +6,7 @@ name: 상품 상세 데이터 재생성
 on:
   workflow_dispatch:
   push:
-    branches: [fix/insu-product]
+    branches: [main, fix/insu-product]
     paths:
       - "scripts/insu/extract_specs.py"
       - "scripts/insu/build_site_v3.py"
@@ -14,6 +14,7 @@ on:
       - "scripts/insu/text_layout.py"
       - "scripts/insu/coverage_normalize.py"
       - "js/product.js"
+      - "scripts/qa/test_product_detail.py"
 
 permissions:
   contents: write
@@ -45,6 +46,7 @@ jobs:
           cp .archive/insu/document_text/*.txt data/insu/document_text/
           rm -rf .archive
           ls data/insu/document_text | wc -l
+          python3 scripts/qa/test_product_detail.py
           python3 scripts/insu/extract_specs.py --refresh --product-kpi
           python3 scripts/insu/build_site_v3.py
           python3 scripts/insu/build_coverage_tables.py
