@@ -18,6 +18,9 @@
     bubble.style.position = 'fixed';
     bubble.style.zIndex = String(Z);
     bubble.style.maxWidth = 'min(290px, calc(100vw - 20px))';
+    bubble.style.pointerEvents = 'none';
+    bubble.style.left = '-9999px';
+    bubble.style.top = '-9999px';
     document.body.appendChild(bubble);
     return bubble;
   }
@@ -30,9 +33,16 @@
     b.classList.add('on');
     var r = el.getBoundingClientRect();
     var vw = window.innerWidth, vh = window.innerHeight;
+    if (r.bottom <= 0 || r.top >= vh || r.right <= 0 || r.left >= vw) {
+      el.classList.remove('open');
+      if (openFor === el) hide(); else b.classList.remove('on');
+      return;
+    }
     var bw = b.offsetWidth, bh = b.offsetHeight;
-    // 위쪽 공간이 모자라면 아래로 뒤집는다.
-    var below = r.top < bh + GAP + MARGIN;
+    // 기본은 버튼 아래(위쪽 버튼·검색창을 덮지 않음). 아래 공간이 모자랄 때만 위로 뒤집는다.
+    var spaceBelow = vh - r.bottom - GAP - MARGIN;
+    var spaceAbove = r.top - GAP - MARGIN;
+    var below = spaceBelow >= bh || spaceBelow >= spaceAbove;
     var top = below ? r.bottom + GAP : r.top - GAP - bh;
     var left = r.left + r.width / 2 - bw / 2;
     left = Math.max(MARGIN, Math.min(left, vw - bw - MARGIN));
@@ -55,6 +65,7 @@
   }
 
   document.addEventListener('mouseover', function (e) {
+    if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
     var t = target(e);
     if (t) place(t);
   });

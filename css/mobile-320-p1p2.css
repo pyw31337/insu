@@ -8,7 +8,7 @@
    이 파일만으로는 안 되는 항목(products.html/compare.html)은
    products.html.patch / compare.html.patch 참조.
    적용: 각 HTML의 </head> 직전, 인라인 <style> 뒤에
-         <link rel="stylesheet" href="css/mobile-320-p1p2.css">
+         <link rel="stylesheet" href="css/mobile-320-p1p2.css?v=20261217a">
          를 추가한다. (인라인 <style>이 <link> 뒤에 오므로, 이 파일이
          뒤에 와야 동등 명시도에서 이긴다. height에는 min-height로
          대응해 인라인 height:34px를 이긴다.)
@@ -84,17 +84,17 @@
   .compare-tray .btn-v3 { min-height: 44px; }
   .hero-quick a { min-height: 44px; display: inline-flex; align-items: center; }
 }
-/* 헤더 아이콘 버튼(검색·햄버거 36px): 시각 36px 유지, 히트만 44px */
-.icon-btn { padding: 4px; margin: -4px; box-sizing: content-box; }
+/* 헤더 아이콘 버튼(검색·햄버거 36px): padding+음수 margin 확대 금지(클릭 가로챔) */
+.icon-btn { padding: 0; margin: 0; box-sizing: border-box; }
 
 /* ---------- I-06 (i) 툴팁 버튼 18×18px ---------- */
-/* 시각 18px 유지, padding 13px + margin -13px로 히트 44×44px.
-   말풍선(.lds-tip-bubble + js/lds-tip.js) 클램프·뒤집기 로직은 양호하므로
-   위치 로직은 건드리지 않음. */
+/* 시각 20px 유지. padding+음수 margin 확대는 원이 커져 이웃 버튼·검색창 클릭을 가로챈다.
+   히트는 insu-v3.css의 .lds-i::after(투명)만 사용한다.
+   말풍선은 js/lds-tip.js가 버튼 아래에 띄우고 클릭을 통과시킨다. */
 .lds-i {
-  box-sizing: content-box;
-  padding: 13px;
-  margin: -13px;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0 2px 0 6px;
 }
 
 /* ---------- I-07 비교표 가로 스크롤 안내 ---------- */

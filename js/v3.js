@@ -30,7 +30,7 @@
   (function loadLdsTip() {
     if (document.querySelector("script[data-lds-tip]")) return;
     const s = document.createElement("script");
-    s.src = `${BASE}js/lds-tip.js?v=20261211a`;
+    s.src = `${BASE}js/lds-tip.js?v=20261217a`;
     s.defer = true;
     s.setAttribute("data-lds-tip", "1");
     document.head.appendChild(s);
