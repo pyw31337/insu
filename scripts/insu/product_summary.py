@@ -599,7 +599,7 @@ def summarize(doc: dict) -> dict:
     if len(benefits) < 3:
         top_level = re.compile(r"보험금\s*지급|지급\s*사유|담보\s*내용|보장\s*내용|의무보험|관련\s*사항|보장\s*사항|지급\s*제한")
         for s in sections:
-            if s["key"] != "benefit" or not s["h"] or s["t"]:
+            if s["key"] != "benefit" or not s["h"]:
                 continue
             name = clean(BULLET_RE.sub("", s["h"]))
             name = re.sub(r"^(?:[①-⑳]|\d{1,2}[).]|[가-힣]\.)\s*", "", name)
@@ -611,6 +611,21 @@ def summarize(doc: dict) -> dict:
                 item["d"] = sent
             if name not in [x["n"] for x in benefits]:
                 benefits.append(item)
+            # 한 문단 안에 ①대인배상Ⅰ ②대인배상Ⅱ 처럼 이어 붙은 담보 구획도 담는다
+            for p2 in s["p"]:
+                for chunk in re.split(r"(?=[①-⑳])", p2):
+                    chunk = clean(chunk)
+                    m2 = re.match(r"([①-⑳])\s*([^\s]{2,24})\s*(.*)$", chunk)
+                    if not m2:
+                        continue
+                    nm = clean(m2.group(2))
+                    desc = clean(m2.group(3))
+                    if not _clean_benefit_name(nm) or nm in [x["n"] for x in benefits]:
+                        continue
+                    it2 = {"n": nm}
+                    if desc:
+                        it2["d"] = desc[:220]
+                    benefits.append(it2)
         # ③ 담보 정규화 값(요약서 표를 못 읽은 상품)
         if len(benefits) < 3:
             for k, v in (doc.get("cov") or {}).items():

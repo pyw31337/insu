@@ -286,6 +286,39 @@ def _clean_lead(text: str, sections: list[dict]) -> str:
     return ""
 
 
+BOILER = re.compile(r"상품요약서는|참조하시길|참조하시기|예금자보호법|보호한도|상품의 주요 내용만을")
+
+
+def _clean_items(items, min_len: int = 14) -> list[str]:
+    """문장처럼 읽히는 항목만 남긴다 — 조각('반면 …', '하여 …')과 표 잔해를 버린다."""
+    out: list[str] = []
+    for x in items or []:
+        x = (x or "").strip()
+        if len(x) < min_len or len(x) > 400:
+            continue
+        if FRAG.match(x) or BOILER.search(x):
+            continue
+        if x.endswith((",", "·", "(", ":", "~")) or re.search(r"(개 인 용|구\s+분\s+가입)", x):
+            continue
+        if x not in out:
+            out.append(x)
+    return out
+
+
+BEN_STOP = {"정의", "보상범위", "특징", "목적", "대상", "취지", "용어", "내용", "보장", "담보", "특약", "주계약"}
+
+
+def _clean_benefits(items) -> list[dict]:
+    out: list[dict] = []
+    for b in items or []:
+        n = (b.get("n") or "").strip()
+        if len(n) < 2 or len(n) > 32 or n.replace(" ", "") in BEN_STOP:
+            continue
+        if n not in [x["n"] for x in out]:
+            out.append(b)
+    return out
+
+
 def compose(detail: dict, docs: list[dict], cache: dict) -> dict | None:
     names = [detail.get("n") or ""] + list(detail.get("variants") or [])
     rows = []
@@ -318,13 +351,13 @@ def compose(detail: dict, docs: list[dict], cache: dict) -> dict | None:
             "method": best.get("src_method") or "",
         },
         "lead": _clean_lead(best.get("lead") or "", best.get("sections") or []),
-        "elig": best.get("elig") or [],
-        "benefits": best.get("benefits") or [],
-        "limits": best.get("limits") or [],
-        "excl": best.get("excl") or [],
-        "reduc": best.get("reduc") or [],
-        "caution": best.get("caution") or [],
-        "feat": best.get("feat") or [],
+        "elig": _clean_items(best.get("elig"), 12),
+        "benefits": _clean_benefits(best.get("benefits")),
+        "limits": _clean_items(best.get("limits"), 14),
+        "excl": _clean_items(best.get("excl"), 18),
+        "reduc": _clean_items(best.get("reduc"), 18),
+        "caution": _clean_items(best.get("caution"), 14),
+        "feat": _clean_items(best.get("feat"), 18),
         "sections": _cap_sections(best.get("sections") or []),
         "spec": best.get("spec") or {},
         "score": best.get("score", 0),

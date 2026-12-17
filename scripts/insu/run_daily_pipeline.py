@@ -92,6 +92,10 @@ def main() -> int:
     ap.add_argument("--coverage-limit", type=int, default=int(os.environ.get("INSU_COVERAGE_BUDGET", "200")),
                     help="하루에 담보 표를 읽을 신규 요약서 상한(0이면 끔)")
     ap.add_argument("--publish", action="store_true", help="data/ 변경을 main 에 커밋·푸시(Pages 배포)")
+    ap.add_argument("--summary-limit", type=int, default=int(os.environ.get("INSU_SUMMARY_BUDGET", "400")),
+                    help="하루에 구조화할 새 요약서 상한")
+    ap.add_argument("--summary-workers", type=int, default=int(os.environ.get("INSU_SUMMARY_WORKERS", "4")),
+                    help="요약 구조화 병렬 프로세스 수")
     args = ap.parse_args()
 
     before = snapshot()
@@ -117,6 +121,13 @@ def main() -> int:
                            "--once", "--limit", str(args.coverage_limit),
                            "--workers", "4", "--doc-timeout", "90"],
                           timeout=1500))
+    # 상품 요약본(요약서 구조화) — 새로 색인된 요약서만 계산하고, 상품 요약 JSON을 다시 만든다.
+    # 2026-12-18 신설: 이 단계 뒤에 build_site_v3 가 돌아야 발췌·스펙이 구조화 요약을 쓴다.
+    steps.append(step("상품 요약 구조화(새 요약서)",
+                      [sys.executable, "-u", "scripts/insu/build_product_summaries.py",
+                       "--once", "--for-products", "--limit", str(args.summary_limit),
+                       "--workers", str(args.summary_workers)],
+                      timeout=1500))
     # v3 화면(data/site)도 같은 원천에서 매일 다시 만든다. 원문 텍스트가 있는 로컬(맥)에서만 실행한다.
     steps.append(step("v3 사이트 데이터 재생성",
                       [sys.executable, "-u", "scripts/insu/build_site_v3.py"], timeout=1200))

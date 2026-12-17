@@ -502,7 +502,8 @@
 
   function sumFacts(s, d) {
     const rows = [];
-    if (s.elig && s.elig.length) rows.push(["가입 대상", s.elig[0]]);
+    const elig = (s.elig || []).find((x) => x && x.length <= 130 && (x.match(/\s/g) || []).length / x.length > 0.06);
+    if (elig) rows.push(["가입 대상", elig]);
     const sp = s.spec || {};
     if (sp.term && sp.term.length) rows.push(["보험기간", sp.term.join(" · ")]);
     if (sp.pay && sp.pay.length) rows.push(["납입기간", sp.pay.join(" · ")]);
