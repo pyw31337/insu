@@ -468,11 +468,12 @@ def _is_sentence(x: str, min_len: int = 20) -> bool:
         return False        # 잘린 문장(따옴표·괄호가 열린 채 끝남)
     if x.count("“") != x.count("”") or x.count("(") != x.count(")"):
         return False
-    return bool(SENT_END.search(x.replace(" ", ""))) or len(x) >= 40
+    return bool(SENT_END.search(x.replace(" ", "")))
 
 
-BEN_BAD = re.compile(r"해약|환급|금리|이율|배당|납입|보험료|무심사|간편심사|특이사항|유의|구성|예시|"
-                     r"자격|제한|종류|가입|청약|고지|약관")
+BEN_HARD_BAD = re.compile(r"산정|방식|절차|기준|목록|안내|특이사항|구성|예시|표지|목차")
+BEN_SOFT_BAD = re.compile(r"해약|환급|금리|이율|배당|납입|보험료|무심사|간편심사|유의|자격|제한|"
+                          r"종류|가입|청약|고지|약관")
 BEN_GOOD = re.compile(r"진단|수술|입원|치료|보장|지급|배상|사망|후유|장해|간병|요양|연금|비용|일당|"
                       r"자금|급여|보험금|실손|항암|골절|화상|휴업|소득")
 
@@ -482,7 +483,9 @@ def _benefit_name_ok(n: str) -> bool:
     n = (n or "").strip()
     if len(n) < 2 or len(n) > 32:
         return False
-    bad = BEN_BAD.search(n)
+    if BEN_HARD_BAD.search(n):
+        return False
+    bad = BEN_SOFT_BAD.search(n)
     good = BEN_GOOD.search(n)
     if bad and not (good and good.start() < 8):
         return False
