@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T22:42:18+00:00",
+ "updated_at": "2026-12-17T22:56:12+00:00",
  "runs": [
   {
    "at": "2026-12-17T21:34:17+00:00",
@@ -112,6 +112,104 @@
    "verified": 30,
    "dropped": 54,
    "seconds": 527
+  },
+  {
+   "at": "2026-12-17T22:44:07+00:00",
+   "model": "gemma3:4b",
+   "limit": 1,
+   "host": "bag-yeong-uui-iMac.local",
+   "tried": 1,
+   "written": 0,
+   "no_gain": 1,
+   "llm_failed": 0,
+   "review": 0,
+   "verified": 6,
+   "dropped": 16,
+   "seconds": 40
+  },
+  {
+   "at": "2026-12-17T22:44:47+00:00",
+   "model": "gemma3:4b",
+   "limit": 1,
+   "host": "bag-yeong-uui-iMac.local",
+   "tried": 1,
+   "written": 0,
+   "no_gain": 1,
+   "llm_failed": 0,
+   "review": 0,
+   "verified": 4,
+   "dropped": 9,
+   "seconds": 27
+  },
+  {
+   "at": "2026-12-17T22:45:15+00:00",
+   "model": "gemma3:4b",
+   "limit": 1,
+   "host": "bag-yeong-uui-iMac.local",
+   "tried": 1,
+   "written": 0,
+   "no_gain": 1,
+   "llm_failed": 0,
+   "review": 0,
+   "verified": 5,
+   "dropped": 11,
+   "seconds": 31
+  },
+  {
+   "at": "2026-12-17T22:45:47+00:00",
+   "model": "gemma3:4b",
+   "limit": 1,
+   "host": "bag-yeong-uui-iMac.local",
+   "tried": 1,
+   "written": 0,
+   "no_gain": 1,
+   "llm_failed": 0,
+   "review": 0,
+   "verified": 7,
+   "dropped": 3,
+   "seconds": 59
+  },
+  {
+   "at": "2026-12-17T22:46:46+00:00",
+   "model": "gemma3:4b",
+   "limit": 1,
+   "host": "bag-yeong-uui-iMac.local",
+   "tried": 1,
+   "written": 0,
+   "no_gain": 1,
+   "llm_failed": 0,
+   "review": 0,
+   "verified": 6,
+   "dropped": 11,
+   "seconds": 26
+  },
+  {
+   "at": "2026-12-17T22:47:13+00:00",
+   "model": "gemma3:4b",
+   "limit": 1,
+   "host": "bag-yeong-uui-iMac.local",
+   "tried": 1,
+   "written": 0,
+   "no_gain": 1,
+   "llm_failed": 0,
+   "review": 0,
+   "verified": 3,
+   "dropped": 13,
+   "seconds": 41
+  },
+  {
+   "at": "2026-12-17T22:47:58+00:00",
+   "model": "gemma3:4b",
+   "limit": 8,
+   "host": "bag-yeong-uui-iMac.local",
+   "tried": 8,
+   "written": 3,
+   "no_gain": 3,
+   "llm_failed": 2,
+   "review": 2,
+   "verified": 40,
+   "dropped": 52,
+   "seconds": 494
   }
  ]
 }
