@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T23:07:41+00:00",
+ "updated_at": "2026-12-17T23:18:13+00:00",
  "runs": [
   {
    "at": "2026-12-17T21:34:17+00:00",
@@ -266,6 +266,20 @@
    "verified": 32,
    "dropped": 53,
    "seconds": 484
+  },
+  {
+   "at": "2026-12-17T23:09:28+00:00",
+   "model": "gemma3:4b",
+   "limit": 10,
+   "host": "bag-yeong-uui-iMac.local",
+   "tried": 10,
+   "written": 5,
+   "no_gain": 3,
+   "llm_failed": 2,
+   "review": 3,
+   "verified": 39,
+   "dropped": 76,
+   "seconds": 525
   }
  ]
 }
