@@ -493,9 +493,15 @@ def _benefit_name_ok(n: str) -> bool:
 
 
 def _amount_ok(a: str) -> bool:
-    """지급금액 칸 — 숫자·%·'가입금액' 이 있는 표기만 (담보 이름 조각이 들어오는 경우가 있다)."""
+    """지급금액 칸 — 숫자·%가 있는 짧은 표기만.
+
+    '후유장해시장해정도에따라보험가입금액의일정비율에따른금액을' 같은 문장 조각이 금액 칸에
+    들어오면 화면에 길게 늘어지므로, 숫자·%가 있고 24자 이하이며 문장 꼬리로 끝나지 않을 때만 쓴다.
+    """
     a = (a or "").strip()
-    return bool(a) and len(a) <= 40 and bool(re.search(r"\d|%|가입금액|전액|한도", a))
+    if not a or len(a) > 24 or not re.search(r"\d|%", a):
+        return False
+    return not a.endswith(("따라", "금액을", "비율에", "경우", "때"))
 
 
 def merge_fields(rule: dict, llm: dict) -> tuple[dict, int, int]:
