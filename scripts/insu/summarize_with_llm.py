@@ -495,7 +495,7 @@ def _amount_ok(a: str) -> bool:
     return bool(a) and len(a) <= 40 and bool(re.search(r"\d|%|가입금액|전액|한도", a))
 
 
-def merge_fields(rule: dict, llm: dict) -> tuple[dict, int]:
+def merge_fields(rule: dict, llm: dict) -> tuple[dict, int, int]:
     """규칙 요약 위에 검증 통과 + 모양이 갖춰진 LLM 항목만 얹는다(필드별 퇴행 방지).
 
     LLM 은 담보·스펙을 잘 채우지만 머리글을 lead 로, 표 참조를 가입대상으로 내놓기도 한다.
@@ -503,6 +503,7 @@ def merge_fields(rule: dict, llm: dict) -> tuple[dict, int]:
     """
     merged = dict(rule)
     changed = 0
+    llm_used = 0
     # 규칙 결과에 섞인 조각('(1) 보통약관 (2) 특별약관', 'Q …' 질문, 표 참조)도 승급 대상이면 걷어낸다
     for field in ("elig", "limits", "excl", "reduc", "feat"):
         items = [x for x in (rule.get(field) or [])
@@ -527,15 +528,18 @@ def merge_fields(rule: dict, llm: dict) -> tuple[dict, int]:
     if (not rule_lead) and _is_sentence(lead, 25):
         merged["lead"] = lead          # 규칙 lead 가 비었을 때만 (머리글 오승격 방지)
         changed += 1
+        llm_used += 1
     elig = [x for x in (llm.get("elig") or []) if _is_sentence(x, 12) and len(x) <= 200]
-    if len(elig) >= 2 and len(elig) >= len(rule.get("elig") or []):
+    if len(elig) >= 2 and len(elig) >= len(merged.get("elig") or []):
         merged["elig"] = elig[:5]
         changed += 1
+        llm_used += 1
     for field in ("limits", "excl", "reduc", "feat"):
         items = [x for x in (llm.get(field) or []) if _is_sentence(x, 20)]
-        if items and (len(items) >= len(rule.get(field) or []) or not (rule.get(field) or [])):
+        if items and (len(items) >= len(merged.get(field) or []) or not (merged.get(field) or [])):
             merged[field] = items[:7]
             changed += 1
+            llm_used += 1
     bens: list[dict] = []
     for b in llm.get("benefits") or []:
         if not _benefit_name_ok(b.get("n") or ""):
@@ -546,15 +550,18 @@ def merge_fields(rule: dict, llm: dict) -> tuple[dict, int]:
         if b.get("a") and _amount_ok(b["a"]):
             item["a"] = b["a"]
         bens.append(item)
-    if len(bens) >= 3 and len(bens) >= len(rule.get("benefits") or []):
+    if len(bens) >= 3 and len(bens) >= len(merged.get("benefits") or []):
         merged["benefits"] = bens[:10]
         changed += 1
+        llm_used += 1
     spec = dict(rule.get("spec") or {})
     for key, v in (llm.get("spec") or {}).items():
         if v and not spec.get(key):
             spec[key] = [v] if key in ("pay", "term") else v
     merged["spec"] = spec
-    return merged, changed
+    if spec != (rule.get("spec") or {}):
+        llm_used += 1
+    return merged, changed, llm_used
 
 
 # ---------------------------------------------------------------- 대상 선정
@@ -761,13 +768,16 @@ def run(args) -> int:
             run_rec["no_gain"] += 1
             log(f"  - {r['k']} 검증 통과 {verifier.ok_items}/{verifier.attempted}건 — 규칙 요약 유지 ({secs:.0f}s)")
             continue
-        merged, changed = merge_fields(r["summary"], llm)
+        empty = {"lead": "", "elig": [], "benefits": [], "limits": [], "excl": [],
+                 "reduc": [], "feat": [], "spec": {}}
+        base_clean, _, _ = merge_fields(r["summary"], empty)   # 정리만 한 규칙 기준선
+        base_score = ps.score(base_clean)
+        merged, changed, llm_used = merge_fields(r["summary"], llm)
         new_score = ps.score(merged)
-        base = r["summary"]
-        rule_lead = (base.get("lead") or "").strip()
-        if rule_lead and HEADER_TAIL.search(rule_lead.replace(" ", "")):
-            base = {**base, "lead": ""}      # 머리글 lead 를 비우는 것은 퇴행이 아니다
-        base_score = ps.score(base)
+        if llm_used == 0 and (r["summary"].get("src") or {}).get("method") != "llm":
+            run_rec["no_gain"] += 1
+            log(f"  - {r['k']} LLM 기여 없음 — 손대지 않음 ({secs:.0f}s)")
+            continue
         if changed == 0 or new_score < base_score:
             run_rec["no_gain"] += 1
             log(f"  - {r['k']} 점수 하락 {base_score}→{new_score} — 규칙 요약 유지")
