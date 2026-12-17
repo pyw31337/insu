@@ -327,7 +327,7 @@ class Verifier:
             return False
         return True
 
-    def check(self, item: str, field: str, min_len: int = 8) -> bool:
+    def check(self, item: str, field: str, min_len: int = 8, need_space: bool = True) -> bool:
         item = (item or "").strip()
         self.attempted += 1
         if len(item) < min_len or len(item) > 400:
@@ -338,6 +338,11 @@ class Verifier:
             return False
         if not self.numbers_ok(item):
             self._drop(field, item, "num")
+            return False
+        # 화면에 그대로 보이는 문장은 띄어쓰기가 살아 있어야 한다(공백 없는 PDF 원문 그대로는
+        # 읽을 수 없어 사이트에 내보내지 않는다). 담보 이름·금액은 예외.
+        if need_space and space_ratio(item) < NOSPACE_RATIO:
+            self._drop(field, item, "nospace")
             return False
         self.ok_items += 1
         return True
@@ -368,7 +373,7 @@ def verify_output(out: dict, verifier: Verifier) -> dict:
         n = (b.get("n") or "").strip()
         if not n or len(n) > 40:
             continue
-        if not verifier.check(n, "benefit.n", 2):
+        if not verifier.check(n, "benefit.n", 2, need_space=False):
             continue
         item = {"n": n}
         d = (b.get("d") or "").strip()
@@ -390,24 +395,76 @@ def verify_output(out: dict, verifier: Verifier) -> dict:
     return res
 
 
+SENT_END = re.compile(r"(습니다|합니다|됩니다|입니다|니다|이다|한다|된다|있다|없다|음|함|임|되|함\.)$")
+HEADER_TAIL = re.compile(r"(상품요약서|요약서|약관|특약|상품)$")
+
+
+CLAUSE_END = re.compile(r"(경우|때|시|바랍니다|경우에|경우에는)$")
+
+
+def _clause_ok(x: str, min_len: int = 15) -> bool:
+    """지급사유 조각 — '…받은 경우' 처럼 조건절로 끝나는 요약서 표준 문형을 허용한다."""
+    x = (x or "").strip()
+    if len(x) < min_len or len(x) > 320 or not re.search(r"[가-힣]", x):
+        return False
+    return bool(CLAUSE_END.search(norm_text(x)))
+
+
+def _is_sentence(x: str, min_len: int = 20) -> bool:
+    """요약 카드에 쓸 수 있는 완결 문장인가 — 표 머리글·조각·라벨은 버린다."""
+    x = (x or "").strip()
+    if len(x) < min_len or len(x) > 320:
+        return False
+    if x.startswith((":", "：", "·", "-", "▶", "●", "※", "(", "[")):
+        return False
+    if HEADER_TAIL.search(x.replace(" ", "")):
+        return False
+    if not re.search(r"[가-힣]", x):
+        return False
+    return bool(SENT_END.search(x.replace(" ", ""))) or len(x) >= 40
+
+
+def _amount_ok(a: str) -> bool:
+    """지급금액 칸 — 숫자·%·'가입금액' 이 있는 표기만 (담보 이름 조각이 들어오는 경우가 있다)."""
+    a = (a or "").strip()
+    return bool(a) and len(a) <= 40 and bool(re.search(r"\d|%|가입금액|전액|한도", a))
+
+
 def merge_fields(rule: dict, llm: dict) -> tuple[dict, int]:
-    """규칙 요약 위에 검증된 LLM 항목을 얹는다. 빈 필드는 규칙 값을 유지."""
+    """규칙 요약 위에 검증 통과 + 모양이 갖춰진 LLM 항목만 얹는다(필드별 퇴행 방지).
+
+    LLM 은 담보·스펙을 잘 채우지만 머리글을 lead 로, 표 참조를 가입대상으로 내놓기도 한다.
+    그래서 필드마다 모양 검사를 두고, 규칙 값이 더 나으면 규칙 값을 유지한다.
+    """
     merged = dict(rule)
     changed = 0
-    if llm.get("lead") and llm["lead"] != (rule.get("lead") or ""):
-        merged["lead"] = llm["lead"]
+    lead = (llm.get("lead") or "").strip()
+    if (not (rule.get("lead") or "").strip()) and _is_sentence(lead, 25):
+        merged["lead"] = lead          # 규칙 lead 가 비었을 때만 (머리글 오승격 방지)
         changed += 1
-    for field in ("elig", "limits", "excl", "reduc", "feat"):
-        if llm.get(field):
-            if llm[field] != (rule.get(field) or []):
-                changed += 1
-            merged[field] = llm[field][:7]
-    if llm.get("benefits"):
-        merged["benefits"] = llm["benefits"][:10]
+    elig = [x for x in (llm.get("elig") or []) if _is_sentence(x, 12) and len(x) <= 200]
+    if len(elig) >= 2 and len(elig) >= len(rule.get("elig") or []):
+        merged["elig"] = elig[:5]
+        changed += 1
+    for field in ("limits", "excl", "reduc", "feat"):
+        items = [x for x in (llm.get(field) or []) if _is_sentence(x, 20)]
+        if items and (len(items) >= len(rule.get(field) or []) or not (rule.get(field) or [])):
+            merged[field] = items[:7]
+            changed += 1
+    bens: list[dict] = []
+    for b in llm.get("benefits") or []:
+        item = {"n": b["n"]}
+        if b.get("d") and (_is_sentence(b["d"], 20) or _clause_ok(b["d"], 15)):
+            item["d"] = b["d"]
+        if b.get("a") and _amount_ok(b["a"]):
+            item["a"] = b["a"]
+        bens.append(item)
+    if len(bens) >= 3 and len(bens) >= len(rule.get("benefits") or []):
+        merged["benefits"] = bens[:10]
         changed += 1
     spec = dict(rule.get("spec") or {})
     for key, v in (llm.get("spec") or {}).items():
-        if v:
+        if v and not spec.get(key):
             spec[key] = [v] if key in ("pay", "term") else v
     merged["spec"] = spec
     return merged, changed
