@@ -433,7 +433,7 @@ def verify_output(out: dict, verifier: Verifier) -> dict:
     return res
 
 
-SENT_END = re.compile(r"(습니다|합니다|됩니다|입니다|니다|이다|한다|된다|있다|없다|음|함|임|되|함\.)$")
+SENT_END = re.compile(r"(습니다|합니다|됩니다|입니다|니다|이다|한다|된다|있다|없다|음|함|임)[).]?$")
 HEADER_TAIL = re.compile(r"(상품요약서|요약서|약관|특약|상품)$")
 
 
@@ -448,10 +448,15 @@ def _clause_ok(x: str, min_len: int = 15) -> bool:
     return bool(CLAUSE_END.search(norm_text(x)))
 
 
+QA_HEAD = re.compile(r"^[QAqa]\s*[.:：)]|무엇인가요|\?$")
+
+
 def _is_sentence(x: str, min_len: int = 20) -> bool:
-    """요약 카드에 쓸 수 있는 완결 문장인가 — 표 머리글·조각·라벨은 버린다."""
+    """요약 카드에 쓸 수 있는 완결 문장인가 — 표 머리글·Q&A 질문·조각·라벨은 버린다."""
     x = (x or "").strip()
     if len(x) < min_len or len(x) > 320:
+        return False
+    if QA_HEAD.search(x.split("\n")[0][:80]):
         return False
     if x.startswith((":", "：", "·", "-", "▶", "●", "※", "(", "[")):
         return False
@@ -459,7 +464,29 @@ def _is_sentence(x: str, min_len: int = 20) -> bool:
         return False
     if not re.search(r"[가-힣]", x):
         return False
+    if re.search(r"[(\[“‘,·]$", x) or re.match(r"^[)\]”’]", x):
+        return False        # 잘린 문장(따옴표·괄호가 열린 채 끝남)
+    if x.count("“") != x.count("”") or x.count("(") != x.count(")"):
+        return False
     return bool(SENT_END.search(x.replace(" ", ""))) or len(x) >= 40
+
+
+BEN_BAD = re.compile(r"해약|환급|금리|이율|배당|납입|보험료|무심사|간편심사|특이사항|유의|구성|예시|"
+                     r"자격|제한|종류|가입|청약|고지|약관")
+BEN_GOOD = re.compile(r"진단|수술|입원|치료|보장|지급|배상|사망|후유|장해|간병|요양|연금|비용|일당|"
+                      r"자금|급여|보험금|실손|항암|골절|화상|휴업|소득")
+
+
+def _benefit_name_ok(n: str) -> bool:
+    """담보 이름 — 상품 구조 라벨(해약환급금·금리확정형·무심사)은 담보가 아니다."""
+    n = (n or "").strip()
+    if len(n) < 2 or len(n) > 32:
+        return False
+    bad = BEN_BAD.search(n)
+    good = BEN_GOOD.search(n)
+    if bad and not (good and good.start() < 8):
+        return False
+    return True
 
 
 def _amount_ok(a: str) -> bool:
@@ -476,10 +503,25 @@ def merge_fields(rule: dict, llm: dict) -> tuple[dict, int]:
     """
     merged = dict(rule)
     changed = 0
+    if (rule.get("src") or {}).get("method") == "llm":
+        # 앞선 LLM 승급이 남긴 조각·머리글은 '규칙 결과'가 아니므로 빈 값으로 본다
+        for field in ("elig", "limits", "excl", "reduc", "feat"):
+            items = [x for x in (rule.get(field) or []) if _is_sentence(x, 12)]
+            if len(items) != len(rule.get(field) or []):
+                merged[field] = items
+                changed += 1
+        bens = [b for b in (rule.get("benefits") or []) if _benefit_name_ok(b.get("n") or "")]
+        if len(bens) != len(rule.get("benefits") or []):
+            merged["benefits"] = bens      # 구조 라벨이 담보로 들어간 앞선 승급을 걷어낸다
+            changed += 1
     lead = (llm.get("lead") or "").strip()
     rule_lead = (rule.get("lead") or "").strip()
     if rule_lead and HEADER_TAIL.search(rule_lead.replace(" ", "")):
         rule_lead = ""              # 이전 승급이 머리글을 lead 로 넣어 둔 경우 — 비운다(개선)
+        merged["lead"] = ""
+        changed += 1
+    if rule_lead and not _is_sentence(rule_lead, 15):
+        rule_lead = ""                 # 앞선 승급이 남긴 질문·조각 lead 도 비운다
         merged["lead"] = ""
         changed += 1
     if (not rule_lead) and _is_sentence(lead, 25):
@@ -496,6 +538,8 @@ def merge_fields(rule: dict, llm: dict) -> tuple[dict, int]:
             changed += 1
     bens: list[dict] = []
     for b in llm.get("benefits") or []:
+        if not _benefit_name_ok(b.get("n") or ""):
+            continue
         item = {"n": b["n"]}
         if b.get("d") and (_is_sentence(b["d"], 20) or _clause_ok(b["d"], 15)):
             item["d"] = b["d"]
