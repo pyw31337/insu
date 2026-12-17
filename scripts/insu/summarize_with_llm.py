@@ -580,6 +580,9 @@ def run(args) -> int:
             if isinstance(e, urllib.error.URLError):
                 time.sleep(3)
             continue
+        if args.debug:
+            log(f"  [debug] {r['k']} 프롬프트 {len(prompt)}자 · {secs:.1f}s · 원문 {text_src} {len(text)}자 · 표 {len(tables)}")
+            log("  [debug] raw: " + raw.replace("\n", " ")[:1400])
         out = parse_json_obj(raw)
         if not out:
             run_rec["llm_failed"] += 1
@@ -592,6 +595,9 @@ def run(args) -> int:
         used = sum(len(v) if isinstance(v, list) else (1 if v else 0) for v in
                    [llm["elig"], llm["benefits"], llm["limits"], llm["excl"], llm["reduc"],
                     llm["feat"], llm["lead"]])
+        if args.debug:
+            log("  [debug] verified: " + json.dumps(llm, ensure_ascii=False)[:1200])
+            log("  [debug] dropped: " + " | ".join(verifier.dropped[:12]))
         rate = verifier.ok_items / max(verifier.attempted, 1)
         if used < MIN_ITEMS or (verifier.attempted >= 4 and rate < MIN_VERIFY_RATE):
             run_rec["no_gain"] += 1
@@ -675,6 +681,7 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="첫 대상의 프롬프트만 출력")
     ap.add_argument("--stats", action="store_true", help="대상 규모만 집계")
     ap.add_argument("--index", action="store_true", help="공백 비율 색인만 갱신(클라우드)")
+    ap.add_argument("--debug", action="store_true", help="문서마다 프롬프트·원본 응답·버린 항목을 찍는다")
     ap.add_argument("--refresh", action="store_true", help="이미 llm 으로 승급된 상품도 다시")
     ap.add_argument("--only", default="", help="상품 키 하나만")
     ap.add_argument("--k", action="append", default=[], help="상품 키 여러 개(반복)")
