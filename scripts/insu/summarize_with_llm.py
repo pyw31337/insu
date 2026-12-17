@@ -57,7 +57,6 @@ MAX_TABLES = 3           # 넣는 표 개수
 MAX_TABLE_ROWS = 14      # 표 하나의 행 상한
 NOSPACE_RATIO = 0.06     # 이보다 공백이 적으면 '공백 없는 PDF'
 MIN_ITEMS = 2            # 검증 통과 항목이 이보다 적으면 규칙 요약 유지
-MIN_VERIFY_RATE = 0.5    # 검증 통과율이 이보다 낮으면 LLM 결과를 쓰지 않는다
 
 NUM_RE = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?")
 UNIT_VALUE = {"억": 100_000_000, "만": 10_000, "천": 1_000}
@@ -274,6 +273,45 @@ def ollama_chat(base: str, model: str, prompt: str, timeout: int, keep_alive: st
     return ((out.get("message") or {}).get("content") or ""), time.time() - t0
 
 
+def repair_json(raw: str) -> dict:
+    """num_predict 로 잘린 JSON 을 닫아서라도 살린다 — 남은 필드는 어차피 검증을 거친다."""
+    text = (raw or "").strip()
+    if not text.startswith("{"):
+        return {}
+    out: list[str] = []
+    in_str = False
+    esc = False
+    stack: list[str] = []
+    for ch in text:
+        out.append(ch)
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch in "{[":
+            stack.append(ch)
+        elif ch in "}]" and stack:
+            stack.pop()
+    if in_str:
+        out.append('"')
+    tail = "".join(out).rstrip()
+    if tail.endswith(","):
+        tail = tail[:-1]
+    for opener in reversed(stack):
+        tail += "}" if opener == "{" else "]"
+    try:
+        obj = json.loads(tail)
+        return obj if isinstance(obj, dict) else {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
 def parse_json_obj(raw: str) -> dict:
     raw = (raw or "").strip()
     if raw.startswith("```"):
@@ -290,7 +328,7 @@ def parse_json_obj(raw: str) -> dict:
             obj = json.loads(m.group(0))
             return obj if isinstance(obj, dict) else {}
         except Exception:  # noqa: BLE001
-            return {}
+            return repair_json(m.group(0))
 
 
 # ---------------------------------------------------------------- 검증
@@ -439,7 +477,12 @@ def merge_fields(rule: dict, llm: dict) -> tuple[dict, int]:
     merged = dict(rule)
     changed = 0
     lead = (llm.get("lead") or "").strip()
-    if (not (rule.get("lead") or "").strip()) and _is_sentence(lead, 25):
+    rule_lead = (rule.get("lead") or "").strip()
+    if rule_lead and HEADER_TAIL.search(rule_lead.replace(" ", "")):
+        rule_lead = ""              # 이전 승급이 머리글을 lead 로 넣어 둔 경우 — 비운다(개선)
+        merged["lead"] = ""
+        changed += 1
+    if (not rule_lead) and _is_sentence(lead, 25):
         merged["lead"] = lead          # 규칙 lead 가 비었을 때만 (머리글 오승격 방지)
         changed += 1
     elig = [x for x in (llm.get("elig") or []) if _is_sentence(x, 12) and len(x) <= 200]
@@ -637,13 +680,20 @@ def run(args) -> int:
         tables = tables_of(sha, r["summary"])
         prompt = build_prompt(r["summary"], text, tables)
         run_rec["tried"] += 1
-        try:
-            raw, secs = ollama_chat(args.base, args.model, prompt, args.timeout, args.keep_alive)
-        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError) as e:
-            run_rec["llm_failed"] += 1
-            log(f"  ! {r['k']} ollama 오류: {str(e)[:120]}")
-            if isinstance(e, urllib.error.URLError):
-                time.sleep(3)
+        raw, secs = "", 0.0
+        for attempt in (1, 2):
+            try:
+                raw, secs = ollama_chat(args.base, args.model, prompt, args.timeout, args.keep_alive)
+                break
+            except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError) as e:
+                if attempt == 1:      # GPU 메모리 부족·일시 오류는 모델이 내려간 뒤 다시 된다
+                    log(f"  · {r['k']} ollama 오류({str(e)[:80]}) — 15초 뒤 재시도")
+                    time.sleep(15)
+                    continue
+                run_rec["llm_failed"] += 1
+                log(f"  ! {r['k']} ollama 오류: {str(e)[:120]}")
+                raw = ""
+        if not raw:
             continue
         if args.debug:
             log(f"  [debug] {r['k']} 프롬프트 {len(prompt)}자 · {secs:.1f}s · 원문 {text_src} {len(text)}자 · 표 {len(tables)}")
@@ -663,16 +713,20 @@ def run(args) -> int:
         if args.debug:
             log("  [debug] verified: " + json.dumps(llm, ensure_ascii=False)[:1200])
             log("  [debug] dropped: " + " | ".join(verifier.dropped[:12]))
-        rate = verifier.ok_items / max(verifier.attempted, 1)
-        if used < MIN_ITEMS or (verifier.attempted >= 4 and rate < MIN_VERIFY_RATE):
+        if used < MIN_ITEMS:
             run_rec["no_gain"] += 1
             log(f"  - {r['k']} 검증 통과 {verifier.ok_items}/{verifier.attempted}건 — 규칙 요약 유지 ({secs:.0f}s)")
             continue
         merged, changed = merge_fields(r["summary"], llm)
         new_score = ps.score(merged)
-        if new_score < (r["summary"].get("score") or 0) - 2:
+        base = r["summary"]
+        rule_lead = (base.get("lead") or "").strip()
+        if rule_lead and HEADER_TAIL.search(rule_lead.replace(" ", "")):
+            base = {**base, "lead": ""}      # 머리글 lead 를 비우는 것은 퇴행이 아니다
+        base_score = ps.score(base)
+        if changed == 0 or new_score < base_score:
             run_rec["no_gain"] += 1
-            log(f"  - {r['k']} 점수 하락 {r['summary'].get('score')}→{new_score} — 규칙 요약 유지")
+            log(f"  - {r['k']} 점수 하락 {base_score}→{new_score} — 규칙 요약 유지")
             continue
         merged["src"] = dict(r["summary"].get("src") or {})
         merged["src"]["method"] = "llm"
