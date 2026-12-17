@@ -1,0 +1,601 @@
+#!/usr/bin/env python3
+"""상품 요약 LLM 승급 — 집 아이맥의 로컬 Ollama 로 요약서를 다시 읽혀 구조화 요약을 올린다.
+
+2026-12-18 신설. 배경(`docs/INSURANCE_PDF_ANALYSIS.md` §4):
+규칙 파서로 더 못 올리는 두 구간이 있다. ① 글자 사이 공백이 아예 없는 PDF(표본 16%,
+`space_ratio < 0.06`) ② 담보/지급사유/지급금액 열이 병합된 표·특약 20개 넘는 생보 요약서처럼
+표만 보고는 "무엇이 핵심 보장인가"를 정하기 어려운 문서. 여기서는 그 문서들만 골라
+요약서 텍스트(최대 6,000자)와 표 JSON 을 Ollama 에 보내고, **원문에 없는 말은 버리는 검증**을
+통과한 항목만 `src.method="llm"` 으로 저장한다.
+
+검증(환각 방지) — 통과한 항목만 쓴다
+1. 문장: 공백을 지운 뒤 원문(텍스트+표+구획)의 부분 문자열이어야 한다.
+2. 숫자: 문장 안의 모든 숫자가 원문 숫자에 있고, `1억 2,000만원` 같은 금액은 환산값도 원문에 있어야 한다.
+3. 항목이 하나도 안 남거나 검증 통과율이 낮으면 규칙 요약을 그대로 둔다(퇴행 금지).
+4. 규칙 결과와 크게 다르면 `review=true` 로 표시한다(사람 검수 대상).
+
+실행 (집 아이맥 — Ollama 가 127.0.0.1:11434 에서 돈다)
+    python3 scripts/insu/summarize_with_llm.py --stats                 # 대상 규모만 본다
+    python3 scripts/insu/summarize_with_llm.py --limit 3 --dry-run      # 프롬프트만 확인
+    python3 scripts/insu/summarize_with_llm.py --limit 3 --write        # 소량 검증
+    python3 scripts/insu/summarize_with_llm.py --limit 400 --write --budget-seconds 5400   # 일일 배치
+
+산출물
+    data/site/summary/<k>.json   같은 스키마 + `src.method="llm"`, `src.llm={...}`
+    data/insu/llm_summary_state.json   실행 이력(최근 20회) — 일일 배치가 모니터링에 쓴다
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import unicodedata
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "data"
+SITE_SUMMARY = DATA / "site" / "summary"
+TEXT_DIR = DATA / "insu" / "document_text"
+RAW_DIR = DATA / "insu" / "raw_documents"
+STATE = DATA / "insu" / "llm_summary_state.json"
+ARCHIVE_BRANCH = "origin/insu-archive"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import product_summary as ps  # noqa: E402
+
+MAX_TEXT = 6000          # 프롬프트에 넣는 원문 길이 상한
+MAX_TABLES = 3           # 넣는 표 개수
+MAX_TABLE_ROWS = 14      # 표 하나의 행 상한
+NOSPACE_RATIO = 0.06     # 이보다 공백이 적으면 '공백 없는 PDF'
+MIN_ITEMS = 2            # 검증 통과 항목이 이보다 적으면 규칙 요약 유지
+MIN_VERIFY_RATE = 0.5    # 검증 통과율이 이보다 낮으면 LLM 결과를 쓰지 않는다
+
+NUM_RE = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?")
+UNIT_VALUE = {"억": 100_000_000, "만": 10_000, "천": 1_000}
+
+
+# ---------------------------------------------------------------- 공통
+def log(msg: str) -> None:
+    print(msg, flush=True)
+
+
+def load_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return default
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def norm_text(s: str) -> str:
+    """비교용 정규화 — NFKC + 모든 공백 제거. 표기가 같은지만 본다."""
+    s = unicodedata.normalize("NFKC", s or "")
+    return re.sub(r"[\s\u200b\u00a0]+", "", s)
+
+
+def nums_in(s: str) -> set[str]:
+    """숫자 토큰(쉼표 제거) 집합."""
+    return {m.group(0).replace(",", "") for m in NUM_RE.finditer(s or "")}
+
+
+def won_values(s: str) -> set[int]:
+    """`1억 2,000만원` → 120000000 처럼 금액 표기를 환산한 값 집합."""
+    out: set[int] = set()
+    for m in re.finditer(r"(\d+(?:,\d{3})*(?:\.\d+)?)\s*(억|만|천)", s or ""):
+        try:
+            out.add(int(float(m.group(1).replace(",", "")) * UNIT_VALUE[m.group(2)]))
+        except ValueError:
+            continue
+    return out
+
+
+def space_ratio(text: str) -> float:
+    """한글 글자 수 대비 공백 수 — 공백 없는 PDF 판별(분석 문서와 같은 정의)."""
+    ko = len(re.findall(r"[가-힣]", text or ""))
+    return (text or "").count(" ") / max(ko, 1)
+
+
+# ---------------------------------------------------------------- 입력 만들기
+def doc_text(sha: str, summary: dict) -> tuple[str, str]:
+    """요약서 텍스트 — 조판 복원(PDF) → 로컬 텍스트 → 아카이브 → 규칙 구획 순.
+
+    LLM 에 넣는 것은 '원문에서 복원한 텍스트'다. 검증도 같은 텍스트를 기준으로 한다.
+    """
+    raw = RAW_DIR / f"{sha}.bin"
+    if sha and raw.exists():
+        try:
+            blocks = ps._blocks_from_pdf(raw)
+            parts: list[str] = []
+            for b in blocks:
+                if b["t"] == "p":
+                    parts.append(b["text"])
+                elif b["t"] == "h":
+                    parts.append(f"\n[{b['text']}]")
+            text = "\n".join(parts).strip()
+            if len(text) >= 200:
+                return text, "pdf"
+        except Exception:  # noqa: BLE001  (pymupdf 없음·깨진 PDF)
+            pass
+    if sha:
+        p = TEXT_DIR / f"{sha}.txt"
+        if p.exists():
+            try:
+                text = p.read_text(encoding="utf-8", errors="ignore").strip()
+                if text:
+                    return text, "text"
+            except Exception:  # noqa: BLE001
+                pass
+        try:
+            p = subprocess.run(["git", "show", f"{ARCHIVE_BRANCH}:insu/document_text/{sha}.txt"],
+                               cwd=ROOT, capture_output=True, timeout=30)
+            if p.returncode == 0 and p.stdout:
+                return p.stdout.decode("utf-8", "ignore").strip(), "archive"
+        except Exception:  # noqa: BLE001
+            pass
+    # 마지막 수단 — 규칙 파서가 되살린 구획(문단+표)
+    parts = [sec.get("h") or "" for sec in summary.get("sections") or []]
+    for sec in summary.get("sections") or []:
+        parts.extend(sec.get("p") or [])
+    text = "\n".join(x for x in parts if x).strip()
+    return text, "sections"
+
+
+def tables_of(sha: str, summary: dict) -> list[list[list[str]]]:
+    """표 JSON — PDF 표를 먼저, 없으면 규칙 구획의 표."""
+    out: list[list[list[str]]] = []
+    raw = RAW_DIR / f"{sha}.bin"
+    if sha and raw.exists():
+        try:
+            for b in ps._blocks_from_pdf(raw):
+                if b["t"] != "tb":
+                    continue
+                rows = [[c for c in r if c][:5] for r in b["rows"]]
+                rows = [r for r in rows if len(r) >= 2]
+                if len(rows) >= 2:
+                    out.append(rows[:MAX_TABLE_ROWS])
+                if len(out) >= MAX_TABLES:
+                    return out
+        except Exception:  # noqa: BLE001
+            out = []
+    if not out:
+        for sec in summary.get("sections") or []:
+            for tb in sec.get("t") or []:
+                rows = [[c for c in r if c][:5] for r in tb]
+                rows = [r for r in rows if len(r) >= 2]
+                if len(rows) >= 2:
+                    out.append(rows[:MAX_TABLE_ROWS])
+                if len(out) >= MAX_TABLES:
+                    return out
+    return out
+
+
+def needs_llm(summary: dict, text: str) -> str:
+    """LLM 이 필요한 문서인가 — 이유 문자열 또는 빈 문자열."""
+    if (summary.get("src") or {}).get("match") == "other":
+        return ""       # 남의 상품 요약서는 손대지 않는다
+    if len(norm_text(text)) < 200:
+        return ""
+    ratio = space_ratio(text)
+    bens = len(summary.get("benefits") or [])
+    rows = sum(len(tb) for sec in summary.get("sections") or [] for tb in (sec.get("t") or []))
+    if ratio < NOSPACE_RATIO:
+        return "nospace"
+    if bens < 3:
+        return "coarse"          # 핵심 보장을 못 뽑았다
+    if rows >= 8 and bens < 6:
+        return "coarse-table"    # 표는 큰데 담보 행을 못 읽었다
+    return ""
+
+
+def sale_rank(summary: dict) -> int:
+    """최근 판매분 먼저 — 1년 안 0, 그 밖 1, 판매기간 없음 2."""
+    sale = (summary.get("src") or {}).get("sale") or ""
+    if not re.match(r"^\d{4}-\d{2}-\d{2}", sale):
+        return 2
+    try:
+        d = datetime.strptime(sale[:10], "%Y-%m-%d")
+    except ValueError:
+        return 2
+    return 0 if d >= datetime.now() - timedelta(days=365) else 1
+
+
+# ---------------------------------------------------------------- 프롬프트
+PROMPT = """당신은 한국 보험 상품요약서를 읽고 구조화하는 도구입니다.
+
+규칙:
+- 원문에 적힌 문장만 그대로 골라 쓰세요. 요약·의역·추측·새 문장은 금지입니다.
+- 띄어쓰기가 빠진 원문은 읽기 좋게 띄어쓰기만 되살려도 됩니다. 단어를 바꾸지 마세요.
+- 숫자·금액·비율은 원문 표기 그대로 쓰세요. 없는 숫자를 만들면 그 항목은 버려집니다.
+- 원문에 없는 항목은 빈 배열 "" 로 두세요. 억지로 채우지 마세요.
+
+아래 JSON 형식만 출력하세요.
+{"lead":"상품을 한 문장으로 소개하는 원문 문장",
+ "elig":["가입 대상 문장"],
+ "benefits":[{"n":"담보·보장 이름","a":"지급금액(예: 1억원, 가입금액의 100%)","d":"지급사유 원문 문장"}],
+ "limits":["지급 한도·자기부담금 문장"],
+ "excl":["보장하지 않는 경우(면책) 문장"],
+ "reduc":["감액·대기기간 문장"],
+ "feat":["상품 특이사항 문장"],
+ "spec":{"age":"가입연령","pay":"납입기간","term":"보험기간","renew":"갱신주기"}}
+
+각 배열은 최대 7개, 문장은 완결된 형태로 쓰세요.
+
+=== 상품 ===
+__PRODUCT__
+=== 원문 텍스트 ===
+__TEXT__
+=== 표 (행 단위 JSON) ===
+__TABLES__
+"""
+
+
+def build_prompt(summary: dict, text: str, tables: list[list[list[str]]]) -> str:
+    body = text[:MAX_TEXT]
+    tabs = json.dumps(tables, ensure_ascii=False) if tables else "[]"
+    if len(tabs) > 2500:
+        tabs = tabs[:2500] + " …"
+    name = (summary.get("src") or {}).get("doc") or summary.get("k") or ""
+    kind = (summary.get("src") or {}).get("kind") or ""
+    return (PROMPT.replace("__PRODUCT__", f"{name} ({kind})".strip())
+            .replace("__TEXT__", body).replace("__TABLES__", tabs))
+
+
+# ---------------------------------------------------------------- Ollama
+def ollama_chat(base: str, model: str, prompt: str, timeout: int, keep_alive: str) -> tuple[str, float]:
+    payload = {
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "stream": False,
+        "format": "json",
+        "keep_alive": keep_alive,
+        "options": {"temperature": 0, "top_p": 0.9, "num_ctx": 8192, "num_predict": 1600},
+    }
+    req = urllib.request.Request(base.rstrip("/") + "/api/chat",
+                                 data=json.dumps(payload).encode(),
+                                 headers={"Content-Type": "application/json"})
+    t0 = time.time()
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        out = json.loads(r.read().decode())
+    return ((out.get("message") or {}).get("content") or ""), time.time() - t0
+
+
+def parse_json_obj(raw: str) -> dict:
+    raw = (raw or "").strip()
+    if raw.startswith("```"):
+        raw = re.sub(r"^```[a-zA-Z]*\s*", "", raw)
+        raw = re.sub(r"```\s*$", "", raw).strip()
+    try:
+        obj = json.loads(raw)
+        return obj if isinstance(obj, dict) else {}
+    except Exception:  # noqa: BLE001
+        m = re.search(r"\{.*\}", raw, re.S)
+        if not m:
+            return {}
+        try:
+            obj = json.loads(m.group(0))
+            return obj if isinstance(obj, dict) else {}
+        except Exception:  # noqa: BLE001
+            return {}
+
+
+# ---------------------------------------------------------------- 검증
+class Verifier:
+    """원문 부분 문자열·숫자 일치 검사. 통과한 항목만 통과시킨다."""
+
+    def __init__(self, text: str, tables: list[list[list[str]]], summary: dict):
+        parts = [text, json.dumps(tables, ensure_ascii=False)]
+        for sec in summary.get("sections") or []:
+            parts.append(sec.get("h") or "")
+            parts.extend(sec.get("p") or [])
+        self.src_norm = norm_text("\n".join(parts))
+        self.src_digits = re.sub(r"[,\s]", "", unicodedata.normalize("NFKC", "\n".join(parts)))
+        self.src_won = won_values("\n".join(parts)) | won_values(text)
+        self.ok_items = 0
+        self.attempted = 0
+        self.dropped: list[str] = []
+
+    def numbers_ok(self, item: str) -> bool:
+        for m in NUM_RE.finditer(item or ""):
+            token = m.group(0).replace(",", "")
+            if token not in self.src_digits:
+                return False
+        for m in re.finditer(r"(\d+(?:,\d{3})*)\s*(억|만|천)", item or ""):
+            try:
+                val = int(float(m.group(1).replace(",", "")) * UNIT_VALUE[m.group(2)])
+            except ValueError:
+                return False
+            if val in self.src_won:
+                continue
+            # 원문이 '100,000,000원'처럼 풀어 쓴 경우
+            if str(val) in self.src_digits:
+                continue
+            return False
+        return True
+
+    def check(self, item: str, field: str, min_len: int = 8) -> bool:
+        item = (item or "").strip()
+        self.attempted += 1
+        if len(item) < min_len or len(item) > 400:
+            self._drop(field, item, "len")
+            return False
+        if norm_text(item) not in self.src_norm:
+            self._drop(field, item, "nosrc")
+            return False
+        if not self.numbers_ok(item):
+            self._drop(field, item, "num")
+            return False
+        self.ok_items += 1
+        return True
+
+    def _drop(self, field: str, item: str, why: str) -> None:
+        if len(self.dropped) < 40:
+            self.dropped.append(f"{field}:{why}:{item[:80]}")
+
+
+def verify_output(out: dict, verifier: Verifier) -> dict:
+    """LLM 출력 → 검증 통과 항목만 남긴 필드 묶음."""
+    res: dict = {"lead": "", "elig": [], "benefits": [], "limits": [], "excl": [],
+                 "reduc": [], "feat": [], "spec": {}}
+    lead = (out.get("lead") or "").strip() if isinstance(out.get("lead"), str) else ""
+    if lead and verifier.check(lead, "lead", 15):
+        res["lead"] = lead
+    for field, min_len in (("elig", 10), ("limits", 12), ("excl", 15), ("reduc", 12), ("feat", 15)):
+        vals = out.get(field) or []
+        if isinstance(vals, str):
+            vals = [vals]
+        for v in vals[:7]:
+            if isinstance(v, str) and verifier.check(v, field, min_len):
+                res[field].append(v.strip())
+    bens = out.get("benefits") or []
+    for b in bens[:10]:
+        if not isinstance(b, dict):
+            continue
+        n = (b.get("n") or "").strip()
+        if not n or len(n) > 40:
+            continue
+        if not verifier.check(n, "benefit.n", 2):
+            continue
+        item = {"n": n}
+        d = (b.get("d") or "").strip()
+        if d and verifier.check(d, "benefit.d", 12):
+            item["d"] = d
+        a = (b.get("a") or "").strip()
+        if a and len(a) <= 40 and verifier.numbers_ok(a):
+            # 금액 표기는 표·본문에 있는 숫자만 (문장 부분 문자열 검사는 너무 엄격)
+            if not a or norm_text(a) in verifier.src_norm or nums_in(a) & nums_in(verifier.src_digits):
+                item["a"] = a
+        res["benefits"].append(item)
+    spec = out.get("spec") if isinstance(out.get("spec"), dict) else {}
+    for key in ("age", "pay", "term", "renew"):
+        v = spec.get(key)
+        if isinstance(v, list):
+            v = " · ".join(str(x) for x in v if x)
+        if isinstance(v, str) and v.strip() and verifier.check(v.strip(), f"spec.{key}", 2):
+            res["spec"][key] = v.strip()
+    return res
+
+
+def merge_fields(rule: dict, llm: dict) -> tuple[dict, int]:
+    """규칙 요약 위에 검증된 LLM 항목을 얹는다. 빈 필드는 규칙 값을 유지."""
+    merged = dict(rule)
+    changed = 0
+    if llm.get("lead") and llm["lead"] != (rule.get("lead") or ""):
+        merged["lead"] = llm["lead"]
+        changed += 1
+    for field in ("elig", "limits", "excl", "reduc", "feat"):
+        if llm.get(field):
+            if llm[field] != (rule.get(field) or []):
+                changed += 1
+            merged[field] = llm[field][:7]
+    if llm.get("benefits"):
+        merged["benefits"] = llm["benefits"][:10]
+        changed += 1
+    spec = dict(rule.get("spec") or {})
+    for key, v in (llm.get("spec") or {}).items():
+        if v:
+            spec[key] = [v] if key in ("pay", "term") else v
+    merged["spec"] = spec
+    return merged, changed
+
+
+# ---------------------------------------------------------------- 대상 선정
+def cheap_text(summary: dict) -> str:
+    """대상 선정용 경량 텍스트 — 로컬 텍스트 파일만 보고, 없으면 규칙 구획으로 대신한다.
+
+    PDF 조판 파싱은 비싸므로(3천 건 처리에 수 분) 후보를 고른 뒤 실제 프롬프트를 만들 때만 쓴다.
+    """
+    sha = (summary.get("src") or {}).get("sha") or ""
+    if sha:
+        p = TEXT_DIR / f"{sha}.txt"
+        if p.exists():
+            try:
+                with p.open(encoding="utf-8", errors="ignore") as fh:
+                    return fh.read(8000)
+            except Exception:  # noqa: BLE001
+                pass
+    parts: list[str] = []
+    for sec in summary.get("sections") or []:
+        parts.append(sec.get("h") or "")
+        parts.extend(sec.get("p") or [])
+    return "\n".join(x for x in parts if x)
+
+
+def candidates(args) -> list[dict]:
+    """승급 대상 상품 — 이유별로 모아 순위를 붙인다(경량 신호만 본다)."""
+    rows: list[dict] = []
+    files = sorted(SITE_SUMMARY.glob("*.json"))
+    if args.only:
+        files = [f for f in files if f.stem == args.only]
+    for f in files:
+        summary = load_json(f, {})
+        k = summary.get("k") or f.stem
+        if not summary.get("k"):
+            continue
+        if (summary.get("src") or {}).get("method") == "llm" and not args.refresh:
+            continue
+        if args.k and k not in args.k:
+            continue
+        text = cheap_text(summary)
+        reason = needs_llm(summary, text)
+        if not reason:
+            continue
+        rows.append({"k": k, "path": f, "summary": summary, "text": text,
+                     "reason": reason, "ratio": round(space_ratio(text), 4),
+                     "sale": sale_rank(summary), "score": summary.get("score") or 0})
+    rows.sort(key=lambda r: (r["sale"], 0 if r["reason"] == "nospace" else 1, r["score"], r["k"]))
+    return rows
+
+
+def stats(args) -> int:
+    rows = candidates(argparse.Namespace(**{**vars(args), "limit": 0}))
+    reasons: dict[str, int] = {}
+    srcs: dict[str, int] = {}
+    for r in rows:
+        reasons[r["reason"]] = reasons.get(r["reason"], 0) + 1
+        sha = (r["summary"].get("src") or {}).get("sha") or ""
+        has_pdf = bool(sha) and (RAW_DIR / f"{sha}.bin").exists()
+        has_txt = bool(sha) and (TEXT_DIR / f"{sha}.txt").exists()
+        key = "pdf+text" if (has_pdf and has_txt) else ("pdf" if has_pdf else ("text" if has_txt else "sections"))
+        srcs[key] = srcs.get(key, 0) + 1
+    total = len(list(SITE_SUMMARY.glob("*.json")))
+    llm = sum(1 for f in SITE_SUMMARY.glob("*.json")
+              if (load_json(f, {}).get("src") or {}).get("method") == "llm")
+    log(json.dumps({"summaries": total, "already_llm": llm, "candidates": len(rows),
+                    "by_reason": reasons, "by_input": srcs}, ensure_ascii=False))
+    return 0
+
+
+# ---------------------------------------------------------------- 실행
+def run(args) -> int:
+    rows = candidates(args)
+    log(f"대상 {len(rows):,}건 (모델 {args.model}, limit {args.limit or '전체'})")
+    if args.limit:
+        rows = rows[: args.limit]
+    if not rows:
+        return 0
+    if args.dry_run:
+        r = rows[0]
+        sha = (r["summary"].get("src") or {}).get("sha") or ""
+        text, text_src = doc_text(sha, r["summary"])
+        if len(norm_text(text)) < 200:
+            text, text_src = r["text"], "sections"
+        log(f"[dry-run] {r['k']} ({r['reason']}, ratio {r['ratio']}, text {text_src}, {len(text)}자)")
+        log(build_prompt(r["summary"], text, tables_of(sha, r["summary"])))
+        return 0
+
+    state = load_json(STATE, {})
+    runs = state.get("runs") or []
+    run_rec = {"at": now_iso(), "model": args.model, "limit": args.limit, "host": os.uname().nodename,
+               "tried": 0, "written": 0, "no_gain": 0, "llm_failed": 0, "review": 0,
+               "verified": 0, "dropped": 0, "seconds": 0}
+
+    t0 = time.time()
+    for n, r in enumerate(rows, 1):
+        if args.budget_seconds and time.time() - t0 > args.budget_seconds:
+            log(f"예산 초과 — {n - 1}건 처리하고 멈춥니다")
+            run_rec["budget_exhausted"] = True
+            break
+        sha = (r["summary"].get("src") or {}).get("sha") or ""
+        text, text_src = doc_text(sha, r["summary"])
+        if len(norm_text(text)) < 200:      # 조판 복원이 실패한 문서는 규칙 구획으로
+            text, text_src = r["text"], "sections"
+        tables = tables_of(sha, r["summary"])
+        prompt = build_prompt(r["summary"], text, tables)
+        run_rec["tried"] += 1
+        try:
+            raw, secs = ollama_chat(args.base, args.model, prompt, args.timeout, args.keep_alive)
+        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError) as e:
+            run_rec["llm_failed"] += 1
+            log(f"  ! {r['k']} ollama 오류: {str(e)[:120]}")
+            if isinstance(e, urllib.error.URLError):
+                time.sleep(3)
+            continue
+        out = parse_json_obj(raw)
+        if not out:
+            run_rec["llm_failed"] += 1
+            log(f"  ! {r['k']} JSON 아님 ({secs:.0f}s): {raw[:80]!r}")
+            continue
+        verifier = Verifier(text, tables, r["summary"])
+        llm = verify_output(out, verifier)
+        run_rec["verified"] += verifier.ok_items
+        run_rec["dropped"] += max(0, verifier.attempted - verifier.ok_items)
+        used = sum(len(v) if isinstance(v, list) else (1 if v else 0) for v in
+                   [llm["elig"], llm["benefits"], llm["limits"], llm["excl"], llm["reduc"],
+                    llm["feat"], llm["lead"]])
+        rate = verifier.ok_items / max(verifier.attempted, 1)
+        if used < MIN_ITEMS or (verifier.attempted >= 4 and rate < MIN_VERIFY_RATE):
+            run_rec["no_gain"] += 1
+            log(f"  - {r['k']} 검증 통과 {verifier.ok_items}/{verifier.attempted}건 — 규칙 요약 유지 ({secs:.0f}s)")
+            continue
+        merged, changed = merge_fields(r["summary"], llm)
+        new_score = ps.score(merged)
+        if new_score < (r["summary"].get("score") or 0) - 2:
+            run_rec["no_gain"] += 1
+            log(f"  - {r['k']} 점수 하락 {r['summary'].get('score')}→{new_score} — 규칙 요약 유지")
+            continue
+        merged["src"] = dict(r["summary"].get("src") or {})
+        merged["src"]["method"] = "llm"
+        merged["src"]["llm"] = {
+            "model": args.model, "at": now_iso(), "seconds": round(secs, 1),
+            "text": text_src, "tables": len(tables),
+            "verified": verifier.ok_items, "dropped": len(verifier.dropped),
+            "rule_score": r["summary"].get("score") or 0, "changed_fields": changed,
+        }
+        merged["score"] = new_score
+        merged["updated_at"] = now_iso()
+        if changed >= 6 or len(verifier.dropped) > verifier.ok_items:
+            merged["review"] = True
+            run_rec["review"] += 1
+        run_rec["written"] += 1
+        if args.write:
+            r["path"].write_text(json.dumps(merged, ensure_ascii=False, separators=(",", ":")),
+                                 encoding="utf-8")
+        log(f"  + {r['k']} {r['reason']} {secs:.0f}s 검증 {verifier.ok_items}건 "
+            f"(버림 {len(verifier.dropped)}) 점수 {r['summary'].get('score')}→{new_score}"
+            + (" [review]" if merged.get("review") else ""))
+
+    run_rec["seconds"] = round(time.time() - t0)
+    runs = (runs + [run_rec])[-20:]
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps({"updated_at": now_iso(), "runs": runs}, ensure_ascii=False, indent=1) + "\n",
+                     encoding="utf-8")
+    log(json.dumps({"ok": True, **{k: run_rec[k] for k in
+                                  ("tried", "written", "no_gain", "llm_failed", "verified", "dropped",
+                                   "seconds")}}, ensure_ascii=False))
+    if args.write and run_rec["written"] == 0:
+        log("이번 실행에서 승급된 상품이 없습니다.")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--limit", type=int, default=400, help="이번 실행에서 승급할 상품 수")
+    ap.add_argument("--model", default=os.environ.get("INSU_LLM_MODEL", "gemma3:4b"))
+    ap.add_argument("--base", default=os.environ.get("OLLAMA_HOST_URL", "http://127.0.0.1:11434"))
+    ap.add_argument("--keep-alive", default=os.environ.get("OLLAMA_KEEP_ALIVE", "2m"))
+    ap.add_argument("--timeout", type=int, default=300, help="문서 한 건당 LLM 응답 대기(초)")
+    ap.add_argument("--budget-seconds", type=int, default=0, help="이번 실행 전체 시간 예산(0=무제한)")
+    ap.add_argument("--write", action="store_true", help="검증 통과 결과를 data/site/summary 에 저장")
+    ap.add_argument("--dry-run", action="store_true", help="첫 대상의 프롬프트만 출력")
+    ap.add_argument("--stats", action="store_true", help="대상 규모만 집계")
+    ap.add_argument("--refresh", action="store_true", help="이미 llm 으로 승급된 상품도 다시")
+    ap.add_argument("--only", default="", help="상품 키 하나만")
+    ap.add_argument("--k", action="append", default=[], help="상품 키 여러 개(반복)")
+    args = ap.parse_args()
+    if args.stats:
+        return stats(args)
+    return run(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

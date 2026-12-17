@@ -460,6 +460,16 @@ def build_products(cache: dict, only: str = "", limit: int = 0) -> dict:
             stat["no_summary"] += 1
             continue
         out_path = SITE_SUMMARY / f"{detail['k']}.json"
+        # LLM 승급분 보존 — 같은 문서로 만든 요약이라도 로컬 LLM 이 검증까지 통과해 올린 결과를
+        # 매일의 규칙 재생성이 덮어쓰면 승급이 사라진다(2026-12-18 LLM 파이프라인 연결 시).
+        # 되돌리려면 해당 요약에 "llm_keep": false 를 넣으면 다음 재생성에서 규칙 결과로 돌아간다.
+        prev = load(out_path, {}) if out_path.exists() else {}
+        prev_src = prev.get("src") or {}
+        if (prev_src.get("method") == "llm" and prev_src.get("sha") == summ["src"].get("sha")
+                and prev.get("llm_keep", True)):
+            stat["kept_llm"] += 1
+            written += 1
+            continue
         out_path.write_text(json.dumps(summ, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         written += 1
         stat["written"] += 1
