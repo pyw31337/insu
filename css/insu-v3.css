@@ -905,7 +905,9 @@ body.no-scroll { overflow: hidden; }
 .rank-foot { margin-top: var(--lds-sp-4, 16px); font-size: var(--lds-fs-caption, 12px); line-height: 1.75; color: var(--ink-2); max-width: 74ch; word-break: keep-all; }
 .rank-foot code { font-size: var(--lds-fs-caption, 12px); background: var(--muted); padding: 1px var(--lds-sp-1, 4px); border-radius: var(--lds-r-sm, 6px); }
 @media (max-width: 900px) {
-  .rk-row { grid-template-columns: 34px minmax(0, 1fr) minmax(120px, 1fr); }
+  .rk-row { grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr); }
+  .rk-val { flex-wrap: wrap; min-width: 0; row-gap: 2px; }
+  .rk-val small { flex: 1 1 100%; }
   .rk-hide { display: none; }
   .status-row { grid-template-columns: 1fr; gap: var(--lds-sp-1, 4px); }
   .status-row--head { display: none; }
@@ -1101,7 +1103,6 @@ html[data-theme="dark"] .ins-brand__sym { background: #F4F4F5; border-radius: va
   .site-footer a { display: inline-block; padding-block: var(--lds-sp-3, 12px); }
 }
 .cat-card, .featured-row, .product-row { transition: background-color var(--lds-dur-fast, 140ms) ease; }
-=======
 /* ---------- ⓘ — 상시 문구 대신 눌러서 보는 정보(롤오버·포커스·탭) ----------
    말풍선은 body 에 붙는 position:fixed(.lds-tip-bubble)이고, 위치는 js/lds-tip.js가
    잡는다. 고정 헤더·하단 메뉴보다 위(z 2147483000)에 뜨고, 아래 공간이 모자라면
