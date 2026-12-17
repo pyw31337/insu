@@ -1,0 +1,76 @@
+name: 상품 상세 데이터 재생성
+
+# 상품요약서 PDF 텍스트(insu-archive 브랜치)를 원본으로 삼아
+# 요약 설명·가입 스펙(document_specs) → 상품 상세 → 담보표를 다시 만든다.
+# 기존에는 이 단계가 수동 실행이라 새 문서의 요약·스펙이 '미확보'로 남았다.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, fix/insu-product]
+    paths:
+      - "scripts/insu/extract_specs.py"
+      - "scripts/insu/build_site_v3.py"
+      - "scripts/insu/build_coverage_tables.py"
+      - "scripts/insu/text_layout.py"
+      - "scripts/insu/coverage_normalize.py"
+      - "js/product.js"
+      - "scripts/qa/test_product_detail.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: regen-product-detail-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  regen:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: 요약서 텍스트 원문 가져오기
+        uses: actions/checkout@v4
+        with:
+          ref: insu-archive
+          path: .archive
+          sparse-checkout: insu/document_text
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 스펙·요약 추출과 상품 상세 재생성
+        run: |
+          set -euo pipefail
+          mkdir -p data/insu/document_text
+          cp .archive/insu/document_text/*.txt data/insu/document_text/
+          rm -rf .archive
+          ls data/insu/document_text | wc -l
+          python3 scripts/qa/test_product_detail.py
+          python3 scripts/insu/extract_specs.py --refresh --product-kpi
+          python3 scripts/insu/build_site_v3.py
+          python3 scripts/insu/build_coverage_tables.py
+          python3 scripts/insu/build_product_pages.py
+          python3 - <<'PY'
+          import json, pathlib
+          rows=[json.loads(p.read_text(encoding='utf-8')) for p in pathlib.Path('data/site/product').glob('*.json')]
+          n=len(rows)
+          for k in ('excerpt','age','pay','term','renew','caveat'):
+              ok=sum(1 for r in rows if r.get(k))
+              print(f"{k}: {ok}/{n} ({ok/max(n,1)*100:.1f}%)")
+          cov=list(pathlib.Path('data/site/covdetail').glob('*.json'))
+          print(f"covdetail: {len(cov)}")
+          PY
+      - name: 재생성 결과 커밋
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/insu/document_specs.json data/site product search-index.json
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+            exit 0
+          fi
+          git diff --cached --stat | tail -5
+          git commit -m "data: 상품 요약·가입 스펙·담보표 재생성 (요약서 원문 기준)"
+          git push origin HEAD:${{ github.ref_name }}

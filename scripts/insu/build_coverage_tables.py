@@ -108,9 +108,25 @@ def tidy(text: str, limit: int = 0) -> str:
         else:
             out.append(tok)
     s = " ".join(out)
+    s = re.sub(r"(되어|입고|받고|하고|되며|이며|확정되어|진단받고)그", r"\1 그", s)
+    s = re.sub(r"(금액을|금액)지급", r"\1 지급", s)
     if limit and len(s) > limit:
-        s = s[:limit].rstrip() + "…"
+        cut = s[:limit]
+        for mark in (". ", "다. ", "경우 ", ", ", " "):
+            idx = cut.rfind(mark)
+            if idx > limit * 0.55:
+                cut = cut[:idx + len(mark)].rstrip(" ,")
+                break
+        s = cut.rstrip() + "…"
     return s
+
+
+def repair_swapped(reason: str, amount: str) -> tuple[str, str]:
+    r, a = (reason or "").strip(), (amount or "").strip()
+    sentence = len(a) >= 40 and any(k in a for k in ("경우", "보험기간", "피보험자", "진단확정", "지급"))
+    if sentence and len(r) <= 40 and not any(k in r for k in ("경우", "보험기간", "피보험자")):
+        return a, ("가입금액" if "가입금액" in a else "금액 지급" if "금액 지급" in a or "금액을 지급" in a else "—")
+    return r, a
 
 
 def fmt_won(won: int) -> str:
@@ -131,7 +147,7 @@ def amount_display(raw: str) -> tuple[str, int]:
     '가입금액'만 적힌 행(설계 시 결정)과 '1,000만원'·'가입금액의 100%'처럼 금액이 적힌 행을 가른다.
     금액이 여러 개(등급별·부위별)면 임의로 하나를 고르지 않고 원문을 그대로 둔다.
     """
-    s = tidy(raw, 70)
+    s = tidy(raw, 140)
     if not s:
         return "—", 0
     head, tail = split_amount_note(s)
@@ -192,8 +208,8 @@ def rows_of(items: list[dict]) -> list[tuple[str, str, str, int, int]]:
             continue
         if len(SUFFIX_TOKEN.findall(name)) >= 3:
             continue
-        reason = tidy(it.get("r") or "", 110)
-        amount, flag = amount_display(it.get("a") or "")
+        reason, amount_raw = repair_swapped(it.get("r") or "", it.get("a") or ""); reason = tidy(reason, 280)
+        amount, flag = amount_display(amount_raw)
         key = (name, reason[:24])
         if key in seen:
             continue

@@ -93,6 +93,9 @@
     return st === "판매중" ? '<span class="badge-v3 badge-v3--on"><span class="dot-live"></span>판매중</span>'
       : `<span class="badge-v3 badge-v3--off">${esc(st || "상태 미상")}</span>`;
   }
+  function covTextHTML(s) {
+    return esc(s || "").replace(/\s*※\s*/g, "<br>※ ").replace(/\s+(?=\d+종\s*:)/g, "<br>").replace(/\s+(?=\d+\.\s)/g, "<br>");
+  }
   function parasHTML(paras, cls = "", id = "") {
     if (!paras || !paras.length) return "";
     return `<div class="pd-prose ${cls}"${id ? ` id="${id}"` : ""}>${paras.map((x) => `<p>${esc(x)}</p>`).join("")}</div>`;
@@ -357,8 +360,8 @@
         : "";
       return `<tr data-i="${gi}" data-s="${esc(`${name} ${reason}`.toLowerCase())}" data-a="${flag}">
           <th scope="row">${esc(name)}</th>
-          <td class="cov-r">${esc(reason)}</td>
-          <td class="cov-a-cell"><span class="cov-a${flag ? "" : " is-dim"}">${esc(amount)}</span>${src}</td>
+          <td class="cov-r">${covTextHTML(reason)}</td>
+          <td class="cov-a-cell"><span class="cov-a${flag ? "" : " is-dim"}">${covTextHTML(amount)}</span>${src}</td>
         </tr>`;
     }).join("");
     return `<details class="cov-g"${gi === 0 ? " open" : ""}>
@@ -499,7 +502,7 @@
           <div class="pd-block">
             <div class="pd-block__head"><h2>상품 요약</h2><span>${d.excerpt ? "상품요약서 발췌 · 문장 단위로 끊어 읽기" : "요약서 텍스트 미색인"}</span></div>
             ${d.excerpt ? `${parasHTML(d.excerpt_paras && d.excerpt_paras.length ? d.excerpt_paras : [d.excerpt_norm || d.excerpt], "is-clamped", "excerpt")}
-              ${(d.excerpt_paras || []).length > 3 ? `<button class="link-arrow" type="button" id="moreExcerpt" style="margin-top:12px">전문 보기
+              ${((d.excerpt_paras || []).length > 3 || (d.excerpt || "").length > 420) ? `<button class="link-arrow" type="button" id="moreExcerpt" style="margin-top:12px">전문 보기
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>` : ""}`
               : `<div class="pd-facts">
                   <div><span>판매 상태</span><b>${esc(d.status || "—")}${d.versions[0]?.s ? ` · ${startText(d.versions[0].s)}` : ""}</b></div>
