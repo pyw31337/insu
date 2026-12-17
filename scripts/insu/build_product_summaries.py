@@ -270,6 +270,8 @@ FRAG = re.compile(r"^(?:하여|반면|또한|그러나|따라서|한편|다만|�
 def _clean_lead(text: str, sections: list[dict]) -> str:
     """요약 첫 문장 — 조각('반면 …')으로 시작하면 다음 문장·구획 문단으로 넘어간다."""
     text = (text or "").strip()
+    if re.match(r"^(?:Q\s*\d*\s*[.:：]|A\s*[).:：]|[▲△※])", text) or "상품요약서" in text[:40]:
+        text = ""
     if text and not FRAG.match(text) and len(text) >= 15:
         return text
     boiler = re.compile(r"상품요약서는|참조하시길|참조하시기|예금자보호법|보호한도|상품의 주요 내용만을")
@@ -306,6 +308,7 @@ def _clean_items(items, min_len: int = 14) -> list[str]:
 
 
 BEN_STOP = {"정의", "보상범위", "특징", "목적", "대상", "취지", "용어", "내용", "보장", "담보", "특약", "주계약"}
+BEN_JUNK = re.compile(r"보험료|적용\s*이율|위험률|배당|해약\s*환급금|산출\s*기초|적용\s*위험|공시\s*이율|부리\s*이율|구성|예시|납입\s*방법")
 
 
 def _clean_benefits(items) -> list[dict]:
@@ -314,8 +317,47 @@ def _clean_benefits(items) -> list[dict]:
         n = (b.get("n") or "").strip()
         if len(n) < 2 or len(n) > 32 or n.replace(" ", "") in BEN_STOP:
             continue
+        if BEN_JUNK.search(n):
+            continue
         if n not in [x["n"] for x in out]:
             out.append(b)
+    return out
+
+
+def _fmt_amount(v: dict) -> str:
+    won = v.get("won")
+    if won:
+        if won >= 100_000_000:
+            eok, rest = divmod(won, 100_000_000)
+            man = rest // 10_000
+            return f"{eok:,}억" + (f" {man:,}만원" if man else "원")
+        if won >= 10_000:
+            man, rest = divmod(won, 10_000)
+            return f"{man:,}만" + (f" {rest:,}원" if rest else "원")
+        return f"{won:,}원"
+    if v.get("pct"):
+        return f"가입금액의 {v['pct']}%"
+    return ""
+
+
+def _cov_benefits(detail: dict, limit: int = 8) -> list[dict]:
+    """표준 담보 축 값(detail.cov)에서 핵심 보장을 채운다 — 요약서 표를 못 읽은 상품용."""
+    out: list[dict] = []
+    for key, v in (detail.get("cov") or {}).items():
+        name = (v.get("name") or "").strip()
+        if not name:
+            continue
+        item = {"n": name[:32]}
+        amt = _fmt_amount(v)
+        if amt:
+            item["a"] = amt
+        raw = (v.get("raw") or "").strip()
+        if 20 <= len(raw) <= 200:
+            item["d"] = raw
+        if item["n"] not in [x["n"] for x in out]:
+            out.append(item)
+        if len(out) >= limit:
+            break
     return out
 
 
@@ -352,7 +394,7 @@ def compose(detail: dict, docs: list[dict], cache: dict) -> dict | None:
         },
         "lead": _clean_lead(best.get("lead") or "", best.get("sections") or []),
         "elig": _clean_items(best.get("elig"), 12),
-        "benefits": _clean_benefits(best.get("benefits")),
+        "benefits": _clean_benefits(best.get("benefits")) or _cov_benefits(detail),
         "limits": _clean_items(best.get("limits"), 14),
         "excl": _clean_items(best.get("excl"), 18),
         "reduc": _clean_items(best.get("reduc"), 18),
