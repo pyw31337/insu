@@ -519,6 +519,7 @@ def main() -> int:
                 break
         return picked
     products_out: list[dict] = []
+    kept_age = 0  # 원문이 없어 직전 값을 유지한 가입연령 수
     detail_dir = OUT / "product"
     detail_dir.mkdir(parents=True, exist_ok=True)
 
@@ -644,6 +645,19 @@ def main() -> int:
                 caveat = caveat_for(text)
                 if caveat:
                     break
+        if not age:
+            # 원문 텍스트(insu-archive)가 없는 환경(일일 자동 빌드 등)에서는 가입연령이 비어 나온다.
+            # 이미 확보해 둔 값을 '비우지' 않도록 직전 상품 JSON 의 값을 유지한다(새 값이 나오면 새 값이 우선).
+            _pk = hashlib.md5(f"{ins_id}|{g['n']}".encode("utf-8")).hexdigest()[:14]
+            _pf = detail_dir / f"{_pk}.json"
+            if _pf.exists():
+                try:
+                    _prev = json.loads(_pf.read_text(encoding="utf-8"))
+                except ValueError:
+                    _prev = {}
+                if _prev.get("age"):
+                    age, age_kind = _prev["age"], _prev.get("age_kind") or age_kind
+                    kept_age += 1
         raw_cat = classify(g["n"], g["group"], g["kind"], g["in"])
         category = SECTION_MERGE.get(raw_cat, raw_cat)
         # 세부 구획: 3대 진단비로 접히는 암·뇌심장은 자기 이름을 유지한다.
@@ -1022,6 +1036,7 @@ def main() -> int:
     print(f"약관 보종 표 {tc_total:,}개 상품명 (terms-cats/{len(list(tc_dir.glob('*.json')))}개 보험사)")
     for c in visible_cats:
         print(f"  {c['name']:<28} 상품 {c['products']:>5} · 보험사 {c['insurer_count']:>2} · 판매기간 {c['versions']:>6} · 원문 {c['docs']:>5}")
+    print(f"가입연령 직전 값 유지: {kept_age:,}건")
     print("출력:", OUT)
     return 0
 
