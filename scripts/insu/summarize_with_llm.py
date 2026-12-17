@@ -52,7 +52,7 @@ ARCHIVE_BRANCH = "origin/insu-archive"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import product_summary as ps  # noqa: E402
 
-MAX_TEXT = 6000          # 프롬프트에 넣는 원문 길이 상한
+MAX_TEXT = 5000          # 프롬프트에 넣는 원문 길이 상한
 MAX_TABLES = 3           # 넣는 표 개수
 MAX_TABLE_ROWS = 14      # 표 하나의 행 상한
 NOSPACE_RATIO = 0.06     # 이보다 공백이 적으면 '공백 없는 PDF'
@@ -225,7 +225,11 @@ PROMPT = """당신은 한국 보험 상품요약서를 읽고 구조화하는 �
  "feat":["상품 특이사항 문장"],
  "spec":{"age":"가입연령","pay":"납입기간","term":"보험기간","renew":"갱신주기"}}
 
-각 배열은 최대 7개, 문장은 완결된 형태로 쓰세요.
+규칙(출력 크기 — 작을수록 빠릅니다):
+- benefits 는 최대 6개, 나머지 배열은 최대 3개, spec 은 원문에 있는 값만.
+- d(지급사유)는 원문 문장을 60자 안에서 끊어 쓰세요.
+- 위 형식 예시의 문구("담보·보장 이름", "지급금액(예: 1억원…)")를 그대로 출력하지 마세요.
+- 담보 이름은 원문 표·본문에 있는 이름만 쓰세요.
 
 === 상품 ===
 __PRODUCT__
@@ -255,7 +259,7 @@ def ollama_chat(base: str, model: str, prompt: str, timeout: int, keep_alive: st
         "stream": False,
         "format": "json",
         "keep_alive": keep_alive,
-        "options": {"temperature": 0, "top_p": 0.9, "num_ctx": 8192, "num_predict": 1600},
+        "options": {"temperature": 0, "top_p": 0.9, "num_ctx": 6144, "num_predict": 900},
     }
     req = urllib.request.Request(base.rstrip("/") + "/api/chat",
                                  data=json.dumps(payload).encode(),
