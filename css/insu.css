@@ -563,7 +563,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 }
 
 @media (max-width: 400px) {
-  .container { padding-inline: 16px; }
+  /* .container 좌우 여백은 insu-v3.css 의 레일(--gutter → 640px 이하 20px) 한 곳에서만 정한다.
+     여기서 16px 로 덮으면 머리말(20px)과 본문(16px)의 좌측 시작점이 4px 어긋난다. */
   .logo-tile__plate { width: 44px; }
   .logo-tile__plate img { max-width: 44px; }
   .hero h1, .display { font-size: 30px; }
