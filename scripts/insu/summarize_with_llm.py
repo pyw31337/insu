@@ -448,7 +448,7 @@ def _clause_ok(x: str, min_len: int = 15) -> bool:
     return bool(CLAUSE_END.search(norm_text(x)))
 
 
-QA_HEAD = re.compile(r"^[QAqa]\s*[.:：)]|무엇인가요|\?$")
+QA_HEAD = re.compile(r"^[QAqa][\s.:：)]|무엇인가요|[?？]$")
 
 
 def _is_sentence(x: str, min_len: int = 20) -> bool:
@@ -503,17 +503,17 @@ def merge_fields(rule: dict, llm: dict) -> tuple[dict, int]:
     """
     merged = dict(rule)
     changed = 0
-    if (rule.get("src") or {}).get("method") == "llm":
-        # 앞선 LLM 승급이 남긴 조각·머리글은 '규칙 결과'가 아니므로 빈 값으로 본다
-        for field in ("elig", "limits", "excl", "reduc", "feat"):
-            items = [x for x in (rule.get(field) or []) if _is_sentence(x, 12)]
-            if len(items) != len(rule.get(field) or []):
-                merged[field] = items
-                changed += 1
-        bens = [b for b in (rule.get("benefits") or []) if _benefit_name_ok(b.get("n") or "")]
-        if len(bens) != len(rule.get("benefits") or []):
-            merged["benefits"] = bens      # 구조 라벨이 담보로 들어간 앞선 승급을 걷어낸다
+    # 규칙 결과에 섞인 조각('(1) 보통약관 (2) 특별약관', 'Q …' 질문, 표 참조)도 승급 대상이면 걷어낸다
+    for field in ("elig", "limits", "excl", "reduc", "feat"):
+        items = [x for x in (rule.get(field) or [])
+                 if _is_sentence(x, 12) and space_ratio(x) >= NOSPACE_RATIO]
+        if len(items) != len(rule.get(field) or []):
+            merged[field] = items
             changed += 1
+    bens = [b for b in (rule.get("benefits") or []) if _benefit_name_ok(b.get("n") or "")]
+    if len(bens) != len(rule.get("benefits") or []):
+        merged["benefits"] = bens      # 구조 라벨이 담보로 들어간 앞선 승급을 걷어낸다
+        changed += 1
     lead = (llm.get("lead") or "").strip()
     rule_lead = (rule.get("lead") or "").strip()
     if rule_lead and HEADER_TAIL.search(rule_lead.replace(" ", "")):
