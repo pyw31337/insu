@@ -223,6 +223,11 @@ def spec_from_rows(rows: list[str]) -> dict:
             v = re.sub(r"\s+", "", m.group(1))
             if v and v not in pay and len(pay) < 4:
                 pay.append(v)
+        if "납입기간" in line.replace(" ", ""):
+            for m in re.finditer(r"(\d{1,2})\s*년(?!\s*만기|\s*납)", line):
+                v = f"{int(m.group(1))}년납"
+                if 1 <= int(m.group(1)) <= 40 and v not in pay and len(pay) < 4:
+                    pay.append(v)
         if "보험기간" in line or "만기" in line:
             if "종신" in line and "종신" not in term:
                 term.append("종신")
@@ -233,6 +238,11 @@ def spec_from_rows(rows: list[str]) -> dict:
             for m in re.finditer(r"(\d{1,2})\s*년\s*(?:만기|짜리)", line):
                 v = f"{int(m.group(1))}년 만기"
                 if 1 <= int(m.group(1)) <= 50 and v not in term:
+                    term.append(v)
+        if "보험기간" in line.replace(" ", ""):
+            for m in re.finditer(r"(\d{1,2})\s*년(?!\s*납)", line.split("납입")[0]):
+                v = f"{int(m.group(1))}년"
+                if 1 <= int(m.group(1)) <= 50 and v not in term and f"{int(m.group(1))}년 만기" not in term:
                     term.append(v)
         if not renew and RENEW_RE.search(line):
             m = RENEW_RE.search(line)
@@ -291,7 +301,7 @@ def excerpt_for(text: str, limit: int = 620) -> str:
     body = text
     marks = [
         r"◆\s*상품(?:의)?\s*특이사항", r"▶\s*상품(?:의)?\s*특이사항", r"◈\s*상품(?:의)?\s*특이사항",
-        r"상품(?:의)?\s*특징(?:\s*및\s*주요\s*내용)?", r"Q\s*[).:：]\s*이\s*상품", r"Q\s*[).:：]",
+        r"상품(?:의)?\s*특징(?:\s*및\s*주요\s*내용)?", r"Q\s*[).:：]\s*이\s*상품", r"Q\s*[).:：]", r"상품\s*개요", r"이\s*상품은",
         r"\[\s*상품의\s*주요\s*내용\s*\]", r"■\s*상품(?:의)?\s*특이사항",
     ]
     best = None
@@ -301,9 +311,16 @@ def excerpt_for(text: str, limit: int = 620) -> str:
             best = m.start()
     if best:
         body = body[best:]
+    else:
+        _m = re.search(r"(?:이 상품은|본 상품은|이 보험은|본 보험은)[^
+]{20,}", body[:8000])
+        if _m:
+            body = body[_m.start():]
     body = re.sub(r"[ \t]+", " ", body)
     body = re.sub(r"\s*\n\s*", " ", body)
     body = re.sub(r"\s{2,}", " ", body).strip()
+    body = re.sub(r"^(?:◆|▶|■|◈)?\s*상품(?:의)?\s*(?:특이사항|특징(?:\s*및\s*주요\s*내용)?|개요)\s*", "", body)
+    body = re.sub(r"(되어|입고|받고|하고|되며|이며)그", r"\1 그", body)
     if len(body) <= limit:
         return body
     cut = body[:limit]
@@ -311,6 +328,10 @@ def excerpt_for(text: str, limit: int = 620) -> str:
         idx = cut.rfind(mark)
         if idx > limit * 0.5:
             return cut[: idx + len(mark)].strip()
+    for _mark in ("다. ", ". ", "요. ", ", ", " "):
+        _idx = cut.rfind(_mark)
+        if _idx > limit * 0.55:
+            return cut[:_idx + len(_mark)].strip().rstrip(",") + "…"
     return cut.strip() + "…"
 
 
@@ -383,6 +404,12 @@ def main() -> int:
             "pay": extra["pay"], "term": extra["term"], "renew": extra["renew"],
             "caveat": caveat, "excerpt": excerpt_for(text or "\n".join(rows)),
         })
+        old = prev.get(sha) or {}
+        for _k in ("age", "pay", "term", "renew", "caveat", "excerpt"):
+            if not row.get(_k) and old.get(_k):
+                row[_k] = old[_k]
+        if row.get("age") == old.get("age") and old.get("age_ev"):
+            row["age_ev"], row["age_method"] = old.get("age_ev", ""), old.get("age_method", "")
         out[sha] = row
         if age:
             stat["age"] += 1
