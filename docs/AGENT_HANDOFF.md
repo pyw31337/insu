@@ -6,7 +6,7 @@
 
 **"약관 원문을 못 찾겠다"의 원인**: `main` 브랜치는 `.gitignore` 로 `data/insu/document_text/` 를
 제외하고 있어서, `main` 만 클론한 에이전트는 원문 `.txt` 를 볼 수 없습니다. 원문 텍스트는
-**`insu-archive` 브랜치**에만 있습니다. 아래 경로로 찾으세요.
+**Cloudflare R2 `letsinsu-text`**(2026-12-18 이전에는 `insu-archive` 브랜치)에 있습니다. 아래 경로로 찾으세요.
 
 ### `main` 에 있는 것(경량 색인·카탈로그 — git clone/pull 만으로 확보)
 
@@ -19,18 +19,18 @@
 | `data/insu_collection_stats.json` | 수집 통계(보험사별·문서종류별) |
 | `data/all_insurance_categories_db.json` | 보종 사전(키워드·표준 구조) |
 
-### 원문 텍스트 위치(`insu-archive` 브랜치)
+### 원문 텍스트 위치(Cloudflare R2 `letsinsu-text`)
 
-- 경로 규칙: `insu/document_text/<sha256>.txt` (branch `insu-archive`)
+- 경로 규칙: `archive/document_text/<sha256>.txt` (버킷 `letsinsu-text`)
 - 색인의 각 항목에 `text_path`(예: `insu/document_text/<sha>.txt`)와
-  `archive_raw_url`(예: `https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/<sha>.txt`)
-  가 들어 있습니다. **git 없이도 raw URL 로 바로 읽을 수 있습니다.**
+  `archive_raw_url`(예: `https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/<sha>.txt`),
+  `archive_legacy_url`(동결된 `insu-archive` 브랜치 주소)이 들어 있습니다. **git 없이도 URL 로 바로 읽을 수 있습니다.**
 - 한 번에 로컬로 받기:
 
 ```bash
-python3 scripts/insu/pull_archive.py            # data/insu/document_text/ 로 동기화
+python3 scripts/insu/pull_archive.py            # data/insu/document_text/ 로 동기화(R2)
 python3 scripts/insu/pull_archive.py --verify   # 색인 ↔ 로컬 텍스트 대조(누락 건수)
-python3 scripts/insu/pull_archive.py --via-raw  # git 없이 raw URL 로 다운로드
+python3 scripts/insu/pull_archive.py --via-legacy-git  # (레거시) insu-archive 브랜치에서
 ```
 
 ### 현재 수집 현황 (2026-12-07 실측)
@@ -75,7 +75,7 @@ python3 scripts/insu/pull_archive.py --via-raw  # git 없이 raw URL 로 다운�
   (상품·판매기간·문서 원문 링크), `data/insu_document_index.json`(v3: 상품·판매기간·문서종류 메타 포함),
   `data/insu_collection_stats.json`, `data/insu_collection_runs.json`.
 - **외부 의존 지점**: 삼성화재 `www.samsungfire.com`, DB손해보험 `www.idbins.com`, 생보협회 `pub.insure.or.kr`·
-  `consumer.insure.or.kr`, `raw.githubusercontent.com`(insu-archive 텍스트), GitHub Pages 배포.
+  `consumer.insure.or.kr`, R2 `pub-20fe4e60828440bda576eb7483739b9a.r2.dev`(원문 텍스트, 예전 `raw.githubusercontent.com`), GitHub Pages 배포.
 - **막힌 원천**: `kpub.knia.or.kr`(손해보험협회 공시실), `e-insmarket.or.kr`(보험다모아) — 해외 IP 타임아웃.
   VPN·프록시로 우회하지 않는다. 손보사는 각 사 공시실에서 수집.
 - **한국 IP 수집기(2026-12-07)**: `scripts/insu/collect_kr_local.py` — 손해보험협회(`knia.or.kr`·`kpub.knia.or.kr`),
@@ -84,7 +84,7 @@ python3 scripts/insu/pull_archive.py --via-raw  # git 없이 raw URL 로 다운�
   맥 연동은 [MAC_COLLECTOR_HANDOFF.md](MAC_COLLECTOR_HANDOFF.md), 설치 1줄 `bash scripts/insu/install_mac_launchagent.sh`.
 - **남은 확장 후보**: JS 앱/XHR 구조 공시실은 `collect_kr_local.py --playwright`(로컬 Chromium)로 확장한다.
   원천 URL이 개편되면 `--url insurer-005=https://...` 로 덮어쓴다.
-- **운영 규칙**: PDF 원본은 저장소에 올리지 않는다(`data/insu/raw_documents/` gitignore). 텍스트만 `insu-archive`에 둔다.
+- **운영 규칙**: PDF 원본은 저장소에 올리지 않는다(`data/insu/raw_documents/` gitignore). 텍스트는 R2 `letsinsu-text` 에 둔다(`sync_archive.py`).
   `check_consistency.py`가 상품 카탈로그 건수와 보험사별 파일을 대조하므로, 손으로 `data/insu_products/*.json`을
   고치면 인덱스도 함께 갱신해야 한다.
 

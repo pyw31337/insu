@@ -84,22 +84,35 @@ def ensure_text(shas: list[str]) -> dict:
             got["local"] += 1
     if not need:
         return got
-    # git show 는 한 번에 하나씩 — 200건씩 묶어 호출한다(프로세스 기동 비용 절감).
+    # 2026-12-18: 원문 텍스트 본 저장소가 Cloudflare R2 로 옮겨졌다(insu-archive 브랜치는 동결).
+    # R2 공개 URL 을 먼저 읽고, 실패하면 레거시 브랜치에서 git show 로 꺼낸다.
     TEXT_DIR.mkdir(parents=True, exist_ok=True)
-    for i in range(0, len(need), 200):
-        chunk = need[i:i + 200]
-        for sha in chunk:
+    try:
+        import r2_archive  # noqa: PLC0415  (같은 디렉터리 스크립트)
+    except Exception:  # noqa: BLE001
+        r2_archive = None
+    for sha in need:
+        text = ""
+        if r2_archive is not None:
             try:
-                p = subprocess.run(
-                    ["git", "show", f"{ARCHIVE_BRANCH}:insu/document_text/{sha}.txt"],
-                    cwd=ROOT, capture_output=True, timeout=30)
-                if p.returncode == 0 and p.stdout:
-                    (TEXT_DIR / f"{sha}.txt").write_bytes(p.stdout)
-                    got["archive"] += 1
-                else:
-                    got["missing"] += 1
+                text = r2_archive.fetch_text(sha, timeout=30)
             except Exception:  # noqa: BLE001
+                text = ""
+        if text:
+            (TEXT_DIR / f"{sha}.txt").write_text(text, encoding="utf-8")
+            got["archive"] += 1
+            continue
+        try:
+            p = subprocess.run(
+                ["git", "show", f"{ARCHIVE_BRANCH}:insu/document_text/{sha}.txt"],
+                cwd=ROOT, capture_output=True, timeout=30)
+            if p.returncode == 0 and p.stdout:
+                (TEXT_DIR / f"{sha}.txt").write_bytes(p.stdout)
+                got["archive"] += 1
+            else:
                 got["missing"] += 1
+        except Exception:  # noqa: BLE001
+            got["missing"] += 1
     return got
 
 

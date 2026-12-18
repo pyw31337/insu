@@ -598,9 +598,9 @@ def save_index() -> None:
 
 
 def archive_text(sha: str) -> str:
-    """insu-archive 브랜치의 원문 텍스트 — 클라우드 밖(아이맥)에서는 이 경로가 유일하다.
+    """원문 텍스트 — R2(letsinsu-text) 공개 URL → 레거시 insu-archive 브랜치 순으로 읽는다.
 
-    한 번 읽은 텍스트는 ~/.cache/insu_text 에 캐시한다(부분 클론의 blob 재요청 방지).
+    한 번 읽은 텍스트는 ~/.cache/insu_text 에 캐시한다(다음 실행·재측정 비용 절감).
     """
     if not sha:
         return ""
@@ -610,20 +610,29 @@ def archive_text(sha: str) -> str:
             return c.read_text(encoding="utf-8", errors="ignore")
         except Exception:  # noqa: BLE001
             pass
+    # 2026-12-18: 원문 텍스트 본 저장소가 Cloudflare R2 로 옮겨졌다(insu-archive 브랜치는 동결).
+    # R2 공개 URL 이 먼저고, 실패하면 레거시 브랜치를 본다.
+    text = ""
     try:
-        p = subprocess.run(["git", "show", f"{ARCHIVE_BRANCH}:insu/document_text/{sha}.txt"],
-                           cwd=ROOT, capture_output=True, timeout=60)
-        if p.returncode == 0 and p.stdout:
-            text = p.stdout.decode("utf-8", "ignore")
-            try:
-                TEXT_CACHE.mkdir(parents=True, exist_ok=True)
-                c.write_text(text, encoding="utf-8")
-            except Exception:  # noqa: BLE001
-                pass
-            return text
+        import r2_archive  # noqa: PLC0415
+        text = r2_archive.fetch_text(sha, timeout=30)
     except Exception:  # noqa: BLE001
-        pass
-    return ""
+        text = ""
+    if not text:
+        try:
+            p = subprocess.run(["git", "show", f"{ARCHIVE_BRANCH}:insu/document_text/{sha}.txt"],
+                               cwd=ROOT, capture_output=True, timeout=60)
+            if p.returncode == 0 and p.stdout:
+                text = p.stdout.decode("utf-8", "ignore")
+        except Exception:  # noqa: BLE001
+            text = ""
+    if text:
+        try:
+            TEXT_CACHE.mkdir(parents=True, exist_ok=True)
+            c.write_text(text, encoding="utf-8")
+        except Exception:  # noqa: BLE001
+            pass
+    return text
 
 
 def doc_stats(sha: str, summary: dict) -> tuple[float, int]:

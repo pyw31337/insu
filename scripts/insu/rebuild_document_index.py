@@ -29,7 +29,8 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 OUT = DATA / "insu_document_index.json"
-ARCHIVE_RAW = "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu"
+ARCHIVE_RAW = "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive"  # R2 letsinsu-text (2026-12-18)
+LEGACY_RAW = "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu"
 
 
 def load_providers() -> list[dict]:
@@ -177,7 +178,7 @@ def main() -> int:
     payload = {
         "schema": "letsinsu.document_index.v2",
         "updated_at": datetime.now(timezone.utc).isoformat(),
-        "source": "insu-archive:insu/document_text",
+        "source": "r2:letsinsu-text/archive/document_text",
         "count": len(docs),
         "counts": {
             "documents": len(docs),

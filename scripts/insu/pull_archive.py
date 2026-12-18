@@ -1,22 +1,27 @@
 #!/usr/bin/env python3
-"""insu-archive 브랜치의 약관 원문 텍스트를 로컬로 내려받는다 (다른 에이전트용 1회 명령).
+"""약관 원문 텍스트를 로컬로 내려받는다 (다른 에이전트용 1회 명령).
 
-배경
-    main 브랜치에는 경량 색인(`data/insu_document_index.json`)만 있고, 원문 텍스트
-    `data/insu/document_text/<sha256>.txt` 는 저장소 용량 때문에 `insu-archive` 브랜치에만
-    있습니다. `.gitignore` 가 `data/insu/document_text/` 를 막고 있어서, main 만 클론한
-    에이전트는 `data/insu/` 아래에서 원문을 찾지 못합니다. 이 스크립트가 그 간극을 메웁니다.
+2026-12-18 이전
+    main 브랜치에는 경량 색인(`data/insu_document_index.json`)만 있고 원문 텍스트
+    `data/insu/document_text/<sha256>.txt` 는 `insu-archive` 브랜치에만 있었다. 텍스트가
+    628MB/8,867건으로 커지며 `git fetch --depth 1` 조차 GitHub HTTP 413 으로 실패했고,
+    아이맥·일일 파이프라인의 원문 동기화가 계속 막혔다.
+
+2026-12-18 이후
+    원문 텍스트의 본 저장소는 Cloudflare R2 `letsinsu-text` 버킷이다
+    → 공개 URL `https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/<sha>.txt`
+    `insu-archive` 브랜치는 동결된 레거시 사본(읽기 전용)이고, 아래 세 경로로만 쓴다.
 
 사용
-    python3 scripts/insu/pull_archive.py              # 아카이브 텍스트를 로컬로 동기화
-    python3 scripts/insu/pull_archive.py --verify     # 색인 ↔ 로컬 텍스트 대조만
-    python3 scripts/insu/pull_archive.py --via-raw     # git 없이 raw URL 로 내려받기
+    python3 scripts/insu/pull_archive.py              # R2 에서 색인 텍스트를 내려받는다(없는 것만)
+    python3 scripts/insu/pull_archive.py --verify      # 색인 ↔ 로컬 텍스트 대조만
+    python3 scripts/insu/pull_archive.py --via-legacy-git  # 예전처럼 insu-archive 브랜치에서
     python3 scripts/insu/pull_archive.py --dest /tmp/insu_text   # 다른 위치로
 
 동작 원칙
     - 기존 로컬 파일은 덮어쓰지 않는다(멱등·재개 가능).
-    - 색인에 있는데 아카이브에도 없는 문서는 '원문 미보관'으로 정직하게 보고한다.
-    - /tmp 가 작은 환경이 있어 작업 트리는 저장소 안 `work/`(gitignore)에 만든다.
+    - 색인에 있는데 R2 에도 없는 문서는 '원문 미보관'으로 정직하게 보고한다.
+    - /tmp 가 작은 환경이 있어 작업 트리는 저장소 안 `work/`(gitignore)에 만든다(레거시 경로).
 """
 from __future__ import annotations
 
@@ -26,6 +31,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.error
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -34,7 +42,8 @@ DATA = ROOT / "data"
 INDEX = DATA / "insu_document_index.json"
 TEXT_DIR = DATA / "insu" / "document_text"
 BRANCH = "insu-archive"
-RAW_BASE = f"https://raw.githubusercontent.com/pyw31337/insu/{BRANCH}/insu/document_text"
+R2_BASE = "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text"
+LEGACY_RAW_BASE = f"https://raw.githubusercontent.com/pyw31337/insu/{BRANCH}/insu/document_text"
 
 
 def log(msg: str) -> None:
@@ -73,36 +82,49 @@ def verify(dest: Path) -> int:
     return 1 if missing else 0
 
 
-def via_raw(dest: Path, workers: int = 8) -> int:
-    """git 없이 raw.githubusercontent.com 에서 받는다(네트워크만 있으면 됨)."""
-    import urllib.request
+def _download(url: str, dest_file: Path, timeout: int = 60) -> bool:
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "letsinsu-pull/1.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                data = r.read()
+            if not data:
+                return False
+            dest_file.write_bytes(data)
+            return True
+        except urllib.error.HTTPError as e:
+            if e.code in (404, 410):
+                return False
+            time.sleep(1 + attempt)
+        except Exception:  # noqa: BLE001
+            time.sleep(1 + attempt)
+    return False
 
+
+def via_r2(dest: Path, workers: int = 12) -> int:
+    """R2 공개 URL 에서 색인 텍스트를 받는다(가장 빠르고 git 이 필요 없다)."""
     dest.mkdir(parents=True, exist_ok=True)
     shas = [d["sha256"] for d in load_index() if d.get("sha256")]
     need = [s for s in shas if not (dest / f"{s}.txt").exists()]
-    log(f"색인 {len(shas)}건 · 이미 있음 {len(shas) - len(need)}건 · 받을 파일 {len(need)}건")
-
-    def one(sha: str) -> str:
-        try:
-            with urllib.request.urlopen(f"{RAW_BASE}/{sha}.txt", timeout=40) as r:
-                (dest / f"{sha}.txt").write_bytes(r.read())
-            return "ok"
-        except Exception:  # noqa: BLE001
-            return "fail"
-
+    log(f"색인 {len(shas)}건 · 이미 있음 {len(shas) - len(need)}건 · R2 에서 받을 파일 {len(need)}건")
     ok = fail = 0
+
+    def one(sha: str) -> bool:
+        return _download(f"{R2_BASE}/{sha}.txt", dest / f"{sha}.txt")
+
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for i, res in enumerate(pool.map(one, need), 1):
-            ok += res == "ok"
-            fail += res == "fail"
-            if i % 100 == 0:
+            ok += res
+            fail += not res
+            if i % 200 == 0:
                 log(f"  {i}/{len(need)} ok={ok} fail={fail}")
     log(f"완료: ok={ok} fail={fail}")
     return 0 if fail == 0 else 1
 
 
-def via_worktree(dest: Path) -> int:
-    run(["git", "fetch", "origin", BRANCH, "--depth=1"], check=False)
+def via_legacy_git(dest: Path) -> int:
+    """(레거시) insu-archive 브랜치의 트리를 받아 텍스트를 꺼낸다 — 부분 클론으로 blob 만 지연 요청."""
+    run(["git", "fetch", "--depth", "1", "--filter=blob:none", "origin", BRANCH], check=False)
     work_parent = ROOT / "work"
     work_parent.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="insu-pull-", dir=work_parent))
@@ -127,12 +149,13 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dest", default=str(TEXT_DIR))
     ap.add_argument("--verify", action="store_true", help="색인 ↔ 로컬 텍스트 대조만")
-    ap.add_argument("--via-raw", action="store_true", help="git 없이 raw URL 로 받기")
+    ap.add_argument("--via-legacy-git", action="store_true", help="(레거시) insu-archive 브랜치에서 받기")
+    ap.add_argument("--workers", type=int, default=12)
     args = ap.parse_args()
     dest = Path(args.dest)
     if args.verify:
         return verify(dest)
-    code = via_raw(dest) if args.via_raw else via_worktree(dest)
+    code = via_legacy_git(dest) if args.via_legacy_git else via_r2(dest, workers=args.workers)
     verify(dest)
     return code
 
