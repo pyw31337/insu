@@ -82,6 +82,11 @@ const CHECKS = {
       // 2026-12-18 렛츠뷰(cctv 1d5dbcd)가 카카오 SDK 를 비동기(autoload=false)로 붙인 뒤,
       // 지도 탭을 누르고 5초 고정 대기로 판정하면 GitHub 러너에서 SDK 가 아직 오기 전에 FAIL 이 났다.
       // ?mode=map 으로 바로 지도 화면을 열고, 지도 컨테이너와 LatLng 이 준비될 때까지 기다린다(최대 30초).
+      const kakaoNet = [];
+      const brief = (u) => String(u).replace(/appkey=[^&]+/, 'appkey=…').slice(0, 110);
+      page.on('request', (req) => { if (/kakao|daum/i.test(req.url())) kakaoNet.push(`req ${brief(req.url())}`); });
+      page.on('response', (res) => { if (/kakao|daum/i.test(res.url())) kakaoNet.push(`res ${res.status()} ${brief(res.url())}`); });
+      page.on('requestfailed', (req) => { if (/kakao|daum/i.test(req.url())) kakaoNet.push(`fail ${brief(req.url())} ${req.failure()?.errorText || ''}`); });
       await page.goto(`${BASE}/cctv/?mode=map`, { waitUntil: 'domcontentloaded', timeout: 60000 });
       let ready = true;
       try {
@@ -100,12 +105,29 @@ const CHECKS = {
           kids: el ? el.children.length : -1,
           hasKakao: typeof window.kakao !== 'undefined' && !!window.kakao.maps,
           latlng: typeof window.kakao?.maps?.LatLng === 'function',
+          scripts: [...document.querySelectorAll('script[src]')].filter((s) => /kakao|daum/i.test(s.src)).length,
           text: (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 120),
         };
       });
+      let probe = '';
+      if (!ready) {
+        probe = await page.evaluate(async () => {
+          const t0 = performance.now();
+          const ctl = new AbortController();
+          const timer = setTimeout(() => ctl.abort(), 8000);
+          try {
+            await fetch('https://dapi.kakao.com/favicon.ico', { mode: 'no-cors', cache: 'no-store', signal: ctl.signal });
+            return `직접 fetch 성공 ${Math.round(performance.now() - t0)}ms`;
+          } catch (e) {
+            return `직접 fetch 실패 ${String(e && e.name).slice(0, 40)} ${Math.round(performance.now() - t0)}ms`;
+          } finally { clearTimeout(timer); }
+        }).catch((e) => `probe 오류 ${String(e && e.message).slice(0, 60)}`);
+      }
       return {
         ok: r.kids > 0 && r.latlng,
-        detail: `#kakao-map 자식 ${r.kids}개 · kakao.maps ${r.hasKakao ? '있음' : '없음'} · LatLng ${r.latlng ? 'function' : '없음/생성자 아님'}${ready ? '' : ' · 30초 기다려도 미준비'}`,
+        detail: `#kakao-map 자식 ${r.kids}개 · kakao.maps ${r.hasKakao ? '있음' : '없음'} · LatLng ${r.latlng ? 'function' : '없음/생성자 아님'}`
+          + (ready ? '' : ` · 30초 기다려도 미준비 · 카카오 script ${r.scripts}개 · 요청 ${kakaoNet.length}건${kakaoNet.length ? `(${kakaoNet.slice(0, 3).join(' ; ')})` : ''} · ${probe}`),
+        extra: { net: kakaoNet.slice(0, 10), scripts: r.scripts },
       };
     },
   },
