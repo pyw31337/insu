@@ -3,10 +3,10 @@
  "service_id": "insu",
  "service_name": "렛츠인슈",
  "repo": "pyw31337/insu",
- "generated_at": "2026-12-18T05:18:33+00:00",
+ "generated_at": "2026-12-18T12:41:37+00:00",
  "build": {
-  "id": "25bc1bbf45ae",
-  "built_at": "2026-12-18T05:18:33+00:00"
+  "id": "7cee1f14e243",
+  "built_at": "2026-12-18T12:41:37+00:00"
  },
  "overall": {
   "level": "ok",
@@ -53,7 +53,7 @@
    "bytes": 13670094,
    "records": 10265,
    "last_at": "2026-12-17T22:25:44+00:00",
-   "age_hours": 6.9,
+   "age_hours": 14.3,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -67,7 +67,7 @@
    "bytes": 10036,
    "records": 32,
    "last_at": "2026-12-18T06:45:40.105252+09:00",
-   "age_hours": 7.5,
+   "age_hours": 14.9,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -81,7 +81,7 @@
    "bytes": 173552,
    "records": null,
    "last_at": "2026-12-18T06:44:19.301857+09:00",
-   "age_hours": 7.6,
+   "age_hours": 15.0,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -95,7 +95,7 @@
    "bytes": 188416,
    "records": 16,
    "last_at": "2026-12-17T21:45:44Z",
-   "age_hours": 7.5,
+   "age_hours": 14.9,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -109,7 +109,7 @@
    "bytes": 188416,
    "records": 325,
    "last_at": "2026-12-17T21:45:44Z",
-   "age_hours": 7.5,
+   "age_hours": 14.9,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -123,7 +123,7 @@
    "bytes": 31205,
    "records": 16,
    "last_at": "2026-12-05T19:26:35.057947+09:00",
-   "age_hours": 306.9,
+   "age_hours": 314.3,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -137,7 +137,7 @@
    "bytes": 9983,
    "records": 11,
    "last_at": "2026-11-26T08:56:11.976831+09:00",
-   "age_hours": 533.4,
+   "age_hours": 540.8,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -151,7 +151,7 @@
    "bytes": 46114,
    "records": 16,
    "last_at": "2026-12-07T06:47:51+09:00",
-   "age_hours": 271.5,
+   "age_hours": 278.9,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -165,7 +165,7 @@
    "bytes": 11458,
    "records": 4,
    "last_at": "2026-11-18T13:29:00+09:00",
-   "age_hours": 720.8,
+   "age_hours": 728.2,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -184,7 +184,7 @@
    "id": "documents-fresh",
    "label": "보험 문서 색인 — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 7시간 전"
+   "detail": "마지막 커밋 14시간 전"
   },
   {
    "id": "providers",
@@ -196,7 +196,7 @@
    "id": "providers-fresh",
    "label": "보험사 목록 — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 8시간 전"
+   "detail": "마지막 커밋 15시간 전"
   },
   {
    "id": "intel",
@@ -208,7 +208,7 @@
    "id": "intel-fresh",
    "label": "금감원·실시간 인텔 — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 8시간 전"
+   "detail": "마지막 커밋 15시간 전"
   },
   {
    "id": "claim-rules",
@@ -279,7 +279,7 @@
    }
   },
   "last_success_at": "2026-12-17T22:25:45.390655+00:00",
-  "age_hours": 6.9,
+  "age_hours": 14.3,
   "observed_at": "2026-12-17T22:25:45.390655+00:00",
   "run_id": "insu-20261217T222545Z",
   "counts": {
@@ -298,13 +298,13 @@
  "workflow_filter": "Ingestion|Deploy",
  "issues": [],
  "storage": {
-  "bytes": 269037351,
+  "bytes": 269037500,
   "limit_bytes": 1000000000,
   "breakdown": {
    "청구 규칙 원장 DB": 188416,
    "수집 자료(JSON)": 14386048,
    "관측": 1542,
-   "기타": 254461345
+   "기타": 254461494
   }
  },
  "links": {
