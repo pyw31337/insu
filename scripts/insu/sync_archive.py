@@ -58,11 +58,12 @@ def local_texts() -> dict[str, Path]:
 
 
 def index_shas() -> set[str]:
+    """색인 문서 중 '텍스트가 있는' 문서의 sha (text_chars 0 은 추출 실패라 대조에서 제외)."""
     try:
         docs = json.loads(INDEX.read_text(encoding="utf-8")).get("documents") or []
     except Exception:  # noqa: BLE001
         return set()
-    return {d["sha256"] for d in docs if d.get("sha256")}
+    return {d["sha256"] for d in docs if d.get("sha256") and d.get("text_chars")}
 
 
 def index_missing(have: set[str], local: set[str] | None = None) -> tuple[int, int]:

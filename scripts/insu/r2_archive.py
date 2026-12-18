@@ -300,11 +300,14 @@ def _fetch_bytes(sha: str, timeout: int = 30) -> bytes:
         return b""
 
 
-def index_shas(index_path: Path = INDEX) -> set[str]:
+def index_shas(index_path: Path = INDEX, with_text_only: bool = True) -> set[str]:
+    """색인 문서의 sha. 기본은 '텍스트가 있는 문서'만 — text_chars 0(추출 실패)은 대조에서 뺀다."""
     try:
         docs = json.loads(index_path.read_text(encoding="utf-8")).get("documents") or []
     except Exception:  # noqa: BLE001
         return set()
+    if with_text_only:
+        return {d["sha256"] for d in docs if d.get("sha256") and d.get("text_chars")}
     return {d["sha256"] for d in docs if d.get("sha256")}
 
 

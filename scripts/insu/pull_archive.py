@@ -69,7 +69,8 @@ def load_index() -> list[dict]:
 def verify(dest: Path) -> int:
     docs = load_index()
     have = {p.stem for p in dest.glob("*.txt")} if dest.exists() else set()
-    shas = [d.get("sha256") for d in docs if d.get("sha256")]
+    # text_chars 0 은 원문 추출에 실패한 문서 — 저장할 텍스트 자체가 없으므로 대조에서 뺀다.
+    shas = [d.get("sha256") for d in docs if d.get("sha256") and d.get("text_chars")]
     missing = [s for s in shas if s not in have]
     log(json.dumps({
         "index_documents": len(shas),
