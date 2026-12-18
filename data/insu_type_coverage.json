@@ -1,7 +1,7 @@
 {
  "schema": "letsinsu.type_coverage.v2",
- "updated_at": "2026-12-17T22:25:44+00:00",
- "source_updated_at": "2026-12-17T21:13:30+00:00",
+ "updated_at": "2026-12-18T22:19:54+00:00",
+ "source_updated_at": "2026-12-18T04:44:54+00:00",
  "population": {
   "basis": "screen_products",
   "source": "data/site/list/all.json",
@@ -18,8 +18,8 @@
   "categorized": 3385,
   "other": 1576,
   "versions": 27844,
-  "documents": 8835,
-  "indexed_docs": 8722,
+  "documents": 10265,
+  "indexed_docs": 9130,
   "insurers": 27
  },
  "categories": [
@@ -29,7 +29,7 @@
    "short": "실손",
    "products": 80,
    "versions": 611,
-   "documents": 585,
+   "documents": 589,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -462,84 +462,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 내심 바라던 간편암보험2604 · 보험약관 · 2026-04-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8cfe734b53191ba8fe5d85dca08c1ec3f5adb50aedc85b441646ac6b33849a36.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=454233&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T22:06:46+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당간편고지호르몬관련암통합케어특약(3.10.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R04241001_0_B.pdf",
+     "text_chars": 704,
+     "indexed_at": "2026-12-18T00:37:41+00:00"
     },
     {
-     "insurer": "DB손해보험",
-     "title": "무배당 프로미라이프 New간편암건강보험2607 · 보험약관 · 2026-07-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/0442c16580fb1ac6975fff7c06a2456fcfc5db18863261f438feb0e9f87c2817.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31243%2800%29_20260701.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T22:06:24+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당간편고지혈액관련암통합케어특약(3.10.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R04243001_0_B.pdf",
+     "text_chars": 730,
+     "indexed_at": "2026-12-18T00:37:32+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 내심 바라던 암보험2604 · 보험약관 · 2026-04-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f3c1e7765329bf2a3c2f9a671c23a5971986f754b2d0f251b8fedfda87ce1020.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=454230&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T22:06:19+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당간편고지통합유방암진단특약(수용체타입별)(3.10.5.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R04338001_0_B.pdf",
+     "text_chars": 522,
+     "indexed_at": "2026-12-18T00:37:09+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 올케어 간편암보험2604 · 보험약관 · 2026-04-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/2d5834c4a2e1b99e8ec85b2cd29b8bf67920a3d20027a7254c18e531c9f43045.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=454225&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T02:32:01+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당간편고지비급여(전액본인부담포함)항암약물치료특약(3.10.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02685002_1_B.pdf",
+     "text_chars": 675,
+     "indexed_at": "2026-12-18T00:36:17+00:00"
     },
     {
-     "insurer": "DB손해보험",
-     "title": "무배당 프로미라이프 참좋은암집중보험2611 · 보험약관 · 2026-11-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/358356a29668de97f943fd58343166fa7636967b96ca44f23776aa3429efd29e.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31266%2801%29_20261101.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T02:31:45+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당간편고지비급여(전액본인부담포함)암직접치료특약(3.10.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02684002_1_B.pdf",
+     "text_chars": 675,
+     "indexed_at": "2026-12-18T00:36:09+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 올케어 암보험2604 · 보험약관 · 2026-04-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/524a99162a23a7523ebf2374cb099a80474e19de4b8ce0c387e61820772780a9.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=454219&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T02:31:36+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당간편고지7대고액암진단특약(3.10.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02667002_1_B.pdf",
+     "text_chars": 664,
+     "indexed_at": "2026-12-18T00:36:01+00:00"
     },
     {
-     "insurer": "DB손해보험",
-     "title": "무배당 프로미라이프 참좋은암보험2611(CM) · 보험약관 · 2026-11-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/5dc6223ec27c3f9146a9c674d16e7c5207a5e4a6405d1732430cb5ea6876bc9e.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_30604%2816%29_20261101.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T02:30:27+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당허혈성심장질환진단특약(기본형_갱신형) · 사업방법서 · 2026-04-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02700001_0_B.pdf",
+     "text_chars": 1415,
+     "indexed_at": "2026-12-18T00:21:21+00:00"
     },
     {
-     "insurer": "DB손해보험",
-     "title": "무배당 프로미라이프 New I`mOK 암보험2607(TM) · 보험약관 · 2026-07-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c4608d8d66ac125e3a432fd79536ab8bc758ad20baa5440b01a03d5bebd70f34.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_30626%2816%29_20260701.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T02:29:46+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당심뇌혈관질환수술특약Ⅱ(기본형_갱신형) · 사업방법서 · 2026-04-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02699001_0_B.pdf",
+     "text_chars": 1415,
+     "indexed_at": "2026-12-18T00:21:19+00:00"
     }
    ]
   },
@@ -765,7 +765,7 @@
    "short": "운전자",
    "products": 171,
    "versions": 1003,
-   "documents": 586,
+   "documents": 589,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -989,7 +989,7 @@
    "short": "암",
    "products": 515,
    "versions": 1976,
-   "documents": 538,
+   "documents": 542,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -1198,84 +1198,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 내심 바라던 간편암보험2604 · 보험약관 · 2026-04-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8cfe734b53191ba8fe5d85dca08c1ec3f5adb50aedc85b441646ac6b33849a36.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=454233&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T22:06:46+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당간편고지호르몬관련암통합케어특약(3.10.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R04241001_0_B.pdf",
+     "text_chars": 704,
+     "indexed_at": "2026-12-18T00:37:41+00:00"
     },
     {
-     "insurer": "DB손해보험",
-     "title": "무배당 프로미라이프 New간편암건강보험2607 · 보험약관 · 2026-07-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/0442c16580fb1ac6975fff7c06a2456fcfc5db18863261f438feb0e9f87c2817.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31243%2800%29_20260701.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T22:06:24+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당간편고지혈액관련암통합케어특약(3.10.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R04243001_0_B.pdf",
+     "text_chars": 730,
+     "indexed_at": "2026-12-18T00:37:32+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 내심 바라던 암보험2604 · 보험약관 · 2026-04-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f3c1e7765329bf2a3c2f9a671c23a5971986f754b2d0f251b8fedfda87ce1020.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=454230&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T22:06:19+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당간편고지통합유방암진단특약(수용체타입별)(3.10.5.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R04338001_0_B.pdf",
+     "text_chars": 522,
+     "indexed_at": "2026-12-18T00:37:09+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 올케어 간편암보험2604 · 보험약관 · 2026-04-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/2d5834c4a2e1b99e8ec85b2cd29b8bf67920a3d20027a7254c18e531c9f43045.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=454225&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T02:32:01+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당간편고지비급여(전액본인부담포함)항암약물치료특약(3.10.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02685002_1_B.pdf",
+     "text_chars": 675,
+     "indexed_at": "2026-12-18T00:36:17+00:00"
     },
     {
-     "insurer": "DB손해보험",
-     "title": "무배당 프로미라이프 참좋은암집중보험2611 · 보험약관 · 2026-11-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/358356a29668de97f943fd58343166fa7636967b96ca44f23776aa3429efd29e.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31266%2801%29_20261101.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T02:31:45+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당간편고지비급여(전액본인부담포함)암직접치료특약(3.10.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02684002_1_B.pdf",
+     "text_chars": 675,
+     "indexed_at": "2026-12-18T00:36:09+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 올케어 암보험2604 · 보험약관 · 2026-04-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/524a99162a23a7523ebf2374cb099a80474e19de4b8ce0c387e61820772780a9.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=454219&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T02:31:36+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당간편고지7대고액암진단특약(3.10.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02667002_1_B.pdf",
+     "text_chars": 664,
+     "indexed_at": "2026-12-18T00:36:01+00:00"
     },
     {
-     "insurer": "DB손해보험",
-     "title": "무배당 프로미라이프 참좋은암보험2611(CM) · 보험약관 · 2026-11-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/5dc6223ec27c3f9146a9c674d16e7c5207a5e4a6405d1732430cb5ea6876bc9e.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_30604%2816%29_20261101.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T02:30:27+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당새로담는항암치료후특정질병및재해보장특약(기본형) · 상품요약서 · 2026-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R01261002_0_S.pdf",
+     "text_chars": 871,
+     "indexed_at": "2026-12-18T00:04:22+00:00"
     },
     {
-     "insurer": "DB손해보험",
-     "title": "무배당 프로미라이프 New I`mOK 암보험2607(TM) · 보험약관 · 2026-07-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c4608d8d66ac125e3a432fd79536ab8bc758ad20baa5440b01a03d5bebd70f34.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_30626%2816%29_20260701.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T02:29:46+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당새로담는항암중입자방사선치료특약(기본형) · 상품요약서 · 2026-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R01259002_0_S.pdf",
+     "text_chars": 871,
+     "indexed_at": "2026-12-18T00:04:17+00:00"
     }
    ],
    "hidden": true,
@@ -1441,84 +1441,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "롯데손해보험",
-     "title": "(무) 뇌심보험(2601) · 상품요약서 · 2026-01-01",
+     "insurer": "라이나생명",
+     "title": "무배당허혈성심장질환진단특약(기본형_갱신형) · 사업방법서 · 2026-04-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02700001_0_B.pdf",
+     "text_chars": 1415,
+     "indexed_at": "2026-12-18T00:21:21+00:00"
+    },
+    {
+     "insurer": "라이나생명",
+     "title": "무배당심뇌혈관질환수술특약Ⅱ(기본형_갱신형) · 사업방법서 · 2026-04-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02699001_0_B.pdf",
+     "text_chars": 1415,
+     "indexed_at": "2026-12-18T00:21:19+00:00"
+    },
+    {
+     "insurer": "라이나생명",
+     "title": "무배당뇌혈관질환진단특약(기본형_갱신형) · 사업방법서 · 2026-04-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02702001_0_B.pdf",
+     "text_chars": 1413,
+     "indexed_at": "2026-12-18T00:05:16+00:00"
+    },
+    {
+     "insurer": "라이나생명",
+     "title": "무배당뇌졸중진단특약(기본형_갱신형) · 사업방법서 · 2026-04-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02701001_0_B.pdf",
+     "text_chars": 1411,
+     "indexed_at": "2026-12-18T00:05:15+00:00"
+    },
+    {
+     "insurer": "라이나생명",
+     "title": "무배당새로담는하이클래스통합심뇌혈관주요치료특약(기본형) · 상품요약서 · 2026-02-02",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/184594e0a8532e3f1557a845c02d2935c651f8e32afd514bc42dda8d0621fab9.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/brainheart(2601)_yoy.pdf",
-     "text_chars": 25369,
-     "indexed_at": "2026-12-15T02:20:54+00:00"
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02215001_0_S.pdf",
+     "text_chars": 891,
+     "indexed_at": "2026-12-18T00:05:04+00:00"
     },
     {
-     "insurer": "롯데손해보험",
-     "title": "(무) 뇌심보험(2504) · 상품요약서 · 2025-09-01",
+     "insurer": "라이나생명",
+     "title": "무배당새로담는특정심장질환진단특약(기타심장부정맥포함)(기본형) · 상품요약서 · 2026-02-02",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/7f8421f6a0287675dea41c70506823d9cfb53804b9af32ce1401a18d13e3d2b1.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/brainheart(2504)C_yoy.pdf",
-     "text_chars": 32767,
-     "indexed_at": "2026-12-15T02:20:44+00:00"
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02214001_0_S.pdf",
+     "text_chars": 891,
+     "indexed_at": "2026-12-18T00:05:00+00:00"
     },
     {
      "insurer": "라이나생명",
-     "title": "무배당브레인케어허혈성심장질환진단특약(해약환급금미지급형Ⅱ)_2종(뉴노멀고지Ⅱ) · 사업방법서 · 2026-11-01",
-     "kind": "business_method",
-     "kind_label": "사업방법서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/3d51c13d081b10aa456c25e7237018e5ca2f326a74639af7078fa5e8eb16488a.txt",
-     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R04761001_0_B.pdf",
-     "text_chars": 36537,
-     "indexed_at": "2026-12-14T00:20:00+00:00"
+     "title": "무배당새로담는통합심뇌혈관주요치료특약(기본형) · 상품요약서 · 2026-02-02",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02216001_0_S.pdf",
+     "text_chars": 891,
+     "indexed_at": "2026-12-18T00:04:55+00:00"
     },
     {
      "insurer": "라이나생명",
-     "title": "무배당브레인케어허혈성심장질환진단특약(클래식)(해약환급금미지급형Ⅱ)_2종(뉴노멀고지Ⅱ) · 사업방법서 · 2026-11-01",
-     "kind": "business_method",
-     "kind_label": "사업방법서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/2726e83a7b497d975fb7eb5ce5802a87d00cdfc86b9b4b8294215b219fb66b2c.txt",
-     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R04809001_0_B.pdf",
-     "text_chars": 33237,
-     "indexed_at": "2026-12-14T00:19:54+00:00"
-    },
-    {
-     "insurer": "라이나생명",
-     "title": "무배당브레인케어중증뇌건강종합질환진단특약(해약환급금미지급형Ⅱ)_뇌건강종합형 · 사업방법서 · 2026-11-01",
-     "kind": "business_method",
-     "kind_label": "사업방법서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/4935d563a68c5a4ef4a52a848616d2d641fd109d354f084d86624d1763fedc4f.txt",
-     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R04635001_0_B.pdf",
-     "text_chars": 19032,
-     "indexed_at": "2026-12-14T00:17:17+00:00"
-    },
-    {
-     "insurer": "라이나생명",
-     "title": "무배당브레인케어뇌출혈진단특약(해약환급금미지급형Ⅱ)_뇌혈관집중형 · 사업방법서 · 2026-11-01",
-     "kind": "business_method",
-     "kind_label": "사업방법서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/71ea64ceb74d1937a4891724c1dcf3191a4156e42a1e27f3b4e9a74e57bf483b.txt",
-     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R04634001_0_B.pdf",
-     "text_chars": 9527,
-     "indexed_at": "2026-12-14T00:16:52+00:00"
-    },
-    {
-     "insurer": "라이나생명",
-     "title": "무배당브레인케어간편허혈성심장질환진단특약(해약환급금미지급형Ⅱ) · 사업방법서 · 2026-11-01",
-     "kind": "business_method",
-     "kind_label": "사업방법서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/024bdcd5c1ca1a43ee24b63e091909c6bac3a3af628d19375bf8ec682e5778b4.txt",
-     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R04649001_0_B.pdf",
-     "text_chars": 36280,
-     "indexed_at": "2026-12-14T00:16:38+00:00"
-    },
-    {
-     "insurer": "라이나생명",
-     "title": "무배당브레인케어간편허혈성심장질환진단특약(클래식)(해약환급금미지급형Ⅱ) · 사업방법서 · 2026-11-01",
-     "kind": "business_method",
-     "kind_label": "사업방법서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/28c548fdebefb2c0d479056a1dc5dabe4afd4135e8d9b4f4b73a0fa46f03fa91.txt",
-     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R04700001_0_B.pdf",
-     "text_chars": 32973,
-     "indexed_at": "2026-12-14T00:16:35+00:00"
+     "title": "무배당새로담는건강특정심장질환진단특약(기타심장부정맥포함)G(해약환급금미지급형Ⅱ) · 상품요약서 · 2026-02-02",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02230001_0_S.pdf",
+     "text_chars": 871,
+     "indexed_at": "2026-12-18T00:04:53+00:00"
     }
    ],
    "hidden": true,
@@ -1531,7 +1531,7 @@
    "short": "종합건강",
    "products": 908,
    "versions": 4328,
-   "documents": 1157,
+   "documents": 1165,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -1736,84 +1736,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성화재 간편보험 365 알뜰한 새로고침100세(2608.5) 3종(납입면제형) · 보험약관 · 2026-10-12",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/9838e82d2f33e51c6ce01bbb441d82342ddfbdaede5685cce34b61e13c0e916d.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB413050_0_20261012_file1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T22:07:00+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당간편고지하이클래스순환계질환Ⅱ주요치료특약(연1회한)(3.10.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02682001_1_B.pdf",
+     "text_chars": 679,
+     "indexed_at": "2026-12-18T00:37:25+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성화재 간편보험 365 알뜰한 새로고침100세(2608.5) 1종(납입면제,해약환급금 미지급형Ⅱ) · 보험약관 · 2026-10-12",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/504398cc9af4f93660ead072b774901a7f9720afbb93a581bfb63b191b9fffd0.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB410050_0_20261012_file1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T22:06:40+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당간편고지하이클래스순환계질환Ⅰ주요치료특약(치료별연1회한)(3.10.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02679001_1_B.pdf",
+     "text_chars": 683,
+     "indexed_at": "2026-12-18T00:37:17+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성화재 건강보험 THE FIT 마이스타(2610.1)(납입면제형) · 보험약관 · 2026-10-12",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/cb511e109a8b3a678f5b4e7636c7991e18261d0ed70f46acedde67d758c56344.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB423060_0_20261012_file1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T22:06:21+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당간편고지통합신생물수술특약(3.10.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R04244001_0_B.pdf",
+     "text_chars": 662,
+     "indexed_at": "2026-12-18T00:37:00+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성화재 건강보험 THE FIT 1640(2610.1)(납입면제,해약환급금 미지급형Ⅱ) · 보험약관 · 2026-10-12",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/af2598647cbc3e0a955277e0244c5eb234af774f6be0bf23e2c40a3f885d987f.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB392080_0_20261012_file1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T02:31:42+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당간편고지순환계질환Ⅱ통합진단특약(3.10.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02669001_1_B.pdf",
+     "text_chars": 517,
+     "indexed_at": "2026-12-18T00:36:53+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성화재 건강보험 THE FIT 파트너(2610.1)(일반형) · 보험약관 · 2026-10-12",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/ff3b9e948f3cbba3ddcb251dc8976f8f67beaee0926898dd9ca40d8d6b176ede.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB446030_0_20261012_file1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T02:30:14+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당간편고지순환계질환Ⅱ주요치료특약(연1회한)(3.10.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02677001_1_B.pdf",
+     "text_chars": 674,
+     "indexed_at": "2026-12-18T00:36:47+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성화재 건강보험 THE FIT 파트너(2610.1)(납입면제형) · 보험약관 · 2026-10-12",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/9a80e7197c652aaf0f12c43ad4153530e77766aa6e0a0162d060ac9823cd53cc.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB445030_0_20261012_file1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T02:29:53+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당간편고지순환계질환Ⅰ통합진단특약 (3.10.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02668001_1_B.pdf",
+     "text_chars": 517,
+     "indexed_at": "2026-12-18T00:36:33+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "무배당 삼성화재 건강보험 THE FIT 마이스타(2610.1)(납입면제,해약환급금 미지급형Ⅱ) · 보험약관 · 2026-10-12",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/47805cedadff5de9f7dfd477dbf8bfc2bd812edb060974206718092dcc278c49.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB422060_0_20261012_file1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T02:29:50+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당간편고지순환계질환Ⅰ주요치료특약(치료별연1회한)(3.10.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02674001_1_B.pdf",
+     "text_chars": 677,
+     "indexed_at": "2026-12-18T00:36:25+00:00"
     },
     {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 올인원 간편보험II2604(2종(325간편심사형)) · 보험약관 · 2026-04-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d62199d89a0287e3b592ed734a5212ff50cd0eb00beb3c282c1e726481f19fc0.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=454176&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T02:29:35+00:00"
+     "insurer": "라이나생명",
+     "title": "무배당새로담는실버특정수술보장특약(기본형) · 상품요약서 · 2026-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R01223002_0_S.pdf",
+     "text_chars": 871,
+     "indexed_at": "2026-12-18T00:02:32+00:00"
     }
    ]
   },
@@ -2335,7 +2335,7 @@
    "short": "자동차",
    "products": 154,
    "versions": 4427,
-   "documents": 310,
+   "documents": 314,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -2468,6 +2468,16 @@
    ],
    "doc_samples": [
     {
+     "insurer": "현대해상",
+     "title": "Hicar 원데이 자동차보험(구 Hicar 타임쉐어 자동차보험) · 보험약관 · 2026-08-11",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/fe8e404d7e4b988cb19d4deb7b7bea0ecbd8c7864c7d10b581b7e381e2bfe3eb.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/dd1c18570ad975a146bf46e08336999f.pdf",
+     "text_chars": 106788,
+     "indexed_at": "2026-12-17T22:23:31+00:00"
+    },
+    {
      "insurer": "삼성화재",
      "title": "이륜자동차보험 · 보험약관 · 2026-09-10",
      "kind": "policy_terms",
@@ -2536,16 +2546,6 @@
      "source_url": "https://www.samsungfire.com/publication/pdf/25001_0_20261025_file1.pdf",
      "text_chars": 102536,
      "indexed_at": "2026-12-15T22:18:45+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "플랫폼배달업자이륜자동차보험 · 보험약관 · 2026-10-25",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/26158b1d5abe7161265e6a5575892581a86e113e71bfd440542c485ea69fd663.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/25005_0_20261025_file1.pdf",
-     "text_chars": 74964,
-     "indexed_at": "2026-12-15T22:16:31+00:00"
     }
    ]
   },
@@ -2728,6 +2728,46 @@
    ],
    "doc_samples": [
     {
+     "insurer": "라이나생명",
+     "title": "무배당새로운치아보험:덴탈포인트(해약환급금미지급형_갱신형)_기본지원금액형 · 사업방법서 · 2026-09-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/B00434003_0_B.pdf",
+     "text_chars": 4276,
+     "indexed_at": "2026-12-18T00:35:58+00:00"
+    },
+    {
+     "insurer": "라이나생명",
+     "title": "무배당새로운치아보험:덴탈어카운트(해약환급금미지급형_갱신형)_기본지원금액형 · 사업방법서 · 2026-09-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/B00432003_0_B.pdf",
+     "text_chars": 4285,
+     "indexed_at": "2026-12-18T00:35:56+00:00"
+    },
+    {
+     "insurer": "라이나생명",
+     "title": "무배당새로운치아보험:덴탈포인트(해약환급금미지급형_갱신형)_기본지원금액형 · 상품요약서 · 2026-09-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/B00434003_0_S.pdf",
+     "text_chars": 509,
+     "indexed_at": "2026-12-17T23:53:07+00:00"
+    },
+    {
+     "insurer": "라이나생명",
+     "title": "무배당새로운치아보험:덴탈어카운트(해약환급금미지급형_갱신형)_기본지원금액형 · 상품요약서 · 2026-09-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/B00432003_0_S.pdf",
+     "text_chars": 527,
+     "indexed_at": "2026-12-17T23:53:03+00:00"
+    },
+    {
      "insurer": "롯데손해보험",
      "title": "(무) let:care 치아보험(2601) · 상품요약서 · 2026-01-01",
      "kind": "product_summary",
@@ -2766,46 +2806,6 @@
      "source_url": "https://www.heungkukfire.co.kr/common/download.do?filePath=%2FUpload%2Fgongsi%2Fgoods%2F&fileRealName=3.%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC+%EC%9D%B4%ED%8A%BC%ED%8A%BC%ED%95%9C+%EC%B9%98%EC%95%84%EB%B3%B4%ED%97%98%2820.04%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_20.06%EA%B8%B0%EC%A4%80%EB%B3%80%EA%B2%BD.pdf&fileSaveName=1593071525307949.pdf&mode=View",
      "text_chars": 34580,
      "indexed_at": "2026-12-14T08:49:31+00:00"
-    },
-    {
-     "insurer": "흥국화재",
-     "title": "무배당 흥국화재 이튼튼한 치아보험(1904)(2종 세만기형)_20200101 이후 · 상품요약서 · 2020-01-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/09a0cdfa65e1a7daf7242c05ea001a96f4d1ee1e76856a1a1e7d8f6b61a96d23.txt",
-     "source_url": "https://www.heungkukfire.co.kr/common/download.do?filePath=%2FUpload%2Fgongsi%2Fgoods%2F&fileRealName=3.%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC+%EC%9D%B4%ED%8A%BC%ED%8A%BC%ED%95%9C+%EC%B9%98%EC%95%84%EB%B3%B4%ED%97%98%281904%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_20200101+%EC%9D%B4%ED%9B%84.pdf&fileSaveName=1579002147031580.pdf&mode=View",
-     "text_chars": 34227,
-     "indexed_at": "2026-12-14T08:49:04+00:00"
-    },
-    {
-     "insurer": "흥국화재",
-     "title": "무배당 이튼튼한 치아보험(1810)(2종 세만기형) · 상품요약서 · 2018-10-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/6120963f40fd47c6d7625ea098e1234b7291010712c75d2814f34457989c3297.txt",
-     "source_url": "https://www.heungkukfire.co.kr/common/download.do?filePath=%2FUpload%2Fgongsi%2Fgoods%2F&fileRealName=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EC%9D%B4%ED%8A%BC%ED%8A%BC%ED%95%9C+%EC%B9%98%EC%95%84%EB%B3%B4%ED%97%98%281810%29_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf&fileSaveName=1539138864623310.pdf&mode=View",
-     "text_chars": 27504,
-     "indexed_at": "2026-12-14T08:48:08+00:00"
-    },
-    {
-     "insurer": "흥국화재",
-     "title": "무배당 이튼튼한 치아보험(1804)(2종 세만기형) · 상품요약서 · 2018-04-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c1fbb0c777cd9fe7644db658ded573ad8a8eff14ea76b225f345919dc6678f1b.txt",
-     "source_url": "https://www.heungkukfire.co.kr/common/download.do?filePath=%2FUpload%2Fgongsi%2Fgoods%2F&fileRealName=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EC%9D%B4%ED%8A%BC%ED%8A%BC%ED%95%9C+%EC%B9%98%EC%95%84%EB%B3%B4%ED%97%98%281804%29_%EC%9A%94%EC%95%BD%EC%84%9C.pdf&fileSaveName=1526345062529786.pdf&mode=View",
-     "text_chars": 31567,
-     "indexed_at": "2026-12-14T08:47:53+00:00"
-    },
-    {
-     "insurer": "흥국화재",
-     "title": "무배당 이튼튼한 치아보험(2종_세만기형)_20171001이후 · 상품요약서 · 2017-10-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/7d91a5b154dcbee20cdb4a6e29f4e77caef305972ff90a40a264c36fc97986b4.txt",
-     "source_url": "https://www.heungkukfire.co.kr/common/download.do?filePath=%2FUpload%2Fgongsi%2Fgoods%2F&fileRealName=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%EC%9D%B4%ED%8A%BC%ED%8A%BC%ED%95%9C+%EC%B9%98%EC%95%84%EB%B3%B4%ED%97%98_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf&fileSaveName=1514523118728819.pdf&mode=View",
-     "text_chars": 21798,
-     "indexed_at": "2026-12-14T08:47:34+00:00"
     }
    ]
   },
@@ -2815,7 +2815,7 @@
    "short": "치매·간병",
    "products": 320,
    "versions": 965,
-   "documents": 273,
+   "documents": 277,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -3004,84 +3004,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "DB손해보험",
-     "title": "무배당 프로미라이프 New간편간병보험2607 · 보험약관 · 2026-07-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/157887cc10a3ee0971b651c5a1125d58aae324f88e78ec23e1410d6dc317552e.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31241%2800%29_20260701.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T22:06:06+00:00"
-    },
-    {
-     "insurer": "DB손해보험",
-     "title": "무배당 프로미라이프 New간편요양보험2506 · 보험약관 · 2026-07-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/10cbb4fd7b6bc00bed0b97a5d228bdf08261ac4c20b849961bcef0e4365c2a10.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31165%2800%29_20260701.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-16T02:32:05+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "힘이되는 상해보험(舊 힘이되는 간병보험)(신규계약 판매중지) · 사업방법서 · 2026-01-01",
+     "insurer": "라이나생명",
+     "title": "무배당간편고지순환계질환Ⅱ간병입원특약(3.10.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
      "kind": "business_method",
      "kind_label": "사업방법서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/4fe0bf105f28660dbda2cc0f9ef2c0169cca243814c52878752d03b3d055fc88.txt",
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20260101_15116_2.pdf",
-     "text_chars": 1874,
-     "indexed_at": "2026-12-15T04:48:45+00:00"
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02678001_1_B.pdf",
+     "text_chars": 672,
+     "indexed_at": "2026-12-18T00:36:39+00:00"
     },
     {
-     "insurer": "롯데손해보험",
-     "title": "(무) 간병보험(2601) · 상품요약서 · 2026-01-01",
+     "insurer": "라이나생명",
+     "title": "무배당새로담는요양병원및의원간병인사용입원특약(기본형) · 상품요약서 · 2026-01-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/118332df8a5ed57d253ebe3192efcca1eb86366086c8f6e6fad26fa2da7070d0.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/ganbyung(2601)_yoy.pdf",
-     "text_chars": 33574,
-     "indexed_at": "2026-12-15T02:20:53+00:00"
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R01969002_0_S.pdf",
+     "text_chars": 871,
+     "indexed_at": "2026-12-18T00:03:10+00:00"
     },
     {
-     "insurer": "롯데손해보험",
-     "title": "(무) 간병보험(2504) · 상품요약서 · 2025-09-01",
+     "insurer": "라이나생명",
+     "title": "무배당새로담는상급종합병원간호간병통합입원특약(기본형) · 상품요약서 · 2026-01-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/4057fae5957ee8fbf4eac82d5f14a8ae5d9ccb4109ee6603d3737c7c363727f9.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/ganbyung(2504)C_yoy.pdf",
-     "text_chars": 34619,
-     "indexed_at": "2026-12-15T02:20:43+00:00"
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R01266002_0_S.pdf",
+     "text_chars": 871,
+     "indexed_at": "2026-12-18T00:01:44+00:00"
     },
     {
-     "insurer": "롯데손해보험",
-     "title": "(무) 간병보험(2604) · 상품요약서 · 2026-09-01",
+     "insurer": "라이나생명",
+     "title": "무배당새로담는건강요양병원및의원간병인사용입원특약(특정경증질환제외)G(해약환급금미지급형Ⅱ) · 상품요약서 · 2026-01-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c0243b7e48138e85caec03a9731f9aaa9de4968e89347f1773cb759c15a37865.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/CARE_YOYAK.pdf",
-     "text_chars": 36415,
-     "indexed_at": "2026-12-15T02:16:11+00:00"
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R01908002_0_S.pdf",
+     "text_chars": 895,
+     "indexed_at": "2026-12-17T23:59:44+00:00"
     },
     {
-     "insurer": "롯데손해보험",
-     "title": "(무) let:care 치매간병보험(2605) · 상품요약서 · 2026-07-01",
+     "insurer": "라이나생명",
+     "title": "무배당새로담는건강요양병원및의원간병인사용입원특약(특정경증질환제외)B(해약환급금미지급형Ⅱ) · 상품요약서 · 2026-01-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/7aa0fb072c7518cfa40f828b42501e8ce9667670d822d1e6dd2a8a2b20722ae2.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/DEM_YOYAK.pdf",
-     "text_chars": 63129,
-     "indexed_at": "2026-12-15T02:16:09+00:00"
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R01810002_0_S.pdf",
+     "text_chars": 769,
+     "indexed_at": "2026-12-17T23:59:42+00:00"
     },
     {
-     "insurer": "흥국화재",
-     "title": "무배당 흥국화재 간편치매보험(21.01)_20210401이후 · 상품요약서 · 2021-04-01",
+     "insurer": "라이나생명",
+     "title": "무배당새로담는건강상급종합병원간호간병통합입원특약G(해약환급금미지급형Ⅱ) · 상품요약서 · 2026-01-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/75e9f6399d9f63f6c2671241eb266f1543d38705d48fe77c8ec1db49f389f532.txt",
-     "source_url": "https://www.heungkukfire.co.kr/common/download.do?filePath=%2FUpload%2Fgongsi%2Fgoods%2F&fileRealName=%EB%AC%B4%EB%B0%B0%EB%8B%B9+%ED%9D%A5%EA%B5%AD%ED%99%94%EC%9E%AC+%EA%B0%84%ED%8E%B8%EC%B9%98%EB%A7%A4%EB%B3%B4%ED%97%98%2821.01%29_20210401%EC%9D%B4%ED%9B%84_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C.pdf&fileSaveName=1618359958348404.pdf&mode=View",
-     "text_chars": 20438,
-     "indexed_at": "2026-12-14T08:49:52+00:00"
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R01910002_0_S.pdf",
+     "text_chars": 895,
+     "indexed_at": "2026-12-17T23:58:24+00:00"
+    },
+    {
+     "insurer": "라이나생명",
+     "title": "무배당새로담는건강상급종합병원간호간병통합입원특약B(해약환급금미지급형Ⅱ) · 상품요약서 · 2026-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R01812002_0_S.pdf",
+     "text_chars": 769,
+     "indexed_at": "2026-12-17T23:58:23+00:00"
+    },
+    {
+     "insurer": "라이나생명",
+     "title": "무배당새로담는건강간호간병통합입원특약(요양병원제외)G(해약환급금미지급형Ⅱ) · 상품요약서 · 2026-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": null,
+     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R01909002_0_S.pdf",
+     "text_chars": 895,
+     "indexed_at": "2026-12-17T23:57:37+00:00"
     }
    ]
   },
@@ -3383,7 +3383,7 @@
    "short": "여행",
    "products": 105,
    "versions": 1902,
-   "documents": 534,
+   "documents": 542,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -3528,6 +3528,56 @@
    ],
    "doc_samples": [
     {
+     "insurer": "현대해상",
+     "title": "해외장기체류보험 · 보험약관 · 2026-06-06",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/e575afba82fc1c2b36c698b96c5b9e5a257bad2919b8fc4e18a120df3f89e0a2.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202606/526899a70cfde4e7c319a919b5961449.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-17T22:21:40+00:00"
+    },
+    {
+     "insurer": "DB손해보험",
+     "title": "외국인 의료관광 안심 여행보험 · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c9ae2c2172809ad0fb2119b645c5326977550ca4664d9d469b3a372a79851bd1.txt",
+     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/20260701_%EC%99%B8%EA%B5%AD%EC%9D%B8%20%EC%9D%98%EB%A3%8C%EA%B4%80%EA%B4%91%20%EC%95%88%EC%8B%AC%20%EC%97%AC%ED%96%89%EB%B3%B4%ED%97%98_%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80.pdf",
+     "text_chars": 119094,
+     "indexed_at": "2026-12-17T22:21:36+00:00"
+    },
+    {
+     "insurer": "롯데손해보험",
+     "title": "교통사고처리지원금(스쿨존, 6주미만) 추가보장 특별약관 · 보험약관 · 2020-06-08",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/78235767231d8c67f22a8c35450ff4037b09a01ecd2cacefb7424e808d866804.txt",
+     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/traffic_accident_yak.pdf",
+     "text_chars": 3658,
+     "indexed_at": "2026-12-17T22:21:08+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "해외장기체류단체보험 · 보험약관 · 2026-06-06",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8d48193f93e256ea5bdacf83a58f2ca8e90cf4b57fa03c1b0723e1a6c80fa9a3.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202606/4071646a094607ff42246102501370ad.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-17T22:21:05+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "해외여행보험Ⅱ · 보험약관 · 2026-08-25",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/9ae6f1d07ee26ea714e9d9e15146ade17e5888a9aea02c4a6b83be3a6a324f9e.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/af0ffdff1d36c008c7b2f78e0346f0cf.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-17T22:19:44+00:00"
+    },
+    {
      "insurer": "롯데손해보험",
      "title": "갱신형 보장계약의 보장 변경 안내에 관한 제도성 특별약관 · 보험약관 · 2025-04-01",
      "kind": "policy_terms",
@@ -3556,56 +3606,6 @@
      "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/%EC%95%BD%EA%B4%80_31042%2807%29_20260701.pdf",
      "text_chars": 150000,
      "indexed_at": "2026-12-15T22:25:55+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "Myplan해외여행보험 · 사업방법서 · 2015-03-12",
-     "kind": "business_method",
-     "kind_label": "사업방법서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/0e52056ff9a2f8dba14bc431ecc3b617bcddf75f32b26bc3896e7f61451ab7d5.txt",
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20150312_15304_2.pdf",
-     "text_chars": 1461,
-     "indexed_at": "2026-12-15T04:49:55+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "MyPlan국내여행보험 · 사업방법서 · 2015-03-12",
-     "kind": "business_method",
-     "kind_label": "사업방법서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/2e2339118ebe44b5d10d1fa6b33ba4b7b1fe7bf3d06a1136d8b303cfe103b82d.txt",
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20150312_15303_2.pdf",
-     "text_chars": 1422,
-     "indexed_at": "2026-12-15T04:49:54+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "월드와이드해외장기체류보험 · 사업방법서 · 2026-06-06",
-     "kind": "business_method",
-     "kind_label": "사업방법서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/63c0d17afda1ae05516254b141cfea4eb20c3c806d1621cf2d7e8d6456010c76.txt",
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20260606_15322_2.pdf",
-     "text_chars": 2853,
-     "indexed_at": "2026-12-15T04:49:01+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "월드와이드해외여행보험 · 사업방법서 · 2026-06-06",
-     "kind": "business_method",
-     "kind_label": "사업방법서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/99ec7a7e88607e9d3e854af4a9b1c308fde751aed7b9308e6660bee10fa14a2e.txt",
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20260606_15307_2.pdf",
-     "text_chars": 2931,
-     "indexed_at": "2026-12-15T04:49:00+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "KB해외장기체류실손의료비보험 · 사업방법서 · 2026-06-06",
-     "kind": "business_method",
-     "kind_label": "사업방법서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/4b9745e3cf4b63fc4ca0658cd69cf56dc3061b370f60b5d46bd487c9290e62ab.txt",
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20260606_15325_2.pdf",
-     "text_chars": 3243,
-     "indexed_at": "2026-12-15T04:48:59+00:00"
     }
    ]
   },
@@ -3831,7 +3831,7 @@
    "short": "화재·재물",
    "products": 99,
    "versions": 1175,
-   "documents": 460,
+   "documents": 463,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
