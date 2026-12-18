@@ -79,20 +79,21 @@ const CHECKS = {
   cctv: {
     label: '렛츠뷰 · 지도 CCTV (카카오 SDK async 회귀)',
     async run(page) {
-      await page.goto(`${BASE}/cctv/`, { waitUntil: 'domcontentloaded', timeout: 60000 });
-      await page.waitForTimeout(2000);
-      // 메뉴 → 지도 CCTV
-      await page.evaluate(() => {
-        const t = document.getElementById('app-menu-trigger');
-        if (t) t.click();
-      });
-      await page.waitForTimeout(600);
-      await page.evaluate(() => {
-        // 2026-12-09 하단 탭 개편(cctv f01fef7) 이후 지도는 [data-mode-tab="map"] 탭. 예전 메뉴도 남아 있으면 그대로 쓴다.
-        const b = document.querySelector('[data-mode-tab="map"]') || document.querySelector('[data-menu-action="map"]');
-        if (b) b.click();
-      });
-      await page.waitForTimeout(5000);
+      // 2026-12-18 렛츠뷰(cctv 1d5dbcd)가 카카오 SDK 를 비동기(autoload=false)로 붙인 뒤,
+      // 지도 탭을 누르고 5초 고정 대기로 판정하면 GitHub 러너에서 SDK 가 아직 오기 전에 FAIL 이 났다.
+      // ?mode=map 으로 바로 지도 화면을 열고, 지도 컨테이너와 LatLng 이 준비될 때까지 기다린다(최대 30초).
+      await page.goto(`${BASE}/cctv/?mode=map`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      let ready = true;
+      try {
+        await page.waitForFunction(() => {
+          const el = document.querySelector('#kakao-map');
+          return !!el && el.children.length > 0
+            && typeof window.kakao !== 'undefined' && !!window.kakao.maps
+            && typeof window.kakao.maps.LatLng === 'function';
+        }, null, { timeout: 30000, polling: 250 });
+      } catch (e) {
+        ready = false;
+      }
       const r = await page.evaluate(() => {
         const el = document.querySelector('#kakao-map');
         return {
@@ -104,7 +105,7 @@ const CHECKS = {
       });
       return {
         ok: r.kids > 0 && r.latlng,
-        detail: `#kakao-map 자식 ${r.kids}개 · kakao.maps ${r.hasKakao ? '있음' : '없음'} · LatLng ${r.latlng ? 'function' : '없음/생성자 아님'}`,
+        detail: `#kakao-map 자식 ${r.kids}개 · kakao.maps ${r.hasKakao ? '있음' : '없음'} · LatLng ${r.latlng ? 'function' : '없음/생성자 아님'}${ready ? '' : ' · 30초 기다려도 미준비'}`,
       };
     },
   },
@@ -187,19 +188,36 @@ const CHECKS = {
     label: '렛츠에셋 · 다크 테마 구분선',
     async run(page) {
       await page.goto(`${BASE}/asset/`, { waitUntil: 'domcontentloaded', timeout: 60000 });
-      await page.waitForTimeout(4000);
+      // 2026-12-17 v4 리뉴얼(home)으로 홈의 요약 스트립은 .sig 가 아니라 .v4-card 다.
+      // 홈 카드가 그려질 때까지 기다린 뒤(최대 15초) 다크 테마를 세운다.
+      await page.waitForSelector('.v4-card, .sig', { timeout: 15000 }).catch(() => {});
+      await page.waitForTimeout(500);
       const r = await page.evaluate(() => {
+        // 통합 로그인 SDK 는 html[data-lets-theme="dark"] 를 세운다(레거시 data-theme 도 함께).
         document.documentElement.setAttribute('data-theme', 'dark');
-        const el = document.querySelector('.sig');
+        document.documentElement.setAttribute('data-lets-theme', 'dark');
+        const v4 = document.querySelector('.v4-card');
+        const el = v4 || document.querySelector('.sig');
         const c = el ? getComputedStyle(el).borderTopColor : '';
+        const bg = el ? getComputedStyle(el).backgroundColor : '';
         const m = c.match(/\d+/g) || [];
-        return { color: c, rgb: m.slice(0, 3).map(Number), sig: !!el };
+        const bm = bg.match(/\d+/g) || [];
+        const bright = (rgb) => rgb.length === 3 && (rgb[0] + rgb[1] + rgb[2]) / 3 > 200;
+        return {
+          sel: el ? (v4 ? '.v4-card' : '.sig') : '없음',
+          color: c, rgb: m.slice(0, 3).map(Number),
+          bg, bgRgb: bm.slice(0, 3).map(Number),
+          sig: !!el,
+          borderBright: bright(m.slice(0, 3).map(Number)),
+          bgBright: bright(bm.slice(0, 3).map(Number)),
+        };
       });
-      const [rr, gg, bb] = r.rgb;
-      const bright = r.rgb.length === 3 && (rr + gg + bb) / 3 > 200;
+      const tokenNote = r.sel === '.v4-card'
+        ? (r.color === 'rgb(46, 46, 49)' ? ' (--v4-line 토큰과 일치)' : '')
+        : (r.color === 'rgb(58, 58, 63)' ? ' (--rule 토큰과 일치)' : '');
       return {
-        ok: r.sig && r.rgb.length === 3 && !bright,
-        detail: `.sig border-top ${r.color}${r.color === 'rgb(58, 58, 63)' ? ' (--rule 토큰과 일치)' : ''}${bright ? ' — 흰색(밝음)' : ''}`,
+        ok: r.sig && r.rgb.length === 3 && !r.borderBright && r.bgRgb.length === 3 && !r.bgBright,
+        detail: `${r.sel} border-top ${r.color}${tokenNote} · bg ${r.bg}${r.borderBright ? ' — 흰 구분선(밝음)' : ''}${r.bgBright ? ' — 흰 카드(밝음)' : ''}`,
       };
     },
   },
