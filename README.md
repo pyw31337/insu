@@ -9,8 +9,9 @@
 
 ## 📍 다른 에이전트를 위한 데이터 위치 (먼저 읽기)
 
-`main` 에는 **경량 색인·카탈로그**만 있고, **약관 원문 텍스트는 `insu-archive` 브랜치**에 있습니다
-(`.gitignore` 가 `data/insu/document_text/` 를 제외). 원문을 못 찾았던 이유가 이것입니다.
+`main` 에는 **경량 색인·카탈로그**만 있고, **약관 원문 텍스트는 Cloudflare R2(`letsinsu-text`)** 에 있습니다
+(`.gitignore` 가 `data/insu/document_text/` 를 제외). 2026-12-18 이전에는 `insu-archive` 브랜치에 있었지만
+텍스트가 628MB/8,867건으로 커지며 `git fetch --depth 1` 조차 HTTP 413 이 나 R2 로 옮겼습니다(브랜치는 동결).
 
 | 무엇 | 어디 |
 |---|---|
@@ -19,12 +20,12 @@
 | 16보종 커버리지 (화면 상품 모집단) | `data/insu_type_coverage.json` |
 | v3 화면용 보종 카드(14장)·상품 목록·상품 상세 | `data/site/` (`build_site_v3.py` 로 재생성) |
 | 협회·감독당국 보도·공지·분쟁례 | `data/insu_associations.json` |
-| 원문 텍스트 | `insu-archive` 브랜치 `insu/document_text/<sha256>.txt` (색인의 `archive_raw_url`) |
+| 원문 텍스트 | R2 `letsinsu-text` → `archive/document_text/<sha256>.txt` (색인의 `archive_raw_url` = `https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/<sha>.txt`) |
 
 ```bash
-python3 scripts/insu/pull_archive.py            # 원문 텍스트를 로컬로 동기화
+python3 scripts/insu/pull_archive.py            # 원문 텍스트를 R2 에서 로컬로 동기화
 python3 scripts/insu/pull_archive.py --verify   # 색인 ↔ 로컬 대조(missing: 0 확인)
-python3 scripts/insu/pull_archive.py --via-raw  # git 없이 raw URL 로
+python3 scripts/insu/pull_archive.py --via-legacy-git  # (레거시) insu-archive 브랜치에서
 ```
 
 - 수집 정책: 초기 1회 `--backfill` 대량, 이후 일일은 **신규·갱신·변경분만 증분**.
@@ -91,11 +92,11 @@ python3 scripts/insu/run_daily_pipeline.py --backfill --budget 1200  # 초기 1�
 | 2 | `scripts/insu/fetch_docs.py` | 미수집 PDF 내려받기(체크포인트·예산) → `data/insu/document_text/<sha>.txt` · `--backfill` 은 할당량 4배. 빈약 보종(어린이·뇌심장·치아·펫) 우선 점수 |
 | 3 | `scripts/insu/build_index.py` | 기존 색인 + 새 문서 병합 → `data/insu_document_index.json`(`text_path`·`archive_raw_url` 포함), `data/insu_collection_stats.json` |
 | 4 | `scripts/insu/build_type_coverage.py` | 화면 상품(data/site/list/all.json) 모집단으로 16보종 커버리지 재집계 → `data/insu_type_coverage.json` (build_site_v3 뒤 실행, 홈 타일 원천 cats.json과 대조) |
-| 5 | `scripts/insu/sync_archive.py` | 새 텍스트를 `insu-archive` 브랜치로 푸시 후 원격 재검증(색인 누락 0) |
+| 5 | `scripts/insu/sync_archive.py` | 새 텍스트를 R2 `letsinsu-text` 로 올린 뒤 재검증(색인 누락 0). `--legacy-github` 면 `insu-archive` 브랜치에도 미러 |
 | 6 | `scripts/insu/check_consistency.py` | 배포 전 정합성 게이트(Pages 배포 실패 방지) |
 
 - 이후 일일 실행은 **증분**: `document_checkpoint.json` 의 URL·해시와 대조해 이미 받은 문서는 건너뛰고 신규·갱신분만 수집한다.
-- 다른 에이전트가 원문을 받을 때: `python3 scripts/insu/pull_archive.py` (`--verify` / `--via-raw`).
+- 다른 에이전트가 원문을 받을 때: `python3 scripts/insu/pull_archive.py` (`--verify`). 원문 텍스트 저장소는 R2 다 — `docs/ARCHIVE_R2.md`.
 
 수집 원천(공개, 로그인·캡차 없음)
 
@@ -120,7 +121,7 @@ python3 scripts/insu/collect_insurer_logos.py                   # 32개사 로�
 python3 scripts/insu/check_consistency.py                       # 배포 전 정합성 게이트
 ```
 
-- 공시 원문 텍스트는 `insu-archive` 브랜치 `insu/document_text/*.txt`에 있습니다(저장소 용량 때문에 API 브랜치 분리).
+- 공시 원문 텍스트는 R2 `letsinsu-text` 의 `archive/document_text/*.txt` 에 있습니다(2026-12-18 이전에는 `insu-archive` 브랜치).
 - `sync_provider_docs()`는 **색인을 0건으로 덮어쓰지 않습니다**(2026-12 색인 소실 사고 재발 방지).
 - 지급분쟁 데이터는 렛츠로 저장소의 `scripts/insurance/collect_insurance_disputes.py` 가 금감원 목록·HWP 결정문·법원 판례 아카이브에서 증분 수집해 `data/insurance_disputes_db.json` 으로 게시하고, 렛츠인슈가 미러로 받아 씁니다. 조정결정서의 보험사명은 원문이 ●●·◎◎로 비공개라 보험사별로 나누지 않습니다.
 - 로고는 공식 홈페이지(og:image·apple-touch-icon·rel=icon·페이지 내 CI) → 위키미디어/웨이백 → 모노그램 순으로 확보하며,

@@ -23,7 +23,11 @@ TEXT_DIR = DATA / "insu" / "document_text"
 NEW_DOCS = DATA / "insu" / "new_documents.json"
 INDEX = DATA / "insu_document_index.json"
 STATS = DATA / "insu_collection_stats.json"
-ARCHIVE_RAW = "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text"
+# 원문 텍스트의 본 저장소는 Cloudflare R2 다(2026-12-18 이전). insu-archive 브랜치는
+# 텍스트가 628MB/8,867건으로 커지며 `git fetch --depth 1` 조차 HTTP 413 이 나 레거시 읽기 전용으로 둔다.
+R2_PUBLIC = "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text"
+ARCHIVE_RAW = R2_PUBLIC  # 하위 호환 이름(색인의 text_url/archive_raw_url 이 쓰는 값)
+LEGACY_ARCHIVE_RAW = "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text"
 
 KIND_LABEL = {"policy_terms": "보험약관", "business_method": "사업방법서",
               "product_summary": "상품요약서", "product_description": "상품설명서"}
@@ -153,14 +157,17 @@ def main() -> int:
     payload = {
         "schema": "letsinsu.document_index.v3",
         "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "source": "insu-archive:insu/document_text",
+        "source": "r2:letsinsu-text/archive/document_text",
         "archive": {
-            "branch": "insu-archive",
-            "path_template": "insu/document_text/{sha256}.txt",
-            "base_raw_url": ARCHIVE_RAW,
+            "storage": "cloudflare-r2",
+            "bucket": "letsinsu-text",
+            "path_template": "archive/document_text/{sha256}.txt",
+            "base_raw_url": R2_PUBLIC,
+            "legacy_branch": "insu-archive",
+            "legacy_base_raw_url": LEGACY_ARCHIVE_RAW,
             "pull_command": "python3 scripts/insu/pull_archive.py",
-            "note": "main 에는 텍스트가 없다(.gitignore). 원문은 위 pull_command 또는 "
-                    "새 항목의 text_url/archive_raw_url 로 바로 읽는다.",
+            "note": "main 에는 텍스트가 없다(.gitignore). 원문은 R2 공개 URL(위 base_raw_url) 또는 "
+                    "pull_command 로 받는다. insu-archive 브랜치는 동결된 레거시 사본이다.",
         },
         "count": len(rows),
         "counts": {
@@ -180,6 +187,9 @@ def main() -> int:
         sha = d.get("sha256")
         d["text_path"] = f"insu/document_text/{sha}.txt"
         d["archive_raw_url"] = f"{ARCHIVE_RAW}/{sha}.txt"
+        d["text_url"] = d["archive_raw_url"]
+        if sha:
+            d["archive_legacy_url"] = f"{LEGACY_ARCHIVE_RAW}/{sha}.txt"
     INDEX.write_text(json.dumps(payload, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
 
     products = load(DATA / "insu_products_index.json", {})

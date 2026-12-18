@@ -5,7 +5,7 @@
       → 색인 재구축 → 보종별 커버리지 재계산 → insu-archive 텍스트 업로드
       → 정합성 검사 → 실행 기록
 
-- 로컬 우선(RULE #79): PDF는 로컬에만, 텍스트는 archive 브랜치, main에는 경량 색인.
+- 로컬 우선(RULE #79): PDF는 로컬에만, 텍스트는 R2(letsinsu-text), main에는 경량 색인.
 - 초기 1회는 --backfill 로 최대한 많이 받고, 이후 일일 실행은 증분(신규·갱신·변경분만)
   이다. fetch_docs.py 가 체크포인트(URL·해시)로 이미 받은 문서를 건너뛴다.
 - 실패해도 다음 단계로 넘어가며, 마지막에 요약 JSON 한 줄을 남긴다(스케줄러가 판정에 사용).
@@ -85,6 +85,8 @@ def main() -> int:
     ap.add_argument("--budget", type=int, default=int(os.environ.get("INSU_DOC_BUDGET", "150")))
     ap.add_argument("--skip-harvest", action="store_true")
     ap.add_argument("--skip-archive", action="store_true")
+    ap.add_argument("--mirror-github-archive", action="store_true",
+                    help="R2 업로드 뒤 insu-archive 브랜치에도 미러(레거시, 기본 꺼짐)")
     ap.add_argument("--backfill", action="store_true",
                     help="초기 대량 수집 1회: 할당량 4배·보험사 상한 4배로 미수집 문서를 최대한 받는다")
     ap.add_argument("--recheck", type=int, default=40,
@@ -138,8 +140,12 @@ def main() -> int:
     steps.append(step("판매실적 순위 데이터 재생성",
                       [sys.executable, "-u", "scripts/insu/build_sales_rankings.py"], timeout=600))
     if not args.skip_archive:
-        steps.append(step("아카이브 텍스트 업로드",
-                          [sys.executable, "scripts/insu/sync_archive.py"], timeout=900))
+        # 2026-12-18: 원문 텍스트 본 저장소가 R2(letsinsu-text)로 바뀌었다.
+        # insu-archive 브랜치는 동결된 레거시 사본 — 미러가 필요하면 --mirror-github-archive.
+        archive_cmd = [sys.executable, "scripts/insu/sync_archive.py"]
+        if args.mirror_github_archive:
+            archive_cmd.append("--legacy-github")
+        steps.append(step("아카이브 텍스트 업로드(R2)", archive_cmd, timeout=1200))
     steps.append(step("정합성 검사", [sys.executable, "scripts/insu/check_consistency.py"], timeout=300))
     # 수집 실측 원장(data/observability/latest.json)을 이 수집 실행 직후에 다시 쓴다.
     # 지금까지는 GitHub 워크플로(daily_ingest.yml)만 원장을 썼고, 그 스케줄은 지연이 커서

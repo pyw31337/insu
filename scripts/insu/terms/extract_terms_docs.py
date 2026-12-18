@@ -4,7 +4,7 @@
 가입연령·특이사항은 사이트 빌더가 색인된 요약서 텍스트에서 읽는다. 라이나 공시실 수집본(data/terms)의
 상품별 '가장 최근 요약서' 1건씩을 받아(판매중 먼저, 요청 간격 1초, robots.txt 준수) 텍스트로 바꾸고
 색인에 넣는다. 멱등: 이미 색인된 source_url 은 건너뛴다. 원본 PDF 는 WORK_DIR/raw/<sha256>.pdf(커밋 안 함),
-텍스트는 data/insu/document_text/<sha256>.txt(gitignore, 원문은 insu-archive 브랜치 동기화 대상).
+텍스트는 data/insu/document_text/<sha256>.txt(gitignore, 원문은 R2 letsinsu-text 동기화 대상).
 
 사용
     python3 scripts/insu/terms/extract_lina_summaries.py [--limit N]

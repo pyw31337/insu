@@ -3,7 +3,7 @@
 
 - 원본 PDF는 data/insu/raw_documents/ 에만 두고 git 에는 올리지 않는다.
 - 추출 텍스트는 data/insu/document_text/<sha256>.txt 로 저장하며, 파이프라인이
-  insu-archive 브랜치로 올린다.
+  Cloudflare R2(letsinsu-text)로 올린다(sync_archive.py).
 - 이미 받은 URL 은 checkpoint 로 건너뛴다(멱등·재개 가능).
 - 예산(문서 수·용량)을 지키고, 보험사별로 고르게 배분한다.
 

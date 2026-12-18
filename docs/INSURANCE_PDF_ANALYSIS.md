@@ -114,10 +114,10 @@ KB개인용 개인소유 자가용승용차(법정승차정원 10인이하)
 |---|---|
 | 스크립트 | `scripts/insu/summarize_with_llm.py` — `--stats` · `--dry-run` · `--write` · `--limit` · `--budget-seconds` · `--refresh` · `--index` · `--debug` |
 | 대상 선정 | 요약 JSON 3,160건 중 **1,731건** — 공백 없음(`space_ratio<0.06`) 320 · 핵심 보장 3개 미만 1,378 · 표만 큰 문서 33 |
-| 입력 | 원문 텍스트 5,000자(조판 복원 PDF → 로컬 텍스트 → `insu-archive` 브랜치 순) + 표 JSON 3개·행 14개 |
+| 입력 | 원문 텍스트 5,000자(조판 복원 PDF → 로컬 텍스트 → R2 `letsinsu-text` 순) + 표 JSON 3개·행 14개 |
 | 모델 | **gemma3:4b** — 실측 문서당 29~67초(출력 상한 900토큰). gemma3:12b 는 300초 타임아웃으로 실사용 불가 |
 | 저장 | 같은 스키마 + `src.method="llm"`, `src.llm={model, at, seconds, text, tables, verified, dropped, rule_score, changed_fields}`. 크게 달라지면 `review=true` |
-| 일일 실행 | 아이맥 `com.pyw31337.insu-llm-summary` — 매일 **08:50 KST**, `--limit 400 --budget-seconds 7200`. 실행 이력 `data/insu/llm_summary_state.json` |
+| 일일 실행 | 아이맥 `com.pyw31337.insu-llm-summary` — 매일 **08:50 KST**, `--limit 400 --budget-seconds 5400`(08:50~10:20, 아트 10:22 전에 GPU 반납). 실행 이력 `data/insu/llm_summary_state.json` |
 
 **환각 게이트 (통과한 항목만 쓴다)**
 
@@ -134,7 +134,7 @@ KB개인용 개인소유 자가용승용차(법정승차정원 10인이하)
 
 - 아이맥 `~/Developer/insu` 는 부분 체크아웃이라 요약 JSON·원문 텍스트·PDF 가 없고 `pymupdf` 도 없다.
   배치 전용 클론 `~/Developer/insu-llm`(sparse: `scripts/`, `data/site/summary/`, 색인)을 만들어 쓰고,
-  원문 텍스트는 `insu-archive` 브랜치에서 필요한 문서만 on-demand 로 읽는다(문서 1건 0.7초,
+  원문 텍스트는 R2 `letsinsu-text` 에서 필요한 문서만 on-demand 로 읽는다(문서 1건 0.7초,
   `~/.cache/insu_text` 캐시). 후보 선정용 공백비율 색인은 `data/insu/llm_doc_index.json`(3,070건, 250KB).
 - 매일 07:00 클라우드 `run_daily_pipeline.py` 가 요약 JSON 을 다시 쓰므로, `build_product_summaries.py`
   가 `src.method="llm"` 인 요약을 덮어쓰지 않도록 보존한다(`"llm_keep": false` 로 되돌리기).
@@ -142,7 +142,7 @@ KB개인용 개인소유 자가용승용차(법정승차정원 10인이하)
 
 **실측 (2026-12-18 07:20~08:0x, 아이맥)**
 
-- 4b: 원문 5,000자 기준 문서당 29~67초. 2시간 예산이면 하루 **약 100~140건** → 1,731건은 약 2~3주.
+- 4b: 원문 5,000자 기준 문서당 24~67초. 90분 예산이면 하루 **약 90~130건** → 1,731건은 약 2~3주.
 - 소량 검증 24건 중 10건 승급(골프보험·백년친구 장기요양·AIG 암보험 등). 나머지는 게이트가 거부해
   규칙 요약을 유지했다(모델이 표 머리글·구조 라벨을 담보로 내놓거나 지급사유를 비워 두는 경우).
 

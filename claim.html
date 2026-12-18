@@ -1132,7 +1132,7 @@ function renderDocFilters(){
   const ins = [...new Set(S.docs.map(d => d.insurer).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));
   $('#docInsurer').innerHTML = `<option value="">전체 보험사</option>` + ins.map(i => `<option value="${esc(i)}">${esc(i)}</option>`).join('');
   const d = S.docs[0];
-  $('#archiveStamp').innerHTML = tip('수집 ' + S.docs.length + '건 · 고유 ' + uniqueDocCount() + '건 · ' + ins.length + '개사 · insu-archive ' + (d?.indexed_at || '').slice(0,10).replaceAll('-','.') + ' · 원문 텍스트는 insu-archive 브랜치에 보관', '공시 원문 보관');
+  $('#archiveStamp').innerHTML = tip('수집 ' + S.docs.length + '건 · 고유 ' + uniqueDocCount() + '건 · ' + ins.length + '개사 · insu-archive ' + (d?.indexed_at || '').slice(0,10).replaceAll('-','.') + ' · 원문 텍스트는 Cloudflare R2에 보관', '공시 원문 보관');
   $('#docTotal').textContent = S.docs.length;
 }
 

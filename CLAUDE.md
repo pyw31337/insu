@@ -4,13 +4,15 @@
 ## 📍 렛츠인슈 데이터 위치 (다른 에이전트 필독 — 2026-12-07)
 
 약관 원문을 "못 찾겠다"는 문제는 `main` 브랜치에 원문 텍스트가 없기 때문입니다
-(저장소 용량 때문에 `.gitignore` 로 `data/insu/document_text/` 제외, 텍스트는 `insu-archive` 브랜치 전용).
+(저장소 용량 때문에 `.gitignore` 로 `data/insu/document_text/` 제외). 원문 텍스트의 본 저장소는
+**Cloudflare R2 `letsinsu-text`** 이고(`archive/document_text/<sha256>.txt`), `insu-archive` 브랜치는
+2026-12-18 동결된 레거시 사본입니다 — `docs/ARCHIVE_R2.md`.
 
 - `main`: `data/insu_document_index.json`(색인, 각 항목에 `text_path`·`archive_raw_url`),
   `data/insu_products_index.json` · `data/insu_products/{insurer_id}.json`(상품·판매기간·약관 원문 링크),
   `data/insu_type_coverage.json`(16보종 실측), `data/insu_associations.json`, `data/insu_collection_stats.json`.
-- 원문 텍스트: `insu-archive` 브랜치 `insu/document_text/<sha256>.txt` →
-  `python3 scripts/insu/pull_archive.py` (또는 `--via-raw`) 로 로컬 동기화, `--verify` 로 누락 대조.
+- 원문 텍스트: R2 `letsinsu-text` `archive/document_text/<sha256>.txt` →
+  `python3 scripts/insu/pull_archive.py` 로 로컬 동기화, `--verify` 로 누락 대조.
 - 수집 정책: 초기 1회 `--backfill` 대량, 이후 일일은 체크포인트 대조로 **신규·갱신·변경분만 증분**.
 - 한국 IP 전용 원천(손해보험협회·보험다모아·일부 손보사 공시실)은 맥에서
   `scripts/insu/collect_kr_local.py` (설치 `bash scripts/insu/install_mac_launchagent.sh`) — `docs/MAC_COLLECTOR_HANDOFF.md`.

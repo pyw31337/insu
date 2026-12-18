@@ -72,7 +72,7 @@ def collect_fss_notices() -> list[dict]:
     return list(results.values())
 
 
-NEWS_INSU_RAW = "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu"  # 렛츠인슈 자체 아카이브(원본 소유). 예전: pyw31337/news:data/insu
+NEWS_INSU_RAW = "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu"  # 렛츠인슈 자체 아카이브의 작은 JSON(색인·체크포인트). 원문 텍스트는 2026-12-18 R2(letsinsu-text)로 이전
 
 
 def _news_insu_json(name: str):
