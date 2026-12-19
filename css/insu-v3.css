@@ -1301,3 +1301,95 @@ input, select, textarea { color: var(--ink); background-color: var(--surface); }
 .type-row__m, .type-row__ins, .section-head__meta, .caption { color: var(--ink-3); font-weight: 500; }
 .page-head__stat b, .breadcrumb a:hover { color: var(--ink); }
 .claim-head__aside, .cat-card, .hero-search { background: var(--surface); border-color: var(--line); }
+
+/* ══════════════════════════════════════════════════════════════════════
+   2026-12-19 UI 감사 수정 — 다크 머리말 · 커스텀 날짜 선택 · claim 320 여백
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* 1) 다크 모드 머리말 — 공용 다크 토큰(--lds-header-*) 배경 위에서 글자·아이콘이 보이게.
+      (공통 lds-common.css §29-10 이 배경을 다크로 바꾸지만, 인슈의 토큰 강제(!important) 때문에
+       메뉴·아이콘 글자가 짙은 남색으로 남아 어두운 배경에서 안 보였다.) */
+html[data-lets-theme="dark"] .site-header {
+  background-color: var(--lds-header-bg, #1c1c1e);
+  border-bottom-color: var(--lds-header-line, #2e2e31);
+  color: var(--lds-header-ink, #f4f4f5);
+}
+html[data-lets-theme="dark"] .site-header .brand__word,
+html[data-lets-theme="dark"] .site-header .site-nav a,
+html[data-lets-theme="dark"] .site-header .site-nav a.is-active { color: var(--lds-header-ink, #f4f4f5); }
+html[data-lets-theme="dark"] .site-header .site-nav a:hover { background: #2c2c2e; color: #ffffff; }
+html[data-lets-theme="dark"] .site-header .site-nav a.is-active::after { background: var(--lds-header-ink, #f4f4f5); }
+html[data-lets-theme="dark"] .site-header .icon-btn { color: #e4e4e7; }
+html[data-lets-theme="dark"] .site-header .icon-btn:hover { background: #2c2c2e; color: #ffffff; }
+html[data-lets-theme="dark"] .mobile-menu { background: #1c1c1e; border-bottom-color: #2e2e31; }
+html[data-lets-theme="dark"] .mobile-menu a { color: #f4f4f5; border-bottom-color: #2e2e31; }
+html[data-lets-theme="dark"] .mobile-menu a span { color: #b8b8c0; }
+
+/* 2) LDS 날짜 선택(§30-7) — 버튼 + 커스텀 시트 */
+.lds-date-btn {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 46px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; text-align: left;
+  cursor: pointer; max-width: 100%;
+}
+.lds-date-btn:hover { border-color: var(--line-strong, #a9bcd4); }
+.lds-date-btn:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.lds-date-btn.is-empty .lds-date-btn__v { color: var(--ink-3); }
+.lds-date-btn__v { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lds-date-btn__ic { flex: none; width: 18px; height: 18px; color: var(--ink-3); }
+.mypolicy-date-btn { width: 100%; max-width: 260px; }
+.terms-date-btn { width: 100%; height: 46px; font-size: 14px; }
+html.lds-date-lock { overflow: hidden; }
+.lds-date-sheet { position: fixed; inset: 0; z-index: 2147482000; display: flex; align-items: flex-end; justify-content: center; }
+.lds-date__scrim { position: absolute; inset: 0; background: rgba(9, 12, 20, .45); opacity: 0; transition: opacity .18s ease; }
+.lds-date-sheet.on .lds-date__scrim { opacity: 1; }
+.lds-date__panel {
+  position: relative; width: min(420px, 100%); max-height: calc(100dvh - 40px); overflow-y: auto;
+  padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); border: 1px solid var(--line);
+  border-radius: 20px 20px 0 0; background: var(--surface, #fff); color: var(--ink);
+  box-shadow: 0 -10px 40px rgba(15, 23, 42, .22); transform: translateY(16px); opacity: 0;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.lds-date-sheet.on .lds-date__panel { transform: translateY(0); opacity: 1; }
+@media (min-width: 640px) {
+  .lds-date-sheet { align-items: center; }
+  .lds-date__panel { border-radius: 18px; transform: translateY(8px) scale(.98); }
+}
+.lds-date__grip { width: 40px; height: 4px; margin: 2px auto 6px; border-radius: 999px; background: var(--line-strong, #cbd5e1); }
+.lds-date__close { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 12px; background: transparent; color: var(--ink-3); font-size: 22px; line-height: 1; cursor: pointer; }
+.lds-date__close:hover { background: var(--muted, #edf1f7); color: var(--ink); }
+.lds-date__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 44px 6px 0; }
+.lds-date__title { font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
+.lds-date__nav { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 12px; background: transparent; color: var(--ink-2); font-size: 22px; line-height: 1; cursor: pointer; }
+.lds-date__nav:hover { background: var(--muted, #edf1f7); color: var(--ink); }
+.lds-date__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; gap: 2px; }
+.lds-date__dow span { padding: 6px 0; font-size: 12px; font-weight: 700; color: var(--ink-3); }
+.lds-date__dow span.sun { color: #c23b4a; }
+.lds-date__dow span.sat { color: #2563eb; }
+.lds-date__cell { height: 42px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; }
+.lds-date__cell:hover:not(:disabled):not(.is-blank) { background: var(--muted, #edf1f7); }
+.lds-date__cell.is-blank { cursor: default; }
+.lds-date__cell.is-today { box-shadow: inset 0 0 0 1px var(--accent, #2563eb); }
+.lds-date__cell.is-sel { background: var(--accent, #2563eb); color: #fff; box-shadow: none; }
+.lds-date__cell:disabled { color: #b6bdc9; cursor: not-allowed; text-decoration: line-through; }
+.lds-date__cell:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: -2px; }
+.lds-date__foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.lds-date__quick { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink-2); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.lds-date__quick:hover { border-color: var(--accent); color: var(--accent); }
+
+/* 3) claim 320 — 문서 목록 보험사명 잘림(A…): 보험사 열에 최소 폭을 주고 이름은 2줄까지 허용 */
+@media (max-width: 760px) {
+  .doc-table th:nth-child(1) { width: 88px; }
+  .doc-table th:nth-child(5) { width: 38px; }
+  .doc-table th:nth-child(6) { width: 54px; }
+  .doc-table .cell-ins .ins-brand__name { white-space: normal; overflow: visible; text-overflow: clip; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.2; }
+  .doc-table .cell-ins .ins-brand { align-items: flex-start; }
+}
+/* claim 320 — 지급 담보 타일 긴 이름이 카드 오른쪽 여백을 넘던 문제 */
+.acc-tile { min-width: 0; }
+.acc-tile__m { overflow-wrap: anywhere; }
+
+/* 4) 브레드크럼 '홈' 링크 터치 타깃 44px */
+.breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; margin-left: -6px; }
+.breadcrumb { gap: 2px; }
+.breadcrumb > svg { margin: 0 2px; }

@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261217a">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261219a">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -91,7 +91,8 @@
 
     <div class="mp-step" id="s3" data-locked="1">
       <div class="mp-step__head"><span class="mp-step__no">03</span><span class="mp-step__title">가입일</span></div>
-      <input class="mp-field" id="d" type="date" aria-label="가입일(계약일)" max="" style="max-width:260px">
+      <input type="hidden" id="d" aria-label="가입일(계약일)">
+      <button type="button" class="lds-date-btn mypolicy-date-btn" id="dPick" aria-haspopup="dialog" aria-expanded="false" aria-label="가입일(계약일) 선택"><span class="lds-date-btn__v">가입일 선택</span><svg class="lds-date-btn__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></button>
       <p class="mp-note">증권에 적힌 계약일(청약일)을 고르세요. 모르면 가입한 달의 말일을 넣고, 아래에서 인접 판매기간 약관도 함께 확인하세요.</p>
     </div>
 
@@ -101,6 +102,7 @@
 </main>
 <div id="site-footer"></div>
 <script src="js/v3.js?v=20261217c"></script>
+<script src="js/lds-datepick.js?v=20261219a"></script>
 <script>
 (function () {
   const { $, esc, fmtDate, fmtNum, fetchJSON, logoHTML, initHeader } = window.LI;
@@ -238,7 +240,8 @@
   $("#plist").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) pickProduct(b.dataset.k); });
   $("#q").addEventListener("input", renderProducts);
   $("#d").addEventListener("change", renderResult);
-  $("#d").max = new Date().toISOString().slice(0, 10);
+  const todayISO = new Date().toISOString().slice(0, 10);
+  const dPick = window.LdsDatePick.attach($("#dPick"), $("#d"), { max: () => todayISO, placeholder: "가입일 선택", title: "가입일(계약일) 선택" });
 
   (async function init() {
     try {
@@ -251,7 +254,7 @@
     renderInsurers();
     const p = new URLSearchParams(location.search);
     const d = p.get("d");
-    if (ok(d)) $("#d").value = d;
+    if (ok(d)) { $("#d").value = d; dPick && dPick.sync(); }
     const k = p.get("k"), i = p.get("i");
     if (i) pickInsurer(i);
     if (k) await pickProduct(k);

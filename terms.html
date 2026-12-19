@@ -11,9 +11,9 @@
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
-<link rel="stylesheet" href="css/insu.css">
+<link rel="stylesheet" href="css/insu.css?v=20261219a">
 <link rel="stylesheet" href="css/lds-controls.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261217a">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261219a">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 <style>
@@ -84,7 +84,8 @@
       <select id="type" aria-label="보종"></select>
       <select id="insurer" aria-label="보험사"></select>
       <input id="query" type="search" placeholder="상품명 검색 — 실손, 암, 운전자" aria-label="상품명 검색">
-      <input id="date" type="date" aria-label="가입일">
+      <input id="date" type="hidden" aria-label="가입일">
+      <button type="button" class="lds-date-btn terms-date-btn" id="datePick" aria-haspopup="dialog" aria-expanded="false" aria-label="가입일 선택"><span class="lds-date-btn__v">가입일</span><svg class="lds-date-btn__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></button>
     </div>
     <div class="terms-typebar" id="typeBar" hidden>
       <span class="terms-typebar__label">세부 구획</span>
@@ -214,6 +215,7 @@ async function init(){
     $('#insurer').addEventListener('change',loadCatalog);
     $('#query').addEventListener('input',render);
     $('#date').addEventListener('change',render);
+    window.LdsDatePick.attach($('#datePick'), $('#date'), { max: () => new Date().toISOString().slice(0,10), placeholder: '가입일', title: '가입일 선택' });
     $('#more').addEventListener('click',()=>{state.limit+=20;render()});
     await loadCatalog();
   }catch{
@@ -230,5 +232,6 @@ async function init(){
 <script src="js/v3.js?v=20261217c"></script>
 <script>window.LI && window.LI.initHeader("terms");</script>
 <script src="js/lds-controls.js"></script>
+<script src="js/lds-datepick.js?v=20261219a"></script>
 </body>
 </html>
