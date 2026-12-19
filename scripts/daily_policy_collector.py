@@ -11,6 +11,11 @@ import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
+try:
+    from evidence_span import evidence_span
+except ImportError:
+    from scripts.evidence_span import evidence_span
+
 KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
@@ -222,6 +227,7 @@ def run_ingest():
                     "topic": dispute["topic"],
                     "insurer_coverage": ", ".join(sub["insurers"]),
                     "key_clause": sub["key_clause"],
+                "key_clause_span": evidence_span("\n".join(str(sub.get(k) or "") for k in ("description", "dispute_ruling")), sub.get("key_clause") or ""),
                     "court_precedent": dispute["ruling"],
                     "court_precedent_links": dispute.get("ruling_links", []),
                     "consumer_defense": dispute["action_guide"],
