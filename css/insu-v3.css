@@ -1390,6 +1390,6 @@ html.lds-date-lock { overflow: hidden; }
 .acc-tile__m { overflow-wrap: anywhere; }
 
 /* 4) 브레드크럼 '홈' 링크 터치 타깃 44px */
-.breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; margin-left: -6px; }
+.breadcrumb a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 6px; margin-left: -6px; }
 .breadcrumb { gap: 2px; }
 .breadcrumb > svg { margin: 0 2px; }
