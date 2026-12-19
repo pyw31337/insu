@@ -243,11 +243,20 @@ __TABLES__
 """
 
 
+def prompt_coverage(text: str, tables: list) -> dict:
+    """프롬프트에 실제로 들어간 원문 범위 — 절단을 숨기지 않고 src.llm 에 남긴다."""
+    tabs = json.dumps(tables, ensure_ascii=False) if tables else "[]"
+    return {"input_chars": len(text), "used_chars": min(len(text), MAX_TEXT),
+            "truncated": len(text) > MAX_TEXT,
+            "coverage": round(min(len(text), MAX_TEXT) / len(text), 4) if text else 1.0,
+            "table_chars": len(tabs), "tables_truncated": len(tabs) > 2500}
+
+
 def build_prompt(summary: dict, text: str, tables: list[list[list[str]]]) -> str:
-    body = text[:MAX_TEXT]
+    body = text[:MAX_TEXT] + ((chr(10) + f"[원문 절단: 전체 {len(text)}자 중 앞 {MAX_TEXT}자만 제공 — 뒤 내용은 판단 근거가 아님]") if len(text) > MAX_TEXT else "")
     tabs = json.dumps(tables, ensure_ascii=False) if tables else "[]"
     if len(tabs) > 2500:
-        tabs = tabs[:2500] + " …"
+        tabs = tabs[:2500] + f" …[표 절단: 전체 {len(tabs)}자 중 앞 2500자만 제공]"
     name = (summary.get("src") or {}).get("doc") or summary.get("k") or ""
     kind = (summary.get("src") or {}).get("kind") or ""
     return (PROMPT.replace("__PRODUCT__", f"{name} ({kind})".strip())
@@ -676,13 +685,17 @@ def candidates(args) -> list[dict]:
         k = summary.get("k") or f.stem
         if not summary.get("k"):
             continue
-        if (summary.get("src") or {}).get("method") == "llm" and not args.refresh:
+        src = summary.get("src") or {}
+        sha = src.get("sha") or ""
+        # 원문이 바뀌면(src.sha 변경) 기존 LLM 요약은 낡은 것 — 다시 후보로 올린다.
+        # src_sha 가 없는 옛 요약도 변경 여부를 알 수 없어 한 번 재확인한다.
+        source_changed = src.get("method") == "llm" and bool(sha) and (src.get("llm") or {}).get("src_sha") != sha
+        if src.get("method") == "llm" and not args.refresh and not source_changed:
             continue
         if args.k and k not in args.k:
             continue
-        sha = (summary.get("src") or {}).get("sha") or ""
         ratio, chars = doc_stats(sha, summary)
-        reason = needs_llm(summary, ratio, chars)
+        reason = "source_changed" if source_changed else needs_llm(summary, ratio, chars)
         if not reason:
             continue
         rows.append({"k": k, "path": f, "summary": summary, "sha": sha,
@@ -804,7 +817,8 @@ def run(args) -> int:
         merged["src"]["method"] = "llm"
         merged["src"]["llm"] = {
             "model": args.model, "at": now_iso(), "seconds": round(secs, 1),
-            "text": text_src, "tables": len(tables),
+            "text": text_src, "tables": len(tables), "src_sha": r.get("sha") or "",
+            **prompt_coverage(text, tables),
             "verified": verifier.ok_items, "dropped": len(verifier.dropped),
             "rule_score": r["summary"].get("score") or 0, "changed_fields": changed,
         }
