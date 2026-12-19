@@ -1379,9 +1379,9 @@ html.lds-date-lock { overflow: hidden; }
 
 /* 3) claim 320 — 문서 목록 보험사명 잘림(A…): 보험사 열에 최소 폭을 주고 이름은 2줄까지 허용 */
 @media (max-width: 760px) {
-  .doc-table th:nth-child(1) { width: 88px; }
-  .doc-table th:nth-child(5) { width: 38px; }
-  .doc-table th:nth-child(6) { width: 54px; }
+  .doc-table th:nth-child(1) { width: 88px !important; }
+  .doc-table th:nth-child(5) { width: 38px !important; }
+  .doc-table th:nth-child(6) { width: 54px !important; }
   .doc-table .cell-ins .ins-brand__name { white-space: normal; overflow: visible; text-overflow: clip; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.2; }
   .doc-table .cell-ins .ins-brand { align-items: flex-start; }
 }
