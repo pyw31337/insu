@@ -447,6 +447,8 @@ body.no-scroll { overflow: hidden; }
 .compare-tray.is-on { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
 .compare-tray__txt { font-size: var(--lds-fs-sm, 13px); white-space: nowrap; }
 .compare-tray__txt b { font-variant-numeric: tabular-nums; }
+/* 안내 문장(최대 4개·2개 이상)은 한 줄에 못 들어가면 2줄까지만 줄바꿈한다. */
+.compare-tray.is-flash .compare-tray__txt { white-space: normal; flex: 1; min-width: 0; line-height: 1.35; }
 .compare-tray .btn-v3 { background: var(--surface); color: var(--ink); height: 36px; font-size: var(--lds-fs-caption, 12px); }
 .compare-tray__clear { color: color-mix(in srgb, var(--ink-inverse) 60%, transparent); font-size: var(--lds-fs-caption, 12px); }
 .compare-tray__clear:hover { color: var(--ink-inverse); }

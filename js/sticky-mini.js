@@ -34,10 +34,11 @@
       });
       return parts.length ? parts.join(" · ") : "전체";
     }
+    function put(el, v) { if (el.textContent !== v) el.textContent = v; } // 같은 값이면 쓰지 않는다 — 불필요한 DOM 변경 방지
     function refresh() {
-      sum.textContent = summary();
+      put(sum, summary());
       var m = document.getElementById("resultMeta");
-      cnt.textContent = m ? (m.textContent || "").replace(/\s+/g, " ").trim().split(" · ")[0] : "";
+      put(cnt, m ? (m.textContent || "").replace(/\s+/g, " ").trim().split(" · ")[0] : "");
     }
 
     var on = false;
@@ -57,11 +58,17 @@
         set(!e.isIntersecting && e.boundingClientRect.bottom < hh + 1);
       }, { rootMargin: "-" + Math.round(hh) + "px 0px 0px 0px", threshold: 0 }).observe(bar);
     }
+    // 감시 대상은 조건이 바뀌는 곳(툴바)과 결과 수(#resultMeta)뿐이다.
+    // 문서 전체를 감시하면 요약 바가 자기 텍스트를 바꿀 때마다 스스로 다시 깨어 초당 60회 갱신이 이어진다.
     var pend = false;
-    new MutationObserver(function () {
+    var mo = new MutationObserver(function () {
       if (!on || pend) return; pend = true;
       requestAnimationFrame(function () { pend = false; refresh(); });
-    }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "aria-pressed"] });
+    });
+    mo.observe(bar, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "aria-pressed"] });
+    var meta = document.getElementById("resultMeta");
+    if (meta) mo.observe(meta, { subtree: true, childList: true, characterData: true });
+    bar.addEventListener("input", function () { if (on) refresh(); });
     btn.addEventListener("click", function () {
       var y = bar.getBoundingClientRect().top + window.scrollY - hh;
       window.scrollTo({ top: Math.max(0, y), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
