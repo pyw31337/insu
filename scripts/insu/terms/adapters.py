@@ -638,6 +638,43 @@ def lina(client: PoliteClient, log) -> list[dict]:
     log(f"라이나생명: {len(rows)}개 버전{' (부분)' if partial else ''}")
     return rows
 
+# --------------------------------------------------------------------------- AIG손해보험
+AIG = "https://www.aig.co.kr"
+_AIG_DOCS = (("clauFileId", "clauFileSeqn", "terms"), ("bzMthdFileId", "bzMthdFileSeqn", "method"),
+             ("prodSmryFileId", "prodSmryFileSeqn", "summary"))
+
+
+def aig(client: PoliteClient, log) -> list[dict]:
+    """공시 JSON(bomservice DPWOS002): 판매(Y)·판매중지(N) × 대분류 01·02·04(03 은 비어 있음) 6회."""
+    rows = []
+    for use in ("Y", "N"):
+        for lrg in ("01", "02", "03", "04"):
+            d = client.post_json(AIG + "/bomservice.do", {
+                "header": {"txCode": "DPWOS002"},
+                "payload": {"useYn": use, "pancLrgCfcd": lrg, "pancMdimCfcd": "", "prodCd": "", "pdnm": ""}},
+                headers={"Referer": AIG + "/wo/dpwot001.html?menuId=MS702"}, timeout=120)
+            got = (d.get("payload") or {}).get("prodDisclosureList") or []
+            log(f"AIG손해보험 useYn={use} 대분류 {lrg}: {len(got)}행")
+            for x in got:
+                docs = {}
+                for idf, seqf, kind in _AIG_DOCS:
+                    fid = x.get(idf)
+                    if fid and str(fid) not in ("0", "None"):
+                        docs[kind] = {"url": f"{AIG}/downLoadFiles.do?fileId={fid}&fileSeq={x.get(seqf) or 1}"
+                                             "&fileType=&fileGb=&viewType="}
+                end = ymd((x.get("endt") or "")[:10])
+                rows.append({
+                    "insurer_id": "insurer-011", "product_code": (x.get("prodCd") or "").strip() or None,
+                    "product_name": (x.get("pdnm") or "").strip(),
+                    "line": x.get("mclfNm") or ("장기" if lrg == "01" else "일반"),
+                    "category": x.get("mclfNm"),
+                    "variant": f"공시{x.get('pancId')}" if not x.get("stDt") else None,
+                    "sale_start": ymd((x.get("stDt") or "")[:10]), "sale_end": end,
+                    "on_sale": use == "Y" and end is None, "docs": docs,
+                })
+    log(f"AIG손해보험: {len(rows)}개 버전")
+    return rows
+
 
 # 문서 GET 경로를 줄여 저장할 때 붙일 호스트(카탈로그의 "base")
 BASES = {
@@ -650,6 +687,7 @@ BASES = {
     "insurer-014": HWLIFE,
     "insurer-015": KYOBO,
     "insurer-023": LINA,
+    "insurer-011": AIG,
 }
 
 ADAPTERS = {
@@ -662,6 +700,7 @@ ADAPTERS = {
     "insurer-014": hanwhalife,
     "insurer-015": kyobo,
     "insurer-023": lina,
+    "insurer-011": aig,
 }
 
 

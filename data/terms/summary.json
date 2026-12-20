@@ -1,16 +1,16 @@
 {
  "schema": "letsinsu.terms_summary.v1",
- "updated_at": "2026-12-20T02:17:41+00:00",
+ "updated_at": "2026-12-20T02:26:34+00:00",
  "totals": {
-  "insurers_collected": 9,
-  "insurers_blocked": 4,
+  "insurers_collected": 10,
+  "insurers_blocked": 8,
   "insurers_in_progress": 0,
-  "insurers_pending": 19,
-  "versions": 60889,
-  "products": 20543,
-  "fetched_terms": 246,
-  "date_searchable": 60795,
-  "undated_versions": 7,
+  "insurers_pending": 14,
+  "versions": 63316,
+  "products": 21366,
+  "fetched_terms": 251,
+  "date_searchable": 62846,
+  "undated_versions": 383,
   "invalid_periods": 87
  },
  "insurers": {
@@ -202,7 +202,8 @@
   },
   "insurer-009": {
    "insurer": "MG손해보험",
-   "status": "adapter_pending",
+   "status": "blocked",
+   "reason": "웹 방화벽이 수집기 식별 UA 요청(robots.txt 포함)을 차단(403) — 위장하지 않음",
    "official_url": "https://www.mggeneralins.com/PB031210DM.scp?menuId=MN0803006"
   },
   "insurer-010": {
@@ -212,8 +213,31 @@
   },
   "insurer-011": {
    "insurer": "AIG손해보험",
-   "status": "adapter_pending",
-   "official_url": "https://www.aig.co.kr/wo/dpwot001.html?menuId=MS702"
+   "status": "collected",
+   "collected_at": "2026-12-20T02:26:15+00:00",
+   "versions": 2427,
+   "products": 823,
+   "on_sale": 207,
+   "with_terms_pdf": 2096,
+   "fetched_terms": 5,
+   "date_searchable": 2051,
+   "undated_versions": 376,
+   "invalid_periods": 0,
+   "earliest_sale_start": "2002-12-27",
+   "latest_sale_start": "2026-12-16",
+   "topics": {
+    "상해·질병": 1121,
+    "기타": 770,
+    "암·3대진단": 334,
+    "자동차·운전자": 87,
+    "실손의료비": 85,
+    "치아": 56,
+    "치매·간병": 50,
+    "배상책임": 27,
+    "화재·재물": 22,
+    "종신·정기": 17
+   },
+   "file": "data/terms/insurer-011.json"
   },
   "insurer-012": {
    "insurer": "하나손해보험",
@@ -294,7 +318,8 @@
   },
   "insurer-018": {
    "insurer": "KDB생명",
-   "status": "adapter_pending",
+   "status": "blocked",
+   "reason": "robots.txt 가 사이트 전체 수집을 금지(Yeti 만 허용)",
    "official_url": "https://www.kdblife.co.kr/ajax.do?scrId=HDLMA002M02P"
   },
   "insurer-019": {
@@ -304,7 +329,8 @@
   },
   "insurer-020": {
    "insurer": "흥국생명",
-   "status": "adapter_pending",
+   "status": "blocked",
+   "reason": "robots.txt 가 DRM 으로 암호화돼 내용을 읽을 수 없음(복호화하지 않음)",
    "official_url": "https://www.heungkuklife.co.kr/front/public/saleProduct.do?searchFlgSale=Y"
   },
   "insurer-021": {
@@ -370,7 +396,8 @@
   },
   "insurer-029": {
    "insurer": "IBK연금보험",
-   "status": "adapter_pending",
+   "status": "blocked",
+   "reason": "robots.txt 가 허용 경로 화이트리스트 방식이며 공시 경로가 목록에 없음",
    "official_url": "https://www.ibki.co.kr/process/HP_PBANO_PDT_SP_INDV"
   },
   "insurer-030": {
@@ -390,8 +417,8 @@
   }
  },
  "http_last_run": {
-  "requests": 3130,
-  "ok": 3129,
+  "requests": 8,
+  "ok": 8,
   "errors": 0,
   "robots_blocked": 0
  }
