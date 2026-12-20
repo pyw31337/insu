@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T08:00:04.887195+00:00",
+  "updated_at": "2026-12-20T21:40:50.552105+00:00",
   "providers": [
     {
       "provider_id": "insurer-001",
@@ -13,13 +13,195 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-14T07:59:49.621922+00:00"
+      "discovered_at": "2026-12-20T21:40:35.376591+00:00"
     },
     {
       "provider_id": "insurer-002",
       "insurer": "현대해상",
       "source_url": "https://www.hi.co.kr/serviceAction.do?menuId=100932",
-      "error": "<urlopen error [Errno 104] Connection reset by peer>"
+      "candidate_links": [
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932",
+          "label": "공시실",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "기업여신거래기본약관",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "개인여신거래기본약관",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "퇴직연금공시",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "퇴직연금공시",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "퇴직연금공시",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "기업여신거래기본약관",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "개인여신거래기본약관",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932",
+          "label": "퇴직연금공시",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932",
+          "label": "퇴직연금공시",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932",
+          "label": "소비자보호공시",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932",
+          "label": "공시실",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "약관보기",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "사업방법서 보기",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "상품요약서 보기",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "상품설명서 보기",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "약관보기",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "사업방법서 보기",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "상품요약서 보기",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "상품설명서 보기",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "약관보기",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "사업방법서 보기",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "상품요약서 보기",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "상품설명서 보기",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "약관보기",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "상품요약서 보기",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "공시정보",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "온라인 플랫폼 서비스 이용약관",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "전자금융거래 이용약관",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "경영공시",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "사회공헌공시",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "보험상품공시",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "가격공시",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "전자금융거래이용약관",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "온라인 플랫폼 서비스 이용약관",
+          "verified": false
+        },
+        {
+          "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+          "label": "위치기반서비스이용약관",
+          "verified": false
+        }
+      ],
+      "discovered_at": "2026-12-20T21:40:36.801912+00:00"
     },
     {
       "provider_id": "insurer-003",
@@ -312,7 +494,7 @@
           "verified": false
         }
       ],
-      "discovered_at": "2026-12-14T07:59:49.402217+00:00"
+      "discovered_at": "2026-12-20T21:40:35.251651+00:00"
     },
     {
       "provider_id": "insurer-004",
@@ -332,7 +514,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-14T07:59:48.447062+00:00"
+      "discovered_at": "2026-12-20T21:40:34.394186+00:00"
     },
     {
       "provider_id": "insurer-006",
@@ -346,7 +528,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-14T07:59:49.004485+00:00"
+      "discovered_at": "2026-12-20T21:40:34.869668+00:00"
     },
     {
       "provider_id": "insurer-007",
@@ -360,7 +542,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-14T07:59:49.540064+00:00"
+      "discovered_at": "2026-12-20T21:40:35.276656+00:00"
     },
     {
       "provider_id": "insurer-008",
@@ -398,7 +580,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-14T07:59:53.977618+00:00"
+      "discovered_at": "2026-12-20T21:40:38.362261+00:00"
     },
     {
       "provider_id": "insurer-013",
@@ -412,7 +594,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-14T07:59:50.477968+00:00"
+      "discovered_at": "2026-12-20T21:40:36.808332+00:00"
     },
     {
       "provider_id": "insurer-014",
@@ -444,7 +626,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-14T07:59:52.097670+00:00"
+      "discovered_at": "2026-12-20T21:40:38.237597+00:00"
     },
     {
       "provider_id": "insurer-018",
@@ -458,7 +640,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-14T07:59:52.821333+00:00"
+      "discovered_at": "2026-12-20T21:40:37.665979+00:00"
     },
     {
       "provider_id": "insurer-019",
@@ -478,7 +660,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-14T07:59:53.104096+00:00"
+      "discovered_at": "2026-12-20T21:40:38.418780+00:00"
     },
     {
       "provider_id": "insurer-021",
@@ -516,7 +698,7 @@
           "verified": false
         }
       ],
-      "discovered_at": "2026-12-14T07:59:56.099898+00:00"
+      "discovered_at": "2026-12-20T21:40:40.994724+00:00"
     },
     {
       "provider_id": "insurer-022",
@@ -530,7 +712,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-14T07:59:53.993016+00:00"
+      "discovered_at": "2026-12-20T21:40:39.104120+00:00"
     },
     {
       "provider_id": "insurer-023",
@@ -544,7 +726,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-14T07:59:55.313695+00:00"
+      "discovered_at": "2026-12-20T21:40:39.425381+00:00"
     },
     {
       "provider_id": "insurer-024",
@@ -703,7 +885,7 @@
           "verified": false
         }
       ],
-      "discovered_at": "2026-12-14T07:59:58.748931+00:00"
+      "discovered_at": "2026-12-20T21:40:42.605173+00:00"
     },
     {
       "provider_id": "insurer-026",
@@ -717,7 +899,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-14T07:59:56.888768+00:00"
+      "discovered_at": "2026-12-20T21:40:42.014034+00:00"
     },
     {
       "provider_id": "insurer-027",
@@ -737,7 +919,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-14T07:59:57.043146+00:00"
+      "discovered_at": "2026-12-20T21:40:42.871625+00:00"
     },
     {
       "provider_id": "insurer-029",
@@ -751,7 +933,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-14T07:59:57.733762+00:00"
+      "discovered_at": "2026-12-20T21:40:43.024809+00:00"
     },
     {
       "provider_id": "insurer-030",
@@ -765,7 +947,7 @@
           "kind": "catalog_page"
         }
       ],
-      "discovered_at": "2026-12-14T07:59:58.223364+00:00"
+      "discovered_at": "2026-12-20T21:40:43.501920+00:00"
     },
     {
       "provider_id": "insurer-031",
@@ -794,7 +976,7 @@
           "verified": false
         }
       ],
-      "discovered_at": "2026-12-14T07:59:59.430448+00:00"
+      "discovered_at": "2026-12-20T21:40:44.333656+00:00"
     }
   ]
 }

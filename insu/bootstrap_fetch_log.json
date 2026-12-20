@@ -1,15 +1,365 @@
 {
-  "updated_at": "2026-12-14T08:00:06.714436+00:00",
+  "updated_at": "2026-12-20T21:41:04.620392+00:00",
   "items": [
     {
-      "url": "https://brand.metlife.co.kr/pn/paReal/insuProductDisclMain.do",
-      "insurer": "메트라이프생명",
-      "label": "공식 상품·약관 공시 페이지(렌더링 후보)",
-      "sha256": "462b83a8fe5a7e70e355bac73d99f8ad145935a97af28319be087695ede3791b",
-      "bytes": 6171,
-      "content_type": "text/html",
-      "fetched_at": "2026-12-14T08:00:06.713725+00:00",
-      "path": "raw_documents/462b83a8fe5a7e70e355bac73d99f8ad145935a97af28319be087695ede3791b.bin"
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932",
+      "insurer": "현대해상",
+      "label": "공시실",
+      "sha256": "f0a3bc08844634d866b6f4ecb2e948f91b9ece4ca34b128282cc66e3d50b8494",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:53.504173+00:00",
+      "path": "raw_documents/f0a3bc08844634d866b6f4ecb2e948f91b9ece4ca34b128282cc66e3d50b8494.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "기업여신거래기본약관",
+      "sha256": "f0a3bc08844634d866b6f4ecb2e948f91b9ece4ca34b128282cc66e3d50b8494",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:53.474699+00:00",
+      "path": "raw_documents/f0a3bc08844634d866b6f4ecb2e948f91b9ece4ca34b128282cc66e3d50b8494.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "개인여신거래기본약관",
+      "sha256": "f0a3bc08844634d866b6f4ecb2e948f91b9ece4ca34b128282cc66e3d50b8494",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:53.497790+00:00",
+      "path": "raw_documents/f0a3bc08844634d866b6f4ecb2e948f91b9ece4ca34b128282cc66e3d50b8494.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "퇴직연금공시",
+      "sha256": "f0a3bc08844634d866b6f4ecb2e948f91b9ece4ca34b128282cc66e3d50b8494",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:53.390604+00:00",
+      "path": "raw_documents/f0a3bc08844634d866b6f4ecb2e948f91b9ece4ca34b128282cc66e3d50b8494.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "퇴직연금공시",
+      "sha256": "f0a3bc08844634d866b6f4ecb2e948f91b9ece4ca34b128282cc66e3d50b8494",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:53.469504+00:00",
+      "path": "raw_documents/f0a3bc08844634d866b6f4ecb2e948f91b9ece4ca34b128282cc66e3d50b8494.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "퇴직연금공시",
+      "sha256": "f0a3bc08844634d866b6f4ecb2e948f91b9ece4ca34b128282cc66e3d50b8494",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:53.616963+00:00",
+      "path": "raw_documents/f0a3bc08844634d866b6f4ecb2e948f91b9ece4ca34b128282cc66e3d50b8494.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "기업여신거래기본약관",
+      "sha256": "f0a3bc08844634d866b6f4ecb2e948f91b9ece4ca34b128282cc66e3d50b8494",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:53.801577+00:00",
+      "path": "raw_documents/f0a3bc08844634d866b6f4ecb2e948f91b9ece4ca34b128282cc66e3d50b8494.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "개인여신거래기본약관",
+      "sha256": "f0a3bc08844634d866b6f4ecb2e948f91b9ece4ca34b128282cc66e3d50b8494",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:53.509384+00:00",
+      "path": "raw_documents/f0a3bc08844634d866b6f4ecb2e948f91b9ece4ca34b128282cc66e3d50b8494.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932",
+      "insurer": "현대해상",
+      "label": "퇴직연금공시",
+      "sha256": "b07ebfa91cb7bde8200fa5ad79a4965f7e2ab5493fc6a15c102b67d25fcacb27",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:56.201400+00:00",
+      "path": "raw_documents/b07ebfa91cb7bde8200fa5ad79a4965f7e2ab5493fc6a15c102b67d25fcacb27.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932",
+      "insurer": "현대해상",
+      "label": "퇴직연금공시",
+      "sha256": "b07ebfa91cb7bde8200fa5ad79a4965f7e2ab5493fc6a15c102b67d25fcacb27",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:56.183448+00:00",
+      "path": "raw_documents/b07ebfa91cb7bde8200fa5ad79a4965f7e2ab5493fc6a15c102b67d25fcacb27.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932",
+      "insurer": "현대해상",
+      "label": "소비자보호공시",
+      "sha256": "b07ebfa91cb7bde8200fa5ad79a4965f7e2ab5493fc6a15c102b67d25fcacb27",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:56.240973+00:00",
+      "path": "raw_documents/b07ebfa91cb7bde8200fa5ad79a4965f7e2ab5493fc6a15c102b67d25fcacb27.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932",
+      "insurer": "현대해상",
+      "label": "공시실",
+      "sha256": "b07ebfa91cb7bde8200fa5ad79a4965f7e2ab5493fc6a15c102b67d25fcacb27",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:56.159331+00:00",
+      "path": "raw_documents/b07ebfa91cb7bde8200fa5ad79a4965f7e2ab5493fc6a15c102b67d25fcacb27.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "약관보기",
+      "sha256": "b07ebfa91cb7bde8200fa5ad79a4965f7e2ab5493fc6a15c102b67d25fcacb27",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:56.253223+00:00",
+      "path": "raw_documents/b07ebfa91cb7bde8200fa5ad79a4965f7e2ab5493fc6a15c102b67d25fcacb27.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "사업방법서 보기",
+      "sha256": "b07ebfa91cb7bde8200fa5ad79a4965f7e2ab5493fc6a15c102b67d25fcacb27",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:56.251059+00:00",
+      "path": "raw_documents/b07ebfa91cb7bde8200fa5ad79a4965f7e2ab5493fc6a15c102b67d25fcacb27.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "상품요약서 보기",
+      "sha256": "b07ebfa91cb7bde8200fa5ad79a4965f7e2ab5493fc6a15c102b67d25fcacb27",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:56.187693+00:00",
+      "path": "raw_documents/b07ebfa91cb7bde8200fa5ad79a4965f7e2ab5493fc6a15c102b67d25fcacb27.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "상품설명서 보기",
+      "sha256": "b07ebfa91cb7bde8200fa5ad79a4965f7e2ab5493fc6a15c102b67d25fcacb27",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:56.922711+00:00",
+      "path": "raw_documents/b07ebfa91cb7bde8200fa5ad79a4965f7e2ab5493fc6a15c102b67d25fcacb27.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "약관보기",
+      "sha256": "2e81e3394311ab96f5e692abb5338cba8d6c99fdb59d2f784d6717b7a33a2879",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:58.929951+00:00",
+      "path": "raw_documents/2e81e3394311ab96f5e692abb5338cba8d6c99fdb59d2f784d6717b7a33a2879.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "사업방법서 보기",
+      "sha256": "2e81e3394311ab96f5e692abb5338cba8d6c99fdb59d2f784d6717b7a33a2879",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:58.961748+00:00",
+      "path": "raw_documents/2e81e3394311ab96f5e692abb5338cba8d6c99fdb59d2f784d6717b7a33a2879.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "상품요약서 보기",
+      "sha256": "2e81e3394311ab96f5e692abb5338cba8d6c99fdb59d2f784d6717b7a33a2879",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:59.046040+00:00",
+      "path": "raw_documents/2e81e3394311ab96f5e692abb5338cba8d6c99fdb59d2f784d6717b7a33a2879.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "상품설명서 보기",
+      "sha256": "2e81e3394311ab96f5e692abb5338cba8d6c99fdb59d2f784d6717b7a33a2879",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:59.013322+00:00",
+      "path": "raw_documents/2e81e3394311ab96f5e692abb5338cba8d6c99fdb59d2f784d6717b7a33a2879.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "약관보기",
+      "sha256": "2e81e3394311ab96f5e692abb5338cba8d6c99fdb59d2f784d6717b7a33a2879",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:59.039496+00:00",
+      "path": "raw_documents/2e81e3394311ab96f5e692abb5338cba8d6c99fdb59d2f784d6717b7a33a2879.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "사업방법서 보기",
+      "sha256": "2e81e3394311ab96f5e692abb5338cba8d6c99fdb59d2f784d6717b7a33a2879",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:58.968397+00:00",
+      "path": "raw_documents/2e81e3394311ab96f5e692abb5338cba8d6c99fdb59d2f784d6717b7a33a2879.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "상품요약서 보기",
+      "sha256": "2e81e3394311ab96f5e692abb5338cba8d6c99fdb59d2f784d6717b7a33a2879",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:59.079349+00:00",
+      "path": "raw_documents/2e81e3394311ab96f5e692abb5338cba8d6c99fdb59d2f784d6717b7a33a2879.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "상품설명서 보기",
+      "sha256": "14e8de45a821edf433ecd8ff8728d74b74024a382f26cc0ed6b82860770082dc",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:40:59.803037+00:00",
+      "path": "raw_documents/14e8de45a821edf433ecd8ff8728d74b74024a382f26cc0ed6b82860770082dc.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "약관보기",
+      "sha256": "cae23fc926cf223cdc9dec85b8123f5e2e3e264d3c4bfd8fcc9cdc54ab95f06d",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:41:01.806221+00:00",
+      "path": "raw_documents/cae23fc926cf223cdc9dec85b8123f5e2e3e264d3c4bfd8fcc9cdc54ab95f06d.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "상품요약서 보기",
+      "sha256": "cae23fc926cf223cdc9dec85b8123f5e2e3e264d3c4bfd8fcc9cdc54ab95f06d",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:41:01.833725+00:00",
+      "path": "raw_documents/cae23fc926cf223cdc9dec85b8123f5e2e3e264d3c4bfd8fcc9cdc54ab95f06d.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "공시정보",
+      "sha256": "cae23fc926cf223cdc9dec85b8123f5e2e3e264d3c4bfd8fcc9cdc54ab95f06d",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:41:01.713957+00:00",
+      "path": "raw_documents/cae23fc926cf223cdc9dec85b8123f5e2e3e264d3c4bfd8fcc9cdc54ab95f06d.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "온라인 플랫폼 서비스 이용약관",
+      "sha256": "cae23fc926cf223cdc9dec85b8123f5e2e3e264d3c4bfd8fcc9cdc54ab95f06d",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:41:01.822645+00:00",
+      "path": "raw_documents/cae23fc926cf223cdc9dec85b8123f5e2e3e264d3c4bfd8fcc9cdc54ab95f06d.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "전자금융거래 이용약관",
+      "sha256": "cae23fc926cf223cdc9dec85b8123f5e2e3e264d3c4bfd8fcc9cdc54ab95f06d",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:41:01.716054+00:00",
+      "path": "raw_documents/cae23fc926cf223cdc9dec85b8123f5e2e3e264d3c4bfd8fcc9cdc54ab95f06d.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "경영공시",
+      "sha256": "cae23fc926cf223cdc9dec85b8123f5e2e3e264d3c4bfd8fcc9cdc54ab95f06d",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:41:01.769657+00:00",
+      "path": "raw_documents/cae23fc926cf223cdc9dec85b8123f5e2e3e264d3c4bfd8fcc9cdc54ab95f06d.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "사회공헌공시",
+      "sha256": "cae23fc926cf223cdc9dec85b8123f5e2e3e264d3c4bfd8fcc9cdc54ab95f06d",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:41:01.792727+00:00",
+      "path": "raw_documents/cae23fc926cf223cdc9dec85b8123f5e2e3e264d3c4bfd8fcc9cdc54ab95f06d.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "보험상품공시",
+      "sha256": "ca164fb8d7c3380429522ba0b4d1a7cc53371613f85907fc4bf29c268bb09994",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:41:02.416400+00:00",
+      "path": "raw_documents/ca164fb8d7c3380429522ba0b4d1a7cc53371613f85907fc4bf29c268bb09994.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "가격공시",
+      "sha256": "75122c7bea7f71d1d7faf078672ba45c7127991ab3ab99500f746d7688fa10cc",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:41:04.619302+00:00",
+      "path": "raw_documents/75122c7bea7f71d1d7faf078672ba45c7127991ab3ab99500f746d7688fa10cc.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "전자금융거래이용약관",
+      "sha256": "75122c7bea7f71d1d7faf078672ba45c7127991ab3ab99500f746d7688fa10cc",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:41:04.586664+00:00",
+      "path": "raw_documents/75122c7bea7f71d1d7faf078672ba45c7127991ab3ab99500f746d7688fa10cc.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "온라인 플랫폼 서비스 이용약관",
+      "sha256": "75122c7bea7f71d1d7faf078672ba45c7127991ab3ab99500f746d7688fa10cc",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:41:04.555369+00:00",
+      "path": "raw_documents/75122c7bea7f71d1d7faf078672ba45c7127991ab3ab99500f746d7688fa10cc.bin"
+    },
+    {
+      "url": "https://www.hi.co.kr/serviceAction.do?menuId=100932#none",
+      "insurer": "현대해상",
+      "label": "위치기반서비스이용약관",
+      "sha256": "75122c7bea7f71d1d7faf078672ba45c7127991ab3ab99500f746d7688fa10cc",
+      "bytes": 997694,
+      "content_type": "text/html; charset=UTF-8",
+      "fetched_at": "2026-12-20T21:41:04.477112+00:00",
+      "path": "raw_documents/75122c7bea7f71d1d7faf078672ba45c7127991ab3ab99500f746d7688fa10cc.bin"
     }
   ]
 }

@@ -142,7 +142,9 @@
       "error": "<urlopen error timed out>",
       "at": "2026-11-18T05:30:39.700930+00:00"
     },
-    "https://brand.metlife.co.kr/pn/paReal/insuProductDisclMain.do": "462b83a8fe5a7e70e355bac73d99f8ad145935a97af28319be087695ede3791b"
+    "https://brand.metlife.co.kr/pn/paReal/insuProductDisclMain.do": "462b83a8fe5a7e70e355bac73d99f8ad145935a97af28319be087695ede3791b",
+    "https://www.hi.co.kr/serviceAction.do?menuId=100932#none": "75122c7bea7f71d1d7faf078672ba45c7127991ab3ab99500f746d7688fa10cc",
+    "https://www.hi.co.kr/serviceAction.do?menuId=100932": "b07ebfa91cb7bde8200fa5ad79a4965f7e2ab5493fc6a15c102b67d25fcacb27"
   },
   "batches": [
     {
@@ -184,6 +186,11 @@
       "at": "2026-12-14T08:00:06.714034+00:00",
       "requested": 1,
       "results": 1
+    },
+    {
+      "at": "2026-12-20T21:41:04.619896+00:00",
+      "requested": 36,
+      "results": 36
     }
   ]
 }

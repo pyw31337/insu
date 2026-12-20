@@ -1,29 +1,160 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-14T08:00:06.753159+00:00",
+  "updated_at": "2026-12-20T21:41:04.771731+00:00",
   "documents": [
     {
-      "sha256": "462b83a8fe5a7e70e355bac73d99f8ad145935a97af28319be087695ede3791b",
-      "raw_path": "raw_documents/462b83a8fe5a7e70e355bac73d99f8ad145935a97af28319be087695ede3791b.bin",
-      "text_path": "document_text/462b83a8fe5a7e70e355bac73d99f8ad145935a97af28319be087695ede3791b.txt",
+      "sha256": "14e8de45a821edf433ecd8ff8728d74b74024a382f26cc0ed6b82860770082dc",
+      "raw_path": "raw_documents/14e8de45a821edf433ecd8ff8728d74b74024a382f26cc0ed6b82860770082dc.bin",
+      "text_path": "document_text/14e8de45a821edf433ecd8ff8728d74b74024a382f26cc0ed6b82860770082dc.txt",
       "format": "html_or_binary",
       "extractor": "html_text",
-      "text_chars": 435,
+      "text_chars": 12053,
       "ocr_used": false,
       "document_kinds": [
-        "policy_terms"
+        "policy_terms",
+        "product_summary",
+        "business_method",
+        "sale_disclosure"
       ],
       "date_candidates": [
-        "2017-67"
+        "2017.05.08",
+        "2019.01.01",
+        "2019.01.02"
       ],
-      "indexed_at": "2026-12-14T08:00:06.753149+00:00"
+      "indexed_at": "2026-12-20T21:41:04.683474+00:00"
+    },
+    {
+      "sha256": "2e81e3394311ab96f5e692abb5338cba8d6c99fdb59d2f784d6717b7a33a2879",
+      "raw_path": "raw_documents/2e81e3394311ab96f5e692abb5338cba8d6c99fdb59d2f784d6717b7a33a2879.bin",
+      "text_path": "document_text/2e81e3394311ab96f5e692abb5338cba8d6c99fdb59d2f784d6717b7a33a2879.txt",
+      "format": "html_or_binary",
+      "extractor": "html_text",
+      "text_chars": 12053,
+      "ocr_used": false,
+      "document_kinds": [
+        "policy_terms",
+        "product_summary",
+        "business_method",
+        "sale_disclosure"
+      ],
+      "date_candidates": [
+        "2017.05.08",
+        "2019.01.01",
+        "2019.01.02"
+      ],
+      "indexed_at": "2026-12-20T21:41:04.698913+00:00"
+    },
+    {
+      "sha256": "75122c7bea7f71d1d7faf078672ba45c7127991ab3ab99500f746d7688fa10cc",
+      "raw_path": "raw_documents/75122c7bea7f71d1d7faf078672ba45c7127991ab3ab99500f746d7688fa10cc.bin",
+      "text_path": "document_text/75122c7bea7f71d1d7faf078672ba45c7127991ab3ab99500f746d7688fa10cc.txt",
+      "format": "html_or_binary",
+      "extractor": "html_text",
+      "text_chars": 12053,
+      "ocr_used": false,
+      "document_kinds": [
+        "policy_terms",
+        "product_summary",
+        "business_method",
+        "sale_disclosure"
+      ],
+      "date_candidates": [
+        "2017.05.08",
+        "2019.01.01",
+        "2019.01.02"
+      ],
+      "indexed_at": "2026-12-20T21:41:04.714008+00:00"
+    },
+    {
+      "sha256": "b07ebfa91cb7bde8200fa5ad79a4965f7e2ab5493fc6a15c102b67d25fcacb27",
+      "raw_path": "raw_documents/b07ebfa91cb7bde8200fa5ad79a4965f7e2ab5493fc6a15c102b67d25fcacb27.bin",
+      "text_path": "document_text/b07ebfa91cb7bde8200fa5ad79a4965f7e2ab5493fc6a15c102b67d25fcacb27.txt",
+      "format": "html_or_binary",
+      "extractor": "html_text",
+      "text_chars": 12053,
+      "ocr_used": false,
+      "document_kinds": [
+        "policy_terms",
+        "product_summary",
+        "business_method",
+        "sale_disclosure"
+      ],
+      "date_candidates": [
+        "2017.05.08",
+        "2019.01.01",
+        "2019.01.02"
+      ],
+      "indexed_at": "2026-12-20T21:41:04.728052+00:00"
+    },
+    {
+      "sha256": "ca164fb8d7c3380429522ba0b4d1a7cc53371613f85907fc4bf29c268bb09994",
+      "raw_path": "raw_documents/ca164fb8d7c3380429522ba0b4d1a7cc53371613f85907fc4bf29c268bb09994.bin",
+      "text_path": "document_text/ca164fb8d7c3380429522ba0b4d1a7cc53371613f85907fc4bf29c268bb09994.txt",
+      "format": "html_or_binary",
+      "extractor": "html_text",
+      "text_chars": 12053,
+      "ocr_used": false,
+      "document_kinds": [
+        "policy_terms",
+        "product_summary",
+        "business_method",
+        "sale_disclosure"
+      ],
+      "date_candidates": [
+        "2017.05.08",
+        "2019.01.01",
+        "2019.01.02"
+      ],
+      "indexed_at": "2026-12-20T21:41:04.742369+00:00"
+    },
+    {
+      "sha256": "cae23fc926cf223cdc9dec85b8123f5e2e3e264d3c4bfd8fcc9cdc54ab95f06d",
+      "raw_path": "raw_documents/cae23fc926cf223cdc9dec85b8123f5e2e3e264d3c4bfd8fcc9cdc54ab95f06d.bin",
+      "text_path": "document_text/cae23fc926cf223cdc9dec85b8123f5e2e3e264d3c4bfd8fcc9cdc54ab95f06d.txt",
+      "format": "html_or_binary",
+      "extractor": "html_text",
+      "text_chars": 12053,
+      "ocr_used": false,
+      "document_kinds": [
+        "policy_terms",
+        "product_summary",
+        "business_method",
+        "sale_disclosure"
+      ],
+      "date_candidates": [
+        "2017.05.08",
+        "2019.01.01",
+        "2019.01.02"
+      ],
+      "indexed_at": "2026-12-20T21:41:04.757057+00:00"
+    },
+    {
+      "sha256": "f0a3bc08844634d866b6f4ecb2e948f91b9ece4ca34b128282cc66e3d50b8494",
+      "raw_path": "raw_documents/f0a3bc08844634d866b6f4ecb2e948f91b9ece4ca34b128282cc66e3d50b8494.bin",
+      "text_path": "document_text/f0a3bc08844634d866b6f4ecb2e948f91b9ece4ca34b128282cc66e3d50b8494.txt",
+      "format": "html_or_binary",
+      "extractor": "html_text",
+      "text_chars": 12053,
+      "ocr_used": false,
+      "document_kinds": [
+        "policy_terms",
+        "product_summary",
+        "business_method",
+        "sale_disclosure"
+      ],
+      "date_candidates": [
+        "2017.05.08",
+        "2019.01.01",
+        "2019.01.02"
+      ],
+      "indexed_at": "2026-12-20T21:41:04.771709+00:00"
     }
   ],
   "counts": {
-    "raw_documents": 1,
-    "text_extracted": 1,
+    "raw_documents": 7,
+    "text_extracted": 7,
     "pdfs": 0,
     "ocr_documents": 0,
-    "classified": 1
+    "classified": 7
   }
 }
