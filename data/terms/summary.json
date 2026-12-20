@@ -1,17 +1,17 @@
 {
  "schema": "letsinsu.terms_summary.v1",
- "updated_at": "2026-12-20T05:26:12+00:00",
+ "updated_at": "2026-12-20T05:32:47+00:00",
  "totals": {
-  "insurers_collected": 12,
+  "insurers_collected": 13,
   "insurers_blocked": 9,
-  "insurers_in_progress": 2,
-  "insurers_pending": 9,
-  "versions": 71982,
-  "products": 24461,
-  "fetched_terms": 261,
-  "date_searchable": 71175,
+  "insurers_in_progress": 3,
+  "insurers_pending": 7,
+  "versions": 73747,
+  "products": 25382,
+  "fetched_terms": 266,
+  "date_searchable": 72936,
   "undated_versions": 616,
-  "invalid_periods": 191
+  "invalid_periods": 195
  },
  "insurers": {
   "insurer-001": {
@@ -332,8 +332,29 @@
   },
   "insurer-016": {
    "insurer": "농협생명",
-   "status": "in_progress",
-   "official_url": "https://www.nhlife.co.kr/ho/on/HOON0004M00.nhl"
+   "status": "collected",
+   "collected_at": "2026-12-20T05:30:53+00:00",
+   "versions": 1765,
+   "products": 921,
+   "on_sale": 63,
+   "with_terms_pdf": 1765,
+   "fetched_terms": 5,
+   "date_searchable": 1761,
+   "undated_versions": 0,
+   "invalid_periods": 4,
+   "earliest_sale_start": "1977-01-01",
+   "latest_sale_start": "2026-12-03",
+   "topics": {
+    "상해·질병": 709,
+    "연금·저축": 400,
+    "기타": 313,
+    "종신·정기": 313,
+    "암·3대진단": 222,
+    "실손의료비": 135,
+    "치매·간병": 78,
+    "치아": 23
+   },
+   "file": "data/terms/insurer-016.json"
   },
   "insurer-017": {
    "insurer": "메트라이프생명",
@@ -348,7 +369,7 @@
   },
   "insurer-019": {
    "insurer": "DB생명",
-   "status": "adapter_pending",
+   "status": "in_progress",
    "official_url": "https://www.idblife.com/notice/product/sale"
   },
   "insurer-020": {
@@ -449,7 +470,7 @@
   },
   "insurer-030": {
    "insurer": "처브라이프",
-   "status": "adapter_pending",
+   "status": "in_progress",
    "official_url": "https://www.chubblife.co.kr/front/official/sale/listSale.do"
   },
   "insurer-031": {
@@ -464,8 +485,8 @@
   }
  },
  "http_last_run": {
-  "requests": 29,
-  "ok": 29,
+  "requests": 1057,
+  "ok": 1057,
   "errors": 0,
   "robots_blocked": 0
  }
