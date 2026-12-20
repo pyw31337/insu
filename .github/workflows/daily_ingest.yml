@@ -1,33 +1,30 @@
 name: 24/7 Daily Policy Terms Ingestion
-
 on:
   schedule:
-    # 매일 한국시간 오전 03:00 (UTC 18:00)
     - cron: '0 18 * * *'
   workflow_dispatch:
-
 permissions:
   contents: write
-
 jobs:
   ingest:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
       - name: Collect live insurance intelligence and publish evidence
         run: |
           python3 scripts/collect_korean_insu_live.py
           python3 scripts/daily_policy_collector.py
+          # 수집기 상수(8개 하위분류)가 main의 보강된 카테고리(28개)보다 오래돼 덮으면 회귀한다.
+          # key_clause_span이 들어가는 policy_terms_db.json만 재생성본을 쓰고 나머지는 main본을 유지한다.
+          git fetch origin main
+          git checkout origin/main -- data/all_insurance_categories_db.json data/collection_health_pulse.json
           python3 scripts/build_integrated_insu_analytics.py
           python3 scripts/record_observability.py
-
       - name: Commit & Push Incremental Data
         run: |
           git config --global user.name "github-actions[bot]"
