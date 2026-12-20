@@ -1,15 +1,15 @@
 {
  "schema": "letsinsu.terms_summary.v1",
- "updated_at": "2026-12-20T05:36:07+00:00",
+ "updated_at": "2026-12-20T05:36:55+00:00",
  "totals": {
-  "insurers_collected": 14,
+  "insurers_collected": 15,
   "insurers_blocked": 9,
-  "insurers_in_progress": 3,
+  "insurers_in_progress": 2,
   "insurers_pending": 6,
-  "versions": 77693,
-  "products": 26106,
-  "fetched_terms": 271,
-  "date_searchable": 76875,
+  "versions": 78756,
+  "products": 26266,
+  "fetched_terms": 276,
+  "date_searchable": 77938,
   "undated_versions": 616,
   "invalid_periods": 202
  },
@@ -493,8 +493,28 @@
   },
   "insurer-030": {
    "insurer": "처브라이프",
-   "status": "in_progress",
-   "official_url": "https://www.chubblife.co.kr/front/official/sale/listSale.do"
+   "status": "collected",
+   "collected_at": "2026-12-20T05:36:10+00:00",
+   "versions": 1063,
+   "products": 160,
+   "on_sale": 29,
+   "with_terms_pdf": 1063,
+   "fetched_terms": 5,
+   "date_searchable": 1063,
+   "undated_versions": 0,
+   "invalid_periods": 0,
+   "earliest_sale_start": "1993-01-01",
+   "latest_sale_start": "2026-11-01",
+   "topics": {
+    "종신·정기": 406,
+    "연금·저축": 190,
+    "암·3대진단": 183,
+    "기타": 171,
+    "상해·질병": 102,
+    "치매·간병": 35,
+    "치아": 16
+   },
+   "file": "data/terms/insurer-030.json"
   },
   "insurer-031": {
    "insurer": "하나생명",
