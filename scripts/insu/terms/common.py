@@ -60,7 +60,27 @@ MIN_INTERVAL = float(os.environ.get("INSU_MIN_INTERVAL", "0.6"))
 HOST_INTERVAL = {"www.meritzfire.com": 3.0, "www.heungkukfire.co.kr": 1.2,
                  # 2026-12-06 어댑터 추가분: 요청이 많은 곳(KB·한화생명·교보)은 1초 간격
                  "www.hi.co.kr": 1.0, "www.kbinsure.co.kr": 1.0, "www.lotteins.co.kr": 1.0,
-                 "www.hanwhalife.com": 1.0, "www.kyobo.com": 1.0, "api.lina.co.kr": 1.0}
+                 "www.hanwhalife.com": 1.0, "www.kyobo.com": 1.0, "api.lina.co.kr": 1.0,
+                 "www.aig.co.kr": 1.0, "www.nhlife.co.kr": 1.0,
+                 "life.miraeasset.com": 1.0, "pbano.myangel.co.kr": 1.0,
+                 "www.hanainsure.co.kr": 1.0,
+                 "www.idblife.com": 1.0, "www.chubblife.co.kr": 1.0,
+                 "www.cardif.co.kr": 1.0}
+
+# 세션 쿠키가 있어야 목록 요청(CSRF 토큰 확인)이 되는 공시실 — 로그인이 아니라 화면을 연 누구에게나 주는 세션이다
+COOKIE_HOSTS = {"www.idblife.com"}
+
+# 오래된 암호 스위트만 받는 서버(접근 통제가 아니라 TLS 호환 문제): AIG 는 기본 SECLEVEL 에서 핸드셰이크를 끊는다
+LEGACY_TLS_HOSTS = {"www.aig.co.kr", "www.idblife.com"}   # DB생명: WRONG_SIGNATURE_TYPE
+
+
+def _ssl_context(host: str):
+    import ssl
+    if host not in LEGACY_TLS_HOSTS:
+        return None
+    ctx = ssl.create_default_context()
+    ctx.set_ciphers("DEFAULT:@SECLEVEL=0")
+    return ctx
 
 
 class Throttled(RuntimeError):
@@ -71,6 +91,12 @@ BLOCKED_SOURCES = {
     "insurer-003": "robots.txt 가 공시실 경로 수집을 금지",
     "insurer-013": "목록 요청 파라미터를 브라우저에서 암호화해 전송(접근 통제 우회 금지)",
     "insurer-024": "robots.txt 가 사이트 전체 수집을 금지",
+    # 2026-12-20 맥(한국 IP)에서 확인
+    "insurer-009": "웹 방화벽이 수집기 식별 UA 요청(robots.txt 포함)을 차단(403) — 위장하지 않음",
+    "insurer-010": "보험상품공시 목록 API(SCNST3408R1·R2) 응답 본문을 암호화(vestweb jsrose)해 브라우저에서 복호화(접근 통제 우회 금지)",
+    "insurer-018": "robots.txt 가 사이트 전체 수집을 금지(Yeti 만 허용)",
+    "insurer-020": "robots.txt 가 DRM 으로 암호화돼 내용을 읽을 수 없음(복호화하지 않음)",
+    "insurer-029": "robots.txt 가 허용 경로 화이트리스트 방식이며 공시 경로가 목록에 없음",
     "insurer-006": "공시 화면 본문을 난독화 스크립트로 내려보내 브라우저에서 복호화하고(접근 통제 우회 금지), "
                    "robots.txt 가 허용 목록 밖 경로(목록 요청 포함)를 모두 금지",
 }
@@ -78,6 +104,7 @@ BLOCKED_SOURCES = {
 # 목록은 받을 수 있지만 원문 PDF 서버를 robots.txt 가 금지한 공시실(카탈로그만 수집, 문서는 공식 링크로 안내)
 DOCS_BLOCKED = {
     "insurer-014": "원문 PDF 서버(file.hanwhalife.com)의 robots.txt 가 전체 수집을 금지",
+    "insurer-027": "원문 다운로드 경로(/www/downloadChk.do)를 robots.txt 가 금지(공시 목록 /BA/ 만 허용)",
 }
 
 
@@ -99,6 +126,9 @@ class PoliteClient:
         self._robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
         self._lock = threading.Lock()
         self.stats = {"requests": 0, "ok": 0, "errors": 0, "robots_blocked": 0}
+        import http.cookiejar
+        self.cookies = http.cookiejar.CookieJar()
+        self._cookie_openers: dict = {}
 
     def _robots_ok(self, url: str) -> bool:
         p = urllib.parse.urlparse(url)
@@ -107,7 +137,7 @@ class PoliteClient:
             rp = urllib.robotparser.RobotFileParser()
             try:
                 req = urllib.request.Request(host + "/robots.txt", headers={"User-Agent": UA})
-                with urllib.request.urlopen(req, timeout=10) as r:
+                with urllib.request.urlopen(req, timeout=10, context=_ssl_context(p.netloc)) as r:
                     body = r.read().decode("utf-8", "ignore")
                 # HTML 오류 페이지를 robots 로 내주는 사이트는 '규칙 없음'으로 본다
                 if "<html" in body[:400].lower():
@@ -142,7 +172,13 @@ class PoliteClient:
             self.stats["requests"] += 1
             try:
                 req = urllib.request.Request(url, data=data, headers=h)
-                with urllib.request.urlopen(req, timeout=timeout) as r:
+                if host in COOKIE_HOSTS and host not in self._cookie_openers:
+                    self._cookie_openers[host] = urllib.request.build_opener(
+                        urllib.request.HTTPCookieProcessor(self.cookies),
+                        urllib.request.HTTPSHandler(context=_ssl_context(host)))
+                opener = self._cookie_openers[host].open if host in COOKIE_HOSTS else \
+                    (lambda q, timeout: urllib.request.urlopen(q, timeout=timeout, context=_ssl_context(host)))
+                with opener(req, timeout=timeout) as r:
                     body = r.read(max_bytes)
                     self.stats["ok"] += 1
                     return r.status, dict(r.headers), body
