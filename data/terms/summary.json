@@ -1,17 +1,17 @@
 {
  "schema": "letsinsu.terms_summary.v1",
- "updated_at": "2026-12-20T05:18:01+00:00",
+ "updated_at": "2026-12-20T05:26:12+00:00",
  "totals": {
-  "insurers_collected": 11,
+  "insurers_collected": 12,
   "insurers_blocked": 9,
-  "insurers_in_progress": 1,
-  "insurers_pending": 11,
-  "versions": 68811,
-  "products": 23508,
-  "fetched_terms": 256,
-  "date_searchable": 68026,
+  "insurers_in_progress": 2,
+  "insurers_pending": 9,
+  "versions": 71982,
+  "products": 24461,
+  "fetched_terms": 261,
+  "date_searchable": 71175,
   "undated_versions": 616,
-  "invalid_periods": 169
+  "invalid_periods": 191
  },
  "insurers": {
   "insurer-001": {
@@ -242,8 +242,31 @@
   },
   "insurer-012": {
    "insurer": "하나손해보험",
-   "status": "adapter_pending",
-   "official_url": "https://www.hanainsure.co.kr/w/disclosure/product/saleProduct"
+   "status": "collected",
+   "collected_at": "2026-12-20T05:26:06+00:00",
+   "versions": 3171,
+   "products": 953,
+   "on_sale": 137,
+   "with_terms_pdf": 3171,
+   "fetched_terms": 5,
+   "date_searchable": 3149,
+   "undated_versions": 0,
+   "invalid_periods": 22,
+   "earliest_sale_start": "2010-04-01",
+   "latest_sale_start": "2026-12-20",
+   "topics": {
+    "상해·질병": 1681,
+    "자동차·운전자": 1393,
+    "암·3대진단": 233,
+    "기타": 112,
+    "실손의료비": 85,
+    "화재·재물": 78,
+    "치매·간병": 78,
+    "연금·저축": 51,
+    "치아": 40,
+    "배상책임": 9
+   },
+   "file": "data/terms/insurer-012.json"
   },
   "insurer-013": {
    "insurer": "삼성생명",
@@ -336,7 +359,7 @@
   },
   "insurer-021": {
    "insurer": "동양생명",
-   "status": "adapter_pending",
+   "status": "in_progress",
    "official_url": "https://pbano.myangel.co.kr/paging/WE_AC_WEPAAP020100L"
   },
   "insurer-022": {
@@ -441,8 +464,8 @@
   }
  },
  "http_last_run": {
-  "requests": 57,
-  "ok": 57,
+  "requests": 29,
+  "ok": 29,
   "errors": 0,
   "robots_blocked": 0
  }

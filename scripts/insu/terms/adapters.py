@@ -799,6 +799,172 @@ def miraeasset(client: PoliteClient, log) -> list[dict]:
     return rows
 
 
+# --------------------------------------------------------------------------- 동양생명
+MYANGEL = "https://pbano.myangel.co.kr"
+_DY_DOC = re.compile(r"MasFiledownload\('_N',\s*'([^']+)'\)[^>]*>\s*<img[^>]*alt=\"([^\"]+)\"")
+_DY_DET = re.compile(r"selectDetailGoods\(this,\s*'([^']*)',\s*'[^']*',\s*'([^']*)'(?:,\s*'([^']*)')?")
+_DY_PAGING = {"_biz_op_code": "_Q", "_biz_dw_00": "", "seq_id": "", "pagenum": "1", "totalrc": "null",
+              "sale_kind": "ALL", "goods_kind": "ALL", "nameStr": "", "_paging_action": "PP", "_paging_dw_name": "dw_99",
+              "_paging_row_idx": "0", "_paging_dw_99_row_idx": "-1", "_paging_dw_99_page_idx": "-1",
+              "_paging_dw_99_total_row_count": "-1", "_paging_dw_list": "dw_99", "saleCode": "ALL", "goodsCode": "ALL",
+              "searchWord": "", "_paging_dw_99_ds_fetch_count": "10"}
+
+
+def _dy_kind(label: str) -> str | None:
+    return "terms" if "약관" in label else "method" if "방법서" in label else "summary" if "요약서" in label else None
+
+
+def _dy_doc(token: str) -> dict:
+    return {"url": MYANGEL + "/process/CO_ComDownload", "form": {"_biz_op_code": "FDL", "FILE_GRP_ID": token}}
+
+
+def myangel(client: PoliteClient, log) -> list[dict]:
+    """서버 렌더링 목록(10행/쪽): 판매상품 + 판매중지(동양·태평양 탭). 행마다 판매기간 1개이고,
+    상품명 링크가 있는 행은 상세 JSON(판매기간별 이력)을 더 받는다(체크포인트)."""
+    lists = [("판매", "/paging/WE_AC_WEPAAP020100L", {}, "/process/WE_AC_WEPAAP020100D"),
+             ("판매중지·동양", "/paging/WE_AC_WEPAAP020201L", {"tableKind": "1"}, "/process/WE_AC_WEPAAP020201D"),
+             ("판매중지·태평양", "/paging/WE_AC_WEPAAP020201L", {"tableKind": "2"}, "/process/WE_AC_WEPAAP020201D")]
+    found: dict[tuple, dict] = {}
+    details: dict[str, tuple] = {}
+    for label, path, extra, det in lists:
+        page, last = 1, 1
+        while page <= last:
+            _, _, b = client.request(MYANGEL + path, headers={**FORM_HDR, "Referer": MYANGEL + path},
+                                     data=_form({**_DY_PAGING, **extra, "_paging_page_idx": page}))
+            h = b.decode("utf-8", "ignore")
+            if "error_type" in h:
+                raise Throttled(f"동양생명 {label} {page}쪽: 오류 화면")
+            last = max([int(n) for n in re.findall(r"PP_Query\('[^']+', 'dw_99', '(\d+)'\)", h)] + [page])
+            if last == page and "tleft" not in h:
+                raise Throttled(f"동양생명 {label} {page}쪽: 목록 없음")
+            for tr in re.findall(r"<tr>(.*?)</tr>", h, re.S):
+                cells = re.findall(r"<td([^>]*)>(.*?)</td>", re.sub(r"<!--.*?-->", "", tr, flags=re.S), re.S)
+                ni = next((i for i, (a, _) in enumerate(cells) if "tleft" in a), None)
+                if ni is None or ni < 2 or len(cells) < ni + 3:
+                    continue
+                # 판매·동양 탭: 번호·채널·구분·상품명·시작·종료 / 태평양 탭: 번호·구분·상품명·시작·종료
+                tds = [c for _, c in cells]
+                tds = tds[ni - 3:] if ni >= 3 else [tds[0], ""] + tds[1:]
+                name = _strip(tds[3])
+                docs = {}
+                for tok, alt in _DY_DOC.findall(tr):
+                    k = _dy_kind(alt)
+                    if k and k not in docs:
+                        docs[k] = _dy_doc(tok)
+                st, en = _strip(tds[4]), _strip(tds[5])
+                found[(name, st, en)] = {"line": _strip(tds[1]), "category": _strip(tds[2]), "docs": docs,
+                                         "on_sale": label == "판매", "group": label}
+                m = _DY_DET.search(tr)
+                if m:
+                    details[f"{det}|{m.group(1)}|{m.group(2)}|{m.group(3) or ''}"] = (label, _strip(tds[1]), _strip(tds[2]))
+            page += 1
+        log(f"동양생명 {label}: {last}쪽")
+    log(f"동양생명: 목록 행 {len(found)}개, 상세 이력 대상 {len(details)}개")
+    ck = Checkpoint("myangel")
+    throttled = False
+    try:
+        for key in details:
+            if key in ck.items:
+                continue
+            det, name, sk, gk = key.split("|")
+            form = {"_biz_op_code": "IQY_D", "GOODS_NM": name, "SALE_KIND": sk}
+            if det.endswith("201D"):
+                form["GOODS_KIND"] = gk
+            _, _, b = client.request(MYANGEL + det, headers=FORM_HDR, data=_form(form))
+            try:
+                ck.put(key, (json.loads(b.decode("utf-8")).get("dw") or {}).get("dw_00") or [])
+            except ValueError as e:
+                raise Throttled(f"동양생명 상세 JSON 아님: {name}") from e
+    except STOP_ERRORS as e:
+        throttled = True
+        log(f"동양생명: 요청 제한/장애 감지 — 다음 실행에서 이어감 ({e})")
+    ck.save()
+    for key, lst in ck.items.items():
+        label, line, cat = details.get(key, ("판매중지", None, None))
+        for v in lst:
+            st = ymd(v.get("SALE_START_DT"))
+            en = ymd(v.get("SALE_FINISH_DT"))
+            fmt = lambda x: x.replace("-", ".") if x else ""     # noqa: E731 — 목록 행과 같은 키
+            k = ((v.get("GOODS_NM") or "").strip(), fmt(st), fmt(en))
+            if k in found:
+                continue
+            docs = {}
+            for i, kind in (("1", "summary"), ("2", "method"), ("3", "terms")):
+                if v.get("FILE_GRP_ID" + i):
+                    docs[kind] = _dy_doc(v["FILE_GRP_ID" + i])
+            found[k] = {"line": v.get("SALE_KIND_NM") or line, "category": v.get("GOODS_KIND_NM") or cat,
+                        "docs": docs, "on_sale": False, "group": label}
+    rows = []
+    for (name, st, en), it in found.items():
+        end = ymd(en)
+        rows.append({"insurer_id": "insurer-021", "product_code": None, "product_name": name,
+                     "line": it["line"], "category": it["category"],
+                     "variant": "태평양생명" if it["group"].endswith("태평양") else None,
+                     "sale_start": ymd(st), "sale_end": end, "on_sale": it["on_sale"] and end is None,
+                     "docs": it["docs"]})
+    partial = throttled or not set(details) <= set(ck.items)
+    RUN_NOTES["insurer-021"] = {"partial": partial, **({"note": "상세 이력 일부만 수집, 체크포인트로 이어 받는 중"} if partial else {})}
+    log(f"동양생명: {len(rows)}개 버전{' (부분)' if partial else ''}")
+    return rows
+
+
+# --------------------------------------------------------------------------- 하나손해보험
+HANA = "https://www.hanainsure.co.kr"
+_HANA_API = HANA + "/w/disclosure/product/"
+
+
+def hanainsure(client: PoliteClient, log) -> list[dict]:
+    """공시 JSON: 상품명 검색(searchProduct, 999행/쪽)이 판매기간 행과 문서 id 를 함께 준다.
+    검색어 '보험'으로 받고, 분류 화면(getSaleStepOne·Two)의 상품명 중 빠진 것은 이름으로 다시 검색한다."""
+    hdr = {"Referer": _HANA_API + "saleProduct"}
+
+    def search(word: str, sale: str) -> list[dict]:
+        out, page = [], 1
+        while True:
+            d = client.post_json(_HANA_API + "searchProduct.json", {"sKeyword": word, "sSaleYn": sale, "sInsType": "",
+                                                                    "page": page, "pageSize": 999}, headers=hdr)
+            if not (d.get("header") or {}).get("success"):
+                raise Throttled(f"하나손보 검색 실패: {word}")
+            out += d.get("body") or []
+            if page * 999 >= int((d.get("page") or {}).get("totalRows") or 0):
+                return out
+            page += 1
+
+    found: dict[tuple, dict] = {}
+
+    def add(items: list[dict]) -> None:
+        for x in items:
+            found[(x.get("sSaleYn"), x.get("sPrdNm"), x.get("sSaleStrDt"), x.get("sPolicyFileID"))] = x
+
+    names: set[tuple] = set()
+    for sale in ("Y", "N"):
+        add(search("보험", sale))
+        cats = client.post_json(_HANA_API + "getSaleStepOne.json", {"sSaleYn": sale}, headers=hdr).get("body") or []
+        for c in cats:
+            for p in client.post_json(_HANA_API + "getSaleStepTwo.json",
+                                      {"sSaleYn": sale, "sInsType": c["sInsType"], "sInsDtlType": c["sInsDtlType"]},
+                                      headers=hdr).get("body") or []:
+                names.add((sale, (p.get("sPrdNm") or "").strip()))
+    have = {(k[0], (k[1] or "").strip()) for k in found}
+    missing = sorted(n for n in names - have if n[1])
+    log(f"하나손보: 검색 {len(found)}행, 분류 화면 상품 {len(names)}개 중 검색에 없던 {len(missing)}개 재검색")
+    for sale, name in missing:
+        add([x for x in search(name, sale) if (x.get("sPrdNm") or "").strip() == name])
+    rows = []
+    for x in found.values():
+        end = None if (x.get("sSaleEndDt") or "").startswith("9999") else ymd(x.get("sSaleEndDt"))   # '99999999' = 판매중
+        docs = {}
+        for f, kind in (("sPolicyFileID", "terms"), ("sBizFileID", "method"), ("sSummaryFileID", "summary")):
+            if (x.get(f) or "").strip():
+                docs[kind] = {"url": f"{HANA}/download/{x[f].strip()}"}
+        rows.append({"insurer_id": "insurer-012", "product_code": None, "product_name": (x.get("sPrdNm") or "").strip(),
+                     "line": x.get("sInsTypeName"), "category": x.get("sInsDtlTypeName"),
+                     "variant": None, "sale_start": ymd(x.get("sSaleStrDt")), "sale_end": end,
+                     "on_sale": x.get("sSaleYn") == "Y" and end is None, "docs": docs})
+    log(f"하나손보: {len(rows)}개 버전")
+    return rows
+
+
 # 문서 GET 경로를 줄여 저장할 때 붙일 호스트(카탈로그의 "base")
 BASES = {
     "insurer-001": "https://www.samsungfire.com",
@@ -813,6 +979,8 @@ BASES = {
     "insurer-011": AIG,
     "insurer-016": NHLIFE,
     "insurer-022": MIRAE,
+    "insurer-021": MYANGEL,
+    "insurer-012": HANA,
 }
 
 ADAPTERS = {
@@ -828,6 +996,8 @@ ADAPTERS = {
     "insurer-011": aig,
     "insurer-016": nhlife,
     "insurer-022": miraeasset,
+    "insurer-021": myangel,
+    "insurer-012": hanainsure,
 }
 
 

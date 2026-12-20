@@ -62,7 +62,8 @@ HOST_INTERVAL = {"www.meritzfire.com": 3.0, "www.heungkukfire.co.kr": 1.2,
                  "www.hi.co.kr": 1.0, "www.kbinsure.co.kr": 1.0, "www.lotteins.co.kr": 1.0,
                  "www.hanwhalife.com": 1.0, "www.kyobo.com": 1.0, "api.lina.co.kr": 1.0,
                  "www.aig.co.kr": 1.0, "www.nhlife.co.kr": 1.0,
-                 "life.miraeasset.com": 1.0}
+                 "life.miraeasset.com": 1.0, "pbano.myangel.co.kr": 1.0,
+                 "www.hanainsure.co.kr": 1.0}
 
 # 오래된 암호 스위트만 받는 서버(접근 통제가 아니라 TLS 호환 문제): AIG 는 기본 SECLEVEL 에서 핸드셰이크를 끊는다
 LEGACY_TLS_HOSTS = {"www.aig.co.kr"}
