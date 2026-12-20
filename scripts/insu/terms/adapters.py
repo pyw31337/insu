@@ -676,6 +676,129 @@ def aig(client: PoliteClient, log) -> list[dict]:
     return rows
 
 
+# --------------------------------------------------------------------------- 농협생명
+NHLIFE = "https://www.nhlife.co.kr"
+_NHL_ROW = re.compile(r'<th scope="row">(.*?)</th>\s*<td class="tLeft" title="([^"]*)"\s*>.*?</td>\s*<td>(.*?)</td>', re.S)
+_NHL_VER = re.compile(r"<tr>\s*<td>\s*([0-9-]{10})\s*~\s*([0-9-]{10}|현재)\s*</td>(.*?)</tr>", re.S)
+_NHL_DOC = re.compile(r"popupPdfViewer\('([^']+)',\s*'(\d)'\)")
+_NHL_KIND = {"0": "summary", "1": "method", "2": "terms"}     # 공시 팝업 열 순서: 요약서·사업방법서·약관
+
+
+def nhlife(client: PoliteClient, log) -> list[dict]:
+    """전체상품공시(서버 렌더링 목록 10개/쪽) + 상품별 '기간별 다운로드' 팝업(약 930회, 체크포인트)."""
+    hdr = {**FORM_HDR, "Referer": NHLIFE + "/ho/on/HOON0004M00.nhl"}
+    products, page, last = [], 1, 1
+    while page <= last:
+        _, _, b = client.request(NHLIFE + "/ho/on/HOON0004M00.nhl", headers=hdr,
+                                 data=_form({"prsPagcn": page, "selProdNm": "", "useyn": "", "prodDcd": ""}))
+        h = b.decode("utf-8", "ignore")
+        last = max([int(n) for n in re.findall(r"linkPage\((\d+)\)", h)] + [page])
+        got = [(_strip(c), html.unescape(n).strip(), _strip(st)) for c, n, st in _NHL_ROW.findall(h)]
+        if not got:
+            raise Throttled(f"농협생명 목록 {page}쪽 비어 있음")
+        products += got
+        page += 1
+    log(f"농협생명: 상품 {len(products)}개({last}쪽)")
+    ck = Checkpoint("nhlife")
+    throttled = False
+    try:
+        for cat, name, st in products:
+            if name in ck.items:
+                continue
+            vers, pg, pages = [], 1, 1
+            while pg <= pages:
+                _, _, b = client.request(NHLIFE + "/ho/on/HOON0004P10.nhl", headers=hdr,
+                                         data=_form({"prsPagcn": pg, "selProdNm": name, "useyn": "", "prodDcd": ""}))
+                h = b.decode("utf-8", "ignore")
+                if "기간별 다운로드" not in h:
+                    raise Throttled(f"팝업 응답 이상: {name}")
+                pages = max([int(n) for n in re.findall(r"popLinkPage\((\d+)\)", h)] + [pg])
+                for a, z, cells in _NHL_VER.findall(h):
+                    vers.append([a, "" if z == "현재" else z, _NHL_DOC.findall(cells)])
+                pg += 1
+            ck.put(name, {"cat": cat, "sale": st, "versions": vers})
+            if len(ck.items) % 100 == 0:
+                log(f"농협생명: {len(ck.items)}/{len(products)}개 상품")
+    except STOP_ERRORS as e:
+        throttled = True
+        log(f"농협생명: 요청 제한/장애 감지 — 다음 실행에서 이어감 ({e})")
+    ck.save()
+    rows = []
+    for name, it in ck.items.items():
+        for a, z, files in it["versions"]:
+            docs = {}
+            for fid, seq in files:
+                if _NHL_KIND.get(seq) and _NHL_KIND[seq] not in docs:
+                    docs[_NHL_KIND[seq]] = {"url": f"{NHLIFE}/pdfViewer.nhl?apdFlid={fid}&fileSeqn={seq}"}
+            end = ymd(z)
+            rows.append({"insurer_id": "insurer-016", "product_code": None, "product_name": name,
+                         "line": it["cat"], "category": it["cat"], "sale_start": ymd(a), "sale_end": end,
+                         "on_sale": it["sale"] == "판매중" and end is None, "docs": docs})
+    partial = throttled or len(ck.items) < len({n for _, n, _ in products})
+    RUN_NOTES["insurer-016"] = {"partial": partial, "products_done": len(ck.items),
+                                **({"note": f"상품 {len(ck.items)}/{len(products)}개 수집, 체크포인트로 이어 받는 중"} if partial else {})}
+    log(f"농협생명: {len(rows)}개 버전{' (부분)' if partial else ''}")
+    return rows
+
+
+# --------------------------------------------------------------------------- 미래에셋생명
+MIRAE = "https://life.miraeasset.com"
+
+
+def _mirae_kind(fname: str) -> str | None:
+    return "terms" if "_약관" in fname else "method" if "사업방법서" in fname else "summary" if "요약서" in fname else None
+
+
+def miraeasset(client: PoliteClient, log) -> list[dict]:
+    """상품목록 JSON(selectWorkDvsnDataPaging, 100행/쪽): 판매중·판매중지 행이 곧 판매기간 버전이다(약 60회).
+    판매중 행은 cell4~6 이 문서·cell7 이 경로, 판매중지 행은 cell4 최종판매일·cell5~7 문서·cell8 경로."""
+    hdr = {"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "Accept": "application/json",
+           "Referer": MIRAE + "/micro/disclosure/product/PC-HO-080301-000000.do"}
+    rows = []
+    for text1 in ("판매중인상품", "판매중지상품"):
+        page, total = 0, 1
+        while page < total:
+            _, _, b = client.request(MIRAE + "/micro/disclosure/selectWorkDvsnDataPaging.do", headers=hdr,
+                                     data=_form({"workDvsn": "D", "text1": text1, "text2": "", "text3": "", "pageNum": page}))
+            try:
+                d = json.loads(b.decode("utf-8"))
+            except ValueError as e:
+                raise Throttled(f"미래에셋생명 JSON 아님({text1} {page}쪽)") from e
+            total = int(d.get("totalPage") or 0)
+            for it in d.get("list") or []:
+                c = json.loads(it.get("jsonData") or "{}")
+                on = text1 == "판매중인상품"
+                path = c.get("cell7" if on else "cell8") or ""
+                files = [f.strip() for k in (("cell4", "cell5", "cell6") if on else ("cell5", "cell6", "cell7"))
+                         for f in (c.get(k) or "").split("\n") if f.strip().lower().endswith(".pdf")]
+                docs, terms = {}, [f for f in files if _mirae_kind(f) == "terms"]
+                for f in files:
+                    k = _mirae_kind(f)
+                    if k and k != "terms" and k not in docs:
+                        docs[k] = {"url": MIRAE + "/micro/cmmnFileDown.do",
+                                   "form": {"pathType": "gongci_u1", "fileName": f, "orgFileName": f,
+                                            "filePath": "/uploadwas/life/" + path}}
+                end = ymd(c.get("cell3"))
+                for t in terms or [None]:       # 한 판매기간에 약관이 여러 종(예: '미래를 부탁해/응원해')이면 종별로 남긴다
+                    dd = dict(docs)
+                    if t:
+                        dd["terms"] = {"url": MIRAE + "/micro/cmmnFileDown.do",
+                                       "form": {"pathType": "gongci_u1", "fileName": t, "orgFileName": t,
+                                                "filePath": "/uploadwas/life/" + path}}
+                    rows.append({
+                        "insurer_id": "insurer-022", "product_code": None,
+                        "product_name": (c.get("cell1") or "").strip(),
+                        "line": (c.get("cell0") or "").split("▷")[0] or None, "category": c.get("cell0"),
+                        "variant": t.split("_약관")[0] if t and len(terms) > 1 else None,
+                        "sale_start": ymd(c.get("cell2")), "sale_end": end,
+                        "on_sale": on and end is None, "docs": dd,
+                    })
+            log(f"미래에셋생명 {text1}: {page + 1}/{total}쪽")
+            page += 1
+    log(f"미래에셋생명: {len(rows)}개 버전")
+    return rows
+
+
 # 문서 GET 경로를 줄여 저장할 때 붙일 호스트(카탈로그의 "base")
 BASES = {
     "insurer-001": "https://www.samsungfire.com",
@@ -688,6 +811,8 @@ BASES = {
     "insurer-015": KYOBO,
     "insurer-023": LINA,
     "insurer-011": AIG,
+    "insurer-016": NHLIFE,
+    "insurer-022": MIRAE,
 }
 
 ADAPTERS = {
@@ -701,6 +826,8 @@ ADAPTERS = {
     "insurer-015": kyobo,
     "insurer-023": lina,
     "insurer-011": aig,
+    "insurer-016": nhlife,
+    "insurer-022": miraeasset,
 }
 
 

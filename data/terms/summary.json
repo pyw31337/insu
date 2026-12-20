@@ -1,17 +1,17 @@
 {
  "schema": "letsinsu.terms_summary.v1",
- "updated_at": "2026-12-20T02:26:34+00:00",
+ "updated_at": "2026-12-20T05:18:01+00:00",
  "totals": {
-  "insurers_collected": 10,
-  "insurers_blocked": 8,
-  "insurers_in_progress": 0,
-  "insurers_pending": 14,
-  "versions": 63316,
-  "products": 21366,
-  "fetched_terms": 251,
-  "date_searchable": 62846,
-  "undated_versions": 383,
-  "invalid_periods": 87
+  "insurers_collected": 11,
+  "insurers_blocked": 9,
+  "insurers_in_progress": 1,
+  "insurers_pending": 11,
+  "versions": 68811,
+  "products": 23508,
+  "fetched_terms": 256,
+  "date_searchable": 68026,
+  "undated_versions": 616,
+  "invalid_periods": 169
  },
  "insurers": {
   "insurer-001": {
@@ -208,7 +208,8 @@
   },
   "insurer-010": {
    "insurer": "NH손해보험",
-   "status": "adapter_pending",
+   "status": "blocked",
+   "reason": "보험상품공시 목록 API(SCNST3408R1·R2) 응답 본문을 암호화(vestweb jsrose)해 브라우저에서 복호화(접근 통제 우회 금지)",
    "official_url": "https://www.nhfire.co.kr/announce/productAnnounce/retrieveInsuranceProductsAnnounce.nhfire"
   },
   "insurer-011": {
@@ -308,7 +309,7 @@
   },
   "insurer-016": {
    "insurer": "농협생명",
-   "status": "adapter_pending",
+   "status": "in_progress",
    "official_url": "https://www.nhlife.co.kr/ho/on/HOON0004M00.nhl"
   },
   "insurer-017": {
@@ -340,8 +341,31 @@
   },
   "insurer-022": {
    "insurer": "미래에셋생명",
-   "status": "adapter_pending",
-   "official_url": "https://life.miraeasset.com/micro/disclosure/product/PC-HO-080301-000000.do"
+   "status": "collected",
+   "collected_at": "2026-12-20T05:17:40+00:00",
+   "versions": 5495,
+   "products": 2142,
+   "on_sale": 44,
+   "with_terms_pdf": 3341,
+   "fetched_terms": 5,
+   "date_searchable": 5180,
+   "undated_versions": 233,
+   "invalid_periods": 82,
+   "earliest_sale_start": "1988-05-26",
+   "latest_sale_start": "2026-11-23",
+   "topics": {
+    "연금·저축": 1892,
+    "상해·질병": 1663,
+    "종신·정기": 1535,
+    "암·3대진단": 965,
+    "기타": 647,
+    "실손의료비": 93,
+    "치매·간병": 55,
+    "화재·재물": 51,
+    "치아": 37,
+    "자동차·운전자": 6
+   },
+   "file": "data/terms/insurer-022.json"
   },
   "insurer-023": {
    "insurer": "라이나생명",
@@ -417,8 +441,8 @@
   }
  },
  "http_last_run": {
-  "requests": 8,
-  "ok": 8,
+  "requests": 57,
+  "ok": 57,
   "errors": 0,
   "robots_blocked": 0
  }

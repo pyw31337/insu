@@ -61,7 +61,8 @@ HOST_INTERVAL = {"www.meritzfire.com": 3.0, "www.heungkukfire.co.kr": 1.2,
                  # 2026-12-06 어댑터 추가분: 요청이 많은 곳(KB·한화생명·교보)은 1초 간격
                  "www.hi.co.kr": 1.0, "www.kbinsure.co.kr": 1.0, "www.lotteins.co.kr": 1.0,
                  "www.hanwhalife.com": 1.0, "www.kyobo.com": 1.0, "api.lina.co.kr": 1.0,
-                 "www.aig.co.kr": 1.0}
+                 "www.aig.co.kr": 1.0, "www.nhlife.co.kr": 1.0,
+                 "life.miraeasset.com": 1.0}
 
 # 오래된 암호 스위트만 받는 서버(접근 통제가 아니라 TLS 호환 문제): AIG 는 기본 SECLEVEL 에서 핸드셰이크를 끊는다
 LEGACY_TLS_HOSTS = {"www.aig.co.kr"}
@@ -86,6 +87,7 @@ BLOCKED_SOURCES = {
     "insurer-024": "robots.txt 가 사이트 전체 수집을 금지",
     # 2026-12-20 맥(한국 IP)에서 확인
     "insurer-009": "웹 방화벽이 수집기 식별 UA 요청(robots.txt 포함)을 차단(403) — 위장하지 않음",
+    "insurer-010": "보험상품공시 목록 API(SCNST3408R1·R2) 응답 본문을 암호화(vestweb jsrose)해 브라우저에서 복호화(접근 통제 우회 금지)",
     "insurer-018": "robots.txt 가 사이트 전체 수집을 금지(Yeti 만 허용)",
     "insurer-020": "robots.txt 가 DRM 으로 암호화돼 내용을 읽을 수 없음(복호화하지 않음)",
     "insurer-029": "robots.txt 가 허용 경로 화이트리스트 방식이며 공시 경로가 목록에 없음",
