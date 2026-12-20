@@ -2,18 +2,18 @@
 <html lang="ko" data-lets-app="insu" data-lets-nobell>
 <head>
 <script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>청구 판정·약관 원문 — 렛츠인슈</title>
 <meta name="description" content="실손부터 3대 진단비·치매·펫까지 14개 보종을 탐색하고, 전 보험사 공시 약관 원문과 보험협회·금감원 최신 안내를 한 화면에서 확인하는 보험 인텔리전스.">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
-<link rel="stylesheet" href="css/insu.css?v=20261219a">
+<link rel="stylesheet" href="css/insu.css?v=20261220a">
 <link rel="stylesheet" href="css/lds-controls.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261219c">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261220a">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 
@@ -63,13 +63,13 @@
         </form>
         <div class="filter-row" id="heroChips"></div>
         <div class="page-head__stats">
-          <div class="page-head__stat"><b id="stDocs">0</b>확보한 보험사 공시문서</div>
-          <div class="page-head__stat"><b id="stTypes">0</b>보종 탐색</div>
-          <div class="page-head__stat"><b id="stAssoc">0</b>협회·감독당국 콘텐츠</div>
-          <div class="page-head__stat"><b id="stProducts">0</b>상품 카탈로그</div>
+          <div class="page-head__stat"><b id="stDocs" data-lds-roll>0</b>확보한 보험사 공시문서</div>
+          <div class="page-head__stat"><b id="stTypes" data-lds-roll>0</b>보종 탐색</div>
+          <div class="page-head__stat"><b id="stAssoc" data-lds-roll>0</b>협회·감독당국 콘텐츠</div>
+          <div class="page-head__stat"><b id="stProducts" data-lds-roll>0</b>상품 카탈로그</div>
         </div>
       </div>
-      <aside class="claim-head__aside" id="heroCard" aria-live="polite"></aside>
+      <aside class="claim-head__aside" id="heroCard" aria-live="polite"><div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중"><span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></aside>
     </div>
   </section>
 
@@ -153,7 +153,7 @@
           </div>
         </div>
 
-        <aside class="judge" id="judge" aria-live="polite"></aside>
+        <aside class="judge" id="judge" aria-live="polite"><div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중"><span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></aside>
       </div>
     </div>
   </section>
@@ -180,7 +180,7 @@
           </div>
           <div class="chart-block__u">단위 건</div>
         </div>
-        <div class="chart-figure" id="chartDocs"></div>
+        <div class="chart-figure" id="chartDocs"><div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중"><span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></div>
       </div>
 
       <div class="chart-block" style="grid-column:span 5">
@@ -191,7 +191,7 @@
           </div>
           <div class="chart-block__u">단위 건</div>
         </div>
-        <div class="chart-figure" id="chartKinds"></div>
+        <div class="chart-figure" id="chartKinds"><div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중"><span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></div>
       </div>
 
       <div class="chart-block" style="grid-column:span 8">
@@ -202,7 +202,7 @@
           </div>
           <div class="chart-block__u">단위 건</div>
         </div>
-        <div class="chart-figure" id="chartMonthly"></div>
+        <div class="chart-figure" id="chartMonthly"><div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중"><span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></div>
       </div>
 
       <div class="chart-block" style="grid-column:span 4">
@@ -301,7 +301,7 @@
       </select>
     </div>
     <div class="archive-meta">
-      <span>검색 결과 <b class="num" id="docCount" style="color:var(--ink)">0</b>건 (고유) · 수집 <b class="num" id="docTotal" style="color:var(--ink)">0</b>건 중 중복·오류 페이지 제외</span>
+      <span>검색 결과 <b class="num" id="docCount" data-lds-roll style="color:var(--ink)">0</b>건 (고유) · 수집 <b class="num" id="docTotal" data-lds-roll style="color:var(--ink)">0</b>건 중 중복·오류 페이지 제외</span>
     </div>
     <div style="overflow-x:auto">
       <table class="doc-table">
@@ -336,7 +336,7 @@
       <input id="prodQ" type="text" placeholder="상품명 검색 — 예: 실손, 암, 운전자" aria-label="상품명 검색">
     </div>
     <div class="archive-meta">
-      <span>상품 <b class="num" id="prodCount">0</b>건 · 판매기간 <b class="num" id="prodVersions">0</b>건 · 원문 링크 <b class="num" id="prodDocs">0</b>건</span>
+      <span>상품 <b class="num" id="prodCount" data-lds-roll>0</b>건 · 판매기간 <b class="num" id="prodVersions" data-lds-roll>0</b>건 · 원문 링크 <b class="num" id="prodDocs" data-lds-roll>0</b>건</span>
       <span id="prodSourceNote">—</span>
     </div>
     <div class="prod-list" id="prodBody"></div>
@@ -424,7 +424,7 @@
 <div id="site-footer"></div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal__backdrop" data-close></div>
+  <div class="modal__backdrop lds-bd" data-close></div>
   <div class="modal__sheet">
     <div class="modal__head">
       <div class="modal__t" id="modalTitle">—</div>
@@ -855,6 +855,7 @@ function waterfall(c){
 
 function renderJudge(){
   const s = scenOf(S.scenario); if (!s) return;
+  const _prevPaid = ($('#judgePaid') && $('#judgePaid').textContent.trim()) || '';
   const m = scenMeta(s.rule_id), g = GEN[S.gen];
   const c = computePayout(s, m, g);
   const docs = s.required_documents || [];
@@ -884,7 +885,7 @@ function renderJudge(){
 
       <div class="judge__amount">
         <div class="judge__amount-k">예상 지급액 <span class="dim">(참고 계산)</span></div>
-        <div class="judge__amount-v">${won(c.paid)}<small>원</small></div>
+        <div class="judge__amount-v"><span id="judgePaid">${won(c.paid)}</span><small>원</small></div>
         <div class="judge__amount-n">청구 ${won(c.claim)}원 ${m.benefit === '정액' ? '· 정액형(자기부담 없음)' : `· 자기부담 ${won(c.self)}원 + 공제 ${won(c.ded)}원`}</div>
       </div>
       <div class="claim-input">
@@ -914,6 +915,8 @@ function renderJudge(){
       </p>
     </div>`;
 
+  { const _paid = $('#judgePaid'), _M = window.LDSMotion || window.LdsMotion;
+    if (_paid && _prevPaid && _prevPaid !== _paid.textContent.trim() && _M && _M.rollNumber) { _paid.textContent = _prevPaid; _M.rollNumber(_paid, won(c.paid)); } }
   $('#claimAmount').onchange = e => {
     const v = Math.max(0, Number(String(e.target.value).replace(/[^0-9]/g,'')) || 0);
     S.claimOverride = v; renderJudge(); renderHeroCard(); renderSummary();
@@ -928,12 +931,12 @@ function renderJudge(){
     renderJudge();
   });
   const _bc = $('#btnClaim'), _bd = $('#btnDefense');
-  if (_bc) _bc.onclick = () => openDraft('claim');
-  if (_bd) _bd.onclick = () => openDraft('defense');
+  if (_bc) _bc.onclick = (e) => openDraft('claim', e.currentTarget);
+  if (_bd) _bd.onclick = (e) => openDraft('defense', e.currentTarget);
 }
 
 /* ---------------------------------------------------------------- 초안 모달 */
-function openDraft(kind){
+function openDraft(kind, srcEl){
   const s = scenOf(S.scenario), m = scenMeta(s.rule_id), g = GEN[S.gen], c = computePayout(s, m, g);
   const judge = $('#judge');
   const today = new Date().toLocaleDateString('ko-KR');
@@ -984,7 +987,7 @@ ${(s.required_documents||[]).map((d,i)=>`· ${d}`).join('\n')}
 ※ 본 문서는 렛츠인슈가 공시 약관·판결을 근거로 자동 작성한 초안입니다. 제출 전 사실관계를 확인하세요.
 작성일: ${today}`;
   }
-  openModal(kind === 'claim' ? '청구서 초안' : '부지급 대응 소명서', `<div class="doc" id="draftText">${esc(body)}</div>`);
+  openModal(kind === 'claim' ? '청구서 초안' : '부지급 대응 소명서', `<div class="doc" id="draftText">${esc(body)}</div>`, srcEl);
 }
 
 /* ---------------------------------------------------------------- charts */
@@ -1331,12 +1334,19 @@ function renderSearchResults(q){
 
 /* ---------------------------------------------------------------- modal */
 let lastModalText = '';
-function openModal(title, html){
-  $('#modalTitle').textContent = title;
-  $('#modalBody').innerHTML = html;
-  lastModalText = $('#modalBody').innerText;
-  $('#modal').classList.add('is-open');
-  document.body.style.overflow = 'hidden';
+function openModal(title, html, srcEl){
+  const apply = () => {
+    $('#modalTitle').textContent = title;
+    $('#modalBody').innerHTML = html;
+    lastModalText = $('#modalBody').innerText;
+    $('#modal').classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  };
+  const M = window.LDSMotion || window.LdsMotion;   // §32-2 그 자리에서 펼치기
+  if (M && M.expandInPlace && srcEl && srcEl.getBoundingClientRect) {
+    try { M.expandInPlace(srcEl, apply, { target: '#modal .modal__sheet' }); return; } catch (e) { /* fallthrough */ }
+  }
+  apply();
 }
 function closeModal(){ $('#modal').classList.remove('is-open'); document.body.style.overflow = ''; }
 
@@ -1693,8 +1703,9 @@ function bind(){
   });
   ['#faultRange','#income','#inDays','#outDays'].forEach(sel => $(sel).addEventListener('input', renderCalc));
   const _g_copyBtn=$('#copyBtn'); if (_g_copyBtn) _g_copyBtn.onclick = async () => {
-    try { await navigator.clipboard.writeText(lastModalText); $('#copyBtn').textContent = '복사됨'; setTimeout(()=>$('#copyBtn').textContent='본문 복사', 1400); }
-    catch { $('#copyBtn').textContent = '복사 실패'; }
+    const M = window.LDSMotion || window.LdsMotion;
+    try { await navigator.clipboard.writeText(lastModalText); if (M && M.setButtonDone) M.setButtonDone($('#copyBtn'), { resetAfter: 1600 }); else { $('#copyBtn').textContent = '복사됨'; setTimeout(()=>$('#copyBtn').textContent='본문 복사', 1400); } }
+    catch { $('#copyBtn').textContent = '복사 실패'; if (M && M.shake) M.shake($('#copyBtn')); }
   };
 }
 
@@ -1736,6 +1747,7 @@ async function prefillClaimProduct(){
   await prefillClaimProduct();
   S.searchIndex = buildSearchIndex();
   bind();
+  if (window.LI && window.LI.bindPull) { window.LI.bindPull($('#liveList')); window.LI.bindPull($('#prodBody')); }
   renderStats();
   renderTypes();
   renderLive();
@@ -1764,7 +1776,7 @@ async function prefillClaimProduct(){
 })();
 
 </script>
-<script src="js/v3.js?v=20261217c"></script>
+<script src="js/v3.js?v=20261220a"></script>
 <script>
 /* mypolicy.html 에서 넘어온 경우: 선택한 상품·가입일과 약관 링크를 상단에 표시 */
 (function(){

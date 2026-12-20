@@ -2,16 +2,16 @@
 <html lang="ko" data-lets-app="insu" data-lets-nobell>
 <head>
 <script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>지급분쟁 사례 — 렛츠인슈</title>
 <meta name="description" content="금융감독원 금융분쟁조정위원회 조정결정례·분쟁조정사례와 법원 판결에서 보험금 지급이 끊긴 지점을 원문 그대로 모았습니다.">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261219c">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261220a">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 
@@ -37,12 +37,12 @@
 </head>
 <body data-page="cases">
 <div id="site-header"></div>
-<main id="app"></main>
+<main id="app"><div class="container"><div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중"><span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></div></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261217c"></script>
+<script src="js/v3.js?v=20261220a"></script>
 <script>
 (function () {
-  const { $, $$, esc, fmtDate, fmtNum, fetchJSON, tip, icon, initHeader, insBrand, brandsReady, sampleGuard } = window.LI;
+  const { $, $$, esc, fmtDate, fmtNum, fetchJSON, tip, icon, initHeader, insBrand, brandsReady, sampleGuard, bindPull, rollNumbers } = window.LI;
   initHeader("cases");
 
   const app = $("#app");
@@ -194,6 +194,7 @@
       paint();
     }));
     $("#moreBtn").addEventListener("click", () => { state.limit += 40; paint(); });
+    bindPull($("#list"));
     document.title = "지급분쟁 사례 — 렛츠인슈";
   }
 
@@ -293,7 +294,8 @@
 
   function paint() {
     const rows = filtered();
-    $("#resultMeta").innerHTML = `<b>${fmtNum(rows.length)}</b>건${state.cat ? ` · ${esc(state.cat)}` : ""}${state.src ? ` · ${srcLabel(state.src)}` : ""}`;
+    $("#resultMeta").innerHTML = `<b data-roll="${rows.length}">0</b>건${state.cat ? ` · ${esc(state.cat)}` : ""}${state.src ? ` · ${srcLabel(state.src)}` : ""}`;
+    rollNumbers($("#resultMeta"));
     const shown = rows.slice(0, state.limit);
     $("#list").innerHTML = shown.length ? shown.map((c) => {
       const open = state.open.has(c.id);

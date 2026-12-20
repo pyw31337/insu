@@ -22,7 +22,7 @@
      이 파일만으로 동작해야 한다(정적 셸 3,004개는 이 JS를 ?v=로만 받으므로, 공용 CSS나
      셸 템플릿을 건드리지 않고 필요한 CSS를 스스로 주입한다). "비우고 담기"만 true를
      돌려주고, 취소·닫기(×)·바깥 클릭·Esc는 모두 false이다. 포커스는 안전한 기본값인 취소 버튼에 둔다. */
-  const PICK_CONFIRM_CSS = ".pick-confirm{position:fixed;inset:0;z-index:200;display:none;background:rgba(17,24,39,.38);padding:12vh 20px 20px}.pick-confirm.is-open{display:block}.pick-confirm__panel{width:min(420px,100%);margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-3);padding:20px}.pick-confirm__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.pick-confirm__title{font-size:16px;font-weight:700;letter-spacing:-.01em}.pick-confirm__body{margin:10px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-2)}.pick-confirm__actions{display:flex;gap:8px;margin-top:18px}.pick-confirm__actions .btn-v3{flex:1 1 auto}.pick-confirm__x{flex:none;width:32px;height:32px;border:0;background:transparent;color:var(--ink-3);font-size:16px;line-height:1;cursor:pointer;border-radius:8px}.pick-confirm__x:hover{background:var(--muted);color:var(--ink)}.pick-confirm__x:focus-visible{outline:none;box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}";
+  const PICK_CONFIRM_CSS = ".pick-confirm{position:fixed;inset:0;z-index:200;display:none;background:var(--lds-scrim,rgba(17,24,39,.38));-webkit-backdrop-filter:blur(var(--lds-scrim-blur,2px));backdrop-filter:blur(var(--lds-scrim-blur,2px));padding:12vh 20px 20px}.pick-confirm.is-open{display:block}.pick-confirm__panel{width:min(420px,100%);margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-3);padding:20px}.pick-confirm__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.pick-confirm__title{font-size:16px;font-weight:700;letter-spacing:-.01em}.pick-confirm__body{margin:10px 0 0;font-size:13.5px;line-height:1.6;color:var(--ink-2)}.pick-confirm__actions{display:flex;gap:8px;margin-top:18px}.pick-confirm__actions .btn-v3{flex:1 1 auto}.pick-confirm__x{flex:none;width:32px;height:32px;border:0;background:transparent;color:var(--ink-3);font-size:16px;line-height:1;cursor:pointer;border-radius:8px}.pick-confirm__x:hover{background:var(--muted);color:var(--ink)}.pick-confirm__x:focus-visible{outline:none;box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}";
   function askClearBasket(cur) {
     return new Promise((resolve) => {
       if (!document.getElementById("pickConfirmStyle")) {
@@ -34,7 +34,7 @@
       let el = document.getElementById("pickConfirm");
       if (!el) {
         el = document.createElement("div");
-        el.className = "pick-confirm";
+        el.className = "pick-confirm lds-bd";
         el.id = "pickConfirm";
         el.innerHTML = `<div class="pick-confirm__panel" role="dialog" aria-modal="true" aria-labelledby="pickConfirmTitle">
           <div class="pick-confirm__head"><b class="pick-confirm__title" id="pickConfirmTitle">비교함을 비우고 담을까요?</b><button type="button" class="pick-confirm__x" data-pc="cancel" aria-label="닫기">✕</button></div>
@@ -539,7 +539,7 @@
     parts.push(sumSec("가입 전 유의사항", s.caution, { max: 2 }));
     parts.push(sumSec("상품 특이사항", s.feat, { max: 2 }));
     if ((s.sections || []).length) {
-      parts.push(`<details class="pd-sum__full" id="sumFull"><summary>전문 보기 — 상품요약서 전체 구조</summary><div class="pd-sum__doc" id="sumDoc"><p class="pd-sum__skel">불러오는 중…</p></div></details>`);
+      parts.push(`<details class="pd-sum__full" id="sumFull"><summary>전문 보기 — 상품요약서 전체 구조</summary><div class="pd-sum__doc" id="sumDoc">${window.LI && window.LI.skel ? window.LI.skel(3) : '<p class="pd-sum__skel">불러오는 중…</p>'}</div></details>`);
     }
     const src = s.src || {};
     parts.push(`<p class="pd-sum__foot">출처: ${esc(src.kind || "상품요약서")}${src.sale ? " · " + esc(src.sale) + " 기준" : ""}${src.url ? ` · <a href="${esc(src.url)}" target="_blank" rel="noopener">PDF 원문</a>` : ""}${src.text ? ` · <a href="${esc(src.text)}" target="_blank" rel="noopener">추출 텍스트</a>` : ""}<br>요약은 원문 문장을 그대로 옮겨 구조만 잡았습니다. 가입 전 약관 원문을 확인하세요.</p>`);
@@ -625,6 +625,7 @@
             ${(d.variants || []).length ? `<div class="pd-variants">같은 상품의 다른 유형 ${d.variants.length + 1}개 — ${esc(d.variants.slice(0, 2).join(" / "))}${d.variants.length > 2 ? " 외" : ""}</div>` : ""}
           </div>
           <div class="pd-head__actions">
+            ${window.LI && window.LI.likeBtn ? window.LI.likeBtn('product:' + d.k, { title: d.n, subtitle: (d.in || '') + (d.status ? ' · ' + d.status : ''), url: location.origin + location.pathname }) : ''}
             <button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="pickBtn">비교 담기</button>
             <a class="btn-v3 btn-v3--sm" href="${ROOT}claim.html?product=${esc(d.k)}&category=${esc(d.c)}">이 상품으로 청구 판정</a>
             ${lT || lS ? `<a class="btn-v3 btn-v3--sm" href="${esc((lT || lS).url)}" target="_blank" rel="noopener">최신 원문 열기</a>` : ""}
@@ -633,8 +634,8 @@
         ${docDownloadBar(d, lT, lM, lS)}
         <div class="pd-stats">
           <div class="pd-stat"><div class="pd-stat__k">최근 판매 개시</div><div class="pd-stat__v">${fmtSaleDate(d.versions[0]?.s) || "—"}</div></div>
-          <div class="pd-stat"><div class="pd-stat__k">판매기간</div><div class="pd-stat__v">${fmtNum(d.versions.length)}<small>개</small></div></div>
-          <div class="pd-stat"><div class="pd-stat__k">공시 문서</div><div class="pd-stat__v">${fmtNum(docs.t + docs.m + docs.s)}<small>건</small></div></div>
+          <div class="pd-stat"><div class="pd-stat__k">판매기간</div><div class="pd-stat__v"><span data-roll="${d.versions.length}">0</span><small>개</small></div></div>
+          <div class="pd-stat"><div class="pd-stat__k">공시 문서</div><div class="pd-stat__v"><span data-roll="${docs.t + docs.m + docs.s}">0</span><small>건</small></div></div>
           <div class="pd-stat"><div class="pd-stat__k">가입연령</div><div class="pd-stat__v" style="font-size:${d.age ? "20px" : "15px"}">${esc(ageText(d.age))}</div></div>
         </div>
       </section>
@@ -757,6 +758,7 @@
     }));
     $("#allPeriods")?.addEventListener("click", () => { state.showAllPeriods = true; render(); });
     $("#pickBtn").addEventListener("click", async () => {
+      const pickBtn = $("#pickBtn"), M = window.LDSMotion || window.LdsMotion;
       try {
         const saved = JSON.parse(localStorage.getItem("insu.picked") || "[]");
         const savedCat = localStorage.getItem("insu.pickedCat") || "";
@@ -771,18 +773,20 @@
           localStorage.setItem("insu.picked", JSON.stringify([d.k]));
           localStorage.setItem("insu.pickedCat", d.c);
         } else {
-          if (!saved.includes(d.k) && saved.length >= 4) { $("#pickBtn").textContent = "비교는 최대 4개까지 담을 수 있습니다"; return; } const set = new Set(saved);
+          if (!saved.includes(d.k) && saved.length >= 4) { pickBtn.textContent = "비교는 최대 4개까지 담을 수 있습니다"; if (M && M.shake) M.shake(pickBtn); return; } const set = new Set(saved);
           set.add(d.k);
           localStorage.setItem("insu.picked", JSON.stringify([...set].slice(0, 4)));
           localStorage.setItem("insu.pickedCat", d.c);
         }
-        $("#pickBtn").textContent = "비교에 담았습니다";
+        pickBtn.textContent = "비교에 담았습니다";
+        if (M && M.setButtonDone) M.setButtonDone(pickBtn, { resetAfter: 1600 });
       } catch (e) { /* ignore */ }
     });
     $("#asideCompare").addEventListener("click", () => {
       const ids = [d.k, ...state.peers.map((p) => p.k)].slice(0, 4);
       location.href = `${ROOT}compare.html?c=${encodeURIComponent(d.c)}&ids=${encodeURIComponent(ids.join(","))}`;
     });
+    if (window.LI && window.LI.rollNumbers) window.LI.rollNumbers(app);   // §32-5 숫자 굴리기
     // 요약 블록은 렌더 뒤에 채운다(요약 JSON이 늦게 와도 화면은 이미 떠 있다)
     fillSum();
     // 렌더 경과를 페이지에 남긴다(운영 점검용 — 첫 화면이 언제 그려졌는지)

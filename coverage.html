@@ -2,17 +2,17 @@
 <html lang="ko" data-lets-app="insu" data-lets-nobell>
 <head>
 <script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>수집 현황 — 렛츠인슈</title>
 <meta name="description" content="32개 보험사 공시실 중 어디까지 수집했는지 보험사별로 공개합니다. 수집하지 못한 곳은 이유와 공식 공시실 링크를 함께 보여 드립니다.">
 <link rel="canonical" href="https://pyw31337.github.io/insu/coverage.html">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261219c">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261220a">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -51,12 +51,12 @@
   </section>
   <section class="container cv-body">
     <div class="cv-filter" id="filter" role="group" aria-label="상태 필터"></div>
-    <div id="out"><div class="loading-block">불러오는 중…</div></div>
+    <div id="out"><div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중"><span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></div>
     <p class="cv-note" id="note"></p>
   </section>
 </main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261217c"></script>
+<script src="js/v3.js?v=20261220a"></script>
 <script>
 (function(){
   const {$,esc,fmtNum,fmtDate,fetchJSON,logoHTML,initHeader}=window.LI;

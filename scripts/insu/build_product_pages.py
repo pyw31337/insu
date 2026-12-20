@@ -37,15 +37,15 @@ PAGE = """<!DOCTYPE html>
 <html lang="ko" data-lets-app="insu" data-product="__KEY__" data-lets-nobell>
 <head>
 <script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>__TITLE__</title>
 <meta name="description" content="__DESC__">
 <link rel="canonical" href="__URL__">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
 <link rel="stylesheet" href="../__CSS_LDS__">
 <link rel="stylesheet" href="../__CSS_INSU__">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
@@ -75,7 +75,13 @@ PAGE = """<!DOCTYPE html>
 <div id="site-header"></div>
 <main id="app">
   <div class="container">
-    <div class="loading-block">상품을 불러오는 중…</div>
+    <div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중">
+      <span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span>
+      <span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span>
+      <span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span>
+      <span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span>
+      <span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span>
+    </div>
     <noscript>
       <div class="container" style="padding-block:var(--lds-sp-8, 32px)">
         <h1 style="font-size:var(--lds-fs-h2, 24px);line-height:1.3;margin:0 0 var(--lds-sp-3, 12px)">__H1__</h1>

@@ -2,16 +2,16 @@
 <html lang="ko" data-lets-app="insu" data-lets-nobell>
 <head>
 <script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>상품 탐색 — 렛츠인슈</title>
 <meta name="description" content="14개 보종의 실제 판매 상품을 보험사·판매 상태·키워드로 찾고, 가입시기별 약관과 상품요약서로 바로 이동합니다.">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261219c">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261220a">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 <style>
@@ -62,7 +62,7 @@
    아무 피드백 없이 실패했다(라이브 검증 2026-12-11 15:27). 페이지 안에서 직접 물으면 자동 닫힘이 없다.
    공용 css/insu-v3.css는 건드리지 않는다(정적 셸 3,004개 재생성 함정). .search-overlay 패턴을 따른다. */
 .pick-confirm { position: fixed; inset: 0; z-index: 200; display: none;
-  background: rgba(17, 24, 39, .38); padding: 12vh 20px 20px; }
+  background: var(--lds-scrim, rgba(17, 24, 39, .38)); -webkit-backdrop-filter: blur(var(--lds-scrim-blur, 2px)); backdrop-filter: blur(var(--lds-scrim-blur, 2px)); padding: 12vh 20px 20px; }
 .pick-confirm.is-open { display: block; }
 .pick-confirm__panel { width: min(420px, 100%); margin: 0 auto; background: var(--surface);
   border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow-3); padding: 20px; }
@@ -106,10 +106,10 @@
 <div id="site-header"></div>
 <main id="app"></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261217c"></script>
+<script src="js/v3.js?v=20261220a"></script>
 <script>
 (function () {
-  const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, icon, logoHTML, initHeader, lockPicker } = window.LI;
+  const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, icon, logoHTML, initHeader, lockPicker, rollNumbers, bindPull } = window.LI;
   const tip = (t, l) => (window.LI && window.LI.tip ? window.LI.tip(t, l) : "");
   initHeader("products");
 
@@ -144,12 +144,12 @@
   }
 
   function skelRows(n) {
-    return Array.from({ length: n }, () => `<div class="prod-skel__row" aria-hidden="true"><span class="skeleton" style="width:54px;height:34px"></span><span><span class="skeleton" style="display:block;width:min(420px,80%);height:15px"></span><span class="skeleton" style="display:block;width:min(300px,60%);height:11px;margin-top:8px"></span></span><span class="prod-skel__side"><span class="skeleton" style="display:block;width:120px;height:11px;margin-left:auto"></span><span class="skeleton" style="display:block;width:90px;height:11px;margin:8px 0 0 auto"></span></span></div>`).join("");
+    return Array.from({ length: n }, () => `<div class="prod-skel__row" aria-hidden="true"><span class="lds-skeleton" style="width:54px;height:34px"></span><span><span class="lds-skeleton" style="display:block;width:min(420px,80%);height:15px"></span><span class="lds-skeleton" style="display:block;width:min(300px,60%);height:11px;margin-top:8px"></span></span><span class="prod-skel__side"><span class="lds-skeleton" style="display:block;width:120px;height:11px;margin-left:auto"></span><span class="lds-skeleton" style="display:block;width:90px;height:11px;margin:8px 0 0 auto"></span></span></div>`).join("");
   }
   function skelHTML() {
     /* 첫 페인트 전에 그린다: meta/cats(약 315KB) + 목록 JSON을 기다리는 동안 #app이 비어 있던 것이
        첫 진입 5초 빈 화면의 원인이다. 두 번째 보종이 빨리 뜬 것은 브라우저 캐시 재검증이 빨라서이다. */
-    return `<section class="container page-head"><div class="page-head__top"><div><div class="skeleton" style="width:180px;height:12px"></div><div class="skeleton" style="width:min(320px,70%);height:26px;margin-top:12px"></div></div></div></section>
+    return `<section class="container page-head"><div class="page-head__top"><div><div class="lds-skeleton" style="width:180px;height:12px"></div><div class="lds-skeleton" style="width:min(320px,70%);height:26px;margin-top:12px"></div></div></div></section>
       <section class="container"><div class="loading-block" role="status">상품 목록을 불러오는 중…</div><div class="prod-skel">${skelRows(6)}</div></section>`;
   }
 
@@ -217,7 +217,9 @@
         </div>
       </section>`;
     $("#indexQ").addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && e.target.value.trim()) location.href = `products.html?c=all&q=${encodeURIComponent(e.target.value.trim())}`;
+      if (e.key !== "Enter") return;
+      if (e.target.value.trim()) location.href = `products.html?c=all&q=${encodeURIComponent(e.target.value.trim())}`;
+      else { const m = window.LDSMotion || window.LdsMotion; if (m && m.shake) m.shake(e.target.closest(".hero-search") || e.target); }
     });
   }
 
@@ -292,11 +294,12 @@
         <div class="load-more" id="moreWrap" hidden><button class="btn-v3 btn-v3--ghost" id="moreBtn" type="button">더 보기</button></div>
       </section>
       <div class="compare-tray" id="tray">
-        <span class="compare-tray__txt"><b id="trayN">0</b>개 선택 <span class="dim" style="color:rgba(255,255,255,.55)">· 최대 4개</span></span>
+        <span class="compare-tray__txt"><b id="trayN" data-lds-roll>0</b>개 선택 <span class="dim" style="color:rgba(255,255,255,.55)">· 최대 4개</span></span>
         <button class="btn-v3 btn-v3--sm" type="button" id="goCompare">스펙 비교</button>
         <button class="compare-tray__clear" type="button" id="clearPick">비우기</button>
       </div>`;
     lockPicker(app);
+    bindPull($("#list"));
     $("#q").addEventListener("input", (e) => { state.q = e.target.value; state.shown = PAGE; apply(); });
     $$("[data-status]").forEach((b) => b.addEventListener("click", () => { state.status = b.dataset.status; $$("[data-status]").forEach((x) => x.classList.toggle("is-on", x === b)); state.shown = PAGE; apply(); }));
     $$("[data-sort]").forEach((b) => b.addEventListener("click", () => {
@@ -439,7 +442,8 @@
     rows = [...rows].sort(by);
     state.filtered = rows;
     const secName = (state.cat && (state.cat.sections || []).find((s) => s.id === state.sec) || {}).name || "";
-    $("#resultMeta").innerHTML = `<b>${fmtNum(rows.length)}</b>개 상품${state.status === "전체" ? "" : ` · ${state.status === "판매중" ? "판매중" : "판매중지"}`}${secName ? ` · ${esc(secName)}` : ""}${state.insurer ? ` · ${esc(state.insurer)}` : ""}${state.infoOnly ? " · 정보 있는 상품만" : ""}`;
+    $("#resultMeta").innerHTML = `<b data-roll="${rows.length}">0</b>개 상품${state.status === "전체" ? "" : ` · ${state.status === "판매중" ? "판매중" : "판매중지"}`}${secName ? ` · ${esc(secName)}` : ""}${state.insurer ? ` · ${esc(state.insurer)}` : ""}${state.infoOnly ? " · 정보 있는 상품만" : ""}`;
+    rollNumbers($("#resultMeta"));
     updatePickMeta();
     renderQHint(rows.length);
     paint();
@@ -505,7 +509,7 @@
       let el = document.getElementById("pickConfirm");
       if (!el) {
         el = document.createElement("div");
-        el.className = "pick-confirm";
+        el.className = "pick-confirm lds-bd";
         el.id = "pickConfirm";
         el.innerHTML = `<div class="pick-confirm__panel" role="dialog" aria-modal="true" aria-labelledby="pickConfirmTitle">
           <div class="pick-confirm__head"><b class="pick-confirm__title" id="pickConfirmTitle">비교함을 비우고 담을까요?</b><button type="button" class="pick-confirm__x" data-pc="cancel" aria-label="닫기">✕</button></div>

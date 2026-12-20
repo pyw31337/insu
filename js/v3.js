@@ -8,6 +8,52 @@
   const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
 
+  /* ---------------------------------------------------------------- LDS v5.9 §32 마이크로인터랙션
+     애니메이션 CSS/JS 는 서비스에 복제하지 않고 공용 SDK(window.LDSMotion)만 부른다. */
+  const motion = () => window.LDSMotion || window.LdsMotion || null;
+  /* 32-5 숫자 굴리기 — data-roll="1234" 자리의 숫자를 0 에서 목표값으로 굴린다. */
+  function rollNumbers(root = document) {
+    const m = motion(); if (!m || !m.rollNumber) return;
+    root.querySelectorAll('[data-roll]').forEach((el) => {
+      if (el.dataset.rolled) return;
+      el.dataset.rolled = '1';
+      const to = el.getAttribute('data-roll');
+      if (to == null || to === '') return;
+      const raw = String(to).replace(/,/g, '');
+      const n = Number(raw);
+      el.textContent = '0';
+      if (raw !== '' && isFinite(n)) m.rollNumber(el, n, { group: true });
+      else m.rollNumber(el, to);
+    });
+  }
+  /* 32-7 당기면 늘어나기 — 목록 컨테이너 전체를 내용으로 바인딩한다. */
+  function bindPull(el) {
+    const m = motion();
+    if (!el || !m || !m.bindPull || el.__ldsPullBound) return;
+    el.classList.add('lds-pull__content');
+    el.setAttribute('data-lds-pull', '64');
+    m.bindPull(el, { threshold: 64, content: el });
+  }
+  /* 32-6 뼈대 먼저 보이기 — 공용 .lds-skeleton 그룹 마크업 */
+  const skel = (rows = 4) => `<div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중">`
+    + `<span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span>`
+    + Array.from({ length: rows }, () => `<span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span>`).join('')
+    + `</div>`;
+  /* 32-1 하트 터뜨리기 — 통합 로그인 SDK 좋아요 버튼에 공용 하트 버스트 훅을 붙인다. */
+  function likeBtn(key, opts = {}) {
+    const A = window.LetsAuth;
+    if (!A || typeof A.likeButton !== 'function' || !key) return '';
+    return A.likeButton(key, opts).replace('<button ', '<button data-lds-heart="true" ');
+  }
+  /* 로그인 상태에서 좋아요를 새로 누를 때 공용 하트 버스트 (lets-auth 캡처 처리보다 먼저 돈다) */
+  document.addEventListener('click', (e) => {
+    const hb = e.target && e.target.closest ? e.target.closest('[data-lds-heart]') : null;
+    if (!hb || hb.getAttribute('aria-pressed') === 'true') return;
+    if (window.LetsAuth && !window.LetsAuth.token) return;
+    const m = motion();
+    if (m && m.heartBurst) m.heartBurst(hb, { size: 60 });
+  }, true);
+
   const fmtDate = (v) => {
     if (!v || !/^\d{4}-\d{2}-\d{2}/.test(v)) return "";
     const [y, m, d] = v.slice(0, 10).split("-");
@@ -220,7 +266,7 @@
   <div class="mobile-menu" data-mobile-menu><div class="container">${mobile}</div></div>
 </header>
 
-<div class="search-overlay" data-search-overlay aria-hidden="true">
+<div class="search-overlay lds-bd" data-search-overlay aria-hidden="true">
   <div class="search-panel" role="dialog" aria-modal="true" aria-label="상품 검색">
     <div class="search-panel__bar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
@@ -322,7 +368,7 @@
       input.focus();
       input.select();
       if (!results.dataset.ready) {
-        results.innerHTML = '<div class="search-empty">공시 카탈로그를 불러오는 중…</div>';
+        results.innerHTML = skel(4);
         try {
           await ensureIndex();
           results.dataset.ready = "1";
@@ -443,7 +489,7 @@
     const v = r.claim_count != null ? r.claim_count : r.claims != null ? r.claims : r.denominator != null ? r.denominator : r.n;
     return v == null ? null : Number(v);
   }
-  window.LI = { sampleGuard, payoutDenominator, errorHTML, $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, tip, icon, logoHTML, insBrand, brandFor, brandsReady, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id) };
+  window.LI = { sampleGuard, payoutDenominator, errorHTML, $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, tip, icon, logoHTML, insBrand, brandFor, brandsReady, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id), motion, rollNumbers, bindPull, skel, likeBtn };
 })();
 
 /* 서비스 워커 등록 — /insu/ 스코프. product/*.html 은 window.INSU_ROOT="../" 를 쓴다. */

@@ -350,8 +350,10 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 
 /* ---------------------------------------------------------------- modal */
 .modal { position: fixed; inset: 0; z-index: 90; display: none; }
-.modal.is-open { display: block; }
-.modal__backdrop { position: absolute; inset: 0; background: rgba(17, 24, 39, .42); }
+.modal.is-open { display: block; animation: insuBdIn var(--lds-dur-micro, 180ms) ease both; }
+@keyframes insuBdIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .modal.is-open { animation: none; } }
+.modal__backdrop { position: absolute; inset: 0; background: var(--lds-scrim, rgba(17, 24, 39, .42)); -webkit-backdrop-filter: blur(var(--lds-scrim-blur, 2px)); backdrop-filter: blur(var(--lds-scrim-blur, 2px)); }
 .modal__sheet {
   position: relative; margin: 6vh auto 0; width: min(760px, calc(100% - 32px)); max-height: 84vh;
   background: var(--surface); border-radius: var(--r-20); box-shadow: var(--shadow-3);

@@ -2,16 +2,16 @@
 <html lang="ko" data-lets-app="insu" data-lets-nobell>
 <head>
 <script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>보장 비교 — 렛츠인슈</title>
 <meta name="description" content="같은 보종의 상품을 3대 진단비·수술·입원 담보의 보장금액으로 나란히 놓고, 동종 분포에서 상위 몇 %인지 보여줍니다. 가입 조건은 접어 두었습니다.">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261219c">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261220a">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 
@@ -140,9 +140,9 @@
 </head>
 <body data-page="compare">
 <div id="site-header"></div>
-<main id="app"><div class="container"><div class="loading-block">보장 데이터를 불러오는 중…</div></div></main>
+<main id="app"><div class="container"><div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중"><span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></div></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261217c"></script>
+<script src="js/v3.js?v=20261220a"></script>
 <script>
 (function () {
   const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, tip, initHeader, logoHTML, insBrand, lockPicker, sampleGuard } = window.LI;
@@ -456,8 +456,13 @@
     }));
     $("#valuedOnly")?.addEventListener("click", () => { state.showValuedOnly = !state.showValuedOnly; render(); });
     $("#showAllRows")?.addEventListener("click", () => { state.showValuedOnly = false; render(); });
-    $("#autoPick")?.addEventListener("click", async () => { await autoPick(); await loadItems(); syncUrl(); render(); });
-    $("#emptyAuto")?.addEventListener("click", async () => { await autoPick(); await loadItems(); syncUrl(); render(); });
+    const runAutoPick = async (btn) => {
+      const M = window.LDSMotion || window.LdsMotion; if (M) M.setButtonLoading(btn, true);
+      try { await autoPick(); await loadItems(); syncUrl(); if (M) { M.setButtonLoading(btn, false); M.setButtonDone(btn, { resetAfter: 1600 }); } render(); }
+      finally { if (M) M.setButtonLoading(btn, false); }
+    };
+    $("#autoPick")?.addEventListener("click", (e) => runAutoPick(e.currentTarget));
+    $("#emptyAuto")?.addEventListener("click", (e) => runAutoPick(e.currentTarget));
     $("#clearAll")?.addEventListener("click", () => { state.ids = []; state.items = []; state.excluded = []; state.autoPicked = false; syncUrl(); render(); });
     $$("[data-remove]").forEach((b) => b.addEventListener("click", () => {
       state.ids = state.ids.filter((k) => k !== b.dataset.remove);
@@ -772,15 +777,17 @@
       </button>`;
     }).join("") || '<div class="empty-v3"><b>상품이 없습니다</b><span>다른 보종을 골라 보세요.</span></div>';
     $$("[data-add]", grid).forEach((b) => b.addEventListener("click", async () => {
-      const k = b.dataset.add;
+      const k = b.dataset.add, M = window.LDSMotion || window.LdsMotion;
       state.autoPicked = false;   // 사용자가 직접 고르면 더 이상 '추천 비교군'이 아니다
       if (state.ids.includes(k)) {
         state.ids = state.ids.filter((x) => x !== k);
         state.items = state.items.filter((d) => d.k !== k);
       } else {
-        if (state.ids.length >= 4) { const note = $("#pickNote"); if (note) { note.hidden = false; note.textContent = "비교는 최대 4개까지 담을 수 있습니다. 하나를 빼면 다른 상품을 담을 수 있습니다."; } return; }
+        if (state.ids.length >= 4) { const note = $("#pickNote"); if (note) { note.hidden = false; note.textContent = "비교는 최대 4개까지 담을 수 있습니다. 하나를 빼면 다른 상품을 담을 수 있습니다."; } if (M && M.shake) M.shake(b); return; }
         state.ids.push(k);
-        try { state.items.push(await fetchJSON(`data/site/product/${encodeURIComponent(k)}.json`)); } catch (e) { return; }
+        if (M) M.setButtonLoading(b, true);
+        try { state.items.push(await fetchJSON(`data/site/product/${encodeURIComponent(k)}.json`)); } catch (e) { if (M) M.setButtonLoading(b, false); return; }
+        if (M) M.setButtonLoading(b, false);
       }
       syncUrl(); render();
     }));

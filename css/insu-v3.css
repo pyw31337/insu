@@ -75,10 +75,17 @@ body.no-scroll { overflow: hidden; }
 /* ------------------------------------------------------------------ search */
 .search-overlay {
   position: fixed; inset: 0; z-index: 120; display: none;
-  background: rgba(17, 24, 39, 0.38);
+  background: var(--lds-scrim, rgba(17, 24, 39, 0.38));
+  -webkit-backdrop-filter: blur(var(--lds-scrim-blur, 2px)); backdrop-filter: blur(var(--lds-scrim-blur, 2px));
   padding: 12vh var(--lds-sp-5, 20px) var(--lds-sp-5, 20px);
 }
-.search-overlay.is-open { display: block; }
+.search-overlay.is-open { display: block; animation: insuBdIn var(--lds-dur-micro, 180ms) ease both; }
+@keyframes insuBdIn { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .search-overlay.is-open { animation: none; } }
+/* §32-1 좋아요 하트 — 상품 상세 머리 동작 줄의 44px 터치 버튼 */
+.pd-head__actions .lauth-like { width: 44px; height: 44px; border: 1px solid var(--line, var(--line-soft)); border-radius: var(--radius-md, 12px); background: var(--surface); color: var(--ink-2); }
+.pd-head__actions .lauth-like .lauth-i { width: 20px; height: 20px; }
+.pd-head__actions .lauth-like.on { color: var(--lds-heart, #e0245e); border-color: var(--lds-heart, #e0245e); }
 .search-panel {
   width: min(720px, 100%); margin: 0 auto; background: var(--surface);
   border-radius: var(--lds-r-lg, 16px); box-shadow: var(--shadow-3); overflow: hidden;
