@@ -1,6 +1,6 @@
 {
  "schema": "letsinsu.terms_summary.v1",
- "updated_at": "2026-12-20T05:45:23+00:00",
+ "updated_at": "2026-12-20T18:38:26+00:00",
  "totals": {
   "insurers_collected": 19,
   "insurers_blocked": 9,
@@ -8,7 +8,7 @@
   "insurers_pending": 4,
   "versions": 86925,
   "products": 29049,
-  "fetched_terms": 291,
+  "fetched_terms": 305,
   "date_searchable": 86084,
   "undated_versions": 616,
   "invalid_periods": 225
@@ -394,7 +394,7 @@
    "products": 1156,
    "on_sale": 91,
    "with_terms_pdf": 3375,
-   "fetched_terms": 5,
+   "fetched_terms": 19,
    "date_searchable": 3370,
    "undated_versions": 0,
    "invalid_periods": 5,
@@ -422,7 +422,7 @@
   "insurer-021": {
    "insurer": "동양생명",
    "status": "collected",
-   "collected_at": "2026-12-20T05:35:31+00:00",
+   "collected_at": "2026-12-20T18:37:40+00:00",
    "versions": 3946,
    "products": 724,
    "on_sale": 58,
@@ -608,8 +608,8 @@
   }
  },
  "http_last_run": {
-  "requests": 73,
-  "ok": 73,
+  "requests": 86,
+  "ok": 86,
   "errors": 0,
   "robots_blocked": 0
  }
