@@ -17,6 +17,12 @@ if ! /usr/bin/shlock -f "$LOCK_FILE" -p "$$"; then
 fi
 trap 'rm -f "$LOCK_FILE"' EXIT
 
+# 수집 전에 원격 main을 따라간다(로컬이 뒤처진 경우만 fast-forward). 다른 봇이 매일 main에 커밋하므로
+# 이 단계가 없으면 로컬 main이 갈라져 게시가 영구 보류된다(2026-12-08~20 사고).
+if [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ] && git fetch -q origin main; then
+  git merge -q --ff-only origin/main 2>/dev/null || echo "[terms] 로컬 main에 게시 전 커밋이 있어 fast-forward 생략(게시 단계에서 정리)"
+fi
+
 # 긴 카탈로그는 한 번에 하나씩 순환한다. 개별 어댑터는 체크포인트와 요청 간격을 사용한다.
 CATALOGS=(insurer-001 insurer-002 insurer-004 insurer-005 insurer-007 insurer-008 insurer-014 insurer-015)
 PDF_SOURCES=(insurer-001 insurer-002 insurer-004 insurer-007 insurer-008 insurer-015)
@@ -51,11 +57,22 @@ git commit -m "chore(terms): daily insurer catalog refresh $(date +%F)" -- data/
 
 # 원격 main이 현재 커밋의 조상일 때만 fast-forward 게시한다. 재배치·강제 푸시는 하지 않는다.
 if [ "$BRANCH" = "main" ]; then
-  if git fetch -q origin main && git merge-base --is-ancestor origin/main HEAD; then
-    git push origin HEAD:main || echo "[terms] 원격 main이 앞서 있어 로컬 커밋을 보존하고 다음 실행에서 다시 확인"
-  else
-    echo "[terms] 원격 main과 조상이 달라 게시를 보류하고 로컬 커밋만 보존"
+  git fetch -q origin main || { echo "[terms] 원격 확인 실패; 로컬 커밋 보존"; exit 0; }
+  if ! git merge-base --is-ancestor origin/main HEAD; then
+    # 갈라졌으면: 로컬 전용 커밋이 data/terms 만 건드린 경우에 한해 origin/main 위로 옮긴다(충돌 시 되돌리고 보류).
+    OTHER="$(git diff --name-only origin/main...HEAD | grep -v '^data/terms/' || true)"
+    if [ -z "$OTHER" ] && git rebase -q origin/main 2>/dev/null; then
+      python3 -c 'from scripts.insu.terms.collect_catalog import refresh_summary; refresh_summary()'
+      if ! git diff --quiet -- data/terms/summary.json; then
+        git commit -qm "chore(terms): summary 재계산 $(date +%F)" -- data/terms/summary.json
+      fi
+    else
+      git rebase --abort 2>/dev/null || true
+      echo "[terms] 원격 main과 갈라져 자동 정리 불가(충돌 또는 data/terms 외 로컬 커밋) — 로컬 커밋만 보존"
+      exit 0
+    fi
   fi
+  git push origin HEAD:main || echo "[terms] 원격 main이 앞서 있어 로컬 커밋을 보존하고 다음 실행에서 다시 확인"
 else
   echo "[terms] $BRANCH 브랜치에 로컬 커밋만 보존(원격 게시 보류)"
 fi
