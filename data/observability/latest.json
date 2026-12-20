@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "insu-20261219T220749Z",
-  "observed_at": "2026-12-19T22:07:49.268751+00:00",
+  "run_id": "insu-20261220T002055Z",
+  "observed_at": "2026-12-20T00:20:55.822530+00:00",
   "service_id": "insu",
   "source": "fss.or.kr + 32_korean_insurers_catalog + law(crosslink)",
   "stages": {
@@ -40,8 +40,8 @@
     "increment": 0
   },
   "artifacts": {
-    "ledger": "ad2172c63fc556090b430ddd958c106ac04a285dc4061a4282ef98826b003c98",
-    "live_intel": "9c793f2c5379a7bed90f32053367904b09d8d330ed3ed943a1857fff88bc6abf",
+    "ledger": "3096ae3a94472a7a2d754d049320825b6815fca279c091dedaf4dbe9523be6b5",
+    "live_intel": "d1170e5cc0325cc341fce9cfe8992159f39fc9166de3d1f57afc3b8eff9da3b3",
     "docs_index": "e3c388ee9257e3871180953aff5a4beb79fba45a43a295e9d4324623461f23ef"
   },
   "note": "External FSS advisories, 32 insurer disclosure portals, 260 extracted policy documents, and Let's Law insurance cross-links separated from curated ledger."
