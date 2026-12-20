@@ -1006,8 +1006,9 @@ def idblife(client: PoliteClient, log) -> list[dict]:
                 d = _idb_docs(no.group(1), False, "file/" + no.group(1) + "/1" in cells, "prov/sale/" in cells)
                 if f"file/{no.group(1)}/2" in cells:
                     d["summary"] = {"url": f"{_IDB_P}file/{no.group(1)}/2"}
-                rows.append({"insurer_id": "insurer-019", "product_code": no.group(1), "product_name": html.unescape(name),
+                rows.append({"insurer_id": "insurer-019", "product_code": None, "product_name": html.unescape(name),
                              "line": f"{gname}·{typ.strip()}", "category": sub.strip() or typ.strip(),
+                             "variant": gname if g != "1" else None,     # 같은 상품이 개인·방카 채널에 따로 공시된다
                              "sale_start": st, "sale_end": None, "on_sale": True, "docs": d,
                              "_end_shown": en})
             page += 1
@@ -1056,8 +1057,9 @@ def idblife(client: PoliteClient, log) -> list[dict]:
         typ, sub = groups.get(key, ("", ""))
         for it in items:
             no = it["PUBLISH_NO"]
-            rows.append({"insurer_id": "insurer-019", "product_code": no, "product_name": it["PRODUCT_NAME"].strip(),
+            rows.append({"insurer_id": "insurer-019", "product_code": None, "product_name": it["PRODUCT_NAME"].strip(),
                          "line": f"{_IDB_GUBN.get(g, g)}·{typ}", "category": sub or typ,
+                         "variant": _IDB_GUBN.get(g, g) if g != "1" else None,
                          "sale_start": ymd(it["SALE_START_DATE"]), "sale_end": ymd(it["SALE_END_DATE"]), "on_sale": False,
                          "docs": _idb_docs(no, True, bool(it["FILE1_NAME"]), bool(it["FILE3_NAME"]))})
     partial = throttled or not set(groups) <= set(ck.items)
