@@ -107,7 +107,7 @@
 <main id="app"></main>
 <div id="site-footer"></div>
 <script src="js/v3.js?v=20261220b"></script>
-<script src="js/sticky-mini.js?v=20261220c" defer></script>
+<script src="js/sticky-mini.js?v=20261220d" defer></script>
 <script>
 (function () {
   const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, icon, logoHTML, initHeader, lockPicker, rollNumbers, bindPull } = window.LI;
@@ -587,11 +587,19 @@
   }
   let flashTimer;
   function flashTray(msg) {
+    /* 안내 문장은 숫자 칸(#trayN)이 아니라 문구 전체를 바꿔 보여 준다.
+       예전에는 숫자 칸에 문장을 넣어 "최대 4개까지 비교할 수 있습니다개 선택 · 최대 4개"로 이어 붙고 모바일에서 2줄로 깨졌다. */
     const tray = $("#tray");
-    $("#trayN").textContent = msg;
+    const txt = tray.querySelector(".compare-tray__txt");
+    if (!tray.classList.contains("is-flash")) txt.dataset.html = txt.innerHTML;
+    txt.textContent = msg;
     tray.classList.add("is-flash"); tray.classList.add("is-on");
     clearTimeout(flashTimer);
-    flashTimer = setTimeout(() => { $("#trayN").textContent = state.picked.size; tray.classList.remove("is-flash"); }, 1600);
+    flashTimer = setTimeout(() => {
+      txt.innerHTML = txt.dataset.html || txt.innerHTML;
+      tray.classList.remove("is-flash");
+      updateTray();
+    }, 1600);
   }
   /* 비교 담기는 localStorage에 두고, 바구니의 보종(pickedCat)을 함께 저장한다.
      예전에는 복원할 때 현재 보종 목록에 없는 키를 버려서 보종을 바꾸면 담은 상품이 사라졌고,
