@@ -1191,6 +1191,50 @@ def imlife(client: PoliteClient, log) -> list[dict]:
     return rows
 
 
+# --------------------------------------------------------------------------- 메트라이프생명
+METLIFE = "https://brand.metlife.co.kr"
+_MET_KIND = {"01": "method", "02": "summary", "03": "terms"}
+_MET_PERIOD = re.compile(r"(\d{4}\.\d{2}\.\d{2})\s*~\s*(\d{4}\.\d{2}\.\d{2})?")
+
+
+def metlife(client: PoliteClient, log) -> list[dict]:
+    """판매상품목록·판매중지(주보험) 화면 각 1회: 상품마다 '이전 판매기간' 행이 숨김 행으로 모두 들어 있다.
+    문서는 mcvrgProdDownloadFile.do?insProdSeq&seq&fnum (01 사업방법서·02 상품요약서·03 약관). 특약 탭은 받지 않는다."""
+    rows = []
+    for path, on in (("/pn/mcvrgProd/retrieveMcvrgProdMain.do", True), ("/pn/saleStop/retrieveSaleStopProdMain.do", False)):
+        _, _, b = client.request(METLIFE + path, timeout=120)
+        h = b.decode("utf-8", "ignore")
+        if "mcvrgProdDownloadFile" not in h:
+            raise Throttled(f"메트라이프 목록 없음: {path}")
+        gubun = name = None
+        n = 0
+        for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", h, re.S):
+            th = re.search(r"<th[^>]*>(.*?)</th>", tr, re.S)
+            if th and _strip(th.group(1)):
+                gubun = _strip(th.group(1))
+            per = _MET_PERIOD.search(tr)
+            for cell in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S):
+                t = _strip(cell)
+                if t and t != "-" and "<a" not in cell and "<button" not in cell and not _MET_PERIOD.search(t):
+                    name = t
+                    break
+            if not per or not name:
+                continue
+            docs = {}
+            for q, fnum in re.findall(r'href="(/pn/mcvrgProd/mcvrgProdDownloadFile\.do\?[^"]*?fnum=(\d+))"', tr):
+                k = _MET_KIND.get(fnum)
+                if k and k not in docs:
+                    docs[k] = {"url": METLIFE + html.unescape(q)}
+            end = ymd(per.group(2))
+            seq = re.search(r"insProdSeq=(\d+)", tr)
+            rows.append({"insurer_id": "insurer-017", "product_code": seq.group(1) if seq else None, "product_name": name,
+                         "line": gubun, "category": gubun, "sale_start": ymd(per.group(1)), "sale_end": end,
+                         "on_sale": on and end is None, "docs": docs})
+            n += 1
+        log(f"메트라이프 {'판매' if on else '판매중지'}: {n}행")
+    return rows
+
+
 # 문서 GET 경로를 줄여 저장할 때 붙일 호스트(카탈로그의 "base")
 BASES = {
     "insurer-001": "https://www.samsungfire.com",
@@ -1211,6 +1255,7 @@ BASES = {
     "insurer-030": CHUBB,
     "insurer-032": CARDIF,
     "insurer-027": IMLIFE,
+    "insurer-017": METLIFE,
 }
 
 ADAPTERS = {
@@ -1232,6 +1277,7 @@ ADAPTERS = {
     "insurer-030": chubblife,
     "insurer-032": cardif,
     "insurer-027": imlife,
+    "insurer-017": metlife,
 }
 
 

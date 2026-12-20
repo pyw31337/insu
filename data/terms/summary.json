@@ -1,17 +1,17 @@
 {
  "schema": "letsinsu.terms_summary.v1",
- "updated_at": "2026-12-20T05:41:18+00:00",
+ "updated_at": "2026-12-20T05:42:14+00:00",
  "totals": {
-  "insurers_collected": 17,
+  "insurers_collected": 19,
   "insurers_blocked": 9,
-  "insurers_in_progress": 1,
-  "insurers_pending": 5,
-  "versions": 83775,
-  "products": 30715,
-  "fetched_terms": 276,
-  "date_searchable": 82952,
+  "insurers_in_progress": 0,
+  "insurers_pending": 4,
+  "versions": 86967,
+  "products": 31310,
+  "fetched_terms": 281,
+  "date_searchable": 86126,
   "undated_versions": 616,
-  "invalid_periods": 207
+  "invalid_periods": 225
  },
  "insurers": {
   "insurer-001": {
@@ -358,8 +358,27 @@
   },
   "insurer-017": {
    "insurer": "메트라이프생명",
-   "status": "adapter_pending",
-   "official_url": "https://brand.metlife.co.kr/pn/paReal/insuProductDisclMain.do"
+   "status": "collected",
+   "collected_at": "2026-12-20T05:42:06+00:00",
+   "versions": 2067,
+   "products": 408,
+   "on_sale": 59,
+   "with_terms_pdf": 2067,
+   "fetched_terms": 5,
+   "date_searchable": 2049,
+   "undated_versions": 0,
+   "invalid_periods": 18,
+   "earliest_sale_start": "1989-09-30",
+   "latest_sale_start": "2026-10-20",
+   "topics": {
+    "종신·정기": 789,
+    "연금·저축": 653,
+    "기타": 397,
+    "암·3대진단": 150,
+    "상해·질병": 108,
+    "치매·간병": 34
+   },
+   "file": "data/terms/insurer-017.json"
   },
   "insurer-018": {
    "insurer": "KDB생명",
@@ -566,13 +585,31 @@
   },
   "insurer-032": {
    "insurer": "카디프생명",
-   "status": "in_progress",
-   "official_url": "https://www.cardif.co.kr/disclosure/papag101.do"
+   "status": "collected",
+   "collected_at": "2026-12-20T05:42:08+00:00",
+   "versions": 1125,
+   "products": 187,
+   "on_sale": 20,
+   "with_terms_pdf": 1125,
+   "fetched_terms": 0,
+   "date_searchable": 1125,
+   "undated_versions": 0,
+   "invalid_periods": 0,
+   "earliest_sale_start": "2002-12-18",
+   "latest_sale_start": "2026-10-01",
+   "topics": {
+    "연금·저축": 823,
+    "기타": 302,
+    "상해·질병": 145,
+    "종신·정기": 75,
+    "암·3대진단": 72
+   },
+   "file": "data/terms/insurer-032.json"
   }
  },
  "http_last_run": {
-  "requests": 2,
-  "ok": 2,
+  "requests": 192,
+  "ok": 192,
   "errors": 0,
   "robots_blocked": 0
  }
