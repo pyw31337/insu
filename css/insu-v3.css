@@ -1427,3 +1427,8 @@ html.lds-date-lock { overflow: hidden; }
 @media (max-width: 700px) {
   .cmp-table thead th:first-child, .cmp-table tbody th { width: 84px; padding-inline: var(--lds-sp-2, 8px); }
 }
+
+/* 모바일 320px 기준(LDS §31): 터치 40px */
+@media (max-width: 719px) {
+  .doc-btn, .news-filters button { min-height: 40px; }
+}
