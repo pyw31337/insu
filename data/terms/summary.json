@@ -1,17 +1,17 @@
 {
  "schema": "letsinsu.terms_summary.v1",
- "updated_at": "2026-12-20T05:32:47+00:00",
+ "updated_at": "2026-12-20T05:36:07+00:00",
  "totals": {
-  "insurers_collected": 13,
+  "insurers_collected": 14,
   "insurers_blocked": 9,
   "insurers_in_progress": 3,
-  "insurers_pending": 7,
-  "versions": 73747,
-  "products": 25382,
-  "fetched_terms": 266,
-  "date_searchable": 72936,
+  "insurers_pending": 6,
+  "versions": 77693,
+  "products": 26106,
+  "fetched_terms": 271,
+  "date_searchable": 76875,
   "undated_versions": 616,
-  "invalid_periods": 195
+  "invalid_periods": 202
  },
  "insurers": {
   "insurer-001": {
@@ -380,8 +380,31 @@
   },
   "insurer-021": {
    "insurer": "동양생명",
-   "status": "in_progress",
-   "official_url": "https://pbano.myangel.co.kr/paging/WE_AC_WEPAAP020100L"
+   "status": "collected",
+   "collected_at": "2026-12-20T05:35:31+00:00",
+   "versions": 3946,
+   "products": 724,
+   "on_sale": 58,
+   "with_terms_pdf": 3855,
+   "fetched_terms": 5,
+   "date_searchable": 3939,
+   "undated_versions": 0,
+   "invalid_periods": 7,
+   "earliest_sale_start": "1989-08-09",
+   "latest_sale_start": "2026-11-23",
+   "topics": {
+    "연금·저축": 1326,
+    "기타": 870,
+    "상해·질병": 779,
+    "종신·정기": 699,
+    "암·3대진단": 479,
+    "실손의료비": 112,
+    "치매·간병": 64,
+    "치아": 39,
+    "화재·재물": 9,
+    "자동차·운전자": 3
+   },
+   "file": "data/terms/insurer-021.json"
   },
   "insurer-022": {
    "insurer": "미래에셋생명",
@@ -480,13 +503,13 @@
   },
   "insurer-032": {
    "insurer": "카디프생명",
-   "status": "adapter_pending",
+   "status": "in_progress",
    "official_url": "https://www.cardif.co.kr/disclosure/papag101.do"
   }
  },
  "http_last_run": {
-  "requests": 1057,
-  "ok": 1057,
+  "requests": 252,
+  "ok": 252,
   "errors": 0,
   "robots_blocked": 0
  }

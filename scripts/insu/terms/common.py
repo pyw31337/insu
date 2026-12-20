@@ -63,10 +63,15 @@ HOST_INTERVAL = {"www.meritzfire.com": 3.0, "www.heungkukfire.co.kr": 1.2,
                  "www.hanwhalife.com": 1.0, "www.kyobo.com": 1.0, "api.lina.co.kr": 1.0,
                  "www.aig.co.kr": 1.0, "www.nhlife.co.kr": 1.0,
                  "life.miraeasset.com": 1.0, "pbano.myangel.co.kr": 1.0,
-                 "www.hanainsure.co.kr": 1.0}
+                 "www.hanainsure.co.kr": 1.0,
+                 "www.idblife.com": 1.0, "www.chubblife.co.kr": 1.0,
+                 "www.cardif.co.kr": 1.0}
+
+# 세션 쿠키가 있어야 목록 요청(CSRF 토큰 확인)이 되는 공시실 — 로그인이 아니라 화면을 연 누구에게나 주는 세션이다
+COOKIE_HOSTS = {"www.idblife.com"}
 
 # 오래된 암호 스위트만 받는 서버(접근 통제가 아니라 TLS 호환 문제): AIG 는 기본 SECLEVEL 에서 핸드셰이크를 끊는다
-LEGACY_TLS_HOSTS = {"www.aig.co.kr"}
+LEGACY_TLS_HOSTS = {"www.aig.co.kr", "www.idblife.com"}   # DB생명: WRONG_SIGNATURE_TYPE
 
 
 def _ssl_context(host: str):
@@ -120,6 +125,9 @@ class PoliteClient:
         self._robots: dict[str, urllib.robotparser.RobotFileParser | None] = {}
         self._lock = threading.Lock()
         self.stats = {"requests": 0, "ok": 0, "errors": 0, "robots_blocked": 0}
+        import http.cookiejar
+        self.cookies = http.cookiejar.CookieJar()
+        self._cookie_openers: dict = {}
 
     def _robots_ok(self, url: str) -> bool:
         p = urllib.parse.urlparse(url)
@@ -163,7 +171,13 @@ class PoliteClient:
             self.stats["requests"] += 1
             try:
                 req = urllib.request.Request(url, data=data, headers=h)
-                with urllib.request.urlopen(req, timeout=timeout, context=_ssl_context(host)) as r:
+                if host in COOKIE_HOSTS and host not in self._cookie_openers:
+                    self._cookie_openers[host] = urllib.request.build_opener(
+                        urllib.request.HTTPCookieProcessor(self.cookies),
+                        urllib.request.HTTPSHandler(context=_ssl_context(host)))
+                opener = self._cookie_openers[host].open if host in COOKIE_HOSTS else \
+                    (lambda q, timeout: urllib.request.urlopen(q, timeout=timeout, context=_ssl_context(host)))
+                with opener(req, timeout=timeout) as r:
                     body = r.read(max_bytes)
                     self.stats["ok"] += 1
                     return r.status, dict(r.headers), body
