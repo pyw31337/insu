@@ -1,7 +1,13 @@
 {
   "status": "HEALTHY_GENUINE",
-  "last_checked_kst": "2026-12-05T19:26:35.057947+09:00",
-  "total_claim_scenarios": 16,
-  "fts5_engine_active": true,
-  "is_genuine_data": true
+  "last_checked_kst": "2026-12-20T09:13:52.890152+09:00",
+  "total_policies_indexed": 223,
+  "total_disputes_indexed": 11,
+  "data_sources": [
+    "금융감독원 금융소비자정보포털 파인 (표준약관/분쟁조정례)",
+    "생명보험협회·손해보험협회 공시실",
+    "법제처 국가법령정보센터 판례 (2023다250746, 2021다201085, 2022다216688, 서울서부지법 2024나44829 — 2026-12-05 사건번호 검색 확인)"
+  ],
+  "is_genuine_data": true,
+  "mock_increment_detected": false
 }
