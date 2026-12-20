@@ -104,6 +104,7 @@ BLOCKED_SOURCES = {
 # 목록은 받을 수 있지만 원문 PDF 서버를 robots.txt 가 금지한 공시실(카탈로그만 수집, 문서는 공식 링크로 안내)
 DOCS_BLOCKED = {
     "insurer-014": "원문 PDF 서버(file.hanwhalife.com)의 robots.txt 가 전체 수집을 금지",
+    "insurer-027": "원문 다운로드 경로(/www/downloadChk.do)를 robots.txt 가 금지(공시 목록 /BA/ 만 허용)",
 }
 
 

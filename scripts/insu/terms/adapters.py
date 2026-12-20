@@ -1156,6 +1156,41 @@ def cardif(client: PoliteClient, log) -> list[dict]:
     return rows
 
 
+# --------------------------------------------------------------------------- iM라이프생명
+IMLIFE = "https://www.imlifeins.co.kr"
+
+
+def imlife(client: PoliteClient, log) -> list[dict]:
+    """전체상품공시(/BA/BA_A020.do, robots.txt 가 /BA/ 를 허용): 판매중(sellType=1)·판매중지(0) 각 1회에
+    상품명(rowspan)·판매기간 행이 모두 있다. 원문 다운로드 경로(/www/downloadChk.do)는 robots.txt 금지 → 카탈로그만."""
+    rows = []
+    for sell in ("1", "0"):
+        _, _, b = client.request(IMLIFE + "/BA/BA_A020.do", headers={**FORM_HDR, "Referer": IMLIFE + "/BA/BA_A020.do"},
+                                 data=_form({"sellType": sell, "ddlSearch": "0", "txtName": ""}))
+        h = b.decode("utf-8", "ignore")
+        body = h[h.find("<tbody>"):]
+        group = name = None
+        n = 0
+        for tr in re.findall(r"<tr>(.*?)</tr>", body, re.S):
+            g = re.search(r'scope="rowgroup"[^>]*>([^<]*)<', tr)
+            if g:
+                group = g.group(1).strip()
+            nm = re.search(r'<td class="al"[^>]*>(.*?)</td>', tr, re.S)
+            if nm:
+                name = _strip(nm.group(1))
+            dates = re.findall(r"<td>\s*(\d{4}-\d{2}-\d{2})?\s*</td>\s*<td>\s*(\d{4}-\d{2}-\d{2})?\s*</td>", tr)
+            if not name or not dates or not dates[0][0]:
+                continue
+            st, en = dates[0]
+            end = ymd(en)
+            rows.append({"insurer_id": "insurer-027", "product_code": None, "product_name": name,
+                         "line": group, "category": group, "sale_start": ymd(st), "sale_end": end,
+                         "on_sale": sell == "1" and end is None, "docs": {}})
+            n += 1
+        log(f"iM라이프 {'판매중' if sell == '1' else '판매중지'}: {n}행")
+    return rows
+
+
 # 문서 GET 경로를 줄여 저장할 때 붙일 호스트(카탈로그의 "base")
 BASES = {
     "insurer-001": "https://www.samsungfire.com",
@@ -1175,6 +1210,7 @@ BASES = {
     "insurer-019": IDBLIFE,
     "insurer-030": CHUBB,
     "insurer-032": CARDIF,
+    "insurer-027": IMLIFE,
 }
 
 ADAPTERS = {
@@ -1195,6 +1231,7 @@ ADAPTERS = {
     "insurer-019": idblife,
     "insurer-030": chubblife,
     "insurer-032": cardif,
+    "insurer-027": imlife,
 }
 
 

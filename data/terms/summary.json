@@ -1,17 +1,17 @@
 {
  "schema": "letsinsu.terms_summary.v1",
- "updated_at": "2026-12-20T05:36:55+00:00",
+ "updated_at": "2026-12-20T05:41:18+00:00",
  "totals": {
-  "insurers_collected": 15,
+  "insurers_collected": 17,
   "insurers_blocked": 9,
-  "insurers_in_progress": 2,
-  "insurers_pending": 6,
-  "versions": 78756,
-  "products": 26266,
+  "insurers_in_progress": 1,
+  "insurers_pending": 5,
+  "versions": 83775,
+  "products": 30715,
   "fetched_terms": 276,
-  "date_searchable": 77938,
+  "date_searchable": 82952,
   "undated_versions": 616,
-  "invalid_periods": 202
+  "invalid_periods": 207
  },
  "insurers": {
   "insurer-001": {
@@ -369,8 +369,30 @@
   },
   "insurer-019": {
    "insurer": "DB생명",
-   "status": "in_progress",
-   "official_url": "https://www.idblife.com/notice/product/sale"
+   "status": "collected",
+   "collected_at": "2026-12-20T05:40:59+00:00",
+   "versions": 3417,
+   "products": 3417,
+   "on_sale": 91,
+   "with_terms_pdf": 3417,
+   "fetched_terms": 0,
+   "date_searchable": 3412,
+   "undated_versions": 0,
+   "invalid_periods": 5,
+   "earliest_sale_start": "1989-08-09",
+   "latest_sale_start": "2026-12-17",
+   "topics": {
+    "상해·질병": 1454,
+    "종신·정기": 1424,
+    "암·3대진단": 1024,
+    "연금·저축": 688,
+    "치매·간병": 278,
+    "기타": 160,
+    "실손의료비": 77,
+    "치아": 27,
+    "화재·재물": 10
+   },
+   "file": "data/terms/insurer-019.json"
   },
   "insurer-020": {
    "insurer": "흥국생명",
@@ -477,8 +499,29 @@
   },
   "insurer-027": {
    "insurer": "iM라이프생명",
-   "status": "adapter_pending",
-   "official_url": "https://www.dgbfnlife.com/BA/BA_A020.do"
+   "status": "collected",
+   "collected_at": "2026-12-20T05:41:18+00:00",
+   "versions": 1602,
+   "products": 1032,
+   "on_sale": 26,
+   "with_terms_pdf": 0,
+   "fetched_terms": 0,
+   "date_searchable": 1602,
+   "undated_versions": 0,
+   "invalid_periods": 0,
+   "earliest_sale_start": "1988-06-03",
+   "latest_sale_start": "2026-12-01",
+   "topics": {
+    "기타": 399,
+    "종신·정기": 398,
+    "연금·저축": 398,
+    "상해·질병": 263,
+    "암·3대진단": 127,
+    "실손의료비": 49,
+    "치매·간병": 36
+   },
+   "file": "data/terms/insurer-027.json",
+   "docs_blocked": "원문 다운로드 경로(/www/downloadChk.do)를 robots.txt 가 금지(공시 목록 /BA/ 만 허용)"
   },
   "insurer-028": {
    "insurer": "KB라이프생명",
@@ -528,8 +571,8 @@
   }
  },
  "http_last_run": {
-  "requests": 252,
-  "ok": 252,
+  "requests": 2,
+  "ok": 2,
   "errors": 0,
   "robots_blocked": 0
  }
