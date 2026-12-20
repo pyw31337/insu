@@ -1,25 +1,25 @@
 {
  "schema": "letsinsu.collection_stats.v1",
- "updated_at": "2026-12-19T22:07:20+00:00",
+ "updated_at": "2026-12-20T22:09:24+00:00",
  "documents": {
-  "documents": 8904,
-  "with_insurer": 8904,
-  "text_extracted": 8896,
+  "documents": 8925,
+  "with_insurer": 8925,
+  "text_extracted": 8917,
   "low_value": 131,
-  "with_product": 8631,
-  "total_text_chars": 304293090,
+  "with_product": 8652,
+  "total_text_chars": 307353648,
   "kinds": {
    "unclassified": 10,
    "product_summary": 6553,
-   "policy_terms": 1208,
+   "policy_terms": 1229,
    "business_method": 1338,
    "sale_disclosure": 247
   },
   "by_insurer": {
    "ABL생명": 37,
-   "AIG손해보험": 727,
+   "AIG손해보험": 731,
    "DB생명": 44,
-   "DB손해보험": 326,
+   "DB손해보험": 331,
    "IBK연금보험": 7,
    "KB라이프생명": 49,
    "KB손해보험": 425,
@@ -31,12 +31,12 @@
    "농협생명": 51,
    "동양생명": 41,
    "라이나생명": 492,
-   "롯데손해보험": 914,
+   "롯데손해보험": 919,
    "메리츠화재": 1,
    "메트라이프생명": 40,
    "미래에셋생명": 27,
    "삼성생명": 77,
-   "삼성화재": 2094,
+   "삼성화재": 2096,
    "신한라이프": 83,
    "처브라이프": 12,
    "카디프생명": 13,
@@ -45,7 +45,7 @@
    "하나손해보험": 6,
    "한화생명": 83,
    "한화손해보험": 1,
-   "현대해상": 848,
+   "현대해상": 853,
    "흥국생명": 51,
    "흥국화재": 2189
   }
@@ -53,14 +53,14 @@
  "products": {
   "insurers": 27,
   "products": 9677,
-  "versions": 27794,
-  "documents": 75226
+  "versions": 27818,
+  "documents": 75298
  },
  "providers_total": 32,
  "providers_with_products": 27,
  "providers_with_text": 32,
  "providers_without_text": [],
- "new_in_this_build": 22,
+ "new_in_this_build": 21,
  "sources": [
   {
    "name": "삼성화재 상품공시실",

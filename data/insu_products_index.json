@@ -1,27 +1,26 @@
 {
  "schema": "letsinsu.products_index.v1",
- "updated_at": "2026-12-20T07:03:22+09:00",
+ "updated_at": "2026-12-21T07:05:29+09:00",
  "counts": {
   "insurers": 27,
   "products": 9677,
-  "versions": 27794,
-  "documents": 75226
+  "versions": 27818,
+  "documents": 75298
  },
  "insurers": [
   {
    "id": "insurer-001",
    "insurer": "삼성화재",
    "products": 2912,
-   "versions": 9643,
-   "documents": 27513,
+   "versions": 9667,
+   "documents": 27585,
    "sale_status": {
     "판매중": 328,
-    "판매중지": 9315
+    "판매중지": 9339
    },
    "sources": [
     "삼성화재 상품공시실"
-   ],
-   "carried_over": true
+   ]
   },
   {
    "id": "insurer-002",
