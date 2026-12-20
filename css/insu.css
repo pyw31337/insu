@@ -82,7 +82,7 @@ body { background: var(--surface); }
 /* hero verdict card */
 .hero-card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-20);
-  box-shadow: var(--shadow-3); padding: 22px 22px 18px; position: sticky; top: 92px;
+  box-shadow: var(--shadow-3); padding: 22px 22px 18px;
 }
 .hero-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--line-soft); }
 .hero-card__ins { font-size: 12px; color: var(--ink-3); margin-bottom: 4px; }
@@ -203,7 +203,7 @@ body { background: var(--surface); }
 .ev-empty { padding: 22px 0 6px; font-size: 13px; color: var(--ink-3); line-height: 1.6; }
 
 /* judge */
-.judge { position: sticky; top: 92px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-20); box-shadow: var(--shadow-2); overflow: hidden; }
+.judge { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-20); box-shadow: var(--shadow-2); overflow: hidden; }
 .judge__head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 13px; border-bottom: 1px solid var(--line-soft); }
 .judge__title { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
 .judge__live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-3); }
@@ -324,7 +324,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .factor { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); font-size: 12.5px; color: var(--ink-2); }
 .factor input { width: 16px; height: 16px; accent-color: var(--accent); flex: none; }
 .factor b { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
-.calc-result { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-16); padding: 20px; position: sticky; top: 92px; }
+.calc-result { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-16); padding: 20px; position: static; }
 .calc-result__k { font-size: 12px; color: var(--ink-2); }
 .calc-result__v { font-size: 30px; font-weight: 700; letter-spacing: -.038em; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
 .calc-result__v small { font-size: 15px; font-weight: 600; }
