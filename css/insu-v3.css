@@ -305,11 +305,31 @@ body.no-scroll { overflow: hidden; }
 .cat-index__go { color: var(--ink-3); }
 .cat-index__scope { color: var(--ink-3); font-weight: 600; }
 
+/* 검색·필터 툴바는 붙이지 않는다 — 칩·보험사 줄이 늘어나면 모바일 화면의 3분의 1 이상을 가렸다.
+   대신 스크롤로 지나가면 아래 .toolbar-mini(1줄 조건 요약)만 붙고, 누르면 툴바로 돌아간다. */
 .toolbar {
-  position: sticky; top: var(--v3-sticky); z-index: 40;
-  background: var(--surface); backdrop-filter: saturate(140%) blur(10px);
+  position: static;
+  background: var(--surface);
   border-bottom: 1px solid var(--line); padding: var(--lds-sp-4, 16px) 0 var(--lds-sp-3, 12px);
 }
+.toolbar-mini { position: sticky; top: var(--v3-sticky); z-index: 40; height: 0; }
+.toolbar-mini__bar {
+  position: absolute; left: 0; right: 0; top: 0; height: 44px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--line);
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity .14s ease, transform .14s ease, visibility 0s linear .14s;
+}
+.toolbar-mini.is-on .toolbar-mini__bar { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.toolbar-mini__btn {
+  display: flex; align-items: center; gap: var(--lds-sp-2, 8px); width: 100%; height: 44px;
+  padding: 0; text-align: left; font-size: var(--lds-fs-sm, 13px); color: var(--ink-2);
+}
+.toolbar-mini__btn svg { width: 16px; height: 16px; flex: none; color: var(--ink-3); }
+.toolbar-mini__sum { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-weight: 600; }
+.toolbar-mini__n { flex: none; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.toolbar-mini__go { flex: none; font-size: var(--lds-fs-caption, 12px); font-weight: 700; color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .toolbar-mini__bar { transition: none; } }
 .toolbar__row { display: flex; align-items: center; gap: var(--lds-sp-3, 12px); flex-wrap: wrap; }
 .toolbar__search {
   display: flex; align-items: center; gap: var(--lds-sp-2, 8px); height: 40px; padding: 0 var(--lds-sp-3, 12px);
@@ -485,7 +505,8 @@ body.no-scroll { overflow: hidden; }
 .spec-bar i { position: absolute; top: 0; bottom: 0; background: var(--accent); border-radius: 3px; opacity: .85; }
 
 .pd-aside { position: relative; }
-.pd-aside__sticky { position: sticky; top: calc(var(--v3-sticky) + 20px); }
+/* 우측 카드는 977px 까지 길어져(화면보다 큼) 붙이면 아래쪽이 잘렸다 — 붙이지 않는다. */
+.pd-aside__sticky { position: static; }
 .pd-card { border: 1px solid var(--line); border-radius: var(--lds-r-lg, 16px); padding: var(--lds-sp-5, 20px); background: var(--surface); }
 .pd-card + .pd-card { margin-top: var(--lds-sp-4, 16px); }
 .pd-card__title { font-size: var(--lds-fs-caption, 12px); font-weight: 700; letter-spacing: .04em; color: var(--ink-3); margin-bottom: var(--lds-sp-3, 12px); }
@@ -509,7 +530,7 @@ body.no-scroll { overflow: hidden; }
 .cmp-scroll { overflow-x: auto; border-top: 2px solid var(--ink); padding-bottom: var(--lds-sp-2, 8px); }
 .cmp-table { min-width: 780px; width: 100%; table-layout: fixed; }
 .cmp-table th, .cmp-table td { border-bottom: 1px solid var(--line-soft); padding: var(--lds-sp-3, 12px) var(--lds-sp-4, 16px); vertical-align: top; font-size: var(--lds-fs-caption, 12px); }
-.cmp-table thead th { position: sticky; top: 0; background: var(--surface); z-index: 2; border-bottom: 1px solid var(--line); padding: var(--lds-sp-4, 16px) var(--lds-sp-4, 16px) var(--lds-sp-4, 16px); text-align: left; vertical-align: bottom; }
+.cmp-table thead th { background: var(--surface); z-index: 2; border-bottom: 1px solid var(--line); padding: var(--lds-sp-4, 16px) var(--lds-sp-4, 16px) var(--lds-sp-4, 16px); text-align: left; vertical-align: bottom; }
 .cmp-table thead th:first-child { width: 118px; }
 .cmp-table tbody th {
   position: sticky; left: 0; background: var(--surface); z-index: 1; text-align: left;
@@ -1400,3 +1421,9 @@ html.lds-date-lock { overflow: hidden; }
 .breadcrumb a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 6px; margin-left: -6px; }
 .breadcrumb { gap: 2px; }
 .breadcrumb > svg { margin: 0 2px; }
+
+
+/* 비교표 첫 열(항목명)은 가로로 밀 때만 붙는다 — 모바일에서는 폭을 줄여 값 열이 더 보이게 한다. */
+@media (max-width: 700px) {
+  .cmp-table thead th:first-child, .cmp-table tbody th { width: 84px; padding-inline: var(--lds-sp-2, 8px); }
+}
