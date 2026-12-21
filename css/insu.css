@@ -615,3 +615,11 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 }
 
 @media (max-width: 719px) { .doc-pill { min-height: 40px; display: inline-flex; align-items: center; } }
+
+@media (max-width: 719px) { .text-link { display: inline-flex; align-items: center; min-height: 40px; } }
+
+/* 320px 기준(LDS §31): 목록 제목 링크·작은 버튼·칩의 터치 높이 40px */
+@media (max-width: 719px) {
+  .btn--sm, .filter-row .chip { min-height: 40px; }
+  .live-item__t a, .ev-item__t a, .rul__h a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+}
