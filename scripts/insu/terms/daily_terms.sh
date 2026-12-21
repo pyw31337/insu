@@ -24,8 +24,8 @@ if [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ] && git fetch -q origin main
 fi
 
 # 긴 카탈로그는 한 번에 하나씩 순환한다. 개별 어댑터는 체크포인트와 요청 간격을 사용한다.
-CATALOGS=(insurer-001 insurer-002 insurer-004 insurer-005 insurer-007 insurer-008 insurer-014 insurer-015 insurer-011 insurer-012 insurer-016 insurer-017 insurer-019 insurer-021 insurer-022 insurer-027 insurer-030 insurer-032)
-PDF_SOURCES=(insurer-001 insurer-002 insurer-004 insurer-007 insurer-008 insurer-015 insurer-011 insurer-012 insurer-016 insurer-017 insurer-019 insurer-021 insurer-022 insurer-030 insurer-032)
+CATALOGS=(insurer-001 insurer-002 insurer-004 insurer-005 insurer-007 insurer-008 insurer-014 insurer-015 insurer-011 insurer-012 insurer-016 insurer-017 insurer-019 insurer-021 insurer-022 insurer-027 insurer-030 insurer-032 insurer-026 insurer-031)
+PDF_SOURCES=(insurer-001 insurer-002 insurer-004 insurer-007 insurer-008 insurer-015 insurer-011 insurer-012 insurer-016 insurer-017 insurer-019 insurer-021 insurer-022 insurer-030 insurer-032 insurer-026 insurer-031)
 DAY_OF_YEAR="$(date +%j | sed 's/^0*//')"
 [ -n "$DAY_OF_YEAR" ] || DAY_OF_YEAR=0
 CATALOG_INDEX=$((DAY_OF_YEAR % ${#CATALOGS[@]}))

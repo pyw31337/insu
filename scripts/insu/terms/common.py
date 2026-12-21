@@ -15,6 +15,7 @@ import os
 import re
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import urllib.robotparser
@@ -65,7 +66,8 @@ HOST_INTERVAL = {"www.meritzfire.com": 3.0, "www.heungkukfire.co.kr": 1.2,
                  "life.miraeasset.com": 1.0, "pbano.myangel.co.kr": 1.0,
                  "www.hanainsure.co.kr": 1.0,
                  "www.idblife.com": 1.0, "www.chubblife.co.kr": 1.0,
-                 "www.cardif.co.kr": 1.0}
+                 "www.cardif.co.kr": 1.0,
+                 "www.hanalife.co.kr": 1.0, "www.abllife.co.kr": 1.0}
 
 # 세션 쿠키가 있어야 목록 요청(CSRF 토큰 확인)이 되는 공시실 — 로그인이 아니라 화면을 연 누구에게나 주는 세션이다
 COOKIE_HOSTS = {"www.idblife.com"}
@@ -99,6 +101,10 @@ BLOCKED_SOURCES = {
     "insurer-029": "robots.txt 가 허용 경로 화이트리스트 방식이며 공시 경로가 목록에 없음",
     "insurer-006": "공시 화면 본문을 난독화 스크립트로 내려보내 브라우저에서 복호화하고(접근 통제 우회 금지), "
                    "robots.txt 가 허용 목록 밖 경로(목록 요청 포함)를 모두 금지",
+    # 2026-12-21 맥(한국 IP)에서 재확인: 첫 화면은 응답하지만(신한 302 즉시, KB 200 약 68초) robots.txt 만 100초까지
+    # 무응답. RFC 9309 는 robots.txt 에 닿을 수 없으면 전체 금지로 보라고 하므로 수집하지 않는다(응답하면 다시 확인).
+    "insurer-025": "robots.txt 요청이 무응답(100초, 2026-12-21) — 허용 여부를 확인할 수 없어 RFC 9309에 따라 전체 금지로 간주",
+    "insurer-028": "robots.txt 요청이 무응답(100초, 2026-12-21) — 허용 여부를 확인할 수 없어 RFC 9309에 따라 전체 금지로 간주",
 }
 
 # 목록은 받을 수 있지만 원문 PDF 서버를 robots.txt 가 금지한 공시실(카탈로그만 수집, 문서는 공식 링크로 안내)
@@ -137,7 +143,7 @@ class PoliteClient:
             rp = urllib.robotparser.RobotFileParser()
             try:
                 req = urllib.request.Request(host + "/robots.txt", headers={"User-Agent": UA})
-                with urllib.request.urlopen(req, timeout=10, context=_ssl_context(p.netloc)) as r:
+                with urllib.request.urlopen(req, timeout=20, context=_ssl_context(p.netloc)) as r:
                     body = r.read().decode("utf-8", "ignore")
                 # HTML 오류 페이지를 robots 로 내주는 사이트는 '규칙 없음'으로 본다
                 if "<html" in body[:400].lower():
@@ -145,8 +151,16 @@ class PoliteClient:
                 else:
                     rp.parse(body.splitlines())
                     self._robots[host] = rp
-            except Exception:  # noqa: BLE001 — robots.txt 없음 = 규칙 없음
-                self._robots[host] = None
+            except urllib.error.HTTPError as e:
+                # RFC 9309 §2.3.1: 4xx(없음) = 규칙 없음, 5xx = 전체 금지
+                if 400 <= e.code < 500:
+                    self._robots[host] = None
+                else:
+                    rp.parse(["User-agent: *", "Disallow: /"])
+                    self._robots[host] = rp
+            except Exception:  # noqa: BLE001 — 시간 초과·연결 실패: 닿을 수 없으면 전체 금지(RFC 9309 §2.3.1.4)
+                rp.parse(["User-agent: *", "Disallow: /"])
+                self._robots[host] = rp
         rp = self._robots[host]
         return True if rp is None else rp.can_fetch(UA, url)
 

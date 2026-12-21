@@ -1,17 +1,17 @@
 {
  "schema": "letsinsu.terms_summary.v1",
- "updated_at": "2026-12-20T18:38:26+00:00",
+ "updated_at": "2026-12-21T00:05:18+00:00",
  "totals": {
-  "insurers_collected": 19,
-  "insurers_blocked": 9,
+  "insurers_collected": 21,
+  "insurers_blocked": 11,
   "insurers_in_progress": 0,
-  "insurers_pending": 4,
-  "versions": 86925,
-  "products": 29049,
-  "fetched_terms": 305,
-  "date_searchable": 86084,
+  "insurers_pending": 0,
+  "versions": 91616,
+  "products": 29841,
+  "fetched_terms": 314,
+  "date_searchable": 90774,
   "undated_versions": 616,
-  "invalid_periods": 225
+  "invalid_periods": 226
  },
  "insurers": {
   "insurer-001": {
@@ -508,13 +508,36 @@
   },
   "insurer-025": {
    "insurer": "신한라이프",
-   "status": "adapter_pending",
+   "status": "blocked",
+   "reason": "robots.txt 요청이 무응답(100초, 2026-12-21) — 허용 여부를 확인할 수 없어 RFC 9309에 따라 전체 금지로 간주",
    "official_url": "https://www.shinhanlife.co.kr/hp/cdhi0030.do"
   },
   "insurer-026": {
    "insurer": "ABL생명",
-   "status": "adapter_pending",
-   "official_url": "https://www.abllife.co.kr/st/pban/prdtPban/whlPrdt/whlPrdt1/whlPrdt11?page=index"
+   "status": "collected",
+   "collected_at": "2026-12-21T00:04:33+00:00",
+   "versions": 3175,
+   "products": 491,
+   "on_sale": 82,
+   "with_terms_pdf": 3175,
+   "fetched_terms": 6,
+   "date_searchable": 3174,
+   "undated_versions": 0,
+   "invalid_periods": 1,
+   "earliest_sale_start": "1979-02-19",
+   "latest_sale_start": "2106-04-01",
+   "topics": {
+    "연금·저축": 1312,
+    "종신·정기": 776,
+    "상해·질병": 709,
+    "기타": 540,
+    "암·3대진단": 304,
+    "실손의료비": 87,
+    "치매·간병": 58,
+    "치아": 41,
+    "화재·재물": 11
+   },
+   "file": "data/terms/insurer-026.json"
   },
   "insurer-027": {
    "insurer": "iM라이프생명",
@@ -544,7 +567,8 @@
   },
   "insurer-028": {
    "insurer": "KB라이프생명",
-   "status": "adapter_pending",
+   "status": "blocked",
+   "reason": "robots.txt 요청이 무응답(100초, 2026-12-21) — 허용 여부를 확인할 수 없어 RFC 9309에 따라 전체 금지로 간주",
    "official_url": "https://www.kblife.co.kr/customer-common/productList.do"
   },
   "insurer-029": {
@@ -580,8 +604,28 @@
   },
   "insurer-031": {
    "insurer": "하나생명",
-   "status": "adapter_pending",
-   "official_url": "https://www.hanalife.co.kr/anm/product/allProduct.do?status=on"
+   "status": "collected",
+   "collected_at": "2026-12-20T23:55:56+00:00",
+   "versions": 1516,
+   "products": 301,
+   "on_sale": 39,
+   "with_terms_pdf": 1514,
+   "fetched_terms": 3,
+   "date_searchable": 1516,
+   "undated_versions": 0,
+   "invalid_periods": 0,
+   "earliest_sale_start": "2001-07-01",
+   "latest_sale_start": "2026-11-17",
+   "topics": {
+    "연금·저축": 643,
+    "상해·질병": 325,
+    "종신·정기": 222,
+    "기타": 187,
+    "암·3대진단": 129,
+    "치매·간병": 45,
+    "치아": 16
+   },
+   "file": "data/terms/insurer-031.json"
   },
   "insurer-032": {
    "insurer": "카디프생명",
@@ -608,8 +652,8 @@
   }
  },
  "http_last_run": {
-  "requests": 86,
-  "ok": 86,
+  "requests": 508,
+  "ok": 507,
   "errors": 0,
   "robots_blocked": 0
  }

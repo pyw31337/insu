@@ -1142,7 +1142,7 @@ def cardif(client: PoliteClient, log) -> list[dict]:
             for p in plist:
                 f = client.post_json(f"{CARDIF}/pa/pag/rest/selectProductFileList{page}.do",
                                      {"productTypeId": ty, "productCode": p["productcode"], "sellable": sell}, headers=hdr)
-                if d.get("resultCode") != 1:
+                if f.get("resultCode") != 1:     # 상품별 파일 목록 응답을 검사한다(목록 응답 d 가 아니라)
                     raise Throttled(f"카디프생명 응답 이상: {p['productcode']}")
                 for v in (f.get("data") or {}).get("productFileList") or []:
                     docs = {}
@@ -1237,6 +1237,103 @@ def metlife(client: PoliteClient, log) -> list[dict]:
     return rows
 
 
+# --------------------------------------------------------------------------- 하나생명
+HANALIFE = "https://www.hanalife.co.kr"
+_HL_PERIOD = re.compile(r"(\d{4}\.\d{2}\.\d{2})\s*-\s*(\d{4}\.\d{2}\.\d{2})?")
+
+
+def hanalife(client: PoliteClient, log) -> list[dict]:
+    """전체상품 목록(/anm/product/allProduct.do) 판매(status=on)·판매중지(off) 각 1회: 페이지 나눔 없이
+    상품명(rowspan)과 판매기간 행이 모두 들어 있다. 판매 탭만 '상품요약서' 열이 있어 열 이름으로 문서 종류를 정한다.
+    robots.txt 는 없다(404, 2026-12-21 확인)."""
+    kinds = {"상품요약서": "summary", "사업방법서": "method", "보험약관": "terms"}
+    rows = []
+    for status, on in (("on", True), ("off", False)):
+        _, _, b = client.request(f"{HANALIFE}/anm/product/allProduct.do?status={status}", timeout=120)
+        h = b.decode("utf-8", "ignore")
+        if "시스템 점검" in h[:2000] or "<tbody>" not in h:
+            raise Throttled(f"하나생명 목록 없음(점검 중일 수 있음): status={status}")
+        head = h[h.find("<thead>"):h.find("</thead>")]
+        doc_cols = [kinds.get(_strip(c)) for c in re.findall(r"<th[^>]*>(.*?)</th>", head, re.S)][4:]
+        body = h[h.find("<tbody>"):h.find("</tbody>")]
+        target = group = name = None
+        n = 0
+        for tr in re.findall(r"<tr>(.*?)</tr>", body, re.S):
+            cells = re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)
+            per = next((i for i, c in enumerate(cells) if _HL_PERIOD.search(_strip(c))), None)
+            if per is None:
+                continue
+            if per == 3:                       # 상품 첫 행: 대상·분류·상품명이 함께 온다
+                target, group, name = (_strip(c) for c in cells[:3])
+            m = _HL_PERIOD.search(_strip(cells[per]))
+            docs = {}
+            for kind, cell in zip(doc_cols, cells[per + 1:]):
+                a = re.search(r'href="(/[^"]+)"', cell)
+                if kind and a:
+                    docs[kind] = {"url": HANALIFE + html.unescape(a.group(1))}
+            end = ymd(m.group(2))
+            rows.append({"insurer_id": "insurer-031", "product_code": None, "product_name": name,
+                         "line": target, "category": group, "sale_start": ymd(m.group(1)), "sale_end": end,
+                         "on_sale": on and end is None, "docs": docs})
+            n += 1
+        log(f"하나생명 {'판매' if on else '판매중지'}: {n}행")
+    return rows
+
+
+# --------------------------------------------------------------------------- ABL생명
+ABL = "https://www.abllife.co.kr"
+_ABL_PERIOD = re.compile(r"(\d{4}\.\d{2}\.\d{2})\s*~\s*(\d{4}\.\d{2}\.\d{2}|현재)?")
+_ABL_KIND = {"사업방법서": "method", "상품요약서": "summary", "약관": "terms"}
+
+
+def abllife(client: PoliteClient, log) -> list[dict]:
+    """전체상품 공시: 판매(whlPrdt1/1x)·판매중지(whlPrdt2/2x) 분류 화면에서 상품 목록을 읽고,
+    상품 상세(whlPrdt?page=<id>)마다 판매기간 행과 사업방법서·상품요약서·약관 PDF 링크를 읽는다(상품 수만큼 요청).
+    robots.txt 주소가 HTML 첫 화면을 돌려줘 규칙이 없다(2026-12-21 확인)."""
+    rows = []
+    seen: set[str] = set()
+    for tab, on in (("1", True), ("2", False)):
+        first = f"{ABL}/st/pban/prdtPban/whlPrdt/whlPrdt{tab}/whlPrdt{tab}1?page=index"
+        _, _, b = client.request(first, timeout=120)
+        h = b.decode("utf-8", "ignore")
+        cats = dict.fromkeys(re.findall(rf'href="(/st/pban/prdtPban/whlPrdt/whlPrdt{tab}/whlPrdt{tab}\d\?page=index)"', h))
+        if not cats:
+            raise Throttled(f"ABL생명 분류 목록 없음: {first}")
+        for path in cats:
+            if path not in first:
+                _, _, b = client.request(ABL + path, timeout=120)
+                h = b.decode("utf-8", "ignore")
+            t = re.search(r'<h2 class="title">(.*?)</h2>', h, re.S)
+            cat = _strip(t.group(1)) if t else None
+            prods = re.findall(r'href="/st/pban/prdtPban/whlPrdt\?page=([\w]+)">\s*<span class="subject">(.*?)</span>', h, re.S)
+            n = 0
+            for pid, pname in prods:
+                if pid in seen:
+                    continue
+                seen.add(pid)
+                _, _, d = client.request(f"{ABL}/st/pban/prdtPban/whlPrdt?page={pid}", timeout=120)
+                dh = d.decode("utf-8", "ignore")
+                tb = dh[dh.find("판매기간, 사업방법서"):]
+                tb = tb[tb.find("<tbody>"):tb.find("</tbody>")]
+                for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", tb, re.S):
+                    per = _ABL_PERIOD.search(_strip(tr))
+                    if not per:
+                        continue
+                    docs = {}
+                    for href, label in re.findall(r'href="(/cms/[^"]+)"[^>]*>.*?<span>([^<]+)</span>', tr, re.S):
+                        k = _ABL_KIND.get(label.strip())
+                        if k and k not in docs:
+                            docs[k] = {"url": ABL + html.unescape(href)}
+                    end = ymd(per.group(2)) if per.group(2) and per.group(2) != "현재" else None
+                    rows.append({"insurer_id": "insurer-026", "product_code": pid, "product_name": _strip(pname),
+                                 "line": "판매" if on else "판매중지", "category": cat,
+                                 "sale_start": ymd(per.group(1)), "sale_end": end,
+                                 "on_sale": on and end is None, "docs": docs})
+                    n += 1
+            log(f"ABL생명 {'판매' if on else '판매중지'}·{cat}: 상품 {len(prods)}개, {n}행")
+    return rows
+
+
 # 문서 GET 경로를 줄여 저장할 때 붙일 호스트(카탈로그의 "base")
 BASES = {
     "insurer-001": "https://www.samsungfire.com",
@@ -1258,6 +1355,8 @@ BASES = {
     "insurer-032": CARDIF,
     "insurer-027": IMLIFE,
     "insurer-017": METLIFE,
+    "insurer-031": HANALIFE,
+    "insurer-026": ABL,
 }
 
 ADAPTERS = {
@@ -1280,6 +1379,8 @@ ADAPTERS = {
     "insurer-032": cardif,
     "insurer-027": imlife,
     "insurer-017": metlife,
+    "insurer-031": hanalife,
+    "insurer-026": abllife,
 }
 
 
