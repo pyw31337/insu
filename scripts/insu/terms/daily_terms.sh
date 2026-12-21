@@ -24,8 +24,8 @@ if [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ] && git fetch -q origin main
 fi
 
 # 긴 카탈로그는 한 번에 하나씩 순환한다. 개별 어댑터는 체크포인트와 요청 간격을 사용한다.
-CATALOGS=(insurer-001 insurer-002 insurer-004 insurer-005 insurer-007 insurer-008 insurer-014 insurer-015 insurer-011 insurer-012 insurer-016 insurer-017 insurer-019 insurer-021 insurer-022 insurer-027 insurer-030 insurer-032 insurer-026 insurer-031)
-PDF_SOURCES=(insurer-001 insurer-002 insurer-004 insurer-007 insurer-008 insurer-015 insurer-011 insurer-012 insurer-016 insurer-017 insurer-019 insurer-021 insurer-022 insurer-030 insurer-032 insurer-026 insurer-031)
+CATALOGS=(insurer-001 insurer-002 insurer-004 insurer-005 insurer-007 insurer-008 insurer-014 insurer-015 insurer-011 insurer-012 insurer-016 insurer-017 insurer-019 insurer-021 insurer-022 insurer-027 insurer-030 insurer-032 insurer-026 insurer-031 insurer-023)
+PDF_SOURCES=(insurer-001 insurer-002 insurer-004 insurer-007 insurer-008 insurer-015 insurer-011 insurer-012 insurer-016 insurer-017 insurer-019 insurer-021 insurer-022 insurer-030 insurer-032 insurer-026 insurer-031 insurer-023)
 DAY_OF_YEAR="$(date +%j | sed 's/^0*//')"
 [ -n "$DAY_OF_YEAR" ] || DAY_OF_YEAR=0
 CATALOG_INDEX=$((DAY_OF_YEAR % ${#CATALOGS[@]}))
@@ -33,6 +33,7 @@ PDF_INDEX=$((DAY_OF_YEAR % ${#PDF_SOURCES[@]}))
 CATALOG_ID="${CATALOGS[$CATALOG_INDEX]}"
 PDF_ID="${PDF_SOURCES[$PDF_INDEX]}"
 PDF_LIMIT="${INSU_TERMS_DAILY_LIMIT:-15}"
+CORE_LIMIT="${INSU_TERMS_CORE_LIMIT:-5}"   # 우선 분야 원문: 모든 원문 수집처에서 곳당 하루 N건
 
 echo "[terms] 오늘 카탈로그: $CATALOG_ID · 원문 PDF: $PDF_ID (최대 $PDF_LIMIT건)"
 python3 scripts/insu/terms/collect_catalog.py "$CATALOG_ID" || echo "[terms] 카탈로그 수집 실패; 직전 결과를 보존"
@@ -42,6 +43,13 @@ python3 scripts/insu/terms/mirror_catalog_to_vault.py
 
 python3 scripts/insu/terms/fetch_terms.py --insurer "$PDF_ID" --limit "$PDF_LIMIT" || \
   echo "[terms] 원문 일부 실패; 성공한 PDF와 체크포인트는 유지"
+# 우선 분야(실손·3대진단 등)는 보험사마다 조금씩 매일 받는다 — 한 사이트에 몰리지 않게 곳당 CORE_LIMIT 건
+if [ "$CORE_LIMIT" -gt 0 ]; then
+  for SRC in "${PDF_SOURCES[@]}"; do
+    python3 scripts/insu/terms/fetch_terms.py --insurer "$SRC" --limit "$CORE_LIMIT" --core-only || \
+      echo "[terms] $SRC 우선 분야 원문 일부 실패; 다음 실행에서 다시 시도"
+  done
+fi
 python3 -c 'from scripts.insu.terms.collect_catalog import refresh_summary; refresh_summary()'
 python3 scripts/insu/terms/validate_catalog.py
 python3 scripts/insu/terms/mirror_catalog_to_vault.py

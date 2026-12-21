@@ -645,7 +645,7 @@ _AIG_DOCS = (("clauFileId", "clauFileSeqn", "terms"), ("bzMthdFileId", "bzMthdFi
 
 
 def aig(client: PoliteClient, log) -> list[dict]:
-    """공시 JSON(bomservice DPWOS002): 판매(Y)·판매중지(N) × 대분류 01·02·04(03 은 비어 있음) 6회."""
+    """공시 JSON(bomservice DPWOS002): 판매(Y)·판매중지(N) × 대분류 01~04 8회(03 은 지금 비어 있지만 생길 수 있어 함께 조회)."""
     rows = []
     for use in ("Y", "N"):
         for lrg in ("01", "02", "03", "04"):
@@ -1002,18 +1002,16 @@ def idblife(client: PoliteClient, log) -> list[dict]:
                 no = re.search(r'href="(?:file|prov/sale)/(\d+)', cells)
                 if not no:
                     continue
-                st, en = _idb_period(period)
+                st, _ = _idb_period(period)
                 d = _idb_docs(no.group(1), False, "file/" + no.group(1) + "/1" in cells, "prov/sale/" in cells)
                 if f"file/{no.group(1)}/2" in cells:
                     d["summary"] = {"url": f"{_IDB_P}file/{no.group(1)}/2"}
                 rows.append({"insurer_id": "insurer-019", "product_code": None, "product_name": html.unescape(name),
                              "line": f"{gname}·{typ.strip()}", "category": sub.strip() or typ.strip(),
                              "variant": gname if g != "1" else None,     # 같은 상품이 개인·방카 채널에 따로 공시된다
-                             "sale_start": st, "sale_end": None, "on_sale": True, "docs": d,
-                             "_end_shown": en})
+                             # 판매상품 화면의 종료일은 현재 공시 주기(월말)라 쓰지 않고 판매 중으로 둔다
+                             "sale_start": st, "sale_end": None, "on_sale": True, "docs": d})
             page += 1
-    for r in rows:      # 판매상품 화면의 종료일은 현재 공시 주기(월말)라 판매 중으로 둔다
-        r.pop("_end_shown", None)
     log(f"DB생명 판매상품: {len(rows)}행")
 
     groups: dict[str, tuple] = {}
@@ -1097,8 +1095,9 @@ def chubblife(client: PoliteClient, log) -> list[dict]:
                 if not got:
                     break
                 for name, seq, typ in got:
-                    products[(seq, typ)] = {"name": html.unescape(name).strip(),
-                                            "line": _CHUBB_CATE.get(cate, "판매중지"), "sale": tab != "E"}
+                    # 판매·판매중지 목록에 모두 있으면 판매 목록(먼저 읽음)의 분류·판매 상태를 유지한다
+                    products.setdefault((seq, typ), {"name": html.unescape(name).strip(),
+                                                     "line": _CHUBB_CATE.get(cate, "판매중지"), "sale": tab != "E"})
                 page += 1
     log(f"처브라이프: 상품 {len(products)}개")
     rows = []

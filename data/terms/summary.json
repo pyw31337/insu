@@ -1,6 +1,6 @@
 {
  "schema": "letsinsu.terms_summary.v1",
- "updated_at": "2026-12-21T00:05:18+00:00",
+ "updated_at": "2026-12-21T00:55:30+00:00",
  "totals": {
   "insurers_collected": 21,
   "insurers_blocked": 11,
@@ -8,7 +8,7 @@
   "insurers_pending": 0,
   "versions": 91616,
   "products": 29841,
-  "fetched_terms": 314,
+  "fetched_terms": 316,
   "date_searchable": 90774,
   "undated_versions": 616,
   "invalid_periods": 226
@@ -483,7 +483,7 @@
    "products": 3127,
    "on_sale": 3112,
    "with_terms_pdf": 7963,
-   "fetched_terms": 0,
+   "fetched_terms": 2,
    "date_searchable": 7965,
    "undated_versions": 0,
    "invalid_periods": 0,
@@ -580,7 +580,7 @@
   "insurer-030": {
    "insurer": "처브라이프",
    "status": "collected",
-   "collected_at": "2026-12-20T05:36:10+00:00",
+   "collected_at": "2026-12-21T00:55:29+00:00",
    "versions": 1063,
    "products": 160,
    "on_sale": 29,
@@ -652,8 +652,8 @@
   }
  },
  "http_last_run": {
-  "requests": 508,
-  "ok": 507,
+  "requests": 185,
+  "ok": 185,
   "errors": 0,
   "robots_blocked": 0
  }

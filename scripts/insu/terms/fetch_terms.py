@@ -108,6 +108,8 @@ def main() -> int:
     ap.add_argument("--insurer", action="append", help="insurer-001 등(여러 번 가능). 없으면 카탈로그 전체")
     ap.add_argument("--limit", type=int, default=int(os.environ.get("INSU_TERMS_DAILY_LIMIT", "60")))
     ap.add_argument("--kind", default="terms", choices=["terms", "method", "summary"])
+    ap.add_argument("--core-only", action="store_true",
+                    help="우선 분야(실손·3대진단·배상책임·자동차운전자·치매간병) 버전만 받는다")
     args = ap.parse_args()
 
     files = [CATALOG_DIR / f"{i}.json" for i in args.insurer] if args.insurer else \
@@ -118,7 +120,10 @@ def main() -> int:
         for v in cat["versions"]:
             doc = (v.get("docs") or {}).get(args.kind)
             if doc and not (v.get("fetched") or {}).get(args.kind):
-                queue.append((priority(v), p, v))
+                pr = priority(v)
+                if args.core_only and pr[0] == 99:
+                    continue
+                queue.append((pr, p, v))
     queue = spread_by_year(queue, args.limit)
     print(f"대기 {len(queue)}건(할당 {args.limit}) · 원본 저장: {raw_root()}")
 
