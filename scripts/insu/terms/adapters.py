@@ -1265,16 +1265,25 @@ def hanalife(client: PoliteClient, log) -> list[dict]:
             if per == 3:                       # 상품 첫 행: 대상·분류·상품명이 함께 온다
                 target, group, name = (_strip(c) for c in cells[:3])
             m = _HL_PERIOD.search(_strip(cells[per]))
-            docs = {}
+            base, terms = {}, []
             for kind, cell in zip(doc_cols, cells[per + 1:]):
-                a = re.search(r'href="(/[^"]+)"', cell)
-                if kind and a:
-                    docs[kind] = {"url": HANALIFE + html.unescape(a.group(1))}
+                links = [html.unescape(a) for a in re.findall(r'href="(/[^"]+)"', cell)]
+                if kind == "terms":
+                    terms = links          # 한 판매기간에 약관 파일이 둘 이상(seq=2…)이면 종별로 따로 남긴다
+                elif kind and links:
+                    base[kind] = {"url": HANALIFE + links[0]}
             end = ymd(m.group(2))
-            rows.append({"insurer_id": "insurer-031", "product_code": None, "product_name": name,
-                         "line": target, "category": group, "sale_start": ymd(m.group(1)), "sale_end": end,
-                         "on_sale": on and end is None, "docs": docs})
-            n += 1
+            for i, q in enumerate(terms or [None]):
+                docs = dict(base) if i == 0 else {}
+                if q:
+                    docs["terms"] = {"url": HANALIFE + q}
+                seq = re.search(r"seq=(\d+)", q or "")
+                rows.append({"insurer_id": "insurer-031", "product_code": None, "product_name": name,
+                             "line": target, "category": group,
+                             "variant": f"약관{seq.group(1)}" if seq and seq.group(1) != "1" else None,
+                             "sale_start": ymd(m.group(1)), "sale_end": end,
+                             "on_sale": on and end is None, "docs": docs})
+                n += 1
         log(f"하나생명 {'판매' if on else '판매중지'}: {n}행")
     return rows
 

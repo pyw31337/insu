@@ -1,15 +1,15 @@
 {
  "schema": "letsinsu.terms_summary.v1",
- "updated_at": "2026-12-21T00:55:30+00:00",
+ "updated_at": "2026-12-21T00:58:11+00:00",
  "totals": {
   "insurers_collected": 21,
   "insurers_blocked": 11,
   "insurers_in_progress": 0,
   "insurers_pending": 0,
-  "versions": 91616,
+  "versions": 91687,
   "products": 29841,
   "fetched_terms": 316,
-  "date_searchable": 90774,
+  "date_searchable": 90845,
   "undated_versions": 616,
   "invalid_periods": 226
  },
@@ -605,23 +605,23 @@
   "insurer-031": {
    "insurer": "하나생명",
    "status": "collected",
-   "collected_at": "2026-12-20T23:55:56+00:00",
-   "versions": 1516,
+   "collected_at": "2026-12-21T00:58:11+00:00",
+   "versions": 1587,
    "products": 301,
-   "on_sale": 39,
-   "with_terms_pdf": 1514,
+   "on_sale": 40,
+   "with_terms_pdf": 1585,
    "fetched_terms": 3,
-   "date_searchable": 1516,
+   "date_searchable": 1587,
    "undated_versions": 0,
    "invalid_periods": 0,
    "earliest_sale_start": "2001-07-01",
    "latest_sale_start": "2026-11-17",
    "topics": {
-    "연금·저축": 643,
-    "상해·질병": 325,
-    "종신·정기": 222,
-    "기타": 187,
-    "암·3대진단": 129,
+    "연금·저축": 660,
+    "상해·질병": 335,
+    "종신·정기": 233,
+    "기타": 215,
+    "암·3대진단": 139,
     "치매·간병": 45,
     "치아": 16
    },
@@ -652,8 +652,8 @@
   }
  },
  "http_last_run": {
-  "requests": 185,
-  "ok": 185,
+  "requests": 2,
+  "ok": 2,
   "errors": 0,
   "robots_blocked": 0
  }
