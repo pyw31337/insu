@@ -670,63 +670,79 @@ def main() -> int:
                                                  "source": res["source"]})
         b["products"].extend(res["products"])
 
+    def run_source(name: str, fn) -> dict | None:
+        """원천 하나가 접속 오류로 죽어도 나머지 원천 수집은 계속한다."""
+        try:
+            return fn()
+        except Exception as e:  # noqa: BLE001
+            log(f"[{name}] 수집 실패: {type(e).__name__}: {e}")
+            result["sources"][name] = {"error": f"{type(e).__name__}: {e}"}
+            return None
+
     if not wanted or "hyundai" in wanted:
         if not KR_DISCLOSURE:
             log("! kr_disclosure 모듈을 불러오지 못해 현대해상 수집을 건너뜀")
         else:
-            r = harvest_hyundai(s, limit_products=args.limit_products, max_resolve=args.max_resolve)
-            add_products(r)
-            result["sources"]["hyundai"] = {"products": len(r["products"]), **(r.get("stats") or {})}
+            r = run_source("hyundai", lambda: harvest_hyundai(s, limit_products=args.limit_products, max_resolve=args.max_resolve))
+            if r:
+                add_products(r)
+                result["sources"]["hyundai"] = {"products": len(r["products"]), **(r.get("stats") or {})}
 
     if not wanted or "heungkuk" in wanted:
         if KR_DISCLOSURE:
-            r = harvest_heungkuk(s)
-            add_products(r)
-            result["sources"]["heungkuk"] = {"products": len(r["products"]), **(r.get("stats") or {})}
+            r = run_source("heungkuk", lambda: harvest_heungkuk(s))
+            if r:
+                add_products(r)
+                result["sources"]["heungkuk"] = {"products": len(r["products"]), **(r.get("stats") or {})}
 
     if not wanted or "mg" in wanted:
         if KR_DISCLOSURE:
-            r = harvest_mg(s)
-            add_products(r)
-            result["sources"]["mg"] = {"products": len(r["products"]), **(r.get("stats") or {})}
+            r = run_source("mg", lambda: harvest_mg(s))
+            if r:
+                add_products(r)
+                result["sources"]["mg"] = {"products": len(r["products"]), **(r.get("stats") or {})}
 
     if not wanted or "knia" in wanted:
-        r = harvest_knia(s)
-        assoc_items += r["items"]
-        assoc_sources += r["sources"]
-        result["blocked"] += r["blocked"]
-        result["sources"]["knia"] = {"items": len(r["items"]), "blocked": len(r["blocked"])}
+        r = run_source("knia", lambda: harvest_knia(s))
+        if r:
+            assoc_items += r["items"]
+            assoc_sources += r["sources"]
+            result["blocked"] += r["blocked"]
+            result["sources"]["knia"] = {"items": len(r["items"]), "blocked": len(r["blocked"])}
 
     if not wanted or "kpub" in wanted:
-        r = harvest_kpub(s, targets, max_pages)
-        result["blocked"] += r["blocked"]
-        name_to_target = {t["insurer"]: t for t in targets}
-        for name, docs in r["docs_by_insurer"].items():
-            t = name_to_target.get(name)
-            if t:
-                docs_by_insurer.setdefault(t["id"], {"insurer": t["insurer"], "docs": []})["docs"].extend(docs)
-        result["sources"]["kpub"] = {"insurers": len(r["docs_by_insurer"]),
-                                     "docs": sum(len(v) for v in r["docs_by_insurer"].values())}
+        r = run_source("kpub", lambda: harvest_kpub(s, targets, max_pages))
+        if r:
+            result["blocked"] += r["blocked"]
+            name_to_target = {t["insurer"]: t for t in targets}
+            for name, docs in r["docs_by_insurer"].items():
+                t = name_to_target.get(name)
+                if t:
+                    docs_by_insurer.setdefault(t["id"], {"insurer": t["insurer"], "docs": []})["docs"].extend(docs)
+            result["sources"]["kpub"] = {"insurers": len(r["docs_by_insurer"]),
+                                         "docs": sum(len(v) for v in r["docs_by_insurer"].values())}
 
     if not wanted or "insmarket" in wanted:
         if KR_DISCLOSURE:
-            r = harvest_insmarket_catalog(s)
-            result["sources"]["insmarket"] = {"items": len(r.get("items") or []),
-                                              **(r.get("stats") or {})}
-            if r.get("items") and not args.dry_run:
-                (DATA / "insu" / "insmarket_products.json").write_text(
-                    json.dumps({"collected_at": kst(), "source": r["source"],
-                                "source_url": r["source_url"], "items": r["items"]},
-                               ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            r = run_source("insmarket", lambda: harvest_insmarket_catalog(s))
+            if r:
+                result["sources"]["insmarket"] = {"items": len(r.get("items") or []),
+                                                  **(r.get("stats") or {})}
+                if r.get("items") and not args.dry_run:
+                    (DATA / "insu" / "insmarket_products.json").write_text(
+                        json.dumps({"collected_at": kst(), "source": r["source"],
+                                    "source_url": r["source_url"], "items": r["items"]},
+                                   ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         else:
-            r = harvest_insmarket(s, max_pages)  # 이전 방식(문서 링크 크롤) — 실패 시 0건
-            result["blocked"] += r["blocked"]
-            result["sources"]["insmarket"] = {"pages": len(r["visited"]), "docs": len(r["docs"])}
-            # 예전 방식에서 찾은 문서는 보험사 귀속이 없어 문서함에 넣지 않고 별도 기록만 한다
-            if r["docs"] and not args.dry_run:
-                (DATA / "insu" / "insmarket_docs.json").write_text(
-                    json.dumps({"collected_at": kst(), "documents": r["docs"]}, ensure_ascii=False, indent=1) + "\n",
-                    encoding="utf-8")
+            r = run_source("insmarket", lambda: harvest_insmarket(s, max_pages))  # 이전 방식(문서 링크 크롤) — 실패 시 0건
+            if r:
+                result["blocked"] += r["blocked"]
+                result["sources"]["insmarket"] = {"pages": len(r["visited"]), "docs": len(r["docs"])}
+                # 예전 방식에서 찾은 문서는 보험사 귀속이 없어 문서함에 넣지 않고 별도 기록만 한다
+                if r["docs"] and not args.dry_run:
+                    (DATA / "insu" / "insmarket_docs.json").write_text(
+                        json.dumps({"collected_at": kst(), "documents": r["docs"]}, ensure_ascii=False, indent=1) + "\n",
+                        encoding="utf-8")
 
     if not wanted or "compare" in wanted:
         # 금감원 상품 비교공시 두 원천(보험다모아 표준조건 보험료 · 생손보험협회 공시이율/해지환급금/사업비)
@@ -753,20 +769,22 @@ def main() -> int:
             log(f"[비교공시] 실패: {type(e).__name__}: {e}")
 
     if not wanted or "insurers" in wanted:
-        r = harvest_insurers(s, targets, max_pages)
-        for iid, v in r["docs_by_insurer"].items():
-            docs_by_insurer.setdefault(iid, {"insurer": v["insurer"], "docs": []})["docs"].extend(v["docs"])
-        result["sources"]["insurers"] = {"insurers": len(r["docs_by_insurer"]),
-                                         "failed": len(r["failed"]),
-                                         "docs": sum(len(v["docs"]) for v in r["docs_by_insurer"].values())}
+        r = run_source("insurers", lambda: harvest_insurers(s, targets, max_pages))
+        if r:
+            for iid, v in r["docs_by_insurer"].items():
+                docs_by_insurer.setdefault(iid, {"insurer": v["insurer"], "docs": []})["docs"].extend(v["docs"])
+            result["sources"]["insurers"] = {"insurers": len(r["docs_by_insurer"]),
+                                             "failed": len(r["failed"]),
+                                             "docs": sum(len(v["docs"]) for v in r["docs_by_insurer"].values())}
 
     if (not wanted or "playwright" in wanted) and any(t["id"] in PLAYWRIGHT_HINT for t in targets):
         pw_targets = [t for t in targets if t["id"] in PLAYWRIGHT_HINT]
-        r = harvest_playwright(pw_targets, max_pages)
-        for iid, v in r["docs_by_insurer"].items():
-            docs_by_insurer.setdefault(iid, {"insurer": v["insurer"], "docs": []})["docs"].extend(v["docs"])
-        result["sources"]["playwright"] = {"insurers": len(r["docs_by_insurer"]),
-                                            "failed": len(r["failed"])}
+        r = run_source("playwright", lambda: harvest_playwright(pw_targets, max_pages))
+        if r:
+            for iid, v in r["docs_by_insurer"].items():
+                docs_by_insurer.setdefault(iid, {"insurer": v["insurer"], "docs": []})["docs"].extend(v["docs"])
+            result["sources"]["playwright"] = {"insurers": len(r["docs_by_insurer"]),
+                                                "failed": len(r["failed"])}
 
     # ---- 병합
     merged = {}
