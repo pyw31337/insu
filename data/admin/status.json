@@ -3,10 +3,10 @@
  "service_id": "insu",
  "service_name": "렛츠인슈",
  "repo": "pyw31337/insu",
- "generated_at": "2026-12-20T21:34:36+00:00",
+ "generated_at": "2026-12-21T05:36:40+00:00",
  "build": {
-  "id": "cdda10c5feb8",
-  "built_at": "2026-12-20T21:34:36+00:00"
+  "id": "7b15a7c6844a",
+  "built_at": "2026-12-21T05:36:40+00:00"
  },
  "overall": {
   "level": "ok",
@@ -18,7 +18,7 @@
   {
    "key": "documents",
    "label": "보험 문서",
-   "value": 8904,
+   "value": 8925,
    "unit": "건",
    "note": null
   },
@@ -50,10 +50,10 @@
    "label": "보험 문서 색인",
    "paths": "data/insu_document_index.json",
    "files": 1,
-   "bytes": 14246472,
-   "records": 8904,
-   "last_at": "2026-12-19T22:07:20+00:00",
-   "age_hours": 23.5,
+   "bytes": 14279276,
+   "records": 8925,
+   "last_at": "2026-12-20T22:09:24+00:00",
+   "age_hours": 7.5,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -67,7 +67,7 @@
    "bytes": 10036,
    "records": 32,
    "last_at": "2026-12-21T06:01:58.436750+09:00",
-   "age_hours": 0.5,
+   "age_hours": 8.6,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -81,7 +81,7 @@
    "bytes": 173542,
    "records": null,
    "last_at": "2026-12-21T06:00:20.519906+09:00",
-   "age_hours": 0.6,
+   "age_hours": 8.6,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -95,7 +95,7 @@
    "bytes": 188416,
    "records": 16,
    "last_at": "2026-12-20T21:02:02Z",
-   "age_hours": 0.5,
+   "age_hours": 8.6,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -109,7 +109,7 @@
    "bytes": 188416,
    "records": 326,
    "last_at": "2026-12-20T21:02:02Z",
-   "age_hours": 0.5,
+   "age_hours": 8.6,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -123,7 +123,7 @@
    "bytes": 31205,
    "records": 16,
    "last_at": "2026-12-05T19:26:35.057947+09:00",
-   "age_hours": 371.1,
+   "age_hours": 379.2,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -137,7 +137,7 @@
    "bytes": 13193,
    "records": 11,
    "last_at": "2026-12-21T06:01:59.176844+09:00",
-   "age_hours": 0.5,
+   "age_hours": 8.6,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -151,7 +151,7 @@
    "bytes": 46114,
    "records": 16,
    "last_at": "2026-12-07T06:47:51+09:00",
-   "age_hours": 335.8,
+   "age_hours": 343.8,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -165,7 +165,7 @@
    "bytes": 11458,
    "records": 4,
    "last_at": "2026-11-18T13:29:00+09:00",
-   "age_hours": 785.1,
+   "age_hours": 793.1,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -178,13 +178,13 @@
    "id": "documents",
    "label": "보험 문서 색인 — 열림·건수",
    "ok": true,
-   "detail": "8,904건 · 1개 파일"
+   "detail": "8,925건 · 1개 파일"
   },
   {
    "id": "documents-fresh",
    "label": "보험 문서 색인 — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 24시간 전"
+   "detail": "마지막 커밋 8시간 전"
   },
   {
    "id": "providers",
@@ -196,7 +196,7 @@
    "id": "providers-fresh",
    "label": "보험사 목록 — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 0시간 전"
+   "detail": "마지막 커밋 9시간 전"
   },
   {
    "id": "intel",
@@ -208,7 +208,7 @@
    "id": "intel-fresh",
    "label": "금감원·실시간 인텔 — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 1시간 전"
+   "detail": "마지막 커밋 9시간 전"
   },
   {
    "id": "claim-rules",
@@ -250,7 +250,7 @@
    "id": "obs",
    "label": "관측 원장(허브가 읽는 파일) 형식",
    "ok": true,
-   "detail": "schema=lets_observability_v1 · run_id=insu-20261220T210202Z"
+   "detail": "schema=lets_observability_v1 · run_id=insu-20261220T220952Z"
   }
  ],
  "coverage": [],
@@ -260,12 +260,12 @@
     "status": "success",
     "ok": 389,
     "external_fetched": 389,
-    "ledger_verified": 8947,
+    "ledger_verified": 8968,
     "artifact": true
    },
    "analyze": {
     "status": "success",
-    "ok": 8973,
+    "ok": 8994,
     "detail": "Official insurer document index & law precedent/bill cross-links"
    },
    "quality": {
@@ -278,33 +278,33 @@
     "artifact": true
    }
   },
-  "last_success_at": "2026-12-20T21:02:02.418077+00:00",
-  "age_hours": 0.5,
-  "observed_at": "2026-12-20T21:02:02.418077+00:00",
-  "run_id": "insu-20261220T210202Z",
+  "last_success_at": "2026-12-20T22:09:52.240145+00:00",
+  "age_hours": 7.4,
+  "observed_at": "2026-12-20T22:09:52.240145+00:00",
+  "run_id": "insu-20261220T220952Z",
   "counts": {
-   "records": 9336,
+   "records": 9357,
    "external_fetched": 389,
    "fss_live_notices": 320,
    "insurers_catalog": 32,
-   "official_policy_docs": 8904,
+   "official_policy_docs": 8925,
    "law_crosslinked_precedents": 29,
    "law_crosslinked_bills": 40,
    "curated_claim_terms": 11,
-   "published_total": 9336,
+   "published_total": 9357,
    "increment": 0
   }
  },
  "workflow_filter": "Ingestion|Deploy",
  "issues": [],
  "storage": {
-  "bytes": 290128255,
+  "bytes": 292709051,
   "limit_bytes": 1000000000,
   "breakdown": {
    "청구 규칙 원장 DB": 188416,
-   "수집 자료(JSON)": 14967606,
+   "수집 자료(JSON)": 15000385,
    "관측": 1542,
-   "기타": 274970691
+   "기타": 277518708
   }
  },
  "links": {
