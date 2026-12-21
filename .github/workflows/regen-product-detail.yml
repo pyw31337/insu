@@ -37,7 +37,11 @@ jobs:
         run: |
           set -euo pipefail
           # insu-archive 브랜치는 413 으로 받을 수 없어 동결됨 — 원문은 R2 공개 URL 에서 내려받는다(docs/ARCHIVE_R2.md)
-          python3 scripts/insu/pull_archive.py
+          # 일시 오류(레이트리밋)로 일부가 실패해도 이미 받은 파일은 건너뛰므로 재시도하면 이어서 받는다
+          for i in 1 2 3 4; do
+            python3 scripts/insu/pull_archive.py --workers 6 && break
+            echo "재시도 $i"; sleep 20
+          done
           python3 scripts/insu/pull_archive.py --verify
           ls data/insu/document_text | wc -l
           python3 scripts/qa/test_product_detail.py
