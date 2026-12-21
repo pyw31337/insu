@@ -1,7 +1,7 @@
 {
  "schema": "letsinsu.type_coverage.v2",
- "updated_at": "2026-12-20T22:09:24+00:00",
- "source_updated_at": "2026-12-20T00:07:40+00:00",
+ "updated_at": "2026-12-21T22:15:03+00:00",
+ "source_updated_at": "2026-12-21T06:39:10+00:00",
  "population": {
   "basis": "screen_products",
   "source": "data/site/list/all.json",
@@ -17,9 +17,9 @@
   "products": 4961,
   "categorized": 3385,
   "other": 1576,
-  "versions": 27844,
-  "documents": 8904,
-  "indexed_docs": 8773,
+  "versions": 27862,
+  "documents": 8925,
+  "indexed_docs": 8794,
   "insurers": 27
  },
  "categories": [
@@ -29,7 +29,7 @@
    "short": "실손",
    "products": 80,
    "versions": 611,
-   "documents": 597,
+   "documents": 602,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -1531,7 +1531,7 @@
    "short": "종합건강",
    "products": 908,
    "versions": 4328,
-   "documents": 1163,
+   "documents": 1167,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -1736,6 +1736,26 @@
    ],
    "doc_samples": [
     {
+     "insurer": "AIG손해보험",
+     "title": "무배당 AIG 보장 든든 건강보험II2604(1종) · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/0b07655b9866ed1676d065c2846b93b6f392ca84170682adcbe3aed318e4a37b.txt",
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=477954&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 118998,
+     "indexed_at": "2026-12-20T22:08:00+00:00"
+    },
+    {
+     "insurer": "AIG손해보험",
+     "title": "무배당 AIG 보장 든든 건강보험II2604(1종) · 보험약관 · 2026-04-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/308f31b4420ed1995222ebb5339f2c2745611f589db9fef85dc1c2bd8d34559e.txt",
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=454244&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 121201,
+     "indexed_at": "2026-12-20T22:06:35+00:00"
+    },
+    {
      "insurer": "삼성화재",
      "title": "무배당 삼성화재 간편보험 더든든 내건강지킴이100세(2610.1) 1종(납입면제, 해약환급금 미지급형Ⅱ) · 보험약관 · 2026-10-12",
      "kind": "policy_terms",
@@ -1794,26 +1814,6 @@
      "source_url": "https://www.samsungfire.com/publication/pdf/ZPB416070_0_20261012_file1.pdf",
      "text_chars": 150000,
      "indexed_at": "2026-12-19T22:04:15+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 3N5 간편건강보험2604(3종, 355간편고지형) · 보험약관 · 2026-04-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f5eaba847450a6ffa4588dc8814529869591ffd47b187a2fe20faebec230a300.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=454189&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-19T22:03:58+00:00"
-    },
-    {
-     "insurer": "라이나생명",
-     "title": "무배당간편고지하이클래스순환계질환Ⅱ주요치료특약(연1회한)(3.2.5)(해약환급금미지급형_갱신형) · 사업방법서 · 2026-10-01",
-     "kind": "business_method",
-     "kind_label": "사업방법서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/cb6dcfc431dc8fb679040d9e0a4a14e5a92c52cef65068312032655740fd11de.txt",
-     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/R02530001_1_B.pdf",
-     "text_chars": 679,
-     "indexed_at": "2026-12-18T00:37:29+00:00"
     }
    ]
   },
@@ -2233,7 +2233,7 @@
      "status": "판매중",
      "latest_start": "2026-07-01",
      "versions": 22,
-     "doc": ""
+     "doc": "https://www.samsungfire.com/publication/pdf/ZPB247070_0_20260701_file3.pdf"
     },
     {
      "insurer": "삼성화재",
@@ -2243,7 +2243,7 @@
      "status": "판매중",
      "latest_start": "2026-07-01",
      "versions": 15,
-     "doc": ""
+     "doc": "https://www.samsungfire.com/publication/pdf/ZPY003020_0_20260701_file3.pdf"
     }
    ],
    "doc_samples": [
@@ -2334,8 +2334,8 @@
    "name": "자동차보험",
    "short": "자동차",
    "products": 154,
-   "versions": 4427,
-   "documents": 329,
+   "versions": 4445,
+   "documents": 341,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -2366,107 +2366,177 @@
    "insurer_count": 6,
    "samples": [
     {
-     "insurer": "KB손해보험",
-     "insurer_id": "insurer-004",
-     "name": "KB플랫폼배달업자자동차보험",
-     "key": "d3da5f6e6c0dfd",
+     "insurer": "삼성화재",
+     "insurer_id": "insurer-001",
+     "name": "이륜자동차보험",
+     "key": "3daffcc4b11d50",
      "status": "판매중",
      "latest_start": "2026-12-11",
-     "versions": 26,
-     "doc": ""
+     "versions": 62,
+     "doc": "https://www.samsungfire.com/publication/pdf/vehicle/2026/12/20005_0_20261211_file3.pdf"
     },
     {
-     "insurer": "KB손해보험",
-     "insurer_id": "insurer-004",
-     "name": "KB종합자동차보험",
-     "key": "1b7ba79a1651b9",
+     "insurer": "삼성화재",
+     "insurer_id": "insurer-001",
+     "name": "이륜다이렉트자동차보험(TM/직판)",
+     "key": "58fc3ac336215a",
      "status": "판매중",
      "latest_start": "2026-12-11",
-     "versions": 60,
-     "doc": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=260701_summary.pdf"
+     "versions": 48,
+     "doc": "https://www.samsungfire.com/publication/pdf/vehicle/2026/12/20085_0_20261211_file3.pdf"
     },
     {
-     "insurer": "KB손해보험",
-     "insurer_id": "insurer-004",
-     "name": "KB전기자동차종합보험",
-     "key": "71a55ac81136db",
+     "insurer": "삼성화재",
+     "insurer_id": "insurer-001",
+     "name": "영업용애니카화물·특수자동차보험",
+     "key": "f3acdaf2f08f6a",
      "status": "판매중",
      "latest_start": "2026-12-11",
      "versions": 41,
-     "doc": ""
+     "doc": "https://www.samsungfire.com/publication/pdf/vehicle/2026/12/20062_0_20261211_file3.pdf"
     },
     {
-     "insurer": "KB손해보험",
-     "insurer_id": "insurer-004",
-     "name": "KB이륜자동차보험",
-     "key": "ca543b99d85d70",
+     "insurer": "삼성화재",
+     "insurer_id": "insurer-001",
+     "name": "영업용애니카화물·특수다이렉트자동차보험(TM/직판)",
+     "key": "6a42db5f68d42d",
      "status": "판매중",
      "latest_start": "2026-12-11",
-     "versions": 66,
-     "doc": ""
+     "versions": 37,
+     "doc": "https://www.samsungfire.com/publication/pdf/vehicle/2026/12/20092_0_20261211_file3.pdf"
     },
     {
-     "insurer": "KB손해보험",
-     "insurer_id": "insurer-004",
-     "name": "KB영업용자동차보험",
-     "key": "7af2680c7c2469",
-     "status": "판매중",
-     "latest_start": "2026-12-11",
-     "versions": 68,
-     "doc": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=260701_summary.pdf"
-    },
-    {
-     "insurer": "KB손해보험",
-     "insurer_id": "insurer-004",
-     "name": "KB업무용자동차보험",
-     "key": "18799c1424c0a7",
-     "status": "판매중",
-     "latest_start": "2026-12-11",
-     "versions": 151,
-     "doc": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=260701_summary.pdf"
-    },
-    {
-     "insurer": "KB손해보험",
-     "insurer_id": "insurer-004",
-     "name": "KB다이렉트종합자동차보험",
-     "key": "0ca10de4e015d1",
-     "status": "판매중",
-     "latest_start": "2026-12-11",
-     "versions": 50,
-     "doc": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=260701_summary.pdf"
-    },
-    {
-     "insurer": "KB손해보험",
-     "insurer_id": "insurer-004",
-     "name": "KB다이렉트이륜자동차보험",
-     "key": "fcf63a394a6516",
-     "status": "판매중",
-     "latest_start": "2026-12-11",
-     "versions": 18,
-     "doc": ""
-    },
-    {
-     "insurer": "KB손해보험",
-     "insurer_id": "insurer-004",
-     "name": "KB다이렉트영업용자동차보험",
-     "key": "d3dfbfb2e76b24",
+     "insurer": "삼성화재",
+     "insurer_id": "insurer-001",
+     "name": "영업용애니카버스·택시 자동차보험",
+     "key": "175d4244cf5a8a",
      "status": "판매중",
      "latest_start": "2026-12-11",
      "versions": 40,
-     "doc": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=260701_summary.pdf"
+     "doc": ""
     },
     {
-     "insurer": "KB손해보험",
-     "insurer_id": "insurer-004",
-     "name": "KB다이렉트업무용자동차보험",
-     "key": "fabe7e6d9f9017",
+     "insurer": "삼성화재",
+     "insurer_id": "insurer-001",
+     "name": "영업용애니카버스·택시 다이렉트자동차보험(TM/직판)",
+     "key": "aeb68c66df486b",
      "status": "판매중",
      "latest_start": "2026-12-11",
-     "versions": 111,
-     "doc": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=260701_summary.pdf"
+     "versions": 36,
+     "doc": ""
+    },
+    {
+     "insurer": "삼성화재",
+     "insurer_id": "insurer-001",
+     "name": "영업용애니카대여자동차보험",
+     "key": "9f676356c72721",
+     "status": "판매중",
+     "latest_start": "2026-12-11",
+     "versions": 45,
+     "doc": ""
+    },
+    {
+     "insurer": "삼성화재",
+     "insurer_id": "insurer-001",
+     "name": "영업용애니카대여다이렉트자동차보험(TM/직판)",
+     "key": "aee4a2269c05c5",
+     "status": "판매중",
+     "latest_start": "2026-12-11",
+     "versions": 41,
+     "doc": "https://www.samsungfire.com/publication/pdf/vehicle/2026/12/20093_0_20261211_file3.pdf"
+    },
+    {
+     "insurer": "삼성화재",
+     "insurer_id": "insurer-001",
+     "name": "영업용애니카건설기계자동차보험",
+     "key": "38b1cba21d4694",
+     "status": "판매중",
+     "latest_start": "2026-12-11",
+     "versions": 36,
+     "doc": "https://www.samsungfire.com/publication/pdf/vehicle/2026/12/20065_0_20261211_file3.pdf"
+    },
+    {
+     "insurer": "삼성화재",
+     "insurer_id": "insurer-001",
+     "name": "영업용애니카건설기계다이렉트자동차보험(TM/직판)",
+     "key": "44682c136fc7fd",
+     "status": "판매중",
+     "latest_start": "2026-12-11",
+     "versions": 32,
+     "doc": "https://www.samsungfire.com/publication/pdf/vehicle/2026/12/20095_0_20261211_file3.pdf"
     }
    ],
    "doc_samples": [
+    {
+     "insurer": "현대해상",
+     "title": "Hicar 다이렉트 개인용자동차보험 · 보험약관 · 2026-02-21",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/24b4bd396fcb1d44e5719d231e10663769e066b4cdf191ae8a6f8ced0bc63178.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202602/a1b00adbdd032f8a8b4293e7dc641dc0.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-20T22:09:13+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "Hicar 다이렉트 개인용자동차보험 · 보험약관 · 2026-02-16",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d5809f43bd1237b8c2bff15b2c35e7bb3eb8967c2cae98563f5db13ead9c6e77.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202602/f523cd75f840cd125aeccf2bc27cc687.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-20T22:08:48+00:00"
+    },
+    {
+     "insurer": "삼성화재",
+     "title": "영업용애니카화물·특수자동차보험 · 보험약관 · 2026-12-11",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/83beb6e753983efed0476d5d55d88efdaf8e385ad4045dcb848e74a9e0771fef.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/vehicle/2026/12/20062_0_20261211_file1.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-20T22:08:40+00:00"
+    },
+    {
+     "insurer": "삼성화재",
+     "title": "이륜다이렉트자동차보험 · 보험약관 · 2026-12-11",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/59d9932343c4625538864724a6eebb9aa4d2d4268c1c23933d402bdc1eca6a50.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/vehicle/2026/12/20075_0_20261211_file1.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-20T22:08:06+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "Hicar 개인용자동차보험 · 보험약관 · 2026-10-25",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/67dc9455b0760dfbb8f0988ad975d33c81a9630888bf83bad99291fc0f3e5262.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202610/79c3f356bca59e7a51af5bc76f64339c.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-20T22:07:07+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "Hicar 개인용자동차보험 · 보험약관 · 2026-08-21",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/1faf94df2a1c0df85a38522d66bb92b18d598092fcd15273adaf0746cd0b5618.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/5d5eb8167dd8638c3c97cb51842004dc.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-20T22:06:25+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "Hicar 개인용자동차보험 · 보험약관 · 2026-08-11",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8fabb82857890f2f770668bfbeb09c14bbcc814f466173428d81e809db292141.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/5aba67706b5529cdb5e053b0e659328c.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-20T22:06:17+00:00"
+    },
     {
      "insurer": "현대해상",
      "title": "Hicar 개인용자동차보험 · 보험약관 · 2026-07-28",
@@ -2476,76 +2546,6 @@
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/87c83d481344c21fbf6ea2107b77131e.pdf",
      "text_chars": 150000,
      "indexed_at": "2026-12-19T22:06:52+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "Hicar 개인용자동차보험 · 보험약관 · 2026-06-10",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/0db45a241554e4ff3a2add9335ee4c498f2078ec84ff502a5c6eba32afa6b0a9.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202606/fd2f1c7b6d1fd078d5a28ce8bee784c6.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-19T22:04:58+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "Hicar 개인용자동차보험 · 보험약관 · 2026-03-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/22d817dbc663fdaff8c3074efe36edbc5ef6eb5cb3d83dd564dabab1c1c10584.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202602/a86dfe988b7f9d3418f563a0f94e0c8f.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-19T22:04:14+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "Hicar 개인용자동차보험 · 보험약관 · 2026-02-21",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/dfdc4355cbccaeaa824702df6f407494eb28473b96919e1f8b10bd6fe1ddcb00.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202602/15c0c944f0dc7a8567ba0827ff8aa734.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-19T22:04:05+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "Hicar 원데이 자동차보험(구 Hicar 타임쉐어 자동차보험) · 보험약관 · 2026-11-30",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/809d420e03929911b0a36f69f085b5df42f3d533f6dccede61ea8f5e6abfceb0.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202611/48c544befeb6b9a63edd43853c34d3c5.pdf",
-     "text_chars": 106926,
-     "indexed_at": "2026-12-18T22:16:14+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "Hicar 원데이 자동차보험(구 Hicar 타임쉐어 자동차보험) · 보험약관 · 2026-10-25",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/350439e853ff68e3e64bafc13890f4372e144086e22946866c0c2f7834526f3b.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202610/44664c6a7987bdd75ba6695f2605ff44.pdf",
-     "text_chars": 107182,
-     "indexed_at": "2026-12-18T22:16:10+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "이륜자동차보험 · 보험약관 · 2026-09-10",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/413ed9be5dc93f713c44d69be8db34877d5812cad51082fe28e6ead8a18aeea1.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/23005_0_20260910_file1.pdf",
-     "text_chars": 110198,
-     "indexed_at": "2026-12-15T22:25:48+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "개인용자동차보험 · 보험약관 · 2026-10-21",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d1cdde571e5a2c117921f40651f2a7653d280052fcbba12b07209ee1cee1e661.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/23001_0_20261021_file1.pdf",
-     "text_chars": 136388,
-     "indexed_at": "2026-12-15T22:23:31+00:00"
     }
    ]
   },
@@ -3383,7 +3383,7 @@
    "short": "여행",
    "products": 105,
    "versions": 1902,
-   "documents": 549,
+   "documents": 554,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -3529,6 +3529,56 @@
    "doc_samples": [
     {
      "insurer": "DB손해보험",
+     "title": "프로미 다이렉트 해외여행보험(플랫폼) · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/ccc066fc866ed1e3522ab83e771171decb8fbc9afa8dcb22ad9fc05fc34c5997.txt",
+     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/20260701_%ED%94%84%EB%A1%9C%EB%AF%B8%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%20%ED%95%B4%EC%99%B8%EC%97%AC%ED%96%89%EB%B3%B4%ED%97%98%28%ED%94%8C%EB%9E%AB%ED%8F%BC%29_%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-20T22:08:46+00:00"
+    },
+    {
+     "insurer": "DB손해보험",
+     "title": "프로미 다이렉트 해외여행보험(CM) · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/1a414b42aac4217de9056614a7b1d68a459e256fc2da3bf0ab36f607340eb401.txt",
+     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/20260701_%ED%94%84%EB%A1%9C%EB%AF%B8%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%20%ED%95%B4%EC%99%B8%EC%97%AC%ED%96%89%EB%B3%B4%ED%97%98%28CM%29_%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-20T22:08:12+00:00"
+    },
+    {
+     "insurer": "DB손해보험",
+     "title": "프로미 다이렉트 해외여행 실손의료비보험(CM) · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c0d517aa695865c4bae560044024c625d957693d68073116ad4ca7c22716e0d9.txt",
+     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/20260701_%ED%94%84%EB%A1%9C%EB%AF%B8%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%20%ED%95%B4%EC%99%B8%EC%97%AC%ED%96%89%20%EC%8B%A4%EC%86%90%EC%9D%98%EB%A3%8C%EB%B9%84%EB%B3%B4%ED%97%98%28CM%29_%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-20T22:06:40+00:00"
+    },
+    {
+     "insurer": "DB손해보험",
+     "title": "프로미 다이렉트 프리미엄해외여행보험(CM) · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/1b97fdf5c78b66f75d36ff89453a94d8b86ee231201766b6e3b5b0b2305d74e3.txt",
+     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/20260701_%ED%94%84%EB%A1%9C%EB%AF%B8%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%20%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84%ED%95%B4%EC%99%B8%EC%97%AC%ED%96%89%EB%B3%B4%ED%97%98%28CM%29_%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-20T22:06:15+00:00"
+    },
+    {
+     "insurer": "DB손해보험",
+     "title": "프로미 다이렉트 프리미엄해외여행 실손의료비보험(CM) · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/236c5ecd6ed9265379766c504618af305476d61da0a52ebe58b60cdd5c5cf3bb.txt",
+     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/20260701_%ED%94%84%EB%A1%9C%EB%AF%B8%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%20%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84%ED%95%B4%EC%99%B8%EC%97%AC%ED%96%89%20%EC%8B%A4%EC%86%90%EC%9D%98%EB%A3%8C%EB%B9%84%EB%B3%B4%ED%97%98%28CM%29%20%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80.pdf",
+     "text_chars": 150000,
+     "indexed_at": "2026-12-20T22:05:49+00:00"
+    },
+    {
+     "insurer": "DB손해보험",
      "title": "프로미 다이렉트 국내여행보험(CM) · 보험약관 · 2026-07-01",
      "kind": "policy_terms",
      "kind_label": "약관",
@@ -3556,56 +3606,6 @@
      "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/20260701_%ED%94%84%EB%A1%9C%EB%AF%B8%20%EB%8B%A4%EC%9D%B4%EB%A0%89%ED%8A%B8%20OUTDOOR%EB%A0%88%EC%A0%80%EB%B3%B4%ED%97%98%28CM%29_%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80.pdf",
      "text_chars": 150000,
      "indexed_at": "2026-12-19T22:04:42+00:00"
-    },
-    {
-     "insurer": "DB손해보험",
-     "title": "프로미 국내여행보험Ⅱ · 보험약관 · 2026-07-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8f1c2aaa9c526864260603aa16024435013bf47e8e303c1be3ca48cd48516458.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/20260701_%ED%94%84%EB%A1%9C%EB%AF%B8%20%EA%B5%AD%EB%82%B4%EC%97%AC%ED%96%89%EB%B3%B4%ED%97%98%E2%85%A1_%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-19T22:04:04+00:00"
-    },
-    {
-     "insurer": "DB손해보험",
-     "title": "프로미 국내여행보험 · 보험약관 · 2026-07-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/6f4f1ddc52e776259ade786058a98f1d6902530d43ded46580a3b5b27da8dae5.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/20260701_%ED%94%84%EB%A1%9C%EB%AF%B8%20%EA%B5%AD%EB%82%B4%EC%97%AC%ED%96%89%EB%B3%B4%ED%97%98_%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-19T22:03:43+00:00"
-    },
-    {
-     "insurer": "DB손해보험",
-     "title": "프로미 국내여행 실손의료비보험 · 보험약관 · 2026-07-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/4cd39520908bd9c9dcb84a4b3bd9b599b753b418c10c39cac6d6d2848fd81f96.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/20260701_%ED%94%84%EB%A1%9C%EB%AF%B8%20%EA%B5%AD%EB%82%B4%EC%97%AC%ED%96%89%20%EC%8B%A4%EC%86%90%EC%9D%98%EB%A3%8C%EB%B9%84%EB%B3%B4%ED%97%98_%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-18T22:17:23+00:00"
-    },
-    {
-     "insurer": "DB손해보험",
-     "title": "프로미 OUTDOOR레저보험 · 보험약관 · 2026-07-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f1e440c1ac5f605af90335a42b78797fb923bd5f2c7e932a2448c62c52627880.txt",
-     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/20260701_%ED%94%84%EB%A1%9C%EB%AF%B8%20OUTDOOR%EB%A0%88%EC%A0%80%EB%B3%B4%ED%97%98_%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-18T22:17:20+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "해외장기체류보험 · 보험약관 · 2026-06-06",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/e575afba82fc1c2b36c698b96c5b9e5a257bad2919b8fc4e18a120df3f89e0a2.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202606/526899a70cfde4e7c319a919b5961449.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-17T22:21:40+00:00"
     }
    ]
   },
