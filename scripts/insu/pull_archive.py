@@ -66,7 +66,7 @@ def load_index() -> list[dict]:
         return []
 
 
-def verify(dest: Path) -> int:
+def verify(dest: Path, max_missing: int = 0) -> int:
     docs = load_index()
     have = {p.stem for p in dest.glob("*.txt")} if dest.exists() else set()
     # text_chars 0 은 원문 추출에 실패한 문서 — 저장할 텍스트 자체가 없으므로 대조에서 뺀다.
@@ -79,8 +79,9 @@ def verify(dest: Path) -> int:
         "coverage_pct": round(100 * (len(shas) - len(missing)) / len(shas), 1) if shas else 0,
         "sample_missing": missing[:5],
         "text_dir": str(dest),
+        "max_missing": max_missing,
     }, ensure_ascii=False, indent=1))
-    return 1 if missing else 0
+    return 1 if len(missing) > max_missing else 0
 
 
 def _download(url: str, dest_file: Path, timeout: int = 60) -> bool:
@@ -150,12 +151,13 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dest", default=str(TEXT_DIR))
     ap.add_argument("--verify", action="store_true", help="색인 ↔ 로컬 텍스트 대조만")
+    ap.add_argument("--max-missing", type=int, default=0, help="--verify 에서 허용할 누락 건수(원천이 빈 파일인 문서 용)")
     ap.add_argument("--via-legacy-git", action="store_true", help="(레거시) insu-archive 브랜치에서 받기")
     ap.add_argument("--workers", type=int, default=12)
     args = ap.parse_args()
     dest = Path(args.dest)
     if args.verify:
-        return verify(dest)
+        return verify(dest, args.max_missing)
     code = via_legacy_git(dest) if args.via_legacy_git else via_r2(dest, workers=args.workers)
     verify(dest)
     return code
