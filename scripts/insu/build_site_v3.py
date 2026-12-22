@@ -934,7 +934,10 @@ def main() -> int:
             "summary_docs": [
                 {"title": d.get("title"), "kind": DOC_LABEL.get(d.get("doc_kind"), "문서"),
                  "date": d.get("sale_start") or "", "url": d.get("source_url"),
-                 "text": d.get("archive_raw_url") or d.get("text_url")}
+                 "text": d.get("archive_raw_url") or d.get("text_url"),
+                 # 직접 받은 PDF는 사이트 안에 원본이 있다
+                 **({"pdf": f"data/insu/manual_pdf/{d['sha256']}.pdf"}
+                    if d.get("origin") == "manual" and (DATA / "insu" / "manual_pdf" / f"{d['sha256']}.pdf").exists() else {})}
                 for d in matched_docs[:8]
             ],
             "cov": cov,

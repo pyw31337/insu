@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261222f">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261222g">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -98,12 +98,12 @@
 
     <h2>근거 원문</h2>
     <ul id="srcs"></ul>
-    <p class="ss-src">조건은 삼성화재와 롯데손해보험 문서에서 확인했습니다. 다른 보험사는 세부 조건이 다를 수 있습니다. 할인율과 신청 기간은 금융위원회 발표와 언론 보도 기준입니다.</p>
+    <p class="ss-src">조건은 <span data-ins>삼성화재</span>와 <span data-ins>롯데손해보험</span> 문서에서 확인했습니다. 다른 보험사는 세부 조건이 다를 수 있습니다. 할인율과 신청 기간은 금융위원회 발표와 언론 보도 기준입니다.</p>
     <p class="gd-warn ss-src">공시된 약관을 비교한 정보이며 가입·전환을 권하지 않습니다. 실제 지급액은 가입한 약관과 보험사 심사에 따라 달라집니다.</p>
   </section>
 </main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261222f"></script>
+<script src="js/v3.js?v=20261222g"></script>
 <script src="js/silson.js?v=20261222b"></script>
 <script>
 window.LI.initHeader("guide");
@@ -131,7 +131,10 @@ window.LI.initHeader("guide");
     ["롯데손해보험 선택형 할인 특별약관", "https://www.lotteins.co.kr/upload/C/newProduct/5th_ch_dscnt_yak.pdf"],
     ["금융위원회 보도자료", "https://fsc.go.kr/po010104/86831"]
   ];
-  $("srcs").innerHTML = SRC.map(([t, u]) => `<li><a class="link-quiet" href="${u}" target="_blank" rel="noopener">${t} ↗</a></li>`).join("");
+  LI.brandsReady.catch(() => {}).then(() => {
+    $("srcs").innerHTML = SRC.map(([t, u]) => `<li><a class="link-quiet" href="${u}" target="_blank" rel="noopener">${t.replace(/^(삼성화재|롯데손해보험)/, (n) => LI.insBrand(n))} ↗</a></li>`).join("");
+    document.querySelectorAll("[data-ins]").forEach((x) => { x.innerHTML = LI.insBrand(x.textContent); });
+  });
   const start = new URLSearchParams(location.search).get("gen");
   let cur = OPTS.find((x) => x.id === start) || OPTS[0];
   $("gens").insertAdjacentHTML("beforeend", OPTS.map((x) => `<label><input type="radio" name="g" value="${x.id}"${x === cur ? " checked" : ""}>${x.t}</label>`).join(""));

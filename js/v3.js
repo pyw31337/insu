@@ -528,6 +528,44 @@
     const url = docUrl(doc);
     return (url && SITE_ONLY[new URL(url).hostname]) || null;
   }
+  /* ==글== → 형광펜. 데이터(product_guides.json 등)에서 중요한 말에 표시해 둔다 */
+  const hl = (s) => esc(s).replace(/==(.+?)==/g, '<mark class="hl">$1</mark>');
+
+  /* 문서를 새 창 대신 이 사이트 안에서 연다(RULE #74-5).
+     우리 저장소 파일·보관한 글자 원문과, 다른 사이트 안에서 열리도록 허용한 공시실(2026-12-22 응답 머리말 확인)만 해당한다.
+     나머지는 상대 사이트가 막아 두어 새 창으로 연다. 휴대폰 브라우저는 틀 안에서 PDF를 못 넘겨 새 창이 낫다. */
+  const EMBED_HOSTS = new Set(["www.lina.co.kr", "www.samsungfire.com", "www.idbins.com", "pub-20fe4e60828440bda576eb7483739b9a.r2.dev"]);
+  function viewable(url) {
+    const u = new URL(url, location.href);
+    return u.origin === location.origin || (u.protocol === "https:" && EMBED_HOSTS.has(u.hostname));
+  }
+  function openDoc(url, title) {
+    const back = document.activeElement;
+    const el = document.createElement("div");
+    el.className = "doc-view"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", title);
+    el.innerHTML = `<div class="doc-view__box"><header><b>${esc(title)}</b><a class="btn-v3 btn-v3--ghost btn-v3--sm" href="${esc(url)}" target="_blank" rel="noopener">새 창 ↗</a><button class="btn-v3 btn-v3--sm" type="button">닫기</button></header><iframe src="${esc(url)}" title="${esc(title)}"></iframe></div>`;
+    const close = () => { el.remove(); document.removeEventListener("keydown", key, true); document.documentElement.style.overflow = ""; if (back) back.focus(); };
+    const key = (e) => {
+      if (e.key === "Escape") { e.stopPropagation(); close(); return; }
+      if (e.key !== "Tab") return;
+      const f = [...el.querySelectorAll("a,button")], i = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+    };
+    el.addEventListener("click", (e) => { if (e.target === el || e.target.closest("button")) close(); });
+    document.addEventListener("keydown", key, true);
+    document.documentElement.style.overflow = "hidden";
+    document.body.append(el);
+    el.querySelector("button").focus();
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[data-view]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const text = /\.txt$/.test(new URL(a.href).pathname);
+    if (!text && (navigator.pdfViewerEnabled === false || matchMedia("(pointer: coarse)").matches)) return;
+    e.preventDefault();
+    openDoc(a.href, a.dataset.view);
+  });
+
   function docLink(doc, cls, inner, title) {
     const url = docUrl(doc);
     if (!url) return "";
@@ -538,7 +576,8 @@
     }
     const t = title ? ` title="${esc(title)}"` : "";
     if (doc && doc.f) return `<button type="button" class="${cls}" data-post-doc="${esc(JSON.stringify(doc))}"${t}>${inner}</button>`;
-    return `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener"${t}>${inner}</a>`;
+    const view = viewable(url) ? ` data-view="${esc(title || "공시 원문")}"` : "";
+    return `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener"${view}${t}>${inner}</a>`;
   }
   document.addEventListener("click", (e) => {
     const named = e.target.closest && e.target.closest("[data-copy-name]");
@@ -556,7 +595,7 @@
     document.body.append(form); form.submit(); form.remove();
   });
 
-  window.LI = { docLink, siteOnly, sampleGuard, payoutDenominator, errorHTML, $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, tip, icon, logoHTML, insBrand, brandFor, brandsReady, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id), motion, rollNumbers, bindPull, skel, likeBtn };
+  window.LI = { hl, viewable, docLink, siteOnly, sampleGuard, payoutDenominator, errorHTML, $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, tip, icon, logoHTML, insBrand, brandFor, brandsReady, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id), motion, rollNumbers, bindPull, skel, likeBtn };
 })();
 
 /* 서비스 워커 등록 — /insu/ 스코프. product/*.html 은 window.INSU_ROOT="../" 를 쓴다. */

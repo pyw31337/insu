@@ -9,6 +9,7 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   const req = e.request;
+  if (req.destination === 'iframe' || /\.pdf$/.test(new URL(req.url).pathname)) return;   // 약관 원문은 캐시에 쌓지 않는다
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return r; })

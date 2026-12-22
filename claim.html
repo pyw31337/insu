@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
 <link rel="stylesheet" href="css/insu.css?v=20261222b">
 <link rel="stylesheet" href="css/lds-controls.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261222f">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261222g">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 
@@ -695,7 +695,7 @@ function renderSummary(){
       <div><dt>예상 지급</dt><dd>${won(calc.paid)}원</dd></div>
     </div>
     <p class="summary__note">판정 기준 ${tip('판정은 ' + {'1':'"1세대" 구실손', '2':'"2세대" 표준화 실손', '3':'"3세대" 착한실손', '4':'"4세대" 급여·비급여 분리 실손', '5':'"5세대" 2026 실손'}[S.gen] + ' 약관을 기준으로 계산합니다.', '판정 기준')} 실제 보장은 가입한 상품의 특약·한도·면책 조항에 따르므로, 계약 증권과 약관의 해당 조항을 함께 확인하세요.</p>
-    <a class="btn btn--ghost btn--sm btn--block" style="margin-top:14px" href="${esc(p.official_url || '#')}" target="_blank" rel="noopener">${esc(p.insurer || '보험사')} 공시실 열기 ↗</a>`;
+    <a class="btn btn--ghost btn--sm btn--block" style="margin-top:14px" href="${esc(p.official_url || '#')}" target="_blank" rel="noopener">${l.file ? `<img src="${l.file}" alt="" style="height:16px;width:auto;margin-right:6px">` : ''}${esc(p.insurer || '보험사')} 공시실 열기 ↗</a>`;
 }
 
 /* ---------------------------------------------------------------- step2 */
@@ -1854,7 +1854,7 @@ async function prefillClaimProduct(){
 })();
 
 </script>
-<script src="js/v3.js?v=20261222f"></script>
+<script src="js/v3.js?v=20261222g"></script>
 <script>
 /* mypolicy.html 에서 넘어온 경우: 선택한 상품·가입일과 약관 링크를 상단에 표시 */
 (function(){

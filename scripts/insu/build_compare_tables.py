@@ -8,8 +8,11 @@
 from __future__ import annotations
 
 import json
-import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from evidence import quoted, squeeze  # noqa: E402
 
 DATA = Path(__file__).resolve().parents[2] / "data"
 
@@ -18,16 +21,12 @@ def load(p: Path):
     return json.loads(p.read_text(encoding="utf-8"))
 
 
-def squeeze(s: str) -> str:
-    return re.sub(r"\s+", "", s)
-
-
 def check(entry: dict, text: str) -> tuple[dict, list[str]]:
     """원문에서 확인된 값만 남긴다. (남은 값, 떨어진 항목)"""
     sq, bad = squeeze(text), []
 
     def ok(q: str, name: str) -> bool:
-        hit = bool(q) and squeeze(q) in sq
+        hit = quoted(q, sq, entry.get("terms", ""))
         if not hit:
             bad.append(name)
         return hit
@@ -66,7 +65,8 @@ def main() -> int:
             idx = (load(cmp_)["self"].get("price") or {}).get("idx") or {}
             if idx:
                 row["idx"] = idx
-            rows.append({"k": k, "i": p["i"], "in": p["in"], "n": p["n"], "date": doc.get("s"), "url": doc.get("u"), **row})
+            rows.append({"k": k, "i": p["i"], "in": p["in"], "n": p["n"], "date": doc.get("s"), "url": doc.get("u"),
+                         **({"pdf": f"data/insu/manual_pdf/{sha}.pdf"} if (DATA / "insu" / "manual_pdf" / f"{sha}.pdf").exists() else {}), **row})
         rest = [load(DATA / "site" / "product" / f"{k}.json") for k in t["no_text"]
                 if (DATA / "site" / "product" / f"{k}.json").exists()]
         out = {"title": t["title"], "rows": t["rows"], "products": rows,

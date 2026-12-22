@@ -27,7 +27,7 @@ jobs:
       - run: pip install --quiet requests
       - run: python3 -m unittest discover -s tests -p "test_*.py"
       - run: python3 scripts/qa/test_product_detail.py
-      - run: node --test tests/test_silson.mjs
+      - run: node --test tests/test_silson.mjs tests/test_sim.mjs
       - name: 상품 정보 정확도(정답 표본 대조)
         # PR 에서는 새 규칙이 아직 데이터에 반영되기 전이라 값만 보여 준다
         run: python3 scripts/qa/measure_accuracy.py ${{ github.event_name == 'schedule' && '--min-precision 0.9' || '' }}

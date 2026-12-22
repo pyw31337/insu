@@ -3,10 +3,12 @@
 
 자동 수집을 막는 보험사(메리츠화재 등)는 우회하지 않는다. 사람이 받은 파일만 넣는다.
 - 추출 텍스트: data/insu/manual_text/<sha256>.txt (git 에 올린다 — R2 에 쓸 수 없는 환경에서도 재생성되게)
+- PDF 원본: data/insu/manual_pdf/<sha256>.pdf (사이트 안에서 바로 연다)
+- 본문에 회사 이름이 없는 요약서는, 같은 상품의 약관을 함께 받았고 그 약관에 회사 이름이 있을 때만 넣는다.
 - 상품은 파일 이름 → 본문 순으로 찾고, 본문에 회사 이름과 상품 이름이 모두 있어야 넣는다.
   Ⅰ·Ⅱ, 일반심사형·간편심사형처럼 일부만 다른 상품이 여러 개면 추측하지 않고 건너뛴다.
 
-사용  python3 scripts/insu/import_manual_docs.py <PDF·ZIP·폴더 …> [--insurer 메리츠화재] [--dry-run]
+사용  python3 scripts/insu/import_manual_docs.py <PDF·ZIP·폴더 …> [--insurer 메리츠화재] [--source-url URL] [--dry-run]
 """
 from __future__ import annotations
 
@@ -28,6 +30,8 @@ from text_quality import MAX_TEXT, text_problem  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / "data" / "site" / "product"
 MANUAL = ROOT / "data" / "insu" / "manual_text"
+MANUAL_PDF = ROOT / "data" / "insu" / "manual_pdf"
+NO_INSURER = "본문에 {} 이름이 없음"
 KINDS = (("product_summary", r"상품\s*요약서|요약서"), ("business_method", r"사업\s*방법서"),
          ("product_description", r"상품\s*설명서"), ("policy_terms", r"약관"))
 SOURCE = {"메리츠화재": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do"}
@@ -90,21 +94,27 @@ def blobs(paths: list[Path]):
             yield p.name, p.read_bytes()
 
 
-def read(name: str, blob: bytes, insurer: str, products: list[dict]) -> tuple[dict | None, str, str]:
+def read(name: str, blob: bytes, insurer: str, products: list[dict], vouched: frozenset = frozenset()) -> tuple[dict | None, str, str]:
     """(색인 항목, 텍스트, 사유)"""
     if blob[:5] != b"%PDF-":
         return None, "", "PDF가 아님"
     text, method = extract_pdf_text(blob)
+    text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", " ", text)      # 글자 사이에 낀 제어문자(화면에 네모로 보인다)
     if not text or text_problem(text):
         return None, "", "글자를 읽을 수 없음(스캔본이거나 글꼴 깨짐)"
-    if norm(insurer) not in norm(text):
-        return None, "", f"본문에 {insurer} 이름이 없음"
+    named = norm(insurer) in norm(text)
+    if not named and not vouched:
+        return None, "", NO_INSURER.format(insurer)
     kind = kind_of(name, text)
     if not kind:
         return None, "", "문서 종류를 알 수 없음"
     p, why = find_product(name, text, products)
     if not p:
         return None, "", why
+    if not named:
+        if p["k"] not in vouched:
+            return None, "", NO_INSURER.format(insurer)
+        why += ", 같은 상품 약관으로 회사 확인"
     v = (p.get("versions") or [{}])[0]
     return {"sha256": hashlib.sha256(blob).hexdigest(), "title": unicodedata.normalize("NFC", name),
             "insurer_id": p["i"], "insurer": p["in"], "product_name": p["n"], "product_group": p.get("group"),
@@ -119,13 +129,20 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("paths", nargs="+", type=Path)
     ap.add_argument("--insurer", default="메리츠화재")
+    ap.add_argument("--source-url", help="문서를 받은 주소(기본: 그 보험사 공시실)")
     ap.add_argument("--dry-run", action="store_true", help="연결 결과만 보고 쓰지 않는다")
     a = ap.parse_args()
     products = [p for p in (json.loads(f.read_text(encoding="utf-8")) for f in SITE.glob("*.json"))
                 if p.get("in") == a.insurer]
     got, bad = {}, 0
-    for name, blob in blobs(a.paths):
-        row, text, why = read(name, blob, a.insurer, products)
+    files = [(n, b, read(n, b, a.insurer, products)) for n, b in blobs(a.paths)]
+    by_name = {(p["i"], p["n"]): p["k"] for p in products}
+    vouched = frozenset(by_name[(r["insurer_id"], r["product_name"])] for _, _, (r, _, _) in files if r)
+    for name, blob, (row, text, why) in files:
+        if not row and why == NO_INSURER.format(a.insurer) and vouched:
+            row, text, why = read(name, blob, a.insurer, products, vouched)
+        if row and a.source_url:
+            row["source_url"] = a.source_url
         if not row:
             bad += 1
             print(f"건너뜀  {name} — {why}")
@@ -136,6 +153,8 @@ def main() -> int:
             for d in (MANUAL, TEXT_DIR):
                 d.mkdir(parents=True, exist_ok=True)
                 (d / f"{row['sha256']}.txt").write_text(text, encoding="utf-8")
+            MANUAL_PDF.mkdir(parents=True, exist_ok=True)
+            (MANUAL_PDF / f"{row['sha256']}.pdf").write_bytes(blob)
     print(f"연결 {len(got)} · 건너뜀 {bad}")
     if got and not a.dry_run:
         old = {d["sha256"]: d for d in load_json(NEW_DOCS, {}).get("documents") or []}
