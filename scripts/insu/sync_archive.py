@@ -58,12 +58,17 @@ def local_texts() -> dict[str, Path]:
 
 
 def index_shas() -> set[str]:
-    """색인 문서 중 '텍스트가 있는' 문서의 sha (text_chars 0 은 추출 실패라 대조에서 제외)."""
+    """색인 문서 중 '텍스트가 있는' 문서의 sha (text_chars 0 은 추출 실패라 대조에서 제외).
+
+    직접 받은 문서(origin=manual)는 텍스트가 main 저장소 data/insu/manual_text/ 에 있어
+    R2 가 아니라 GitHub raw 로 제공한다(pull_archive.py 와 같은 규칙). R2 누락 대조에서 뺀다.
+    """
     try:
         docs = json.loads(INDEX.read_text(encoding="utf-8")).get("documents") or []
     except Exception:  # noqa: BLE001
         return set()
-    return {d["sha256"] for d in docs if d.get("sha256") and d.get("text_chars")}
+    return {d["sha256"] for d in docs
+            if d.get("sha256") and d.get("text_chars") and d.get("origin") != "manual"}
 
 
 def index_missing(have: set[str], local: set[str] | None = None) -> tuple[int, int]:
