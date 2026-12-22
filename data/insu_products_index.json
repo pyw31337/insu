@@ -1,6 +1,6 @@
 {
  "schema": "letsinsu.products_index.v1",
- "updated_at": "2026-12-22T07:06:09+09:00",
+ "updated_at": "2026-12-23T07:07:46+09:00",
  "counts": {
   "insurers": 27,
   "products": 9677,
@@ -49,7 +49,8 @@
    },
    "sources": [
     "DB손해보험 상품목록 및 기초서류(보험약관)"
-   ]
+   ],
+   "carried_over": true
   },
   {
    "id": "insurer-004",
@@ -419,7 +420,7 @@
   {
    "name": "DB손해보험 상품목록 및 기초서류",
    "url": "https://www.idbins.com/FWMAIV1534.do",
-   "kind": "3단계 상품검색 API"
+   "kind": "수집 중단(robots.txt 금지) — 직전 카탈로그 유지"
   },
   {
    "name": "KB손해보험 상품목록(약관)",

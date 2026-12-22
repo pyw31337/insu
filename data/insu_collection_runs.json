@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T23:05:06+00:00",
+ "updated_at": "2026-12-22T22:26:18+00:00",
  "runs": [
   {
    "at": "2026-12-06T03:38:34+00:00",
@@ -243,6 +243,115 @@
     }
    ],
    "ok": true
+  },
+  {
+   "at": "2026-12-22T22:26:18+00:00",
+   "budget": 150,
+   "before": {
+    "documents": 8962,
+    "with_product": 8689,
+    "by_insurer_docs": 32,
+    "type_coverage_docs": 6898,
+    "products": 9677,
+    "versions": 27818,
+    "doc_links": 75298,
+    "product_insurers": 27,
+    "association_items": 342
+   },
+   "after": {
+    "documents": 9041,
+    "with_product": 8768,
+    "by_insurer_docs": 32,
+    "type_coverage_docs": 6898,
+    "products": 9677,
+    "versions": 27818,
+    "doc_links": 75298,
+    "product_insurers": 27,
+    "association_items": 342
+   },
+   "delta": {
+    "documents": 79,
+    "with_product": 79,
+    "by_insurer_docs": 0,
+    "type_coverage_docs": 0,
+    "products": 0,
+    "versions": 0,
+    "doc_links": 0,
+    "product_insurers": 0,
+    "association_items": 0
+   },
+   "steps": [
+    {
+     "step": "카탈로그 수집",
+     "ok": true,
+     "code": 0,
+     "note": "07:06 실행(300초 타임아웃 전 완료) — products_index updated_at 2026-12-23T07:07:46+09:00. DB손해보험은 robots.txt 금지로 직전 카탈로그 유지(carried_over).",
+     "tail": [
+      "products 9677 · versions 27818 · doc_links 75298 (변동 없음)"
+     ]
+    },
+    {
+     "step": "원본 수집·텍스트 추출",
+     "ok": true,
+     "code": 0,
+     "seconds": 99,
+     "note": "1차 실행은 70건 저장 후 타임아웃, 체크포인트에서 이어받아 2차로 59건(robots 제외 21건) 추가 수집",
+     "tail": [
+      "[incremental] 후보 59024건 (이미 받은 URL 8404건)",
+      "선택 80건 · 보험사 6곳 · {'policy_terms': 71, 'product_summary': 9}",
+      "{\"requested\": 59, \"ok\": 59, \"known_urls\": 8463, \"unique_docs\": 3959, \"seconds\": 99}"
+     ]
+    },
+    {
+     "step": "색인 재구축",
+     "ok": true,
+     "code": 0,
+     "seconds": 37,
+     "tail": [
+      "+36 새 문서 · 색인 9041건 → /workspace/repos/insu/data/insu_document_index.json"
+     ]
+    },
+    {
+     "step": "보종별 커버리지 재집계",
+     "ok": true,
+     "code": 0,
+     "seconds": 1,
+     "tail": [
+      "화면 상품 5734건 (분류 4004 · 기타 1730) · 판매기간 37344건"
+     ]
+    },
+    {
+     "step": "아카이브 텍스트 업로드(R2)",
+     "ok": true,
+     "code": 0,
+     "note": "1차 41건 + 2차 36건 업로드. manual origin 10건은 main 저장소(data/insu/manual_text)에 있어 R2 대조에서 제외하도록 sync_archive.index_shas 수정",
+     "tail": [
+      "R2: 로컬 9033 · 보관 9059 · 새 파일 0 · 색인 문서 중 R2 누락 0건(로컬 복구 가능 0건)"
+     ]
+    },
+    {
+     "step": "정합성 검사",
+     "ok": true,
+     "code": 0,
+     "seconds": 1,
+     "tail": [
+      "\"errors\": [],",
+      "\"warnings\": []",
+      "}"
+     ]
+    },
+    {
+     "step": "관측 원장 기록",
+     "ok": true,
+     "code": 0,
+     "seconds": 1,
+     "tail": [
+      "Insu observability recorded: external_fetched=389, persisted=9084, published_total=9473"
+     ]
+    }
+   ],
+   "ok": true,
+   "note": "run_daily_pipeline.py --budget 150 --publish 가 300초 타임아웃으로 중간 종료되어, 체크포인트에서 이어받아 나머지 단계를 완료하고 기록함"
   }
  ]
 }

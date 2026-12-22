@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "insu-20261222T000036Z",
-  "observed_at": "2026-12-22T00:00:36.360868+00:00",
+  "run_id": "insu-20261222T222431Z",
+  "observed_at": "2026-12-22T22:24:31.177480+00:00",
   "service_id": "insu",
   "source": "fss.or.kr + 32_korean_insurers_catalog + law(crosslink)",
   "stages": {
@@ -9,18 +9,20 @@
       "status": "success",
       "ok": 389,
       "external_fetched": 389,
-      "ledger_verified": 8995,
+      "ledger_verified": 9084,
       "artifact": true
     },
     "analyze": {
       "status": "success",
-      "ok": 9021,
+      "ok": 9110,
       "detail": "Official insurer document index & law precedent/bill cross-links"
     },
     "quality": {
-      "status": "success",
-      "quality_issue_count": 0,
-      "detail": "External live FSS/law counts separated from curated policy ledger"
+      "status": "partial",
+      "quality_issue_count": 666,
+      "truncated_docs": 614,
+      "unreadable_docs": 52,
+      "detail": "Documents whose extracted text is cut off, garbled or empty"
     },
     "publish": {
       "status": "success",
@@ -28,21 +30,21 @@
     }
   },
   "counts": {
-    "records": 9384,
+    "records": 9473,
     "external_fetched": 389,
     "fss_live_notices": 320,
     "insurers_catalog": 32,
-    "official_policy_docs": 8952,
+    "official_policy_docs": 9041,
     "law_crosslinked_precedents": 29,
     "law_crosslinked_bills": 40,
     "curated_claim_terms": 11,
-    "published_total": 9384,
+    "published_total": 9473,
     "increment": 0
   },
   "artifacts": {
-    "ledger": "e378486c228a7f74924a392ecc8725d4890a86bb62913a918af1ae2c43fc7d8c",
+    "ledger": "7f30300e1dde42c27c3f698adb600311d98984d4f6f5d572a07a5514947f0662",
     "live_intel": "00c9839ec3dbdec21b9220ca0d89f02a5582706f511a2499ea1bdee1a98aaed3",
-    "docs_index": "f3472b581cfedf025115e0089ad59cfbed44133a47d26ec7baf01c38eff96bce"
+    "docs_index": "5352fffeb5fb4e8627f64792dc43fc138ce74063560cdbf1b94f1b588a989a23"
   },
-  "note": "External FSS advisories, 32 insurer disclosure portals, 260 extracted policy documents, and Let's Law insurance cross-links separated from curated ledger."
+  "note": "External FSS advisories, insurer disclosure documents, and Let's Law insurance cross-links separated from curated ledger."
 }
