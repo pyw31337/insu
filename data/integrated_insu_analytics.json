@@ -1,10 +1,10 @@
 {
   "schema": "letsinsu.integrated_analytics.v1",
-  "generated_at": "2026-12-22T09:00:36.327484+09:00",
+  "generated_at": "2026-12-23T07:44:45.372832+09:00",
   "totals": {
     "insurers_catalog": 32,
-    "official_policy_docs": 8952,
-    "fss_advisories": 320,
+    "official_policy_docs": 9041,
+    "fss_advisories": 299,
     "linked_precedents": 29,
     "linked_bills": 40,
     "curated_claim_terms": 16
@@ -14,15 +14,15 @@
   },
   "top_documented_insurers": {
     "흥국화재": 2189,
-    "삼성화재": 2097,
-    "롯데손해보험": 927,
-    "현대해상": 859,
-    "AIG손해보험": 735,
-    "라이나생명": 492,
+    "삼성화재": 2117,
+    "롯데손해보험": 954,
+    "현대해상": 864,
+    "AIG손해보험": 762,
+    "라이나생명": 490,
     "KB손해보험": 425,
-    "DB손해보험": 339,
-    "신한라이프": 83,
-    "한화생명": 83
+    "DB손해보험": 340,
+    "한화생명": 92,
+    "교보생명": 85
   },
   "coverage_analytics": [
     {
@@ -30,13 +30,18 @@
       "label": "실손의료비(1~4세대)",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 1040,
-        "fss_advisories": 106,
+        "official_policy_docs": 1043,
+        "fss_advisories": 107,
         "court_precedents": 0,
         "assembly_bills": 0,
         "curated_claim_guides": 6
       },
       "sample_fss_alerts": [
+        {
+          "title": "높은 보험료가 부담되는 실손보험 가입자께서는 다양한 보험료 절감제도를 적극 활용하세요!",
+          "date": null,
+          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250615&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=1"
+        },
         {
           "title": "실손보험 백서 정책 토론회 개최",
           "date": null,
@@ -46,11 +51,6 @@
           "title": "깜빡 잊고 지나가버린 지난 3년간 실손보험금, ‘실손24’를 통해 한방에 청구하고 받을 수 있습니다",
           "date": null,
           "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=249919&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=1"
-        },
-        {
-          "title": "국민건강보험공단-금융감독원, 비급여 적정 관리 등을 위한 업무협약(MOU) 체결",
-          "date": null,
-          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218951&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=5"
         }
       ],
       "sample_precedents": []
@@ -60,7 +60,7 @@
       "label": "3대진단비(암·뇌·심장)",
       "risk_level": "보통(상시점검)",
       "counts": {
-        "official_policy_docs": 708,
+        "official_policy_docs": 714,
         "fss_advisories": 2,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -115,7 +115,7 @@
       "label": "자동차·운전자",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 918,
+        "official_policy_docs": 947,
         "fss_advisories": 16,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -130,7 +130,7 @@
         {
           "title": "사회초년생 청년 운전자가 자동차보험 할인혜택을 쉽게 받을 수 있도록 가입 절차를 개선합니다",
           "date": null,
-          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=249670&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=2"
+          "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=249670&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=3"
         },
         {
           "title": "2026년 상반기 자동차보험 사업실적(잠정)",
@@ -145,7 +145,7 @@
       "label": "치매·간병·고령",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 756,
+        "official_policy_docs": 761,
         "fss_advisories": 5,
         "court_precedents": 0,
         "assembly_bills": 0,
@@ -175,8 +175,8 @@
       "label": "생명·재해·후유장해",
       "risk_level": "높음(분쟁·주의빈발)",
       "counts": {
-        "official_policy_docs": 1224,
-        "fss_advisories": 11,
+        "official_policy_docs": 1244,
+        "fss_advisories": 10,
         "court_precedents": 0,
         "assembly_bills": 0,
         "curated_claim_guides": 2

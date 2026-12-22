@@ -1,15 +1,33 @@
 {
   "schema": "letsinsu.live_intel.v1",
-  "updated_at": "2026-12-22T08:58:51.919775+09:00",
+  "updated_at": "2026-12-23T07:42:45.089263+09:00",
   "counts": {
-    "fss_live_notices": 320,
+    "fss_live_notices": 299,
     "insurers_catalog": 32,
-    "official_policy_docs": 8952,
+    "official_policy_docs": 9041,
     "law_crosslinked_precedents": 29,
     "law_crosslinked_bills": 40,
     "curated_claim_terms": 11
   },
   "fss_notices": [
+    {
+      "id": "fss:250614",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "250614",
+      "title": "계리감리 상시감시 운영체계를 본격 가동하여 보험사 가정관리의 적정성을 촘촘히 감독하겠습니다",
+      "keyword": "보험",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250614&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=1",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:250615",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "250615",
+      "title": "높은 보험료가 부담되는 실손보험 가입자께서는 다양한 보험료 절감제도를 적극 활용하세요!",
+      "keyword": "실손",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250615&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=1",
+      "provenance": "external_live_fss"
+    },
     {
       "id": "fss:250550",
       "source": "fss.or.kr/B0000188",
@@ -88,7 +106,7 @@
       "source_id": "250092",
       "title": "보험 광고에 대한 금융소비자보호법 위반 제재 조치 및 유의사항 안내",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250092&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=1",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250092&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=2",
       "provenance": "external_live_fss"
     },
     {
@@ -97,7 +115,7 @@
       "source_id": "250089",
       "title": "전세 계약이 조기 종료되었다면 보험료도 환급받으세요",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250089&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=1",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250089&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=2",
       "provenance": "external_live_fss"
     },
     {
@@ -178,7 +196,7 @@
       "source_id": "249719",
       "title": "베트남, 인도네시아 보험감독당국 초청 세미나 개최",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=249719&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=2",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=249719&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=3",
       "provenance": "external_live_fss"
     },
     {
@@ -187,7 +205,7 @@
       "source_id": "249670",
       "title": "사회초년생 청년 운전자가 자동차보험 할인혜택을 쉽게 받을 수 있도록 가입 절차를 개선합니다",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=249670&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=2",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=249670&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=3",
       "provenance": "external_live_fss"
     },
     {
@@ -268,7 +286,7 @@
       "source_id": "229239",
       "title": "2026년 제49회 보험계리사 및 손해사정사 최종 합격자 발표",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=229239&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=3",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=229239&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=4",
       "provenance": "external_live_fss"
     },
     {
@@ -277,7 +295,7 @@
       "source_id": "228836",
       "title": "26.6월말 기준 보험회사 지급여력비율 현황",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=228836&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=3",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=228836&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=4",
       "provenance": "external_live_fss"
     },
     {
@@ -358,7 +376,7 @@
       "source_id": "222219",
       "title": "'보험사기 잡아낸 노하우, 적극 공유합니다' 보험사기 조사를 통한 적발예방 우수사례 공모전 개최",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=222219&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=4",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=222219&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=5",
       "provenance": "external_live_fss"
     },
     {
@@ -448,7 +466,7 @@
       "source_id": "218927",
       "title": "보험부채 평가기준의 합리성과 신뢰성이 제고되고, IFRS17(23년 시행) 체계하 보험업권도 리스크 관리를 위한 K-ICS 내부모형을 활용할 수 있게 되는 등 보험회사와 리스크관리 역량이 더욱 고도화됩니다.",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218927&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=5",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218927&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=6",
       "provenance": "external_live_fss"
     },
     {
@@ -538,7 +556,7 @@
       "source_id": "218048",
       "title": "2026년 1분기 보험회사 경영실적(잠정)",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218048&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=6",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218048&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=7",
       "provenance": "external_live_fss"
     },
     {
@@ -547,7 +565,7 @@
       "source_id": "218038",
       "title": "26.3월말 보험회사 대출채권 현황",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218038&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=6",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=218038&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=7",
       "provenance": "external_live_fss"
     },
     {
@@ -628,7 +646,7 @@
       "source_id": "217427",
       "title": "자동차 고의사고 보험사기 다발지역 음성안내 서비스, 4월 전국 100개 지역, 3개 내비게이션 앱으로 확대합니다",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217427&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=7",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217427&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=8",
       "provenance": "external_live_fss"
     },
     {
@@ -637,7 +655,7 @@
       "source_id": "217414",
       "title": "에너지 절약에 동참하는 국민들께 혜택을 제공할 수 있도록 「차량 5부제 할인 특약」을 신설하여 자동차보험료 부담을 조금이나마 덜어드리겠습니다.",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217414&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=7",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=217414&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=8",
       "provenance": "external_live_fss"
     },
     {
@@ -718,7 +736,7 @@
       "source_id": "216341",
       "title": "2025년 자동차보험 사업실적(잠정)",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=216341&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=8",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=216341&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=9",
       "provenance": "external_live_fss"
     },
     {
@@ -727,7 +745,7 @@
       "source_id": "216136",
       "title": "보험사기 특별신고,포상기간 확대 운영",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=216136&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=8",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=216136&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=9",
       "provenance": "external_live_fss"
     },
     {
@@ -808,7 +826,7 @@
       "source_id": "210197",
       "title": "보험금 관련 제3의료자문의 신뢰성 제고를 위한 금융감독원-대한의사협회 간 업무협약 체결",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=210197&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=9",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=210197&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=10",
       "provenance": "external_live_fss"
     },
     {
@@ -817,7 +835,7 @@
       "source_id": "209614",
       "title": "보험료 부담 등으로 보험 가입이 힘들었던 저소득층, 저신용자도 꼭 필요한 보험 가입을 확대하는 방안을 추진합니다.",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=209614&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=9",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=209614&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=10",
       "provenance": "external_live_fss"
     },
     {
@@ -898,7 +916,7 @@
       "source_id": "208767",
       "title": "보험업권 「표준 정보제공 동의서」 개정",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=208767&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=10",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=208767&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=11",
       "provenance": "external_live_fss"
     },
     {
@@ -907,7 +925,7 @@
       "source_id": "208766",
       "title": "실손보험 악용 보험사기 발본색원을 위해 「특별 신고, 포상 기간」을 운영합니다",
       "keyword": "실손",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=208766&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=1",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=208766&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=2",
       "provenance": "external_live_fss"
     },
     {
@@ -988,7 +1006,7 @@
       "source_id": "207831",
       "title": "사전예방적 소비자보호를 위해 보험회사의 판매위탁리스크 관리를 더욱 강화해 나가겠습니다",
       "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=207831&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=11",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=207831&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=12",
       "provenance": "external_live_fss"
     },
     {
@@ -1070,24 +1088,6 @@
       "title": "롯데손해보험에 대한 경영개선권고 의결",
       "keyword": "보험",
       "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=206991&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=12",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:206934",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "206934",
-      "title": "SNS상 대출취업 게시글 등을 이용한 보험사기 제안은 단호히 거절하셔야 합니다!",
-      "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=206934&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=12",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:206472",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "206472",
-      "title": "사망보험금 내 노후의 든든한 자산으로",
-      "keyword": "보험",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=206472&menuNo=200218&searchCnd=1&searchWrd=%EB%B3%B4%ED%97%98&pageIndex=12",
       "provenance": "external_live_fss"
     },
     {
@@ -1177,7 +1177,7 @@
       "source_id": "187835",
       "title": "’24.10.25일부터 ‘창구 방문 없는’, ‘복잡한 서류 없는’ 실손보험 청구 전산화가 순차적으로 시행됩니다",
       "keyword": "실손",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=187835&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=2",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=187835&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=3",
       "provenance": "external_live_fss"
     },
     {
@@ -1267,7 +1267,7 @@
       "source_id": "127929",
       "title": "新의료기술 관련 실손보험금 분쟁 등을 방지하기 위해 보험금 심사기준을 정비하고 소송절차를 개선하겠습니다",
       "keyword": "실손",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=127929&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=3",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=127929&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=4",
       "provenance": "external_live_fss"
     },
     {
@@ -1357,7 +1357,7 @@
       "source_id": "16401",
       "title": "7.1일부터 제4세대 실손의료보험이 출시됩니다.- 국민건강보험을 보완하는 사적(私的) 사회안전망 역할을 지속 수행할 수 있도록 상품구조를 전면 개편 -",
       "keyword": "실손",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=16401&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=4",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=16401&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=5",
       "provenance": "external_live_fss"
     },
     {
@@ -1447,7 +1447,7 @@
       "source_id": "14550",
       "title": "2018년 상반기 개인실손의료보험 손해율 등 현황",
       "keyword": "실손",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=14550&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=5",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=14550&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=6",
       "provenance": "external_live_fss"
     },
     {
@@ -1537,7 +1537,7 @@
       "source_id": "37124",
       "title": "실손의료보험의 전환,중지 등 연계제도를 마련하여 생애주기에 따라 중단없는 보장을 받을 수 있게 됩니다.",
       "keyword": "실손",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=37124&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=6",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=37124&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=7",
       "provenance": "external_live_fss"
     },
     {
@@ -1627,7 +1627,7 @@
       "source_id": "37022",
       "title": "금융꿀팁 200선 - (39) 실손의료보험 가입자가 알아둘 필수정보(2) : 가입 이후",
       "keyword": "실손",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=37022&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=7",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=37022&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=8",
       "provenance": "external_live_fss"
     },
     {
@@ -1717,7 +1717,7 @@
       "source_id": "36805",
       "title": "2016.1.1.부터 개정 실손의료보험 표준약관 시행",
       "keyword": "실손",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=36805&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=8",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=36805&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=9",
       "provenance": "external_live_fss"
     },
     {
@@ -1807,7 +1807,7 @@
       "source_id": "11422",
       "title": "실손의료보험 길라잡이 발간 및 가입자가 꼭 알아야 하는 10가지 유의사항 안내",
       "keyword": "실손",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=11422&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=9",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=11422&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=10",
       "provenance": "external_live_fss"
     },
     {
@@ -1897,7 +1897,7 @@
       "source_id": "7887",
       "title": "갱신형 실손의료비 보험 및 정기보험 가입시 유의사항",
       "keyword": "실손",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=7887&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=10",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=7887&menuNo=200218&searchCnd=1&searchWrd=%EC%8B%A4%EC%86%90&pageIndex=11",
       "provenance": "external_live_fss"
     },
     {
@@ -2700,195 +2700,6 @@
       "keyword": "분쟁조정",
       "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2570&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=9",
       "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:2509",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "2509",
-      "title": "금융분쟁조정위원회 조정 결정 내용",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2509&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=10",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:2470",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "2470",
-      "title": "금융분쟁조정위원회 조정 결정 내용",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2470&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=10",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:2402",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "2402",
-      "title": "금융분쟁조정위원회 조정 결정 내용",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2402&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=10",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:2401",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "2401",
-      "title": "금융분쟁조정위원회 조정 결정 내용",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2401&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=10",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:2357",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "2357",
-      "title": "금융분쟁조정위원회 조정 결정 내용",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2357&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=10",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:2306",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "2306",
-      "title": "금융분쟁조정위원회 조정 결정 내용",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2306&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=10",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:2283",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "2283",
-      "title": "금융분쟁조정위원회 조정 결정 내용",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2283&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=10",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:2240",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "2240",
-      "title": "금융회사간 수익증권 환매분쟁조정 결과",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2240&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=10",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:2207",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "2207",
-      "title": "금융분쟁조정위원회 조정결정 내용",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2207&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=10",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:2111",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "2111",
-      "title": "금융분쟁조정위원회 조정결정 내용",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2111&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=10",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:2080",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "2080",
-      "title": "금융분쟁조정위원회 조정 결정 내용",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2080&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=11",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:2056",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "2056",
-      "title": "금융분쟁조정위원회 조정결정 내용",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2056&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=11",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:1987",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "1987",
-      "title": "금융분쟁조정위원회 조정결정 내용",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=1987&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=11",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:1891",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "1891",
-      "title": "금융분쟁조정위원회 조정결정 내용",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=1891&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=11",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:1847",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "1847",
-      "title": "금융분쟁조정위원회 조정 결정 내용",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=1847&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=11",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:1781",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "1781",
-      "title": "금융분쟁조정위원회 조정 결정 내용",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=1781&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=11",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:1760",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "1760",
-      "title": "금융분쟁조정위원회 조정결정 내용",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=1760&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=11",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:914",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "914",
-      "title": "금융분쟁조정위원회 운영현황",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=914&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=11",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:815",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "815",
-      "title": "통합 금융분쟁조정위원회 발족",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=815&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=11",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:800",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "800",
-      "title": "99년 1월중 금융분쟁조정신청 처리 현황",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=800&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=11",
-      "provenance": "external_live_fss"
-    },
-    {
-      "id": "fss:784",
-      "source": "fss.or.kr/B0000188",
-      "source_id": "784",
-      "title": "금융민원상담 및 분쟁조정 안내",
-      "keyword": "분쟁조정",
-      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=784&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=12",
-      "provenance": "external_live_fss"
     }
   ],
   "providers": [
@@ -3412,6 +3223,14 @@
     ],
     "bills": [
       {
+        "id": "bill:2224154",
+        "bill_no": "2224154",
+        "bill_name": "국민건강보험법 일부개정법률안",
+        "propose_dt": "2026-12-21",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A64A29FAE45C4C02B833763CBA6D0A&ageFrom=22&ageTo=22"
+      },
+      {
         "id": "bill:2224070",
         "bill_no": "2224070",
         "bill_name": "국민건강보험법 일부개정법률안",
@@ -3722,14 +3541,6 @@
         "propose_dt": "2026-10-15",
         "proc_result": "계류",
         "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_8ED32CA4E74B4058BAE7D2751D2787&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2221588",
-        "bill_no": "2221588",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-09-28",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B2J6I0I9G1H4G0G8C5C5B3Z6Z8Y8Z0&ageFrom=22&ageTo=22"
       }
     ]
   }
