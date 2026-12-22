@@ -41,8 +41,7 @@ CACHE = DATA / "insu" / "source_cache"
 OUT_INDEX = DATA / "insu_products_index.json"
 OUT_DIR = DATA / "insu_products"
 
-UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+from robots_block import UA, is_blocked  # noqa: E402 — 수집기임을 숨기지 않는다
 HEADERS = {"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"}
 
 DOC_KINDS = {
@@ -161,12 +160,15 @@ DB_GROUPS = [
 DB_DOC = {"BIZ_MDDC_FINM": "business_method", "CNSL_SMAR_FINM": "product_summary", "INPL_FINM": "policy_terms"}
 
 
+DB_BASE = "https://www.idbins.com"
+
+
 def harvest_dbins(s: requests.Session) -> dict:
     """DB손해보험: 상품군→상품명→판매기간(SQNO)→기초서류 3종.
 
     단계별 결과를 캐시에 남겨 중단되어도 이어서 진행한다(멱등).
     """
-    base = "https://www.idbins.com"
+    base = DB_BASE
     hdr = {"Referer": f"{base}/FWMAIV1534.do", "Content-Type": "application/json;charset=UTF-8"}
     stage23_path = CACHE / "dbins_stage23.json"
     stage4_path = CACHE / "dbins_stage4.json"
@@ -930,7 +932,8 @@ def main() -> int:
 
     if not wanted or "samsungfire" in wanted:
         add("samsungfire", lambda: harvest_samsungfire(s))
-    if not wanted or "dbins" in wanted:
+    # DB손해보험은 robots.txt 가 공시실 경로를 금지한다(2026-12-22 확인). 직전 카탈로그만 유지한다.
+    if (not wanted or "dbins" in wanted) and not is_blocked(DB_BASE):
         add("dbins", lambda: harvest_dbins(s))
     # 생명보험협회 공시실·소비자포털은 robots.txt 가 일반 크롤러를 전면 금지한다(docs/terms-collection.md).
     # 이미 수집한 데이터는 그대로 두고, 새 요청만 보내지 않는다 — scripts/insu/robots_block.py
@@ -1101,7 +1104,7 @@ def main() -> int:
         "insurers": index_rows,
         "sources": [
             {"name": "삼성화재 상품공시실", "url": "https://www.samsungfire.com/vh/page/VH.REIF0011.do", "kind": "상품공시 API"},
-            {"name": "DB손해보험 상품목록 및 기초서류", "url": "https://www.idbins.com/FWMAIV1534.do", "kind": "3단계 상품검색 API"},
+            {"name": "DB손해보험 상품목록 및 기초서류", "url": "https://www.idbins.com/FWMAIV1534.do", "kind": "수집 중단(robots.txt 금지) — 직전 카탈로그 유지"},
             {"name": "KB손해보험 상품목록(약관)", "url": "https://www.kbinsure.co.kr/CG802030001.ec", "kind": "상품목록·기초서류 POST"},
             {"name": "롯데손해보험 상품목록", "url": "https://www.lotteins.co.kr/web/C/D/H/cdh190.jsp", "kind": "4단계 상품검색 POST"},
             {"name": "AIG손해보험 상품공시 API", "url": "https://www.aig.co.kr/wo/dpwot001.html?menuId=MS702", "kind": "bomservice JSON API"},

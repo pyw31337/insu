@@ -36,7 +36,7 @@ CLAIM_RULES = [
     {
         "rule_id": "indemnity_chiro_10th_audit",
         "category": "실손의료비",
-        "target_years": "2017년 4월 ~ 현재 (3세대·4세대 실손)",
+        "target_years": "2017년 4월 ~ 2026년 5월 5일 (3세대·4세대 실손)",
         "issue_name": "비급여 도수치료·체외충격파 10회 주기 심사 및 지급 거절",
         "insurer_denial_logic": "통증 완화 목적의 단순 피로회복·체형교정 시술로 보아 치료 목적성 결여 및 과잉진료 면책 주장",
         "policy_clause": "비급여 특약: 도수치료는 연간 350만원/50회 한도로 보상하되, 매 10회마다 증상 호전 여부를 평가하여 보상 여부 결정",

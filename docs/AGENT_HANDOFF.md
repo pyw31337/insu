@@ -107,3 +107,20 @@ python3 scripts/insu/pull_archive.py --via-legacy-git  # (레거시) insu-archiv
   행 끝 `p.N` 은 `cov_doc#page=N` 으로 요약서 원문 페이지를 연다.
 - **주의**: `data/insu/document_coverages.json` 의 표 추출은 PDF 열 밀림이 있어 담보명에 자간
   잔재(`갱 신형`, `제 외` 일부)가 남는다. 생성기가 괄호·자리표시자·낱글자 토큰만 정리한다.
+
+## 2026-12-22 원문 수집·분석·활용 5가지 수정
+
+1. **robots.txt**: `robots_block.py` 에 `www.idbins.com`(DB손보)·`file.hanwhalife.com` 추가. `harvest.py`·`fetch_docs.py`·`fetch_coverage.py` 는
+   수집기 이름을 밝힌 UA 를 쓰고, `fetch_docs.py` 는 받기 직전에 robots.txt 를 확인한다. DB손보 카탈로그·문서는 지우지 않고 마지막 상태로 둔다.
+   맥 전용 수집기(`collect_kr_local.py`)와 협회·통계 수집기 일부는 아직 브라우저 UA 다(이번 범위 밖).
+2. **약관 잘림**: 15만 자 상한을 500만 자로 올리고 `truncated` 를 저장한다. 잘린·깨진 원문은 일일 파이프라인의
+   `reextract_truncated.py` 가 하루 60건(`INSU_REEXTRACT_BUDGET`)씩 고친다. R2 쓰기 자격 증명과 각 공시실 접속이 필요해 맥에서만 완전히 돈다.
+   DB손보의 잘린 문서는 로컬 원본(`raw_documents/<sha>.bin`)이 있을 때만 고칠 수 있다.
+3. **약관 카탈로그 → 상품 화면**: `build_site_v3.py` 의 `LINK_FROM_TERMS`(생보, 기존 상품에 약관 연결)·`ADD_FROM_TERMS`(판매중 주계약 추가).
+   이름이 비슷하다는 이유로 붙이지 않는다 — `edition()`(26.09·[2409]·[D]), 로마숫자, `compatible()`(갱신·심사·환급금 유형)이 모두 맞고 후보가 하나일 때만.
+   POST 로만 열리는 문서는 `versions[].docs` 에 문자열 대신 `{u, f}` 로 들어가며 화면은 `LI.docLink()` 로 그린다.
+4. **색인 점검**: `index_repair.py`(회사명 오귀속·잘림·깨짐)를 `build_index.py` 와 상품 재생성 워크플로가 부른다. 기준은 `text_quality.py`.
+5. **정리형 분쟁 사례**: `daily_policy_collector.py` 는 수집기가 아니다. 내용이 바뀔 때만 쓰고 `status: CURATED`·`reviewed_at` 을 싣는다.
+   4세대 실손은 2026-05-05 까지, 5세대는 2026-05-06 부터다(보험사 공시 판매기간 기준).
+
+- **외부 의존 지점**: 위 재추출은 각 보험사 공시실(읽기, 호스트별 간격)과 R2 `letsinsu-text`(쓰기). R2 업로드가 실패하면 색인을 바꾸지 않고 다음 날 다시 한다.

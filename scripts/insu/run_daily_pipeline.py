@@ -98,6 +98,8 @@ def main() -> int:
                     help="하루에 구조화할 새 요약서 상한")
     ap.add_argument("--summary-workers", type=int, default=int(os.environ.get("INSU_SUMMARY_WORKERS", "4")),
                     help="요약 구조화 병렬 프로세스 수")
+    ap.add_argument("--reextract", type=int, default=int(os.environ.get("INSU_REEXTRACT_BUDGET", "60")),
+                    help="하루에 다시 추출할 잘린·깨진 원문 상한(0이면 끔)")
     args = ap.parse_args()
 
     before = snapshot()
@@ -114,6 +116,11 @@ def main() -> int:
     steps.append(step("판매실적 통계 수집(생명보험협회)",
                       [sys.executable, "-u", "scripts/insu/collect_sales_stats.py"], timeout=600))
     steps.append(step("색인 재구축", [sys.executable, "scripts/insu/build_index.py"], timeout=600))
+    # 15만 자에서 잘렸거나 글자가 깨진 원문을 하루 할당만큼 다시 추출한다(2026-12-22).
+    if args.reextract:
+        steps.append(step("잘린·깨진 원문 재추출",
+                          [sys.executable, "-u", "scripts/insu/reextract_truncated.py",
+                           "--limit", str(args.reextract)], timeout=1500))
     # 새로 색인된 상품요약서에서 담보 표를 읽어 비교표 표본을 매일 늘린다(2026-12-09).
     # --once: 이미 처리한 문서는 건너뛰고 새 문서만. 문서마다 제한 시간이 있어 큰 PDF 하나가
     # 파이프라인 전체를 멈추지 않는다(2026-12-09에 Pool 방식이 그렇게 멈춘 적이 있다).

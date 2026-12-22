@@ -14,6 +14,8 @@ def row_problem(row: dict) -> str | None:
         return "document row missing sha256"
     if row.get("extractor") == BINARY_ONLY:
         return None
+    if row.get("text_quality") == "empty":   # 빈 원문으로 이미 표시된 문서(재추출 대상)
+        return None
     if not row.get("text_chars"):
         return "document row missing text_chars"
     return None

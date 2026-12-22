@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
 <link rel="stylesheet" href="css/insu.css?v=20261221a">
 <link rel="stylesheet" href="css/lds-controls.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261220d">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261222a">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 
@@ -490,8 +490,8 @@ const GEN = {
   '1': { name:'1세대', period:'2009.09 이전', self:0,  selfNon:0,  ded:5000,  desc:'한도 내 전액 보상에 가까운 구조', stat:'0~20%' },
   '2': { name:'2세대', period:'2009.10 ~ 2017.03', self:20, selfNon:30, ded:10000, desc:'급여 20%·비급여 30% 자기부담 표준화', stat:'20 / 30%' },
   '3': { name:'3세대', period:'2017.04 ~ 2021.06', self:20, selfNon:30, ded:10000, desc:'비급여 특약 분리, 도수치료 10회 주기 심사', stat:'20 / 30%' },
-  '4': { name:'4세대', period:'2021.07 ~ 2025.12', self:20, selfNon:30, ded:10000, desc:'급여·비급여 갱신주기 5년 분리', stat:'20 / 30%' },
-  '5': { name:'5세대', period:'2026.01 ~', self:20, selfNon:50, ded:10000, desc:'비급여 이용량에 따라 자기부담 20~50% 차등', stat:'20~50%' }
+  '4': { name:'4세대', period:'2021.07 ~ 2026.05.05', self:20, selfNon:30, ded:10000, desc:'급여·비급여 갱신주기 5년 분리', stat:'20 / 30%' },
+  '5': { name:'5세대', period:'2026.05.06 ~', self:20, selfNon:50, ded:10000, desc:'비급여 이용량에 따라 자기부담 20~50% 차등', stat:'20~50%' }
 };
 const KIND_LABEL = { policy_terms:'약관', product_summary:'상품요약서', business_method:'사업방법서', sale_disclosure:'판매공시', unclassified:'미분류' };
 
@@ -1097,7 +1097,7 @@ function renderTimeline(){
     { y:'2009.10', era:'2세대', sub:'표준화', desc:'급여 20%·비급여 30% 자기부담을 표준화.', stat:'20 / 30%' },
     { y:'2017.04', era:'3세대', sub:'착한실손', desc:'비급여 특약 분리, 도수치료 10회 주기 심사 도입.', stat:'20 / 30%' },
     { y:'2021.07', era:'4세대', sub:'갱신분리', desc:'급여·비급여 갱신주기를 5년으로 분리.', stat:'20 / 30%' },
-    { y:'2026.01', era:'5세대', sub:'', desc:'비급여 이용량에 따라 자기부담이 20~50%로 차등.', stat:'20~50%', now:true }
+    { y:'2026.05', era:'5세대', sub:'', desc:'비급여 이용량에 따라 자기부담이 20~50%로 차등.', stat:'20~50%', now:true }
   ];
   $('#tlGrid').innerHTML = items.map(i => `
     <div class="tl__col ${i.now?'is-now':''}">
@@ -1776,7 +1776,7 @@ async function prefillClaimProduct(){
 })();
 
 </script>
-<script src="js/v3.js?v=20261220b"></script>
+<script src="js/v3.js?v=20261222a"></script>
 <script>
 /* mypolicy.html 에서 넘어온 경우: 선택한 상품·가입일과 약관 링크를 상단에 표시 */
 (function(){

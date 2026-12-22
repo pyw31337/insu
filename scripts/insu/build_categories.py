@@ -488,7 +488,7 @@ def main() -> int:
             if "gen5_indemnity" not in ids:
                 c["subcategories"].append({
                     "sub_id": "gen5_indemnity",
-                    "name": "5세대 실손 (2026년 1월 이후 가입)",
+                    "name": "5세대 실손 (2026년 5월 6일 이후 가입)",
                     "insurers": ["생·손보 전사 공통"],
                     "key_clause": "비급여 이용량에 따라 자기부담률 20~50% 차등. 중증질환 산정특례자는 할증 제외",
                     "major_disputes": [{

@@ -8,6 +8,8 @@ on:
   push:
     branches: [main, fix/insu-product]
     paths:
+      - "scripts/insu/index_repair.py"
+      - "scripts/insu/text_quality.py"
       - "scripts/insu/extract_specs.py"
       - "scripts/insu/build_site_v3.py"
       - "scripts/insu/build_coverage_tables.py"
@@ -46,8 +48,11 @@ jobs:
           python3 scripts/insu/pull_archive.py --verify --max-missing 20
           ls data/insu/document_text | wc -l
           python3 scripts/qa/test_product_detail.py
+          # 회사명 오귀속·잘림·글자 깨짐을 원문과 대조해 색인에 반영한다
+          python3 scripts/insu/index_repair.py
           python3 scripts/insu/extract_specs.py --refresh --product-kpi
           python3 scripts/insu/build_site_v3.py
+          python3 scripts/insu/build_type_coverage.py
           python3 scripts/insu/build_coverage_tables.py
           python3 scripts/insu/build_product_pages.py
           python3 - <<'PY'
@@ -65,7 +70,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/insu/document_specs.json data/site product search-index.json
+          git add data/insu_document_index.json data/insu_collection_stats.json data/insu_type_coverage.json data/insu/document_specs.json data/site product search-index.json
           if git diff --cached --quiet; then
             echo "변경 없음"
             exit 0

@@ -40,18 +40,106 @@ DOC_KEY = {"policy_terms": "t", "business_method": "m", "product_summary": "s",
 
 # 공시 카탈로그(협회 공시)에 없는 상품·판매기간을 보험사 공시실 직접 수집본(data/terms)으로 보강할 보험사.
 # 2026-12-11 라이나생명: 협회 94종 → 공시실 3,127종(특약 포함). 새 보험사는 여기에 추가한다.
+# 전체 보강(판매기간까지 합침).
 SUPPLEMENT_FROM_TERMS = {"insurer-023"}
+# 2026-12-22 약관 카탈로그를 상품 화면에 연결한다.
+# - LINK: 협회 출처라 약관 링크가 없는 생보 상품에 같은 상품의 판매기간·문서를 붙인다.
+# - 두 그룹 모두: 화면에 없는 '판매중' 주계약 상품을 추가한다(특약·제도성 약관과 판매중지는 terms.html 에서 찾는다).
+LINK_FROM_TERMS = {f"insurer-{n:03d}" for n in range(13, 33)} - SUPPLEMENT_FROM_TERMS
+ADD_FROM_TERMS = LINK_FROM_TERMS | {"insurer-004", "insurer-005", "insurer-011", "insurer-012"}
 _TERMS_KIND = {"terms": "policy_terms", "method": "business_method", "summary": "product_summary"}
 
 
-def terms_catalog_products(ins_id: str) -> list[dict]:
-    if ins_id not in SUPPLEMENT_FROM_TERMS:
+_ROMAN = str.maketrans({c: f"r{i}" for i, c in enumerate("ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ", 1)})
+
+
+def edition(name: str) -> frozenset:
+    """상품 세대 표시 — [2409]·(26.05)·_2404·[D] 처럼 이름이 같아도 약관이 다른 구분값."""
+    n = re.sub(r"\s", "", name or "")
+    codes = {c.replace(".", "") for c in re.findall(r"(?<!\d)(\d{2}\.?(?:0[1-9]|1[0-2]))(?!\d)", n)}
+    return frozenset(codes | set(re.findall(r"[\[(]([A-Za-z])\d*[\])]", n)))
+
+
+def full_key(name: str) -> str:
+    """괄호·로마숫자까지 구분하는 이름 키."""
+    return re.sub(r"[^0-9A-Za-z가-힣]", "", (name or "").translate(_ROMAN)).lower()
+
+
+def link_key(name: str, insurer: str = "") -> str:
+    """협회 표기와 공시실 표기를 잇는 느슨한 키 — 회사명·무배당·괄호·'N종' 꼬리를 뗀다."""
+    s = re.sub(r"\[[^\]]*\]|\([^()]*(?:\([^()]*\))?[^()]*\)|【[^】]*】", " ", name or "")
+    s = re.sub(r"[\s_]\d+종.*$", "", s).translate(_ROMAN)
+    s = re.sub(r"무배당|유배당", "", s)
+    short = re.sub(r"(생명|손해보험|화재)$", "", insurer)
+    s = re.sub(rf"^\s*(?:{re.escape(insurer)}|{re.escape(short)}생명|생명(?=\s))", "", s) if insurer else s
+    return re.sub(r"[^0-9A-Za-z가-힣]", "", s).lower()
+
+
+def _traits(name: str) -> tuple:
+    """괄호 안 유형 — 서로 다르면 약관이 다르다(갱신/비갱신, 간편/일반심사, 해약환급금, 전환용)."""
+    n = re.sub(r"\s", "", name or "")
+    renew = "비갱신" if "비갱신" in n else "갱신" if "갱신" in n else None
+    screen = "간편" if re.search(r"간편|유병", n) else "일반" if re.search(r"일반(심사|가입|고지)|표준체", n) else None
+    refund = "미지급" if re.search(r"미지급|무해약", n) else "일부" if "일부지급" in n else "표준" if "표준형" in n else None
+    return renew, screen, refund, True if "전환용" in n else None
+
+
+def compatible(a: str, b: str) -> bool:
+    return edition(a) == edition(b) and all(
+        x is None or y is None or x == y for x, y in zip(_traits(a), _traits(b)))
+
+
+def is_rider(name: str) -> bool:
+    return bool(re.search(r"특약|특별약관|제도|서비스", name or ""))
+
+
+def supplement_products(ins_id: str, insurer: str, listed: list[dict]) -> list[dict]:
+    """화면 상품 목록에 더할 행. 이미 있는 상품과 이어지면 그 이름으로 돌려줘 같은 그룹에 합쳐지게 한다."""
+    if ins_id in SUPPLEMENT_FROM_TERMS:
+        return terms_catalog_products(ins_id)
+    if ins_id not in ADD_FROM_TERMS:
         return []
+    names = sorted({p["name"] for p in listed if p.get("name")})
+    # 화면은 괄호를 뗀 이름으로 상품을 묶는다. 한 묶음에 세대가 다른 상품이 섞여 있으면
+    # 어느 쪽 약관인지 알 수 없으므로 붙이지 않는다.
+    editions: dict[str, set] = defaultdict(set)
+    for n in names:
+        editions[norm_name(n)].add((link_key(n, insurer), edition(n)))
+    names = [n for n in names if len(editions[norm_name(n)]) == 1]
+    exact = {full_key(n): n for n in names}
+    listed_keys = {full_key(p.get("name") or "") for p in listed}
+    rows, rest = [], []
+    for p in terms_catalog_products(ins_id):
+        name = exact.get(full_key(p["name"]))
+        if name and ins_id in LINK_FROM_TERMS:
+            rows.append({**p, "name": name, "code": ""})
+        elif full_key(p["name"]) not in listed_keys:
+            rest.append(p)
+    # 이름이 똑같지 않은 상품은 다른 상품의 약관이 붙지 않게 좁게 잇는다:
+    # 공시실에서도 판매중이고, 세대·유형이 어긋나지 않으며, 후보가 하나뿐일 때만.
+    rest = [p for p in rest if any(v["status"] == "판매중" for v in p["versions"]) and not is_rider(p["name"])
+            and "판매중지" not in p["name"]]
+    linked = set()
+    if ins_id in LINK_FROM_TERMS:
+        done = {r["name"] for r in rows}
+        for n in sorted(set(names) - done):
+            key = link_key(n, insurer)
+            hits = [i for i, p in enumerate(rest)
+                    if key and link_key(p["name"], insurer) == key and compatible(n, p["name"])]
+            if len(hits) == 1:
+                rows.append({**rest[hits[0]], "name": n, "code": ""})
+                linked.add(hits[0])
+    # 새 상품은 괄호 안 구분(강아지/고양이, 계약전환용, 26.09)까지 같은 이름만 한 상품으로 본다
+    fresh = [{**p, "group_key": full_key(p["name"])} for i, p in enumerate(rest) if i not in linked]
+    return rows + fresh
+
+
+def terms_catalog_products(ins_id: str) -> list[dict]:
     cat = load(DATA / "terms" / f"{ins_id}.json", {})
     base = (cat.get("base") or "").rstrip("/")
     by_name: dict[str, dict] = {}
     for v in cat.get("versions") or []:
-        name = (v.get("product_name") or "").strip()
+        name = re.sub(r"<[^>]+>", " ", v.get("product_name") or "").strip()
         if not name or not v.get("sale_start") or v["sale_start"].startswith("0000"):
             continue
         p = by_name.setdefault(name, {"code": v.get("product_code") or "", "name": name,
@@ -60,10 +148,12 @@ def terms_catalog_products(ins_id: str) -> list[dict]:
         docs = []
         for k, d in (v.get("docs") or {}).items():
             url = d if isinstance(d, str) else (d or {}).get("url", "")
+            form = None if isinstance(d, str) else (d or {}).get("form")
             if url.startswith("/"):
                 url = base + url
             if url.startswith("http") and k in _TERMS_KIND:
-                docs.append({"kind": _TERMS_KIND[k], "url": url})
+                # POST 로만 열리는 공시실(메리츠·동양·미래에셋·처브)은 폼 값을 함께 넘긴다
+                docs.append({"kind": _TERMS_KIND[k], "url": url, **({"form": form} if form else {})})
         p["versions"].append({"sale_start": v["sale_start"], "sale_end": v.get("sale_end"),
                               "status": "판매중" if v.get("on_sale") else "판매중지", "docs": docs})
     return list(by_name.values())
@@ -81,6 +171,11 @@ def norm_name(value: str) -> str:
     s = re.sub(r"\[[^\]]*\]|\([^)]*\)|【[^】]*】", "", value or "")
     s = re.sub(r"[^0-9A-Za-z가-힣]", "", s)
     return s.lower()
+
+
+def doc_id(d: dict) -> str:
+    """문서 구분값 — POST 문서는 주소가 모두 같아 폼 값까지 본다."""
+    return d["u"] + (json.dumps(d["f"], sort_keys=True) if d.get("f") else "")
 
 
 def norm_full(value: str) -> str:
@@ -415,7 +510,7 @@ def main() -> int:
                 if d.get("insurer_id") == g["i"]:
                     seen.setdefault(d["sha256"], d)
         name = g["n"]
-        for key in ((g["i"], norm_full(name)), (g["i"], norm_name(name))):
+        for key in ((g["i"], norm_full(name)),) if g.get("strict") else ((g["i"], norm_full(name)), (g["i"], norm_name(name))):
             for d in docs_by_product.get(key, []) if key[1] == norm_full(name) else docs_by_loose.get(key, []):
                 seen.setdefault(d["sha256"], d)
         for u in gurls:
@@ -435,28 +530,34 @@ def main() -> int:
         k = str(path)
         if k not in text_cache:
             try:
-                text_cache[k] = path.read_text(encoding="utf-8", errors="ignore")
+                # 가입연령·특이사항은 앞부분에 있다. 잘리지 않은 약관(수백만 자)이 메모리를 채우지 않게 앞만 읽는다.
+                text_cache[k] = path.read_text(encoding="utf-8", errors="ignore")[:150_000]
             except Exception:  # noqa: BLE001
                 text_cache[k] = ""
         return text_cache[k]
 
     # ---------------------------------------------------------- 상품 그룹
     groups: dict[tuple[str, str], dict] = {}
-    for row in index.get("insurers") or []:
-        ins_id, ins_name = row["id"], row["insurer"]
+    site_insurers = [(r["id"], r["insurer"]) for r in index.get("insurers") or []]
+    # 상품 카탈로그에는 없고 공시실 직접 수집본만 있는 보험사(메리츠화재·하나손보)
+    site_insurers += [(i, providers[i]["insurer"]) for i in sorted(ADD_FROM_TERMS - {i for i, _ in site_insurers})
+                      if i in providers and (DATA / "terms" / f"{i}.json").exists()]
+    for ins_id, ins_name in site_insurers:
         payload = load(DATA / "insu_products" / f"{ins_id}.json", {})
-        payload = {**payload, "products": list(payload.get("products") or []) + terms_catalog_products(ins_id)}
+        payload = {**payload, "products": list(payload.get("products") or []) 
+                   + supplement_products(ins_id, ins_name, payload.get("products") or [])}
         for p in payload.get("products") or []:
             versions = p.get("versions") or []
             if not versions:
                 continue
-            key = (ins_id, norm_name(p.get("name") or ""))
+            key = (ins_id, p.get("group_key") or norm_name(p.get("name") or ""))
             g = groups.get(key)
             if not g:
                 g = groups[key] = {
                     "i": ins_id, "in": ins_name, "n": p.get("name") or "",
                     "group": p.get("group") or "", "kind": p.get("kind") or "",
                     "codes": [], "versions": [], "names": set(),
+                    "strict": bool(p.get("group_key")),   # 괄호를 뗀 이름으로는 원문을 붙이지 않는다
                 }
             g["names"].add(p.get("name") or "")
             code = p.get("code")
@@ -467,12 +568,12 @@ def main() -> int:
                 for d in v.get("docs") or []:
                     url = d.get("url") or ""
                     if url.startswith("http"):
-                        docs_v.append({"k": d.get("kind") or "doc", "u": url})
+                        docs_v.append({"k": d.get("kind") or "doc", "u": url,
+                                       **({"f": d["form"]} if d.get("form") else {})})
                 same = next((x for x in g["versions"]
                              if x["s"] == (v.get("sale_start") or "") and x["e"] == (v.get("sale_end") or "")), None)
-                if same and ins_id in SUPPLEMENT_FROM_TERMS:   # 같은 판매기간은 한 버전으로 — 문서만 합친다
-                    have = {d["u"] for d in same["d"]}
-                    same["d"].extend(d for d in docs_v if d["u"] not in have)
+                if same and ins_id in SUPPLEMENT_FROM_TERMS | ADD_FROM_TERMS:   # 같은 판매기간은 한 버전으로 — 문서만 합친다
+                    same["d"].extend(d for d in docs_v if doc_id(d) not in {doc_id(x) for x in same["d"]})
                     continue
                 g["versions"].append({
                     "s": v.get("sale_start") or "", "e": v.get("sale_end") or "",
@@ -496,10 +597,10 @@ def main() -> int:
     def _doc_link(versions: list, matched: list) -> str:
         for v in versions[:1]:
             for x in v.get("d") or []:
-                if (x.get("k") or "") == "product_summary" and x.get("u"):
+                if (x.get("k") or "") == "product_summary" and x.get("u") and not x.get("f"):
                     return x["u"]
             for x in v.get("d") or []:
-                if x.get("u"):
+                if x.get("u") and not x.get("f"):
                     return x["u"]
         for d in matched:
             if d.get("source_url"):
@@ -568,7 +669,7 @@ def main() -> int:
             sig = (v["s"], v["e"], v["st"])
             row = periods.setdefault(sig, {"s": v["s"], "e": v["e"], "st": v["st"], "d": []})
             for d in v["d"]:
-                if d["u"] not in [x["u"] for x in row["d"]]:
+                if doc_id(d) not in [doc_id(x) for x in row["d"]]:
                     row["d"].append(d)
         versions = sorted(periods.values(), key=lambda v: (v["s"] or "", v["e"] or ""), reverse=True)
         g["versions"] = versions
@@ -604,9 +705,6 @@ def main() -> int:
                 term = sp["term"]
             if not renew and sp.get("renew"):
                 renew = sp["renew"]
-        # 자동차보험은 1년 단위 계약(자동갱신)이 업계·법령 표준이라 요약서에 표가 없으면 1년으로 둔다.
-        if not term and category in ("auto", "auto_driver"):
-            term = ["1년"]
             if not excerpt and sp.get("excerpt"):
                 excerpt = sp["excerpt"]
             if not caveat and sp.get("caveat"):
@@ -785,7 +883,8 @@ def main() -> int:
             "versions": [
                 {"s": v["s"], "e": v["e"], "st": v["st"],
                  "docs": {
-                     k: [x["u"] for x in v["d"] if DOC_KEY.get(x["k"]) == k]
+                     k: [{"u": x["u"], "f": x["f"]} if x.get("f") else x["u"]
+                         for x in v["d"] if DOC_KEY.get(x["k"]) == k]
                      for k in ("t", "m", "s", "p")
                      if any(DOC_KEY.get(x["k"]) == k for x in v["d"])
                  }}

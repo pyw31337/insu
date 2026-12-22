@@ -275,6 +275,8 @@ body.no-scroll { overflow: hidden; }
 .link-arrow svg { width: 15px; height: 15px; transition: transform .15s ease; }
 .link-arrow:hover svg { transform: translateX(3px); }
 .link-quiet { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+button.link-quiet, button.doc-dl, button.side-doc { font-family: inherit; cursor: pointer; text-align: left; }
+button.link-quiet { padding: 0; border: 0; background: none; font-size: inherit; }
 .link-quiet:hover { color: var(--ink); }
 
 /* ------------------------------------------------------------------ category page */
@@ -738,6 +740,7 @@ body.no-scroll { overflow: hidden; }
 .orig-row__links { display: flex; gap: var(--lds-sp-2, 8px); flex: none; }
 
 .side-doc { display: flex; justify-content: space-between; gap: var(--lds-sp-3, 12px); padding: var(--lds-sp-2, 8px) 0; border-bottom: 1px solid var(--line-soft); font-size: var(--lds-fs-caption, 12px); color: var(--ink-2); line-height: 1.45; }
+button.side-doc { width: 100%; background: none; border-width: 0 0 1px; }
 .side-doc:last-child { border-bottom: 0; }
 .side-doc:hover { color: var(--accent); }
 .pd-card__note { margin-top: var(--lds-sp-2, 8px); font-size: var(--lds-fs-caption, 12px); line-height: 1.55; color: var(--ink-3); }

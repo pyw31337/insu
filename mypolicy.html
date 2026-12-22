@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261220d">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261222a">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -101,7 +101,7 @@
   </section>
 </main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261220b"></script>
+<script src="js/v3.js?v=20261222a"></script>
 <script src="js/lds-datepick.js?v=20261219a"></script>
 <script>
 (function () {
@@ -180,8 +180,8 @@
 
   function docsHTML(v) {
     return KIND.map(([k, label]) => {
-      const links = ((v.docs || {})[k] || []).map(safe).filter(Boolean)
-        .map((u, i, a) => `<a class="mp-btn" href="${esc(u)}" target="_blank" rel="noopener">${label}${a.length > 1 ? " " + (i + 1) : ""} ↗</a>`).join("");
+      const links = ((v.docs || {})[k] || [])
+        .map((u, i, a) => window.LI.docLink(u, "mp-btn", `${label}${a.length > 1 ? " " + (i + 1) : ""} ↗`)).join("");
       return `<div class="mp-doc"><span class="mp-doc__k">${label}</span><div class="mp-doc__l">${links || '<span class="mp-note" style="margin:0">미확보</span>'}</div></div>`;
     }).join("");
   }
