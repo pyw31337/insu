@@ -18,6 +18,12 @@ on:
       - "scripts/insu/build_coverage_tables.py"
       - "scripts/insu/text_layout.py"
       - "scripts/insu/coverage_normalize.py"
+      - "scripts/insu/product_summary.py"
+      - "scripts/insu/build_product_compare.py"
+      - "scripts/insu/fire_topics.py"
+      - "data/insu/product_guides.json"
+      - "data/insu/product_facts.json"
+      - "product.html"
       - "js/product.js"
       - "scripts/qa/test_product_detail.py"
 
@@ -58,6 +64,8 @@ jobs:
           python3 scripts/insu/build_type_coverage.py
           python3 scripts/insu/build_coverage_tables.py
           python3 scripts/insu/build_policy_clauses.py
+          # 상품 설명·특징·다른 회사 비교(요약서 본문에서 찾은 보장 이름)
+          python3 scripts/insu/build_product_compare.py
           python3 scripts/insu/build_product_pages.py
           # 정답 표본과 비교한 실측 정확도. 화면에 보인 값의 정확도가 90% 아래면 커밋하지 않는다
           python3 scripts/qa/measure_accuracy.py --write --min-precision 0.9

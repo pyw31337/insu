@@ -90,7 +90,7 @@
   }
   function periodLabel(v) {
     if (!v.s) return "판매기간 미상";
-    if (!v.e) return `${fmtSaleDate(v.s)} ~ 현재`;
+    if (!v.e || v.e.startsWith("9999")) return `${fmtSaleDate(v.s)} ~ 현재`;
     return `${fmtSaleDate(v.s)} ~ ${fmtSaleDate(v.e)}`;
   }
   function statusBadge(st) {
@@ -215,6 +215,10 @@
       .then((s) => { state.sum = (s && (s.lead || (s.sections || []).length || (s.benefits || []).length)) ? s : null; })
       .catch(() => { state.sum = null; })
       .then(() => fillSum());
+    // 설명·특징·타사 비교(판매 중 상품만 있다)
+    state.cmp = null;
+    fetchJSON(`${ROOT}data/site/compare/${encodeURIComponent(key)}.json`)
+      .then((c) => { state.cmp = c; fillCmp(); }).catch(() => {});
     state.meta = { insurers: [] };
     state.cat = null;
     state.peers = [];
@@ -249,7 +253,7 @@
       if (state.caseCat) loadCaseCount();
       // 3) 유사 상품 목록은 마지막에 — 목록 JSON이 큰 보종(기타 425KB 등)이 첫 화면을 붙잡지 않게.
       return fetchJSON(`${ROOT}data/site/list/${encodeURIComponent(detail.c)}.json`)
-        .then((rows) => { state.peers = peerList(rows, detail); updatePeers(); })
+        .then((rows) => { if (!state.cmp || (state.cmp.peers || []).length < 2) { state.peers = peerList(rows, detail); updatePeers(); } })
         .catch(() => { /* 목록이 없어도 상세는 표시 */ });
     }).catch(() => { /* 보강 실패는 화면 유지 */ });
   }
@@ -526,10 +530,93 @@
     return `<section class="pd-sum__sec"><h3>${esc(title)}${tag}${opt.count ? `<em>${items.length}건</em>` : ""}</h3><ul>${body}</ul>${more}</section>`;
   }
 
+  /* 요약서에서 뽑은 첫 문장이 납입 안내·표 조각이면 상품 설명처럼 보이지 않게 뺀다 */
+  function goodLead(t) {
+    const s = String(t || "").trim();
+    return s.length >= 15 && s.length <= 170 && /(보험|상품)입니다|보장(합니다|해|하는)|보상(합니다|하는)/.test(s)
+      && !/^(단|다만|또한|서|을|를|재|험|로|가)[\s,]|납입주기|예금자|전달정보|상품요약서|거절|\?/.test(s);
+  }
+
+  /* ---------------- 어떤 보험인가 · 특징 · 다른 회사와 비교 -------------- */
+  function cmpNames(c, ids) {
+    const m = Object.fromEntries(c.rows || []);
+    return (ids || []).map((k) => m[k]).filter(Boolean).map((x) => `<b>${esc(x)}</b>`).join(", ");
+  }
+  function cmpHTML(c) {
+    const me = c.self, peers = c.peers || [], g = c.guide, out = [];
+    const hasDoc = !!me.doc, q = c.quotes || {}, labels = Object.fromEntries(c.rows || []);
+    if (g) {
+      out.push(`<div class="pd-block"><div class="pd-block__head"><h2>어떤 보험인가요</h2><span>${esc(g.name)}</span></div>
+        <p class="pd-why__lead">${esc(g.what)}</p>
+        <h3 class="pd-why__h">고를 때 볼 점</h3><ul class="pd-why__list">${g.check.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`);
+    }
+    const who = c.same && c.same === peers.length ? `이름이 같은 다른 회사 상품 ${peers.length}개` : `비슷한 다른 회사 상품 ${peers.length}개`;
+    const pts = [];
+    if (hasDoc && Object.keys(q).length) {
+      if ((c.only || []).length) pts.push(["비교한 상품 중 이 요약서에서만 확인된 보장", `${cmpNames(c, c.only.slice(0, 6))}${c.only.length > 6 ? ` 외 ${c.only.length - 6}개` : ""}`]);
+      if ((c.miss || []).length) pts.push(["다른 회사에는 대부분 있지만 이 요약서에서는 찾지 못한 보장", `${cmpNames(c, c.miss.slice(0, 6))}${c.miss.length > 6 ? ` 외 ${c.miss.length - 6}개` : ""}`]);
+    } else if ((c.common || []).length) {
+      pts.push([`${who} 중 절반 이상에서 확인된 보장`, cmpNames(c, c.common)]);
+    }
+    const ages = peers.filter((p) => p.age && p.age[1]);
+    if (me.age && me.age[1] && ages.length >= 2) {
+      const top = Math.max(...ages.map((p) => p.age[1])), low = Math.min(...ages.map((p) => p.age[1]));
+      if (me.age[1] > top) pts.push(["가입할 수 있는 나이", `<b>${me.age[1]}세</b>까지로 비교한 상품 중 가장 높습니다(다른 상품은 최고 ${top}세).`]);
+      else if (me.age[1] < low) pts.push(["가입할 수 있는 나이", `<b>${me.age[1]}세</b>까지로 비교한 상품 중 가장 낮습니다(다른 상품은 ${low}세 이상).`]);
+    }
+    const facts = Object.fromEntries(c.fact_rows || []);
+    Object.keys(c.fact_quotes || {}).forEach((k) => { if (facts[k]) pts.push([facts[k], `<q>${esc(c.fact_quotes[k])}</q>`]); });
+    (c.tags || []).forEach(([t, d]) => pts.push([t, esc(d)]));
+    const chips = Object.keys(q);
+    if (pts.length || chips.length || !hasDoc) {
+      const note = hasDoc ? "" : `<p class="pd-why__note">${esc(me.in)}의 이 상품은 요약서 글자를 아직 확보하지 못했습니다.${(c.common || []).length ? ` 아래는 ${esc(who)}의 요약서 내용이며, 이 상품의 조건은 다를 수 있습니다.` : " 자세한 보장은 보험사 공시실의 약관에서 확인하세요."}</p>`;
+      out.push(`<div class="pd-block"><div class="pd-block__head"><h2>이 상품의 특징</h2><span>${hasDoc ? "상품요약서 기준" : "요약서 미확보"}</span></div>${note}
+        ${pts.length ? `<dl class="pd-why__pts">${pts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${b}</dd></div>`).join("")}</dl>` : ""}
+        ${chips.length ? `<details class="pd-why__cov"${chips.length <= 8 ? " open" : ""}><summary>요약서에 나온 보장 ${chips.length}개</summary><ul>${chips.map((k) => `<li><b>${esc(labels[k] || k)}</b><q>${esc(q[k])}</q></li>`).join("")}</ul></details>` : ""}</div>`);
+    }
+    if (peers.length) out.push(cmpTable(c, who));
+    return out.join("");
+  }
+  function cmpTable(c, who) {
+    // 이 상품의 문서가 없으면 빈 칸만 늘어놓게 되므로 비교 상품만 보여 준다
+    const mine = !!c.self.doc || !!(c.self.cov || []).length || !!c.self.age;
+    const cols = mine ? [c.self, ...(c.peers || [])] : (c.peers || []);
+    const meAt = mine ? 0 : -1;
+    const list = (v) => (v || []).map(esc).join(", ");
+    const plain = [["가입연령", (p) => (p.age && p.age[1] ? `${p.age[0]}~${p.age[1]}세` : "")], ["보험기간", (p) => list(p.term)], ["내는 기간", (p) => list(p.pay)], ["갱신", (p) => esc(p.renew || "")]]
+      .concat((c.hand_rows || []).map(([k, l]) => [l, (p) => esc((p.hand || {})[k] || "")]))
+      .filter(([, f]) => cols.some((p) => f(p)));
+    const has = (c.fact_rows || []).map(([k, l]) => [l, (p) => (p.facts || []).includes(k)]).concat((c.rows || []).map(([k, l]) => [l, (p) => (p.cov || []).includes(k)]));
+    const row = (l, cells, extra) => `<tr${extra ? " data-more hidden" : ""}><th scope="row">${esc(l)}</th>${cells.join("")}</tr>`;
+    const td = (p, i, h) => `<td${i === meAt ? ' class="is-me"' : ""}>${h}</td>`;
+    const noDoc = '<span class="dim">문서 없음</span>', none = '<span class="dim" title="요약서에서 찾지 못함">—</span>';
+    const LIMIT = 10;
+    return `<div class="pd-block" id="cmpTable"><div class="pd-block__head"><h2>${mine ? "다른 회사와 비교" : "비슷한 상품끼리 비교"}</h2><span>${esc(who)}</span></div>
+      <div class="pd-cmp" tabindex="0" role="region" aria-label="다른 회사 상품과 비교표"><table><thead><tr><th scope="col">항목</th>${cols.map((p, i) =>
+        `<th scope="col"${i === meAt ? ' class="is-me"' : ""}>${i === meAt ? `<small>지금 보는 상품</small>${esc(p.in)}` : `<a href="${ROOT}product.html?k=${esc(p.k)}">${esc(p.in)}</a>`}<span>${esc(p.n)}</span></th>`).join("")}</tr></thead><tbody>
+        ${plain.map(([l, f]) => row(l, cols.map((p, i) => td(p, i, f(p) || (p.doc ? none : noDoc))))).join("")}
+        ${has.map(([l, f], n) => row(l, cols.map((p, i) => td(p, i, f(p) ? '<span class="pd-cmp__y">있음</span>' : (p.doc ? none : noDoc))), n >= LIMIT)).join("")}
+      </tbody></table></div>
+      ${has.length > LIMIT ? `<button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="cmpMore">보장 ${has.length - LIMIT}개 더 보기</button>` : ""}
+      <p class="pd-facts__note">‘있음’은 상품요약서에 이름이 있다는 뜻이며 선택 가입 보장도 포함합니다. ‘—’는 요약서에서 찾지 못한 것이지 보장이 없다는 뜻은 아닙니다. 자동으로 읽은 내용이라 틀릴 수 있으니 가입 전에 약관을 확인하세요.</p></div>`;
+  }
+  function fillCmp() {
+    const box = document.getElementById("cmpBox");
+    if (!box || !state.cmp) return;
+    box.innerHTML = cmpHTML(state.cmp);
+    if (!state.sum) fillSum();
+    if ((state.cmp.peers || []).length >= 2) {
+      state.peers = state.cmp.peers.slice(0, 3).map((p) => ({ k: p.k, i: p.i, in: p.in, n: p.n, st: "판매중" }));
+      updatePeers();
+    }
+    const more = document.getElementById("cmpMore");
+    if (more) more.addEventListener("click", () => { box.querySelectorAll("[data-more]").forEach((r) => { r.hidden = false; }); more.remove(); });
+  }
+
   function sumHTML(s, d) {
     const parts = [];
     parts.push(sumFacts(s, d));
-    if (s.lead) parts.push(`<p class="pd-sum__lead">${esc(s.lead)}</p>`);
+    if (goodLead(s.lead)) parts.push(`<p class="pd-sum__lead">${esc(s.lead)}</p>`);
     const bens = (s.benefits || []).filter((b) => b && b.n);
     if (bens.length) {
       parts.push(`<section class="pd-sum__sec"><h3>핵심 보장<em>${bens.length}개</em></h3>${bens.slice(0, 7).map((b) =>
@@ -571,6 +658,8 @@
     const srcEl = document.getElementById("sumSrc");
     if (!body || !state.detail) return;
     const s = state.sum;
+    const block = document.getElementById("sumBlock");
+    if (block) block.hidden = !s && !!state.cmp;      // 특징 블록이 같은 내용을 이미 말한다
     if (!s) {
       const d = state.detail;
       body.innerHTML = `<div class="pd-sum__facts">
@@ -645,6 +734,7 @@
 
       <section class="container pd-layout">
         <div>
+          <div id="cmpBox"></div>
           <div class="pd-block" id="sumBlock">
             <div class="pd-block__head"><h2>상품 요약</h2><span id="sumSrc">상품요약서 구조화</span></div>
             <div id="sumBody"></div>
@@ -664,12 +754,17 @@
               <tbody>
                 <tr><th>보험사</th><td>${esc(d.in)}</td></tr>
                 <tr><th>공시 분류</th><td>${esc([d.group, d.kind].filter(Boolean).join(" · ") || "미확보")}</td></tr>
-                <tr><th>상품 유형</th><td>${tags.length ? tags.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="dim">상품명에서 확인된 유형 없음</span>'}</td></tr>
-                <tr><th>가입연령</th><td>${d.age ? `${esc(ageText(d.age, d.age_note))} <span class="dim">· ${esc(d.age_kind || "공시")} 기재 범위</span>` : `<span class="dim">${d.age_note ? esc(d.age_note) : "미확보 — 공시 원문에서 가입연령 표를 찾지 못했습니다"}</span>`}
-                  ${d.age ? `<div class="spec-bar"><i style="left:${d.age[0]}%;width:${Math.max(2, (d.age[1] || 100) - d.age[0])}%"></i></div>` : ""}</td></tr>
-                <tr><th>납입기간</th><td>${(d.pay || []).length ? d.pay.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="dim">미확보 — 상품요약서 납입기간 표기를 찾지 못했습니다</span>'}</td></tr>
-                <tr><th>보험기간·만기</th><td>${(d.term || []).length ? d.term.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="dim">미확보 — 상품요약서 보험기간 표기를 찾지 못했습니다</span>'}</td></tr>
-                <tr><th>갱신주기</th><td>${d.renew ? `<span class="cmp-cell-strong">${esc(d.renew)}</span>` : '<span class="dim">미확보 — 상품요약서에 갱신 표기가 없습니다</span>'}</td></tr>
+                ${tags.length ? `<tr><th>상품 유형</th><td>${tags.length ? tags.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="dim">상품명에서 확인된 유형 없음</span>'}</td></tr>` : ""}
+                ${d.age || d.age_note ? `<tr><th>가입연령</th><td>${d.age ? `${esc(ageText(d.age, d.age_note))} <span class="dim">· ${esc(d.age_kind || "공시")} 기재 범위</span>` : `<span class="dim">${d.age_note ? esc(d.age_note) : "미확보 — 공시 원문에서 가입연령 표를 찾지 못했습니다"}</span>`}
+                  ${d.age ? `<div class="spec-bar"><i style="left:${d.age[0]}%;width:${Math.max(2, (d.age[1] || 100) - d.age[0])}%"></i></div>` : ""}</td></tr>` : ""}
+                ${(d.pay || []).length ? `<tr><th>납입기간</th><td>${(d.pay || []).length ? d.pay.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="dim">미확보 — 상품요약서 납입기간 표기를 찾지 못했습니다</span>'}</td></tr>` : ""}
+                ${(d.term || []).length ? `<tr><th>보험기간·만기</th><td>${(d.term || []).length ? d.term.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="dim">미확보 — 상품요약서 보험기간 표기를 찾지 못했습니다</span>'}</td></tr>` : ""}
+                ${d.renew ? `<tr><th>갱신주기</th><td>${d.renew ? `<span class="cmp-cell-strong">${esc(d.renew)}</span>` : '<span class="dim">미확보 — 상품요약서에 갱신 표기가 없습니다</span>'}</td></tr>` : ""}
+                ${(() => {
+                  const miss = [["가입연령", d.age || d.age_note], ["납입기간", (d.pay || []).length], ["보험기간", (d.term || []).length], ["갱신주기", d.renew]].filter((x) => !x[1]).map((x) => x[0]);
+                  const why = (d.summary_docs || []).length ? "요약서에서 값을 찾지 못했습니다" : "이 상품의 요약서 글자를 아직 확보하지 못했습니다";
+                  return miss.length ? `<tr><th>확인 못 한 항목</th><td><span class="dim">${miss.join(", ")} — ${why}</span></td></tr>` : "";
+                })()}
                 <tr><th>판매 상태</th><td>${statusBadge(d.status)}</td></tr>
                 <tr><th>판매기간</th><td>${d.versions.length}개 · ${d.versions[0]?.s ? startText(d.versions[0].s) : "날짜 미상"}</td></tr>
                 <tr><th>공시 문서</th><td>약관 ${docs.t} · 사업방법서 ${docs.m} · 상품요약서 ${docs.s}</td></tr>
@@ -791,6 +886,7 @@
     if (window.LI && window.LI.rollNumbers) window.LI.rollNumbers(app);   // §32-5 숫자 굴리기
     // 요약 블록은 렌더 뒤에 채운다(요약 JSON이 늦게 와도 화면은 이미 떠 있다)
     fillSum();
+    fillCmp();
     // 렌더 경과를 페이지에 남긴다(운영 점검용 — 첫 화면이 언제 그려졌는지)
     document.documentElement.dataset.insuRendered = Math.round(performance.now());
     // 표준조건 보험료 블록은 첫 페인트 뒤에 — 이 페이지의 첫 렌더를 붙잡지 않게
