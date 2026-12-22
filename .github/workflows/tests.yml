@@ -24,6 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - run: pip install --quiet requests
       - run: python3 -m unittest discover -s tests -p "test_*.py"
       - run: python3 scripts/qa/test_product_detail.py
       - run: node --test tests/test_silson.mjs
