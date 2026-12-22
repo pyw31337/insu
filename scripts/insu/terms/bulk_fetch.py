@@ -34,6 +34,7 @@ from fetch_terms import pdf_to_pages  # noqa: E402
 STAGES = {1: ("terms", "summary", "method"), 2: ("terms", "summary")}
 MAX_CONSECUTIVE = 8
 _print = threading.Lock()
+_extract = threading.Semaphore(3)   # 글자 추출은 CPU를 많이 쓴다. 쓰는 사람이 있는 컴퓨터라 동시에 3개까지만
 
 
 def log(msg: str) -> None:
@@ -131,7 +132,8 @@ def run_insurer(iid: str, args, stop: threading.Event, client=None) -> dict:
                         tmp.write_bytes(blob)
                         tmp.replace(dest)
                     try:
-                        pages = pdf_to_pages(dest)
+                        with _extract:
+                            pages = pdf_to_pages(dest)
                     except Exception:  # noqa: BLE001 — 글자 추출은 나중에 다시 할 수 있다. 원본은 지킨다
                         pages = []
                     text = "\f".join(pages)
