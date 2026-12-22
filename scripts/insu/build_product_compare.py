@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "insu"))
 from coverage_normalize import Taxonomy  # noqa: E402
+import price_facts  # noqa: E402
 from fire_topics import FACTS, TOPICS, scan  # noqa: E402
 
 SITE = ROOT / "data" / "site"
@@ -113,9 +114,61 @@ def coverage_names(text: str) -> dict[str, str]:
     return hit
 
 
+ONE_AMOUNT = re.compile(r"^\s*(?:최대\s*)?\d[\d,. ]*(?:억|천만|백만|만|천)?\s*(?:\d[\d,]*\s*만)?\s*원\s*(?:한도)?\s*(?:\([^)]{0,16}\))?\s*$")
+
+
+def won_text(v: int) -> str:
+    eok, man = divmod(v, 100_000_000)
+    man, rest = divmod(man, 10_000)
+    return " ".join(x for x in (f"{eok}억" if eok else "", f"{man:,}만" if man else "", f"{rest:,}" if rest else "") if x) + "원"
+
+
+def amounts(p: dict) -> dict[str, list[str]]:
+    """{담보 key: [금액, 요약서에 적힌 이름]} — 요약서 지급표에 금액이 하나로 분명히 적힌 것만"""
+    out = {}
+    if p["c"] in ("fire_property", "auto"):
+        return out
+    for k, v in (p.get("cov") or {}).items():
+        it = TAXO.canonical(v.get("name") or "")
+        if not v.get("won") or not ONE_AMOUNT.match(v.get("raw") or "") or not it or it["key"] != k:
+            continue
+        name = re.sub(r"\s+", " ", v["name"]).strip(" ,-·0123456789")
+        # '…특약 500만원 10억원'은 보장금액이 아니라 가입할 수 있는 금액 범위다
+        if re.search(r"한도[는가]|개인당|직접치료|특약|때|경우|사망시|가입금액|지급금액", re.sub(r"\s", "", name)) or len(name) < 3:
+            continue
+        out[k] = [{"daily": "하루 ", "case": "1회 "}.get(v.get("unit"), "") + won_text(v["won"]), name[:40]]
+    return out
+
+
+def price(p: dict, text: str) -> dict:
+    """월 보험료 예시·보험가격지수·환급률. 협회 비교공시(표준조건)가 있으면 보험료는 그 값을 쓴다"""
+    r = price_facts.read(text, p["n"], p["c"]) if text else {}
+    pub = p.get("pub") or {}
+    if pub.get("p") and p["c"] != "annuity_saving":
+        r10 = (r.get("prem") or {}).get("r10")
+        r["prem"] = {"m": pub["p"], "basis": "남자 40세 표준조건, 협회 비교공시", "src": "pub"}
+        if p["c"] in ("pet_insurance", "child_fetal"):
+            r["prem"]["basis"] = "표준조건, 협회 비교공시"
+        if pub.get("c"):
+            r["prem"]["pack"] = ", ".join(f"{a} {b}" for a, b in [x for x in pub["c"] if len(x[1]) <= 24][:4]) + (" …" if len(pub["c"]) > 4 else "")
+            if not r["prem"]["pack"]:
+                r["prem"].pop("pack")
+        if r10 is not None:
+            r["r10"] = r10
+    elif "r10" in r.get("prem", {}):
+        r["r10"] = r["prem"].pop("r10")
+        if not {"m", "f"} & set(r["prem"]):
+            r["r10b"] = r.pop("prem")["basis"]
+    elif r.get("prem") and not {"m", "f"} & set(r["prem"]):
+        r.pop("prem")
+    if "idx" not in r and pub.get("x") and 40 <= pub["x"] <= 500 and p["c"] != "annuity_saving":
+        r["idx"] = {"m": [pub["x"], pub["x"]]}
+    return r
+
+
 def read(p: dict) -> dict:
     """상품 하나에서 확인된 보장·사실"""
-    r = {"cov": {}, "facts": {}, "doc": None}
+    r = {"cov": {}, "facts": {}, "doc": None, "price": {}}
     if p["group"] == "특약":           # 특약 여러 개가 문서 하나를 함께 써서 이름으로만 판단한다
         it = TAXO.canonical(p["n"])
         if it and it["key"] != "indemnity_limit":
@@ -125,6 +178,7 @@ def read(p: dict) -> dict:
     src = load(f)["src"] if f.exists() else {}
     t = TEXT / f"{src.get('sha')}.txt"
     if not t.exists():
+        r["price"] = price(p, "")
         return r
     text = t.read_text(encoding="utf-8", errors="ignore")
     r["doc"] = {"d": src.get("kind"), "s": src.get("sale"), "u": src.get("url"), "t": src.get("text")}
@@ -145,6 +199,10 @@ def read(p: dict) -> dict:
         if p["c"] in ("annuity_saving", "life_term"):
             r["cov"] = {k: v for k, v in r["cov"].items() if not k.startswith("dental")}
         r["facts"] = {k: v for k, v in scan(text, FACTS).items() if k == "tax"}
+    r["amt"] = amounts(p)
+    for k in r["amt"]:
+        r["cov"].setdefault(k, p["cov"][k]["name"])
+    r["price"] = price(p, text)
     sq = re.sub(r"\s", "", text)
     r["hand"] = {i: x for i, x in p.get("hand", {}).items() if x["q"] in sq}
     return r
@@ -154,6 +212,7 @@ def slim(p: dict, r: dict) -> dict:
     out = {"k": p["k"], "i": p["i"], "in": p["in"], "n": p["n"], "age": p.get("age"), "term": (p.get("term") or [])[:4],
            "pay": (p.get("pay") or [])[:4], "renew": p.get("renew") or "", "cov": list(r["cov"]),
            "facts": list(r["facts"]), "hand": {i: x["v"] for i, x in (r.get("hand") or {}).items()}}
+    out["amt"], out["price"] = r.get("amt"), r["price"]
     if r["doc"]:
         out["doc"] = {k: v for k, v in r["doc"].items() if v}
     return {k: v for k, v in out.items() if v not in (None, "", [], {})}
@@ -173,6 +232,15 @@ def main() -> int:
     label = {t[0]: t[1] for t in TOPICS + FACTS} | {i["key"]: i["label"] for i in TAXO.items}
     order = {k: n for n, k in enumerate([t[0] for t in TOPICS] + [i["key"] for i in TAXO.items])}
 
+    for r in got.values():
+        pr = r["price"].get("prem") or {}
+        r["bk"] = None
+    for p in ps:
+        r = got[p["k"]]
+        pr = r["price"].get("prem") or {}
+        if pr.get("m") and not pr.get("src") and not pr.get("pack"):
+            b = price_facts.basis_key(pr["basis"])
+            r["bk"] = b and (*b, "간편" in p["n"] + pr["basis"])       # 간편심사는 간편심사끼리
     pool = defaultdict(list)
     for p in ps:
         if got[p["k"]]["cov"]:
@@ -192,7 +260,7 @@ def main() -> int:
             if ("단체" in p["n"]) != ("단체" in q["n"]):
                 continue
             tags = len((set(p["tags"]) & set(q["tags"])) - {"무배당"}) - len((set(p["tags"]) ^ set(q["tags"])) & {"간편심사", "갱신형", "어린이·자녀", "펫", "계약전환"})
-            score = 3 * sim + 0.4 * tags + (0.3 if q.get("age") else 0) + min(len(got[q["k"]]["cov"]), 10) * 0.03
+            score = 3 * sim + 0.4 * tags + (0.3 if q.get("age") else 0) + min(len(got[q["k"]]["cov"]), 10) * 0.03 + 0.15 * len({"prem", "idx"} & set(got[q["k"]]["price"])) + (0.3 if mine["bk"] and mine["bk"] == got[q["k"]]["bk"] else 0)
             if q["i"] not in best or score > best[q["i"]][0]:
                 best[q["i"]] = (score, sim, q)
         peers = [(s, q) for _, s, q in sorted(best.values(), key=lambda x: (-x[0], x[2]["k"]))[:MAX_PEERS]]
@@ -216,12 +284,21 @@ def main() -> int:
         used = set(mine["cov"]) | set(cnt)
         doc["rows"] = [[k, label.get(k, k)] for k in srt(used)]
         doc["fact_rows"] = [[t[0], t[1]] for t in FACTS if t[0] in mine["facts"] or any(t[0] in got[q["k"]]["facts"] for _, q in peers)]
+        doc["samebasis"] = [q["k"] for _, q in peers if mine["bk"] and got[q["k"]]["bk"] == mine["bk"]]
         doc["hand_rows"] = [[r["id"], r["label"]] for r in hand["rows"] if r["id"] in (mine.get("hand") or {}) or any(r["id"] in (got[q["k"]].get("hand") or {}) for _, q in peers)]
         doc = {k: v for k, v in doc.items() if v not in (None, [], {}, 0)}
         (OUT / f"{p['k']}.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         stat["상품"] += 1
         stat["설명 있음"] += "guide" in doc
         stat["요약서에서 보장 확인"] += has
+        ps_ = [got[q["k"]]["price"] for _, q in peers]
+        year = [("year_prem" in (r.get("hand") or {})) for r in [mine] + [got[q["k"]] for _, q in peers]]
+        stat["월 보험료 예시"] += "prem" in mine["price"]
+        stat["보험가격지수"] += "idx" in mine["price"]
+        stat["보장금액"] += bool(mine.get("amt"))
+        stat["1년 보험료(직접 읽음)"] += year[0]
+        stat["타사 2곳 이상 가격 비교"] += sum(bool({"prem", "idx"} & set(x)) for x in ps_) >= 2 or sum(year[1:]) >= 2
+        stat["조건이 같은 보험료 비교"] += bool(doc.get("samebasis"))
         stat["비교 상대 2곳 이상"] += n >= 2
         stat["설명·보장·비교 모두 없음"] += "guide" not in doc and not has and not n
     print(dict(stat))

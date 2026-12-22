@@ -1465,5 +1465,7 @@ html.lds-date-lock { overflow: hidden; }
 .pd-cmp thead a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .pd-cmp tbody th, .pd-cmp thead th:first-child { position: sticky; left: 0; background: var(--surface); font-weight: 600; min-width: 104px; max-width: 150px; z-index: 1; }
 .pd-cmp .is-me { background: var(--muted); }
+.pd-cmp td b { font-weight: 600; color: var(--ink); }
+.pd-cmp td small { display: block; margin-top: 4px; font-size: 12px; line-height: 1.5; color: var(--ink-3); }
 .pd-cmp__y { font-weight: 600; color: var(--ink); }
 @media (max-width: 640px) { .pd-cmp tbody th, .pd-cmp thead th:first-child { min-width: 92px; max-width: 104px; } }
