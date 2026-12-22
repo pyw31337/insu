@@ -21,6 +21,7 @@ on:
       - "scripts/insu/product_summary.py"
       - "scripts/insu/build_product_compare.py"
       - "scripts/insu/fire_topics.py"
+      - "scripts/insu/price_facts.py"
       - "data/insu/product_guides.json"
       - "data/insu/product_facts.json"
       - "product.html"

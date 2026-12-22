@@ -564,6 +564,7 @@
       if (me.age[1] > top) pts.push(["가입할 수 있는 나이", `<b>${me.age[1]}세</b>까지로 비교한 상품 중 가장 높습니다(다른 상품은 최고 ${top}세).`]);
       else if (me.age[1] < low) pts.push(["가입할 수 있는 나이", `<b>${me.age[1]}세</b>까지로 비교한 상품 중 가장 낮습니다(다른 상품은 ${low}세 이상).`]);
     }
+    priceNotes(c).forEach((x) => pts.push(x));
     const facts = Object.fromEntries(c.fact_rows || []);
     Object.keys(c.fact_quotes || {}).forEach((k) => { if (facts[k]) pts.push([facts[k], `<q>${esc(c.fact_quotes[k])}</q>`]); });
     (c.tags || []).forEach(([t, d]) => pts.push([t, esc(d)]));
@@ -577,16 +578,63 @@
     if (peers.length) out.push(cmpTable(c, who));
     return out.join("");
   }
+  /* 가격 자료 — 월 보험료 예시, 보험가격지수(업계 평균 100), 해지 환급률 */
+  const won = (n) => `${Number(n).toLocaleString("ko-KR")}원`;
+  const ab = (x) => (x.about ? "약 " : "");
+  const span = (a) => (a[0] === a[1] ? `${a[0]}` : `${a[0]}~${a[1]}`);
+  function premText(p) {
+    const x = (p.price || {}).prem;
+    if (!x) return "";
+    const both = [x.m && `${x.f ? "남 " : /여자/.test(x.basis) ? "여 " : ""}${ab(x) + won(x.m)}`, x.f && `${x.m || !/여자/.test(x.basis) ? "여 " : ""}${ab(x) + won(x.f)}`].filter(Boolean).join("<br>");
+    return `<b>${both}</b><small>${esc(x.basis)}${x.pack ? `<br>${esc(x.pack)}` : ""}</small>`;
+  }
+  function idxText(p) {
+    const x = (p.price || {}).idx;
+    return x ? `<b>${x.f ? "남 " : ""}${span(x.m)}${x.f ? `<br>여 ${span(x.f)}` : ""}</b>` : "";
+  }
+  function yearText(v) {
+    const m = /^(\S+원) \((.*)\)$/.exec(v || "");
+    return m ? `<b>${esc(m[1])}</b><small>${esc(m[2])}</small>` : esc(v || "");
+  }
+  function r10Text(p) {
+    const x = p.price || {};
+    return x.r10 === undefined ? "" : `<b>${x.r10}%</b>`;
+  }
+  function priceNotes(c) {
+    const out = [], me = c.self.price || {}, peers = c.peers || [];
+    if (me.idx) {
+      const [lo, hi] = me.idx.m;
+      const mean = lo > 105 ? "평균보다 비싼 편" : hi < 95 ? "평균보다 싼 편" : lo >= 95 && hi <= 105 ? "평균과 비슷한 수준" : "";
+      const others = peers.map((p) => ((p.price || {}).idx || {}).m).filter(Boolean);
+      let rank = "";
+      if (others.length >= 2) {
+        if (hi < Math.min(...others.map((x) => x[0]))) rank = ` 비교한 ${others.length + 1}개 상품 중 가장 낮습니다.`;
+        else if (lo > Math.max(...others.map((x) => x[1]))) rank = ` 비교한 ${others.length + 1}개 상품 중 가장 높습니다.`;
+      }
+      const easy = (c.tags || []).some(([t]) => t === "간편심사") && lo > 105 ? " 간편심사형은 병력이 있는 사람도 받아 지수가 높게 나옵니다." : "";
+      out.push(["가격 수준(보험가격지수)", `남자 <b>${span(me.idx.m)}</b>${me.idx.f ? `, 여자 <b>${span(me.idx.f)}</b>` : ""}. 업계 평균이 100이며 낮을수록 보장에 비해 쌉니다.${mean ? ` 남자 기준 ${mean}입니다.` : ""}${rank}${easy}`]);
+    }
+    const same = new Set(c.samebasis || []), mine = (me.prem || {}).m;
+    const eq = peers.filter((p) => same.has(p.k));
+    if (mine && eq.length) {
+      out.push(["조건이 같은 상품과 보험료 비교", `남자 월 <b>${ab(me.prem) + won(mine)}</b>. ${eq.map((p) => `${esc(p.in)} ${ab(p.price.prem) + won(p.price.prem.m)}`).join(", ")}. 가입금액·나이·내는 기간이 같은 예시끼리 견준 값이며, 보장 내용과 환급금은 다를 수 있습니다.`]);
+    }
+    return out;
+  }
   function cmpTable(c, who) {
     // 이 상품의 문서가 없으면 빈 칸만 늘어놓게 되므로 비교 상품만 보여 준다
     const mine = !!c.self.doc || !!(c.self.cov || []).length || !!c.self.age;
     const cols = mine ? [c.self, ...(c.peers || [])] : (c.peers || []);
     const meAt = mine ? 0 : -1;
     const list = (v) => (v || []).map(esc).join(", ");
+    const price = [["월 보험료 예시", premText], ["보험가격지수 (평균 100)", idxText], ["10년 뒤 해지하면 돌려받는 비율", r10Text]]
+      .concat((c.hand_rows || []).filter(([k]) => k === "year_prem").map(([k, l]) => [l, (p) => yearText((p.hand || {})[k])])).filter(([, f]) => cols.some((p) => f(p)));
+    const amt = cols.some((p) => p.amt);
     const plain = [["가입연령", (p) => (p.age && p.age[1] ? `${p.age[0]}~${p.age[1]}세` : "")], ["보험기간", (p) => list(p.term)], ["내는 기간", (p) => list(p.pay)], ["갱신", (p) => esc(p.renew || "")]]
-      .concat((c.hand_rows || []).map(([k, l]) => [l, (p) => esc((p.hand || {})[k] || "")]))
+      .concat((c.hand_rows || []).filter(([k]) => k !== "year_prem").map(([k, l]) => [l, (p) => esc((p.hand || {})[k] || "")]))
       .filter(([, f]) => cols.some((p) => f(p)));
-    const has = (c.fact_rows || []).map(([k, l]) => [l, (p) => (p.facts || []).includes(k)]).concat((c.rows || []).map(([k, l]) => [l, (p) => (p.cov || []).includes(k)]));
+    const has = (c.fact_rows || []).map(([k, l]) => [l, (p) => (p.facts || []).includes(k)]).concat((c.rows || []).map(([k, l]) => [l, (p) => (p.cov || []).includes(k), k]));
+    const yes = (p, k) => (p.amt && p.amt[k] ? `<span class="pd-cmp__y">${esc(p.amt[k][0])}</span><small>${esc(p.amt[k][1])}</small>` : '<span class="pd-cmp__y">있음</span>');
     const row = (l, cells, extra) => `<tr${extra ? " data-more hidden" : ""}><th scope="row">${esc(l)}</th>${cells.join("")}</tr>`;
     const td = (p, i, h) => `<td${i === meAt ? ' class="is-me"' : ""}>${h}</td>`;
     const noDoc = '<span class="dim">문서 없음</span>', none = '<span class="dim" title="요약서에서 찾지 못함">—</span>';
@@ -594,10 +642,14 @@
     return `<div class="pd-block" id="cmpTable"><div class="pd-block__head"><h2>${mine ? "다른 회사와 비교" : "비슷한 상품끼리 비교"}</h2><span>${esc(who)}</span></div>
       <div class="pd-cmp" tabindex="0" role="region" aria-label="다른 회사 상품과 비교표"><table><thead><tr><th scope="col">항목</th>${cols.map((p, i) =>
         `<th scope="col"${i === meAt ? ' class="is-me"' : ""}>${i === meAt ? `<small>지금 보는 상품</small>${esc(p.in)}` : `<a href="${ROOT}product.html?k=${esc(p.k)}">${esc(p.in)}</a>`}<span>${esc(p.n)}</span></th>`).join("")}</tr></thead><tbody>
+        ${price.map(([l, f]) => row(l, cols.map((p, i) => td(p, i, f(p) || (p.doc ? none : noDoc))))).join("")}
         ${plain.map(([l, f]) => row(l, cols.map((p, i) => td(p, i, f(p) || (p.doc ? none : noDoc))))).join("")}
-        ${has.map(([l, f], n) => row(l, cols.map((p, i) => td(p, i, f(p) ? '<span class="pd-cmp__y">있음</span>' : (p.doc ? none : noDoc))), n >= LIMIT)).join("")}
+        ${has.map(([l, f, k], n) => row(l, cols.map((p, i) => td(p, i, f(p) ? yes(p, k) : (p.doc ? none : noDoc))), n >= LIMIT)).join("")}
       </tbody></table></div>
       ${has.length > LIMIT ? `<button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="cmpMore">보장 ${has.length - LIMIT}개 더 보기</button>` : ""}
+      ${price.length ? '<p class="pd-facts__note">보험료는 각 회사 요약서나 협회 비교공시에 실린 예시이며 조건이 서로 다릅니다. 금액만 놓고 비교하지 말고 칸 아래 조건을 함께 보세요.</p>' : ""}
+      ${cols.some((p) => (p.price || {}).idx) ? '<p class="pd-facts__note">보험가격지수는 업계 평균을 100으로 놓은 값이라 조건이 달라도 참고할 수 있습니다. 범위로 적힌 것은 가입 유형에 따라 값이 다른 상품입니다.</p>' : ""}
+      ${amt ? '<p class="pd-facts__note">보장금액은 요약서에 실린 예시 가입금액 기준입니다. 가입할 때 정하는 금액에 따라 달라지므로 금액이 크다고 더 좋은 상품은 아닙니다.</p>' : ""}
       <p class="pd-facts__note">‘있음’은 상품요약서에 이름이 있다는 뜻이며 선택 가입 보장도 포함합니다. ‘—’는 요약서에서 찾지 못한 것이지 보장이 없다는 뜻은 아닙니다. 자동으로 읽은 내용이라 틀릴 수 있으니 가입 전에 약관을 확인하세요.</p></div>`;
   }
   function fillCmp() {
