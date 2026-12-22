@@ -1,0 +1,57 @@
+"""대량 수집기: 순서·이어받기·차단 시 멈춤·볼트 미접근."""
+import argparse, importlib, json, sys, threading, urllib.error
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts/insu/terms"))
+
+
+def load(tmp_path, monkeypatch):
+    monkeypatch.setattr(sys, "argv", ["x", "--out", str(tmp_path)])
+    monkeypatch.setenv("INSU_TERMS_WORK_DIR", str(tmp_path))
+    sys.modules.pop("bulk_fetch", None)
+    m = importlib.import_module("bulk_fetch")
+    cats = tmp_path / "cats"; cats.mkdir()
+    V = [{"id": f"{c}:{d}", "product_name": c, "sale_start": d, "on_sale": s, "docs": {"terms": f"/{c}{d}.pdf"}}
+         for c, d, s in [("가", "2020-01-01", False), ("가", "2025-01-01", True), ("나", "2019-01-01", False), ("나", "2021-01-01", False)]]
+    (cats / "insurer-001.json").write_text(json.dumps({"insurer": "시험", "base": "https://e.kr", "versions": V}))
+    monkeypatch.setattr(m, "CATALOG_DIR", cats)
+    monkeypatch.setattr(m, "pdf_to_pages", lambda p: ["본문"])
+    for d in ("raw", "text", "state"):
+        (tmp_path / d).mkdir()
+    return m, V
+
+
+class Fake:
+    def __init__(self, err=None): self.err, self.urls = err, []
+    def request(self, url, **k):
+        self.urls.append(url)
+        if self.err: raise self.err
+        return 200, {}, b"%PDF" + url.encode()
+
+
+ARGS = argparse.Namespace(stage=None, limit=0, interval=0, min_free_gb=0)
+
+
+def test_order_and_resume(tmp_path, monkeypatch):
+    m, V = load(tmp_path, monkeypatch)
+    assert [(s, v["id"]) for s, _, v in m.plan(V)] == [(1, "가:2025-01-01"), (2, "나:2021-01-01")]
+    c = Fake()
+    assert m.run_insurer("insurer-001", ARGS, threading.Event(), c) == {"받음": 2}
+    with (tmp_path / "state/insurer-001.jsonl").open("a") as f: f.write('{"id": "잘린')
+    m.run_insurer("insurer-001", ARGS, threading.Event(), c)
+    assert len(c.urls) == 2 and len(list((tmp_path / "raw").glob("*.pdf"))) == 2
+
+
+def test_block_stops_at_once_and_is_retried_later(tmp_path, monkeypatch):
+    m, _ = load(tmp_path, monkeypatch)
+    c = Fake(urllib.error.HTTPError("u", 403, "x", {}, None))
+    assert m.run_insurer("insurer-001", ARGS, threading.Event(), c)["멈춤"] == 1
+    assert len(c.urls) == 1
+    assert m.run_insurer("insurer-001", ARGS, threading.Event(), Fake()) == {"받음": 2}
+
+
+def test_never_targets_blocked_or_vault(tmp_path, monkeypatch):
+    m, _ = load(tmp_path, monkeypatch)
+    assert m.targets(["insurer-005", "insurer-014", "insurer-003", "insurer-001"]) == ["insurer-001"]
+    assert "/Volumes" not in Path(m.__file__).read_text()
