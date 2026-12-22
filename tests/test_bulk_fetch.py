@@ -55,3 +55,18 @@ def test_never_targets_blocked_or_vault(tmp_path, monkeypatch):
     m, _ = load(tmp_path, monkeypatch)
     assert m.targets(["insurer-005", "insurer-014", "insurer-003", "insurer-001"]) == ["insurer-001"]
     assert "/Volumes" not in Path(m.__file__).read_text()
+
+
+def test_filename_brackets_are_encoded():
+    from adapters import download_spec
+    u = download_spec({"url": "https://e.kr/d?fName=/a/보험 PLUS [D](무배당).pdf"})[0]
+    assert "[" not in u and "%5BD%5D(" in u and u.startswith("https://e.kr/d?fName=/a/")
+
+
+def test_lifeplanet_list():
+    from adapters import lifeplanet_rows
+    row = {"prdCd": "1", "prdNm": "정기", "prdScCd": "11", "saleYn": "Y", "saleStYmd": "20260101", "saleEdYmd": "99991231",
+           "insTxtPat": "a_03.pdf", "prdSryPat": "a_01.pdf", "prdMdPat": None}
+    got = lifeplanet_rows("<script>var result     = " + json.dumps({"outData": {"prdList": [row, row]}}) + ";\nvar x = 1;")
+    assert len(got) == 1 and got[0]["on_sale"] and got[0]["sale_end"] is None and got[0]["line"] == "정기보험"
+    assert got[0]["docs"]["terms"]["form"] == {"fileName": "a_03.pdf", "downloadPathType": "0"} and "method" not in got[0]["docs"]

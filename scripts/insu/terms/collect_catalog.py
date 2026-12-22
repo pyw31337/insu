@@ -19,7 +19,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from adapters import ADAPTERS, BASES, PAUSED, RUN_NOTES  # noqa: E402
+from adapters import ADAPTERS, BASES, EXTRA_NAMES, PAUSED, RUN_NOTES  # noqa: E402
 from common import BLOCKED_SOURCES, CATALOG_DIR, DOCS_BLOCKED, DATA, PoliteClient, now_iso, topics_of  # noqa: E402
 
 
@@ -154,7 +154,7 @@ def main(argv: list[str]) -> int:
 
     client = PoliteClient()
     for iid in targets:
-        name = providers.get(iid, {}).get("insurer", iid)
+        name = providers.get(iid, {}).get("insurer") or EXTRA_NAMES.get(iid, iid)
         if iid in PAUSED:
             print(f"[쉼] {name}: {PAUSED[iid]}")
             continue
@@ -195,7 +195,8 @@ def main(argv: list[str]) -> int:
 
     summary = refresh_summary(client.stats)
     for iid, err in errors.items():
-        summary["insurers"][iid]["last_error"] = err
+        if iid in summary["insurers"]:   # 회사 목록에 아직 없는 곳은 요약에도 없다
+            summary["insurers"][iid]["last_error"] = err
     (CATALOG_DIR / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("totals:", summary["totals"], "http:", client.stats)
     return 0

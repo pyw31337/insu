@@ -1157,6 +1157,48 @@ def cardif(client: PoliteClient, log) -> list[dict]:
     return rows
 
 
+# --------------------------------------------------------------------------- 교보라이프플래닛생명
+LIFEPLANET = "https://www.lifeplanet.co.kr"
+_LP_TYPE = {"11": "정기보험", "12": "종신보험", "21": "연금보험", "31": "연금저축", "32": "어린이저축", "33": "저축보험",
+            "42": "어린이보장", "43": "암보험", "44": "성인병보장", "45": "질병보험", "61": "상해보험", "71": "입원보험",
+            "81": "수술보험"}
+
+
+def lifeplanet_rows(html: str) -> list[dict]:
+    """상품공시 화면에 들어 있는 목록(var result = {...})을 판매기간 행으로 바꾼다."""
+    m = re.search(r"var\s+result\s*=\s*", html)
+    if not m:
+        raise Throttled("교보라이프플래닛 목록 데이터 없음")
+    data = json.JSONDecoder().raw_decode(html, m.end())[0]
+    rows, seen = [], set()
+    for p in (data.get("outData") or {}).get("prdList") or []:
+        docs = {}
+        for key, kind, path in (("insTxtPat", "terms", "0"), ("prdSryPat", "summary", "1"), ("prdMdPat", "method", "2")):
+            if p.get(key):
+                docs[kind] = {"url": f"{LIFEPLANET}/common/file/FileDownload.dev",
+                              "form": {"fileName": p[key], "downloadPathType": path}}
+        line = _LP_TYPE.get(p.get("prdScCd") or "", "기타")
+        r = {"insurer_id": "insurer-033", "product_code": p["prdCd"], "product_name": (p.get("prdNm") or "").strip(),
+             "line": line, "category": line, "sale_start": ymd(p.get("saleStYmd")), "sale_end": ymd(p.get("saleEdYmd")),
+             "on_sale": p.get("saleYn") == "Y", "docs": docs}
+        key = (r["product_code"], r["sale_start"], p.get("insTxtPat"))
+        if key not in seen:
+            seen.add(key)
+            rows.append(r)
+    return rows
+
+
+def lifeplanet(client: PoliteClient, log) -> list[dict]:
+    """판매 중(HPDA11S0)·판매중지(HPDA21S0) 화면 각 1회. robots.txt 는 로그인·마이페이지·일부 상품 화면만 금지."""
+    rows = []
+    for page, name in (("HPDA11S0", "판매 중"), ("HPDA21S0", "판매중지")):
+        _, _, body = client.request(f"{LIFEPLANET}/disclosure/good/{page}.dev")
+        got = lifeplanet_rows(body.decode("utf-8", "ignore"))
+        log(f"교보라이프플래닛 {name}: {len(got)}개 버전")
+        rows += got
+    return rows
+
+
 # --------------------------------------------------------------------------- iM라이프생명
 IMLIFE = "https://www.imlifeins.co.kr"
 
@@ -1365,10 +1407,14 @@ BASES = {
     "insurer-017": METLIFE,
     "insurer-031": HANALIFE,
     "insurer-026": ABL,
+    "insurer-033": LIFEPLANET,
 }
 
 # 자동 요청을 보내지 않는 보험사. 같은 IP를 쓰는 사람의 접속까지 막힐 수 있어 다시 켜지 않는다
 PAUSED = {"insurer-005": "자동 접속을 막는 회사(2026-12-22 사용자 IP 접속 차단) — 파일은 회사에 요청하거나 직접 받아 import_manual_docs.py 로 넣는다"}
+
+# 사이트 회사 목록(provider_catalog, 32곳)에 아직 없는 보험사. 원문만 먼저 모은다
+EXTRA_NAMES = {"insurer-033": "교보라이프플래닛생명"}
 
 ADAPTERS = {
     "insurer-001": samsungfire,
@@ -1392,6 +1438,7 @@ ADAPTERS = {
     "insurer-017": metlife,
     "insurer-031": hanalife,
     "insurer-026": abllife,
+    "insurer-033": lifeplanet,
 }
 
 
@@ -1406,7 +1453,8 @@ def resolve_doc(client: PoliteClient, doc: dict) -> dict:
 
 def download_spec(doc: dict) -> tuple[str, bytes | None, dict]:
     """docs 항목 → (url, POST body, headers)."""
-    url = urllib.parse.quote(doc["url"], safe=":/?&=%()[]~#+,;@!$'*")   # 한글 등 비ASCII만 UTF-8 로 인코딩
+    # 한글 등 비ASCII와, 파일 이름에 들어가는 대괄호·샵을 인코딩(교보생명 '…[D](무배당)…pdf' 가 400 이었다)
+    url = urllib.parse.quote(doc["url"], safe=":/?&=%()~+,;@!$'*")
     if doc.get("form"):
         body = urllib.parse.urlencode(doc["form"]).encode("utf-8")
         return url, body, {"Content-Type": "application/x-www-form-urlencoded"}
