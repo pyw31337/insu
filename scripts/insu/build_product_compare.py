@@ -1,0 +1,232 @@
+"""상품별 '어떤 보험인가 · 특징 · 다른 회사와 비교' 데이터를 만든다 → data/site/compare/<k>.json
+
+- 보장 항목은 상품요약서 본문에 이름이 있는 것만 센다. 못 찾은 것은 '없음'이 아니라 '요약서에서 찾지 못함'이다.
+- 요약서가 없는 상품은 다른 회사의 비슷한 상품에서 확인한 내용을 따로 표시한다(그 회사 내용으로 단정하지 않는다).
+- 비교 상대는 같은 보종·같은 구분(주계약/특약)의 판매 중 상품 가운데 이름이 비슷하고 문서가 있는 것, 회사마다 하나.
+
+실행: python3 scripts/insu/build_product_compare.py   (원문 필요 — pull_archive.py 이후)
+"""
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import sys
+from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts" / "insu"))
+from coverage_normalize import Taxonomy  # noqa: E402
+from fire_topics import FACTS, TOPICS, scan  # noqa: E402
+
+SITE = ROOT / "data" / "site"
+TEXT = ROOT / "data" / "insu" / "document_text"
+OUT = SITE / "compare"
+MAX_PEERS = 4
+
+TAXO = Taxonomy()
+SUFFIX = re.compile(r"진단(?:비|급여금|보험금|자금|금)|수술(?:비|급여금|보험금|자금)|입원(?:일당|급여금|비|보험금|수당)|통원(?:비|일당|급여금)"
+                    r"|치료(?:비|급여금|보험금|자금)|사망(?:보험금|특약|보장|$|\()|후유장[해애]|간병(?:인|비|자금|급여금)|배상책임|임플란트|크라운|브릿지")
+# 담보 이름이 아니라 설명·안내 문장인 줄
+SENTENCE = re.compile(r"제외|않|면책|Q\)|아니|경우|때|다만|단,|납입면제|의하여|따라|합니다|습니다|동의|한도는|관련\s*사항|나요|더라도|라\s*함은|이라|해당하|곱한"
+                      r"|하여|되어|상품입니다|변경|지급률|지급하|보장받|이내로|다치게|대한|보험증권|개이상|짐으로|초과하는|법률상|조항|진단\s*확정|누가|\?|횟수|환급률")
+TAG_TEXT = {
+    "해약환급금 미지급": "납입기간 중에 해지하면 돌려받는 돈이 없거나 적은 대신 보험료를 낮춘 유형입니다.",
+    "해약환급금 일부지급": "납입기간 중에 해지하면 돌려받는 돈이 줄어드는 대신 보험료를 낮춘 유형입니다.",
+    "갱신형": "정해진 기간마다 보험료를 다시 계산해 오를 수 있습니다.",
+    "비갱신": "처음 정한 보험료를 납입기간 끝까지 냅니다.",
+    "간편심사": "건강 질문이 적어 병력이 있어도 가입 문턱이 낮은 대신, 일반심사형보다 보험료가 비쌉니다.",
+    "단체": "개인이 아니라 회사나 단체가 가입하는 상품입니다.",
+    "계약전환": "이미 가진 계약을 바꿀 때 쓰는 상품입니다.",
+    "만기환급": "만기까지 유지하면 낸 보험료의 일부 또는 전부를 돌려받는 유형입니다.",
+    "순수보장": "만기에 돌려받는 돈이 없는 대신 보험료가 낮은 유형입니다.",
+    "재가입": "일정 기간마다 다시 가입하며, 그때 판매하는 약관으로 바뀝니다.",
+}
+
+
+def load(p: Path):
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def base_name(n: str) -> str:
+    """회사 이름·괄호 설명·판매 회차를 뺀 비교용 이름"""
+    n = re.sub(r"[∙·․ㆍ‧･]", "·", n).replace("（", "(").replace("）", ")")
+    n = n.replace("III", "Ⅲ").replace("II", "Ⅱ").replace("(I)", "(Ⅰ)")
+    n = re.sub(r"\((?:구|舊)[^)]*(?:\([^)]*\))*[^)]*\)?.*$", "", n)
+    n = re.sub(r"\(?(?:무배당|무)\)?|다이렉트|삼성화재|삼성생명|현대해상|메리츠|프로미라이프|프로미|흥Good|하나더퍼스트|let:\w+|KB|AIG|교보|한화생명|한화|동양|신한|DB|NH|라이나", "", n)
+    n = re.sub(r"\(?(?:Hi)?\d{4}(?:\.\d+)?\)?", "", n)
+    return re.sub(r"\s+", "", n)
+
+
+def grams(s: str) -> set:
+    s = re.sub(r"보험|\W", "", s)
+    return {s[i:i + 2] for i in range(len(s) - 1)} or {s}
+
+
+def fire_kind(n: str) -> str:
+    if "풍수해" in n:
+        return "storm"
+    if "도난" in n:
+        return "theft"
+    if "전기차" in n:
+        return "ev"
+    if "변호사" in n:
+        return "legal"
+    if re.search(r"사업장|재물|비즈|소상공인|배상책임", n):
+        return "biz"
+    return "home" if re.search(r"주택|아파트|화재|빌종합", n) else "fire_property"
+
+
+def other_kind(p: dict) -> str:
+    """보종이 정해지지 않은 상품의 설명 고르기 — 이름이나 공시 분류에 분명히 적힌 것만"""
+    n, k = p["n"], f"{p.get('group') or ''} {p.get('kind') or ''}"
+    for pat, g in ((r"제도|할인|안내|지정|면제|분할|선지급|추가적용", "rule"), (r"휴대폰|모바일|기기", "device"), (r"신용|대출", "loan"),
+                   (r"실손", "indemnity_health"), (r"단체", "group"), (r"암(?!호)|뇌|심근|심장", "critical_illness"), (r"간병|치매|요양", "dementia_care"),
+                   (r"배상", "civil_liability"), (r"연금|저축", "annuity_saving"), (r"종신|정기", "life_term"),
+                   (r"상해|재해|교통|부상|골절", "injury"), (r"건강|질병|수술|입원|통합|종합", "comprehensive_health")):
+        if re.search(pat, n):
+            return g
+    return "injury" if "상해" in k and "질병" not in k else ""
+
+
+def coverage_names(text: str) -> dict[str, str]:
+    """{표준 담보 key: 원문 줄}"""
+    hit = {}
+    for line in text.splitlines():
+        line = re.sub(r"\s+", " ", line).strip(" -·ㆍ◦○•∙□¡.")
+        if not 4 <= len(line) <= 48 or not SUFFIX.search(line):
+            continue
+        bare = re.sub(r"\([^)]*제외[^)]*\)", "", line)
+        if SENTENCE.search(bare):
+            continue
+        it = TAXO.canonical(bare)
+        if not it or it["key"] == "indemnity_limit":
+            continue
+        key = it["key"]
+        if key == "liability_daily" and not re.search(r"일상|가족", bare):     # 대인·대물 같은 다른 배상책임
+            continue
+        if key == "outpatient_disease" and "수술" in bare:
+            continue
+        hit.setdefault(key, line)
+    return hit
+
+
+def read(p: dict) -> dict:
+    """상품 하나에서 확인된 보장·사실"""
+    r = {"cov": {}, "facts": {}, "doc": None}
+    if p["group"] == "특약":           # 특약 여러 개가 문서 하나를 함께 써서 이름으로만 판단한다
+        it = TAXO.canonical(p["n"])
+        if it and it["key"] != "indemnity_limit":
+            r["cov"][it["key"]] = p["n"]
+        return r
+    f = SITE / "summary" / f"{p['k']}.json"
+    src = load(f)["src"] if f.exists() else {}
+    t = TEXT / f"{src.get('sha')}.txt"
+    if not t.exists():
+        return r
+    text = t.read_text(encoding="utf-8", errors="ignore")
+    r["doc"] = {"d": src.get("kind"), "s": src.get("sale"), "u": src.get("url"), "t": src.get("text")}
+    if p["c"] == "fire_property":
+        r["cov"] = scan(text)
+        r["facts"] = scan(text, FACTS)
+        if p["kind2"] == "storm":        # 풍수해·지진재해는 상품 이름이 곧 주된 보장이다
+            r["cov"].pop("fire", None)
+            r["cov"].setdefault("storm", p["n"])
+            if "지진" in p["n"]:
+                r["cov"].setdefault("quake", p["n"])
+        if p["kind2"] != "storm" or "온실" not in p["n"]:
+            r["cov"].pop("greenhouse", None)
+        else:
+            r["cov"].setdefault("greenhouse", p["n"])
+    elif p["c"] != "auto":               # 자동차보험은 담보 구성이 표준이라 이 축으로 비교할 것이 없다
+        r["cov"] = coverage_names(text)
+        if p["c"] in ("annuity_saving", "life_term"):
+            r["cov"] = {k: v for k, v in r["cov"].items() if not k.startswith("dental")}
+        r["facts"] = {k: v for k, v in scan(text, FACTS).items() if k == "tax"}
+    sq = re.sub(r"\s", "", text)
+    r["hand"] = {i: x for i, x in p.get("hand", {}).items() if x["q"] in sq}
+    return r
+
+
+def slim(p: dict, r: dict) -> dict:
+    out = {"k": p["k"], "i": p["i"], "in": p["in"], "n": p["n"], "age": p.get("age"), "term": (p.get("term") or [])[:4],
+           "pay": (p.get("pay") or [])[:4], "renew": p.get("renew") or "", "cov": list(r["cov"]),
+           "facts": list(r["facts"]), "hand": {i: x["v"] for i, x in (r.get("hand") or {}).items()}}
+    if r["doc"]:
+        out["doc"] = {k: v for k, v in r["doc"].items() if v}
+    return {k: v for k, v in out.items() if v not in (None, "", [], {})}
+
+
+def main() -> int:
+    guides = load(ROOT / "data" / "insu" / "product_guides.json")["guides"]
+    hand = load(ROOT / "data" / "insu" / "product_facts.json")
+    ps = [p for p in (load(f) for f in sorted((SITE / "product").glob("*.json"))) if p.get("status") == "판매중"]
+    for p in ps:
+        p["hand"] = hand["products"].get(p["k"], {})
+        p["kind2"] = fire_kind(p["n"]) if p["c"] == "fire_property" else ""
+        p["base"] = base_name(p["n"])
+        p["g"] = grams(p["base"])
+    with ProcessPoolExecutor() as ex:
+        got = dict(zip([p["k"] for p in ps], ex.map(read, ps, chunksize=16)))
+    label = {t[0]: t[1] for t in TOPICS + FACTS} | {i["key"]: i["label"] for i in TAXO.items}
+    order = {k: n for n, k in enumerate([t[0] for t in TOPICS] + [i["key"] for i in TAXO.items])}
+
+    pool = defaultdict(list)
+    for p in ps:
+        if got[p["k"]]["cov"]:
+            pool[(p["c"], p["group"] == "특약", p["kind2"])].append(p)
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True)
+    stat = Counter()
+    for p in ps:
+        mine, best = got[p["k"]], {}
+        for q in pool[(p["c"], p["group"] == "특약", p["kind2"])]:
+            if q["i"] == p["i"]:
+                continue
+            sim = 1.0 if q["base"] == p["base"] else len(p["g"] & q["g"]) / len(p["g"] | q["g"])
+            if p["c"] == "other" and sim < 0.3:      # 미분류 보종은 이름이 비슷할 때만 비교한다
+                continue
+            if ("단체" in p["n"]) != ("단체" in q["n"]):
+                continue
+            tags = len((set(p["tags"]) & set(q["tags"])) - {"무배당"}) - len((set(p["tags"]) ^ set(q["tags"])) & {"간편심사", "갱신형", "어린이·자녀", "펫", "계약전환"})
+            score = 3 * sim + 0.4 * tags + (0.3 if q.get("age") else 0) + min(len(got[q["k"]]["cov"]), 10) * 0.03
+            if q["i"] not in best or score > best[q["i"]][0]:
+                best[q["i"]] = (score, sim, q)
+        peers = [(s, q) for _, s, q in sorted(best.values(), key=lambda x: (-x[0], x[2]["k"]))[:MAX_PEERS]]
+        n = len(peers)
+        cnt = Counter(c for _, q in peers for c in got[q["k"]]["cov"])
+        srt = lambda ks: sorted(ks, key=lambda k: order.get(k, 999))  # noqa: E731
+        has = bool(mine["doc"] and mine["cov"])
+        doc = {"k": p["k"], "guide": guides.get(p["kind2"]) or guides.get(other_kind(p) if p["c"] == "other" else p["c"]),
+               "self": slim(p, mine),
+               "quotes": {k: mine["cov"][k] for k in srt(mine["cov"])} if mine["doc"] else {},
+               "fact_quotes": mine["facts"],
+               "tags": [[t, TAG_TEXT[t]] for t in p["tags"] if t in TAG_TEXT],
+               "peers": [slim(q, got[q["k"]]) for _, q in peers],
+               "same": sum(1 for s, _ in peers if s == 1.0)}
+        if n >= 2:
+            if has:
+                doc["only"] = srt(k for k in mine["cov"] if cnt[k] == 0)
+                doc["miss"] = srt(k for k, c in cnt.items() if c * 3 >= n * 2 and k not in mine["cov"])
+            else:
+                doc["common"] = srt(k for k, c in cnt.items() if c >= 2 and c * 2 >= n)
+        used = set(mine["cov"]) | set(cnt)
+        doc["rows"] = [[k, label.get(k, k)] for k in srt(used)]
+        doc["fact_rows"] = [[t[0], t[1]] for t in FACTS if t[0] in mine["facts"] or any(t[0] in got[q["k"]]["facts"] for _, q in peers)]
+        doc["hand_rows"] = [[r["id"], r["label"]] for r in hand["rows"] if r["id"] in (mine.get("hand") or {}) or any(r["id"] in (got[q["k"]].get("hand") or {}) for _, q in peers)]
+        doc = {k: v for k, v in doc.items() if v not in (None, [], {}, 0)}
+        (OUT / f"{p['k']}.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        stat["상품"] += 1
+        stat["설명 있음"] += "guide" in doc
+        stat["요약서에서 보장 확인"] += has
+        stat["비교 상대 2곳 이상"] += n >= 2
+        stat["설명·보장·비교 모두 없음"] += "guide" not in doc and not has and not n
+    print(dict(stat))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

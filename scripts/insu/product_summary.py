@@ -728,7 +728,7 @@ AGE_PAIR = re.compile(r"(\d{1,3})\s*세?\s*[~～\-–—]\s*(?:만)?\s*(\d{1,3})
 AGE_OVER = re.compile(r"만\s*(\d{1,2})\s*세\s*이상")
 PAY_RE = re.compile(r"(\d{1,2}\s*년\s*납|전기납|일시납|일시\s*납|\d{1,2}\s*회\s*납|분납)")
 TERM_RE = re.compile(r"(종신|(\d{1,3})\s*세\s*만기|(\d{1,2})\s*년\s*만기|(\d{1,2})\s*년)\s*")
-RENEW_RE = re.compile(r"(\d{1,2}\s*년\s*(?:마다|갱신|주기)|갱신형|비갱신|자동갱신|재가입)")
+RENEW_RE = re.compile(r"(\d{1,2}\s*년\s*(?:마다|갱신|주기)|갱신형|비갱신|자동\s*갱신(?!\s*되지)|재가입)")
 
 
 def spec_from(tables: list[list[list[str]]], all_sent: list[str]) -> dict:

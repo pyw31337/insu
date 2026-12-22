@@ -1438,3 +1438,32 @@ html.lds-date-lock { overflow: hidden; }
 @media (max-width: 719px) {
   .doc-btn, .news-filters button { min-height: 40px; }
 }
+
+/* 상품 상세 — 어떤 보험인가 · 특징 · 다른 회사와 비교 */
+.pd-why__lead { font-size: 16px; line-height: 1.75; color: var(--ink); word-break: keep-all; margin: 0; }
+.pd-why__h { font-size: 13px; font-weight: 700; margin: 18px 0 8px; color: var(--ink); }
+.pd-why__list { margin: 0; padding-left: 18px; list-style: disc; display: grid; gap: 6px; font-size: 14px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+.pd-why__note { font-size: 14px; line-height: 1.65; color: var(--ink-2); background: var(--muted); border-radius: var(--lds-r-md, 10px); padding: 12px 14px; margin: 0 0 14px; word-break: keep-all; }
+.pd-why__pts { margin: 0; display: grid; }
+.pd-why__pts > div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.pd-why__pts > div:first-child { padding-top: 0; }
+.pd-why__pts dt { font-size: 14px; font-weight: 700; color: var(--ink); word-break: keep-all; }
+.pd-why__pts dd { margin: 4px 0 0; font-size: 14px; line-height: 1.65; color: var(--ink-2); overflow-wrap: anywhere; }
+.pd-why__pts dd b { color: var(--ink); font-weight: 600; }
+.pd-why__cov { margin-top: 14px; font-size: 14px; }
+.pd-why__cov summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+.pd-why__cov ul { margin: 0; padding: 0; list-style: none; }
+.pd-why__cov li { padding: 8px 0; border-top: 1px solid var(--line); }
+.pd-why__cov q, .pd-why__pts q { display: block; font-size: 12.5px; line-height: 1.55; color: var(--ink-3); overflow-wrap: anywhere; margin-top: 2px; }
+.pd-cmp { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--lds-r-md, 10px); margin-bottom: 12px; }
+.pd-cmp table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 640px; font-size: 13px; }
+.pd-cmp th, .pd-cmp td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); line-height: 1.5; min-width: 112px; word-break: keep-all; overflow-wrap: anywhere; }
+.pd-cmp tbody tr:last-child > * { border-bottom: 0; }
+.pd-cmp thead th { font-weight: 700; background: var(--surface); }
+.pd-cmp thead th span { display: block; font-size: 12px; font-weight: 400; color: var(--ink-3); margin-top: 3px; }
+.pd-cmp thead th small { display: block; font-size: 12px; font-weight: 600; color: var(--accent); }
+.pd-cmp thead a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.pd-cmp tbody th, .pd-cmp thead th:first-child { position: sticky; left: 0; background: var(--surface); font-weight: 600; min-width: 104px; max-width: 150px; z-index: 1; }
+.pd-cmp .is-me { background: var(--muted); }
+.pd-cmp__y { font-weight: 600; color: var(--ink); }
+@media (max-width: 640px) { .pd-cmp tbody th, .pd-cmp thead th:first-child { min-width: 92px; max-width: 104px; } }
