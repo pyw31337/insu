@@ -106,6 +106,9 @@ def _download(url: str, dest_file: Path, timeout: int = 60) -> bool:
 def via_r2(dest: Path, workers: int = 12) -> int:
     """R2 공개 URL 에서 색인 텍스트를 받는다(가장 빠르고 git 이 필요 없다)."""
     dest.mkdir(parents=True, exist_ok=True)
+    for f in (DATA / "insu" / "manual_text").glob("*.txt"):      # 직접 받은 문서는 저장소에서 가져온다
+        if not (dest / f.name).exists():
+            shutil.copyfile(f, dest / f.name)
     shas = [d["sha256"] for d in load_index() if d.get("sha256")]
     need = [s for s in shas if not (dest / f"{s}.txt").exists()]
     log(f"색인 {len(shas)}건 · 이미 있음 {len(shas) - len(need)}건 · R2 에서 받을 파일 {len(need)}건")

@@ -129,7 +129,7 @@ def main() -> int:
             "source_system": d.get("source_system"),
             "text_url": f"{ARCHIVE_RAW}/{sha}.txt",
             "indexed_at": d.get("indexed_at"),
-            "origin": "daily-harvest",
+            "origin": d.get("origin") or "daily-harvest",
         }
         if sha in docs:
             # 기존 항목이 있으면 새 메타데이터로 보강
@@ -196,6 +196,8 @@ def main() -> int:
         sha = d.get("sha256")
         d["text_path"] = f"insu/document_text/{sha}.txt"
         d["archive_raw_url"] = f"{ARCHIVE_RAW}/{sha}.txt"
+        if d.get("origin") == "manual":       # 직접 받은 문서는 저장소에 텍스트가 있다(import_manual_docs.py)
+            d["archive_raw_url"] = f"https://raw.githubusercontent.com/pyw31337/insu/main/data/insu/manual_text/{sha}.txt"
         d["text_url"] = d["archive_raw_url"]
         if sha:
             d["archive_legacy_url"] = f"{LEGACY_ARCHIVE_RAW}/{sha}.txt"

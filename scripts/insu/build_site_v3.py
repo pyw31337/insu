@@ -518,7 +518,8 @@ def main() -> int:
             for d in docs_by_url.get(u, []):
                 if d.get("insurer_id") == g["i"]:
                     seen.setdefault(d["sha256"], d)
-        rows = list(seen.values())
+        # 직접 받은 문서는 이름이 똑같은 상품에만 붙인다(Ⅰ·Ⅱ, 심사형만 다른 상품에 섞이지 않게)
+        rows = [d for d in seen.values() if d.get("origin") != "manual" or d.get("product_name") == name]
         kind_rank = {"product_summary": 0, "business_method": 1, "policy_terms": 2}
         # 요약서 먼저, 그 안에서는 최근 판매분·텍스트 많은 순
         rows.sort(key=lambda d: (kind_rank.get(d.get("doc_kind"), 3),

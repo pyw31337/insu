@@ -221,6 +221,8 @@ def slim(p: dict, r: dict) -> dict:
 def main() -> int:
     guides = load(ROOT / "data" / "insu" / "product_guides.json")["guides"]
     hand = load(ROOT / "data" / "insu" / "product_facts.json")
+    home = load(ROOT / "data" / "insu" / "compare_tables" / "home_fire.json")
+    tables = {k: "fire" for k in [*home["products"], *home["no_text"]]}
     ps = [p for p in (load(f) for f in sorted((SITE / "product").glob("*.json"))) if p.get("status") == "판매중"]
     for p in ps:
         p["hand"] = hand["products"].get(p["k"], {})
@@ -286,6 +288,7 @@ def main() -> int:
         doc["fact_rows"] = [[t[0], t[1]] for t in FACTS if t[0] in mine["facts"] or any(t[0] in got[q["k"]]["facts"] for _, q in peers)]
         doc["samebasis"] = [q["k"] for _, q in peers if mine["bk"] and got[q["k"]]["bk"] == mine["bk"]]
         doc["hand_rows"] = [[r["id"], r["label"]] for r in hand["rows"] if r["id"] in (mine.get("hand") or {}) or any(r["id"] in (got[q["k"]].get("hand") or {}) for _, q in peers)]
+        doc["table"] = tables.get(p["k"])     # 보험사·상품별 비교표(fire.html)로 가는 링크
         doc = {k: v for k, v in doc.items() if v not in (None, [], {}, 0)}
         (OUT / f"{p['k']}.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         stat["상품"] += 1

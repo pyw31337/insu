@@ -1468,4 +1468,18 @@ html.lds-date-lock { overflow: hidden; }
 .pd-cmp td b { font-weight: 600; color: var(--ink); }
 .pd-cmp td small { display: block; margin-top: 4px; font-size: 12px; line-height: 1.5; color: var(--ink-3); }
 .pd-cmp__y { font-weight: 600; color: var(--ink); }
+/* 종류별 비교표(fire.html) */
+.ft-sec { padding-top: 28px; }
+.ft-sec h2 { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.ft-sec .seg { margin-bottom: 12px; }
+.ft-lead, .ft-note { font-size: 14px; line-height: 1.7; color: var(--ink-2); word-break: keep-all; }
+.ft-lead { margin-top: 8px; }
+.ft-link { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.ft-note { margin-bottom: 14px; max-width: 760px; }
+.ft-price tbody th small { display: block; font-size: 12px; font-weight: 400; color: var(--ink-3); margin-top: 3px; }
+.ft-price a, .ft-cover a, .ft-rest a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.ft-cover thead th, .ft-cover tbody td { min-width: 142px; }
+.ft-price tbody th, .ft-price thead th:first-child { min-width: 150px; max-width: 210px; }
+.ft-group th, .ft-group td { background: var(--muted) !important; font-size: 12px; font-weight: 700; color: var(--ink-2); padding-block: 7px; }
+.ft-rest { list-style: none; padding: 0; font-size: 14px; line-height: 2; }
 @media (max-width: 640px) { .pd-cmp tbody th, .pd-cmp thead th:first-child { min-width: 92px; max-width: 104px; } }
