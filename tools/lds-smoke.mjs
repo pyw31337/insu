@@ -212,7 +212,7 @@ const CHECKS = {
       await page.goto(`${BASE}/asset/`, { waitUntil: 'domcontentloaded', timeout: 60000 });
       // 2026-12-17 v4 리뉴얼(home)으로 홈의 요약 스트립은 .sig 가 아니라 .v4-card 다.
       // 홈 카드가 그려질 때까지 기다린 뒤(최대 15초) 다크 테마를 세운다.
-      await page.waitForSelector('.v4-card, .sig', { timeout: 15000 }).catch(() => {});
+      await page.waitForSelector('.v4-card, .sig', { timeout: 40000 }).catch(() => {});
       await page.waitForTimeout(500);
       const r = await page.evaluate(() => {
         // 통합 로그인 SDK 는 html[data-lets-theme="dark"] 를 세운다(레거시 data-theme 도 함께).
@@ -282,16 +282,32 @@ for (const name of names) {
     });
     if (pairs.length) await ctx.addCookies(pairs);
   }
-  const page = await ctx.newPage();
+  let page = await ctx.newPage();
   const consoleErrors = [];
   page.on('pageerror', (e) => consoleErrors.push(String(e).slice(0, 200)));
   page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text().slice(0, 200)); });
   const started = Date.now();
   let out;
-  try {
-    out = await def.run(page);
-  } catch (e) {
-    out = { ok: false, detail: `예외: ${String(e && e.message).slice(0, 200)}` };
+  const runOnce = async (pg) => {
+    try {
+      return await def.run(pg);
+    } catch (e) {
+      return { ok: false, detail: `예외: ${String(e && e.message).slice(0, 200)}` };
+    }
+  };
+  out = await runOnce(page);
+  if (!out.ok && !out.skipped) {
+    // 외부 지도 SDK·원격 데이터가 CI 에서 가끔 늦는 일시 실패를 걸러낸다: 새 페이지에서 한 번만 다시 확인
+    const first = out.detail;
+    await page.close().catch(() => {});
+    consoleErrors.length = 0;
+    const page2 = await ctx.newPage();
+    page2.on('pageerror', (e) => consoleErrors.push(String(e).slice(0, 200)));
+    page2.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text().slice(0, 200)); });
+    out = await runOnce(page2);
+    if (!out.ok) out.detail = `${out.detail} (1차: ${String(first).slice(0, 120)})`;
+    else out.detail = `${out.detail} (1차 실패 후 재확인 통과)`;
+    page = page2;
   }
   const ms = Date.now() - started;
   let shot = '';
