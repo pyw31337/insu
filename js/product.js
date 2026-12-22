@@ -70,9 +70,9 @@
     });
   }
 
-  function ageText(age) {
-    if (!age || !age.length) return "미확보";
-    if (!age[1]) return `만 ${age[0]}세 이상`;
+  function ageText(age, note) {
+    if (!age || !age.length) return note || "미확보";
+    if (!age[1]) return `만 ${age[0]}세 이상${note ? ` (${note})` : ""}`;
     return `만 ${age[0]}~${age[1]}세`;
   }
   function startText(v) {
@@ -574,7 +574,7 @@
       body.innerHTML = `<div class="pd-sum__facts">
           <div class="pd-sum__fact"><span>판매 상태</span><b>${esc(d.status || "—")}</b></div>
           <div class="pd-sum__fact"><span>공시 분류</span><b>${esc([d.group, d.kind].filter(Boolean).join(" · ") || "미확보")}</b></div>
-          <div class="pd-sum__fact"><span>가입연령</span><b>${esc(ageText(d.age))}</b></div>
+          <div class="pd-sum__fact"><span>가입연령</span><b>${esc(ageText(d.age, d.age_note))}</b></div>
         </div>
         <p class="pd-sum__foot">이 상품의 요약서 텍스트를 아직 구조화하지 못했습니다. ${tip("상품요약서 PDF가 아직 색인되지 않았거나, PDF에 글자 정보가 없어(스캔본) 구조화하지 못한 경우입니다. 아래 가입시기별 약관에서 원문을 열 수 있습니다.", "요약이 없는 이유")} 원문은 아래 '가입시기별 약관'에서 바로 열 수 있습니다.</p>`;
       if (srcEl) srcEl.textContent = "요약서 구조화 전";
@@ -636,7 +636,7 @@
           <div class="pd-stat"><div class="pd-stat__k">최근 판매 개시</div><div class="pd-stat__v">${fmtSaleDate(d.versions[0]?.s) || "—"}</div></div>
           <div class="pd-stat"><div class="pd-stat__k">판매기간</div><div class="pd-stat__v"><span data-roll="${d.versions.length}">0</span><small>개</small></div></div>
           <div class="pd-stat"><div class="pd-stat__k">공시 문서</div><div class="pd-stat__v"><span data-roll="${docs.t + docs.m + docs.s}">0</span><small>건</small></div></div>
-          <div class="pd-stat"><div class="pd-stat__k">가입연령</div><div class="pd-stat__v" style="font-size:${d.age ? "20px" : "15px"}">${esc(ageText(d.age))}</div></div>
+          <div class="pd-stat"><div class="pd-stat__k">가입연령</div><div class="pd-stat__v" style="font-size:${d.age ? "20px" : "15px"}">${esc(ageText(d.age, d.age_note))}</div></div>
         </div>
       </section>
       <section class="container"><div id="pubBlock"></div></section>
@@ -663,8 +663,8 @@
                 <tr><th>보험사</th><td>${esc(d.in)}</td></tr>
                 <tr><th>공시 분류</th><td>${esc([d.group, d.kind].filter(Boolean).join(" · ") || "미확보")}</td></tr>
                 <tr><th>상품 유형</th><td>${tags.length ? tags.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="dim">상품명에서 확인된 유형 없음</span>'}</td></tr>
-                <tr><th>가입연령</th><td>${d.age ? `${esc(ageText(d.age))} <span class="dim">· ${esc(d.age_kind || "공시")} 기재 범위</span>` : '<span class="dim">미확보 — 공시 원문에서 가입연령 표를 찾지 못했습니다</span>'}
-                  ${d.age ? `<div class="spec-bar"><i style="left:${d.age[0]}%;width:${Math.max(2, d.age[1] - d.age[0])}%"></i></div>` : ""}</td></tr>
+                <tr><th>가입연령</th><td>${d.age ? `${esc(ageText(d.age, d.age_note))} <span class="dim">· ${esc(d.age_kind || "공시")} 기재 범위</span>` : `<span class="dim">${d.age_note ? esc(d.age_note) : "미확보 — 공시 원문에서 가입연령 표를 찾지 못했습니다"}</span>`}
+                  ${d.age ? `<div class="spec-bar"><i style="left:${d.age[0]}%;width:${Math.max(2, (d.age[1] || 100) - d.age[0])}%"></i></div>` : ""}</td></tr>
                 <tr><th>납입기간</th><td>${(d.pay || []).length ? d.pay.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="dim">미확보 — 상품요약서 납입기간 표기를 찾지 못했습니다</span>'}</td></tr>
                 <tr><th>보험기간·만기</th><td>${(d.term || []).length ? d.term.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="dim">미확보 — 상품요약서 보험기간 표기를 찾지 못했습니다</span>'}</td></tr>
                 <tr><th>갱신주기</th><td>${d.renew ? `<span class="cmp-cell-strong">${esc(d.renew)}</span>` : '<span class="dim">미확보 — 상품요약서에 갱신 표기가 없습니다</span>'}</td></tr>
@@ -706,7 +706,7 @@
                 <div><dt>보험사</dt><dd>${esc(d.in)}</dd></div>
                 <div><dt>판매 상태</dt><dd>${esc(d.status || "—")}</dd></div>
                 <div><dt>최근 개정</dt><dd>${fmtSaleDate(d.versions[0]?.s) || "—"}</dd></div>
-                <div><dt>가입연령</dt><dd>${esc(ageText(d.age))}</dd></div>
+                <div><dt>가입연령</dt><dd>${esc(ageText(d.age, d.age_note))}</dd></div>
                 <div><dt>문서</dt><dd>${fmtNum(docs.t + docs.m + docs.s)}건</dd></div>
               </dl>
               <button class="btn-v3" type="button" id="asideCompare">유사 상품 ${state.peers.length}개와 비교</button>

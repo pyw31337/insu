@@ -1,0 +1,2798 @@
+{
+ "made": "2026-12-22",
+ "method": "판매중이고 상품요약서가 연결된 상품을 회사별로 고르게 무작위 추출해 원문의 가입나이 항목을 직접 읽고 적은 정답. 가입연령은 주계약 최초계약의 전체 범위(납입기간·성별을 합친 최저~최고). 기준=읽기 규칙을 만들 때 본 표본 120건, 검증1·2=그 뒤에 새로 뽑은 표본 60·50건.",
+ "rows": [
+  {
+   "key": "4c11021330cb1c",
+   "insurer": "ABL생명",
+   "name": "(무)우리WON인터넷치아보험(갱신형)",
+   "sha256": "2a0d9581bde36b3ad5594276e36a283d46afdeb736a10ef1d6949b7d7ae44038",
+   "age": "range",
+   "accept": [
+    [
+     6,
+     70
+    ]
+   ],
+   "renew": "갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "e88d30e136fb4f",
+   "insurer": "AIG손해보험",
+   "name": "해외직구상품 고장수리보험",
+   "sha256": "3c7cd0f86eb649d80c859ac7a76475abc4dddfb669868a29244d282158c680ab",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "6dfb6bfcccd926",
+   "insurer": "DB생명",
+   "name": "(무)백년친구 New 간편N 내가고른 건강보험(2601)(5종:355간편심사)(표준형)",
+   "sha256": "127aba984b925fcbaf30ea570fd4c0f5c284b5e2253895f81ba5164ba006a704",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     80
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "8159c6050201ca",
+   "insurer": "DB손해보험",
+   "name": "무배당 프로미라이프 브라보단체보험2607",
+   "sha256": "532258b712ece7e2f3fae27b1e3119fb6932afc62c0c26ce4bb54c7e27b25578",
+   "age": "range",
+   "accept": [
+    [
+     0,
+     70
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "7ec89a8fbefd09",
+   "insurer": "IBK연금보험",
+   "name": "무배당 IBK NEW 프리미엄연금보험_2601",
+   "sha256": "0ee085931b5e71996b79e562f52bd8e9433be44986f4a5810e29a146ece4bde1",
+   "age": "formula",
+   "lo": 0,
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "e51add4a84c6cd",
+   "insurer": "KB라이프생명",
+   "name": "KB Trust 라이프 파트너 종신보험 무배당(해약환급금 일부지급형)(2종 간편심사형)",
+   "sha256": "014d618c0f7a2d2846ae9064094339397151b4f6c3a6bc21069ef54d8ba2995a",
+   "age": "range",
+   "accept": [
+    [
+     30,
+     75
+    ]
+   ],
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "f0e54a487b476e",
+   "insurer": "KB손해보험",
+   "name": "KB운전자보험",
+   "sha256": "3dbff6b08eb39024aa0a013a4350d7330a78809e12885d66ec48c050c6c1d153",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "30a11e6596e635",
+   "insurer": "KDB생명",
+   "name": "플러스저축보험(무)",
+   "sha256": "fe9e8ab5fb473f47580693b8bfec5cd51dda0c779da6825d1726a94bcaf40d5f",
+   "age": "formula",
+   "lo": 15,
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "954140ee344c1e",
+   "insurer": "iM라이프생명",
+   "name": "든든한인생치매보험 무배당 2601 (해약환급금 일부지급형)",
+   "sha256": "158038885d7d06e00670cac68340f0d59cf23ac6db19be0b29b3976847706711",
+   "age": "range",
+   "accept": [
+    [
+     30,
+     69
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "169716e11811a3",
+   "insurer": "교보생명",
+   "name": "간편상속든든종신보험 (무배당,보험금보증비용부과형)",
+   "sha256": "134c541649e73fa60184c77e9027d38dbe42b8b96f23b3dbbd1712707a57f69e",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "7c4b85da6bc11b",
+   "insurer": "농협생명",
+   "name": "건강플러스NH통합보험(표준형,무배당)_2609",
+   "sha256": "b0c9daaf999bf99d6ea8f265082c5285dd3b59a28cf10f02c657463229d162b3",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     80
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "ec91dc226d8ab2",
+   "insurer": "동양생명",
+   "name": "(무)우리WON하는유니버셜종신보험(간편심사형)",
+   "sha256": "ee8353b2850053b8b145fc8ef63b8c7894550a0fef6f072f72f516ba0acc408d",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     73
+    ],
+    [
+     15,
+     74
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "f5e9d101250776",
+   "insurer": "라이나생명",
+   "name": "무배당간편고지비급여(전액본인부담포함)암직접치료특약(3.10.5)(해약환급금미지급형_갱신형)",
+   "sha256": "5f5b97feb0efbd52b7dc0cc987672e2ed2c5afe6b7390a95ce502088141c6633",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "dbc522cfcd3845",
+   "insurer": "롯데손해보험",
+   "name": "(무) let:click 실손의료보험Ⅴ(계약전환용)(2605)",
+   "sha256": "dc49874394a40eb3b51fa60fead25b928561056bb0dbc2886d9715369ae7b1e5",
+   "age": "range",
+   "accept": [
+    [
+     5,
+     99
+    ]
+   ],
+   "renew": "갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "112973f6ed4bb7",
+   "insurer": "메트라이프생명",
+   "name": "무배당 간편가입 The Classic 달러경영인정기보험(저해약환급금형)",
+   "sha256": "d932577d7117f1f1698b782e826a15702c086c4b6b69f9d9f1e036058c013c12",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "e8f68ba04ceeb3",
+   "insurer": "미래에셋생명",
+   "name": "온라인 암보험 무배당 [해약환급금이 없는 유형]",
+   "sha256": "2a63fd41ba25158deff84a83c3324d772ae0752d7a488f83f2136a02c55bcbb7",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "3c6e0e4a352229",
+   "insurer": "삼성생명",
+   "name": "골든종신보험(2610)(무배당,보증비용부과형)[저해지환급금형] 1종 1형",
+   "sha256": "9c6f47e68146d80afc6dc694a4c500558fd8dfd9a3dec3aad8eb544c96d5c565",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     65
+    ]
+   ],
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "96004ab56fc88f",
+   "insurer": "삼성화재",
+   "name": "무배당 더블세이프 상해보험(1501.15)",
+   "sha256": "801e7b2cf72930c90fea2f84a55b4b24e7cbcc07ba6fce180b17dd4d8064e469",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "722ec11ffbc8b3",
+   "insurer": "신한라이프",
+   "name": "신한ONE더라이프연금보험(무배당)",
+   "sha256": "7dee605f03645365b107f0b6cb46543f8ef62df41f6c21efe20622be5c7aba46",
+   "age": "range",
+   "accept": [
+    [
+     0,
+     60
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "0641cb083c79f5",
+   "insurer": "처브라이프",
+   "name": "Chubb New 수(秀) 종신보험 무배당(해약환급금 일부지급형) 1종 일반납입형",
+   "sha256": "b1fbddd2aa9a1acb5342cabb9a04a6883536dea8f0c0c69a9efed7352f548a6e",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     65
+    ]
+   ],
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "edb19ec6556720",
+   "insurer": "카디프생명",
+   "name": "(무) 뉴 플러스자산관리 저축보험 Ⅲ",
+   "sha256": "168b797644946ef1badf1aee26eaa683ac473ad58afed3f469517276666ff4a7",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     80
+    ]
+   ],
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "4fdb3e613d4798",
+   "insurer": "푸본현대생명",
+   "name": "100세까지 암케어보험 무배당/해약환급금 미지급형(2611)",
+   "sha256": "8afd3db7ce5ad556822dfb208b87803ab012db6e9ee7bed0e81281b61fe089d7",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     60
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "0560abd3bbbd4a",
+   "insurer": "하나생명",
+   "name": "(무)Top3 하나로 안심보험(해약환급금 일부지급형, 통합보장형)",
+   "sha256": "8344d838a4899a16771a5e756fe9dfa449132be030f79bcbe2e3c2bcd1633bf9",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     75
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "463e8e909a92f7",
+   "insurer": "한화생명",
+   "name": "생명 간편가입 시그니처H암보험 무배당",
+   "sha256": "791cda0d60f206e57221e355d685339c21f2e8032c1fdf5e57778b5929c0c5d4",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     80
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "3db96821336699",
+   "insurer": "현대해상",
+   "name": "장기보장성보험 적립부분 만기환급금 제도 특별약관Ⅱ",
+   "sha256": "30482b2be60da9ca314986fcd9af66165bcba35a65540f0c670943d92a4b1b5a",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "2999dea14d2756",
+   "insurer": "흥국생명",
+   "name": "(무)흥국생명 리턴100종신보험",
+   "sha256": "d3bf9bd5ec83b936275c559772cc2007a53ff179a77f237a89ea1e7a12f2cae7",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     65
+    ]
+   ],
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "a01e867156de8b",
+   "insurer": "흥국화재",
+   "name": "무배당 흥Good 든든한 3N5 간편종합보험(26.11)(2종)",
+   "sha256": "d850d552b7018849a986d24db8d632858862bd3194c0ef50074ae2ebbe041e39",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     90
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "44da5d1b4b7d86",
+   "insurer": "ABL생명",
+   "name": "(무)우리WON건강N더보장종합보험(간편심사형)",
+   "sha256": "60182ab9d74a03903868fa4e22ff926787d60e568e8c35c86bd5910f8aadc616",
+   "age": "range",
+   "accept": [
+    [
+     30,
+     80
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "1b185c79f7afa7",
+   "insurer": "AIG손해보험",
+   "name": "무배당 AIG 실손의료비보험(계약전환용)",
+   "sha256": "12acf751c89911ccd967578917785c176f8ff21f55b6e57af2fec150ed114070",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "e92103d4e05dfe",
+   "insurer": "DB생명",
+   "name": "(무)백년친구 New 내가고른 건강보험(2601)(해약환급금 미지급형)",
+   "sha256": "a39bb7c4885445d943a1e669e55377a4d2989332f0efcc53962fd04fdb7587b6",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     70
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "0a3b4ab015b8a7",
+   "insurer": "DB손해보험",
+   "name": "프로미카곰두리자동차보험",
+   "sha256": "a60d9a024f9ac63e7647c385f770f66497bc92c450ba4d9a4759806792f65320",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "3aef97038f9bf4",
+   "insurer": "IBK연금보험",
+   "name": "무배당 IBK 프리미엄연금보험_2601",
+   "sha256": "e2f9c77daf7f15354c949ffea90af3834a035936cb6c01f5f53ece3952a20ac2",
+   "age": "formula",
+   "lo": 0,
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "ebf01f0e2aff3f",
+   "insurer": "KB라이프생명",
+   "name": "KB 착한정기보험Ⅱ 무배당",
+   "sha256": "3c214c9c11b4e066a0b8ca17f2e0428847d4aa64760de6a3246aef55bd7edcf2",
+   "age": "range",
+   "accept": [
+    [
+     19,
+     70
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "40b0bfbc00e3d7",
+   "insurer": "KB손해보험",
+   "name": "KB음주단속경찰관자동차보험",
+   "sha256": "61837156b54b5ae97669ea365abf77bf2617ca24c1cd6ae967c8eb2b3036a515",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "b8986d70b67730",
+   "insurer": "KDB생명",
+   "name": "더! 든든한연금보험(보증형)1종(대면)(무)",
+   "sha256": "5851a511da3ab4e591ebb037730335f9d5027832d9d3d5499b0339378ad6b6c3",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     70
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "8e8809544f5c53",
+   "insurer": "iM라이프생명",
+   "name": "더(THE) 행복한 종신보험 무배당 2610",
+   "sha256": "c3ce396951c98d82bf7ba20175d4b89e03068bcb81676a747d98b26289b50c7a",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     65
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "60890bef8038d9",
+   "insurer": "교보생명",
+   "name": "K-맞춤건강보험 (무배당,복합심사형)",
+   "sha256": "757b0280e508a3d25aab1a820002f6f6efa1ce526470bd9563faa051167a3598",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     76
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "b542c33743343d",
+   "insurer": "농협생명",
+   "name": "행복두배NH통합암보험(비갱신형,무배당)_2404",
+   "sha256": "eb21c76cb805edc0c18a43e9fad9db2e18a597a812353860f23bfc385680224f",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     79
+    ],
+    [
+     20,
+     79
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "d07c9ae86fd02e",
+   "insurer": "동양생명",
+   "name": "(무)엔젤New독특한암치료보험(갱신형)",
+   "sha256": "182f9ee7ee2cbd7a215306c5d9a31ebbd77cd909b181c011cd9c4e3ed11be251",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     70
+    ]
+   ],
+   "renew": "갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "f92fe21cb41c44",
+   "insurer": "라이나생명",
+   "name": "무배당간편고지간호간병통합입원특약(요양병원제외)(3.10.5)(해약환급금미지급형_갱신형)",
+   "sha256": "f8edd606235a11d7589023c2c66c6bac7943f58a8054428dabf899f63bebda07",
+   "age": "range",
+   "accept": [
+    [
+     30,
+     80
+    ]
+   ],
+   "renew": "갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "bca1f939f82a0a",
+   "insurer": "롯데손해보험",
+   "name": "장애인전용보험전환 특별약관",
+   "sha256": "3d3b96d63605ab749881e9edee961f288d881f5f6007407c111bfb14b9946fe0",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "c2e5fef99d2421",
+   "insurer": "메트라이프생명",
+   "name": "무배당 간편가입 The Classic 경영인정기보험(저해약환급금형)",
+   "sha256": "a9bf5817486eaca7bd3572c8430b7724164e0d665338cbde75a686410c72ca1d",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "f7346255a5f7ac",
+   "insurer": "미래에셋생명",
+   "name": "미래에셋생명 치아보험(갱신형) 무배당",
+   "sha256": "1176f879bec16b92f7091f3b08f74cb8008b087d7aede954421dc184114111d5",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "6470d0ea553b15",
+   "insurer": "삼성생명",
+   "name": "인터넷 경증간편 입원 건강보험(2601)(무배당,무해약환급금형)_2종(일반고지형)",
+   "sha256": "15d7ef2e21becc87b0ed9d04f13ef5b3820b7e49b8b3e47cf2ab1d3b009d3f49",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     65
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "71ddd1effe9e56",
+   "insurer": "삼성화재",
+   "name": "유아교육기관종합보험",
+   "sha256": "41492191343fcc8d796320aefbb45b7a0602486cb56564e1cf1fd3c1b5dc2c20",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "c74e25b8b7429b",
+   "insurer": "신한라이프",
+   "name": "신한SOL메이트가족안심치매진단보험(무배당, 해약환급금 일부지급형)",
+   "sha256": "21e7cc6b3daae75416d7b1a673e3ccebec1837d145ceba79ea9718f6b6fa9174",
+   "age": "range",
+   "accept": [
+    [
+     30,
+     75
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "14fc32913df6d8",
+   "insurer": "처브라이프",
+   "name": "Chubb New Medical 종신보험 무배당(해약환급금 일부지급형) 2종",
+   "sha256": "c74bde212f21337519a93a2204bdd54a8b2b26aa4a02c35d7326ea19fb06f16e",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     65
+    ]
+   ],
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "3b652e8f9aa96a",
+   "insurer": "카디프생명",
+   "name": "(무)6180실버 암보험(갱신형)",
+   "sha256": "0f249ec33826d41379dfbd98e25313abf8b0ab77c78d2dc2fbb3f641b56707b6",
+   "age": "range",
+   "accept": [
+    [
+     61,
+     80
+    ]
+   ],
+   "renew": "갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "50058eb6ff16e9",
+   "insurer": "푸본현대생명",
+   "name": "MAX 종신보험 무배당/보증비용부과형(2404) 집중보장형",
+   "sha256": "fd9ec142ae693b626930ac4e557f2e2d7f400677dc53e080f29785aa934d650f",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     70
+    ]
+   ],
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "b4f7cbb5543c94",
+   "insurer": "하나생명",
+   "name": "(무)하나로 라이트 3.10.5 간편건강보험(갱신형)",
+   "sha256": "6730922431832ebf79c2dd81d77cd25d2f5346e90d993ab95ced6ac90948acfa",
+   "age": "range",
+   "accept": [
+    [
+     30,
+     75
+    ],
+    [
+     30,
+     77
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "b5a04a31a92d80",
+   "insurer": "한화생명",
+   "name": "생명 e연금보험 무배당",
+   "sha256": "021a9d006a715a428cbcd61998014b8144e979ef7467022b644b323db5dfa302",
+   "age": "formula",
+   "lo": 19,
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "d368d49a034e10",
+   "insurer": "현대해상",
+   "name": "무배당현대해상굿앤굿스타종합보험(세만기형)(Hi2607) 2종(해약환급금일부지급형Ⅱ)",
+   "sha256": "d258797c1023ab1b2df8a973ddde194ca38cb10ef3330e9b2cc78c9963e081b3",
+   "age": "range",
+   "accept": [
+    [
+     0,
+     40
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "f4cdc7c35b0c69",
+   "insurer": "흥국생명",
+   "name": "(무)흥국생명 하이브리드온라인연금보험(연금강화형)",
+   "sha256": "9fffc348eb2858b549daa16a5156d11a879a319bc31ee158ca5bf089cc968901",
+   "age": "range",
+   "accept": [
+    [
+     0,
+     85
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "c0fdb854f368bd",
+   "insurer": "흥국화재",
+   "name": "국내체류 해외유학생보험",
+   "sha256": "3904de54727a85161b156fcebfc710373308f9c8ba59a592b6b56cba415f3179",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "2b0efbecaf41e1",
+   "insurer": "ABL생명",
+   "name": "(무)우리WON더블종신보험(해약환급금 일부지급형)[일반심사형,3대질병납입면제형]",
+   "sha256": "2b904e4c428faa70148c07bd90d2123164a3cac61899dbdabed72f99f7b9bde6",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     70
+    ]
+   ],
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "8be5aa9d544000",
+   "insurer": "AIG손해보험",
+   "name": "AIG 단체상해보험",
+   "sha256": "3bfdeb57bd88e0f48eff0f1adc0ba2246dbce515f817275da988b54ef1ef4a53",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "f3cfda40e335ed",
+   "insurer": "DB생명",
+   "name": "(무)e로운 치아보험(갱신형)(2505)",
+   "sha256": "b51fba1cf8eb90367e72ebd703bb25bea0061d83f448ee6ca4ad8766ed48ff8e",
+   "age": "range",
+   "accept": [
+    [
+     19,
+     64
+    ]
+   ],
+   "renew": "갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "f0eff5be0cd5f6",
+   "insurer": "DB손해보험",
+   "name": "무배당 프로미라이프 참좋은3.1.1간편건강보험2607",
+   "sha256": "f181ded34136144dc4c88946b347b7145da50847177ec5d1495eccd0ee65ad23",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     90
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "ff2f05dafb0a30",
+   "insurer": "IBK연금보험",
+   "name": "무배당  IBK 디지털 5년든든연금보험_2608",
+   "sha256": "e7d64f5b52f59c4fa4239e4958990d9954883eda675f6dde55e898dfecd82add",
+   "age": "formula",
+   "lo": 19,
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "e7b9f1a1c51f8d",
+   "insurer": "KB라이프생명",
+   "name": "KB 역모기지 체증종신보험 무배당(해약환급금 일부지급형)(간편심사형)",
+   "sha256": "1914f542607dcd625dbc072d9d1bb300d6e78c030b5ba8d7c82189ce07a24ba1",
+   "age": "range",
+   "accept": [
+    [
+     30,
+     75
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "47ca91b7ca2f02",
+   "insurer": "KB손해보험",
+   "name": "단체가입 주택 풍수해·지진재해보험(Ⅱ)(舊 단체가입 주택 풍수해보험(Ⅱ))",
+   "sha256": "1925ba3c62a9d2e28877360858d75feccbbf720a76eb8d540c9757f7f465c1b3",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "ae0c37534fbc60",
+   "insurer": "KDB생명",
+   "name": "더!행복플러스UP연금보험(보증형,케어형)(무)",
+   "sha256": "2cf00ceb011e2b44f2a4bc86d56aa52e1f997132d47e9c26aaeeae7656defc96",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     70
+    ]
+   ],
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "c835d26bb8933c",
+   "insurer": "iM라이프생명",
+   "name": "SMART유니버셜종신보험 무배당 2601(보증비용부과형) 1종(기본형)",
+   "sha256": "e57999330ac33d2d4a17374cd77a8c1720da47425b16ad11338573af3e81f24e",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     74
+    ]
+   ],
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "1ed0ce2c68f344",
+   "insurer": "교보생명",
+   "name": "교보간편손주사랑포에버종신보험 (무배당)",
+   "sha256": "0ae8b43b5af7e0c54c6d43fdb924ac2f3ba6b5cab8aa7a7f546fafa2a253c664",
+   "age": "range",
+   "accept": [
+    [
+     40,
+     70
+    ]
+   ],
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "e186968e44875b",
+   "insurer": "농협생명",
+   "name": "ESG쏘옥NHe대중교통보험(무배당)",
+   "sha256": "a7dda3ba3f3a74bfd9548025b7ed0c8e2d3e0b105bfafef78165e4a4a5291255",
+   "age": "range",
+   "accept": [
+    [
+     19,
+     60
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "ec413f27808617",
+   "insurer": "동양생명",
+   "name": "(무)우리WON하는청년미래지원보장보험",
+   "sha256": "9861bba86d46128eaf57611518399443316f9532732c526a1c5d0e4a773f59c0",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     40
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "d55a7983d54f6a",
+   "insurer": "라이나생명",
+   "name": "무배당7대고액암치료특약(갱신형)",
+   "sha256": "689af47a24f28059d5ecdbfe70bcf9ac0417930575da948efca4879d806f8913",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     60
+    ]
+   ],
+   "renew": "갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "e180ed107c335d",
+   "insurer": "롯데손해보험",
+   "name": "군장병 실손의료보험 중지 및 재개 특별약관",
+   "sha256": "935546b92f08613a0c6b5f6e427f8756b35e4724a0ab54485c9e27e12f6b27fb",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "fc8c315f0ba494",
+   "insurer": "메트라이프생명",
+   "name": "무배당 고마워요 의료천사보험",
+   "sha256": "29c5b9d2193cdce38646708e1186eedd448f9b80b10e8ae1dd9603ef9beebd7d",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     60
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "5469228c39312b",
+   "insurer": "미래에셋생명",
+   "name": "온라인 더 잘고른 미니암보험 무배당",
+   "sha256": "58fe241484c5a36f9f1d7afd56c92699a815534c2e8b2643dfc691ec2b38bc81",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "8aec22c12dd0cf",
+   "insurer": "삼성생명",
+   "name": "인터넷NEW연금보험(2401)(무배당)",
+   "sha256": "c4ad1e4c7d989270414e5999237f4dc3689629be95f2d940e9bd5f0dca433587",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     65
+    ]
+   ],
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "dde64c6adad7e9",
+   "insurer": "삼성화재",
+   "name": "장애인복지시설우대종합보험",
+   "sha256": "a5e8c9b1a9d3536b9a8dc1bd9aec072f175b4fd56772fcb03ec8c3b72a7e49c6",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "335867d4cdf7ba",
+   "insurer": "신한라이프",
+   "name": "신한SOL3대폴립보험 mini(무배당)",
+   "sha256": "6c77d312bca921e2ebf0ff68dc88f9db9a5d120ed9503e99d73cc0c154608a46",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     60
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "2c600fd70fa1a0",
+   "insurer": "처브라이프",
+   "name": "Chubb 매월받는 암생활비보험(갱신형) 무배당",
+   "sha256": "3df280aab071a7189f8c1df973707572afeebe4a8b66649caa0554dd172f43ee",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     60
+    ]
+   ],
+   "renew": "갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "64bd7365dbda96",
+   "insurer": "카디프생명",
+   "name": "무배당 안심드림(Dream) 상해보험(1종 재해사망형)",
+   "sha256": "579cbd5f717e60f1e276cb3868494e034658b8c8152c63028f2abd4ba4d6fbc7",
+   "age": "range",
+   "accept": [
+    [
+     25,
+     70
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "5a0790aeb021d6",
+   "insurer": "푸본현대생명",
+   "name": "ZERO 걱정없는 암보험 무배당/갱신형(2601)",
+   "sha256": "824a58e10941b6d0eaffbb5f451e31a97836af9d1e55aaf946a78e4694f6275a",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     60
+    ]
+   ],
+   "renew": "갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "802528e6918b4e",
+   "insurer": "하나생명",
+   "name": "(무)신용보험",
+   "sha256": "581547f5112c75b2c7f4172d7620656e99421106f42be3ee68f7951b62fc74ac",
+   "age": "range",
+   "accept": [
+    [
+     19,
+     70
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "c7019f72b6a06b",
+   "insurer": "한화생명",
+   "name": "생명 스마트V상해보험 무배당(e)",
+   "sha256": "9ca3aa5953c2ce571ad5feb995f97c056397508d36f791f2627efb7769abc095",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     80
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "68c5a760e3084b",
+   "insurer": "현대해상",
+   "name": "퇴직보험",
+   "sha256": "427a2bbb45cc2e8d5d48248f54597e8f3e312b39f8974c18a4519b62f40808f0",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "eb7fb105e5c767",
+   "insurer": "흥국생명",
+   "name": "(무)흥국생명다사랑355간편건강보험(해약환급금미지급형V2)",
+   "sha256": "ed79ee6ff9e7648db1109f748b59d735730a3cdc0b939a410f69c49c98e20d08",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     69
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "9bc201b20196ec",
+   "insurer": "흥국화재",
+   "name": "무배당 흥Good 다이렉트 3.5.5 간편건강보험(26.04)_20260701이후",
+   "sha256": "a74f7c25e8641d528d4ff23c1a2772f761d47db9634d5a223be00fa67216a196",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     70
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "f57536a07b4092",
+   "insurer": "ABL생명",
+   "name": "(무)우리WON치아건강보험(갱신형)",
+   "sha256": "9f4623a6a33a712c7dc53126f00a7b303a2fa82cf3fb60cea1d6b410156e6548",
+   "age": "range",
+   "accept": [
+    [
+     6,
+     70
+    ]
+   ],
+   "renew": "갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "bf11e141c16f04",
+   "insurer": "AIG손해보험",
+   "name": "지갑분실보험",
+   "sha256": "b0a3e71bee384f3d844597972e4006a94f2ef5cf782952f4d0d90f909f0ed1ad",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "2f8eae8a16a48e",
+   "insurer": "DB생명",
+   "name": "(무)백년친구 알차고 행복한 리턴 종신보험(해약환급금 일부지급형)(2610)(2형:간편심사형)",
+   "sha256": "394986755113a4a965e36f432e0c1a2a80632e84de01661ba0700b10782d90fc",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     60
+    ]
+   ],
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "89f4d34679af69",
+   "insurer": "DB손해보험",
+   "name": "무배당 프로미라이프 더간단 펫블리 반려묘보험2610",
+   "sha256": "6fff82eda7b7b04c94a8b61f8a9ca8294f544812d48a39513d5daf788884cd5c",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "43faa26d7f3806",
+   "insurer": "IBK연금보험",
+   "name": "무배당 평생플러스 연금보험_2601",
+   "sha256": "e5bdf89630901f97e41d0c77138cfb06b46b6f90c92ee727dd3e2e049d1a7c37",
+   "age": "formula",
+   "lo": 0,
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "8c30b8f798bd51",
+   "insurer": "KB라이프생명",
+   "name": "KB 세번의 약속 연금보험 Plus 무배당(미보증형)",
+   "sha256": "9c06b61c11f7d89033a5408a9520789b05e552903ad4b91dedaabc2815f9c2d0",
+   "age": "range",
+   "accept": [
+    [
+     0,
+     70
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "d9fffe19a7e851",
+   "insurer": "KB손해보험",
+   "name": "KB아파트종합보험",
+   "sha256": "ceb0f24d55e360ac780cc96cb63fb99dfecdbce05c57ede17ddac46de0ad4b43",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "dd7efe5630213c",
+   "insurer": "KDB생명",
+   "name": "라이프핏플러스건강보험(해약환급금일부(50%)지급형)(무)",
+   "sha256": "40856bcb1b8822f3e2ed00b6afb6b7a0abb3ad12a676f83de69915bc01d03212",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     80
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "9cc2f60398e6b5",
+   "insurer": "iM라이프생명",
+   "name": "iM Active Care 치매간병보험 무배당 2609 (해약환급금 미지급형)",
+   "sha256": "a63267ce01b7d76a2bb521d4d2e86c5a001613213a25eefd590c7850c2c19a14",
+   "age": "range",
+   "accept": [
+    [
+     30,
+     70
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "9e22f6ace2a161",
+   "insurer": "교보생명",
+   "name": "교보마이플랜건강보험Ⅱ (무배당)",
+   "sha256": "71e27d747f3a99b8cdfa685f099d938c29bcdff44523386b06f2fa20b65c777c",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     77
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "1e0e33940d3303",
+   "insurer": "농협생명",
+   "name": "행복나눔NH정기보험(무배당)_2404 1종(순수보장형)",
+   "sha256": "4a7c424036cde01f622b993414a9108ea4587ba1f7b3e57ce80c0ee8b371924e",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     70
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "b68320a6f93de9",
+   "insurer": "동양생명",
+   "name": "(무)엔젤하이브리드연금보험(연금강화형)",
+   "sha256": "335cfb409df873460f60aa88624e5c17f6dc7ab03fc74bca5168c8fe6e9e2f63",
+   "age": "formula",
+   "lo": 0,
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "72f42572278a0a",
+   "insurer": "라이나생명",
+   "name": "무배당건강고지한방병원암입원(암산정특례기간중)특약G(해약환급금미지급형_갱신형)",
+   "sha256": "ccbcb2c5a60535c344f5a864500619df08d3a56be2e07924c57adfc58996d37d",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     70
+    ]
+   ],
+   "renew": "갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "3be5f62212706a",
+   "insurer": "롯데손해보험",
+   "name": "주택 임차보증금반환 민사소송 및 강제집행 변호사선임비용 보장보험",
+   "sha256": "9f61d9df8d73fb79f5b2c753a6f92c671f4d0106e8736e9dfb86f56c3a501eaf",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "f7db2209d861e0",
+   "insurer": "메트라이프생명",
+   "name": "무배당 미리받는 GI종신보험 1종(무해약환급금형)",
+   "sha256": "dc5228127b3963a3251538c087069c5f6bc6f92cede434d0b9ec2f114290d78a",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "432c7c0fe0359f",
+   "insurer": "미래에셋생명",
+   "name": "M-케어 0세부터 건강보험 무배당 [해약환급금이 없는 유형]",
+   "sha256": "ef16a9a01476261d0147aeee92feb08400e26f508a5bfc4b8b61b034079532aa",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "a0ac70af839281",
+   "insurer": "삼성생명",
+   "name": "삼성 스마트보장보험(2501)(무배당)",
+   "sha256": "67112a68581fb3d315baebe2f69423246d6d93a604c7780a34853975f0ddf325",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     55
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "388bdd302d17fb",
+   "insurer": "삼성화재",
+   "name": "동산종합보험",
+   "sha256": "ba6f68f632985da64645b9364309dfdce7b3b69f9ba065535f60d19911e30701",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "da2415106fc81a",
+   "insurer": "신한라이프",
+   "name": "SOL메이트하이브리드연금보험(무배당)(연금강화형)",
+   "sha256": "cf43628301740b0559d261ecd942484a16839aaf4645f00c51fe41c1aae2a70e",
+   "age": "range",
+   "accept": [
+    [
+     0,
+     85
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "e06e3c04285363",
+   "insurer": "처브라이프",
+   "name": "Chubb New 매월받는 암생활비보험(갱신형) 무배당",
+   "sha256": "26644166be599c24bbaab3c9141ed5c083de7f83d7752548083d86d65d61897d",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     60
+    ]
+   ],
+   "renew": "갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "0cc4142408537a",
+   "insurer": "카디프생명",
+   "name": "건강하면 더좋은 대출안심 보장보험 무배당",
+   "sha256": "888af98d063f16049141a722fe74891188e71306c372987aacb39eb7f1dbaa75",
+   "age": "range",
+   "accept": [
+    [
+     19,
+     65
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "debbd3da625064",
+   "insurer": "푸본현대생명",
+   "name": "MAX 저축보험 무배당(법인)(2404)",
+   "sha256": "efbb7a025daec656defc7e15dd915efb96101aea2fcb21328ffa806c24aa7b58",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     70
+    ]
+   ],
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "1a1dbd6b84bdc0",
+   "insurer": "하나생명",
+   "name": "(무)가족사랑정기보험",
+   "sha256": "8c836f92426b7437aa4daddf817f9f434e4ee8859ac54932b16df3b83aebb5f6",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     60
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "8124432b60e3dd",
+   "insurer": "한화생명",
+   "name": "생명 밸류플러스보장보험2.0 무배당[2종(50%장해납입면제형)](해약환급금 일부지급형Ⅱ)",
+   "sha256": "372aeb340e26af888c0e442b46b26b0768dd1e61e44e89b848d496e28107c0d0",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     74
+    ]
+   ],
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "90370a5a85028c",
+   "insurer": "현대해상",
+   "name": "하이아파트단체종합보험",
+   "sha256": "5e23aaaa004406e4e36f1f186d0d2ed0bccd8c2112cd6639d15c653ed389ed13",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "24502d69cbbef4",
+   "insurer": "흥국생명",
+   "name": "(무)흥국생명 간편한 리턴100종신보험",
+   "sha256": "0d60c91fa7c942f3d2ed80f3c4605ca001ae08a54f010c7e3e25e0c939fd81e2",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     60
+    ]
+   ],
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "56d4924969c95d",
+   "insurer": "흥국화재",
+   "name": "무배당 흥Good 모두 담은 123 치매보험(26.05)_20260701이후",
+   "sha256": "fcb04a0bbf6e422672d0f6624900531da8d5af85aa8a013a65d7b62e103d3542",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     70
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "44edab43452cdb",
+   "insurer": "ABL생명",
+   "name": "(무)보너스주는하이브리드연금보험 B2601_2형_적립형",
+   "sha256": "8fec1880fd8751de21eca471df833685b666d4801899d380af517498f2ae8d0b",
+   "age": "formula",
+   "lo": 0,
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "a26ce22a2574e8",
+   "insurer": "AIG손해보험",
+   "name": "VIP 부모님 보험",
+   "sha256": "e8ca56c8e7468fa76b8d27fb9ef77d91ff15f1d44458066190c8bb2c77620e0e",
+   "age": "free",
+   "set": "기준"
+  },
+  {
+   "key": "3b4c92a0f23d4a",
+   "insurer": "DB생명",
+   "name": "(무) 경영인 정기보험(해약환급금 일부지급형)(2601)(2형:10%체증형)",
+   "sha256": "39446004a66017f3521632746c6b264e581be77f42293fd1c94d4a4a59fe77b8",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     70
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "5127ba3d153cb4",
+   "insurer": "DB손해보험",
+   "name": "프로미 다이렉트 운전자보험(CM)",
+   "sha256": "f5272af60734b8f704e5e482091a07948d7eb62469fc70aa2339c37c9cf6db43",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "124e6af0b845fc",
+   "insurer": "IBK연금보험",
+   "name": "무배당 IBK 5년든든연금보험(적립형)_2606",
+   "sha256": "2fef9eb3050d3c8c0b647825d56b5e6bccd86f714547cd0b6fb7f95b8a117c3a",
+   "age": "formula",
+   "lo": 0,
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "70619fab098125",
+   "insurer": "KB라이프생명",
+   "name": "KB 경영인정기보험III 무배당(해약환급금 일부지급형)(일반심사형)",
+   "sha256": "91d937278ea7c7b4879692f92d282a5e0844ebca9e02dbf0f6a9dc4a366903b9",
+   "age": "range",
+   "accept": [
+    [
+     23,
+     70
+    ]
+   ],
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "a5691787d1e683",
+   "insurer": "KB손해보험",
+   "name": "KB다이렉트개인용자동차보험",
+   "sha256": "61837156b54b5ae97669ea365abf77bf2617ca24c1cd6ae967c8eb2b3036a515",
+   "age": "none",
+   "set": "기준"
+  },
+  {
+   "key": "0dcd6def041ba8",
+   "insurer": "KDB생명",
+   "name": "연금보험(무)",
+   "sha256": "f219fe62be632f86bbd5cd7d3fa633d112fe1d060479d2326756183922b5f183",
+   "age": "range",
+   "accept": [
+    [
+     0,
+     68
+    ]
+   ],
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "fcf9aaf9ceaceb",
+   "insurer": "iM라이프생명",
+   "name": "iM 프리미엄 하이브리드 연금보험 무배당 2601(보증비용부과형)",
+   "sha256": "fa1d6d9e7a4a5681be18daeb41819c4470735578d61d04fb58bdc4b13fa0f629",
+   "age": "formula",
+   "lo": 0,
+   "renew": "비갱신형",
+   "set": "기준"
+  },
+  {
+   "key": "1ee140a42555b2",
+   "insurer": "교보생명",
+   "name": "교보용종케어보험(무배당)[D]",
+   "sha256": "c967ff6fae2c26655da8bf5401d459c3fe7d6283f507d8ebab4b885980ac3237",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     60
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "fff157269183d5",
+   "insurer": "농협생명",
+   "name": "심플한NH재해보험(무배당)",
+   "sha256": "717af0ca1d1035971bded08015a45ccae850361f016d8f4c2328037fb2ab2ba9",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     80
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "5e219519e37f33",
+   "insurer": "동양생명",
+   "name": "(무)우리WON하는VIP플러스정기보험",
+   "sha256": "0f743c492bfa476e54107bd9f40830146042bcd2a480efb34073ca0a78c7ab4f",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     70
+    ]
+   ],
+   "set": "기준"
+  },
+  {
+   "key": "c87dd8aeee8497",
+   "insurer": "ABL생명",
+   "name": "(무)우리WON더드림종신보험(해약환급금 일부지급형)[간편심사형,평준형]",
+   "sha256": "387e4f0305d020aa726b8f0826fa0f62a721c1e0736b9e30c7d965f9f6ee2038",
+   "age": "range",
+   "accept": [
+    [
+     30,
+     75
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "b27f8c3baf34fc",
+   "insurer": "AIG손해보험",
+   "name": "무배당 AIG 시그니처 3CI 간편건강보험(1종, 315간편고지형)",
+   "sha256": "c9a27ed6fda3085c32a9f7c32f51b0149a157e20cc2246befbc33c41a82bbeda",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     75
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "e1208fc983c705",
+   "insurer": "DB생명",
+   "name": "(무)초경증 간편 내가고른 건강보험(2601)(1종:3.7.5간편심사)(해약환급금 미지급형)",
+   "sha256": "4d2e0532d15d8709222119cfb49a9c22ee008e7b4afbf1ee15d05482d7b51a1f",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     81
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "3872b8d6a8615a",
+   "insurer": "DB손해보험",
+   "name": "연금저축손해보험 스마트연금보험2601",
+   "sha256": "833fd475b3b149a12059ee4f9efe72d81033c5bd371d7f2456a7fd8e38cc1326",
+   "age": "formula",
+   "lo": 0,
+   "set": "검증1"
+  },
+  {
+   "key": "69d48991735345",
+   "insurer": "IBK연금보험",
+   "name": "무배당 IBK e-5년든든연금보험(적립형)_2608",
+   "sha256": "5f3619d6720233aacf48e59ded3e4b94926c56e6bb048eb635f085782a305936",
+   "age": "formula",
+   "lo": 19,
+   "set": "검증1"
+  },
+  {
+   "key": "8420c5150d533f",
+   "insurer": "KB라이프생명",
+   "name": "KB 지켜주는 대중교통안심보험 무배당",
+   "sha256": "24a77995ab61faaccad7554b5132703333e7abe53232393b62814235354c9f7c",
+   "age": "range",
+   "accept": [
+    [
+     19,
+     64
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "f69c0c149774f1",
+   "insurer": "KB손해보험",
+   "name": "KB여행취소위약금보상보험",
+   "sha256": "436fc972c0b430ed1149dee37e9c1e984a9ddb50890bfbfbca3b8d4133f77344",
+   "age": "none",
+   "set": "검증1"
+  },
+  {
+   "key": "a496b3e645e96d",
+   "insurer": "KDB생명",
+   "name": "든든한 건강보험(3대질병보장)(무)",
+   "sha256": "a7de3243db1ab1eed1a953fda1540f75c046221f72398332e47ca47771b4a2e0",
+   "age": "range",
+   "accept": [
+    [
+     30,
+     65
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "f42e16a7ca222f",
+   "insurer": "iM라이프생명",
+   "name": "iM 프리미엄건강보험 무배당 2404 2종(2대질병보장형)",
+   "sha256": "df77a912cddb898b7b71d6b87dfca947a40f9119d76da981457b3991bbd74989",
+   "age": "range",
+   "accept": [
+    [
+     0,
+     70
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "234dafbff1f359",
+   "insurer": "교보생명",
+   "name": "K-실속종신보험 [D](무배당)",
+   "sha256": "71a5602b26b0f01cce298a5f988bbaa4c1293f2ca1d82dec30ef92d787ee2736",
+   "age": "none",
+   "set": "검증1"
+  },
+  {
+   "key": "d03146fbe80e4c",
+   "insurer": "농협생명",
+   "name": "혈관튼튼NH건강보험(비갱신형,무배당)",
+   "sha256": "c8f2371de839702b0d37ffa71c97bc58c7a7bbfa112ba2e099e03d9ae89428ec",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     83
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "9e792517e3c031",
+   "insurer": "동양생명",
+   "name": "(무)우리WON하는안심상속종신보험(보증비용부과형)(간편심사형)",
+   "sha256": "6ae0e9aae5f838c6b6460fe4a1a1fdc097b8161fe6ba0fc1b9107de02f9ebe9e",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     80
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "6675ecb28af52b",
+   "insurer": "라이나생명",
+   "name": "무배당간편고지중증무릎관절연골손상진단특약(3.10.5)(해약환급금미지급형_갱신형)",
+   "sha256": "9868c81ca6b9de0bd5660df9b7b4ac2a3513968b820ea75f523667438a809d6e",
+   "age": "range",
+   "accept": [
+    [
+     30,
+     80
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "0397bc142af9eb",
+   "insurer": "롯데손해보험",
+   "name": "(무) let:care 치매간병보험(2605)",
+   "sha256": "7aa0fb072c7518cfa40f828b42501e8ce9667670d822d1e6dd2a8a2b20722ae2",
+   "age": "range",
+   "accept": [
+    [
+     40,
+     75
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "3fa22995d2193a",
+   "insurer": "메트라이프생명",
+   "name": "무배당 간편가입 3년내고만족하는달러종신보험(무해약환급금형)",
+   "sha256": "74a22c4fa9379d631dd87319e4465052a107aa85331b3d179df8af2fe518f8c0",
+   "age": "none",
+   "set": "검증1"
+  },
+  {
+   "key": "551ded19da15f2",
+   "insurer": "미래에셋생명",
+   "name": "M-케어 건강보험 무배당 [해약환급금이 없는 유형]",
+   "sha256": "b54d27fdefc9273a626f37fd2e260a0f3cd611b0143a72525d8f45a4db8343ae",
+   "age": "none",
+   "set": "검증1"
+  },
+  {
+   "key": "4cdd2cc1eb8e44",
+   "insurer": "삼성생명",
+   "name": "The(더)Dream 건강보험(2601)(무배당) 100%만기환급형",
+   "sha256": "54cc1ad40bcef6129d53a7b6fe313f04da236a1d8cbbf31a9dbd528a644047a9",
+   "age": "range",
+   "accept": [
+    [
+     0,
+     39
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "2cd996d0090f0f",
+   "insurer": "삼성화재",
+   "name": "영업용자동차보험",
+   "sha256": "f61939e15850f870ab61d908ab855734f890ae3a8e885ca755e53aa7c6433ac4",
+   "age": "none",
+   "set": "검증1"
+  },
+  {
+   "key": "d14b30f8f85c46",
+   "insurer": "신한라이프",
+   "name": "신한(간편가입)통합건강보험 원(ONE)Core(무배당, 갱신형)_일반심사형",
+   "sha256": "32b67ebb2c2f364a6ee0af3573940a4cca08ab369e23a28ac780e092dfdf76a7",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     70
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "c4c54cad5baec3",
+   "insurer": "처브라이프",
+   "name": "Chubb 유니버셜 종신보험(전환용) 무배당",
+   "sha256": "8d902ef74aec741bc2a41900c9b343b36cd41a486fa78044164cf59707eff1b2",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     65
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "a228299e78c891",
+   "insurer": "카디프생명",
+   "name": "간편가입 대출안심 보장보험 무배당",
+   "sha256": "7a7090ebfc9cf19655546edf4ecfa4aa08cf8a734447508787d9558cbd588385",
+   "age": "range",
+   "accept": [
+    [
+     30,
+     65
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "244d5a633e53ac",
+   "insurer": "푸본현대생명",
+   "name": "행복리턴 건강보험 무배당(B2404)",
+   "sha256": "82248750bbce9c9a040b054b293b81ebf0723d6a8b702073009aeb930ad5f297",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     60
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "c11b5fb03b417e",
+   "insurer": "하나생명",
+   "name": "(무)하나로 누리는 건강보험(간편심사형, 갱신형)",
+   "sha256": "fabf41e8100d9d9a869c4707899836b5b4601328f3004b71a779ac5d817e518f",
+   "age": "range",
+   "accept": [
+    [
+     30,
+     71
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "310c642fb9290d",
+   "insurer": "한화생명",
+   "name": "생명 치매담은간병플러스보험 무배당 [간편가입형]",
+   "sha256": "f34a0bc44ca96b6eb6bc9176d515197da45c38f0a6223e278c44a08854965869",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     75
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "f72e68d0ad3c6d",
+   "insurer": "현대해상",
+   "name": "신차교환보상보험",
+   "sha256": "02aa3a5c80207e988583addd64851d24734483d346d87f305d1e34af1e761513",
+   "age": "none",
+   "set": "검증1"
+  },
+  {
+   "key": "499d1ace82adec",
+   "insurer": "흥국생명",
+   "name": "(무)흥국생명 안심플러스보험2609_상해보장형",
+   "sha256": "49dabcffd08df7a0f1aaea89af781172d82df0c9663b235ca3f07fd288759284",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     70
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "6f4365d14bcba6",
+   "insurer": "흥국화재",
+   "name": "무배당 흥Good 상급케어 UP 건강보험(26.05)_20260701이후",
+   "sha256": "22fe3ef902545751c46ca8be4120e0e92fdb6b50ac969d4ce2d3abe57cb9d741",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     70
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "f4cd90300f6417",
+   "insurer": "ABL생명",
+   "name": "(무)우리WON인터넷미니건강지킴보험",
+   "sha256": "c69a8c741304212b9f8cbd5c12fb101a06933508596126f03d6330b9ee14c552",
+   "age": "range",
+   "accept": [
+    [
+     19,
+     60
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "ee1963a1f14e84",
+   "insurer": "AIG손해보험",
+   "name": "Master Card 회원을 위한 지갑분실보험",
+   "sha256": "1d799a44a7ee4fc446a13ec757fa69019828b5daad938cef09fad7a382f47ead",
+   "age": "none",
+   "set": "검증1"
+  },
+  {
+   "key": "9de4333447b676",
+   "insurer": "DB생명",
+   "name": "(무)백년친구 상해보험(2610)",
+   "sha256": "e5c2c4fdea167422132c5fa26e934bcc69c1dc22ac85ec6626c3bbc0084ea204",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     80
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "736e3ad53d8bb0",
+   "insurer": "DB손해보험",
+   "name": "무배당 프로미라이프 참좋은화재플러스보장보험2607",
+   "sha256": "676ea19c6686ef7fd48f19fc4b69489bfb61426af2104086d314bbe0d61bc990",
+   "age": "none",
+   "set": "검증1"
+  },
+  {
+   "key": "9b1f29030352fe",
+   "insurer": "KB라이프생명",
+   "name": "KB 약속플러스 종신보험 무배당(해약환급금 일부지급형)(일반심사형) 1종",
+   "sha256": "6aed2be87df6830cc3f3c8b4f1e8eb1b64268289430204cea25a26d8152ac002",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     64
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "fe52ea252edeac",
+   "insurer": "KB손해보험",
+   "name": "무배당 KB손보 퇴직연금 연단위 이율변동형 3년보험(신탁제공용)",
+   "sha256": "440bb1d6e4d8414b73a6be9ec31a4315e11673ba8e114ad829b3e35c797813f7",
+   "age": "none",
+   "set": "검증1"
+  },
+  {
+   "key": "51a78d091b0a23",
+   "insurer": "KDB생명",
+   "name": "버팀목 New케어보험(해약환급금 미지급형Ⅲ)(무)",
+   "sha256": "1f91a139895a4f46ad833a448002f78ca088e84b4ad28b14cb90145f0cdcc36b",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     80
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "5e002072bbe92b",
+   "insurer": "iM라이프생명",
+   "name": "Plus PRO연금보험 무배당 2604(보증비용부과형)",
+   "sha256": "ded8203fd7ecebe0d074914912cba0f09a6998900ead257a215e682eec36bdc4",
+   "age": "formula",
+   "lo": 0,
+   "set": "검증1"
+  },
+  {
+   "key": "e8f08dcde2c009",
+   "insurer": "교보생명",
+   "name": "감염케어보험 23.11 (무배당)",
+   "sha256": "107851aa4446bc882aa39d8676a705dae8fb61c4ef20203e76dac7782eea0678",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     60
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "3ecb29cc9c404d",
+   "insurer": "농협생명",
+   "name": "효도쏘옥NHe부모님안심보험(무배당)",
+   "sha256": "fc0ae1dfcab48cd4fa700e6514a772ea31af0f16fd5b308a87254e6b7152ca08",
+   "age": "none",
+   "set": "검증1"
+  },
+  {
+   "key": "75030da2baae5f",
+   "insurer": "동양생명",
+   "name": "(무)우리WON하는mini고혈압당뇨보험",
+   "sha256": "03f09d4c18241b5ef83349440a170c360162c8e40f46f1ae4bafa0f8dc11ddd6",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     60
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "73d4f9d124f05d",
+   "insurer": "라이나생명",
+   "name": "무배당간편고지순환계질환Ⅰ통합진단특약 (3.10.5)(해약환급금미지급형_갱신형)",
+   "sha256": "8fac2a3436d66d1b7ff4c82e80a5ec287888203291e0a788a5413c5563b2c524",
+   "age": "none",
+   "set": "검증1"
+  },
+  {
+   "key": "3b0f6bdc12bd0f",
+   "insurer": "롯데손해보험",
+   "name": "let:safe 원라운딩골프보험",
+   "sha256": "665499471d4b85592dd495f2a58b94f1b6186fc696e0e38aa6bb974b7b8275f2",
+   "age": "none",
+   "set": "검증1"
+  },
+  {
+   "key": "c513f186526bf0",
+   "insurer": "메트라이프생명",
+   "name": "무배당 뼈 미니 재해골절보험",
+   "sha256": "dc9b7db474bc1a9c6aed1835d953a18e84ad96b37755396a2cb9bd4a75d677da",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     80
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "2787d0dd6d244a",
+   "insurer": "미래에셋생명",
+   "name": "M-케어 건강보험(간편고지) 무배당 간편고지형(5) [기본형]",
+   "sha256": "57bdb447d7ecb1e1304526bde5c8bfcd97ed29db0856c6f6e4101545d653461a",
+   "age": "none",
+   "set": "검증1"
+  },
+  {
+   "key": "84f7fdc5f449c6",
+   "insurer": "삼성생명",
+   "name": "플래티넘행복연금보험(B2601)(미보증형,무배당)",
+   "sha256": "59dde9e856788ca283054cde17bf5f03724b9146a0eb54e274f4a52c0812651e",
+   "age": "range",
+   "accept": [
+    [
+     0,
+     80
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "dedde32d88f66f",
+   "insurer": "삼성화재",
+   "name": "무배당 애니비즈 슈퍼퇴직연금보험(확정기여형)",
+   "sha256": "bffd2660590998f3f8cb2b3a1f49313b4393969b29240b0b09bb232bebe24766",
+   "age": "none",
+   "set": "검증1"
+  },
+  {
+   "key": "d043c431e9af1e",
+   "insurer": "신한라이프",
+   "name": "신한SOL암보험(무배당)",
+   "sha256": "d557ed911adc877976863155e45fec5217ebfe485aed8f0c685797d0d7314c03",
+   "age": "range",
+   "accept": [
+    [
+     19,
+     60
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "1ea52385f9ca1a",
+   "insurer": "처브라이프",
+   "name": "Chubb 패밀리케어정기보험 무배당",
+   "sha256": "2b1af81da2e13d6643889a3016e3ac6112a4237462e489d3eb874055160c49c3",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     60
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "9ffa0beb94f378",
+   "insurer": "카디프생명",
+   "name": "(무) 더세이프 대출안심보험(갱신형)",
+   "sha256": "658c5fabdaac9538409007653c9c662be244dbe170436d70803e68c566de7e05",
+   "age": "range",
+   "accept": [
+    [
+     19,
+     60
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "3fa5bbd6ff1f71",
+   "insurer": "푸본현대생명",
+   "name": "ZERO 메디컬보험 무배당 갱신형(2404)",
+   "sha256": "7c63e7cf576b578d9099a4394ebd91e28c52560bf5fbef1bf30fbf4eda48f57a",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     65
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "1b8b66a512339c",
+   "insurer": "하나생명",
+   "name": "(무)TOP3 VIP안심보험(장해보장형)",
+   "sha256": "6f62661e4c7b27d0f205d4094e4fbc5543776ccd30909c63909cf2e5cbbd2b29",
+   "age": "range",
+   "accept": [
+    [
+     0,
+     75
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "1ce487a46bcf85",
+   "insurer": "한화생명",
+   "name": "한화생명 경영인H정기보험 무배당_1종(5%체증형, 해약환급금 일부지급형)",
+   "sha256": "2e1bb7dafee3090669f1894e1abd39bf496c7b239b59db77f488ae04f02577cd",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     75
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "c68dc4882e9153",
+   "insurer": "현대해상",
+   "name": "수상레저종합보험",
+   "sha256": "d598366070d5cb880a32a2a495007b73f59a68af3eb312ae282d07357885e972",
+   "age": "none",
+   "set": "검증1"
+  },
+  {
+   "key": "ecadbb2cf19251",
+   "insurer": "흥국생명",
+   "name": "(무)흥국생명 간편한 플렉스 리턴100종신보험",
+   "sha256": "fa5b1e00269ffcc74f407a9a09866d30912c5ac3423729df320268e7adf2b48d",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     65
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "5bc73c25c89112",
+   "insurer": "흥국화재",
+   "name": "주택화재보험",
+   "sha256": "dd33e28b8a52293d369e1264d1c82b880c9b28147e907c076aa798ddb1ae542f",
+   "age": "none",
+   "set": "검증1"
+  },
+  {
+   "key": "1235c3950ed668",
+   "insurer": "ABL생명",
+   "name": "(무)우리WON인터넷네개딱!패키지건강보험(갱신형)",
+   "sha256": "b4212f74e5cb9e943929717f44001d44b707e29001a131b73aa554f909b4ca45",
+   "age": "range",
+   "accept": [
+    [
+     19,
+     60
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "3eb574a5915e07",
+   "insurer": "AIG손해보험",
+   "name": "무배당 AIG 내심 바라던 암보험2604",
+   "sha256": "863620083320cfbe69f902d4ac81a9afb614065c14ca44100b127542b58bd796",
+   "age": "none",
+   "set": "검증1"
+  },
+  {
+   "key": "c2d49da865dd8a",
+   "insurer": "DB생명",
+   "name": "(무)백년친구 간편한(335) 내가고른 건강보험(갱신형)(2504)",
+   "sha256": "a8f9055ad976f2844a696db007f5f7da03f273283996920d6f8ce8a9bf4f249c",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     85
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "a48ce21f57ca34",
+   "insurer": "DB손해보험",
+   "name": "프로미 생활안심보험",
+   "sha256": "8199951da356108f7466a6011d220067b54e6a68f2b7437051de04e050ef2353",
+   "age": "none",
+   "set": "검증1"
+  },
+  {
+   "key": "1cdadbd3488509",
+   "insurer": "KB라이프생명",
+   "name": "KB 딱좋은 e-건강보험 무배당(갱신형)(간편심사형(355))(해약환급금 미지급형)",
+   "sha256": "9828705a6b377d50302b0d000396b015dca5d70257d213e0213d1d040acb007d",
+   "age": "range",
+   "accept": [
+    [
+     19,
+     64
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "a4c27a62cc0adb",
+   "insurer": "KB손해보험",
+   "name": "투게더 홀인원보험",
+   "sha256": "a160b2d7e22cbc4319d545b533944270de0c18c660f7de95e98699f94bc40802",
+   "age": "none",
+   "set": "검증1"
+  },
+  {
+   "key": "606a091eddab04",
+   "insurer": "KDB생명",
+   "name": "챌린지 미니저축보험(무)",
+   "sha256": "531f6debcd555f4796063e1a6872e00060661e6377026ea33d04170e011ec042",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     60
+    ]
+   ],
+   "set": "검증1"
+  },
+  {
+   "key": "ecc1411092804f",
+   "insurer": "ABL생명",
+   "name": "(무)우리WON인터넷5대미니암보험",
+   "sha256": "59020032b398802a188ea41f56af53d385fe2ef3a3f79d6e69dab2cd8f026492",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     19,
+     50
+    ]
+   ]
+  },
+  {
+   "key": "c88f5a807cf4bf",
+   "insurer": "AIG손해보험",
+   "name": "New Happy Life 상해보험",
+   "sha256": "f35909a9f6011708069362cde8124b01b08878fcb4a105df89163f869d90c261",
+   "set": "검증2",
+   "age": "free"
+  },
+  {
+   "key": "3977083275bde9",
+   "insurer": "DB생명",
+   "name": "(무)간편한 TM 내가고른 건강보험(2603)(1종:3.5.5간편심사)(표준형)",
+   "sha256": "97880ccb00c068c5aa518249b6e5752a86440ad1f447f63ba55f060a25f48ce0",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     80
+    ]
+   ]
+  },
+  {
+   "key": "898d61783328dd",
+   "insurer": "DB손해보험",
+   "name": "프로미 해외장기체류보험",
+   "sha256": "09ebc3734dfb65a6fb2e9b46e6e4ca67837b79859b699dc21b3a430c338c6c05",
+   "set": "검증2",
+   "age": "none"
+  },
+  {
+   "key": "58ceeb65288791",
+   "insurer": "KB라이프생명",
+   "name": "KB 골든라이프 딱좋은 간병보험 무배당(간편심사형(3.10.5))(해약환급금 미지급형)(계약자적립액 미지급형)(납입면제형)",
+   "sha256": "72ad958424fa386838eb59648d96761411e4bd1562262f211e35d6ba74a1663c",
+   "set": "검증2",
+   "age": "formula",
+   "lo": 30
+  },
+  {
+   "key": "8185c81f51d391",
+   "insurer": "KB손해보험",
+   "name": "외국인유학생 단체상해보험",
+   "sha256": "79f651b9061dbcf6364de559cb85975ecc4b9e0fe81099d608f1a317d2c1cbee",
+   "set": "검증2",
+   "age": "none"
+  },
+  {
+   "key": "285e6890a04bd6",
+   "insurer": "KDB생명",
+   "name": "더블찬스종신보험Ⅱ(무)_ 납입면제형(일반)",
+   "sha256": "01d02534b42acde4bc55e26e29edf6510545b706c1334df6ae80c51c73039a72",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     65
+    ]
+   ]
+  },
+  {
+   "key": "3ebb49d6ddb42d",
+   "insurer": "iM라이프생명",
+   "name": "iM 세이프PRO연금보험 무배당 2601(보증비용부과형)",
+   "sha256": "618f9a8ab628041a109ab2ad5ca5a9df96a63c3fd75c21a70bcecd19229c5ea7",
+   "set": "검증2",
+   "age": "formula",
+   "lo": 0
+  },
+  {
+   "key": "8a482ecf2cb805",
+   "insurer": "교보생명",
+   "name": "행복한준비보험II [D](무배당,보험금보증비용부과형)",
+   "sha256": "0011cc9e2cbfd8e80860ea34315c3c6c7afb3d8b814185deeefcc5051a4394d3",
+   "set": "검증2",
+   "age": "none"
+  },
+  {
+   "key": "e890119301b443",
+   "insurer": "농협생명",
+   "name": "NH올원더풀간병안심요양보험(무배당) 표준형",
+   "sha256": "4898d9fc7d75e2f15a9dd10fd1336f5c99f608ecf197c414562c16b859540b93",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     80
+    ]
+   ]
+  },
+  {
+   "key": "e067fbba3c62ac",
+   "insurer": "동양생명",
+   "name": "(무)우리WON하는치매간병보험(해약환급금 일부지급형)",
+   "sha256": "487f5910e47c290378cd06e5725fa58e1bf8af32427ce49a8d0fba35d70d71a9",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     30,
+     80
+    ]
+   ]
+  },
+  {
+   "key": "a4a3a6f86739d5",
+   "insurer": "라이나생명",
+   "name": "무배당건강고지상급종합병원2-3인실입원특약B(해약환급금미지급형_갱신형)",
+   "sha256": "f399bad891b191ba3474465def99d121ce9483c6526b392e22dfd796db3d4fd7",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     70
+    ]
+   ]
+  },
+  {
+   "key": "6764688e6565f0",
+   "insurer": "롯데손해보험",
+   "name": "업무용 자동차보험(공동)",
+   "sha256": "4b5a0882aeed08df0c7522260b8831d88e8ac41eb1c4143b479d6ffa395d0f46",
+   "set": "검증2",
+   "age": "none"
+  },
+  {
+   "key": "e8aaec44d372e3",
+   "insurer": "메트라이프생명",
+   "name": "무배당 간편가입 모두의 종신보험(무해약환급금형)_기본형",
+   "sha256": "4f266ab6c9f57500b1dd7b3860017ad513b9775ac65957b8914a0e0fb74bb4ab",
+   "set": "검증2",
+   "age": "none"
+  },
+  {
+   "key": "2cc3db38ded599",
+   "insurer": "미래에셋생명",
+   "name": "암 걱정없는 암치료보험(갱신형) 무배당",
+   "sha256": "6a8c3e64c34eb05b67907e946772fc71c48714eb527080eacc91ace626899445",
+   "set": "검증2",
+   "age": "none"
+  },
+  {
+   "key": "22a88a9ee9fb6a",
+   "insurer": "삼성생명",
+   "name": "인터넷더플러스종신보험(2601)(무배당,저해약환급금형)",
+   "sha256": "0f4ac537e1f1fca846a42c294eacb00b2ea7d3e9751392e4433221229e3e2950",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     65
+    ]
+   ]
+  },
+  {
+   "key": "9b4cc8517b9a85",
+   "insurer": "삼성화재",
+   "name": "무배당 삼성화재 이율보증형보험",
+   "sha256": "b44f3d6318323ebf368d2a147acd3a6934a1f79404bed97fd7065f7a16f332d6",
+   "set": "검증2",
+   "age": "none"
+  },
+  {
+   "key": "8f3ef6ffc6ddfb",
+   "insurer": "신한라이프",
+   "name": "신한(간편가입)든든한VIP상속종신보험(무배당, 보증비용부과형)[해약환급금 미지급형]_일반심사형",
+   "sha256": "e3d111e48b9298d46cae21ae1e25f31a3ed946559645f5cbed171856968ea435",
+   "set": "검증2",
+   "age": "none"
+  },
+  {
+   "key": "074dfa52dd47e3",
+   "insurer": "처브라이프",
+   "name": "Chubb 간편가입 New 매월받는 암생활비보험(갱신형) 무배당 간편심사형(3.5.5)",
+   "sha256": "7dd037e68253dfd687d7ceec1074d743fc549b0977fbe92c7c338eaed67b08ba",
+   "set": "검증2",
+   "age": "none"
+  },
+  {
+   "key": "d03799da545301",
+   "insurer": "카디프생명",
+   "name": "라이프UP 정기보험 무배당(해약환급금 미지급형)",
+   "sha256": "eb66e4730844e73213de181a0e7d766d02863494f324684fd4245a0a93bdd02a",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     19,
+     65
+    ]
+   ]
+  },
+  {
+   "key": "6dee7a982d31ff",
+   "insurer": "푸본현대생명",
+   "name": "MAX 경영인 정기보험 탑픽II 간편가입 무배당/해약환급금 일부지급형(2609)",
+   "sha256": "cbcb7c4b839e7be6996b5361c664d0d06736ef074c4d542e37ac29ea2846b7a5",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     32,
+     70
+    ]
+   ]
+  },
+  {
+   "key": "77687b7882a976",
+   "insurer": "하나생명",
+   "name": "(무)하나플러스 건강종신보험(해약환급금 일부지급형)_일반심사형",
+   "sha256": "6688dcfd63dec49aa2c16207bbe00c76624a7ba9b50c8572010dcfd83b474826",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     70
+    ]
+   ]
+  },
+  {
+   "key": "735a059b97610c",
+   "insurer": "한화생명",
+   "name": "생명 포켓골절보험 무배당",
+   "sha256": "458722e02fdbf8cf27856a1d3a9fc0e5ce992c80327175abc79091d898c4db30",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     19,
+     65
+    ]
+   ]
+  },
+  {
+   "key": "086052d7deb6ac",
+   "insurer": "현대해상",
+   "name": "무배당하이퍼스트상해보험(Hi2605) 2종(금리연동형)",
+   "sha256": "d8d3f65626c1725631e39b463350996de15538203a22512860cee65186e0eed9",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     80
+    ]
+   ]
+  },
+  {
+   "key": "036f9e77e2edb2",
+   "insurer": "흥국생명",
+   "name": "(무)흥국생명실속있는건강보험(해약환급금미지급형V2)",
+   "sha256": "ea9f8c810f760ccd0fb11a89cc85c5fa6bf4d7327dc52e7b219d05eb2bea1127",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     80
+    ]
+   ]
+  },
+  {
+   "key": "a1c6e751c529fc",
+   "insurer": "흥국화재",
+   "name": "연금저축손해보험 흥Good 연금보험(26.01)",
+   "sha256": "0c26a8fe53eb832fe0ffeb3c4211069355889a6546568872b6f68f44249a2fa9",
+   "set": "검증2",
+   "age": "none"
+  },
+  {
+   "key": "393d37edff89ab",
+   "insurer": "ABL생명",
+   "name": "(무)더나은안심보험_2형(상해보장형)",
+   "sha256": "81fefd6f744c59769af5bea0686a47f12b06bcc520dd686f83f33f45f900fdec",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     75
+    ]
+   ]
+  },
+  {
+   "key": "8b4ff5a3d1badc",
+   "insurer": "AIG손해보험",
+   "name": "KT물품안심보험",
+   "sha256": "0bcf83cbec467e22ef656acd2e27870fb874641777185d8b47f6b576051c21d7",
+   "set": "검증2",
+   "age": "none"
+  },
+  {
+   "key": "c650d2bec1627c",
+   "insurer": "DB생명",
+   "name": "(무)백년친구 안심보험(2602)(장해보장형)",
+   "sha256": "4a5b52dce8ca12dc34c4feb6d6570a396bf2eb5eaa8d7ad19f40abfc996af07b",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     0,
+     70
+    ]
+   ]
+  },
+  {
+   "key": "5c4ca5b5db1de6",
+   "insurer": "DB손해보험",
+   "name": "무배당 프로미라이프 참좋은 뇌심장집중보험2611",
+   "sha256": "7e13e02d0d1c623ad69ba11e842872b54dbb3e0ef237598ff43e3cf0bd5c520d",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     80
+    ]
+   ]
+  },
+  {
+   "key": "0756e90b94c594",
+   "insurer": "KB라이프생명",
+   "name": "KB 소득보장보험 무배당",
+   "sha256": "bd93276f92a9963bddf42a297bc87fc9b69150a6419a28b7002a228d1cc029e5",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     60
+    ]
+   ]
+  },
+  {
+   "key": "022e6d51ff2af2",
+   "insurer": "KB손해보험",
+   "name": "KB건설기계운전자종합보험",
+   "sha256": "37dcad2b04cd2752607708ff977836eafe636ef9ceb6a32411bb7439da54a6bf",
+   "set": "검증2",
+   "age": "none"
+  },
+  {
+   "key": "11dd3f4ce6e1bc",
+   "insurer": "KDB생명",
+   "name": "행복을 지켜주는 유니버셜종신보험(보증비용부과형)(해약환급금보증)(무)",
+   "sha256": "47b7c2c4375062f33a589f047a26ce622fce96e2570add00d87f23e4950c165d",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     80
+    ]
+   ]
+  },
+  {
+   "key": "7d8b8d025e0e4b",
+   "insurer": "iM라이프생명",
+   "name": "당당한인생간편종신보험 무배당 2601 (해약환급금 일부지급형)",
+   "sha256": "edf70fa9260529b50e6297f28c9f9f6e2d20f885e29ab9a8a8f7a3730484566a",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     30,
+     70
+    ]
+   ]
+  },
+  {
+   "key": "efd2dd7bd2106e",
+   "insurer": "교보생명",
+   "name": "더안심치매·간병보험 (무배당)",
+   "sha256": "f724e1555efc6e3122f41d4e003060da5826e39f298ec2bd7a73451b5ece6bd9",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     30,
+     75
+    ]
+   ]
+  },
+  {
+   "key": "fbd244cdcc3548",
+   "insurer": "농협생명",
+   "name": "운동쏘옥NHe부상케어보험(무배당)",
+   "sha256": "0d73eddb351affb089eaca894a9917382e0341cc8aa55c4e1b95c589f7394568",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     19,
+     60
+    ]
+   ]
+  },
+  {
+   "key": "243b5030010577",
+   "insurer": "동양생명",
+   "name": "(무)우리WON하는미니상해보험",
+   "sha256": "f65121f3278c13ca44254e172190ab61d54cb0b14b7839467d5c8e99c2ba75a0",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     70
+    ]
+   ]
+  },
+  {
+   "key": "0f4247fd813601",
+   "insurer": "라이나생명",
+   "name": "무배당간편고지종합병원1인실입원특약(3.10.5)(해약환급금미지급형_갱신형)",
+   "sha256": "42ef41127d7495f0ea54028c7b6de6c5c1efde6325fb179258da1ae55e5e1080",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     30,
+     80
+    ]
+   ]
+  },
+  {
+   "key": "4fadde3b32ee60",
+   "insurer": "롯데손해보험",
+   "name": "let:click 운전자보험",
+   "sha256": "3966bb60394c05064910f97d7463c781c75fbb18440916a1db77d0a9cd90e393",
+   "set": "검증2",
+   "age": "none"
+  },
+  {
+   "key": "89d1db212db6d6",
+   "insurer": "메트라이프생명",
+   "name": "무배당 달러연금보험 Q II",
+   "sha256": "27f2fb7345a86191c40d6f0b3ffa6f95c3e48d0341dd6f417cb471f1d3d7b897",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     0,
+     80
+    ]
+   ]
+  },
+  {
+   "key": "d89a8cf4a57a33",
+   "insurer": "삼성생명",
+   "name": "더행복종신보험(2601)(무배당,저해약환급금형)",
+   "sha256": "7d25d4125532ae8e317f5e8a2d3d1ac0e681a27d94b4690af37dd26681f4e261",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     70
+    ]
+   ]
+  },
+  {
+   "key": "ce1da5e746c784",
+   "insurer": "삼성화재",
+   "name": "퇴직보험",
+   "sha256": "d22bd95dcf1c39cc1a4063801113a1a5f735bc9bbe1049af7339a691f8098eee",
+   "set": "검증2",
+   "age": "none"
+  },
+  {
+   "key": "7dd9d604878f23",
+   "insurer": "신한라이프",
+   "name": "신한(간편가입)3케어리워드종신보험(무배당, 해약환급금 일부지급형)",
+   "sha256": "4ce1a078991b5afee7be61c6e70e6483084e60ebf8435613553d16d852f3cbe2",
+   "set": "검증2",
+   "age": "none"
+  },
+  {
+   "key": "0340f92222272c",
+   "insurer": "처브라이프",
+   "name": "Chubb 종신보험(전환용) 무배당",
+   "sha256": "90634cd2cc09fed22df8e00fda42026c15fb8ec8223facd10d49ff75808a5508",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     65
+    ]
+   ]
+  },
+  {
+   "key": "9e9344e82b6a78",
+   "insurer": "카디프생명",
+   "name": "(무) (e)대출안심 보장보험(플랜선택형)",
+   "sha256": "7a075af7d832ec36fd1df60adc8e87e826fad4c43f427f2a86301e8ce0c6a98e",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     19,
+     65
+    ]
+   ]
+  },
+  {
+   "key": "b03e987101384e",
+   "insurer": "푸본현대생명",
+   "name": "건강보험 마이픽 무배당/해약환급금 미지급형(2601)",
+   "sha256": "6ed26ba772b60e1cfb20192f9cf03e117644b9c963b71237d6651566042db8ab",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     15,
+     70
+    ]
+   ]
+  },
+  {
+   "key": "0e968a269d9f2f",
+   "insurer": "하나생명",
+   "name": "(무)하나가족지킴이종신보험",
+   "sha256": "999bf364188b05167c76b3f5096105c13e00cbc924167d8863c507fad6da2fda",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     20,
+     60
+    ]
+   ]
+  },
+  {
+   "key": "877183c40b6e40",
+   "insurer": "한화생명",
+   "name": "한화생명 e암보험(비갱신형) 무배당(비흡연체형)",
+   "sha256": "acea8fcef33624a66dd898a729e283004f2a520f8a77daa55db9a3a22bed4d3f",
+   "set": "검증2",
+   "age": "range",
+   "accept": [
+    [
+     19,
+     60
+    ]
+   ]
+  },
+  {
+   "key": "1b1371502098f5",
+   "insurer": "현대해상",
+   "name": "Purchase Protection Insurance Policy",
+   "sha256": "82b6c197a2d70e62e7151005d5df8b56997ee70971c83df74abbe74ad4bc01b5",
+   "set": "검증2",
+   "age": "none"
+  },
+  {
+   "key": "7308f32e20d108",
+   "insurer": "흥국생명",
+   "name": "(무)흥국생명 온라인정기보험_2종(갱신형)",
+   "sha256": "aaf4342001cd4bdfce38724ba56df02e6258030851280ae53f93e8f45dc39083",
+   "set": "검증2",
+   "age": "none"
+  }
+ ],
+ "history": [
+  {
+   "date": "2026-12-22",
+   "set": "기준 120건",
+   "rule": "예전 방식",
+   "shown_precision": 0.746
+  },
+  {
+   "date": "2026-12-22",
+   "set": "검증2 50건(규칙을 만든 뒤 처음 본 상품)",
+   "rule": "age_rules",
+   "match": 46,
+   "of": 50
+  }
+ ]
+}

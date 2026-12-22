@@ -2,6 +2,15 @@
 
 > 이 문서는 Codex, Claude, Gemini 및 로컬 에이전트가 렛츠인슈 보험 약관·상담 데이터베이스를 이어서 운영하기 위한 단일 계약서입니다.
 
+## 2026-12-22 품질 개선 5종 (계산·전환 비교·정확도·원문 인용·검색 노출)
+
+- **실손 계산** `js/silson.js` 하나로 모음(정액 공제와 자기부담률은 더하지 않고 큰 금액). 규칙을 바꾸면 `tests/test_silson.mjs` 도 고친다. 도수치료 관리급여(2026-07-01) 반영.
+- **실손 전환 비교** `silson.html`. 신청 기간(2026-11-23~2027-05-22)이 끝나면 문구를 고쳐야 한다. 조건은 삼성화재·롯데손해보험 문서 기준.
+- **가입연령** `scripts/insu/age_rules.py` 가 우선. 원문이 있으면 예전 방식(근처 나이 모으기)으로 채우지 않는다. 정답 표본 `data/qa/spec_gold.json`(230건), 측정 `scripts/qa/measure_accuracy.py`. 2026-12-22 실측: 기준 표본 74.6% → 전체 표본 96.1%, 규칙을 만든 뒤 처음 본 50건에서는 46건 일치. 90% 아래면 재생성 결과를 커밋하지 않는다.
+- **약관 원문 인용** `scripts/insu/build_policy_clauses.py` → `data/site/policy_clauses.json`. 인용은 원문 글자 그대로여야 한다(`tests/test_age_rules.py` 의 PolicyClauses).
+- **검색 노출·속도** `scripts/insu/build_publish_assets.py` 가 배포 때 `docs_light.json`·`sitemap.xml`·`robots.txt` 를 만든다(커밋 안 함). 사이트가 `/insu/` 하위라 robots.txt 는 검색엔진이 읽지 않는다. 사이트맵은 Search Console 에 직접 제출해야 한다.
+- 외부 의존 지점: 원문 텍스트는 R2 공개 URL(읽기 전용, 재생성 워크플로우). 새 외부 쓰기는 없다.
+
 ## 0. 다른 에이전트를 위한 데이터 위치 안내 (2026-12-07 신설)
 
 **"약관 원문을 못 찾겠다"의 원인**: `main` 브랜치는 `.gitignore` 로 `data/insu/document_text/` 를

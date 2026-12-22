@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko" data-lets-app="insu" data-lets-nobell>
+<head>
+<script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>실손보험 유지·할인특약·5세대 전환 비교 — 렛츠인슈</title>
+<meta name="description" content="실손보험을 그대로 유지할 때, 선택형 할인특약을 붙일 때, 5세대로 바꿀 때 받는 보험금과 조건을 약관 원문 기준으로 비교합니다.">
+<link rel="canonical" href="https://pyw31337.github.io/insu/silson.html">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
+<link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261222a">
+<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
+<script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/insu.css?v=20261222b">
+<style>
+.ss{padding-block:22px 90px}
+.ss>*{max-width:860px}
+.ss h2{font-size:19px;letter-spacing:-.025em;margin:38px 0 10px}
+.ss p,.ss li{font-size:14.5px;line-height:1.75;color:var(--ink-2)}
+.ss ul{padding-left:20px;margin:8px 0;list-style:disc}#tnote{margin-top:12px}.ss li{margin:4px 0}
+.ss-gens{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
+.ss-gens legend{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px;padding:0}
+.ss-gens label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:9px;font-size:14px;color:var(--ink-2);cursor:pointer}
+.ss-gens input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ss-gens label:has(input:checked){border-color:var(--accent);color:var(--accent);font-weight:600}
+.ss-gens label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.ss-state{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px}
+.ss-state b{display:block;font-size:15.5px;color:var(--ink);margin-bottom:2px}
+.ss-wrap{overflow-x:auto;margin-top:12px}
+.ss-t{width:100%;min-width:560px;border-collapse:collapse;font-size:14px}
+.ss-t th,.ss-t td{padding:12px 10px;border-bottom:1px solid var(--line-soft);text-align:right;vertical-align:top;font-variant-numeric:tabular-nums}
+.ss-t thead th{font-size:13px;font-weight:600;color:var(--ink-3);border-bottom-color:var(--line)}
+.ss-t th:first-child{text-align:left;font-weight:500;color:var(--ink)}
+.ss-t td b{color:var(--ink);font-weight:600}
+.ss-t td.no{color:var(--ink-3)}
+.ss-t small{display:block;font-size:12px;color:var(--ink-3);font-weight:400}
+.ss-fee{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.ss-fee label{font-size:14px;color:var(--ink)}
+.ss-fee input{width:150px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:16px;text-align:right;background:var(--surface,#fff);color:var(--ink)}
+.ss-src{font-size:12.5px!important;color:var(--ink-3)!important}
+@media (max-width:600px){.ss-t{min-width:0;font-size:13px}.ss-t th,.ss-t td{padding:10px 5px}}
+</style>
+</head>
+<body data-page="guide">
+<div id="site-header"></div>
+<main>
+  <section class="container page-head">
+    <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>실손 전환 비교</span></div>
+    <h1>내 실손보험,<br>그대로 둘 때와 바꿀 때</h1>
+    <p class="page-head__desc">가입 시기를 고르면 같은 병원비로 받는 보험금이 어떻게 달라지는지 비교합니다. 어느 쪽이 맞는지는 병원 이용과 보험료에 따라 다릅니다.</p>
+  </section>
+  <section class="container ss">
+    <fieldset class="ss-gens" id="gens"><legend>실손보험 가입 시기</legend></fieldset>
+    <div class="ss-state" id="state" aria-live="polite"></div>
+
+    <h2>같은 병원비, 받는 보험금</h2>
+    <div class="ss-wrap" id="table"></div>
+    <p class="ss-src" id="tnote"></p>
+
+    <div id="feeBox">
+      <h2>보험료는 얼마나 줄어드나</h2>
+      <div class="ss-fee"><label for="fee">지금 내는 월 보험료</label><input id="fee" type="text" inputmode="numeric" placeholder="예: 80,000" autocomplete="off"><span>원</span></div>
+      <p id="feeOut" aria-live="polite"></p>
+    </div>
+
+    <h2>선택형 할인특약</h2>
+    <p>지금 계약을 유지하면서 일부 보장을 빼고 보험료를 낮춥니다. 세 가지 중 하나 이상을 고를 수 있습니다.</p>
+    <ul>
+      <li><b>유형Ⅰ</b> 근골격계 이학요법(도수 등), 체외충격파, 비급여 주사료를 보상하지 않습니다. 이 치료가 관리급여로 바뀐 뒤에도 보상하지 않습니다.</li>
+      <li><b>유형Ⅱ</b> 비급여 MRI·MRA를 보상하지 않습니다.</li>
+      <li><b>유형Ⅲ</b> 자기부담률이 20%가 됩니다. 기존 정액 공제가 더 크면 그 금액을 뺍니다.</li>
+      <li>적용한 뒤에는 유형을 바꾸거나 더할 수 없습니다. 해지할 수는 있지만 다시 가입할 수 없습니다.</li>
+      <li>6개월 안에 한 번 철회할 수 있습니다. 할인받은 보험료를 내고 처음 상태로 돌아갑니다.</li>
+    </ul>
+
+    <h2>5세대로 전환</h2>
+    <ul>
+      <li>전환하면 5세대 보장보험료를 3년 동안 50% 할인합니다. 3년이 지나면 할인이 끝납니다.</li>
+      <li>원칙적으로 새 심사 없이 바꿀 수 있습니다. 상해·질병 보장을 새로 더하거나, 이미 전환한 적이 있거나, 보험료가 밀려 있으면 제외됩니다.</li>
+      <li>비급여 특약(중증·비중증)은 따로 고릅니다. 비중증 비급여는 자기부담이 50%입니다.</li>
+      <li>전환 뒤 6개월 안에 한 번 철회할 수 있습니다. 3개월이 지나면 보험금 받을 일이 없었을 때만 됩니다.</li>
+      <li>신청 직전 6개월(2026년 11월 20일 이후)이나 전환 후 3년 안에 기존 계약의 다른 보장을 해지하거나 줄이면 할인이 없어질 수 있습니다.</li>
+    </ul>
+
+    <h2>신청 전에 확인할 것</h2>
+    <ul>
+      <li>지금 약관의 자기부담률과 통원 한도. <a class="link-quiet" href="mypolicy.html">내 약관 찾기</a></li>
+      <li>최근 1년 동안 도수·주사·MRI를 얼마나 받았는지</li>
+      <li>보험료 납입이 끝난 계약인지(끝난 계약은 할인이 제한될 수 있습니다)</li>
+      <li>보험사에 받은 할인 후 보험료와, 할인이 끝난 뒤의 보험료</li>
+    </ul>
+
+    <h2>근거 원문</h2>
+    <ul id="srcs"></ul>
+    <p class="ss-src">조건은 삼성화재와 롯데손해보험 문서에서 확인했습니다. 다른 보험사는 세부 조건이 다를 수 있습니다. 할인율과 신청 기간은 금융위원회 발표와 언론 보도 기준입니다.</p>
+    <p class="gd-warn ss-src">공시된 약관을 비교한 정보이며 가입·전환을 권하지 않습니다. 실제 지급액은 가입한 약관과 보험사 심사에 따라 달라집니다.</p>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="js/v3.js?v=20261222b"></script>
+<script src="js/silson.js?v=20261222b"></script>
+<script>
+window.LI.initHeader("guide");
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id), S = window.Silson, won = S.won;
+  const OPTS = [
+    { id: "1", gen: "1", rider: true, cut: 0.37, t: "2009년 9월까지", n: "1세대" },
+    { id: "2a", gen: "2", rider: true, cut: 0.27, t: "2009년 10월 ~ 2013년 3월", n: "2세대 초기" },
+    { id: "2b", gen: "2", t: "2013년 4월 ~ 2017년 3월", n: "2세대" },
+    { id: "3", gen: "3", t: "2017년 4월 ~ 2021년 6월", n: "3세대" },
+    { id: "4", gen: "4", t: "2021년 7월 ~ 2026년 5월 초", n: "4세대" },
+    { id: "5", gen: "5", t: "2026년 5월 6일 이후", n: "5세대" }
+  ];
+  const CASES = [
+    { t: "통원 비급여 검사 20만원", o: { visit: "out", kind: "general", amount: 200000 } },
+    { t: "입원 비급여 200만원", o: { visit: "in", kind: "general", amount: 2000000 } },
+    { t: "도수치료 1회 43,850원", s: "관리급여", o: { visit: "out", kind: "dosu", amount: S.DOSU.fee, count: 1, era: "new" } },
+    { t: "비급여 주사 10만원", o: { visit: "out", kind: "inject", amount: 100000 } }
+  ];
+  const SRC = [
+    ["삼성화재 계약전환 할인 특별약관 (2026.11.23)", "https://www.samsungfire.com/publication/pdf/long/2026/12/JD5590_0_20261123_file1.pdf"],
+    ["삼성화재 선택형 할인 특별약관 (2026.11.23)", "https://www.samsungfire.com/publication/pdf/long/2026/12/JD5589_0_20261123_file1.pdf"],
+    ["롯데손해보험 5세대 계약전환 할인 사업방법서", "https://www.lotteins.co.kr/upload/C/newProduct/5th_crt_chng_dscnt_sb.pdf"],
+    ["롯데손해보험 선택형 할인 특별약관", "https://www.lotteins.co.kr/upload/C/newProduct/5th_ch_dscnt_yak.pdf"],
+    ["금융위원회 보도자료", "https://fsc.go.kr/po010104/86831"]
+  ];
+  $("srcs").innerHTML = SRC.map(([t, u]) => `<li><a class="link-quiet" href="${u}" target="_blank" rel="noopener">${t} ↗</a></li>`).join("");
+  const start = new URLSearchParams(location.search).get("gen");
+  let cur = OPTS.find((x) => x.id === start) || OPTS[0];
+  $("gens").insertAdjacentHTML("beforeend", OPTS.map((x) => `<label><input type="radio" name="g" value="${x.id}"${x === cur ? " checked" : ""}>${x.t}</label>`).join(""));
+
+  const cell = (r) => r.excluded ? '<td class="no">보상 안 함</td>' : `<td><b>${won(r.paid)}</b><small>본인 ${won(r.claim - r.paid)}</small></td>`;
+  function render() {
+    const c = cur, five = c.gen === "5";
+    const st = c.rider ? ["할인특약과 5세대 전환 할인 대상에 드는 시기입니다", "신청 기간은 2026년 11월 23일부터 2027년 5월 22일까지입니다. 재가입 주기가 없는 계약이어야 하며 노후·유병력자 실손은 제외됩니다. 계약이 실효된 상태여도 안 됩니다."]
+      : five ? ["이미 5세대입니다", "전환 할인 대상이 아닙니다. 아래는 지금 계약의 보험금입니다."]
+      : ["이번 할인 대상은 아닙니다", "할인은 2013년 3월 31일까지 맺은 계약에 적용됩니다. 이 시기 계약은 재가입 주기가 돌아오면 그때 판매하는 실손으로 바뀝니다. 내 재가입일은 보험증권에서 확인하세요."];
+    $("state").innerHTML = `<b>${st[0]}</b><span>${st[1]}</span>`;
+    const cols = [[`지금 그대로<small>${c.n}</small>`, {}]];
+    if (c.rider) cols.push(["할인특약<small>세 유형 모두</small>", { rider: true }]);
+    if (!five) cols.push(["5세대<small>비중증</small>", { gen: "5" }]);
+    $("table").innerHTML = `<table class="ss-t"><thead><tr><th scope="col">병원비</th>${cols.map((x) => `<th scope="col">${x[0]}</th>`).join("")}</tr></thead><tbody>${CASES.map((k) => `<tr><th scope="row">${k.t}${k.s ? `<small>${k.s}</small>` : ""}</th>${cols.map((x) => cell(S.calc(Object.assign({ gen: c.gen }, k.o, x[1])))).join("")}</tr>`).join("")}</tbody></table>`;
+    $("tnote").textContent = `${S.NOTES[c.gen]}${five ? "" : " " + S.NOTES["5"]} MRI는 유형Ⅱ를 고르면 보상하지 않습니다.`.replace(c.rider ? "" : " MRI는 유형Ⅱ를 고르면 보상하지 않습니다.", "");
+    $("feeBox").hidden = !c.rider;
+    fee();
+  }
+  function fee() {
+    const v = Number($("fee").value.replace(/[^\d]/g, "")) || 0;
+    if (!cur.rider) return;
+    const p = Math.round(cur.cut * 100);
+    $("feeOut").innerHTML = v
+      ? `할인특약 세 유형을 모두 고르면 월 <b>약 ${won(Math.round(v * (1 - cur.cut) / 100) * 100)}</b>입니다. ${cur.n} 평균 할인율 ${p}%로 어림한 값이며, 회사와 나이에 따라 다릅니다. 5세대 보험료는 보험사에서 견적을 받아야 알 수 있습니다.`
+      : `${cur.n} 계약은 세 유형을 모두 고르면 평균 ${p}% 정도 줄어듭니다. 5세대 보험료는 보험사에서 견적을 받아야 알 수 있습니다.`;
+  }
+  $("gens").addEventListener("change", (e) => { cur = OPTS.find((x) => x.id === e.target.value) || cur; render(); });
+  $("fee").addEventListener("input", (e) => {
+    const n = e.target.value.replace(/[^\d]/g, "").slice(0, 7);
+    e.target.value = n ? Number(n).toLocaleString("ko-KR") : ""; fee();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

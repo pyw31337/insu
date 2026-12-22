@@ -24,6 +24,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -174,6 +175,52 @@ def age_from_text(text: str) -> tuple[list[int] | None, str]:
     if not pairs:
         return None, ""
     return combine_pairs(pairs), evid
+
+
+# 범위(N세~M세) 표기가 아닌 가입나이 문장
+AGE_FREE = re.compile(r"가입\s*(?:나이|연령)\s*[:：]?\s*(?:에\s*)?제한\s*(?:은\s*)?없")
+AGE_PET = re.compile(r"(?:반려견|반려묘|반려동물|가입동물)[^.]{0,30}?가입\s*(?:나이|연령)[^.]{0,20}?만\s*(\d{1,2})\s*세\s*까지")
+AGE_FORMULA = re.compile(r"만?\s*(\d{1,2})\s*세\s*[~～\-∼]\s*min\s*\[[^\]]*?(\d{2,3})\s*\]\s*세")
+AGE_MINMAX = re.compile(r"가입\s*최저\s*나이\s*[:：]?\s*만?\s*(\d{1,2})\s*세[\s\S]{0,40}?가입\s*최고\s*나이([\s\S]{0,420})")
+AGE_OPEN = re.compile(r"만\s*(\d{1,2})\s*세\s*[~～∼][^세]{0,60}?\(\s*\d{2,3}\s*-\s*보험\s*기간\s*\)")
+NOT_IN_DOC = "문서에 기재 없음"
+
+
+def age_phrases(text: str) -> tuple[list[int] | None, str, str]:
+    """(나이, 설명, 근거 문장). 상한이 없으면 [하한, 0] — 화면은 'N세 이상'으로 쓴다."""
+    def ev(m) -> str:
+        return re.sub(r"\s+", " ", text[max(0, m.start() - 20): m.end() + 10]).strip()[:110]
+    m = AGE_FORMULA.search(text)
+    if m and int(m.group(1)) < int(m.group(2)) <= 110:
+        return [int(m.group(1)), int(m.group(2))], "", ev(m)
+    m = AGE_MINMAX.search(text)
+    if m:
+        # '90세만기' 같은 보험기간 열은 나이가 아니다. 다음 항목(글머리)이 나오면 멈춘다
+        body = re.split(r"\n\s*(?:[가-하]|\d{1,2})\s*[.)]", m.group(2))[0]
+        ups = [int(x) for x in re.findall(r"(\d{2,3})\s*세(?!\s*만기)", body)]
+        ups = [x for x in ups if int(m.group(1)) < x <= 100]
+        if ups:
+            return [int(m.group(1)), max(ups)], "", ev(m)
+    m = AGE_PET.search(text)
+    if m:
+        return None, f"반려동물 만 {int(m.group(1))}세까지", ev(m)
+    m = AGE_FREE.search(text)
+    if m:
+        return None, "제한 없음", ev(m)
+    m = AGE_OPEN.search(text)
+    if m:
+        return [int(m.group(1)), 0], "상한은 보험기간에 따라 다름", ev(m)
+    # 가입나이 항목 자체가 없는 문서(자동차·재물·단체 등)와 '있는데 못 읽은' 문서를 구분한다
+    if len(text) > 800 and not re.search(r"(?:가\s*입\s*(?:나\s*이|연\s*령)|보\s*험\s*나\s*이)[\s\S]{0,160}?\d+\s*세|\d+\s*세[\s\S]{0,40}?가\s*입\s*(?:이\s*)?(?:가능|할\s*수)", text):
+        return None, NOT_IN_DOC, ""
+    return None, "", ""
+
+
+def renew_from_name(name: str) -> str:
+    """상품명이 스스로 밝힌 갱신 구분. 요약서 본문은 다른 종목 설명이 섞여 틀릴 수 있다."""
+    has_non = "비갱신" in name
+    has_yes = bool(re.search(r"(?<!비)갱신형", name))
+    return "비갱신형" if has_non and not has_yes else "갱신형" if has_yes and not has_non else ""
 
 
 def age_from_pdf(path: Path) -> tuple[list[int] | None, str, str]:
@@ -337,6 +384,58 @@ def excerpt_for(text: str, limit: int = 620) -> str:
     return cut.strip() + "…"
 
 
+def read_doc(d: dict) -> dict | None:
+    """문서 하나의 스펙을 읽는다(프로세스 풀에서 실행)."""
+    sha = d.get("sha256")
+    if not sha:
+        return None
+    row = {"doc_kind": d.get("doc_kind"), "insurer_id": d.get("insurer_id"),
+           "product_name": d.get("product_name"), "sale_start": d.get("sale_start")}
+    raw = RAW_DIR / f"{sha}.bin"
+    age, ev, method = (None, "", "")
+    if raw.exists():
+        age, ev, method = age_from_pdf(raw)
+    text = ""
+    try:
+        text = (TEXT_DIR / f"{sha}.txt").read_text(encoding="utf-8", errors="ignore")
+    except Exception:  # noqa: BLE001
+        text = ""
+    if not age and text:
+        age, ev = age_from_text(text)
+        method = "text" if age else ""
+    note = ""
+    if not age and text:
+        age, note, ev2 = age_phrases(text)
+        if age or note:
+            ev, method = ev2, "phrase"
+    rows: list[str] = []
+    if raw.exists():
+        try:
+            import pymupdf  # noqa: PLC0415
+            try:
+                doc = pymupdf.open(str(raw))
+            except Exception:  # noqa: BLE001
+                import fitz as pymupdf  # type: ignore # noqa: PLC0415
+                doc = pymupdf.open(str(raw))
+            for pno in range(min(len(doc), 6)):
+                rows.extend(page_rows(doc[pno]))
+            doc.close()
+        except Exception:  # noqa: BLE001
+            rows = []
+    if not rows and text:
+        rows = text.splitlines()
+    extra = spec_from_rows(rows)
+    caveat, _ = caveat_for(text)
+    if not caveat and rows:
+        caveat, _ = caveat_for("\n".join(rows))
+    row.update({
+        "age": age, "age_note": note, "age_ev": ev, "age_method": method,
+        "pay": extra["pay"], "term": extra["term"], "renew": extra["renew"],
+        "caveat": caveat, "excerpt": excerpt_for(text or "\n".join(rows)),
+    })
+    return row
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--kinds", default="product_summary,business_method",
@@ -363,53 +462,18 @@ def main() -> int:
         todo = todo[: args.limit]
     docs = todo
     print(f"대상 {len(docs):,}건 (이미 추출 {len(prev):,}건은 유지)", flush=True)
-    for n, d in enumerate(docs, 1):
-        sha = d.get("sha256")
-        if not sha:
+    with ProcessPoolExecutor() as ex:
+        rows_out = list(ex.map(read_doc, docs, chunksize=32))
+    for n, (d, row) in enumerate(zip(docs, rows_out), 1):
+        if row is None:
             continue
-        row = {"doc_kind": d.get("doc_kind"), "insurer_id": d.get("insurer_id"),
-               "product_name": d.get("product_name"), "sale_start": d.get("sale_start")}
-        raw = RAW_DIR / f"{sha}.bin"
-        age, ev, method = (None, "", "")
-        if raw.exists():
-            age, ev, method = age_from_pdf(raw)
-        text = ""
-        try:
-            text = (TEXT_DIR / f"{sha}.txt").read_text(encoding="utf-8", errors="ignore")
-        except Exception:  # noqa: BLE001
-            text = ""
-        if not age and text:
-            age, ev = age_from_text(text)
-            method = "text" if age else ""
-        rows: list[str] = []
-        if raw.exists():
-            try:
-                import pymupdf  # noqa: PLC0415
-                try:
-                    doc = pymupdf.open(str(raw))
-                except Exception:  # noqa: BLE001
-                    import fitz as pymupdf  # type: ignore # noqa: PLC0415
-                    doc = pymupdf.open(str(raw))
-                for pno in range(min(len(doc), 6)):
-                    rows.extend(page_rows(doc[pno]))
-                doc.close()
-            except Exception:  # noqa: BLE001
-                rows = []
-        if not rows and text:
-            rows = text.splitlines()
-        extra = spec_from_rows(rows)
-        caveat, _ = caveat_for(text)
-        if not caveat and rows:
-            caveat, _ = caveat_for("\n".join(rows))
-        row.update({
-            "age": age, "age_ev": ev, "age_method": method,
-            "pay": extra["pay"], "term": extra["term"], "renew": extra["renew"],
-            "caveat": caveat, "excerpt": excerpt_for(text or "\n".join(rows)),
-        })
+        sha, age = d["sha256"], row["age"]
         old = prev.get(sha) or {}
         for _k in ("age", "pay", "term", "renew", "caveat", "excerpt"):
             if not row.get(_k) and old.get(_k):
                 row[_k] = old[_k]
+        if row.get("age") and row["age"][1]:
+            row["age_note"] = ""
         if row.get("age") == old.get("age") and old.get("age_ev"):
             row["age_ev"], row["age_method"] = old.get("age_ev", ""), old.get("age_method", "")
         out[sha] = row

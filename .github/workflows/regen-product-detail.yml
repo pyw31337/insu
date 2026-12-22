@@ -11,6 +11,9 @@ on:
       - "scripts/insu/index_repair.py"
       - "scripts/insu/text_quality.py"
       - "scripts/insu/extract_specs.py"
+      - "scripts/insu/age_rules.py"
+      - "scripts/insu/build_policy_clauses.py"
+      - "data/qa/spec_gold.json"
       - "scripts/insu/build_site_v3.py"
       - "scripts/insu/build_coverage_tables.py"
       - "scripts/insu/text_layout.py"
@@ -54,7 +57,10 @@ jobs:
           python3 scripts/insu/build_site_v3.py
           python3 scripts/insu/build_type_coverage.py
           python3 scripts/insu/build_coverage_tables.py
+          python3 scripts/insu/build_policy_clauses.py
           python3 scripts/insu/build_product_pages.py
+          # 정답 표본과 비교한 실측 정확도. 화면에 보인 값의 정확도가 90% 아래면 커밋하지 않는다
+          python3 scripts/qa/measure_accuracy.py --write --min-precision 0.9
           python3 - <<'PY'
           import json, pathlib
           rows=[json.loads(p.read_text(encoding='utf-8')) for p in pathlib.Path('data/site/product').glob('*.json')]
@@ -70,7 +76,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/insu_document_index.json data/insu_collection_stats.json data/insu_type_coverage.json data/insu/document_specs.json data/site product search-index.json
+          git add data/insu_document_index.json data/insu_collection_stats.json data/insu_type_coverage.json data/insu/document_specs.json data/site data/qa/spec_accuracy.json product search-index.json
           if git diff --cached --quiet; then
             echo "변경 없음"
             exit 0

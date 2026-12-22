@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#ffffff">
 <title>상품 탐색 — 렛츠인슈</title>
 <meta name="description" content="14개 보종의 실제 판매 상품을 보험사·판매 상태·키워드로 찾고, 가입시기별 약관과 상품요약서로 바로 이동합니다.">
+<link rel="canonical" href="https://pyw31337.github.io/insu/products.html">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
@@ -106,7 +107,7 @@
 <div id="site-header"></div>
 <main id="app"></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261222a"></script>
+<script src="js/v3.js?v=20261222b"></script>
 <script src="js/sticky-mini.js?v=20261220d" defer></script>
 <script>
 (function () {
@@ -135,7 +136,7 @@
   let catNames = {};   // 보종 id → 화면 이름 (바구니 보종 안내 문구용)
   const app = $("#app");
 
-  const fmtRange = (a) => a ? `만 ${a[0]}~${a[1]}세` : "";
+  const fmtRange = (a) => !a ? "" : a[1] ? `만 ${a[0]}~${a[1]}세` : `만 ${a[0]}세 이상`;
   const statusBadge = (st) => st === "판매중"
     ? '<span class="badge-v3 badge-v3--on"><span class="dot-live"></span>판매중</span>'
     : `<span class="badge-v3 badge-v3--off">${esc(st || "상태 미상")}</span>`;

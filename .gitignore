@@ -12,3 +12,8 @@ data/insu/terms_work/
 
 # 상품 요약 문서 캐시(파생물 — 사이트 산출물은 data/site/summary/)
 data/insu/document_summaries.json
+
+# 배포할 때마다 만드는 파일(scripts/insu/build_publish_assets.py)
+/data/site/docs_light.json
+/sitemap.xml
+/robots.txt
