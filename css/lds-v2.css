@@ -230,7 +230,7 @@ input, select { font: inherit; color: inherit; }
   align-items: center;
   justify-content: center;
   gap: var(--lds-sp-2, 8px);
-  height: var(--lds-hit, 44px);
+  height: var(--lds-btn-h, 40px);
   padding: 0 var(--lds-sp-5, 20px);
   border-radius: var(--r-12);
   font-size: var(--lds-fs-body, 15px);

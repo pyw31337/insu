@@ -140,7 +140,7 @@ body.no-scroll { overflow: hidden; }
 .hero-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 .hero-search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font-size: var(--lds-input-fs, 16px); }
 .hero-search button {
-  height: 42px; padding: 0 var(--lds-sp-5, 20px); border-radius: var(--lds-r-md, 10px); background: var(--ink); color: var(--ink-inverse);
+  height: 40px; padding: 0 var(--lds-sp-5, 20px); border-radius: var(--lds-r-md, 10px); background: var(--ink); color: var(--ink-inverse);
   font-size: var(--lds-fs-body, 15px); font-weight: 600; flex: none;
 }
 .hero-search button:hover { background: var(--ink-inverse); }
@@ -430,7 +430,7 @@ button.link-quiet { padding: 0; border: 0; background: none; font-size: inherit;
 .load-more { display: flex; justify-content: center; padding: var(--lds-sp-6, 24px) 0 var(--lds-sp-2, 8px); }
 .btn-v3 {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--lds-sp-2, 8px);
-  height: 42px; padding: 0 var(--lds-sp-5, 20px); border-radius: var(--lds-r-md, 10px); background: var(--ink); color: var(--ink-inverse);
+  height: var(--lds-btn-h, 40px); padding: 0 var(--lds-sp-5, 20px); border-radius: var(--lds-r-md, 10px); background: var(--ink); color: var(--ink-inverse);
   font-size: var(--lds-fs-sm, 13px); font-weight: 600;
 }
 .btn-v3:hover { background: var(--ink-inverse); }
@@ -1317,7 +1317,7 @@ html[data-theme="dark"] .ins-brand__sym { background: #F4F4F5; border-radius: va
   text-decoration: none; white-space: nowrap; }
 .cov-p::before { content: "·"; margin-right: var(--lds-sp-1, 4px); color: var(--line-strong); }
 .cov-p:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
-.cov-more { display: block; width: 100%; min-height: var(--lds-hit, 44px); margin: 2px 0 var(--lds-sp-4, 16px); border: 0; border-top: 1px dashed var(--line);
+.cov-more { display: block; width: 100%; min-height: var(--lds-btn-h, 40px); margin: 2px 0 var(--lds-sp-4, 16px); border: 0; border-top: 1px dashed var(--line);
   background: transparent; font-family: inherit; font-size: var(--lds-fs-caption, 12px); font-weight: 600; color: var(--ink-2); cursor: pointer; }
 .cov-more:hover { color: var(--ink); }
 .cov-more[hidden] { display: none; }
@@ -1431,7 +1431,7 @@ html[data-lets-theme="dark"] .mobile-menu a span { color: #b8b8c0; }
 /* 2) LDS 날짜 선택(§30-7) — 버튼 + 커스텀 시트 */
 .lds-date-btn {
   display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
-  min-height: 46px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px;
+  min-height: var(--lds-btn-h, 40px); padding: 0 12px; border: 1px solid var(--line); border-radius: 10px;
   background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; text-align: left;
   cursor: pointer; max-width: 100%;
 }
@@ -1441,7 +1441,7 @@ html[data-lets-theme="dark"] .mobile-menu a span { color: #b8b8c0; }
 .lds-date-btn__v { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .lds-date-btn__ic { flex: none; width: 18px; height: 18px; color: var(--ink-3); }
 .mypolicy-date-btn { width: 100%; max-width: 260px; }
-.terms-date-btn { width: 100%; height: 46px; font-size: 14px; }
+.terms-date-btn { width: 100%; height: var(--lds-btn-h, 40px); font-size: 14px; }
 html.lds-date-lock { overflow: hidden; }
 .lds-date-sheet { position: fixed; inset: 0; z-index: 2147482000; display: flex; align-items: flex-end; justify-content: center; }
 .lds-date__scrim { position: absolute; inset: 0; background: rgba(9, 12, 20, .45); opacity: 0; transition: opacity .18s ease; }
