@@ -74,9 +74,13 @@ docs = load("insu_document_index.json")
 documents = docs.get("documents") or []
 if len(documents) < 200:
     errors.append(f"document index too small: {len(documents)} (0건 회귀 의심)")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from doc_row_check import row_problem  # noqa: E402
+
 for d in documents[:1000]:
-    if not d.get("sha256") or not d.get("text_chars"):
-        errors.append("document row missing sha256/text_chars")
+    problem = row_problem(d)
+    if problem:
+        errors.append(problem)
         break
 
 # 상품·판매기간 카탈로그 (data/insu_products_index.json + data/insu_products/*.json)
