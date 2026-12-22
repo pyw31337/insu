@@ -74,15 +74,15 @@
    높이가 약간 늘어나지만 핵심 조작의 오탭 방지가 우선).
    아이콘/(i) 버튼은 시각 크기 유지 + padding·음수 margin으로 히트만 확대. */
 @media (max-width: 640px) {
-  .pick-btn { min-height: 44px; }
-  .btn-v3--sm { min-height: 44px; }
+  .pick-btn { min-height: 36px; }
+  .btn-v3--sm { min-height: 36px; }
   .info-only { min-height: 44px; }
-  .seg button { min-height: 44px; }
-  .select-v3__btn { min-height: 44px; }
-  .ins-chip { min-height: 44px; }
-  .hero-search button { min-height: 44px; }
-  .compare-tray .btn-v3 { min-height: 44px; }
-  .hero-quick a { min-height: 44px; display: inline-flex; align-items: center; }
+  .seg button { min-height: 36px; }
+  .select-v3__btn { min-height: 36px; }
+  .ins-chip { min-height: 36px; }
+  .hero-search button { min-height: 36px; }
+  .compare-tray .btn-v3 { min-height: 36px; }
+  .hero-quick a { min-height: 36px; display: inline-flex; align-items: center; }
 }
 /* 헤더 아이콘 버튼(검색·햄버거 36px): padding+음수 margin 확대 금지(클릭 가로챔) */
 .icon-btn { padding: 0; margin: 0; box-sizing: border-box; }
@@ -108,10 +108,10 @@
 @media (max-width: 640px) {
   .select-sheet button { min-height: 44px; }
   .factor { min-height: 44px; }
-  .ins-chip { min-height: 44px; }
-  .cp__chip { min-height: 44px; }
+  .ins-chip { min-height: 36px; }
+  .cp__chip { min-height: 36px; }
   .cp__tab { min-height: 44px; }
-  .news-filters button { min-height: 44px; }
+  .news-filters button { min-height: 36px; }
 }
 .factor input { width: 20px; height: 20px; }
 /* 10~11.5px 보조 텍스트 → 최소 12px */
