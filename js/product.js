@@ -1,5 +1,5 @@
 (function () {
-  const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, tip, icon, logoHTML, initHeader } = window.LI;
+  const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, tip, icon, logoHTML, insBrand, hl, initHeader } = window.LI;
   initHeader("products");
   const app = $("#app");
   // product/<k>.html(정적 페이지, 한 단계 아래)에서는 window.INSU_ROOT="../" 로 사이트 루트를 가리킨다
@@ -13,6 +13,7 @@
     indemnity_health: "실손", cancer: "암·진단비", critical_illness: "암·진단비", brain_heart: "암·진단비",
     dementia_care: "간병·치매", auto: "자동차", auto_driver: "자동차", fire_property: "화재·배상책임",
     civil_liability: "화재·배상책임", life_term: "종신·연금", annuity_saving: "종신·연금",
+    comprehensive_health: "상해·질병", injury: "상해·질병", child_fetal: "상해·질병",
   };
   const todayISO = window.LI.todayISO;
 
@@ -105,19 +106,23 @@
     return `<div class="pd-prose ${cls}"${id ? ` id="${id}"` : ""}>${paras.map((x) => `<p>${esc(x)}</p>`).join("")}</div>`;
   }
   function docDownloadBar(d, lT, lM, lS) {
+    // 직접 받아 저장해 둔 PDF가 있으면 공시실로 보내지 않고 그것을 연다
+    const own = (d.summary_docs || []).filter((x) => x.pdf);
+    const saved = (label, v) => { const x = own.find((o) => o.kind === label); return x ? { pdf: x.pdf, date: x.date, title: x.title } : v; };
+    lT = saved("약관", lT); lS = saved("상품요약서", lS);
     const items = [
       ["t", "약관", lT],
       ["m", "사업방법서", lM],
       ["s", "상품요약서", lS],
-    ].filter(([, , v]) => v && v.url);
+    ].filter(([, , v]) => v && (v.url || v.pdf));
     if (!items.length) return "";
-    const site = items.map(([, , v]) => window.LI.siteOnly(v.url)).find(Boolean);
+    const site = items.map(([, , v]) => !v.pdf && window.LI.siteOnly(v.url)).find(Boolean);
     const lead = site ? `${site.name}는 파일을 바로 열 수 없어 공시실로 연결합니다. 누르면 상품명이 복사되니 검색창에 붙여 넣으세요.` : "가입일이 속한 판매기간 원문 PDF";
     return `<div class="pd-docs" id="docBar">
       <div class="pd-docs__lead"><b>약관·기초서류 받기</b><span>${lead}</span></div>
       <div class="pd-docs__list">
-        ${items.map(([, label, v]) => window.LI.docLink(v.url, "doc-dl",
-          `${DOC_ICON}<span><b>${label}</b><small>${periodLabel(v.period)}</small></span><em>${window.LI.siteOnly(v.url) ? "공시실 ↗" : "PDF ↓"}</em>`)).join("")}
+        ${items.map(([, label, v]) => v.pdf ? `<a class="doc-dl" href="${ROOT}${esc(v.pdf)}" target="_blank" data-view="${esc(v.title || label)}">${DOC_ICON}<span><b>${label}</b><small>${fmtDate(v.date)} 기준</small></span><em>바로 보기</em></a>` : window.LI.docLink(v.url, "doc-dl",
+          `${DOC_ICON}<span><b>${label}</b><small>${periodLabel(v.period)}</small></span><em>${window.LI.siteOnly(v.url) ? "공시실 ↗" : "PDF 보기"}</em>`, `${d.n} ${label}`)).join("")}
         <a class="doc-dl doc-dl--all" href="#periods"><span><b>가입일별 전체 약관</b><small>판매기간 ${d.versions.length}개</small></span><em>→</em></a>
       </div>
     </div>`;
@@ -258,6 +263,38 @@
     }).catch(() => { /* 보강 실패는 화면 유지 */ });
   }
 
+  /* 실제 사례 — 이 보험과 말이 겹치는 분쟁·판결을 고른다. 후기 글은 남의 글이라 옮기지 않고 검색으로 연결한다 */
+  const CASE_WORDS = [
+    [/풍수해/, /풍수해|태풍|침수|홍수|지진/], [/도난/, /도난|절도/], [/화재|주택|아파트|재물/, /화재|누수|주택|아파트|일상생활|소훼/], [/배상/, /배상책임|일상생활|누수/],
+    [/운전자/, /운전자|형사합의|벌금|변호사/], [/자동차|애니카/, /자동차|대물|대인|차량/], [/실손|의료비/, /실손|비급여|도수|입원/],
+    [/간병|치매|요양/, /간병|치매|요양/], [/암(?!호)/, /암|종양/], [/뇌|심장|심근/, /뇌|심근|심장/], [/종신|정기|사망/, /사망|종신|자살/], [/연금|저축/, /연금|저축/],
+    [/건강|질병|수술|입원/, /수술|입원|고지의무|진단/], [/상해|재해/, /상해|재해|후유장해/], [/어린이|자녀|태아/, /어린이|자녀|태아/],
+  ];
+  function caseText(x) {
+    const s = (/민원내용\s*([\s\S]*?)(?:▣|$)/.exec(x.summary || "") || ["", x.issue || x.summary || ""])[1].replace(/\s+/g, " ").trim();
+    return s.length > 170 ? `${s.slice(0, 170)}…` : s;
+  }
+  function fillCases() {
+    const box = document.getElementById("caseBox"), d = state.detail;
+    if (!box || !d) return;
+    const words = (CASE_WORDS.find(([n]) => n.test(d.n)) || [])[1];
+    const score = (x) => (words && words.test(x.title) ? 3 : 0) + (words && words.test(x.summary || "") ? 1 : 0) + (x.source === "court" ? 0 : 1);
+    // 법원 판결은 사건명이 '구상금'처럼 짧아 본문 낱말만 겹치는 엉뚱한 사건이 섞인다 — 제목에 말이 있을 때만 쓴다
+    const pool = (state.cases || []).filter((x) => x.category === state.caseCat && (x.source === "court" ? words && words.test(x.title) : !words || words.test(`${x.title} ${x.summary || ""}`)));
+    const picks = pool.map((x) => [score(x), x]).sort((a, b) => b[0] - a[0] || String(b[1].date).localeCompare(String(a[1].date))).slice(0, 3).map((x) => x[1]);
+    const own = (state.insCases || []).filter((x) => (x.insurer_ids || []).includes(d.i)).sort((a, b) => (b.category === state.caseCat) - (a.category === state.caseCat)).slice(0, 2);
+    const tone = (o) => (/^지급|원고 승소/.test(o) ? "is-good" : /부지급|패소|각하|기각/.test(o) ? "is-bad" : "");
+    const row = (x, name) => `<li><div class="pd-case__h">${x.outcome ? `<em class="${tone(x.outcome)}">${esc(x.outcome)}</em>` : ""}${name ? insBrand(name) : ""}<span>${esc(x.source === "court" || x.court ? x.court || "법원" : "금융감독원")} · ${esc(String(x.date || x.decided || "").slice(0, 7).replace("-", "."))}</span></div>
+      <b>${esc(x.title)}</b><p>${esc(name ? x.summary : caseText(x))}</p>${/^https?:/.test(x.url || x.source_url || "") ? `<a href="${esc(x.url || x.source_url)}" target="_blank" rel="noopener">원문 ↗</a>` : ""}</li>`;
+    const short = d.n.replace(/\([^)]*\)|\[[^\]]*\]|（[^）]*）|무배당/g, " ").replace(/\s+/g, " ").trim(), kind = ((state.cmp || {}).guide || {}).name || "";
+    const naver = (q, t) => `<a class="doc-btn" href="https://search.naver.com/search.naver?ssc=tab.blog.all&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${t} ↗</a>`;
+    box.innerHTML = `<div class="pd-block" id="caseBlock"><div class="pd-block__head"><h2>실제 사례와 후기</h2><span>금융감독원·법원 공개 자료</span></div>
+      ${picks.length ? `<h3 class="pd-why__h">비슷한 보험에서 있었던 분쟁</h3><ul class="pd-case">${picks.map((x) => row(x)).join("")}</ul>` : `<p class="pd-facts__note">이 보험과 바로 관련된 공개 분쟁 사례를 아직 찾지 못했습니다.</p>`}
+      ${own.length ? `<h3 class="pd-why__h">${insBrand(d.in)}에서 있었던 판결</h3><ul class="pd-case">${own.map((x) => row(x, d.in)).join("")}</ul><p class="pd-facts__note">회사 이름이 공개된 판결이며, 이 상품이 아닌 다른 상품의 사건일 수 있습니다.</p>` : ""}
+      <h3 class="pd-why__h">가입자 후기 찾아보기</h3><div class="pd-case__go">${naver(`${d.in} ${short} 후기`, "네이버에서 이 상품 후기")}${kind ? naver(`${kind} 보험금 청구 후기`, `네이버에서 ${esc(kind)} 청구 후기`) : ""}${state.caseCat ? `<a class="doc-btn" href="${ROOT}cases.html?c=${encodeURIComponent(state.caseCat)}">${esc(state.caseCat)} 사례 더 보기</a>` : ""}</div>
+      <p class="pd-facts__note">블로그 후기는 광고나 모집인 글이 섞여 있으니 여러 글을 견주어 보세요.</p></div>`;
+  }
+
   async function loadCaseCount() {
     if (!state.caseCat) return;
     try {
@@ -267,6 +304,7 @@
       } catch (e) {
         data = await fetchJSON("https://pyw31337.github.io/law/data/insurance_disputes_db.json");
       }
+      state.cases = data.cases || []; fillCases();
       state.caseCount = (data.cases || []).filter((c) => c.category === state.caseCat).length;
       const el = $("#caseLink");
       if (el) {
@@ -283,6 +321,7 @@
     if (!d) return;
     try {
       const data = await fetchJSON(`${ROOT}data/vendor/insurer_cases.json?v=20261208`);
+      state.insCases = data.cases || []; fillCases();
       const cases = data.cases || []; const outcomeOf = (x) => /원고 승소/.test(x.outcome || "") ? "원고 승소" : /(원고 패소|보험사 승소)/.test(x.outcome || "") ? "원고 패소" : "일부 파기"; const byOutcome = ["원고 승소", "원고 패소", "일부 파기"].map((k) => `${k} ${cases.filter((x) => outcomeOf(x) === k).length}건`).join(" · ");
       const el = $("#insCaseLink");
       if (el && cases.length) {
@@ -547,36 +586,37 @@
     const hasDoc = !!me.doc, q = c.quotes || {}, labels = Object.fromEntries(c.rows || []);
     if (g) {
       out.push(`<div class="pd-block"><div class="pd-block__head"><h2>어떤 보험인가요</h2><span>${esc(g.name)}</span></div>
-        <p class="pd-why__lead">${esc(g.what)}</p>
-        <h3 class="pd-why__h">고를 때 볼 점</h3><ul class="pd-why__list">${g.check.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`);
+        <p class="pd-why__lead">${hl(g.what)}</p>
+        <h3 class="pd-why__h">고를 때 볼 점</h3><ul class="pd-why__list">${g.check.map((x) => `<li>${hl(x)}</li>`).join("")}</ul></div>`);
     }
     const who = c.same && c.same === peers.length ? `이름이 같은 다른 회사 상품 ${peers.length}개` : `비슷한 다른 회사 상품 ${peers.length}개`;
     const pts = [];
-    if (hasDoc && Object.keys(q).length) {
-      if ((c.only || []).length) pts.push(["비교한 상품 중 이 요약서에서만 확인된 보장", `${cmpNames(c, c.only.slice(0, 6))}${c.only.length > 6 ? ` 외 ${c.only.length - 6}개` : ""}`]);
-      if ((c.miss || []).length) pts.push(["다른 회사에는 대부분 있지만 이 요약서에서는 찾지 못한 보장", `${cmpNames(c, c.miss.slice(0, 6))}${c.miss.length > 6 ? ` 외 ${c.miss.length - 6}개` : ""}`]);
-    } else if ((c.common || []).length) {
+    if (!(hasDoc && Object.keys(q).length) && (c.common || []).length) {
       pts.push([`${who} 중 절반 이상에서 확인된 보장`, cmpNames(c, c.common)]);
-    }
-    const ages = peers.filter((p) => p.age && p.age[1]);
-    if (me.age && me.age[1] && ages.length >= 2) {
-      const top = Math.max(...ages.map((p) => p.age[1])), low = Math.min(...ages.map((p) => p.age[1]));
-      if (me.age[1] > top) pts.push(["가입할 수 있는 나이", `<b>${me.age[1]}세</b>까지로 비교한 상품 중 가장 높습니다(다른 상품은 최고 ${top}세).`]);
-      else if (me.age[1] < low) pts.push(["가입할 수 있는 나이", `<b>${me.age[1]}세</b>까지로 비교한 상품 중 가장 낮습니다(다른 상품은 ${low}세 이상).`]);
     }
     priceNotes(c).forEach((x) => pts.push(x));
     const facts = Object.fromEntries(c.fact_rows || []);
     Object.keys(c.fact_quotes || {}).forEach((k) => { if (facts[k]) pts.push([facts[k], `<q>${esc(c.fact_quotes[k])}</q>`]); });
-    (c.tags || []).forEach(([t, d]) => pts.push([t, esc(d)]));
+    out.push(prosHTML(c));
     const chips = Object.keys(q);
     if (pts.length || chips.length || !hasDoc) {
-      const note = hasDoc ? "" : `<p class="pd-why__note">${esc(me.in)}의 이 상품은 요약서 글자를 아직 확보하지 못했습니다.${(c.common || []).length ? ` 아래는 ${esc(who)}의 요약서 내용이며, 이 상품의 조건은 다를 수 있습니다.` : " 자세한 보장은 보험사 공시실의 약관에서 확인하세요."}</p>`;
+      const note = hasDoc ? "" : `<p class="pd-why__note">${insBrand(me.in)}의 이 상품은 요약서 글자를 아직 확보하지 못했습니다.${(c.common || []).length ? ` 아래는 ${esc(who)}의 요약서 내용이며, 이 상품의 조건은 다를 수 있습니다.` : " 자세한 보장은 보험사 공시실의 약관에서 확인하세요."}</p>`;
       out.push(`<div class="pd-block"><div class="pd-block__head"><h2>이 상품의 특징</h2><span>${hasDoc ? "상품요약서 기준" : "요약서 미확보"}</span></div>${note}
         ${pts.length ? `<dl class="pd-why__pts">${pts.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${b}</dd></div>`).join("")}</dl>` : ""}
         ${chips.length ? `<details class="pd-why__cov"${chips.length <= 8 ? " open" : ""}><summary>요약서에 나온 보장 ${chips.length}개</summary><ul>${chips.map((k) => `<li><b>${esc(labels[k] || k)}</b><q>${esc(q[k])}</q></li>`).join("")}</ul></details>` : ""}</div>`);
     }
     if (peers.length) out.push(cmpTable(c, who));
     return out.join("");
+  }
+  /* 좋은 점 · 아쉬운 점 — 이 상품에서 확인된 것(pros_cons.py)과 이 종류 보험의 일반적인 것을 나눠 적는다 */
+  function prosHTML(c) {
+    const g = c.guide || {}, own = (c.good || []).length + (c.bad || []).length, type = (g.good || []).length + (g.bad || []).length;
+    if (!own && !type) return "";
+    const col = (cls, title, list, more) => `<div class="pd-pc__col ${cls}"><h3>${title}</h3>${(list || []).length ? `<ul>${list.map(([a, b]) => `<li><b>${esc(a)}</b><span>${hl(b)}</span></li>`).join("")}</ul>` : ""}
+      ${(more || []).length ? `<h4>${esc(g.name)}은 보통</h4><ul>${more.map((x) => `<li><span>${hl(x)}</span></li>`).join("")}</ul>` : ""}</div>`;
+    return `<div class="pd-block" id="prosBlock"><div class="pd-block__head"><h2>좋은 점과 아쉬운 점</h2><span>${own && (c.peers || []).length ? `비슷한 상품 ${c.peers.length + 1}개를 견줌` : "이 종류 보험 기준"}</span></div>
+      <div class="pd-pc">${col("is-good", "좋은 점", c.good, g.good)}${col("is-bad", "아쉬운 점", c.bad, g.bad)}</div>
+      ${own ? '<p class="pd-facts__note">요약서와 협회 비교공시에서 확인한 값만으로 정리했습니다. 확인하지 못한 장단점이 더 있을 수 있습니다.</p>' : '<p class="pd-facts__note">이 상품만의 장단점은 자료에서 확인하지 못해, 이 종류 보험의 일반적인 내용을 적었습니다.</p>'}</div>`;
   }
   /* 가격 자료 — 월 보험료 예시, 보험가격지수(업계 평균 100), 해지 환급률 */
   const won = (n) => `${Number(n).toLocaleString("ko-KR")}원`;
@@ -601,62 +641,93 @@
     return x.r10 === undefined ? "" : `<b>${x.r10}%</b>`;
   }
   function priceNotes(c) {
-    const out = [], me = c.self.price || {}, peers = c.peers || [];
-    if (me.idx) {
-      const [lo, hi] = me.idx.m;
-      const mean = lo > 105 ? "평균보다 비싼 편" : hi < 95 ? "평균보다 싼 편" : lo >= 95 && hi <= 105 ? "평균과 비슷한 수준" : "";
-      const others = peers.map((p) => ((p.price || {}).idx || {}).m).filter(Boolean);
-      let rank = "";
-      if (others.length >= 2) {
-        if (hi < Math.min(...others.map((x) => x[0]))) rank = ` 비교한 ${others.length + 1}개 상품 중 가장 낮습니다.`;
-        else if (lo > Math.max(...others.map((x) => x[1]))) rank = ` 비교한 ${others.length + 1}개 상품 중 가장 높습니다.`;
-      }
-      const easy = (c.tags || []).some(([t]) => t === "간편심사") && lo > 105 ? " 간편심사형은 병력이 있는 사람도 받아 지수가 높게 나옵니다." : "";
-      out.push(["가격 수준(보험가격지수)", `남자 <b>${span(me.idx.m)}</b>${me.idx.f ? `, 여자 <b>${span(me.idx.f)}</b>` : ""}. 업계 평균이 100이며 낮을수록 보장에 비해 쌉니다.${mean ? ` 남자 기준 ${mean}입니다.` : ""}${rank}${easy}`]);
-    }
-    const same = new Set(c.samebasis || []), mine = (me.prem || {}).m;
-    const eq = peers.filter((p) => same.has(p.k));
-    if (mine && eq.length) {
-      out.push(["조건이 같은 상품과 보험료 비교", `남자 월 <b>${ab(me.prem) + won(mine)}</b>. ${eq.map((p) => `${esc(p.in)} ${ab(p.price.prem) + won(p.price.prem.m)}`).join(", ")}. 가입금액·나이·내는 기간이 같은 예시끼리 견준 값이며, 보장 내용과 환급금은 다를 수 있습니다.`]);
-    }
-    return out;
+    const me = c.self.price || {};
+    if (!me.idx || (c.good || []).concat(c.bad || []).some(([a]) => /보장에 비해/.test(a))) return [];
+    return [["가격 수준(보험가격지수)", `남자 <b>${span(me.idx.m)}</b>${me.idx.f ? `, 여자 <b>${span(me.idx.f)}</b>` : ""}. 업계 평균이 100이며 낮을수록 보장에 비해 쌉니다.`]];
   }
+  /* 표의 규칙: 다른 줄만 먼저 보여 주고, 모두 같은 값은 아래에 한 번만 적는다.
+     유리한 칸은 형광펜, 불리하거나 못 찾은 칸은 빨간 글씨. 어느 쪽이 유리한지 분명한 줄(가격지수·나이 등)에만 칠한다. */
   function cmpTable(c, who) {
     // 이 상품의 문서가 없으면 빈 칸만 늘어놓게 되므로 비교 상품만 보여 준다
     const mine = !!c.self.doc || !!(c.self.cov || []).length || !!c.self.age;
     const cols = mine ? [c.self, ...(c.peers || [])] : (c.peers || []);
-    const meAt = mine ? 0 : -1;
+    const meAt = mine ? 0 : -1, price = (p) => p.price || {}, hand = (p, k) => (p.hand || {})[k] || "";
     const list = (v) => (v || []).map(esc).join(", ");
-    const price = [["월 보험료 예시", premText], ["보험가격지수 (평균 100)", idxText], ["10년 뒤 해지하면 돌려받는 비율", r10Text]]
-      .concat((c.hand_rows || []).filter(([k]) => k === "year_prem").map(([k, l]) => [l, (p) => yearText((p.hand || {})[k])])).filter(([, f]) => cols.some((p) => f(p)));
-    const amt = cols.some((p) => p.amt);
-    const plain = [["가입연령", (p) => (p.age && p.age[1] ? `${p.age[0]}~${p.age[1]}세` : "")], ["보험기간", (p) => list(p.term)], ["내는 기간", (p) => list(p.pay)], ["갱신", (p) => esc(p.renew || "")]]
-      .concat((c.hand_rows || []).filter(([k]) => k !== "year_prem").map(([k, l]) => [l, (p) => esc((p.hand || {})[k] || "")]))
-      .filter(([, f]) => cols.some((p) => f(p)));
-    const has = (c.fact_rows || []).map(([k, l]) => [l, (p) => (p.facts || []).includes(k)]).concat((c.rows || []).map(([k, l]) => [l, (p) => (p.cov || []).includes(k), k]));
-    const yes = (p, k) => (p.amt && p.amt[k] ? `<span class="pd-cmp__y">${esc(p.amt[k][0])}</span><small>${esc(p.amt[k][1])}</small>` : '<span class="pd-cmp__y">있음</span>');
-    const row = (l, cells, extra) => `<tr${extra ? " data-more hidden" : ""}><th scope="row">${esc(l)}</th>${cells.join("")}</tr>`;
-    const td = (p, i, h) => `<td${i === meAt ? ' class="is-me"' : ""}>${h}</td>`;
-    const noDoc = '<span class="dim">문서 없음</span>', none = '<span class="dim" title="요약서에서 찾지 못함">—</span>';
-    const LIMIT = 10;
+    const won1 = (v) => Number((/([\d,]+)원/.exec(v || "") || ["", ""])[1].replace(/,/g, "")) || null;
+    const handRows = c.hand_rows || [];
+    // [이름, 칸 내용, 견줄 값(선택), 낮을수록 유리(선택)]
+    const rows = [
+      ["월 보험료 예시", premText], ["보험가격지수 (평균 100)", idxText, (p) => price(p).idx && price(p).idx.m[0], true],
+      ["10년 뒤 해지하면 돌려받는 비율", r10Text, (p) => price(p).r10, false],
+      ...handRows.filter(([k]) => k === "year_prem").map(([k, l]) => [l, (p) => yearText(hand(p, k))]),
+      ...handRows.filter(([k]) => k !== "year_prem").map(([k, l]) => [l, (p) => yearText(hand(p, k)) || ""]),
+      ["가입연령", (p) => (p.age && p.age[1] ? `${p.age[0]}~${p.age[1]}세` : ""), (p) => p.age && p.age[1], false],
+      ["보험기간", (p) => list(p.term)], ["내는 기간", (p) => list(p.pay)], ["갱신", (p) => esc(p.renew || "")],
+    ].filter(([, f]) => cols.some((p) => f(p)));
+    const none = '<span class="dim">문서 없음</span>';
+    const cover = (k) => (p) => { const a = (p.amt || {})[k]; return a ? `<b>${esc(a[0])}</b><small>${esc(a[1])}</small>` : (p.cov || []).includes(k) ? "<b>보장</b><small>금액은 요약서에 없음</small>" : ""; };
+    const covers = (c.rows || []).map(([k, l]) => [l, cover(k)]).concat((c.fact_rows || []).map(([k, l]) => [l, (p) => ((p.facts || []).includes(k) ? "<b>해당</b>" : "")]));
+    const plain = (h) => h.replace(/<small>.*?<\/small>/g, "");
+    const same = [], diff = [], diffCov = [];
+    const split = (into) => (r) => {
+      const v = cols.map((p) => r[1](p));
+      (cols.length > 1 && v.every((x) => x && plain(x) === plain(v[0]) && (into !== diffCov || !/금액은 요약서에 없음/.test(x) || v.every((y) => /금액은 요약서에 없음/.test(y)))) ? same : into).push([r, v]);
+    };
+    rows.forEach(split(diff)); covers.forEach(split(diffCov));
+    const mark = (r, v, i, isCov) => {
+      const h = v[i];
+      // 절반 넘는 상품에 있는데 여기만 못 찾은 칸을 빨갛게
+      if (!h) return cols[i].doc || (cols[i].cov || []).length ? `<span class="${v.filter(Boolean).length * 2 > cols.length ? "pd-cmp__no" : "dim"}">확인 안 됨</span>` : none;
+      if (isCov) return v.filter(Boolean).length === 1 && cols.length > 2 ? h.replace(/<b>(.*?)<\/b>/, '<mark class="hl"><b>$1</b></mark>') : h;
+      if (!r[2]) return h;
+      const n = cols.map(r[2]), ok = n.filter((x) => x != null);
+      if (ok.length < 2 || n[i] == null || Math.min(...ok) === Math.max(...ok)) return h;
+      const best = r[3] ? Math.min(...ok) : Math.max(...ok), worst = r[3] ? Math.max(...ok) : Math.min(...ok);
+      return n[i] === best ? `<mark class="hl"><b>${h}</b></mark>` : n[i] === worst ? `<span class="pd-cmp__no">${h}</span>` : h;
+    };
+    const line = (isCov, LIMIT) => ([r, v], n) => `<tr${n >= LIMIT ? " data-more hidden" : ""}><th scope="row">${esc(r[0])}</th>${cols.map((p, i) => `<td${i === meAt ? ' class="is-me"' : ""}>${mark(r, v, i, isCov)}</td>`).join("")}</tr>`;
+    const group = (t) => `<tr class="ft-group"><th scope="rowgroup">${t}</th><td colspan="${cols.length}"></td></tr>`;
+    // 많은 회사에서 확인되지만 서로 다른 보장부터
+    diffCov.sort((a, b) => b[1].filter((x) => /<b>(?!보장)/.test(x)).length - a[1].filter((x) => /<b>(?!보장)/.test(x)).length);
+    const LIMIT = 10, sameText = (h) => h.replace(/<small>금액은 요약서에 없음<\/small>/, "").replace(/^<b>(보장|해당)<\/b>$/, "");
     return `<div class="pd-block" id="cmpTable"><div class="pd-block__head"><h2>${mine ? "다른 회사와 비교" : "비슷한 상품끼리 비교"}</h2><span>${esc(who)}</span></div>
-      <div class="pd-cmp" tabindex="0" role="region" aria-label="다른 회사 상품과 비교표"><table><thead><tr><th scope="col">항목</th>${cols.map((p, i) =>
-        `<th scope="col"${i === meAt ? ' class="is-me"' : ""}>${i === meAt ? `<small>지금 보는 상품</small>${esc(p.in)}` : `<a href="${ROOT}product.html?k=${esc(p.k)}">${esc(p.in)}</a>`}<span>${esc(p.n)}</span></th>`).join("")}</tr></thead><tbody>
-        ${price.map(([l, f]) => row(l, cols.map((p, i) => td(p, i, f(p) || (p.doc ? none : noDoc))))).join("")}
-        ${plain.map(([l, f]) => row(l, cols.map((p, i) => td(p, i, f(p) || (p.doc ? none : noDoc))))).join("")}
-        ${has.map(([l, f, k], n) => row(l, cols.map((p, i) => td(p, i, f(p) ? yes(p, k) : (p.doc ? none : noDoc))), n >= LIMIT)).join("")}
-      </tbody></table></div>
+      ${c.hand_note ? `<p class="pd-cmp__key">${hl(c.hand_note)}</p>` : ""}
+      ${same.length ? `<div class="pd-cmp__same"><b>${cols.length}개 상품이 모두 같음</b><ul>${same.map(([r, v]) => { const t = sameText(v[0]); return `<li>${esc(r[0])}${t ? `<span>${t}</span>` : ""}</li>`; }).join("")}</ul></div>` : ""}
+      ${diff.length + diffCov.length ? `<div class="pd-cmp" tabindex="0" role="region" aria-label="다른 회사 상품과 비교표"><table><thead><tr><th scope="col">다른 점</th>${cols.map((p, i) =>
+        `<th scope="col"${i === meAt ? ' class="is-me"' : ""}>${i === meAt ? `<small>지금 보는 상품</small>${insBrand(p.in, { cls: "ins-brand--lg" })}` : `<a href="${ROOT}product.html?k=${esc(p.k)}">${insBrand(p.in, { cls: "ins-brand--lg" })}</a>`}<span>${esc(p.n)}</span></th>`).join("")}</tr></thead><tbody>
+        ${diff.length ? group("보험료와 조건") + diff.map(line(false, 99)).join("") : ""}
+        ${diffCov.length ? group("보장") + diffCov.map(line(true, LIMIT)).join("") : ""}
+      </tbody></table></div>` : ""}
       ${c.table === "fire" ? `<a class="btn-v3 btn-v3--ghost btn-v3--sm" href="${ROOT}fire.html">주택화재보험 전체 비교표</a>` : ""}
-      ${has.length > LIMIT ? `<button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="cmpMore">보장 ${has.length - LIMIT}개 더 보기</button>` : ""}
-      ${price.length ? '<p class="pd-facts__note">보험료는 각 회사 요약서나 협회 비교공시에 실린 예시이며 조건이 서로 다릅니다. 금액만 놓고 비교하지 말고 칸 아래 조건을 함께 보세요.</p>' : ""}
-      ${cols.some((p) => (p.price || {}).idx) ? '<p class="pd-facts__note">보험가격지수는 업계 평균을 100으로 놓은 값이라 조건이 달라도 참고할 수 있습니다. 범위로 적힌 것은 가입 유형에 따라 값이 다른 상품입니다.</p>' : ""}
-      ${amt ? '<p class="pd-facts__note">보장금액은 요약서에 실린 예시 가입금액 기준입니다. 가입할 때 정하는 금액에 따라 달라지므로 금액이 크다고 더 좋은 상품은 아닙니다.</p>' : ""}
-      <p class="pd-facts__note">‘있음’은 상품요약서에 이름이 있다는 뜻이며 선택 가입 보장도 포함합니다. ‘—’는 요약서에서 찾지 못한 것이지 보장이 없다는 뜻은 아닙니다. 자동으로 읽은 내용이라 틀릴 수 있으니 가입 전에 약관을 확인하세요.</p></div>`;
+      ${diffCov.length > LIMIT ? `<button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="cmpMore">다른 보장 ${diffCov.length - LIMIT}개 더 보기</button>` : ""}
+      <p class="pd-facts__note"><mark class="hl">형광펜</mark>은 비교한 상품 중 가장 유리하거나 이 상품에만 있는 것, <span class="pd-cmp__no">빨간 글씨</span>는 가장 불리하거나 다른 상품에는 대부분 있는데 요약서에서 찾지 못한 것입니다. 찾지 못했다고 보장이 없다는 뜻은 아닙니다.</p>
+      ${cols.some((p) => price(p).prem || hand(p, "year_prem")) ? '<p class="pd-facts__note">보험료는 각 회사 요약서나 협회 비교공시에 실린 예시이며 조건이 서로 다릅니다. 금액만 놓고 비교하지 말고 칸 아래 조건을 함께 보세요.</p>' : ""}
+      ${cols.some((p) => p.amt) ? '<p class="pd-facts__note">보장금액은 요약서에 실린 예시 가입금액 기준입니다. 가입할 때 정하는 금액에 따라 달라지므로 금액이 크다고 더 좋은 상품은 아닙니다.</p>' : ""}
+      <p class="pd-facts__note">자동으로 읽은 내용이라 틀릴 수 있으니 가입 전에 약관을 확인하세요.</p></div>`;
+  }
+  /* 내 조건으로 계산(js/sim.js) — 자료가 있는 상품에서만 받는다 */
+  function fillSim() {
+    const c = state.cmp, box = document.getElementById("simBox");
+    if (!c || !box) return;
+    const ages = [c.self, ...(c.peers || [])].some((p) => (p.price || {}).ages), storm = (c.hand_rows || []).some(([k]) => k === "storm_total");
+    if (!ages && !storm && c.table !== "fire") return;
+    const go = () => {
+      if (storm) window.LISim.storm(box, c);
+      else if (c.table === "fire") fetchJSON(`${ROOT}data/site/cmptable/home_fire.json`).then((t) => window.LISim.fire(box, t, c.k)).catch(() => {});
+      else window.LISim.person(box, c);
+    };
+    if (window.LISim) { go(); return; }
+    if (state.simLoading) return;
+    state.simLoading = true;
+    const s = document.createElement("script");
+    s.src = `${ROOT}js/sim.js?v=20261222g`; s.onload = fillSim;
+    document.body.append(s);
   }
   function fillCmp() {
     const box = document.getElementById("cmpBox");
     if (!box || !state.cmp) return;
     box.innerHTML = cmpHTML(state.cmp);
+    fillSim(); fillCases();
     if (!state.sum) fillSum();
     if ((state.cmp.peers || []).length >= 2) {
       state.peers = state.cmp.peers.slice(0, 3).map((p) => ({ k: p.k, i: p.i, in: p.in, n: p.n, st: "판매중" }));
@@ -684,7 +755,7 @@
       parts.push(`<details class="pd-sum__full" id="sumFull"><summary>전문 보기 — 상품요약서 전체 구조</summary><div class="pd-sum__doc" id="sumDoc">${window.LI && window.LI.skel ? window.LI.skel(3) : '<p class="pd-sum__skel">불러오는 중…</p>'}</div></details>`);
     }
     const src = s.src || {};
-    parts.push(`<p class="pd-sum__foot">출처: ${esc(src.kind || "상품요약서")}${src.sale ? " · " + esc(src.sale) + " 기준" : ""}${src.url ? ` · <a href="${esc(src.url)}" target="_blank" rel="noopener">PDF 원문</a>` : ""}${src.text ? ` · <a href="${esc(src.text)}" target="_blank" rel="noopener">추출 텍스트</a>` : ""}<br>요약은 원문 문장을 그대로 옮겨 구조만 잡았습니다. 가입 전 약관 원문을 확인하세요.</p>`);
+    parts.push(`<p class="pd-sum__foot">출처: ${esc(src.kind || "상품요약서")}${src.sale ? " · " + esc(src.sale) + " 기준" : ""}${src.url ? ` · <a href="${esc(src.url)}" target="_blank" rel="noopener">PDF 원문</a>` : ""}${src.text ? ` · <a href="${esc(src.text)}" target="_blank" rel="noopener"${/\.r2\.dev\//.test(src.text) ? ' data-view="상품요약서"' : ""}>추출 텍스트</a>` : ""}<br>요약은 원문 문장을 그대로 옮겨 구조만 잡았습니다. 가입 전 약관 원문을 확인하세요.</p>`);
     return parts.join("");
   }
 
@@ -749,14 +820,14 @@
           <a href="${ROOT}index.html">홈</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
           <a href="${ROOT}products.html">상품 탐색</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>
           ${cat ? `<a href="${ROOT}products.html?c=${esc(cat.id)}">${esc(cat.name)}</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>` : d.c === "other" ? `<a href="${ROOT}products.html?c=all">기타 상품</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>` : ""}
-          <span>${esc(d.in)}</span>
+          <span>${insBrand(d.in)}</span>
         </div>
         <div class="pd-head__main">
           <span class="pd-head__logo">${logoHTML({ name: d.in, logo: state.logo, symbol: state.symbol }, "", "logo")}</span>
           <div style="min-width:0">
             <h1>${esc(d.n)}</h1>
             <div class="pd-head__sub">
-              <b style="color:var(--ink)">${esc(d.in)}</b>
+              <b style="color:var(--ink)">${insBrand(d.in)}</b>
               ${d.group ? `<span>· ${esc(d.group)}</span>` : ""}
               ${d.kind ? `<span>· ${esc(d.kind)}</span>` : ""}
               ${(d.codes || []).length && (d.codes[0] || "").length < 26 ? `<span>· 코드 ${esc(d.codes.slice(0, 2).join(", "))}${d.codes.length > 2 ? ` 외 ${d.codes.length - 2}` : ""}</span>` : ""}
@@ -764,7 +835,7 @@
             </div>
             ${(() => {
                 const other = (state.meta.insurers || []).find((x) => x.id !== d.i && x.name.replace(/\s/g, "").length > 3 && d.n.replace(/\s/g, "").includes(x.name.replace(/\s/g, "")));
-                return other ? `<div class="pd-attr-note">상품명에 표기된 보험사는 <b>${esc(other.name)}</b>인데, 공시 수집 귀속은 <b>${esc(d.in)}</b>입니다. 공시 원문에서 판매사를 확인하세요.</div>` : "";
+                return other ? `<div class="pd-attr-note">상품명에 표기된 보험사는 <b>${insBrand(other.name)}</b>인데, 공시 수집 귀속은 <b>${insBrand(d.in)}</b>입니다. 공시 원문에서 판매사를 확인하세요.</div>` : "";
               })()}
             ${(d.variants || []).length ? `<div class="pd-variants">같은 상품의 다른 유형 ${d.variants.length + 1}개 — ${esc(d.variants.slice(0, 2).join(" / "))}${d.variants.length > 2 ? " 외" : ""}</div>` : ""}
           </div>
@@ -788,6 +859,7 @@
       <section class="container pd-layout">
         <div>
           <div id="cmpBox"></div>
+          <div id="simBox"></div>
           <div class="pd-block" id="sumBlock">
             <div class="pd-block__head"><h2>상품 요약</h2><span id="sumSrc">상품요약서 구조화</span></div>
             <div id="sumBody"></div>
@@ -805,7 +877,7 @@
             <div class="pd-block__head"><h2>보장·가입 스펙</h2><span>${tip("확보된 값만 표시합니다. 미확보인 항목은 그대로 둡니다.", "스펙 표시 범위")}</span></div>
             <table class="spec-table">
               <tbody>
-                <tr><th>보험사</th><td>${esc(d.in)}</td></tr>
+                <tr><th>보험사</th><td>${insBrand(d.in)}</td></tr>
                 <tr><th>공시 분류</th><td>${esc([d.group, d.kind].filter(Boolean).join(" · ") || "미확보")}</td></tr>
                 ${tags.length ? `<tr><th>상품 유형</th><td>${tags.length ? tags.map((t) => `<span class="cmp-tag">${esc(t)}</span>`).join(" ") : '<span class="dim">상품명에서 확인된 유형 없음</span>'}</td></tr>` : ""}
                 ${d.age || d.age_note ? `<tr><th>가입연령</th><td>${d.age ? `${esc(ageText(d.age, d.age_note))} <span class="dim">· ${esc(d.age_kind || "공시")} 기재 범위</span>` : `<span class="dim">${d.age_note ? esc(d.age_note) : "미확보 — 공시 원문에서 가입연령 표를 찾지 못했습니다"}</span>`}
@@ -841,11 +913,13 @@
                   <span>${esc(s.kind)}${s.date ? ` · ${fmtDate(s.date)}` : ""}</span>
                 </div>
                 <div class="orig-row__links">
-                  ${s.text ? `<a class="doc-btn" href="${esc(s.text)}" target="_blank" rel="noopener">텍스트 원문</a>` : ""}
-                  ${s.url ? `<a class="doc-btn" href="${esc(s.url)}" target="_blank" rel="noopener">PDF ↗</a>` : ""}
+                  ${s.pdf ? `<a class="doc-btn" href="${ROOT}${esc(s.pdf)}" data-view="${esc(s.title || "원문")}">PDF 보기</a>` : ""}
+                  ${s.text && /\.r2\.dev\//.test(s.text) ? `<a class="doc-btn" href="${esc(s.text)}" target="_blank" rel="noopener" data-view="${esc(s.title || "원문")}">글자로 보기</a>` : ""}
+                  ${s.url && !s.pdf ? window.LI.docLink(s.url, "doc-btn", "PDF ↗", s.title || "원문") : ""}
                 </div>
               </div>`).join("")}</div>` : `<p style="font-size:12.5px;color:var(--ink-3)">색인 텍스트가 없는 이유 ${tip("이 상품에 연결된 색인 텍스트가 없습니다. 위 판매기간의 PDF나 보험사 공시실 링크에서 확인하세요.", "색인 텍스트가 없는 이유")}</p>`}
           </div>
+          <div id="caseBox"></div>
         </div>
 
         <aside class="pd-aside">
@@ -853,7 +927,7 @@
             <div class="pd-card">
               <div class="pd-card__title">한눈에</div>
               <dl>
-                <div><dt>보험사</dt><dd>${esc(d.in)}</dd></div>
+                <div><dt>보험사</dt><dd>${insBrand(d.in)}</dd></div>
                 <div><dt>판매 상태</dt><dd>${esc(d.status || "—")}</dd></div>
                 <div><dt>최근 개정</dt><dd>${fmtSaleDate(d.versions[0]?.s) || "—"}</dd></div>
                 <div><dt>가입연령</dt><dd>${esc(ageText(d.age, d.age_note))}</dd></div>
@@ -881,7 +955,7 @@
               ${lM ? window.LI.docLink(lM.url, "side-doc", `사업방법서 · ${periodLabel(lM.period)} ↗`) : ""}
               ${lS ? window.LI.docLink(lS.url, "side-doc", `상품요약서 · ${periodLabel(lS.period)} ↗`) : ""}
               ${!lT && !lM && !lS ? '<div style="font-size:12px;color:var(--ink-3)">공시 파일 링크가 없습니다.</div>' : ""}
-              <a class="side-doc" href="${esc((state.meta.insurers.find((x) => x.id === d.i) || {}).homepage || "#")}" target="_blank" rel="noopener">${esc(d.in)} 공시실 ↗</a>
+              <a class="side-doc" href="${esc((state.meta.insurers.find((x) => x.id === d.i) || {}).homepage || "#")}" target="_blank" rel="noopener">${insBrand(d.in)} 공시실 ↗</a>
             </div>
             <div class="pd-card">
               <div class="pd-card__title">같은 보종의 다른 상품</div>
@@ -940,6 +1014,8 @@
     // 요약 블록은 렌더 뒤에 채운다(요약 JSON이 늦게 와도 화면은 이미 떠 있다)
     fillSum();
     fillCmp();
+    fillCases();
+    window.LI.brandsReady.then(() => { app.querySelectorAll(".pd-head .ins-brand,.pd-aside .ins-brand,.spec-table .ins-brand").forEach((e) => { const n = e.querySelector(".ins-brand__name"); if (n) e.outerHTML = insBrand(n.textContent); }); if (!state.brandDone) { state.brandDone = true; fillCmp(); } });
     // 렌더 경과를 페이지에 남긴다(운영 점검용 — 첫 화면이 언제 그려졌는지)
     document.documentElement.dataset.insuRendered = Math.round(performance.now());
     // 표준조건 보험료 블록은 첫 페인트 뒤에 — 이 페이지의 첫 렌더를 붙잡지 않게

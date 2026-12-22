@@ -71,8 +71,7 @@ DOC_EXT = (".pdf", ".hwp", ".hwpx", ".doc", ".docx", ".zip", ".txt")
 INSURER_TARGETS = [
     {"id": "insurer-002", "insurer": "현대해상", "url": "https://www.hi.co.kr/",
      "hint": "공시실·상품약관"},
-    {"id": "insurer-005", "insurer": "메리츠화재", "url": "https://www.meritzfire.com/",
-     "hint": "공시실·상품약관"},
+    # 메리츠화재(insurer-005)는 뺐다 — 자동 접속을 막아 같은 IP의 사용자 접속까지 끊길 수 있다(2026-12-22)
     {"id": "insurer-006", "insurer": "한화손해보험", "url": "https://www.hwgeneralins.com/",
      "hint": "공시실·상품약관"},
     {"id": "insurer-009", "insurer": "MG손해보험", "url": "https://www.mggeneralins.com/",
@@ -92,7 +91,7 @@ INSURER_TARGETS = [
 ]
 
 # JS 앱으로만 그려지는 사이트(Playwright 필요)
-PLAYWRIGHT_HINT = {"insurer-002", "insurer-005", "insurer-012"}
+PLAYWRIGHT_HINT = {"insurer-002", "insurer-012"}
 
 
 def log(msg: str) -> None:

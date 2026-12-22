@@ -20,6 +20,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "insu"))
 from coverage_normalize import Taxonomy  # noqa: E402
 import price_facts  # noqa: E402
+from build_compare_tables import check  # noqa: E402
+from evidence import quoted, squeeze  # noqa: E402
+from pros_cons import points  # noqa: E402
 from fire_topics import FACTS, TOPICS, scan  # noqa: E402
 
 SITE = ROOT / "data" / "site"
@@ -27,6 +30,9 @@ TEXT = ROOT / "data" / "insu" / "document_text"
 OUT = SITE / "compare"
 MAX_PEERS = 4
 
+# 비교표(home_fire.json) 줄 이름 → 보장 항목
+HOME_KEY = {"fire": "fire", "storm": "storm", "quake": "quake", "leak": "leak", "theft": "theft", "elec": "elec", "glass": "glass", "newval": "replace",
+            "fire_liab": "fire_liab", "daily": "daily_liab", "stay": "temp", "fine": "fine", "appl": "appliance", "body": "injury"}
 TAXO = Taxonomy()
 SUFFIX = re.compile(r"진단(?:비|급여금|보험금|자금|금)|수술(?:비|급여금|보험금|자금)|입원(?:일당|급여금|비|보험금|수당)|통원(?:비|일당|급여금)"
                     r"|치료(?:비|급여금|보험금|자금)|사망(?:보험금|특약|보장|$|\()|후유장[해애]|간병(?:인|비|자금|급여금)|배상책임|임플란트|크라운|브릿지")
@@ -123,6 +129,17 @@ def won_text(v: int) -> str:
     return " ".join(x for x in (f"{eok}억" if eok else "", f"{man:,}만" if man else "", f"{rest:,}" if rest else "") if x) + "원"
 
 
+def ratio_text(raw: str) -> str:
+    """금액이 아니라 '가입금액의 몇 %'로 적힌 지급액"""
+    raw = re.sub(r"[\x00-\x1f]", " ", raw)
+    m = re.match(r"^\s*(?:특약)?\s*(?:보험)?\s*가입금액\s*(?:의\s*(\d{1,4})\s*%)?(?:\s*(?:지급|\(|,|$))", raw)
+    if m:
+        return f"가입금액의 {m[1]}%" if m[1] and m[1] != "100" else "가입금액 전액"
+    if len(raw) < 90 and re.search(r"입원\s*1일당\s*(?:보\s*험)?\s*가입금액", raw):
+        return "하루에 가입금액만큼"
+    return ""
+
+
 def amounts(p: dict) -> dict[str, list[str]]:
     """{담보 key: [금액, 요약서에 적힌 이름]} — 요약서 지급표에 금액이 하나로 분명히 적힌 것만"""
     out = {}
@@ -130,9 +147,15 @@ def amounts(p: dict) -> dict[str, list[str]]:
         return out
     for k, v in (p.get("cov") or {}).items():
         it = TAXO.canonical(v.get("name") or "")
-        if not v.get("won") or not ONE_AMOUNT.match(v.get("raw") or "") or not it or it["key"] != k:
+        if not it or it["key"] != k:
             continue
-        name = re.sub(r"\s+", " ", v["name"]).strip(" ,-·0123456789")
+        name = re.sub(r"[\s\x00-\x1f]+", " ", v["name"]).strip(" ,-·_0123456789")
+        if not v.get("won") or not ONE_AMOUNT.match(v.get("raw") or ""):
+            ratio = "" if v.get("won") else ratio_text(v.get("raw") or "")
+            if ratio and len(name) >= 3:
+                half = re.search(r"1\s*년\s*미만.{0,60}50\s*%", v["raw"])
+                out[k] = [ratio + (" (첫해는 절반)" if half else ""), name[:40]]
+            continue
         # '…특약 500만원 10억원'은 보장금액이 아니라 가입할 수 있는 금액 범위다
         if re.search(r"한도[는가]|개인당|직접치료|특약|때|경우|사망시|가입금액|지급금액", re.sub(r"\s", "", name)) or len(name) < 3:
             continue
@@ -203,8 +226,21 @@ def read(p: dict) -> dict:
     for k in r["amt"]:
         r["cov"].setdefault(k, p["cov"][k]["name"])
     r["price"] = price(p, text)
-    sq = re.sub(r"\s", "", text)
-    r["hand"] = {i: x for i, x in p.get("hand", {}).items() if x["q"] in sq}
+    ages = price_facts.age_tables(text, p["n"])
+    if ages:
+        r["price"]["ages"] = ages
+    sq = squeeze(text)
+    r["hand"] = {i: x for i, x in p.get("hand", {}).items() if quoted(x["q"], sq, p.get("terms", ""))}
+    for i, k, q in (("storm_goods", "goods", "동산 특별약관(약관에서 확인)"), ("storm_glass", "glass", "유리창파손담보 특별약관(약관에서 확인)")):
+        if i in r["hand"]:
+            r["cov"].setdefault(k, q)
+    if p.get("home"):                    # 직접 읽고 옮긴 표(home_fire.json)가 자동으로 찾은 것보다 정확하다
+        r["home"], _ = check(p["home"], text)
+        for i, (how, limit) in r["home"]["cells"].items():
+            k = HOME_KEY.get(i)
+            if k:
+                r["cov"].setdefault(k, f"{how} 보장")
+                r["amt"][k] = [how, limit or "금액은 가입할 때 정함"]
     return r
 
 
@@ -225,7 +261,8 @@ def main() -> int:
     tables = {k: "fire" for k in [*home["products"], *home["no_text"]]}
     ps = [p for p in (load(f) for f in sorted((SITE / "product").glob("*.json"))) if p.get("status") == "판매중"]
     for p in ps:
-        p["hand"] = hand["products"].get(p["k"], {})
+        p["hand"], p["terms"] = hand["products"].get(p["k"], {}), hand.get("terms", {}).get(p["k"], "")
+        p["home"] = home["products"].get(p["k"])
         p["kind2"] = fire_kind(p["n"]) if p["c"] == "fire_property" else ""
         p["base"] = base_name(p["n"])
         p["g"] = grams(p["base"])
@@ -288,6 +325,10 @@ def main() -> int:
         doc["fact_rows"] = [[t[0], t[1]] for t in FACTS if t[0] in mine["facts"] or any(t[0] in got[q["k"]]["facts"] for _, q in peers)]
         doc["samebasis"] = [q["k"] for _, q in peers if mine["bk"] and got[q["k"]]["bk"] == mine["bk"]]
         doc["hand_rows"] = [[r["id"], r["label"]] for r in hand["rows"] if r["id"] in (mine.get("hand") or {}) or any(r["id"] in (got[q["k"]].get("hand") or {}) for _, q in peers)]
+        if doc["hand_rows"] and p["kind2"] == "storm":
+            doc["hand_note"] = hand["storm_note"]
+        doc["good"], doc["bad"] = points(doc["self"], doc["peers"], p["tags"], label, doc.get("only", []), doc.get("miss", []),
+                                         doc["samebasis"], mine.get("home"), p["c"] == "life_term")
         doc["table"] = tables.get(p["k"])     # 보험사·상품별 비교표(fire.html)로 가는 링크
         doc = {k: v for k, v in doc.items() if v not in (None, [], {}, 0)}
         (OUT / f"{p['k']}.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -298,6 +339,9 @@ def main() -> int:
         year = [("year_prem" in (r.get("hand") or {})) for r in [mine] + [got[q["k"]] for _, q in peers]]
         stat["월 보험료 예시"] += "prem" in mine["price"]
         stat["보험가격지수"] += "idx" in mine["price"]
+        stat["좋은 점"] += "good" in doc
+        stat["아쉬운 점"] += "bad" in doc
+        stat["나이별 보험료표"] += "ages" in mine["price"]
         stat["보장금액"] += bool(mine.get("amt"))
         stat["1년 보험료(직접 읽음)"] += year[0]
         stat["타사 2곳 이상 가격 비교"] += sum(bool({"prem", "idx"} & set(x)) for x in ps_) >= 2 or sum(year[1:]) >= 2

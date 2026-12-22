@@ -19,6 +19,14 @@
 - **메리츠화재 원문 버튼**: 외부 사이트에서 보낸 `POST /hp/fileDownload.do` 를 방화벽이 막는다(한국 IP에서도 확인, 요청 값은 공시실 화면과 같음). 우회하지 않고 `js/v3.js` 의 `SITE_ONLY` 로 공시실 검색 화면에 연결한다. 처브라이프·미래에셋생명·동양생명은 한국에서 열리는지 아직 확인하지 못했다.
 - 외부 의존 지점: 원문 텍스트는 R2 공개 URL(읽기 전용, 재생성 워크플로우). 새 외부 쓰기는 없다.
 
+## 2026-12-22 상품 상세 개편 (장단점·비교·계산·원문 보기)
+
+- 장단점: `pros_cons.py`(확인된 값에서만) + `product_guides.json` 의 종류별 일반 내용. 나이별 보험료표: `price_facts.age_tables`(46개 상품).
+- 손으로 옮긴 금액: `product_facts.json`, `compare_tables/*.json`. 근거 문구가 요약서나 약관(`약관:` 접두어)에 그대로 있어야 화면에 나온다(`evidence.py`).
+- 계산기: `js/sim.js`. 계산식은 `tests/test_sim.mjs` 로 검사한다. 표에 없는 값은 화면에 '추정'으로 적는다.
+- 직접 받은 PDF는 `data/insu/manual_pdf/<sha256>.pdf` 에 두고 사이트 안에서 연다. R2 쓰기 권한이 생기면 R2 로 옮긴다.
+- 로고 병기·형광펜 규칙: `docs/LETS_DESIGN_SYSTEM_ADOPTION.md`.
+
 ## 0. 다른 에이전트를 위한 데이터 위치 안내 (2026-12-07 신설)
 
 **"약관 원문을 못 찾겠다"의 원인**: `main` 브랜치는 `.gitignore` 로 `data/insu/document_text/` 를

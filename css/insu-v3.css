@@ -1117,6 +1117,75 @@ button.side-doc { width: 100%; background: none; border-width: 0 0 1px; }
 /* 모바일에서도 헤더 우측 액션([검색][로그인])을 오른쪽 끝에 붙인다 */
 .header-tools { margin-left: auto; }
 
+/* 형광펜 — 데이터의 ==글== 과 표에서 유리한 칸 */
+mark.hl { background: linear-gradient(transparent 45%, #ffe45c 45%, #ffe45c 92%, transparent 92%); color: inherit; font-weight: 700; padding: 0 1px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+html[data-theme="dark"] mark.hl { background: linear-gradient(transparent 45%, #6d5a00 45%, #6d5a00 92%, transparent 92%); }
+.pd-cmp__no, .is-bad { color: #c81e1e; font-weight: 600; }
+html[data-theme="dark"] :is(.pd-cmp__no, .is-bad) { color: #ff9b9b; }
+.pd-cmp thead .ins-brand { display: flex; }
+.pd-cmp thead .ins-brand__name { white-space: normal; }
+.pd-cmp th .ins-brand > span, .pd-cmp thead th .ins-brand span { display: inline; margin: 0; font-size: inherit; font-weight: 700; color: inherit; }
+.pd-cmp thead th .ins-brand .ins-brand__mono { display: inline-grid; font-size: 11px; }
+.pd-cmp__key { font-size: 14px; line-height: 1.7; margin-bottom: 14px; color: var(--ink-2); word-break: keep-all; }
+.pd-cmp__same { border: 1px solid var(--line); border-radius: var(--lds-r-md, 10px); padding: 12px 14px; margin-bottom: 12px; font-size: 13px; }
+.pd-cmp__same ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 18px; }
+.pd-cmp__same li { color: var(--ink-3); line-height: 1.5; word-break: keep-all; }
+.pd-cmp__same li > span { display: block; color: var(--ink); font-weight: 600; }
+.pd-cmp__same small { display: block; font-size: 12px; font-weight: 400; color: var(--ink-3); }
+/* 좋은 점 · 아쉬운 점 */
+.pd-pc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 10px; }
+.pd-pc__col { border: 1px solid var(--line); border-radius: var(--lds-r-md, 10px); padding: 14px 16px; }
+.pd-pc h3 { font-size: 14px; font-weight: 700; }
+.pd-pc .is-good h3 { color: #0f766e; }
+.pd-pc .is-bad h3 { color: #c81e1e; }
+html[data-theme="dark"] .pd-pc .is-good h3 { color: #5fd4c6; }
+html[data-theme="dark"] .pd-pc .is-bad h3 { color: #ff9b9b; }
+.pd-pc__col.is-bad { font-weight: 400; color: inherit !important; }
+.pd-pc h4 { font-size: 12px; font-weight: 600; color: var(--ink-3); margin-top: 12px; }
+.pd-pc ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; }
+.pd-pc li { font-size: 13.5px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+.pd-pc li b { display: block; color: var(--ink); }
+/* 내 조건으로 계산(js/sim.js) */
+.sim-p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; font-size: 12.5px; color: var(--ink-3); }
+.sim-p button { border: 1px solid var(--line-strong); border-radius: 999px; padding: 8px 13px; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--surface); }
+.sim-in { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.sim-f { display: block; min-width: 0; font-size: 13px; color: var(--ink-2); }
+.sim-f > span { display: block; margin-bottom: 8px; }
+.sim-f > span b { color: var(--ink); }
+.sim-f .seg { flex-wrap: wrap; max-width: 100%; }
+.sim-f input[type="range"] { width: 100%; height: 28px; accent-color: var(--accent); }
+.sim-c { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; min-height: 32px; font-size: 13.5px; color: var(--ink); }
+.sim-out { padding-top: 18px; }
+.sim-big { display: grid; gap: 4px; margin-bottom: 16px; font-size: 26px; line-height: 1.3; }
+.sim-big mark { justify-self: start; }
+.sim-big small, .sim-big span { font-size: 13px; color: var(--ink-3); font-weight: 400; }
+.sim-big .is-bad { color: #c81e1e; font-weight: 600; }
+.sim-bars, .sim-ex { list-style: none; padding: 0; margin: 8px 0 12px; display: grid; gap: 14px; }
+.sim-bars > li > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; }
+.sim-bars > li > i { display: block; height: 8px; margin: 7px 0 5px; border-radius: 4px; background: var(--line-strong); }
+.sim-bars > li.is-me > i { background: var(--accent); }
+.sim-bars small, .sim-ex small { font-size: 12px; line-height: 1.55; color: var(--ink-3); }
+.sim-bars a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.sim-ex li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; font-size: 14px; }
+.sim-ex small { grid-column: 1 / -1; }
+/* 실제 사례와 후기 */
+.pd-case { list-style: none; padding: 0; margin: 8px 0 14px; }
+.pd-case li { padding: 14px 0; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+.pd-case li > b { display: block; font-size: 14px; color: var(--ink); }
+.pd-case p { color: var(--ink-2); margin: 4px 0; }
+.pd-case a { color: var(--ink); font-size: 12.5px; text-decoration: underline; text-underline-offset: 3px; }
+.pd-case__h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-3); margin-bottom: 4px; }
+.pd-case__h em { font-style: normal; font-weight: 700; color: var(--ink-2); }
+.pd-case__h em.is-good { color: #0f766e; }
+html[data-theme="dark"] .pd-case__h em.is-good { color: #5fd4c6; }
+.pd-case__go { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+/* 사이트 안에서 원문 보기 */
+.doc-view { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 20px; background: var(--lds-scrim, rgba(17, 24, 39, .5)); }
+.doc-view__box { display: flex; flex-direction: column; width: min(1100px, 100%); height: 100%; background: var(--surface); border-radius: var(--lds-r-md, 10px); overflow: hidden; }
+.doc-view header { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.doc-view header b { flex: 1; min-width: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc-view iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+@media (max-width: 640px) { .pd-pc, .sim-in { grid-template-columns: 1fr; } .doc-view { padding: 0; } .doc-view__box { border-radius: 0; } }
 /* 다크 모드 — 보험사 로고는 투명 PNG(어두운 잉크)라 어두운 배경에서 사라진다.
    작은 흰 타일 위에 올려 브랜드 색을 유지한 채 보이게 한다. */
 html[data-theme="dark"] .logo-img { background: #F4F4F5; border-radius: var(--lds-r-sm, 6px); padding: 2px; }

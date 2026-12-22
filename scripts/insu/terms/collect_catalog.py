@@ -19,7 +19,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from adapters import ADAPTERS, BASES, RUN_NOTES  # noqa: E402
+from adapters import ADAPTERS, BASES, PAUSED, RUN_NOTES  # noqa: E402
 from common import BLOCKED_SOURCES, CATALOG_DIR, DOCS_BLOCKED, DATA, PoliteClient, now_iso, topics_of  # noqa: E402
 
 
@@ -155,6 +155,9 @@ def main(argv: list[str]) -> int:
     client = PoliteClient()
     for iid in targets:
         name = providers.get(iid, {}).get("insurer", iid)
+        if iid in PAUSED:
+            print(f"[쉼] {name}: {PAUSED[iid]}")
+            continue
         if iid not in ADAPTERS:
             print(f"[skip] {name}: 어댑터 없음")
             continue

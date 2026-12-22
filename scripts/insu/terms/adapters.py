@@ -1367,6 +1367,9 @@ BASES = {
     "insurer-026": ABL,
 }
 
+# 자동 요청을 보내지 않는 보험사. 같은 IP를 쓰는 사람의 접속까지 막힐 수 있어 다시 켜지 않는다
+PAUSED = {"insurer-005": "자동 접속을 막는 회사(2026-12-22 사용자 IP 접속 차단) — 파일은 회사에 요청하거나 직접 받아 import_manual_docs.py 로 넣는다"}
+
 ADAPTERS = {
     "insurer-001": samsungfire,
     "insurer-002": hicoins,

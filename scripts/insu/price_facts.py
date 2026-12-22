@@ -234,3 +234,96 @@ def read(text: str, name: str, cat: str = "") -> dict:
     if ix:
         out["idx"] = {"m": [min(x["m"] for x in ix), max(x["m"] for x in ix)], "f": [min(x["f"] for x in ix), max(x["f"] for x in ix)]}
     return out
+
+
+# ---------------------------------------------------------------- 나이·성별 보험료표
+AGE_ROW = re.compile(r"^\D{0,14}?(\d{2})\s*세\s+([\d,]{4,11})\s*원?\s+([\d,]{4,11})\s*원?"
+                     r"(?:\s+(?:\d{2}\s*세\s+)?([\d,]{4,11})\s*원?\s+([\d,]{4,11})\s*원?)?\s*$")
+AGE_LABEL = re.compile(r"고지\s*유형\s*[:：]?\s*(\d{3}\s*형)|(?<!\d)(\d\s*종)(?!\s*수술)|(?<!\d)(\d\s*형)|(순수보장형|만기환급형)")
+
+
+def age_tables(text: str, name: str) -> list[dict]:
+    """[{basis, v, rows: [[나이, 남, 여], …]}] — 요약서에 실린 나이별 보험료표.
+
+    남·여 칸, 가입 기준 문구가 함께 있고 나이에 따라 값이 줄지 않는 표만 쓴다.
+    칸이 네 개면 간편/일반, 건강체/표준체 비교표다. 어느 쪽인지 이름으로 가릴 수 없으면 버린다.
+    """
+    lines = [re.sub(r"\s+", " ", x).strip() for x in re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", " ", text.replace("\r", "")).split("\n")]
+    lines = [x for x in lines if x]
+    blocks, cur = [], None
+    for i, s in enumerate(lines):
+        m = AGE_ROW.match(s)
+        if not m:
+            continue
+        v = [int(x.replace(",", "")) for x in m.groups()[1:] if x]
+        gap = lines[cur["end"] + 1:i] if cur else []
+        if cur and (not gap or len(gap) == 1 and re.match(r"㈜|※|주\)", gap[0])) and int(m[1]) > cur["rows"][-1][0] and len(v) == len(cur["rows"][-1]) - 1:
+            cur["rows"].append([int(m[1]), *v])
+            cur["end"] = i
+        else:
+            cur = {"at": i, "end": i, "rows": [[int(m[1]), *v]]}
+            blocks.append(cur)
+    out, prev = [], None
+    normal = bool(re.search(r"일반\s*(?:심사|가입|고지)", name))
+    easy = bool(re.search(r"간편|유병|\d\.\d+\.\d", name))
+    for b in blocks:
+        near = lines[max(0, b["at"] - 4):b["at"]]
+        chained = prev is not None and b["at"] - prev["end"] <= 3 and prev.get("ok")
+        b["ok"] = bool(chained or re.search(r"남\s*자?\s+여\s*자?", " ".join(near)))
+        prev_end, prev = (prev["end"] if prev else -1), b
+        if not b["ok"] or len(b["rows"]) < 2:
+            continue
+        wide = " ".join(lines[max(0, b["at"] - 45):b["at"]])
+        rows = b["rows"]
+        if len(rows[0]) == 5:
+            around = " ".join(lines[max(0, b["at"] - 7):b["at"]] + lines[b["end"] + 1:b["end"] + 5])
+            if re.search(r"표준체(?:\s*가입자)?(?:\s*보험료)?\s+(?:슈퍼)?(?:건강|우량)체", around):
+                rows = [r[:3] for r in rows]
+            elif re.search(r"건강체\s+표준체", around):
+                rows = [[r[0], r[3], r[4]] for r in rows]
+            elif re.search(r"간편|간소화", wide) and re.search(r"일반\s*심사|일반\s*상품", wide):
+                if normal == easy:         # 이름만으로 어느 칸이 이 상품인지 모른다
+                    continue
+                rows = [[r[0], *(r[3:5] if normal else r[1:3])] for r in rows]
+            else:
+                continue
+        elif normal and "간편" in wide and len(blocks) > 1:
+            continue                      # 간편심사형과 나란히 실린 표에서 일반형 칸을 가릴 수 없다
+        lab = [x for s in lines[max(prev_end + 1, b["at"] - 3):b["at"]] if len(s) < 40 for m in AGE_LABEL.finditer(s) for x in m.groups() if x]
+        basis = ""
+        above = range(b["at"] - 1, max(-1, b["at"] - 16), -1)
+        for j in [*above[:6], *range(b["end"] + 1, min(b["end"] + 9, len(lines))), *above[6:]]:
+            s = lines[j]
+            if "기준" in s and re.search(r"년\s*납|만기|종신|전기납|가입금액", s + " ".join(lines[j + 1:j + 3])) and not re.search(r"합니다|습니다|해약환급금은", s):
+                basis = " ".join(lines[j:j + (1 if re.search(r"원.{0,40}(?:년\s*납|납)|(?:년\s*납|납).{0,60}(?:원|구좌)", s) else 3)])
+                break
+        if not basis:
+            basis = next((s for s in reversed(near) if re.search(r"(?:종신|만기).*년\s*납.*가입금액.*원", s)), "")
+        basis = re.sub(r"^.*?기준\s*[:：\-*>]?\s*|좌\s*동.*$|\(?단위\s*[:：]?\s*(?:천|만)?원\)?.*$|구\s*분.*$|나이\s*남.*$|보험료\s*예시.*$|-\s*\d+\s*-.*$|※.*$|[>\]]\s*\(?\s*(?:단위.*)?$", "", basis).strip(" <>[]*-·,(")
+        half = len(basis) // 2                       # 간편·일반 두 칸에 같은 기준이 적힌 표
+        if len(basis) > 40 and basis[:half].strip(" *") == basis[half:].strip(" *"):
+            basis = basis[:half].strip(" *")
+        if easy and re.search(r"일반\s*심사", basis) or normal and "간편" in basis:
+            continue
+        g = re.search(r"지급형\s*(Ⅰ|Ⅱ)", name)
+        if g and re.search(r"지급형\s*" + ("Ⅱ" if g[1] == "Ⅰ" else "Ⅰ"), basis):
+            continue
+        if not re.search(r"\d", basis) or not re.search(r"납|만기|종신", basis):
+            continue
+        u = re.search(r"단위\s*[:：]?\s*(천|만)\s*원", " ".join(lines[max(0, b["at"] - 8):b["at"]]))
+        k = {"천": 1000, "만": 10000}[u[1]] if u else 1
+        rows = [[a, m * k, f * k] for a, m, f in rows]
+        if any(not 0.3 < m / f < 4 for _, m, f in rows) or any(y[c] < x[c] * 0.97 for x, y in zip(rows, rows[1:]) for c in (1, 2)):
+            continue
+        out.append({"basis": basis[:150], "v": re.sub(r"\s", "", lab[-1]) if lab else "", "rows": rows})
+    want = re.findall(r"\d종", name)
+    if want and any(o["v"].endswith("종") for o in out):
+        out = [o for o in out if o["v"] in want]
+    kind = next((x for x in ("순수보장형", "만기환급형") if x in name), "")
+    if kind and any(o["v"] == kind for o in out):
+        out = [o for o in out if o["v"] == kind]
+    if len(out) > 1:
+        named = [o for o in out if o["v"]]
+        # 이름 없는 표가 여럿이면 무엇의 보험료인지 모른다. 간편형 상품은 첫 표가 제 것이다.
+        out = named if named and len({o["v"] for o in named}) == len(named) else (out[:1] if "간편" in name else [])
+    return out[:4]

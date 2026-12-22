@@ -24,7 +24,7 @@
 | 롯데손해보험 | 상품명 검색 결과(판매·판매중지 버전+문서 링크) + 분류 목록 38회로 누락 상품 재검색(약 100회) | 수집 — 4,457개 버전 · 1,801종 · 1963~2026 |
 | 한화생명 | 공시 JSON: 구분별 상품 목록 → 상품별 판매기간(약 1,570회, 체크포인트) | 카탈로그만 수집 — 6,805개 버전 · 1,536종 · 1969~2026. 원문 PDF 서버(file.hanwhalife.com)의 robots.txt가 전체를 금지해 원문은 받지 않고 공식 공시실로 안내 |
 | 교보생명 | 공시 JSON: 전체 상품 1회(1,132종) + 상품별 판매기간·문서(약 1,130회, 체크포인트) | 수집 — 8,251개 버전 · 1,130종 · 1979~2026 |
-| 메리츠화재 | 공시 JSON(상품별 판매기간 조회, 약 1,300회 요청) | 수집 중 — 탐색 중 0.6초 간격 90회 뒤 빈 응답으로 제한됨(같은 날 재시도도 첫 요청부터 제한). 3초 간격·체크포인트로 매일 이어 받음 |
+| 메리츠화재 | 공시 JSON(상품별 판매기간 조회) | **자동 접속 중지(2026-12-22)** — 자동 요청을 방화벽(봇 관리)이 막고 집 IP도 차단됐다. `adapters.py` 의 `PAUSED` 로 건너뛰며 우회하지 않는다. 사람이 받은 PDF는 `import_manual_docs.py` 로 넣고, 전체 자료는 회사에 요청한다 |
 | DB손해보험 | — | 자동수집 불가: robots.txt가 공시실 경로를 금지 |
 | 삼성생명 | — | 자동수집 불가: 목록 요청 파라미터를 브라우저에서 암호화(판매기간별 6,699건이 있음을 확인) |
 | 푸본현대생명 | — | 자동수집 불가: robots.txt가 전체를 금지 |
@@ -73,7 +73,7 @@
 
 ```bash
 python3 scripts/insu/terms/collect_catalog.py                    # 어댑터가 있는 모든 보험사 카탈로그
-python3 scripts/insu/terms/collect_catalog.py insurer-005        # 메리츠화재만(체크포인트에서 이어감)
+python3 scripts/insu/terms/collect_catalog.py insurer-001        # 한 회사만
 python3 scripts/insu/terms/fetch_terms.py --insurer insurer-001 --limit 60   # 원문 PDF 하루 할당
 sqlite3 "$VAULT/services/insu/data/terms_work/terms_fts.sqlite" \
   "select product, sale_start, page from pages where pages match '자기부담금 AND 입원' limit 5"

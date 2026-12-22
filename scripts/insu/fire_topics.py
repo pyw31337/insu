@@ -37,7 +37,7 @@ FACTS = [
 def _squeeze(t: str):
     out, pos = [], []
     for i, c in enumerate(t):
-        if not c.isspace():
+        if not c.isspace() and c >= " ":          # PDF 글자 사이에 낀 제어문자도 건너뛴다
             out.append({"∙": "·", "․": "·", "ㆍ": "·", "‧": "·", "･": "·", "‑": "-"}.get(c, c)); pos.append(i)
     return "".join(out), pos
 
@@ -50,5 +50,5 @@ def scan(text: str, table=TOPICS) -> dict[str, str]:
         m = re.search(pat, s)
         if m:
             a, b = pos[max(0, m.start() - 6)], pos[min(len(pos) - 1, m.end() + 34)] + 1
-            hit[tid] = re.sub(r"\s+", " ", text[a:b]).strip()
+            hit[tid] = re.sub(r"[\s\x00-\x1f]+", " ", text[a:b]).strip()
     return hit
