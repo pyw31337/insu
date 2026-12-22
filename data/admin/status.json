@@ -3,10 +3,10 @@
  "service_id": "insu",
  "service_name": "렛츠인슈",
  "repo": "pyw31337/insu",
- "generated_at": "2026-12-22T00:32:03+00:00",
+ "generated_at": "2026-12-22T13:57:34+00:00",
  "build": {
-  "id": "e3ffc3e7ec3b",
-  "built_at": "2026-12-22T00:32:03+00:00"
+  "id": "1bdb565bcb35",
+  "built_at": "2026-12-22T13:57:34+00:00"
  },
  "overall": {
   "level": "ok",
@@ -18,7 +18,7 @@
   {
    "key": "documents",
    "label": "보험 문서",
-   "value": 8952,
+   "value": 8962,
    "unit": "건",
    "note": null
   },
@@ -50,10 +50,10 @@
    "label": "보험 문서 색인",
    "paths": "data/insu_document_index.json",
    "files": 1,
-   "bytes": 14321388,
-   "records": 8952,
-   "last_at": "2026-12-21T22:15:02+00:00",
-   "age_hours": 2.3,
+   "bytes": 14342824,
+   "records": 8962,
+   "last_at": "2026-12-22T06:56:57+00:00",
+   "age_hours": 7.0,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -67,7 +67,7 @@
    "bytes": 10036,
    "records": 32,
    "last_at": "2026-12-22T09:00:31.886537+09:00",
-   "age_hours": 0.5,
+   "age_hours": 14.0,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -81,7 +81,7 @@
    "bytes": 173542,
    "records": null,
    "last_at": "2026-12-22T08:58:51.919775+09:00",
-   "age_hours": 0.6,
+   "age_hours": 14.0,
    "cadence_hours": 36,
    "stale": null,
    "error": null,
@@ -94,8 +94,8 @@
    "files": 1,
    "bytes": 188416,
    "records": 16,
-   "last_at": "2026-12-22T00:00:36Z",
-   "age_hours": 0.5,
+   "last_at": "2026-12-22T03:46:08Z",
+   "age_hours": 10.2,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -108,8 +108,8 @@
    "files": 1,
    "bytes": 188416,
    "records": 326,
-   "last_at": "2026-12-22T00:00:36Z",
-   "age_hours": 0.5,
+   "last_at": "2026-12-22T03:46:08Z",
+   "age_hours": 10.2,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -120,10 +120,10 @@
    "label": "청구 심사 시나리오",
    "paths": "data/claim_examination_matrix.json",
    "files": 1,
-   "bytes": 31205,
+   "bytes": 31216,
    "records": 16,
    "last_at": "2026-12-05T19:26:35.057947+09:00",
-   "age_hours": 398.1,
+   "age_hours": 411.5,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -134,10 +134,10 @@
    "label": "약관 분쟁·용어",
    "paths": "data/policy_terms_db.json",
    "files": 1,
-   "bytes": 13193,
+   "bytes": 13185,
    "records": 11,
-   "last_at": "2026-12-22T09:00:32.517049+09:00",
-   "age_hours": 0.5,
+   "last_at": "2026-12-22T00:00:00+09:00",
+   "age_hours": 23.0,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -148,10 +148,10 @@
    "label": "보험 분류",
    "paths": "data/all_insurance_categories_db.json",
    "files": 1,
-   "bytes": 46114,
+   "bytes": 46212,
    "records": 16,
    "last_at": "2026-12-07T06:47:51+09:00",
-   "age_hours": 362.7,
+   "age_hours": 376.2,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -165,7 +165,7 @@
    "bytes": 11458,
    "records": 4,
    "last_at": "2026-11-18T13:29:00+09:00",
-   "age_hours": 812.1,
+   "age_hours": 825.5,
    "cadence_hours": null,
    "stale": null,
    "error": null,
@@ -178,13 +178,13 @@
    "id": "documents",
    "label": "보험 문서 색인 — 열림·건수",
    "ok": true,
-   "detail": "8,952건 · 1개 파일"
+   "detail": "8,962건 · 1개 파일"
   },
   {
    "id": "documents-fresh",
    "label": "보험 문서 색인 — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 2시간 전"
+   "detail": "마지막 커밋 7시간 전"
   },
   {
    "id": "providers",
@@ -196,7 +196,7 @@
    "id": "providers-fresh",
    "label": "보험사 목록 — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 0시간 전"
+   "detail": "마지막 커밋 14시간 전"
   },
   {
    "id": "intel",
@@ -208,7 +208,7 @@
    "id": "intel-fresh",
    "label": "금감원·실시간 인텔 — 갱신 주기 36시간",
    "ok": true,
-   "detail": "마지막 커밋 1시간 전"
+   "detail": "마지막 커밋 14시간 전"
   },
   {
    "id": "claim-rules",
@@ -279,7 +279,7 @@
    }
   },
   "last_success_at": "2026-12-22T00:00:36.360868+00:00",
-  "age_hours": 0.5,
+  "age_hours": 13.9,
   "observed_at": "2026-12-22T00:00:36.360868+00:00",
   "run_id": "insu-20261222T000036Z",
   "counts": {
@@ -298,13 +298,13 @@
  "workflow_filter": "Ingestion|Deploy",
  "issues": [],
  "storage": {
-  "bytes": 294182427,
+  "bytes": 336460243,
   "limit_bytes": 1000000000,
   "breakdown": {
    "청구 규칙 원장 DB": 188416,
-   "수집 자료(JSON)": 15043564,
+   "수집 자료(JSON)": 15065129,
    "관측": 1542,
-   "기타": 278948905
+   "기타": 321205156
   }
  },
  "links": {
