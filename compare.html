@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#ffffff">
 <title>보장 비교 — 렛츠인슈</title>
 <meta name="description" content="같은 보종의 상품을 3대 진단비·수술·입원 담보의 보장금액으로 나란히 놓고, 동종 분포에서 상위 몇 %인지 보여줍니다. 가입 조건은 접어 두었습니다.">
+<link rel="canonical" href="https://pyw31337.github.io/insu/compare.html">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
@@ -142,7 +143,7 @@
 <div id="site-header"></div>
 <main id="app"><div class="container"><div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중"><span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></div></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261222a"></script>
+<script src="js/v3.js?v=20261222b"></script>
 <script>
 (function () {
   const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, tip, initHeader, logoHTML, insBrand, lockPicker, sampleGuard } = window.LI;
@@ -205,7 +206,7 @@
     if (X <= 25) return { cls: "top", text: `동종 상위 ${X}%` };
     return { cls: "mid", text: "동종 중간권" };
   }
-  function ageText(a) { return a && a.length ? `만 ${a[0]}~${a[1]}세` : "미확보"; }
+  function ageText(a) { return !a || !a.length ? "미확보" : a[1] ? `만 ${a[0]}~${a[1]}세` : `만 ${a[0]}세 이상`; }
   function statusBadge(st) { return st === "판매중" ? '<span class="badge-v3 badge-v3--on"><span class="dot-live"></span>판매중</span>' : `<span class="badge-v3 badge-v3--off">${esc(st || "상태 미상")}</span>`; }
   function docsOf(d, k) { return d.versions.reduce((n, v) => n + ((v.docs || {})[k] || []).length, 0); }
   function latestDoc(d, kinds) {
@@ -615,7 +616,7 @@
       return notes.slice(0, 2).join(" · ");
     };
     const renew = (d) => (d.renew || "").trim();
-    const age = (d) => (d.age && d.age.length ? `만 ${d.age[0]}~${d.age[1]}세` : "");
+    const age = (d) => (d.age && d.age.length ? ageText(d.age) : "");
     if (has((d) => reduce(d))) rows.push(["감액", items.map((d) => reduce(d) ? `<span class="cmpv-none" style="color:var(--ink-2)">${esc(reduce(d))}</span>` : '<span class="cmpv-none">확인되지 않음</span>')]);
     if (has((d) => caveat(d))) rows.push(["면책·제한", items.map((d) => caveat(d) ? `<span class="cmp-quote" style="font-size:12px">${esc(caveat(d))}</span>` : '<span class="cmpv-none">확인되지 않음</span>')]);
     if (has((d) => renew(d))) rows.push(["갱신 여부", items.map((d) => renew(d) ? `<b>${esc(renew(d))}</b>` : '<span class="cmpv-none">확인되지 않음</span>')]);
@@ -644,7 +645,7 @@
       <table>
         ${r("보험사", (d) => insBrand(d.in, { cls: "ins-brand--sm" }))}
         ${r("판매 상태", (d) => statusBadge(d.status))}
-        ${r("가입연령", (d) => (d.age && d.age.length ? ageText(d.age) : '<span class="cmpv-none">미확보</span>'))}
+        ${r("가입연령", (d) => (d.age && d.age.length ? ageText(d.age) : `<span class="cmpv-none">${esc(d.age_note || "미확보")}</span>`))}
         ${r("납입기간", (d) => ((d.pay || []).length ? d.pay.map((t) => `<span class="cmpv-tag">${esc(t)}</span>`).join("") : '<span class="cmpv-none">미확보</span>'))}
         ${r("보험기간", (d) => ((d.term || []).length ? d.term.map((t) => `<span class="cmpv-tag">${esc(t)}</span>`).join("") : '<span class="cmpv-none">미확보</span>'))}
         ${r("갱신주기", (d) => (d.renew ? esc(d.renew) : '<span class="cmpv-none">미확보</span>'))}

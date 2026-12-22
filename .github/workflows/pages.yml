@@ -5,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_run:
-    workflows: ["24/7 Daily Policy Terms Ingestion", "Regenerate product shells"]
+    workflows: ["24/7 Daily Policy Terms Ingestion", "Regenerate product shells", "상품 상세 데이터 재생성"]
     types: [completed]
     branches: [main]
   schedule:
@@ -51,6 +51,8 @@ jobs:
             gh api -X DELETE "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts/${id}" \
               || echo "::warning::아티팩트 ${id} 를 지우지 못했습니다 (actions: write 권한 확인)"
           done
+      - name: 가벼운 문서 목록·사이트맵 만들기
+        run: python3 scripts/insu/build_publish_assets.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

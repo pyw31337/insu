@@ -25,7 +25,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from text_layout import normalize as _typo_norm, to_paragraphs as _typo_paras  # noqa: E402
-from extract_specs import excerpt_for as _excerpt_for, spec_from_rows as _spec_from_rows  # noqa: E402
+from extract_specs import NOT_IN_DOC, excerpt_for as _excerpt_for, renew_from_name, spec_from_rows as _spec_from_rows  # noqa: E402
+from age_rules import NOTE_PENSION, NOTE_TERM, main_age  # noqa: E402
 from coverage_normalize import Taxonomy, collect as _collect_cov, collect_detail as _collect_detail  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -693,9 +694,27 @@ def main() -> int:
         term: list[str] = []
         renew = ""
         age_src = summaries[0] if summaries else (matched_docs[0] if matched_docs else None)
+        # 가입연령은 주계약 '가입나이' 항목을 읽는 규칙(age_rules)이 우선이다. 원문이 있는데 그 규칙으로
+        # 못 읽은 상품은 근처 나이를 모으는 예전 방식으로 채우지 않는다(정답 표본에서 틀림의 주원인).
+        rule_note = ""
+        age_docs = summaries[:3] + [d for d in matched_docs if d.get("doc_kind") == "business_method"][:3]
+        texts_read = 0
+        for s in age_docs:
+            text = doc_text(s)
+            if not text:
+                continue
+            texts_read += 1
+            got, nt, _ev = main_age(text, g["n"])
+            if got or nt:
+                rule_note = nt
+                age = got
+                age_kind = DOC_LABEL.get(s.get("doc_kind"), "문서")
+                age_src = s
+                break
+        ruled = bool(texts_read)
         for s in (summaries[:6] + [d for d in matched_docs if d not in summaries[:6]][:4]):
             sp = specs.get(s.get("sha256")) or {}
-            if not age and sp.get("age"):
+            if not age and not ruled and sp.get("age"):
                 age = sp["age"]
                 age_kind = DOC_LABEL.get(s.get("doc_kind"), "문서")
                 age_src = s
@@ -716,7 +735,7 @@ def main() -> int:
             text = doc_text(s)
             if not text:
                 continue
-            if not age:
+            if not age and not ruled:
                 got = age_range(text)
                 if got:
                     age = got
@@ -734,7 +753,7 @@ def main() -> int:
                 renew = renew or _sp["renew"]
             if not caveat:
                 caveat = caveat_for(text)
-        if not age:   # 요약서에 없으면 사업방법서의 가입나이 표에서 읽는다(요약서가 공시되지 않는 특약 등)
+        if not age and not ruled:   # 요약서에 없으면 사업방법서의 가입나이 표에서 읽는다(요약서가 공시되지 않는 특약 등)
             for s in [d for d in matched_docs if d.get("doc_kind") == "business_method"][:3]:
                 got = age_range(doc_text(s))
                 if got:
@@ -746,7 +765,13 @@ def main() -> int:
                 caveat = caveat_for(text)
                 if caveat:
                     break
-        if not age:
+        age_note = rule_note
+        if not age and not rule_note:
+            notes = [n for n in ((specs.get(d.get("sha256")) or {}).get("age_note") for d in summaries[:4]) if n]
+            real = [n for n in notes if n != NOT_IN_DOC]
+            # '기재 없음'은 읽은 요약서가 모두 그럴 때만 쓴다
+            age_note = real[0] if real else (NOT_IN_DOC if notes and len(notes) == len(summaries[:4]) else "")
+        if not age and not age_note and not ruled:
             # 원문 텍스트(insu-archive)가 없는 환경(일일 자동 빌드 등)에서는 가입연령이 비어 나온다.
             # 이미 확보해 둔 값을 '비우지' 않도록 직전 상품 JSON 의 값을 유지한다(새 값이 나오면 새 값이 우선).
             _pk = hashlib.md5(f"{ins_id}|{g['n']}".encode("utf-8")).hexdigest()[:14]
@@ -758,6 +783,7 @@ def main() -> int:
                     _prev = {}
                 if _prev.get("age"):
                     age, age_kind = _prev["age"], _prev.get("age_kind") or age_kind
+                    age_note = rule_note = _prev.get("age_note") or ""
                     kept_age += 1
         raw_cat = classify(g["n"], g["group"], g["kind"], g["in"])
         category = SECTION_MERGE.get(raw_cat, raw_cat)
@@ -807,7 +833,7 @@ def main() -> int:
             if (summ.get("lead") or ""):
                 excerpt = summ["lead"]
             sp = summ.get("spec") or {}
-            if not age and sp.get("age"):
+            if not age and not ruled and sp.get("age"):
                 age, age_kind = sp["age"], "요약서(구조화)"
             if not pay and sp.get("pay"):
                 pay = sp["pay"]
@@ -815,6 +841,20 @@ def main() -> int:
                 term = sp["term"]
             if not renew and sp.get("renew"):
                 renew = sp["renew"]
+        named = renew_from_name(g["n"])
+        if named == "비갱신형" or (named and (not renew or "비갱신" in renew)):
+            renew = named
+        elif not named and re.search(r"종신보험|연금|저축|정기보험", g["n"]):
+            # 종신·연금·저축·정기보험 요약서의 '갱신형'은 대개 특약 설명이다. 이름이 밝히지 않으면 비워 둔다
+            renew = "비갱신형" if "비갱신" in (renew or "") else ""
+        if renew == "비갱신":
+            renew = "비갱신형"
+        # 상한이 하한보다 작은 값은 잘못 읽은 것이다(상한 0 은 '상한 없음')
+        if not (isinstance(age, list) and len(age) == 2 and (age[1] == 0 or age[1] > age[0])):
+            age = None
+        if age:
+            _n = rule_note or (specs.get((age_src or {}).get("sha256")) or {}).get("age_note", "")
+            age_note = "" if age[1] or _n == NOT_IN_DOC else _n
         # 자동차보험은 1년 단위 계약(자동갱신)이 업계·법령 표준이라 요약서에 표가 없으면 1년으로 둔다.
         if not term and category in ("auto", "auto_driver"):
             term = ["1년"]
@@ -874,7 +914,7 @@ def main() -> int:
             "c": category or "other", "group": g["group"], "kind": g["kind"],
             "variants": sorted(n for n in g["names"] if n and n != g["n"])[:8],
             "codes": g["codes"], "status": status, "tags": tags,
-            "age": age, "age_kind": age_kind, "excerpt": excerpt, "caveat": caveat,
+            "age": age, "age_kind": age_kind, **({"age_note": age_note} if age_note else {}), "excerpt": excerpt, "caveat": caveat,
             "pub": pub_for(g["in"], g["n"]),
             "pay": pay, "term": term, "renew": renew,
             "excerpt_norm": _typo_norm(excerpt) if excerpt else "",

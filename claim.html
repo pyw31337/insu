@@ -8,10 +8,11 @@
 <meta name="theme-color" content="#ffffff">
 <title>청구 판정·약관 원문 — 렛츠인슈</title>
 <meta name="description" content="실손부터 3대 진단비·치매·펫까지 14개 보종을 탐색하고, 전 보험사 공시 약관 원문과 보험협회·금감원 최신 안내를 한 화면에서 확인하는 보험 인텔리전스.">
+<link rel="canonical" href="https://pyw31337.github.io/insu/claim.html">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
-<link rel="stylesheet" href="css/insu.css?v=20261221a">
+<link rel="stylesheet" href="css/insu.css?v=20261222b">
 <link rel="stylesheet" href="css/lds-controls.css?v=20261212a">
 <link rel="stylesheet" href="css/insu-v3.css?v=20261222a">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
@@ -104,7 +105,7 @@
         <div class="gen-select">
           <div class="block-label" style="margin-top:0">
             <div class="block-label__t">실손 세대 <span>가입 시기로 자기부담 구조가 갈립니다</span></div>
-            <span class="caption">건강보험(실손) 기준</span>
+            <a class="link-quiet caption" href="silson.html">유지·전환 비교</a>
           </div>
           <div class="gen-row" id="genRow"></div>
         </div>
@@ -440,6 +441,7 @@
   </div>
 </div>
 
+<script src="js/silson.js?v=20261222b"></script>
 <script>
 /* 런타임 오류 계측(점검용) — 화면에는 표시하지 않고 window.__errs 에만 남긴다 */
 window.__errs = [];
@@ -469,8 +471,8 @@ const ICONS = {
   old: '<circle cx="9" cy="8" r="3"/><path d="M4 21v-1a5 5 0 0 1 10 0v1"/><path d="M17 10c2 0 3 1.5 3 3.5S19 17 17 17"/>'
 };
 const SCEN_META = {
-  indemnity_cataract_multifocal: { icon:'eye', short:'백내장 다초점', benefit:'비급여', claim:3200000, keys:['백내장','다초점','입원','안과'] },
-  indemnity_chiro_10th_audit:    { icon:'stethoscope', short:'도수치료 10회', benefit:'비급여', claim:1680000, keys:['도수','체외충격','비급여'] },
+  indemnity_cataract_multifocal: { icon:'eye', short:'백내장 다초점', benefit:'비급여', kind:'lens', claim:3200000, keys:['백내장','다초점','입원','안과'] },
+  indemnity_chiro_10th_audit:    { icon:'stethoscope', short:'도수치료 10회', benefit:'비급여', kind:'dosu', count:10, claim:416580, claimOld:1680000, keys:['도수','체외충격','비급여'] },
   indemnity_mammotome_breast:    { icon:'shield', short:'맘모톰', benefit:'비급여', claim:1200000, keys:['맘모톰','유방','수술'] },
   indemnity_rhinitis_septoplasty:{ icon:'scan', short:'비밸브재건', benefit:'비급여', claim:2400000, keys:['비염','비중격','성형'] },
   cancer_c77_metastasis_primary: { icon:'heart', short:'갑상선암 전이', benefit:'정액', claim:20000000, keys:['갑상선','전이','유사암','암'] },
@@ -478,7 +480,7 @@ const SCEN_META = {
   brain_i63_lacunar_infarction:  { icon:'brain', short:'열공성 뇌경색', benefit:'정액', claim:10000000, keys:['뇌경색','뇌졸중','뇌혈관'] },
   heart_i21_unspecified_infarction:{ icon:'heart', short:'급성심근경색', benefit:'정액', claim:10000000, keys:['심근경색','허혈','심장'] },
   surgery_hifu_uterine_fibroid:{ icon:'activity', short:'자궁근종 하이푸', benefit:'정액', claim:1500000, keys:['자궁','하이푸','수술'] },
-  liability_water_leak_preservation:{ icon:'droplet', short:'누수 방수공사', benefit:'정액', claim:3000000, keys:['누수','방수','배상책임','일배책'] },
+  liability_water_leak_preservation:{ icon:'droplet', short:'누수 방수공사', benefit:'배상', ded:500000, claim:3000000, keys:['누수','방수','배상책임','일배책'] },
   dental_implant_bone_graft:     { icon:'tooth', short:'임플란트 골이식', benefit:'정액', claim:1200000, keys:['임플란트','골이식','치아'] },
   dementia_caregiver_cdr2:       { icon:'old', short:'치매 간병', benefit:'정액', claim:3000000, keys:['치매','간병','CDR'] },
   indemnity_knee_cartistem:      { icon:'bone', short:'카티스템 주사', benefit:'비급여', claim:1800000, keys:['카티스템','무릎','줄기세포','주사'] },
@@ -487,11 +489,11 @@ const SCEN_META = {
   traffic_victim_fault_ratio_680: { icon:'car', short:'교통사고 합의', benefit:'정액', claim:2000000, keys:['교통사고','형사합의','변호사'] }
 };
 const GEN = {
-  '1': { name:'1세대', period:'2009.09 이전', self:0,  selfNon:0,  ded:5000,  desc:'한도 내 전액 보상에 가까운 구조', stat:'0~20%' },
-  '2': { name:'2세대', period:'2009.10 ~ 2017.03', self:20, selfNon:30, ded:10000, desc:'급여 20%·비급여 30% 자기부담 표준화', stat:'20 / 30%' },
-  '3': { name:'3세대', period:'2017.04 ~ 2021.06', self:20, selfNon:30, ded:10000, desc:'비급여 특약 분리, 도수치료 10회 주기 심사', stat:'20 / 30%' },
-  '4': { name:'4세대', period:'2021.07 ~ 2026.05.05', self:20, selfNon:30, ded:10000, desc:'급여·비급여 갱신주기 5년 분리', stat:'20 / 30%' },
-  '5': { name:'5세대', period:'2026.05.06 ~', self:20, selfNon:50, ded:10000, desc:'비급여 이용량에 따라 자기부담 20~50% 차등', stat:'20~50%' }
+  '1': { name:'1세대', period:'2009.09 이전', stat:'0~10%' },
+  '2': { name:'2세대', period:'2009.10 ~ 2017.03', stat:'10~20%' },
+  '3': { name:'3세대', period:'2017.04 ~ 2021.06', stat:'10~30%' },
+  '4': { name:'4세대', period:'2021.07 ~ 2026.05.05', stat:'20 / 30%' },
+  '5': { name:'5세대', period:'2026.05.06 ~', stat:'20~50%' }
 };
 const KIND_LABEL = { policy_terms:'약관', product_summary:'상품요약서', business_method:'사업방법서', sale_disclosure:'판매공시', unclassified:'미분류' };
 
@@ -501,7 +503,7 @@ const S = {
   insurer: null, gen: '3', scenario: null, tab: 'prec',
   docQuery: '', docInsurer: '', docKind: '', docLimit: 12,
   fssQuery: '', fssTopic: '전체', fssLimit: 12,
-  trafficCase: null, checked: new Set(), claimOverride: null,
+  trafficCase: null, checked: new Set(), claimOverride: null, visit: 'in', era: 'new',
   prodIndex: null, prod: null, prodInsurer: 'insurer-001', prodQuery: '',
   claimProduct: null,
   prodGroup: '', prodStatus: '', prodLimit: 20, prodOpen: new Set(),
@@ -516,10 +518,18 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const shortWon = n => n >= 1e8 ? (n/1e8).toFixed(1).replace('.0','') + '억' : n >= 1e4 ? (n/1e4).toFixed(n%1e4===0?0:1).replace('.0','') + '만' : String(n);
 const fmtDate = d => { const m = d && String(d).match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[1]}.${m[2]}.${m[3]} (${['일','월','화','수','목','금','토'][new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()]})` : (d || ''); }; /* LDS §27 */
 
+function unpackDocs(j){
+  if (!j) return [];
+  if (!j.rows) return j.documents || [];
+  return j.rows.map(([ins, title, kinds, text_chars, low, indexed_at, date, snippet, source_url]) => ({
+    insurer: j.insurers[ins], title, document_kinds: kinds.map(k => j.kinds[k]), text_chars, low_value: !!low,
+    indexed_at, date_candidates: date ? [date] : [], snippet, source_url }));
+}
+
 async function loadAll(){
   const files = {
     catalog:'data/provider_catalog.json', logos:'data/insurer_logos.json',
-    docs:'data/insu_document_index.json', intel:'data/insu_live_intel.json',
+    docs:'data/site/docs_light.json', clauses:'data/site/policy_clauses.json', intel:'data/insu_live_intel.json',
     matrix:'data/claim_examination_matrix.json', curated:'data/policy_terms_db.json',
     traffic:'data/traffic_accident_cases_db.json', analytics:'data/integrated_insu_analytics.json',
     prodIndex:'data/insu_products_index.json', stats:'data/insu_collection_stats.json',
@@ -533,7 +543,10 @@ async function loadAll(){
   const D = Object.fromEntries(entries);
   S.providers = (D.catalog?.providers) || [];
   S.logos = Object.fromEntries(((D.logos?.insurers) || []).map(x => [x.id, x]));
-  S.docs = (D.docs?.documents) || [];
+  // 가벼운 목록은 배포 때 만든다(scripts/insu/build_publish_assets.py). 없으면 원본 색인을 쓴다.
+  if (!D.docs) D.docs = await fetch('data/insu_document_index.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  S.docs = unpackDocs(D.docs);
+  S.clauses = D.clauses || { rules:{}, docs:{} };
   S.notices = (D.intel?.fss_notices) || [];
   S.precs = (D.intel?.law_crosslinks?.precedents) || [];
   S.bills = (D.intel?.law_crosslinks?.bills) || [];
@@ -593,18 +606,18 @@ function renderHeroCard(){
   const ins = provById(S.insurer);
   const pctPaid = calc.claim ? calc.paid/calc.claim*100 : 0;
   const pctSelf = calc.claim ? calc.self/calc.claim*100 : 0;
-  const pctDed = calc.claim ? calc.ded/calc.claim*100 : 0;
+  const pctDed = calc.claim ? calc.over/calc.claim*100 : 0;
   $('#heroCard').innerHTML = `
     <div class="hero-card__top">
       <div>
-        <div class="hero-card__ins">${insBrand(ins?.insurer || '보험사', { cls: 'ins-brand--sm' })} · ${esc(g.name)} 실손 구조</div>
+        <div class="hero-card__ins">${insBrand(ins?.insurer || '보험사', { cls: 'ins-brand--sm' })} · ${isSilson(m) ? esc(g.name) + ' 실손' : esc(m.benefit === '배상' ? '배상책임' : '정액 보장')}</div>
         <div class="hero-card__prod">${esc(m.short)} · ${esc(String(s.category))}</div>
       </div>
       <span class="badge ${precs ? 'badge--positive' : 'badge--neutral'}">${precs ? '판례 ' + precs + '건 확인' : '판례 미확인'}</span>
     </div>
-    <div class="hero-card__label">예상 지급액 <span class="dim">(세대 표준 구조 계산)</span></div>
+    <div class="hero-card__label">예상 지급액 <span class="dim">(약관 기준 참고 계산)</span></div>
     <div class="hero-card__value">${won(calc.paid)}<small>원</small></div>
-    <div class="hero-card__sub">청구 ${won(calc.claim)}원 · ${m.benefit === '정액' ? '정액형(자기부담 없음)' : '자기부담 ' + (m.benefit === '비급여' ? g.selfNon : g.self) + '% + 공제'}</div>
+    <div class="hero-card__sub">청구 ${won(calc.claim)}원 · ${payoutLine(calc, m)}</div>
     ${m.benefit === '정액'
       ? `<div class="split-bar"><span class="s1" style="width:100%"></span></div>
          <div class="split-legend"><span><i style="background:var(--accent)"></i>한도 내 전액(정액형)</span></div>`
@@ -612,7 +625,7 @@ function renderHeroCard(){
          <div class="split-legend">
            <span><i style="background:var(--accent)"></i>지급 ${pctPaid.toFixed(1)}%</span>
            <span><i style="background:#b9cbe8"></i>자기부담 ${pctSelf.toFixed(1)}%</span>
-           <span><i style="background:#dde2e9"></i>공제 ${pctDed.toFixed(1)}%</span>
+           <span><i style="background:#dde2e9"></i>${calc.excluded ? '보상 제외' : '한도 초과'} ${pctDed.toFixed(1)}%</span>
          </div>`}
     <div class="hero-card__ev">
       <span><svg class="ico ico--sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>약관 <b>1</b></span>
@@ -636,7 +649,7 @@ function renderHeroChips(){
   }).join('');
   $$('[data-hero]').forEach(b => b.onclick = () => {
     const id = b.dataset.hero;
-    if (id === 'gen5'){ S.gen = '5'; renderGenerations(); renderHeroCard(); renderSummary(); renderJudge(); document.querySelector('#timeline').scrollIntoView({behavior:'smooth'}); return; }
+    if (id === 'gen5'){ S.gen = '5'; renderGenerations(); renderIssue(); renderHeroCard(); renderSummary(); renderJudge(); document.querySelector('#timeline').scrollIntoView({behavior:'smooth'}); return; }
     S.scenario = id; renderScenarios(); renderIssue(); renderEvidence(); renderJudge(); renderHeroCard();
     document.querySelector('#workbench').scrollIntoView({behavior:'smooth'});
   });
@@ -655,7 +668,7 @@ function renderInsurers(){
       </span>
     </button>`;
   }).join('');
-  $$('[data-ins]').forEach(el => el.onclick = () => { S.insurer = el.dataset.ins; renderInsurers(); renderSummary(); renderHeroCard(); renderJudge(); });
+  $$('[data-ins]').forEach(el => el.onclick = () => { S.insurer = el.dataset.ins; renderInsurers(); renderIssue(); renderSummary(); renderHeroCard(); renderJudge(); });
   if ($('#insCountChip')) $('#insCountChip').textContent = `보험사 ${S.providers.length}`;
 }
 
@@ -663,7 +676,7 @@ function renderGenerations(){
   $('#genRow').innerHTML = Object.entries(GEN).map(([k, g]) =>
     `<button class="gen-chip ${k===S.gen?'is-active':''}" data-gen="${k}"><b>${g.name}</b><span>${g.period} · 자기부담 ${g.stat}</span></button>`
   ).join('');
-  $$('[data-gen]').forEach(el => el.onclick = () => { S.gen = el.dataset.gen; renderGenerations(); renderSummary(); renderHeroCard(); renderJudge(); });
+  $$('[data-gen]').forEach(el => el.onclick = () => { S.gen = el.dataset.gen; renderGenerations(); renderIssue(); renderSummary(); renderHeroCard(); renderJudge(); });
 }
 
 function renderSummary(){
@@ -681,7 +694,7 @@ function renderSummary(){
       <div><dt>선택한 쟁점</dt><dd>${esc(m.short)}</dd></div>
       <div><dt>예상 지급</dt><dd>${won(calc.paid)}원</dd></div>
     </div>
-    <p class="summary__note">판정 기준 ${tip('판정은 ' + {'1':'"1세대" 구실손', '2':'"2세대" 표준화 실손', '3':'"3세대" 착한실손', '4':'"4세대" 갱신분리 실손', '5':'"5세대" 2026 실손'}[S.gen] + ' 구조를 기준으로 계산합니다.', '판정 기준')} 실제 보장은 가입한 상품의 특약·한도·면책 조항에 따르므로, 계약 증권과 약관의 해당 조항을 함께 확인하세요.</p>
+    <p class="summary__note">판정 기준 ${tip('판정은 ' + {'1':'"1세대" 구실손', '2':'"2세대" 표준화 실손', '3':'"3세대" 착한실손', '4':'"4세대" 급여·비급여 분리 실손', '5':'"5세대" 2026 실손'}[S.gen] + ' 약관을 기준으로 계산합니다.', '판정 기준')} 실제 보장은 가입한 상품의 특약·한도·면책 조항에 따르므로, 계약 증권과 약관의 해당 조항을 함께 확인하세요.</p>
     <a class="btn btn--ghost btn--sm btn--block" style="margin-top:14px" href="${esc(p.official_url || '#')}" target="_blank" rel="noopener">${esc(p.insurer || '보험사')} 공시실 열기 ↗</a>`;
 }
 
@@ -696,7 +709,7 @@ function renderScenarios(){
     </button>`;
   }).join('');
   $$('[data-scen]').forEach(el => el.onclick = () => {
-    S.scenario = el.dataset.scen; S.tab = 'prec'; S.checked = new Set(); S.claimOverride = null;
+    S.scenario = el.dataset.scen; S.tab = 'prec'; S.checked = new Set(); S.claimOverride = null; S.visit = 'in'; S.era = 'new';
     renderScenarios(); renderIssue(); renderEvidence(); renderJudge(); renderHeroCard(); renderSummary();
   });
 }
@@ -719,15 +732,16 @@ function renderIssue(){
   $('#clauseArea').innerHTML = `
     <div class="block-label">
       <div class="block-label__t">약관 대조 <span>쟁점에 해당하는 조항과 보험사 주장</span></div>
-      <span class="caption">${esc(m.benefit === '정액' ? '정액형 보장' : '실손(비례보상)')}</span>
+      <span class="caption">${esc(m.benefit === '정액' ? '정액형 보장' : m.benefit === '배상' ? '배상책임' : '실손(비례보상)')}</span>
     </div>
     <div class="clause-block">
       <div class="clause-block__head">
-        <span class="clause-block__name">약관 조항</span>
-        <span class="badge badge--positive" style="margin-left:auto">보상 조항</span>
+        <span class="clause-block__name">쟁점 요약</span>
+        <span class="badge badge--neutral" style="margin-left:auto">렛츠인슈 정리</span>
       </div>
       <p class="clause-quote">${esc(s.policy_clause)}</p>
     </div>
+    ${clausesHtml(s, m)}
     <div class="clause-block">
       <div class="clause-block__head">
         <span class="clause-block__name">보험사가 주장하는 면책·부지급 논리</span>
@@ -745,6 +759,36 @@ function renderIssue(){
         <span>지급 여부·금액은 확률로 표시하지 않습니다. 공개된 지급률·승소율 통계가 없기 때문입니다.</span>
       </div>
     </div>`;
+}
+
+/* 약관 원문 인용: 고른 보험사의 약관을 먼저, 없으면 같은 세대의 다른 보험사 약관을 보여 준다 */
+function clausesFor(s, m){
+  const by = (S.clauses.rules[s.rule_id] || {})[isSilson(m) ? S.gen : 'all'] || {};
+  const seen = new Set();
+  return [...(by[S.insurer] || []), ...Object.values(by).flat()]
+    .filter(x => S.clauses.docs[x.d] && !seen.has(x.l) && seen.add(x.l));
+}
+function clausesHtml(s, m){
+  const rows = clausesFor(s, m), mine = provById(S.insurer)?.insurer;
+  const scope = isSilson(m) ? `${GEN[S.gen].name} 실손 약관` : '최근 약관';
+  if (!rows.length) return `
+    <div class="clause-block">
+      <div class="clause-block__head"><span class="clause-block__name">약관 원문</span></div>
+      <p class="clause-note">수집한 ${esc(scope)}에서 이 쟁점의 조항을 찾지 못했습니다. 가입한 약관을 직접 확인하세요.</p>
+    </div>`;
+  return rows.map(x => {
+    const d = S.clauses.docs[x.d];
+    return `
+    <div class="clause-block">
+      <div class="clause-block__head">
+        <span class="clause-block__name">약관 원문 · ${esc(x.l)}</span>
+        <span class="badge ${x.k === '면책 조항' ? 'badge--caution' : 'badge--positive'}" style="margin-left:auto">${esc(x.k)}</span>
+      </div>
+      <blockquote class="clause-quote">“${esc(x.q)}”</blockquote>
+      <p class="clause-src">${esc(d.i)} ${esc(d.n)} (${esc(fmtDate(d.s))} 판매개시)${mine && d.i !== mine ? ` · ${esc(mine)} 약관에서는 찾지 못해 다른 보험사 조항을 보여 드립니다.` : ''}
+        ${LI.docLink(d, 'text-link', '공시 문서 ↗')}${d.t ? ` ${LI.docLink(d.t, 'text-link', '추출 원문 ↗')}` : ''}</p>
+    </div>`;
+  }).join('');
 }
 
 function renderTabs(){
@@ -815,14 +859,22 @@ function billsFor(s){
     (s.category.includes('실손') && /보험|실손|의료/.test(b.bill_name || '')));
 }
 
-/* ---------------------------------------------------------------- 판정 계산 */
-function computePayout(s, m, g){
-  const claim = S.claimOverride ?? m.claim;
-  if (m.benefit === '정액') return { claim, self:0, ded:0, paid:claim, type:'정액' };
-  const rate = m.benefit === '비급여' ? g.selfNon : g.self;
-  const self = Math.round(claim * rate / 100);
-  const ded = g.ded || 0;
-  return { claim, self, ded, paid: Math.max(0, claim - self - ded), type:'실손', rate };
+/* ---------------------------------------------------------------- 판정 계산 (규칙은 js/silson.js) */
+const isSilson = m => m.benefit === '비급여';
+function computePayout(s, m){
+  const claim = S.claimOverride ?? (m.kind === 'dosu' && S.era === 'old' ? m.claimOld : m.claim);
+  if (m.benefit === '정액') return { claim, self:0, over:0, paid:claim, note:'가입금액이 청구액과 같다고 본 계산입니다. 실제 지급액은 증권의 가입금액입니다.' };
+  if (m.benefit === '배상'){
+    const self = Math.min(claim, m.ded);
+    return { claim, self, over:0, paid:claim - self, rule:`누수 사고 자기부담금 ${won(m.ded)}원을 뺍니다.`, note:'최근 상품의 누수 자기부담금 50만원으로 계산했습니다. 가입 시기에 따라 다르므로 증권에서 확인하세요.' };
+  }
+  return Silson.calc({ gen:S.gen, visit:S.visit, era:S.era, kind:m.kind || 'general', count:m.count, amount:claim });
+}
+/* 한 줄 요약: 카드·판정·초안이 같은 문구를 쓴다 */
+function payoutLine(c, m){
+  if (m.benefit === '정액') return '정액형(자기부담 없음)';
+  if (c.excluded) return '약관상 보상 제외';
+  return `자기부담 ${won(c.self)}원` + (c.over > 0 ? ` · 한도 초과 ${won(c.over)}원` : '');
 }
 
 function waterfall(c){
@@ -832,10 +884,10 @@ function waterfall(c){
   cols.push({ x: 0, y: top, hh: h, fill:'#dfe4ec', label:'청구', v: c.claim });
   let cum = 0;
   if (c.self > 0){ cols.push({ x: 1, y: top + cum*k, hh: Math.max(3, c.self*k), fill:'#c3ccdb', label:'자기부담', v: -c.self }); cum += c.self; }
-  if (c.ded > 0){ cols.push({ x: 2, y: top + cum*k, hh: Math.max(2, c.ded*k), fill:'#b7c5d9', label:'공제', v: -c.ded }); cum += c.ded; }
+  if (c.over > 0){ cols.push({ x: 2, y: top + cum*k, hh: Math.max(2, c.over*k), fill:'#b7c5d9', label: c.excluded ? '보상 제외' : '한도 초과', v: -c.over }); cum += c.over; }
   cols.push({ x: cols.length, y: top + cum*k, hh: Math.max(3, base - (top + cum*k)), fill:'#1B64DA', label:'지급 예상', v: c.paid });
   const n = cols.length, cw = 54, gap = 22, totalW = n*cw + (n-1)*gap, ox = (W - totalW)/2;
-  let g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="청구액에서 자기부담·공제를 뺀 지급 예상액">`;
+  let g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="청구액에서 자기부담과 한도 초과분을 뺀 지급 예상액">`;
   cols.forEach((col, i) => { col.x = ox + i*(cw+gap); });
   for (let i=0;i<cols.length-1;i++){
     const a = cols[i], b = cols[i+1];
@@ -851,6 +903,20 @@ function waterfall(c){
   });
   g += `</svg>`;
   return g;
+}
+
+function segHtml(key, label, opts){
+  return `<div class="judge-seg"><span>${label}</span><div class="seg" role="group" aria-label="${label}">${opts.map(([v, t]) =>
+    `<button type="button" data-seg="${key}" data-v="${v}" class="${S[key]===v?'is-on':''}" aria-pressed="${S[key]===v}">${t}</button>`).join('')}</div></div>`;
+}
+function ruleHtml(c){
+  const text = [c.rule, c.note].filter(Boolean).join(' ');
+  if (!text) return '';
+  const src = (c.sources || []).map(x => {
+    const d = S.clauses.docs[x.sha];
+    return (d && LI.docLink(d, 'text-link', esc(x.t) + ' ↗')) || esc(x.t);
+  });
+  return `<p class="judge__rule">${esc(text)}${src.length ? '<br>근거: ' + src.join(', ') : ''}</p>`;
 }
 
 function renderJudge(){
@@ -874,7 +940,7 @@ function renderJudge(){
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
         <div>
           <div class="judge__verdict-text">${esc(verdict)}</div>
-          <div class="judge__case">${esc(m.short)} · ${esc(g.name)} 실손 구조 · ${esc(String(s.category))}</div>
+          <div class="judge__case">${esc(m.short)} · ${isSilson(m) ? esc(g.name) + ' 실손 · ' : ''}${esc(String(s.category))}</div>
         </div>
         <span class="badge badge--${tone}">${precs ? '근거 확인' : notices ? '기준 확인' : '입증 필요'}</span>
       </div>
@@ -886,12 +952,15 @@ function renderJudge(){
       <div class="judge__amount">
         <div class="judge__amount-k">예상 지급액 <span class="dim">(참고 계산)</span></div>
         <div class="judge__amount-v"><span id="judgePaid">${won(c.paid)}</span><small>원</small></div>
-        <div class="judge__amount-n">청구 ${won(c.claim)}원 ${m.benefit === '정액' ? '· 정액형(자기부담 없음)' : `· 자기부담 ${won(c.self)}원 + 공제 ${won(c.ded)}원`}</div>
+        <div class="judge__amount-n">청구 ${won(c.claim)}원 · ${payoutLine(c, m)}</div>
+        ${ruleHtml(c)}
       </div>
       <div class="claim-input">
         <label for="claimAmount">청구액</label>
         <input id="claimAmount" type="text" inputmode="numeric" value="${won(c.claim)}" aria-label="청구액 입력">
       </div>
+
+      ${m.kind === 'dosu' ? segHtml('era', '치료 시기', [['new','2026년 7월부터'],['old','2026년 6월까지']]) : isSilson(m) ? segHtml('visit', '처리 방식', [['in','입원 인정'],['out','통원 처리']]) : ''}
 
       <div class="wf-head"><span>금액 분해</span><span>청구 대비 ${c.claim ? Math.round(c.paid/c.claim*100) : 0}% 지급</span></div>
       <div class="judge__chart">${waterfall(c)}</div>
@@ -925,6 +994,12 @@ function renderJudge(){
     const raw = e.target.value.replace(/[^0-9]/g,'');
     e.target.value = raw ? Number(raw).toLocaleString('ko-KR') : '';
   };
+  $$('[data-seg]').forEach(b => b.onclick = () => {
+    const { seg, v } = b.dataset;
+    S[seg] = v; if (seg === 'era') S.claimOverride = null;
+    renderJudge(); renderHeroCard(); renderSummary();
+    const again = document.querySelector(`[data-seg="${seg}"][data-v="${v}"]`); if (again) again.focus();
+  });
   $$('[data-doc]').forEach(b => b.onclick = () => {
     const i = Number(b.dataset.doc);
     S.checked.has(i) ? S.checked.delete(i) : S.checked.add(i);
@@ -936,6 +1011,9 @@ function renderJudge(){
 }
 
 /* ---------------------------------------------------------------- 초안 모달 */
+function clauseText(s, m){
+  return clausesFor(s, m).map(x => { const d = S.clauses.docs[x.d]; return `\n· [${x.l}] “${x.q}” (${d.i} ${d.n}, ${d.s} 판매개시)`; }).join('');
+}
 function openDraft(kind, srcEl){
   const s = scenOf(S.scenario), m = scenMeta(s.rule_id), g = GEN[S.gen], c = computePayout(s, m, g);
   const judge = $('#judge');
@@ -949,12 +1027,12 @@ function openDraft(kind, srcEl){
 
 1. 청구 내용
 · 사고·질병: ${s.issue_name}
-· 가입 세대: ${g.name} (${g.period})
+${isSilson(m) ? `· 가입 세대: ${g.name} (${g.period})` : `· 보장 구분: ${m.benefit === '배상' ? '배상책임' : '정액 보장'}`}
 · 청구 금액: ${won(c.claim)}원
-· 계산 참고: ${m.benefit === '정액' ? '정액형 보장(자기부담 없음)' : `자기부담 ${c.rate}% ${won(c.self)}원, 공제 ${won(c.ded)}원`}
+· 계산 참고: ${payoutLine(c, m)}, 예상 지급 ${won(c.paid)}원
 
 2. 약관 근거
-· ${s.policy_clause}
+· ${s.policy_clause}${clauseText(s, m)}
 
 3. 제출 서류
 ${(s.required_documents||[]).map((d,i)=>`· ${d}`).join('\n')}
@@ -974,7 +1052,7 @@ ${(s.evidence?.precedents||[]).length ? (s.evidence.precedents).map(p=>`· ${p.c
 · ${s.insurer_denial_logic}
 
 2. 반박 근거
-· 약관: ${s.policy_clause}
+· 약관: ${s.policy_clause}${clauseText(s, m)}
 · 대응 논리: ${s.winning_defense_strategy}
 ${(s.evidence?.precedents||[]).length ? '· 판결:\n' + (s.evidence.precedents).map(p=>`   - ${p.court} ${p.decided} 선고 ${p.case_no}: ${p.holding}`).join('\n') : '· 확인된 판결 없음 — 아래 서류로 사실관계를 입증'}
 
@@ -1093,11 +1171,11 @@ function renderCharts(){
 /* ---------------------------------------------------------------- timeline + rulings */
 function renderTimeline(){
   const items = [
-    { y:'2009.09', era:'1세대', sub:'구실손', desc:'입원·통원 한도 안에서 거의 전액 보상.', stat:'0~20%' },
-    { y:'2009.10', era:'2세대', sub:'표준화', desc:'급여 20%·비급여 30% 자기부담을 표준화.', stat:'20 / 30%' },
-    { y:'2017.04', era:'3세대', sub:'착한실손', desc:'비급여 특약 분리, 도수치료 10회 주기 심사 도입.', stat:'20 / 30%' },
-    { y:'2021.07', era:'4세대', sub:'갱신분리', desc:'급여·비급여 갱신주기를 5년으로 분리.', stat:'20 / 30%' },
-    { y:'2026.05', era:'5세대', sub:'', desc:'비급여 이용량에 따라 자기부담이 20~50%로 차등.', stat:'20~50%', now:true }
+    { y:'2009.09', era:'1세대', sub:'구실손', desc:'입원·통원 한도 안에서 거의 전액 보상. 상품마다 조건이 다릅니다.', stat:'0~10%' },
+    { y:'2009.10', era:'2세대', sub:'표준화', desc:'보장을 표준화. 표준형 20%, 선택형 10% 자기부담.', stat:'10~20%' },
+    { y:'2017.04', era:'3세대', sub:'착한실손', desc:'도수·주사·MRI를 특약으로 분리하고 30% 자기부담.', stat:'10~30%' },
+    { y:'2021.07', era:'4세대', sub:'급여·비급여 분리', desc:'비급여 전체를 특약으로 분리. 5년마다 재가입.', stat:'20 / 30%' },
+    { y:'2026.05', era:'5세대', sub:'', desc:'비급여를 중증 30%, 비중증 50%로 나누고 도수치료 등은 제외.', stat:'20~50%', now:true }
   ];
   $('#tlGrid').innerHTML = items.map(i => `
     <div class="tl__col ${i.now?'is-now':''}">
@@ -1776,7 +1854,7 @@ async function prefillClaimProduct(){
 })();
 
 </script>
-<script src="js/v3.js?v=20261222a"></script>
+<script src="js/v3.js?v=20261222b"></script>
 <script>
 /* mypolicy.html 에서 넘어온 경우: 선택한 상품·가입일과 약관 링크를 상단에 표시 */
 (function(){

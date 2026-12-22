@@ -320,6 +320,7 @@
       <a href="${BASE}terms.html">가입일별 약관</a>
       <a href="${BASE}coverage.html">수집 현황</a>
       <a href="${BASE}guide.html">청구 절차</a>
+      <a href="${BASE}silson.html">실손 전환 비교</a>
       <a href="${BASE}news.html">협회·소식</a>
       <a href="${BASE}claim.html">청구 판정</a>
     </div>

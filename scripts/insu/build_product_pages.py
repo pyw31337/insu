@@ -153,8 +153,8 @@ def meta_for(d: dict, cat_name: str) -> tuple[str, str]:
     if docs:
         facts.append(f"공시 문서 링크 {docs}건")
     age = d.get("age")
-    if isinstance(age, list) and len(age) == 2 and age[1]:
-        facts.append(f"가입연령 만 {age[0]}~{age[1]}세")
+    if isinstance(age, list) and len(age) == 2:
+        facts.append(f"가입연령 만 {age[0]}~{age[1]}세" if age[1] else f"가입연령 만 {age[0]}세 이상")
     lead = f"{' · '.join(tags)}. " if tags else ""
     desc = f"{head} — {lead}{' · '.join(facts)}. 가입시기별 약관·상품요약서 원문과 보장 스펙을 확인하세요."
     return title, desc[:META_MAX]
