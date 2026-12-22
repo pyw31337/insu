@@ -9,6 +9,7 @@
 - **가입연령** `scripts/insu/age_rules.py` 가 우선. 원문이 있으면 예전 방식(근처 나이 모으기)으로 채우지 않는다. 정답 표본 `data/qa/spec_gold.json`(230건), 측정 `scripts/qa/measure_accuracy.py`. 2026-12-22 실측: 기준 표본 74.6% → 전체 표본 96.1%, 규칙을 만든 뒤 처음 본 50건에서는 46건 일치. 90% 아래면 재생성 결과를 커밋하지 않는다.
 - **약관 원문 인용** `scripts/insu/build_policy_clauses.py` → `data/site/policy_clauses.json`. 인용은 원문 글자 그대로여야 한다(`tests/test_age_rules.py` 의 PolicyClauses).
 - **검색 노출·속도** `scripts/insu/build_publish_assets.py` 가 배포 때 `docs_light.json`·`sitemap.xml`·`robots.txt` 를 만든다(커밋 안 함). 사이트가 `/insu/` 하위라 robots.txt 는 검색엔진이 읽지 않는다. 사이트맵은 Search Console 에 직접 제출해야 한다.
+- **메리츠화재 원문 버튼**: 외부 사이트에서 보낸 `POST /hp/fileDownload.do` 를 방화벽이 막는다(한국 IP에서도 확인, 요청 값은 공시실 화면과 같음). 우회하지 않고 `js/v3.js` 의 `SITE_ONLY` 로 공시실 검색 화면에 연결한다. 처브라이프·미래에셋생명·동양생명은 한국에서 열리는지 아직 확인하지 못했다.
 - 외부 의존 지점: 원문 텍스트는 R2 공개 URL(읽기 전용, 재생성 워크플로우). 새 외부 쓰기는 없다.
 
 ## 0. 다른 에이전트를 위한 데이터 위치 안내 (2026-12-07 신설)

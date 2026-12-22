@@ -517,14 +517,31 @@
     const raw = typeof doc === "string" ? doc : (doc || {}).u;
     try { const x = new URL(raw, location.href); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch (e) { return ""; }
   }
+  /* 외부 사이트에서 보낸 다운로드 요청을 방화벽으로 막는 보험사(2026-12-22 한국 IP에서 확인).
+     우회하지 않고 공시실의 상품명 검색 화면으로 보낸다. 누르면 상품명을 복사한다. */
+  const SITE_ONLY = {
+    "www.meritzfire.com": { name: "메리츠화재", url: "https://www.meritzfire.com/disclosure/product-announcement/product-list.do#!/01" }
+  };
+  function siteOnly(doc) {
+    if (!doc || !doc.f) return null;
+    const url = docUrl(doc);
+    return (url && SITE_ONLY[new URL(url).hostname]) || null;
+  }
   function docLink(doc, cls, inner, title) {
     const url = docUrl(doc);
     if (!url) return "";
+    const site = siteOnly(doc);
+    if (site) {
+      const name = String(doc.f.orgFileName || "").replace(/(약관|사업방법서|요약서)\.pdf$/, "");
+      return `<a class="${cls}" href="${esc(site.url)}" target="_blank" rel="noopener" data-copy-name="${esc(name)}" title="${esc(site.name)} 공시실에서 찾기 · 상품명 복사">${inner}</a>`;
+    }
     const t = title ? ` title="${esc(title)}"` : "";
     if (doc && doc.f) return `<button type="button" class="${cls}" data-post-doc="${esc(JSON.stringify(doc))}"${t}>${inner}</button>`;
     return `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener"${t}>${inner}</a>`;
   }
   document.addEventListener("click", (e) => {
+    const named = e.target.closest && e.target.closest("[data-copy-name]");
+    if (named && navigator.clipboard) navigator.clipboard.writeText(named.dataset.copyName).catch(() => {});
     const btn = e.target.closest && e.target.closest("[data-post-doc]");
     if (!btn) return;
     const doc = JSON.parse(btn.dataset.postDoc), url = docUrl(doc);
@@ -538,7 +555,7 @@
     document.body.append(form); form.submit(); form.remove();
   });
 
-  window.LI = { docLink, sampleGuard, payoutDenominator, errorHTML, $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, tip, icon, logoHTML, insBrand, brandFor, brandsReady, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id), motion, rollNumbers, bindPull, skel, likeBtn };
+  window.LI = { docLink, siteOnly, sampleGuard, payoutDenominator, errorHTML, $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, tip, icon, logoHTML, insBrand, brandFor, brandsReady, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id), motion, rollNumbers, bindPull, skel, likeBtn };
 })();
 
 /* 서비스 워커 등록 — /insu/ 스코프. product/*.html 은 window.INSU_ROOT="../" 를 쓴다. */

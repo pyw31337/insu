@@ -823,7 +823,8 @@ button.side-doc { width: 100%; background: none; border-width: 0 0 1px; }
   display: flex; align-items: center; gap: var(--lds-sp-5, 20px) var(--lds-sp-6, 24px); flex-wrap: wrap;
   margin-top: var(--lds-sp-6, 24px); padding-top: var(--lds-sp-5, 20px); border-top: 1px solid var(--line);
 }
-.pd-docs__lead { flex: none; }
+.pd-docs__lead { flex: none; max-width: min(100%, 240px); word-break: keep-all; }
+@media (max-width: 720px) { .pd-docs__lead { max-width: 100%; } }
 .pd-docs__lead b { display: block; font-size: var(--lds-fs-caption, 12px); font-weight: 700; letter-spacing: -.01em; }
 .pd-docs__lead span { display: block; font-size: var(--lds-fs-caption, 12px); color: var(--ink-3); margin-top: 3px; }
 .pd-docs__list { display: flex; gap: var(--lds-sp-2, 8px); flex-wrap: wrap; min-width: 0; }

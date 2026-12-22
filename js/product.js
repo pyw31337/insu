@@ -111,11 +111,13 @@
       ["s", "상품요약서", lS],
     ].filter(([, , v]) => v && v.url);
     if (!items.length) return "";
+    const site = items.map(([, , v]) => window.LI.siteOnly(v.url)).find(Boolean);
+    const lead = site ? `${site.name}는 파일을 바로 열 수 없어 공시실로 연결합니다. 누르면 상품명이 복사되니 검색창에 붙여 넣으세요.` : "가입일이 속한 판매기간 원문 PDF";
     return `<div class="pd-docs" id="docBar">
-      <div class="pd-docs__lead"><b>약관·기초서류 받기</b><span>가입일이 속한 판매기간 원문 PDF</span></div>
+      <div class="pd-docs__lead"><b>약관·기초서류 받기</b><span>${lead}</span></div>
       <div class="pd-docs__list">
         ${items.map(([, label, v]) => window.LI.docLink(v.url, "doc-dl",
-          `${DOC_ICON}<span><b>${label}</b><small>${periodLabel(v.period)}</small></span><em>PDF ↓</em>`)).join("")}
+          `${DOC_ICON}<span><b>${label}</b><small>${periodLabel(v.period)}</small></span><em>${window.LI.siteOnly(v.url) ? "공시실 ↗" : "PDF ↓"}</em>`)).join("")}
         <a class="doc-dl doc-dl--all" href="#periods"><span><b>가입일별 전체 약관</b><small>판매기간 ${d.versions.length}개</small></span><em>→</em></a>
       </div>
     </div>`;
@@ -576,7 +578,7 @@
           <div class="pd-sum__fact"><span>공시 분류</span><b>${esc([d.group, d.kind].filter(Boolean).join(" · ") || "미확보")}</b></div>
           <div class="pd-sum__fact"><span>가입연령</span><b>${esc(ageText(d.age, d.age_note))}</b></div>
         </div>
-        <p class="pd-sum__foot">이 상품의 요약서 텍스트를 아직 구조화하지 못했습니다. ${tip("상품요약서 PDF가 아직 색인되지 않았거나, PDF에 글자 정보가 없어(스캔본) 구조화하지 못한 경우입니다. 아래 가입시기별 약관에서 원문을 열 수 있습니다.", "요약이 없는 이유")} 원문은 아래 '가입시기별 약관'에서 바로 열 수 있습니다.</p>`;
+        <p class="pd-sum__foot">이 상품의 요약서 텍스트를 아직 구조화하지 못했습니다. ${tip("상품요약서 PDF가 아직 색인되지 않았거나, PDF에 글자 정보가 없어(스캔본) 구조화하지 못한 경우입니다. 아래 가입시기별 약관에서 원문을 열 수 있습니다.", "요약이 없는 이유")} 원문은 아래 '가입시기별 약관'에서 찾을 수 있습니다.</p>`;
       if (srcEl) srcEl.textContent = "요약서 구조화 전";
       return;
     }
@@ -628,7 +630,7 @@
             ${window.LI && window.LI.likeBtn ? window.LI.likeBtn('product:' + d.k, { title: d.n, subtitle: (d.in || '') + (d.status ? ' · ' + d.status : ''), url: location.origin + location.pathname }) : ''}
             <button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="pickBtn">비교 담기</button>
             <a class="btn-v3 btn-v3--sm" href="${ROOT}claim.html?product=${esc(d.k)}&category=${esc(d.c)}">이 상품으로 청구 판정</a>
-            ${lT || lS ? window.LI.docLink((lT || lS).url, "btn-v3 btn-v3--sm", "최신 원문 열기") : ""}
+            ${lT || lS ? window.LI.docLink((lT || lS).url, "btn-v3 btn-v3--sm", window.LI.siteOnly((lT || lS).url) ? "공시실에서 찾기" : "최신 원문 열기") : ""}
           </div>
         </div>
         ${docDownloadBar(d, lT, lM, lS)}

@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
 <link rel="stylesheet" href="css/insu.css?v=20261222b">
 <link rel="stylesheet" href="css/lds-controls.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261222a">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261222c">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 <style>
@@ -111,7 +111,7 @@ const SECTION_OF={cancer:'critical_illness',brain_heart:'critical_illness'};
 const SECTIONS=[{id:'cancer',name:'암'},{id:'brain_heart',name:'뇌·심장'},{id:'critical_illness',name:'3대 진단'}];
 function stat(label,value){return `<div class="page-head__stat"><b style="display:block;font-size:20px;font-weight:760;color:var(--ink);letter-spacing:-.02em">${Number(value||0).toLocaleString('ko-KR')}</b>${esc(label)}</div>`}
 function safeHref(url){try{const u=new URL(url,location.href);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}}
-function docControl(cat,v,k){const d=v.docs?.[k];if(!d)return '';const label={terms:'약관',method:'사업방법서',summary:'상품요약서'}[k];if(typeof d==='string'){const href=safeHref((cat.base||'')+d);return href?`<a href="${esc(href)}" target="_blank" rel="noopener">${label} ↗</a>`:''}if(d.form&&d.url)return `<button type="button" data-doc="${esc(JSON.stringify(d))}">${label} ↗</button>`;const href=safeHref(d.url?new URL(d.url,cat.base||location.href).href:cat.source);return href?`<a href="${esc(href)}" target="_blank" rel="noopener">${label}(공시실) ↗</a>`:''}
+function docControl(cat,v,k){const d=v.docs?.[k];if(!d)return '';const label={terms:'약관',method:'사업방법서',summary:'상품요약서'}[k];if(typeof d==='string'){const href=safeHref((cat.base||'')+d);return href?`<a href="${esc(href)}" target="_blank" rel="noopener">${label} ↗</a>`:''}if(d.form&&d.url&&window.LI?.siteOnly?.({u:d.url,f:d.form}))return LI.docLink({u:d.url,f:d.form},'',`${label}(공시실) ↗`);if(d.form&&d.url)return `<button type="button" data-doc="${esc(JSON.stringify(d))}">${label} ↗</button>`;const href=safeHref(d.url?new URL(d.url,cat.base||location.href).href:cat.source);return href?`<a href="${esc(href)}" target="_blank" rel="noopener">${label}(공시실) ↗</a>`:''}
 function submitDoc(d){const u=safeHref(d.url);if(!u)return;const f=document.createElement('form');f.method='POST';f.action=u;f.target='_blank';f.rel='noopener';for(const [k,v] of Object.entries(d.form||{})){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.append(i)}document.body.append(f);f.submit();f.remove()}
 function covers(v,date){if(!v.sale_start||v.sale_start==='0000-00-00'||!/^\d{4}-\d{2}-\d{2}$/.test(v.sale_start))return false;if(v.sale_end&&(!/^\d{4}-\d{2}-\d{2}$/.test(v.sale_end)||v.sale_end<v.sale_start))return false;if(!v.sale_end&&!v.on_sale)return false;return v.sale_start<=date&&(!v.sale_end||v.sale_end>=date)}
 
@@ -230,7 +230,7 @@ async function init(){
   await init();
 })();
 </script>
-<script src="js/v3.js?v=20261222b"></script>
+<script src="js/v3.js?v=20261222c"></script>
 <script>window.LI && window.LI.initHeader("terms");</script>
 <script src="js/lds-controls.js"></script>
 <script src="js/lds-datepick.js?v=20261219a"></script>
