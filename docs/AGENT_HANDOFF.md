@@ -1,5 +1,9 @@
 # Let's Insu (렛츠인슈) 에이전트 공통 인수인계 계약
 
+> **종류별 비교표·직접 받은 PDF (2026-12-22)**
+> - `fire.html`: 원본 `data/insu/compare_tables/home_fire.json`(요약서를 읽고 옮긴 값 + 원문 문구) → `build_compare_tables.py` 가 문구를 원문과 대조해 `data/site/cmptable/` 로 낸다. 원문에 없는 문구의 칸은 비운다.
+> - 자동 수집을 막는 보험사(메리츠화재)는 우회하지 않는다. 사람이 받은 PDF를 `import_manual_docs.py <파일·폴더·ZIP>` 로 넣으면 `data/insu/manual_text/` 에 텍스트가 남고 색인에 연결된다(먼저 `--dry-run`).
+
 > 이 문서는 Codex, Claude, Gemini 및 로컬 에이전트가 렛츠인슈 보험 약관·상담 데이터베이스를 이어서 운영하기 위한 단일 계약서입니다.
 
 ## 2026-12-22 품질 개선 5종 (계산·전환 비교·정확도·원문 인용·검색 노출)

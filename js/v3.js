@@ -315,6 +315,7 @@
     <div class="site-footer__links">
       <a href="${BASE}products.html">상품 탐색</a>
       <a href="${BASE}compare.html">스펙 비교</a>
+      <a href="${BASE}fire.html">주택화재보험 비교표</a>
       <a href="${BASE}cases.html">지급분쟁 사례</a>
       <a href="${BASE}rankings.html">순위·통계</a>
       <a href="${BASE}terms.html">가입일별 약관</a>

@@ -646,6 +646,7 @@
         ${plain.map(([l, f]) => row(l, cols.map((p, i) => td(p, i, f(p) || (p.doc ? none : noDoc))))).join("")}
         ${has.map(([l, f, k], n) => row(l, cols.map((p, i) => td(p, i, f(p) ? yes(p, k) : (p.doc ? none : noDoc))), n >= LIMIT)).join("")}
       </tbody></table></div>
+      ${c.table === "fire" ? `<a class="btn-v3 btn-v3--ghost btn-v3--sm" href="${ROOT}fire.html">주택화재보험 전체 비교표</a>` : ""}
       ${has.length > LIMIT ? `<button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="cmpMore">보장 ${has.length - LIMIT}개 더 보기</button>` : ""}
       ${price.length ? '<p class="pd-facts__note">보험료는 각 회사 요약서나 협회 비교공시에 실린 예시이며 조건이 서로 다릅니다. 금액만 놓고 비교하지 말고 칸 아래 조건을 함께 보세요.</p>' : ""}
       ${cols.some((p) => (p.price || {}).idx) ? '<p class="pd-facts__note">보험가격지수는 업계 평균을 100으로 놓은 값이라 조건이 달라도 참고할 수 있습니다. 범위로 적힌 것은 가입 유형에 따라 값이 다른 상품입니다.</p>' : ""}
