@@ -78,7 +78,10 @@ def get_policy_bundle(a: dict):
     for v in hit:
         docs = {}
         for kind, label in (("t", "policy_terms"), ("m", "business_method"), ("s", "product_summary")):
-            docs[label] = [{"url": u, "text_url": tx.get(u)} for u in (v.get("docs") or {}).get(kind, [])]
+            docs[label] = [
+                {"url": u, "text_url": tx.get(u)} if isinstance(u, str)
+                else {"url": u["u"], "method": "POST", "form": u["f"], "text_url": None}
+                for u in (v.get("docs") or {}).get(kind, [])]
         versions.append({"sale_start": v["s"], "sale_end": None if open_end(v) else v["e"], "status": v.get("st"), "documents": docs})
     return {
         "schema": "letsinsu.policy_bundle.v1", "insurer": p["in"], "product": p["n"], "product_key": k,

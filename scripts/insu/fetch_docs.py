@@ -27,6 +27,10 @@ from pathlib import Path
 
 import requests
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from robots_block import UA, RobotsGate, is_blocked  # noqa: E402
+from text_quality import MAX_TEXT, text_problem  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 PRODUCTS_DIR = DATA / "insu_products"
@@ -35,14 +39,11 @@ RAW_DIR = DATA / "insu" / "raw_documents"
 CHECKPOINT = DATA / "insu" / "document_checkpoint.json"
 NEW_DOCS = DATA / "insu" / "new_documents.json"
 
-UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 KIND_LABEL = {"policy_terms": "보험약관", "business_method": "사업방법서",
               "product_summary": "상품요약서", "product_description": "상품설명서"}
 KIND_WEIGHT = {"policy_terms": 120, "product_summary": 70, "business_method": 30,
                "product_description": 10}
 MAX_BYTES = 40_000_000
-MAX_TEXT = 150_000
 
 _lock = threading.Lock()
 
@@ -119,7 +120,7 @@ def build_candidates(checkpoint: dict, only_insurer: str | None) -> list[dict]:
                     url = doc.get("url")
                     if not url:
                         continue
-                    if url in checkpoint:
+                    if url in checkpoint or is_blocked(url):
                         continue
                     kind = doc.get("kind") or "unknown"
                     score = KIND_WEIGHT.get(kind, 20)
@@ -139,7 +140,7 @@ def build_candidates(checkpoint: dict, only_insurer: str | None) -> list[dict]:
                     })
         for doc in d.get("documents") or []:
             url = doc.get("url")
-            if not url or url in checkpoint:
+            if not url or url in checkpoint or is_blocked(url):
                 continue
             candidates.append({
                 "url": url, "insurer_id": iid, "insurer": insurer,
@@ -224,10 +225,11 @@ def extract_pdf_text(blob: bytes) -> tuple[str, str]:
     if _fitz is not None:
         try:
             doc = _fitz.open(stream=blob, filetype="pdf")
-            parts = []
+            parts, total = [], 0
             for page in doc:
                 parts.append(page.get_text() or "")
-                if sum(len(x) for x in parts) > MAX_TEXT:
+                total += len(parts[-1])
+                if total > MAX_TEXT:
                     break
             doc.close()
             text = "\n".join(parts)
@@ -239,10 +241,11 @@ def extract_pdf_text(blob: bytes) -> tuple[str, str]:
     try:
         from pypdf import PdfReader
         reader = PdfReader(io.BytesIO(blob))
-        parts = []
+        parts, total = [], 0
         for page in reader.pages:
             parts.append(page.extract_text() or "")
-            if sum(len(x) for x in parts) > MAX_TEXT:
+            total += len(parts[-1])
+            if total > MAX_TEXT:
                 break
         text = "\n".join(parts)
         if len(text.strip()) >= 80:
@@ -325,6 +328,8 @@ def fetch_one(s: requests.Session, cand: dict) -> dict:
             text, method = visible_html(blob), "html_text"
         low = len(text.strip()) < 400 or bool(re.search(
             r"doesn't work properly|Access Denied|403 Forbidden|페이지를 찾을 수|서비스 접근 제한", text[:800], re.I))
+        quality = text_problem(text)
+        low = low or quality is not None
         RAW_DIR.mkdir(parents=True, exist_ok=True)
         (RAW_DIR / f"{sha}.bin").write_bytes(blob)
         TEXT_DIR.mkdir(parents=True, exist_ok=True)
@@ -333,6 +338,7 @@ def fetch_one(s: requests.Session, cand: dict) -> dict:
         return {**cand, "status": "ok", "sha256": sha, "bytes": len(blob), "filename": name,
                 "format": "pdf" if is_pdf else "html", "extractor": method,
                 "text_chars": len(text), "low_value": low, "truncated": len(text) >= MAX_TEXT,
+                "text_quality": quality,
                 "content_type": content_type}
     except Exception as e:  # noqa: BLE001
         return {**cand, "status": "error", "error": str(e)[:200]}
@@ -355,7 +361,7 @@ def recheck_changed(s: requests.Session, checkpoint: dict, limit: int) -> int:
     if limit <= 0:
         return 0
     rows = [(u, v) for u, v in checkpoint.items()
-            if v.get("status") == "ok" and (v.get("etag") or v.get("last_modified"))]
+            if v.get("status") == "ok" and not is_blocked(u) and (v.get("etag") or v.get("last_modified"))]
     rows.sort(key=lambda kv: kv[1].get("at") or "")
     changed = checked = 0
     for url, meta in rows[:limit]:
@@ -406,6 +412,13 @@ def main() -> int:
     scale = 4 if args.backfill else 1
     cap = args.per_insurer * (4 if args.backfill else 1)
     chosen = pick(candidates, args.budget, cap, scale)
+    # 표에 없는 호스트도 받기 직전에 robots.txt 로 확인한다
+    gate = RobotsGate()
+    denied = [c for c in chosen if not gate.allowed(c["url"])]
+    if denied:
+        chosen = [c for c in chosen if c not in denied]
+        log(f"[robots] 금지 또는 확인 불가 {len(denied)}건 제외 · 보험사 "
+            + ", ".join(sorted({c["insurer"] or "" for c in denied})))
     s = requests.Session()
     s.headers.update({"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"})
     if args.recheck:
@@ -436,6 +449,7 @@ def main() -> int:
                         "source_url": res["url"], "source_system": res.get("source"),
                         "format": res.get("format"), "extractor": res.get("extractor"),
                         "text_chars": res.get("text_chars"), "low_value": res.get("low_value"),
+                        "truncated": res.get("truncated", False), "text_quality": res.get("text_quality"),
                         "bytes": res.get("bytes"),
                         "indexed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                     })

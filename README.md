@@ -102,7 +102,7 @@ python3 scripts/insu/run_daily_pipeline.py --backfill --budget 1200  # 초기 1�
 
 - **삼성화재 상품공시실** `POST /vh/data/VH.HDIF0103.do` — 판매중+판매중지 전 상품 2,910개·판매기간 9,638건,
   판매기간별 보험약관(file1)·사업방법서(file2)·상품요약서(file3).
-- **DB손해보험 상품목록 및 기초서류** `/insuPcPbanFindProductStep2~4_AX.do` — 상품 226개·판매기간 2,559건·기초서류 3종.
+- **DB손해보험 상품목록 및 기초서류** (2026-12-22 수집 중단: robots.txt 가 공시실 경로를 금지. 직전 카탈로그만 유지) `/insuPcPbanFindProductStep2~4_AX.do` — 상품 226개·판매기간 2,559건·기초서류 3종.
 - **생명보험협회 공시실 상품비교공시** `pub.insure.or.kr` — 생보 18개사 상품 1,181개, 판매일자별 상품요약서(`FileDown.do`).
 - **생명보험협회 소비자포털 표준약관** `consumer.insure.or.kr/info/standardTerms/list.do` — 개정일별 표준약관 PDF.
 - **막힌 원천(기록)**: 손해보험협회 공시실 `kpub.knia.or.kr`, 보험다모아 `e-insmarket.or.kr`은 해외 IP에서 접속이

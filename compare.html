@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261220d">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261222a">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 
@@ -142,7 +142,7 @@
 <div id="site-header"></div>
 <main id="app"><div class="container"><div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중"><span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></div></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261220b"></script>
+<script src="js/v3.js?v=20261222a"></script>
 <script>
 (function () {
   const { $, $$, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, tip, initHeader, logoHTML, insBrand, lockPicker, sampleGuard } = window.LI;
@@ -636,7 +636,7 @@
     const docCell = (d, kind, label) => {
       const url = latestDoc(d, [kind]);
       if (!url) return '<span class="cmpv-none">미확보</span>';
-      return `<a class="link-quiet" href="${esc(url)}" target="_blank" rel="noopener">${label} ${fmtNum(docsOf(d, kind))}건</a>`;
+      return window.LI.docLink(url, "link-quiet", `${label} ${fmtNum(docsOf(d, kind))}건`);
     };
     const r = (label, fn) => `<tr><th scope="row">${esc(label)}</th>${items.map((d) => `<td>${fn(d)}</td>`).join("")}</tr>`;
     return `<details class="cmpv-terms">

@@ -511,7 +511,33 @@
     const v = r.claim_count != null ? r.claim_count : r.claims != null ? r.claims : r.denominator != null ? r.denominator : r.n;
     return v == null ? null : Number(v);
   }
-  window.LI = { sampleGuard, payoutDenominator, errorHTML, $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, tip, icon, logoHTML, insBrand, brandFor, brandsReady, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id), motion, rollNumbers, bindPull, skel, likeBtn };
+  /* 공시 원문 링크. 문자열은 주소, {u,f} 는 POST 로만 열리는 공시실(메리츠·동양·미래에셋·처브) 문서다. */
+  function docUrl(doc) {
+    const raw = typeof doc === "string" ? doc : (doc || {}).u;
+    try { const x = new URL(raw, location.href); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch (e) { return ""; }
+  }
+  function docLink(doc, cls, inner, title) {
+    const url = docUrl(doc);
+    if (!url) return "";
+    const t = title ? ` title="${esc(title)}"` : "";
+    if (doc && doc.f) return `<button type="button" class="${cls}" data-post-doc="${esc(JSON.stringify(doc))}"${t}>${inner}</button>`;
+    return `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener"${t}>${inner}</a>`;
+  }
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest && e.target.closest("[data-post-doc]");
+    if (!btn) return;
+    const doc = JSON.parse(btn.dataset.postDoc), url = docUrl(doc);
+    if (!url) return;
+    const form = document.createElement("form");
+    form.method = "POST"; form.action = url; form.target = "_blank"; form.rel = "noopener"; form.hidden = true;
+    Object.entries(doc.f).forEach(([k, v]) => {
+      const i = document.createElement("input");
+      i.type = "hidden"; i.name = k; i.value = v; form.append(i);
+    });
+    document.body.append(form); form.submit(); form.remove();
+  });
+
+  window.LI = { docLink, sampleGuard, payoutDenominator, errorHTML, $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, tip, icon, logoHTML, insBrand, brandFor, brandsReady, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id), motion, rollNumbers, bindPull, skel, likeBtn };
 })();
 
 /* 서비스 워커 등록 — /insu/ 스코프. product/*.html 은 window.INSU_ROOT="../" 를 쓴다. */

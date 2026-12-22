@@ -13,9 +13,13 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from index_repair import quality_counts, repair, url_owners  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
@@ -110,6 +114,7 @@ def main() -> int:
             "truncated": d.get("truncated", False),
             "bytes": d.get("bytes"),
             "low_value": d.get("low_value", False),
+            "text_quality": d.get("text_quality"),
             "document_kinds": [kind] if kind else ["unclassified"],
             "insurer_id": d.get("insurer_id"),
             "insurer": d.get("insurer"),
@@ -144,7 +149,10 @@ def main() -> int:
         if (d.get("text_chars") or 0) < 800 and any(k in t for k in ("해외 접속 제한", "접속이 제한", "Access Denied", "페이지를 찾을 수", "오류 안내")):
             d["low_value"] = True
     fixed = fill_insurer_from_text(docs, providers)
-    if fixed:
+    repaired = repair(rows, url_owners())
+    if repaired:
+        print("색인 점검:", json.dumps(dict(repaired), ensure_ascii=False))
+    if fixed or repaired["insurer"]:
         rows = sorted(docs.values(), key=lambda d: (1 if not d.get("insurer") else 0,
                                                     d.get("insurer") or "",
                                                     d.get("product_name") or "",
@@ -175,6 +183,7 @@ def main() -> int:
             "with_insurer": sum(1 for d in rows if d.get("insurer")),
             "text_extracted": sum(1 for d in rows if d.get("text_chars")),
             "low_value": sum(1 for d in rows if d.get("low_value")),
+            **quality_counts(rows),
             "with_product": sum(1 for d in rows if d.get("product_name")),
             "total_text_chars": sum(d.get("text_chars") or 0 for d in rows),
             "kinds": dict(kinds),

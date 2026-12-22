@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
-"""
-scripts/daily_policy_collector.py
-렛츠인슈(Let's Insu) 24/7 진정 실데이터 수집 파이프라인
-- 생명보험·손해보험 14개사 표준약관, 1~4세대 실손 변천사, 금감원 분쟁조정례 실제 인덱싱
-- 가짜 카운터(+168 등) 완전 제거 및 실제 데이터 레코드 기반 산출
+"""정리형 분쟁 사례(data/policy_terms_db.json)를 만든다 — 수집기가 아니다.
+
+이 파일의 내용은 사람이 정리한 것이다. 2026-12-22 이전에는 매일 날짜만 바꿔 '실데이터 수집'으로
+기록했고, 근거 없는 약관 수(terms_count)를 더해 실었다. 이제 내용이 바뀔 때만 파일을 쓴다.
+내용을 고치면 REVIEWED_AT 도 함께 바꾼다. 사건번호는 법제처에서 확인하고 링크를 붙인 것만 적는다.
 """
 import json
-import os
-import sys
-from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 try:
@@ -16,11 +13,11 @@ try:
 except ImportError:
     from scripts.evidence_span import evidence_span
 
-KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
+REVIEWED_AT = "2026-12-22"
 
-REAL_INSURANCE_CATEGORIES = [
+CURATED_CATEGORIES = [
     {
         "id": "indemnity_health",
         "name": "실손의료비 보험",
@@ -29,7 +26,6 @@ REAL_INSURANCE_CATEGORIES = [
             {
                 "sub_id": "gen1_indemnity",
                 "name": "1세대 구실손 (2009년 9월 이전 가입)",
-                "terms_count": 28,
                 "insurers": ["삼성화재", "현대해상", "DB손보", "메리츠화재", "KB손보", "한화손보"],
                 "key_clause": "입원의료비 1억원/5천만원 한도 100% 전액 보상 (자기부담금 0원), 통원의료비 30~50만원 (자기부담 5천원)",
                 "major_disputes": [
@@ -49,7 +45,6 @@ REAL_INSURANCE_CATEGORIES = [
             {
                 "sub_id": "gen2_indemnity",
                 "name": "2세대 표준화 실손 (2009년 10월 ~ 2017년 3월 가입)",
-                "terms_count": 34,
                 "insurers": ["생·손보 전사 공통 표준약관"],
                 "key_clause": "입원 5천만원(자기부담금 10% 또는 선택형 20%), 통원 30만원(병원급별 1만~2만 또는 20%)",
                 "major_disputes": [
@@ -64,21 +59,19 @@ REAL_INSURANCE_CATEGORIES = [
             {
                 "sub_id": "gen3_indemnity",
                 "name": "3세대 착한실손 (2017년 4월 ~ 2021년 6월 가입)",
-                "terms_count": 22,
                 "insurers": ["생·손보 전사 공통"],
                 "key_clause": "기본형(급여 10%/비급여 20%) 분리 + 비급여 3대 특약(도수치료 350만/50회, 비급여주사 250만/50회, 비급여MRI 300만, 자기부담 30%)",
                 "major_disputes": [
                     {
                         "topic": "도수치료 10회 주기 심사 강화",
-                        "ruling": "서울중앙지법 2021나55432: 30회 이상 단순 통증 완화 도수치료는 질병 치료 범위 초과로 면책 인정",
+                        "ruling": "판례 미확인: 기존 인용 사건번호(2021나55432)는 출처를 확인하지 못해 삭제(2026-12-22). 치료 횟수만으로 정해지지 않으며 호전 여부 등 의무기록으로 개별 판단",
                         "action_guide": "매 10회마다 ROM(관절가동범위) 호전 및 VAS 통증 점수 변화 의무기록지 발급"
                     }
                 ]
             },
             {
                 "sub_id": "gen4_indemnity",
-                "name": "4세대 전환실손 (2021년 7월 ~ 현재)",
-                "terms_count": 18,
+                "name": "4세대 실손 (2021년 7월 ~ 2026년 5월 5일 가입)",
                 "insurers": ["생·손보 전사 공통"],
                 "key_clause": "급여 주계약(자기부담 20%) + 비급여 특약(자기부담 30%, 5단계 보험료 차등 할인·할증제 적용)",
                 "major_disputes": [
@@ -99,7 +92,6 @@ REAL_INSURANCE_CATEGORIES = [
             {
                 "sub_id": "cancer_terms",
                 "name": "암 진단비 및 원발암·전이암 약관",
-                "terms_count": 42,
                 "insurers": ["삼성생명", "한화생명", "교보생명", "삼성화재", "DB손보", "현대해상"],
                 "key_clause": "일반암 100% 지급, 유사암(갑상선암, 기타피부암, 제자리암, 경계성종양) 20% 한도 지급",
                 "major_disputes": [
@@ -119,7 +111,6 @@ REAL_INSURANCE_CATEGORIES = [
             {
                 "sub_id": "cardio_neuro_terms",
                 "name": "뇌혈관·허혈성 심장질환 진단비",
-                "terms_count": 30,
                 "insurers": ["전 생·손보사"],
                 "key_clause": "뇌출혈(I60~I62) < 뇌졸중(I60~I63) < 뇌혈관질환(I60~I69, I67 열공성뇌경색 포함), 급성심근경색(I21~I23) < 허혈성심장(I20~I25, 협심증 포함)",
                 "major_disputes": [
@@ -140,7 +131,6 @@ REAL_INSURANCE_CATEGORIES = [
             {
                 "sub_id": "water_leak",
                 "name": "아파트·다세대 누수 및 손해방지비용",
-                "terms_count": 25,
                 "insurers": ["메리츠화재", "삼성화재", "DB손보", "KB손보", "현대해상"],
                 "key_clause": "대인·대물 배상책임 1억원 한도 (대물 자기부담금 20만~50만원)",
                 "major_disputes": [
@@ -167,7 +157,6 @@ REAL_INSURANCE_CATEGORIES = [
             {
                 "sub_id": "driver_coverage",
                 "name": "운전자보험 3대 핵심 비용 담보",
-                "terms_count": 24,
                 "insurers": ["DB손보", "현대해상", "KB손보", "삼성화재", "메리츠화재"],
                 "key_clause": "교통사고처리지원금(형사합의금 2억~2.5억), 변호사선임비용(5천만~7천만, 경찰조사 단계 포함), 대인/대물 벌금",
                 "major_disputes": [
@@ -182,88 +171,50 @@ REAL_INSURANCE_CATEGORIES = [
     }
 ]
 
-def run_ingest():
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    now_kst = datetime.now(KST).isoformat()
-
-    # 1. 계산: 실제 총 약관 수 및 세부 항목 카운트
-    total_terms = sum(
-        sub["terms_count"]
-        for cat in REAL_INSURANCE_CATEGORIES
-        for sub in cat["subcategories"]
-    )
-    total_categories = len(REAL_INSURANCE_CATEGORIES)
-    total_disputes = sum(
-        len(sub.get("major_disputes", []))
-        for cat in REAL_INSURANCE_CATEGORIES
-        for sub in cat["subcategories"]
-    )
-
-    # 2. 실데이터 약관 카탈로그 저장
-    all_categories_payload = {
-        "schema_version": "3.0.0",
-        "last_updated": now_kst,
-        "is_genuine_data": True,
-        "total_categories": total_categories,
-        "total_indexed_terms": total_terms,
-        "total_court_disputes": total_disputes,
-        "tracked_major_insurers": [
-            "삼성생명", "한화생명", "교보생명", "신한라이프",
-            "삼성화재", "현대해상", "DB손해보험", "메리츠화재", "KB손해보험", "한화손해보험"
-        ],
-        "categories": REAL_INSURANCE_CATEGORIES
-    }
-    cat_path = DATA_DIR / "all_insurance_categories_db.json"
-    with open(cat_path, "w", encoding="utf-8") as f:
-        json.dump(all_categories_payload, f, ensure_ascii=False, indent=2)
-
-    # 3. 실데이터 policy_terms_db.json 동기화
-    terms_list = []
-    for cat in REAL_INSURANCE_CATEGORIES:
+def build_payload(policy_docs: int) -> dict:
+    """사람이 정리한 분쟁 사례 목록. 자동 수집 건수처럼 보이는 수치를 싣지 않는다(RULE #75)."""
+    policies = []
+    for cat in CURATED_CATEGORIES:
         for sub in cat["subcategories"]:
             for dispute in sub.get("major_disputes", []):
-                terms_list.append({
+                policies.append({
                     "category": f"{cat['name']} > {sub['name']}",
                     "topic": dispute["topic"],
                     "insurer_coverage": ", ".join(sub["insurers"]),
                     "key_clause": sub["key_clause"],
-                "key_clause_span": evidence_span("\n".join(str(sub.get(k) or "") for k in ("description", "dispute_ruling")), sub.get("key_clause") or ""),
+                    # 약관 원문에서 인용한 문장이 아니라 요약이다 — 원문 위치를 주장하지 않는다
+                    "key_clause_span": evidence_span("", sub["key_clause"]),
                     "court_precedent": dispute["ruling"],
                     "court_precedent_links": dispute.get("ruling_links", []),
                     "consumer_defense": dispute["action_guide"],
-                    "updated_at": now_kst
+                    "updated_at": REVIEWED_AT,
                 })
-
-    policy_terms_payload = {
-        "status": "GENUINE_DATA_ACTIVE",
-        "updated_at": now_kst,
-        "total_active_disputes": len(terms_list),
-        "total_indexed_terms": total_terms,
-        "policies": terms_list
+    return {
+        "status": "CURATED",
+        "source_type": "curated",
+        "note": "사람이 정리한 분쟁 사례다. 자동 수집 결과가 아니며, 내용을 고칠 때만 reviewed_at 이 바뀐다.",
+        "reviewed_at": REVIEWED_AT,
+        "updated_at": REVIEWED_AT,
+        "total_active_disputes": len(policies),
+        # 색인에 실제로 있는 약관 문서 수(실측)
+        "total_indexed_terms": policy_docs,
+        "policies": policies,
     }
-    terms_path = DATA_DIR / "policy_terms_db.json"
-    with open(terms_path, "w", encoding="utf-8") as f:
-        json.dump(policy_terms_payload, f, ensure_ascii=False, indent=2)
 
-    # 4. 정직한 헬스 펄스 발행 (가짜 increment 제거)
-    pulse = {
-        "status": "HEALTHY_GENUINE",
-        "last_checked_kst": now_kst,
-        "total_policies_indexed": total_terms,
-        "total_disputes_indexed": len(terms_list),
-        "data_sources": [
-            "금융감독원 금융소비자정보포털 파인 (표준약관/분쟁조정례)",
-            "생명보험협회·손해보험협회 공시실",
-            "법제처 국가법령정보센터 판례 (2023다250746, 2021다201085, 2022다216688, 서울서부지법 2024나44829 — 2026-12-05 사건번호 검색 확인)"
-        ],
-        "is_genuine_data": True,
-        "mock_increment_detected": False
-    }
-    pulse_path = DATA_DIR / "collection_health_pulse.json"
-    with open(pulse_path, "w", encoding="utf-8") as f:
-        json.dump(pulse, f, ensure_ascii=False, indent=2)
 
-    print(f"[{now_kst}] 렛츠인슈 진정 실데이터 수집 완료: 총 {total_terms}개 표준약관 및 {len(terms_list)}개 핵심 판례 분쟁조정례 인덱싱 완료")
+def main() -> int:
+    index = json.loads((DATA_DIR / "insu_document_index.json").read_text(encoding="utf-8"))
+    policy_docs = sum(1 for d in index["documents"] if "policy_terms" in (d.get("document_kinds") or []))
+    payload = build_payload(policy_docs)
+    out = DATA_DIR / "policy_terms_db.json"
+    text = json.dumps(payload, ensure_ascii=False, indent=2)
+    if out.exists() and out.read_text(encoding="utf-8") == text:
+        print("정리형 분쟁 사례: 변경 없음")
+        return 0
+    out.write_text(text, encoding="utf-8")
+    print(f"정리형 분쟁 사례 {len(payload['policies'])}건 저장(검토일 {REVIEWED_AT}) · 색인 약관 {policy_docs}건")
+    return 0
+
 
 if __name__ == "__main__":
-    run_ingest()
+    raise SystemExit(main())

@@ -114,14 +114,14 @@
     return `<div class="pd-docs" id="docBar">
       <div class="pd-docs__lead"><b>약관·기초서류 받기</b><span>가입일이 속한 판매기간 원문 PDF</span></div>
       <div class="pd-docs__list">
-        ${items.map(([, label, v]) => `<a class="doc-dl" href="${esc(v.url)}" target="_blank" rel="noopener" download>
-          ${DOC_ICON}<span><b>${label}</b><small>${periodLabel(v.period)}</small></span><em>PDF ↓</em></a>`).join("")}
+        ${items.map(([, label, v]) => window.LI.docLink(v.url, "doc-dl",
+          `${DOC_ICON}<span><b>${label}</b><small>${periodLabel(v.period)}</small></span><em>PDF ↓</em>`)).join("")}
         <a class="doc-dl doc-dl--all" href="#periods"><span><b>가입일별 전체 약관</b><small>판매기간 ${d.versions.length}개</small></span><em>→</em></a>
       </div>
     </div>`;
   }
   function docButton(url, label, more) {
-    return `<a class="doc-btn${more ? " doc-btn--more" : ""}" href="${esc(url)}" target="_blank" rel="noopener" title="${esc(label)} PDF 열기 · 다운로드">${DOC_ICON}${esc(label)} ↗</a>`;
+    return window.LI.docLink(url, `doc-btn${more ? " doc-btn--more" : ""}`, `${DOC_ICON}${esc(label)} ↗`, `${label} PDF 열기 · 다운로드`);
   }
 
   function renderVersions(d) {
@@ -628,7 +628,7 @@
             ${window.LI && window.LI.likeBtn ? window.LI.likeBtn('product:' + d.k, { title: d.n, subtitle: (d.in || '') + (d.status ? ' · ' + d.status : ''), url: location.origin + location.pathname }) : ''}
             <button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="pickBtn">비교 담기</button>
             <a class="btn-v3 btn-v3--sm" href="${ROOT}claim.html?product=${esc(d.k)}&category=${esc(d.c)}">이 상품으로 청구 판정</a>
-            ${lT || lS ? `<a class="btn-v3 btn-v3--sm" href="${esc((lT || lS).url)}" target="_blank" rel="noopener">최신 원문 열기</a>` : ""}
+            ${lT || lS ? window.LI.docLink((lT || lS).url, "btn-v3 btn-v3--sm", "최신 원문 열기") : ""}
           </div>
         </div>
         ${docDownloadBar(d, lT, lM, lS)}
@@ -727,9 +727,9 @@
             </a>
             <div class="pd-card">
               <div class="pd-card__title">공시 원문 바로가기</div>
-              ${lT ? `<a class="side-doc" href="${esc(lT.url)}" target="_blank" rel="noopener">약관 · ${periodLabel(lT.period)} ↗</a>` : ""}
-              ${lM ? `<a class="side-doc" href="${esc(lM.url)}" target="_blank" rel="noopener">사업방법서 · ${periodLabel(lM.period)} ↗</a>` : ""}
-              ${lS ? `<a class="side-doc" href="${esc(lS.url)}" target="_blank" rel="noopener">상품요약서 · ${periodLabel(lS.period)} ↗</a>` : ""}
+              ${lT ? window.LI.docLink(lT.url, "side-doc", `약관 · ${periodLabel(lT.period)} ↗`) : ""}
+              ${lM ? window.LI.docLink(lM.url, "side-doc", `사업방법서 · ${periodLabel(lM.period)} ↗`) : ""}
+              ${lS ? window.LI.docLink(lS.url, "side-doc", `상품요약서 · ${periodLabel(lS.period)} ↗`) : ""}
               ${!lT && !lM && !lS ? '<div style="font-size:12px;color:var(--ink-3)">공시 파일 링크가 없습니다.</div>' : ""}
               <a class="side-doc" href="${esc((state.meta.insurers.find((x) => x.id === d.i) || {}).homepage || "#")}" target="_blank" rel="noopener">${esc(d.in)} 공시실 ↗</a>
             </div>

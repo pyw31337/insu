@@ -47,6 +47,12 @@ if out.exists():
         pass
 increment = max(0, external_fetched - int(prev_ext)) if isinstance(prev_ext, (int, float)) else external_fetched
 
+# 품질 이슈는 색인에 표시된 실제 건수다(index_repair.py 가 매일 다시 센다).
+_docs = json.loads(docs_path.read_text(encoding="utf-8")).get("documents") or [] if docs_path.exists() else []
+truncated_docs = sum(1 for d in _docs if d.get("truncated"))
+unreadable_docs = sum(1 for d in _docs if d.get("text_quality"))
+quality_issues = truncated_docs + unreadable_docs
+
 result = {
     "schema": "lets_observability_v1",
     "run_id": f"insu-{now.strftime('%Y%m%dT%H%M%SZ')}",
@@ -67,9 +73,11 @@ result = {
             "detail": "Official insurer document index & law precedent/bill cross-links",
         },
         "quality": {
-            "status": "success",
-            "quality_issue_count": 0,
-            "detail": "External live FSS/law counts separated from curated policy ledger",
+            "status": "partial" if quality_issues else "success",
+            "quality_issue_count": quality_issues,
+            "truncated_docs": truncated_docs,
+            "unreadable_docs": unreadable_docs,
+            "detail": "Documents whose extracted text is cut off, garbled or empty",
         },
         "publish": {"status": "success", "artifact": True},
     },
@@ -90,7 +98,7 @@ result = {
         "live_intel": hashlib.sha256(intel_path.read_bytes()).hexdigest() if intel_path.exists() else "",
         "docs_index": hashlib.sha256(docs_path.read_bytes()).hexdigest() if docs_path.exists() else "",
     },
-    "note": "External FSS advisories, 32 insurer disclosure portals, 260 extracted policy documents, and Let's Law insurance cross-links separated from curated ledger.",
+    "note": "External FSS advisories, insurer disclosure documents, and Let's Law insurance cross-links separated from curated ledger.",
 }
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

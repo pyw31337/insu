@@ -31,7 +31,7 @@ from fetch_docs import (CHECKPOINT, NEW_DOCS, UA, load_json,  # noqa: E402
                         RAW_DIR, TEXT_DIR)
 
 MAX_BYTES = 25_000_000
-MAX_TEXT = 150_000
+from text_quality import MAX_TEXT  # noqa: E402 — 약관을 중간에서 자르지 않는다
 FETCH_TIMEOUT = 35
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -164,7 +164,7 @@ def pdf_text_fast(blob: bytes) -> tuple[str, str]:
             for page in doc:
                 parts.append(page.get_text())
                 total += len(parts[-1])
-                if total > MAX_TEXT or len(parts) >= 80:
+                if total > MAX_TEXT:
                     break
             doc.close()
             text = "\n".join(parts)
