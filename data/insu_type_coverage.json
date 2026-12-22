@@ -1,7 +1,7 @@
 {
  "schema": "letsinsu.type_coverage.v2",
- "updated_at": "2026-12-22T06:55:58+00:00",
- "source_updated_at": "2026-12-22T06:55:57+00:00",
+ "updated_at": "2026-12-22T11:11:26+00:00",
+ "source_updated_at": "2026-12-22T11:11:25+00:00",
  "population": {
   "basis": "screen_products",
   "source": "data/site/list/all.json",
@@ -18,8 +18,8 @@
   "categorized": 4004,
   "other": 1730,
   "versions": 37344,
-  "documents": 8952,
-  "indexed_docs": 8793,
+  "documents": 8962,
+  "indexed_docs": 8803,
   "insurers": 29
  },
  "categories": [
@@ -825,7 +825,7 @@
    "short": "운전자",
    "products": 184,
    "versions": 1119,
-   "documents": 592,
+   "documents": 593,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -970,6 +970,16 @@
    ],
    "doc_samples": [
     {
+     "insurer": "메리츠화재",
+     "title": "무배당 메리츠 운전자 상해 종합보험2610 · 보험약관 · 2026-10-30",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/main/data/insu/manual_text/0449b7f5198ec50c8d7f94c8d408edd0723b50ffe8f2e5a0d818869282dc1aec.txt",
+     "source_url": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do",
+     "text_chars": 1325775,
+     "indexed_at": "2026-12-22T06:55:39+00:00"
+    },
+    {
      "insurer": "현대해상",
      "title": "하이운전자종합보험 · 보험약관 · 2026-03-01",
      "kind": "policy_terms",
@@ -1038,16 +1048,6 @@
      "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20261030_16122_2.pdf",
      "text_chars": 1505,
      "indexed_at": "2026-12-15T04:49:13+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "KB스마트운전자보험 · 사업방법서 · 2026-01-01",
-     "kind": "business_method",
-     "kind_label": "사업방법서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/156e6a102e084206f0fcaef2c086ecb1e4dd631a7ce84aac62edd987b4dab8cc.txt",
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20260101_15506_2.pdf",
-     "text_chars": 1578,
-     "indexed_at": "2026-12-15T04:48:17+00:00"
     }
    ]
   },
@@ -3991,7 +3991,7 @@
    "short": "화재·재물",
    "products": 117,
    "versions": 1376,
-   "documents": 476,
+   "documents": 485,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -4136,84 +4136,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "현대해상",
-     "title": "하이아파트단체종합보험 · 보험약관 · 2026-01-01",
+     "insurer": "DB손해보험",
+     "title": "주택·온실 풍수해·지진재해보험(Ⅰ) · 보험약관 · 2026-01-01",
      "kind": "policy_terms",
      "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/ce68b0a627550782e2e078444d0f58c64faa53277ce297eb9e6d7a8fca34ec2e.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/f9a45f5eca446467a46a77a802d0de72.pdf",
-     "text_chars": 120782,
-     "indexed_at": "2026-12-15T22:25:48+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/main/data/insu/manual_text/e391aec2050cbda882e51aaf3102120f8a31ff603fd1f9ae7ab6934722836551.txt",
+     "source_url": "https://www.idbins.com/cYakgwanDown.do?FilePath=InsProduct/20260101_%EC%A3%BC%ED%83%9D%C2%B7%EC%98%A8%EC%8B%A4%20%ED%92%8D%EC%88%98%ED%95%B4%C2%B7%EC%A7%80%EC%A7%84%EC%9E%AC%ED%95%B4%EB%B3%B4%ED%97%98%28%E2%85%A0%29_%EB%B3%B4%ED%97%98%EC%95%BD%EA%B4%80%28%EC%9D%B8%EC%87%84%ED%8F%BC%29.pdf",
+     "text_chars": 113696,
+     "indexed_at": "2026-12-22T06:56:17+00:00"
     },
     {
-     "insurer": "현대해상",
-     "title": "하이단체주택종합보험 · 보험약관 · 2026-03-01",
+     "insurer": "메리츠화재",
+     "title": "주택∙온실 풍수해·지진재해보험(Ⅰ) · 상품요약서 · 2026-07-20",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/main/data/insu/manual_text/a72f2ed1f57853f4fddaddd6dcef3b01fca4f1bfb703ec325bceeb642eaca92a.txt",
+     "source_url": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do",
+     "text_chars": 3898,
+     "indexed_at": "2026-12-22T06:55:39+00:00"
+    },
+    {
+     "insurer": "메리츠화재",
+     "title": "주택∙온실 풍수해·지진재해보험(Ⅰ) · 보험약관 · 2026-07-20",
      "kind": "policy_terms",
      "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f24a35d62e9b9074aa902f32e3b2e8cf6008d3c3b572d630f62d32b28fd834f5.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202603/0db043009d26fbde642e9a37693e3b5e.pdf",
-     "text_chars": 141219,
-     "indexed_at": "2026-12-15T22:16:36+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/main/data/insu/manual_text/384d2af8ebec4da33e5610c40e9789effb4d08f0ba9fa98b0f3461f054669ed0.txt",
+     "source_url": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do",
+     "text_chars": 93341,
+     "indexed_at": "2026-12-22T06:55:39+00:00"
     },
     {
-     "insurer": "현대해상",
-     "title": "하이단체주택종합보험 · 보험약관 · 2026-01-01",
+     "insurer": "메리츠화재",
+     "title": "주택종합보험(2016) · 상품요약서 · 2026-07-20",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/main/data/insu/manual_text/f1404fcafe4adfa2ae37c7005e1c374730efd81ac6767f01ce1d7b96e4661fff.txt",
+     "source_url": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do",
+     "text_chars": 2689,
+     "indexed_at": "2026-12-22T06:55:39+00:00"
+    },
+    {
+     "insurer": "메리츠화재",
+     "title": "주택종합보험(2016) · 보험약관 · 2026-07-20",
      "kind": "policy_terms",
      "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/1a532632e8bbb47373a8f70c83d14702ea1b230d2e4374284f2ba5299f11bcac.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/14db7cea5a0963650b6b40660eaec925.pdf",
-     "text_chars": 131508,
-     "indexed_at": "2026-12-15T22:16:15+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/main/data/insu/manual_text/81b577fa43b5399da9ed44f014655650c0e8d10770b64d99544408540732f054.txt",
+     "source_url": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do",
+     "text_chars": 100774,
+     "indexed_at": "2026-12-22T06:55:39+00:00"
     },
     {
-     "insurer": "현대해상",
-     "title": "주택화재보험 · 보험약관 · 2026-01-01",
+     "insurer": "메리츠화재",
+     "title": "주택화재보험 · 상품요약서 · 2026-07-20",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/main/data/insu/manual_text/5fe255ff03c440625470ee679ad6220a6885c4676b339f3711c2bcb9b85b86ca.txt",
+     "source_url": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do",
+     "text_chars": 2439,
+     "indexed_at": "2026-12-22T06:55:39+00:00"
+    },
+    {
+     "insurer": "메리츠화재",
+     "title": "주택화재보험 · 보험약관 · 2026-07-20",
      "kind": "policy_terms",
      "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/b9acf5c0f761b13ccaf31492a3298fbad054e522039d57970c3b510d807662b4.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/16acdacf0b3ee0e06d612e485f60923d.pdf",
-     "text_chars": 111521,
-     "indexed_at": "2026-12-15T22:11:30+00:00"
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/main/data/insu/manual_text/2164bc6bb7c9cbef9d38725be95d60b7677f94334fa3ef3a21c0599c5e709489.txt",
+     "source_url": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do",
+     "text_chars": 109608,
+     "indexed_at": "2026-12-22T06:55:39+00:00"
     },
     {
-     "insurer": "현대해상",
-     "title": "주택ㆍ온실 풍수해·지진재해보험（I）(구 주택ㆍ온실 풍수해보험（I）) · 보험약관 · 2026-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/fd422124f09840b7cc523ab214ed8cdbaa580f4471994482b3259652f527e399.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/1fa41ee6ab49ee3b7a9e2039b2eacf5e.pdf",
-     "text_chars": 46961,
-     "indexed_at": "2026-12-15T22:09:47+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "전기차화재안심보험 · 보험약관 · 2026-08-19",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/0b0650d9c8e6344a961f84367d7bc06157d0f923db1a302a05daedeb8ae27b73.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/7e30e7c6059c20ab20a381af07c9cfdb.pdf",
-     "text_chars": 42152,
-     "indexed_at": "2026-12-15T22:09:22+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "전기차화재안심보험 · 보험약관 · 2026-07-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/ac243626f917f1efc57e99a6ff4e6d769cac3ba1f881344497a98e7cfce6150b.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/b8fdda55509bd2af544699ba749f06a6.pdf",
-     "text_chars": 39823,
-     "indexed_at": "2026-12-15T22:09:10+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "실손보상 온실 풍수해보험(Ⅴ) · 사업방법서 · 2021-08-01",
-     "kind": "business_method",
-     "kind_label": "사업방법서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/b8e0c3bdddbc2f07cb13e826d3cab0894839579305c34c8dc1265d5056f07d58.txt",
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=20210801_17387_2.pdf",
-     "text_chars": 1556,
-     "indexed_at": "2026-12-15T04:50:05+00:00"
+     "insurer": "메리츠화재",
+     "title": "훼밀리주택화재보험 · 상품요약서 · 2026-07-20",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://raw.githubusercontent.com/pyw31337/insu/main/data/insu/manual_text/4470c877a3450cb18865e78045d2d8cd7ad794f634daf2c1df8dbffeb8736a45.txt",
+     "source_url": "https://www.meritzfire.com/disclosure/product-announcement/product-list.do",
+     "text_chars": 2465,
+     "indexed_at": "2026-12-22T06:55:39+00:00"
     }
    ]
   }
