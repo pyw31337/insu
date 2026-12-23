@@ -80,7 +80,7 @@
           layout:"list",
           selected:cur,
           trigger:e.currentTarget,
-          options:FILTERS.map(([k,l])=>({value:k,label:k==="all"?"전체 상태":l})),
+          options:FILTERS.map(([k,l])=>({value:k,label:k==="all"?"전체 상태":l,count:fmtNum(data.insurers.filter(r=>k==="all"||(k==="has"&&r.has_products)||(k==="collected"&&r.terms_status==="collected")||(k==="gap"&&(!r.has_products||r.terms_status!=="collected"))).length)})),
           onSelect:(val)=>{cur=val;render();},
         });
       });
