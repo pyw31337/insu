@@ -208,7 +208,13 @@
         layout: "list",
         selected: state.src,
         trigger: e.currentTarget,
-        options: SRC.map(([l, v]) => ({ value: v, label: v ? l : "전체 출처" })),
+        options: SRC.map(([l, v]) => {
+            /* 출처를 뺀 나머지 조건(검색·보종)을 적용한 실제 건수 */
+            const q = state.q.trim().toLowerCase();
+            const n = state.data.cases.filter((c) => (!v || c.source === v) && (!state.cat || c.category === state.cat) &&
+              (!q || (`${c.title} ${(c.tags || []).join(" ")} ${c.summary} ${c.issue} ${c.court || ""} ${c.case_no || ""}`.toLowerCase().includes(q)))).length;
+            return { value: v, label: v ? l : "전체 출처", count: fmtNum(n) };
+          }),
         onSelect: (val) => {
           state.src = val; state.limit = 40;
           $$("[data-src]").forEach((x) => x.classList.toggle("is-on", x.dataset.src === val));

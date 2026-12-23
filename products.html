@@ -48,12 +48,8 @@
 /* 작은 화면(640px 이하)에서만 판매 상태 배지 강화 (사용성 3차 개선 2026-12-11).
    데스크톱은 badge-v3 알약(점 표시 포함)이 이미 또렷하지만, 작은 화면은
    .product-row__side가 숨고 .m-status 일반 텍스트만 남아 배지가 약하다.
-   카드 좌측에 색 띠를 두고 상태 텍스트를 알약으로 바꾼다. */
+   상태 텍스트를 알약으로 바꾼다. 카드 좌측 색 띠는 2026-12-23 요청으로 제거했다. */
 @media (max-width: 640px) {
-  .product-row.is-live, .product-row.is-off { position: relative; }
-  .product-row.is-live::before, .product-row.is-off::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; }
-  .product-row.is-live::before { background: var(--positive); }
-  .product-row.is-off::before { background: var(--ink-3); }
   .m-status { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 700; }
   .m-status.is-on { background: var(--positive); color: #fff; }
   .m-status:not(.is-on) { background: var(--muted); color: var(--ink); }
@@ -147,6 +143,18 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+}
+
+/* 모바일(<=767px) 상품 카드: 보험사 로고를 좌측 열에서 상품명 위로 옮겨 가로폭을 내용에 쓴다 (2026-12-23). */
+@media (max-width: 767px) {
+  .product-row { grid-template-columns: minmax(0, 1fr) !important; column-gap: 0; row-gap: 6px; padding-left: 0; padding-right: 0; }
+  .product-row__logo { grid-column: 1; justify-self: start; display: flex; align-items: center; height: 20px; }
+  .product-row__logo .logo, .product-row__logo img, .product-row__logo .logo-fallback { width: auto; max-width: 96px; height: 20px; max-height: 20px; }
+  .product-row__logo .logo { display: inline-flex; align-items: center; justify-content: flex-start; }
+  .product-row__logo .logo-img { width: auto; max-width: 96px; height: 20px; object-fit: contain; object-position: left center; }
+  .product-row__logo .logo-fallback { width: auto; padding: 0 6px; }
+  .product-row__main { grid-column: 1; }
+  .prod-skel__row { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 <link rel="stylesheet" href="css/mobile-320-p1p2.css?v=20261222s">
@@ -405,11 +413,15 @@
         layout: "list",
         selected: state.status,
         trigger: mStatusBtn,
-        options: [
-          { value: "전체", label: "전체 상태" },
-          { value: "판매중", label: "판매중" },
-          { value: "판매중지", label: "판매중지" },
-        ],
+        options: (() => {
+          /* 다른 조건(검색·보험사·구획·정보 필터)은 유지하고 상태만 바꿔 실제 건수를 센다. */
+          const c = (st) => fmtNum(matchRows({ ...state, status: st }).length);
+          return [
+            { value: "전체", label: "전체 상태", count: c("전체") },
+            { value: "판매중", label: "판매중", count: c("판매중") },
+            { value: "판매중지", label: "판매중지", count: c("판매중지") },
+          ];
+        })(),
         onSelect: (val) => {
           state.status = val; state.shown = PAGE;
           $$("[data-status]").forEach((x) => x.classList.toggle("is-on", x.dataset.status === val));
