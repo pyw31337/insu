@@ -27,7 +27,7 @@ class Fake:
     def request(self, url, **k):
         self.urls.append(url)
         if self.err: raise self.err
-        return 200, {}, b"%PDF" + url.encode()
+        return 200, {}, b"%PDF-1.7 " + url.encode()
 
 
 ARGS = argparse.Namespace(stage=None, limit=0, interval=0, min_free_gb=0)
@@ -49,6 +49,19 @@ def test_block_stops_at_once_and_is_retried_later(tmp_path, monkeypatch):
     assert m.run_insurer("insurer-001", ARGS, threading.Event(), c)["멈춤"] == 1
     assert len(c.urls) == 1
     assert m.run_insurer("insurer-001", ARGS, threading.Event(), Fake()) == {"받음": 2}
+
+
+def test_empty_file_skipped_but_two_in_a_row_stop(tmp_path, monkeypatch):
+    m, _ = load(tmp_path, monkeypatch)
+
+    class Seq(Fake):
+        def __init__(self, blobs): super().__init__(); self.blobs = blobs
+        def request(self, url, **k): self.urls.append(url); return 200, {}, self.blobs.pop(0)
+
+    assert m.run_insurer("insurer-001", ARGS, threading.Event(), Seq([b"", b"\r\n%PDF-1.4 x"])) == {"실패": 1, "받음": 1}
+    (tmp_path / "state/insurer-001.jsonl").unlink()
+    got = m.run_insurer("insurer-001", ARGS, threading.Event(), Seq([b"", b""]))
+    assert got == {"실패": 2, "멈춤": 1}
 
 
 def test_never_targets_blocked_or_vault(tmp_path, monkeypatch):
