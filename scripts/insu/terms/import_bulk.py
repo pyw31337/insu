@@ -2,6 +2,8 @@
 """대량 수집(bulk_fetch.py) 결과를 사이트 색인에 넣는다.
 
 - 판매 중인 상품 가운데 요약서가 아직 없는 것만, 상품마다 가장 최근 판매분 1건을 고른다.
+- --kind method: 요약서도 사업방법서도 없는 상품에 사업방법서를 넣는다. 여러 상품이 한 문서를 같이 쓰면
+  다른 상품의 가입연령이 붙을 수 있으므로 한 상품만 쓰는 문서로 제한한다.
 - 텍스트는 data/insu/text_packs/<이름>.tar.xz 한 묶음으로 저장소에 둔다. R2 쓰기 열쇠가 없는 기기에서도
   재생성 작업이 읽을 수 있게 하기 위해서다(pull_archive.py 가 먼저 풀어 쓴다). PDF 는 저장소에 넣지 않는다.
 - 여러 번 실행해도 이미 색인에 있는 문서는 다시 넣지 않는다.
@@ -30,6 +32,7 @@ from text_quality import text_problem  # noqa: E402
 INDEX = DATA / "insu_document_index.json"
 PACKS = DATA / "insu" / "text_packs"
 ORIGIN = "terms-bulk"
+KINDS = {"summary": ("상품요약서", "product_summary"), "method": ("사업방법서", "business_method")}
 
 
 def norm(s: str) -> str:
@@ -44,11 +47,12 @@ def rows_of(path: Path):
             continue
 
 
-def pick(state_dir: Path, catalogs: Path, docs: list[dict]) -> list[tuple[dict, dict, dict]]:
-    """[(카탈로그, 버전, 수집 기록)] — 요약서가 없는 판매 중 상품의 최신 요약서."""
+def pick(state_dir: Path, catalogs: Path, docs: list[dict], kind: str = "summary") -> list[tuple[dict, dict, dict]]:
+    """[(카탈로그, 버전, 수집 기록)] — 해당 문서가 없는 판매 중 상품의 최신 문서."""
+    covered = ("product_summary",) if kind == "summary" else ("product_summary", "business_method")
     shas = {d.get("sha256") for d in docs}
     has = {(d.get("insurer_id"), norm(d.get("product_name"))) for d in docs
-           if d.get("doc_kind") == "product_summary" and not d.get("low_value")}
+           if d.get("doc_kind") in covered and not d.get("low_value")}
     out, used = [], set()
     for f in sorted(state_dir.glob("insurer-*.jsonl")):
         cp = catalogs / f.name.replace(".jsonl", ".json")
@@ -57,15 +61,21 @@ def pick(state_dir: Path, catalogs: Path, docs: list[dict]) -> list[tuple[dict, 
         cat = json.loads(cp.read_text(encoding="utf-8"))
         ver = {v["id"]: v for v in cat["versions"]}
         best: dict[str, tuple[dict, dict]] = {}
+        users: dict[str, set] = {}      # 문서 → 그 문서를 쓰는 상품(판매중지 포함)
         for r in rows_of(f):
             v = ver.get(r.get("id"))
-            if not r.get("sha256") or r["kind"] != "summary" or not v or not v.get("on_sale"):
+            if not r.get("sha256") or r["kind"] != kind or not v:
                 continue
             k = norm(v["product_name"])
+            users.setdefault(r["sha256"], set()).add(k)
+            if not v.get("on_sale"):
+                continue
             if k not in best or (v.get("sale_start") or "") > (best[k][0].get("sale_start") or ""):
                 best[k] = (v, r)
         for k, (v, r) in sorted(best.items()):
             if (cat["insurer_id"], k) in has or r["sha256"] in shas or r["sha256"] in used:
+                continue
+            if kind == "method" and len(users[r["sha256"]]) > 1:
                 continue
             used.add(r["sha256"])
             out.append((cat, v, r))
@@ -74,13 +84,14 @@ def pick(state_dir: Path, catalogs: Path, docs: list[dict]) -> list[tuple[dict, 
 
 def entry(cat: dict, v: dict, r: dict, text: str, pack: str) -> dict:
     sha = r["sha256"]
-    url, _, _, fname = resolve((cat.get("base") or "").rstrip("/"), v["docs"]["summary"])
+    label, dkind = KINDS[r["kind"]]
+    url, _, _, fname = resolve((cat.get("base") or "").rstrip("/"), v["docs"][r["kind"]])
     return {
-        "sha256": sha, "title": f"{v['product_name']} · 상품요약서 · {v.get('sale_start') or ''}",
+        "sha256": sha, "title": f"{v['product_name']} · {label} · {v.get('sale_start') or ''}",
         "file_name": fname, "format": "pdf", "extractor": "pdftotext", "text_chars": len(text), "truncated": False,
-        "bytes": r["bytes"], "low_value": False, "document_kinds": ["product_summary"],
+        "bytes": r["bytes"], "low_value": False, "document_kinds": [dkind],
         "insurer_id": cat["insurer_id"], "insurer": cat["insurer"], "product_name": v["product_name"],
-        "product_code": v.get("product_code"), "product_group": "", "doc_kind": "product_summary",
+        "product_code": v.get("product_code"), "product_group": "", "doc_kind": dkind,
         "sale_start": v.get("sale_start") or "", "sale_end": v.get("sale_end"), "version_status": "판매중",
         "source_url": url, "source_system": f"{cat['insurer']} 상품공시실", "fetched_at": r["at"],
         "indexed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "origin": ORIGIN,
@@ -105,6 +116,7 @@ def main() -> int:
     ap.add_argument("--store", type=Path, required=True)
     ap.add_argument("--name", required=True)
     ap.add_argument("--catalogs", type=Path, default=CATALOG_DIR)
+    ap.add_argument("--kind", choices=list(KINDS), default="summary")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     pack = PACKS / f"{a.name}.tar.xz"
@@ -113,7 +125,7 @@ def main() -> int:
         return 1
     idx = json.loads(INDEX.read_text(encoding="utf-8"))
     texts, new, bad = {}, [], 0
-    for cat, v, r in pick(a.store / "state", a.catalogs, idx["documents"]):
+    for cat, v, r in pick(a.store / "state", a.catalogs, idx["documents"], a.kind):
         raw = a.store / "raw" / f"{r['sha256']}.pdf"
         if raw.exists() and hashlib.sha256(raw.read_bytes()).hexdigest() != r["sha256"]:
             print(f"원본 해시가 다름, 건너뜀: {r['sha256']}")
@@ -125,7 +137,7 @@ def main() -> int:
             continue
         texts[r["sha256"]] = text
         new.append(entry(cat, v, r, text, pack.name))
-    print(f"새 요약서 {len(new)}건 · 제외 {bad}건 · 텍스트 {sum(map(len, texts.values())):,}자")
+    print(f"새 {KINDS[a.kind][0]} {len(new)}건 · 제외 {bad}건 · 텍스트 {sum(map(len, texts.values())):,}자")
     if a.dry_run or not new:
         return 0
     write_pack(pack, texts)

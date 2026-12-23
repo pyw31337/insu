@@ -131,8 +131,8 @@
     const label = DOC_LABEL[kindCode] || kindCode;
     const list = (d.summary_docs || []).filter((x) => x.pdf && x.kind === label);
     if (!list.length) return null;
-    if (saleStart) return list.find((x) => (x.date || "").slice(0, 10) === saleStart.slice(0, 10)) || null;
-    return list[0];
+    if (!saleStart) return null;   // 날짜를 모르는 판매기간에 다른 기간의 PDF를 붙이지 않는다
+    return list.find((x) => (x.date || "").slice(0, 10) === saleStart.slice(0, 10)) || null;
   }
 
   function docButton(url, label, more, localPdf) {
@@ -321,7 +321,7 @@
           const extra = order.reduce((n, k) => n + docs[k].length - 1, 0);
           const isMatched = m && m.idx === idx;
           const matchCls = isMatched ? (m.kind === "exact" ? " is-matched" : " is-fallback") : "";
-          const matchTag = isMatched ? `<span class="badge-v3 badge-v3--match">${m.kind === "exact" ? "가입일 일치" : "직전 기간 참고"}</span>` : "";
+          const matchTag = isMatched ? `<span class="badge-v3 badge-v3--match">${({ exact: "가입일 일치", before: "가장 이른 기간", after: "가장 최근 기간" })[m.kind] || "직전 기간 참고"}</span>` : "";
           return `<div class="tl-row${matchCls}" data-period-idx="${idx}">
             <div class="tl-row__period">${periodLabel(v)}${extra ? `<small>문서 ${extra + order.length}건</small>` : ""}</div>
             <div class="tl-row__status"><span class="badge-v3 ${v.st === "판매중" ? "badge-v3--on" : "badge-v3--off"}">${esc(v.st || "—")}</span>${matchTag}</div>
