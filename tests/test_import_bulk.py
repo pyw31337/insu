@@ -26,7 +26,7 @@ def setup(tmp_path, monkeypatch):
     (cats / "insurer-001.json").write_text(json.dumps({"insurer_id": "insurer-001", "insurer": "시험", "base": "https://e.kr", "versions": V}))
     (store / "state/insurer-001.jsonl").write_text("\n".join(map(json.dumps, S)) + '\n{"id": "잘')
     index = tmp_path / "index.json"
-    index.write_text(json.dumps({"documents": [{"sha256": "x", "insurer_id": "insurer-001", "product_name": "나보험", "doc_kind": "product_summary"}]}))
+    index.write_text(json.dumps({"documents": [{"sha256": "x", "insurer_id": "insurer-001", "insurer": "시험", "product_name": "나보험", "doc_kind": "product_summary"}]}))
     monkeypatch.setattr(m, "INDEX", index)
     monkeypatch.setattr(e, "INDEX", index)
     monkeypatch.setattr(m, "PACKS", tmp_path / "packs")
