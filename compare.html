@@ -290,42 +290,46 @@
     try { localStorage.setItem("insu.picked", JSON.stringify(state.ids)); localStorage.setItem("insu.pickedCat", state.catId); } catch (e) { /* ignore */ }
   }
 
+  /* 보종 성격과 맞지 않는 담보 계열은 비교표에서 제외한다(예: 화재·재물보험에 수술·입원·암 담보 혼입 방지). */
+  const CAT_EXCLUDE_FAMILIES = {
+    fire_property: new Set(["cancer", "brain_heart", "surgery", "hospital", "dental", "care", "indemnity"]),
+    civil_liability: new Set(["cancer", "brain_heart", "surgery", "hospital", "dental", "care", "indemnity"]),
+  };
+
   function autoPick() {
-    /* 추천 비교군: 사용자가 고른 상품이 없을 때만, 이 보종에서 보장표가 많이 읽힌 상품을 고른다.
+    /* 추천 비교군: 사용자가 고른 상품이 없을 때만, 이 보종에서 보장표가 실제로 추출된 상품을 고른다.
        "내가 고른 상품"이 아니라 자동 추천이라는 뜻을 화면에도 밝힌다(state.autoPicked). */
     state.autoPicked = true;
-    // 보장표가 많이 읽힌 상품(cc)을 앞세우되, 이 보종에서 실제로 값이 많은 담보 축(ck)을 가진 상품을 먼저 고른다.
-    // (사용자 지적 2026-12-09: 값이 없는 상품만 뽑혀 '원문에 없음'만 늘어선 표가 나왔다)
+    const exclFam = CAT_EXCLUDE_FAMILIES[state.cat];
+    const hasCov = (p) => (p.cc || 0) > 0 && (!exclFam || !(p.ck || []).length || (p.ck || []).some((k) => !exclFam.has(famOf(k))));
     const coreKeys = Object.entries(state.covStats || {})
       .map(([k, units]) => [k, Object.values(units || {}).reduce((s, u) => s + ((u && u.n) || 0), 0)])
-      .filter(([, n]) => n > 0)
+      .filter(([k, n]) => n > 0 && (!exclFam || !exclFam.has(famOf(k))))
       .sort((a, b) => b[1] - a[1])
       .slice(0, 8)
       .map(([k]) => k);
     const coreScore = (p) => (p.ck || []).filter((k) => coreKeys.includes(k)).length;
     const valueCount = (p) => Math.max(0, (p.cc || 0) - (p.cp || 0));  // 원 단위 금액이 있는 담보 수
     const byScore = (a, b) => ((valueCount(b) > 0 ? 1 : 0) - (valueCount(a) > 0 ? 1 : 0)) || (coreScore(b) - coreScore(a)) || (valueCount(b) - valueCount(a)) || ((b.cc || 0) - (a.cc || 0)) || ((b.sc || 0) - (a.sc || 0)) || String(b.d || "").localeCompare(String(a.d || ""));
-    const pickFrom = (pool) => {
+    const pickFrom = (pool, existing = []) => {
       const chosen = [];
-      const insurers = new Set();
+      const insurers = new Set(existing.map((x) => x.i));
       for (const p of pool) {
-        if (chosen.length >= 4) break;
+        if (existing.length + chosen.length >= 4) break;
         if (insurers.has(p.i)) continue;
         chosen.push(p); insurers.add(p.i);
       }
       return chosen;
     };
-    const live = state.list.filter((p) => p.st === "판매중").sort(byScore);
-    let chosen = pickFrom(live);
-    if (chosen.length < 2) {
-      const rest = state.list.filter((p) => !chosen.some((c) => c.k === p.k)).sort(byScore);
-      chosen = chosen.concat(pickFrom(rest).slice(0, 4 - chosen.length));
+    const liveWithCov = state.list.filter((p) => p.st === "판매중" && hasCov(p)).sort(byScore);
+    let chosen = pickFrom(liveWithCov);
+    if (chosen.length < 4) {
+      const restWithCov = state.list.filter((p) => hasCov(p) && !chosen.some((c) => c.k === p.k)).sort(byScore);
+      chosen = chosen.concat(pickFrom(restWithCov, chosen));
     }
     if (chosen.length < 2) {
-      for (const p of state.list) {
-        if (chosen.length >= 4) break;
-        if (!chosen.some((c) => c.k === p.k)) chosen.push(p);
-      }
+      const fallback = state.list.filter((p) => !chosen.some((c) => c.k === p.k)).sort(byScore);
+      chosen = chosen.concat(pickFrom(fallback, chosen).slice(0, 2 - chosen.length));
     }
     state.ids = chosen.map((p) => p.k);
     return Promise.resolve();
@@ -338,10 +342,11 @@
   /* ---------------- 비교 축 ---------------- */
   // 이 보종의 비교 대상 담보 — coved(통계가 있는 축) + 상품이 가진 축
   function axisKeys() {
+    const exclFam = CAT_EXCLUDE_FAMILIES[state.cat];
     const keys = new Set(Object.keys(state.covStats));
     state.items.forEach((d) => Object.keys(d.cov || {}).forEach((k) => keys.add(k)));
     return [...keys]
-      .filter((k) => covItems().some((x) => x.key === k) && famOf(k) !== "indemnity")
+      .filter((k) => covItems().some((x) => x.key === k) && famOf(k) !== "indemnity" && (!exclFam || !exclFam.has(famOf(k))))
       .sort((a, b) => (famOrder(famOf(a)) - famOrder(famOf(b))) || labelOf(a).localeCompare(labelOf(b), "ko"));
   }
 

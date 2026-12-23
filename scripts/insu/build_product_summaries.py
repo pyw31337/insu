@@ -40,6 +40,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 INDEX = DATA / "insu_document_index.json"
 TEXT_DIR = DATA / "insu" / "document_text"
+MANUAL_TEXT_DIR = DATA / "insu" / "manual_text"
 RAW_DIR = DATA / "insu" / "raw_documents"
 DOC_CACHE = DATA / "insu" / "document_summaries.json"
 SITE_PRODUCT = DATA / "site" / "product"
@@ -78,9 +79,9 @@ def ensure_text(shas: list[str]) -> dict:
     로컬 워커(맥)에는 대부분 내려와 있지만, 다른 기기에서 돌릴 때는 여기서 채운다.
     """
     got = {"local": 0, "archive": 0, "missing": 0}
-    need = [s for s in shas if not (TEXT_DIR / f"{s}.txt").exists()]
+    need = [s for s in shas if not (TEXT_DIR / f"{s}.txt").exists() and not (MANUAL_TEXT_DIR / f"{s}.txt").exists()]
     for s in shas:
-        if (TEXT_DIR / f"{s}.txt").exists():
+        if (TEXT_DIR / f"{s}.txt").exists() or (MANUAL_TEXT_DIR / f"{s}.txt").exists():
             got["local"] += 1
     if not need:
         return got
@@ -120,6 +121,8 @@ def doc_source(doc: dict) -> tuple[str, str]:
     sha = doc.get("sha256") or ""
     raw = RAW_DIR / f"{sha}.bin"
     txt = TEXT_DIR / f"{sha}.txt"
+    if not txt.exists() and (MANUAL_TEXT_DIR / f"{sha}.txt").exists():
+        txt = MANUAL_TEXT_DIR / f"{sha}.txt"
     return (str(raw) if raw.exists() else ""), (str(txt) if txt.exists() else "")
 
 
@@ -154,6 +157,8 @@ def _worker(doc):
 def text_sig(sha: str) -> str:
     """같은 요약서가 여러 sha 로 중복 수집된 경우를 걸러내기 위한 텍스트 지문."""
     p = TEXT_DIR / f"{sha}.txt"
+    if not p.exists() and (MANUAL_TEXT_DIR / f"{sha}.txt").exists():
+        p = MANUAL_TEXT_DIR / f"{sha}.txt"
     try:
         raw = p.read_bytes()[:6000]
     except Exception:  # noqa: BLE001

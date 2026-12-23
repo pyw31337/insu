@@ -42,13 +42,50 @@ def _squeeze(t: str):
     return "".join(out), pos
 
 
+def _sentence_window(text: str, m_start: int, m_end: int, max_back: int = 90, max_fwd: int = 120) -> str:
+    """일치 구간을 감싸는 원문 문장 경계로 맞춰 자른다(원문 그대로, 문장 중간 끊김 방지)."""
+    n = len(text)
+    lo = max(0, m_start - max_back)
+    prefix = text[lo:m_start]
+    a = lo
+    for sep in re.finditer(r"(?:[.!?]\s+|\n+)", prefix):
+        a = lo + sep.end()
+    if a == lo and lo > 0:
+        m_num = None
+        for m_num in re.finditer(r"(?:\s|^)(?:\d{1,2}[).]|※|[①-⑳]|[가-하]\.)\s*", prefix):
+            pass
+        if m_num:
+            a = lo + m_num.start()
+        else:
+            sp = prefix.find(" ")
+            if sp != -1 and lo + sp + 1 < m_start:
+                a = lo + sp + 1
+
+    hi = min(n, m_end + max_fwd)
+    suffix = text[m_end:hi]
+    b = hi
+    m_end_sep = re.search(r"(?:[.!?](?=\s|$)|\n+)", suffix)
+    if m_end_sep:
+        b = m_end + m_end_sep.end()
+    elif hi < n:
+        sp = suffix.rfind(" ")
+        if sp > 0:
+            b = m_end + sp
+
+    out = re.sub(r"[\s\x00-\x1f]+", " ", text[a:b]).strip()
+    out = re.sub(r"^[가-힣]{1,6}(?:습니다|입니다|합니다|됩니다)\.\s*", "", out)
+    out = re.sub(r"\s+\d+\.\s+[가-힣\s,·]{4,}$", "", out).strip()
+    return out
+
+
 def scan(text: str, table=TOPICS) -> dict[str, str]:
-    """{항목 id: 원문 인용} — 인용은 원문에서 그대로 자르고 공백만 하나로 줄인다."""
+    """{항목 id: 원문 인용} — 인용은 원문 문장 경계에 맞춰 그대로 자르고 공백만 하나로 줄인다."""
     s, pos = _squeeze(text)
     hit = {}
     for tid, _, pat in table:
         m = re.search(pat, s)
         if m:
-            a, b = pos[max(0, m.start() - 6)], pos[min(len(pos) - 1, m.end() + 34)] + 1
-            hit[tid] = re.sub(r"[\s\x00-\x1f]+", " ", text[a:b]).strip()
+            m_start = pos[m.start()]
+            m_end = pos[min(len(pos) - 1, m.end() - 1)] + 1
+            hit[tid] = _sentence_window(text, m_start, m_end)
     return hit

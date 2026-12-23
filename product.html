@@ -41,6 +41,18 @@
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
 <link rel="stylesheet" href="css/mobile-320-p1p2.css?v=20261222s">
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var k = (p.get("k") || p.get("id") || "").trim();
+  if (!k) return;
+  var u = "https://pyw31337.github.io/insu/product/" + encodeURIComponent(k) + ".html";
+  var c = document.querySelector('link[rel="canonical"]');
+  if (c) c.href = u;
+  var o = document.querySelector('meta[property="og:url"]');
+  if (o) o.content = u;
+})();
+</script>
 </head>
 <body data-page="products">
 <div id="site-header"></div>
