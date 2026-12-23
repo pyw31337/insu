@@ -287,6 +287,17 @@
   .cmp-drawer, .cmp-drawer__body, .cmp-drawer__chev { transition: none; }
 }
 </style>
+<style>
+/* 2026-12-23 비교 담기 버튼 = 판매중 뱃지 높이(20px), 드로어 버튼 높이 통일 */
+.pick-btn__check { flex: none; width: 11px; height: 11px; display: block; }
+.compare-tray .cmp-drawer__clear, .compare-tray .cmp-drawer__go { box-sizing: border-box; height: 44px; min-height: 44px; }
+@media (max-width: 640px) {
+  .product-row__top .pick-btn--top {
+    box-sizing: border-box; height: 20px; min-height: 20px; padding: 0 8px; gap: 3px;
+    font-size: 12px; line-height: 18px; border-radius: 999px;
+  }
+}
+</style>
 <link rel="stylesheet" href="css/mobile-320-p1p2.css?v=20261222s">
 
 <!-- brand:brand-2026-12-07 -->
@@ -824,7 +835,7 @@
       return `
       <div class="product-row ${p.st === "판매중" ? "is-live" : "is-off"}">
         <div class="product-row__top">
-          <button type="button" class="pick-btn pick-btn--top ${on ? "is-on" : ""}" data-pick="${esc(p.k)}" aria-pressed="${on}">${on ? "담김" : "비교 담기"}</button>
+          <button type="button" class="pick-btn pick-btn--top ${on ? "is-on" : ""}" data-pick="${esc(p.k)}" aria-pressed="${on}">${on ? PICK_CHECK + "담김" : "+ 비교담기"}</button>
           <a class="product-row__logo" href="product.html?k=${esc(p.k)}" aria-label="${esc(p.n)}">${logoHTML(Object.assign({ name: p.in }, state.logoMap[p.i] || {}), "", "logo")}</a>
           <span class="m-status m-status--top ${p.st === "판매중" ? "is-on" : ""}">${esc(p.st || "상태 미상")}</span>
         </div>
@@ -842,7 +853,7 @@
           <div class="product-row__status">${statusBadge(p.st)}<div class="product-row__docs">${esc(docs.join(" · "))}</div></div>
         </div>
         <div class="product-row__pick">
-          <button type="button" class="pick-btn ${on ? "is-on" : ""}" data-pick="${esc(p.k)}" aria-pressed="${on}">${on ? "담김" : "비교 담기"}</button>
+          <button type="button" class="pick-btn ${on ? "is-on" : ""}" data-pick="${esc(p.k)}" aria-pressed="${on}">${on ? PICK_CHECK + "담김" : "+ 비교담기"}</button>
         </div>
       </div>`;
     }).join("") : (state.q.trim() ? '' : '<div class="empty-v3"><b>조건에 맞는 상품이 없습니다</b><span>판매 상태나 보험사 필터를 바꿔 보세요.</span></div>');
@@ -956,6 +967,7 @@
       updateTray();
     }, 1600);
   }
+  const PICK_CHECK = '<svg class="pick-btn__check" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
   /* 비교 담기는 localStorage에 두고, 바구니의 보종(pickedCat)을 함께 저장한다.
      예전에는 복원할 때 현재 보종 목록에 없는 키를 버려서 보종을 바꾸면 담은 상품이 사라졌고,
      persistPicked()가 현재 페이지 보종을 그대로 덮어써서 바구니의 실제 보종을 잃었다.

@@ -1917,3 +1917,9 @@ html.lds-date-lock { overflow: hidden; }
     font-size: 14px;
   }
 }
+
+
+/* 2026-12-23 헤더 우측 순서: 공통 SDK(.lauth-slot { order: 999 })가 마이페이지를 맨 끝으로 보내던 것을
+   [마이페이지] [메뉴(☰)] 순서로 되돌린다 (LDS v5.3 §15). */
+.header-tools > [data-lets-account], .header-tools > .lauth-slot { order: 0; }
+.header-tools > .nav-toggle { order: 1; }
