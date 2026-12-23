@@ -209,33 +209,38 @@ const CHECKS = {
   asset: {
     label: '렛츠에셋 · 다크 테마 구분선',
     async run(page) {
+      // 2026-12-18 v6 리뉴얼 뒤 렛츠에셋은 data-theme 속성이 아니라 prefers-color-scheme 로 다크가 켜진다.
+      await page.emulateMedia({ colorScheme: 'dark' });
       await page.goto(`${BASE}/asset/`, { waitUntil: 'domcontentloaded', timeout: 60000 });
       // 2026-12-17 v4 리뉴얼(home)으로 홈의 요약 스트립은 .sig 가 아니라 .v4-card 다.
       // 홈 카드가 그려질 때까지 기다린 뒤(최대 15초) 다크 테마를 세운다.
-      await page.waitForSelector('.v4-card, .sig', { timeout: 40000 }).catch(() => {});
+      await page.waitForSelector('.v4-card, .sig, .card', { timeout: 40000 }).catch(() => {});
       await page.waitForTimeout(500);
       const r = await page.evaluate(() => {
         // 통합 로그인 SDK 는 html[data-lets-theme="dark"] 를 세운다(레거시 data-theme 도 함께).
         document.documentElement.setAttribute('data-theme', 'dark');
         document.documentElement.setAttribute('data-lets-theme', 'dark');
         const v4 = document.querySelector('.v4-card');
-        const el = v4 || document.querySelector('.sig');
+        const el = v4 || document.querySelector('.sig') || document.querySelector('.card');
         const c = el ? getComputedStyle(el).borderTopColor : '';
+        // v6 카드(.card)는 테두리 없이 배경+그림자라 borderTopColor 가 글자색(밝음)으로 나온다 → 두께 0 이면 테두리 검사는 건너뛴다.
+        const noBorder = el ? parseFloat(getComputedStyle(el).borderTopWidth) === 0 : false;
         const bg = el ? getComputedStyle(el).backgroundColor : '';
         const m = c.match(/\d+/g) || [];
         const bm = bg.match(/\d+/g) || [];
         const bright = (rgb) => rgb.length === 3 && (rgb[0] + rgb[1] + rgb[2]) / 3 > 200;
         return {
-          sel: el ? (v4 ? '.v4-card' : '.sig') : '없음',
+          sel: el ? (v4 ? '.v4-card' : el.classList.contains('sig') ? '.sig' : '.card') : '없음',
           color: c, rgb: m.slice(0, 3).map(Number),
           bg, bgRgb: bm.slice(0, 3).map(Number),
           sig: !!el,
-          borderBright: bright(m.slice(0, 3).map(Number)),
+          borderBright: !noBorder && bright(m.slice(0, 3).map(Number)),
           bgBright: bright(bm.slice(0, 3).map(Number)),
         };
       });
       const tokenNote = r.sel === '.v4-card'
         ? (r.color === 'rgb(46, 46, 49)' ? ' (--v4-line 토큰과 일치)' : '')
+        : r.sel === '.card' ? (r.color === 'rgb(42, 46, 53)' ? ' (--line 다크 토큰과 일치)' : '')
         : (r.color === 'rgb(58, 58, 63)' ? ' (--rule 토큰과 일치)' : '');
       return {
         ok: r.sig && r.rgb.length === 3 && !r.borderBright && r.bgRgb.length === 3 && !r.bgBright,
