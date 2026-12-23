@@ -1,0 +1,5 @@
+/* 모바일(<=767px) 상단 브레드크럼('홈 > …') 숨김 — 화면을 간결하게 (2026-12-23).
+   새 파일로 두어 서비스 워커 캐시 우선 정적 자산(insu-v3.css ?v=)의 재생성 없이 바로 반영되게 한다. */
+@media (max-width: 767px) {
+  .breadcrumb { display: none !important; }
+}
