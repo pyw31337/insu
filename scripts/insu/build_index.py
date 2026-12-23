@@ -198,6 +198,10 @@ def main() -> int:
         d["archive_raw_url"] = f"{ARCHIVE_RAW}/{sha}.txt"
         if d.get("origin") == "manual":       # 직접 받은 문서는 저장소에 텍스트가 있다(import_manual_docs.py)
             d["archive_raw_url"] = f"https://raw.githubusercontent.com/pyw31337/insu/main/data/insu/manual_text/{sha}.txt"
+        if d.get("text_pack"):                # 텍스트가 저장소 묶음에 있다 — 아직 열리지 않는 R2 주소를 적지 않는다
+            d.pop("archive_raw_url")
+            d.pop("text_url", None)
+            continue
         d["text_url"] = d["archive_raw_url"]
         if sha:
             d["archive_legacy_url"] = f"{LEGACY_ARCHIVE_RAW}/{sha}.txt"

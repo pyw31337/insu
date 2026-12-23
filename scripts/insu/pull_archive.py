@@ -27,9 +27,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 import urllib.error
@@ -103,12 +105,25 @@ def _download(url: str, dest_file: Path, timeout: int = 60) -> bool:
     return False
 
 
+def unpack_text_packs(dest: Path, packs: Path = DATA / "insu" / "text_packs") -> int:
+    """저장소에 든 텍스트 묶음(import_bulk.py)을 푼다. 이름이 <sha256>.txt 인 일반 파일만 꺼낸다."""
+    n = 0
+    for pack in sorted(packs.glob("*.tar.xz")):
+        with tarfile.open(pack, "r:xz") as tar:
+            for m in tar:
+                if m.isfile() and re.fullmatch(r"[0-9a-f]{64}\.txt", m.name) and not (dest / m.name).exists():
+                    (dest / m.name).write_bytes(tar.extractfile(m).read())
+                    n += 1
+    return n
+
+
 def via_r2(dest: Path, workers: int = 12) -> int:
     """R2 공개 URL 에서 색인 텍스트를 받는다(가장 빠르고 git 이 필요 없다)."""
     dest.mkdir(parents=True, exist_ok=True)
     for f in (DATA / "insu" / "manual_text").glob("*.txt"):      # 직접 받은 문서는 저장소에서 가져온다
         if not (dest / f.name).exists():
             shutil.copyfile(f, dest / f.name)
+    log(f"텍스트 묶음에서 {unpack_text_packs(dest)}건")
     shas = [d["sha256"] for d in load_index() if d.get("sha256")]
     need = [s for s in shas if not (dest / f"{s}.txt").exists()]
     log(f"색인 {len(shas)}건 · 이미 있음 {len(shas) - len(need)}건 · R2 에서 받을 파일 {len(need)}건")
