@@ -38,12 +38,11 @@ jobs:
 
           # 2) validate_catalog.py fetched raw/text 실존 검사
           f = 'scripts/insu/terms/validate_catalog.py'
-          repl(f, 'import json\nimport sys\n', 'import json\nimport os\nimport sys\n')
-          repl(f, 'from common import CATALOG_DIR, PROVIDER_CATALOG, load_catalog, sale_date, topic_counts, write_json\n',
-               'from common import (CATALOG_DIR, PROVIDER_CATALOG, TEXT_DIR, WORK_DIR, load_catalog,\n'
-               '                    raw_root, sale_date, topic_counts, vault_root, write_json)\n')
+          repl(f, 'import json\n', 'import json\nimport os\n')
+          repl(f, 'from common import CATALOG_DIR\n',
+               'from common import CATALOG_DIR, TEXT_DIR, WORK_DIR, raw_root, vault_root\n')
           check_fn = '''
-          def check_fetched_files(cats: dict) -> list:
+          def check_fetched_files() -> list:
               """카탈로그 fetched 해시의 raw PDF와 text 실존 검사. 볼트 경로가 없으면 경고만 하고 건너뛴다."""
               if vault_root() is None and not os.environ.get("INSU_TERMS_WORK_DIR") \\
                       and not os.environ.get("INSU_TERMS_RAW_DIR"):
@@ -53,7 +52,9 @@ jobs:
                   return [f"볼트 작업 경로 없음: {WORK_DIR}"]
               errors = []
               raw = raw_root()
-              for iid, cat in sorted(cats.items()):
+              for path in sorted(CATALOG_DIR.glob("insurer-*.json")):
+                  cat = json.loads(path.read_text(encoding="utf-8"))
+                  iid = cat.get("insurer_id", path.stem)
                   for v in cat["versions"]:
                       for kind, info in (v.get("fetched") or {}).items():
                           sha = (info or {}).get("sha256")
@@ -67,9 +68,8 @@ jobs:
               return errors
           '''
           repl(f, '\n\ndef main() -> int:\n', '\n' + check_fn + '\ndef main() -> int:\n')
-          repl(f, '    cats = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in CATALOG_DIR.glob("insurer-*.json")}\n',
-               '    cats = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in CATALOG_DIR.glob("insurer-*.json")}\n'
-               '    errors += check_fetched_files(cats)\n')
+          repl(f, '    errors: list[str] = []\n',
+               '    errors: list[str] = []\n    errors += check_fetched_files()\n')
 
           # 3) 누락 23건 fetched.terms 제거
           TARGETS = {
@@ -97,14 +97,12 @@ jobs:
           assert total == 23, total
           print('fetched.terms 제거 합계', total)
 
-          # summary 재계산
           sys.path.insert(0, 'scripts/insu/terms')
           from collect_catalog import refresh_summary
           summary = refresh_summary()
           print('summary totals', summary['totals'])
           assert summary['totals']['fetched_terms'] == 495, summary['totals']
 
-          # 4) 검증: 문법, --help, validate(볼트 없음=경고 후 통과), 가짜 볼트(누락 검출)
           for py in ['scripts/insu/terms/fetch_terms.py', 'scripts/insu/terms/validate_catalog.py']:
               subprocess.run([sys.executable, '-m', 'py_compile', py], check=True)
           r = subprocess.run([sys.executable, 'scripts/insu/terms/fetch_terms.py', '--help'], text=True, capture_output=True)
