@@ -595,7 +595,90 @@
     document.body.append(form); form.submit(); form.remove();
   });
 
-  window.LI = { hl, viewable, docLink, siteOnly, sampleGuard, payoutDenominator, errorHTML, $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, tip, icon, logoHTML, insBrand, brandFor, brandsReady, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id), motion, rollNumbers, bindPull, skel, likeBtn };
+  
+  const CHEV_SVG = '<svg class="m-filter-btn__chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+
+  /* 모바일(<=767px) 1줄 접힘 필터용 백드롭 바텀시트 선택기 */
+  function openFilterSheet(cfg) {
+    const { title = "필터 선택", options = [], selected = "", onSelect, trigger, searchable = false, layout = "list" } = cfg || {};
+    const prevFocus = trigger || document.activeElement;
+    document.querySelectorAll(".m-sheet-backdrop").forEach((el) => el.remove());
+
+    const wrap = document.createElement("div");
+    wrap.className = "m-sheet-backdrop";
+    wrap.setAttribute("role", "dialog");
+    wrap.setAttribute("aria-modal", "true");
+    wrap.setAttribute("aria-label", title);
+
+    const searchHtml = searchable
+      ? '<div class="m-sheet__search"><input type="search" class="m-sheet__input" placeholder="검색..." aria-label="' + esc(title) + ' 검색" autocomplete="off"></div>'
+      : "";
+
+    wrap.innerHTML =
+      '<div class="m-sheet">' +
+        '<div class="m-sheet__handle" aria-hidden="true"></div>' +
+        '<div class="m-sheet__head"><h3 class="m-sheet__title">' + esc(title) + '</h3><button type="button" class="m-sheet__close" aria-label="닫기">닫기</button></div>' +
+        searchHtml +
+        '<div class="m-sheet__body m-sheet__body--' + (layout === "grid" ? "grid" : "list") + '" role="listbox"></div>' +
+      '</div>';
+
+    const body = wrap.querySelector(".m-sheet__body");
+    const renderOpts = (q) => {
+      const needle = (q || "").trim().toLowerCase().replace(/\s+/g, "");
+      const filtered = needle
+        ? options.filter((o) => String(o.label || "").toLowerCase().replace(/\s+/g, "").includes(needle))
+        : options;
+      body.innerHTML = filtered.length
+        ? filtered.map((o) => {
+            const isOn = String(o.value) === String(selected);
+            const inner = o.html != null ? o.html : '<span class="m-sheet__lbl">' + esc(o.label) + '</span>';
+            const cnt = o.count != null && o.count !== "" ? '<span class="m-sheet__cnt">' + esc(String(o.count)) + '</span>' : "";
+            return '<button type="button" class="m-sheet__opt' + (isOn ? " is-on" : "") + '" role="option" aria-selected="' + isOn + '" data-val="' + esc(String(o.value)) + '">' +
+              '<span class="m-sheet__main">' + inner + '</span>' + cnt + '</button>';
+          }).join("")
+        : '<div class="m-sheet__empty">일치하는 항목이 없습니다</div>';
+    };
+    renderOpts("");
+
+    const close = () => {
+      wrap.remove();
+      document.removeEventListener("keydown", onKey, true);
+      document.documentElement.style.overflow = "";
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+      if (prevFocus && typeof prevFocus.focus === "function") prevFocus.focus();
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); }
+    };
+
+    wrap.addEventListener("click", (e) => {
+      if (e.target === wrap || e.target.closest(".m-sheet__close")) { close(); return; }
+      const opt = e.target.closest(".m-sheet__opt");
+      if (opt) {
+        const val = opt.dataset.val;
+        close();
+        if (typeof onSelect === "function") onSelect(val);
+      }
+    });
+    const inp = wrap.querySelector(".m-sheet__input");
+    if (inp) inp.addEventListener("input", () => renderOpts(inp.value));
+
+    document.addEventListener("keydown", onKey, true);
+    document.documentElement.style.overflow = "hidden";
+    if (trigger) trigger.setAttribute("aria-expanded", "true");
+    document.body.append(wrap);
+
+    const active = body.querySelector(".m-sheet__opt.is-on");
+    if (active) active.scrollIntoView({ block: "nearest" });
+    (wrap.querySelector(".m-sheet__close") || wrap).focus();
+  }
+
+  function mFilterBtnHTML(id, label, active) {
+    return '<button type="button" class="m-filter-btn' + (active ? " is-active" : "") + '" id="' + esc(id) + '" aria-haspopup="dialog" aria-expanded="false">' +
+      '<span class="m-filter-btn__val">' + label + '</span>' + CHEV_SVG + '</button>';
+  }
+
+  window.LI = { hl, viewable, docLink, siteOnly, sampleGuard, payoutDenominator, errorHTML, $, $$, esc, fmtDate, fmtSaleDate, fmtNum, todayISO, fetchJSON, tip, icon, logoHTML, insBrand, brandFor, brandsReady, initHeader, lockPicker, productHref, ensureIndex, catLabel: (id) => catLabel(id), motion, rollNumbers, bindPull, skel, likeBtn, openFilterSheet, mFilterBtnHTML, CHEV_SVG };
 })();
 
 /* 서비스 워커 등록 — /insu/ 스코프. product/*.html 은 window.INSU_ROOT="../" 를 쓴다. */
