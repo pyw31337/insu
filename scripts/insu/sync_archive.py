@@ -68,7 +68,7 @@ def index_shas() -> set[str]:
     except Exception:  # noqa: BLE001
         return set()
     return {d["sha256"] for d in docs
-            if d.get("sha256") and d.get("text_chars") and d.get("origin") != "manual"}
+            if d.get("sha256") and d.get("text_chars") and d.get("origin") != "manual" and not d.get("text_pack")}
 
 
 def index_missing(have: set[str], local: set[str] | None = None) -> tuple[int, int]:

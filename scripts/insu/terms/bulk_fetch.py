@@ -83,6 +83,11 @@ def blocked_signal(e: Exception) -> bool:
         (isinstance(e, urllib.error.HTTPError) and e.code in (401, 403, 429))
 
 
+def is_pdf(blob: bytes) -> bool:
+    """PDF 머리표 앞에 다른 글자가 조금 붙은 파일도 규격상 정상이다(앞 1KB 안)."""
+    return b"%PDF-" in blob[:1024]
+
+
 def free_gb(path: Path) -> float:
     return shutil.disk_usage(path).free / 1e9
 
@@ -98,7 +103,7 @@ def run_insurer(iid: str, args, stop: threading.Event, client=None) -> dict:
     client = client or PoliteClient(min_interval=args.interval)
     log(f"[{cat['insurer']}] 시작 — 남은 {len(todo)}건")
     n = Counter()
-    streak = 0
+    streak = empty = 0
     cut = state.exists() and state.stat().st_size and not state.read_bytes().endswith(b"\n")
     with state.open("a", encoding="utf-8") as fh:
         if cut:   # 전원이 꺼져 잘린 줄 뒤에 새 기록이 붙지 않게
@@ -122,8 +127,14 @@ def run_insurer(iid: str, args, stop: threading.Event, client=None) -> dict:
                     url, body, headers = download_spec(resolve_doc(client, doc))
                     _, hdr, blob = client.request(url, data=body, headers=headers, timeout=120)
                     if not blob:
-                        raise Throttled("빈 응답")
-                    if not blob.startswith(b"%PDF"):
+                        # 서버에 0바이트로 올라간 파일이 있다(라이나 R03179). 한 번은 그 문서 탓으로 보고 넘어가되,
+                        # 바로 다음 문서도 비어 있으면 요청 제한으로 보고 멈춘다.
+                        empty += 1
+                        if empty >= 2:
+                            raise Throttled("빈 응답이 이어짐")
+                        raise ValueError("빈 파일(0B)")
+                    empty = 0
+                    if not is_pdf(blob):
                         raise ValueError(f"PDF 아님({hdr.get('Content-Type')}, {len(blob)}B)")
                     sha = hashlib.sha256(blob).hexdigest()
                     dest = OUT / "raw" / f"{sha}.pdf"

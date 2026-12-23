@@ -12,7 +12,8 @@
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261222g">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261223a">
+<link rel="stylesheet" href="css/mobile-breadcrumb.css?v=20261223b">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 
@@ -40,7 +41,7 @@
 <div id="site-header"></div>
 <main id="app"><div class="container"><div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중"><span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></div></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261222g"></script>
+<script src="js/v3.js?v=20261223a"></script>
 <script src="js/sticky-mini.js?v=20261220d" defer></script>
 <script>
 (function () {
@@ -148,12 +149,16 @@
 
       <div class="toolbar">
         <div class="container">
-          <div class="toolbar__row">
+          <div class="toolbar__row toolbar__row--compact">
             <label class="toolbar__search">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-              <input id="q" type="search" placeholder="사례 검색 — 고지의무, 도수치료, 간병, 자동차" aria-label="사례 검색">
+              <input id="q" type="search" placeholder="사례 검색" aria-label="사례 검색">
             </label>
-            <div class="seg" role="group" aria-label="출처">${SRC.map(([l, v]) => `<button type="button" data-src="${v}" class="${state.src === v ? "is-on" : ""}">${l}</button>`).join("")}</div>
+            <div class="seg seg--desktop" role="group" aria-label="출처">${SRC.map(([l, v]) => `<button type="button" data-src="${v}" class="${state.src === v ? "is-on" : ""}">${l}</button>`).join("")}</div>
+            <button type="button" class="m-filter-btn m-filter-btn--inline${state.src ? " is-active" : ""}" id="mSrcBtn" aria-haspopup="dialog" aria-expanded="false"><span class="m-filter-btn__val">${esc((SRC.find(([, v]) => v === state.src) || ["전체 출처"])[0] === "전체" ? "전체 출처" : (SRC.find(([, v]) => v === state.src) || ["전체 출처"])[0])}</span>${window.LI.CHEV_SVG}</button>
+          </div>
+          <div class="m-filter-stack">
+            ${window.LI.mFilterBtnHTML("mCatBtn", state.cat ? esc(state.cat) : "전체 보종·쟁점", !!state.cat)}
           </div>
           <div class="case-cats" id="cats"></div>
         </div>
@@ -164,6 +169,7 @@
           <div class="case-ins-head">
             <h2>법원 결과 분류 — 판결 결과로 나눈 건 ${tip('법원 판결을 보험사 귀속 대신 원고 승소·원고 패소·일부 파기로 분류했습니다. 금감원 결정문은 법원 결과가 아니어서 이 분류에 넣지 않았습니다.', '법원 결과 분류 범위')}</h2>
           </div>
+          <div class="m-filter-stack" id="mOutcomeWrap" style="margin:6px 0 8px"></div>
           <div class="case-ins-chips" id="insChips"></div>
           <div class="case-ins-list" id="insList"></div>
         </section>
@@ -190,6 +196,34 @@
         </details>
       </section>`;
     $("#q").addEventListener("input", (e) => { state.q = e.target.value; state.limit = 40; paint(); });
+    function syncMobSrc() {
+      const mb = $("#mSrcBtn");
+      if (!mb) return;
+      const cur = SRC.find(([, v]) => v === state.src);
+      mb.classList.toggle("is-active", !!state.src);
+      mb.querySelector(".m-filter-btn__val").textContent = state.src && cur ? cur[0] : "전체 출처";
+    }
+    $("#mSrcBtn")?.addEventListener("click", (e) => {
+      window.LI.openFilterSheet({
+        title: "출처 선택",
+        layout: "list",
+        selected: state.src,
+        trigger: e.currentTarget,
+        options: SRC.map(([l, v]) => {
+            /* 출처를 뺀 나머지 조건(검색·보종)을 적용한 실제 건수 */
+            const q = state.q.trim().toLowerCase();
+            const n = state.data.cases.filter((c) => (!v || c.source === v) && (!state.cat || c.category === state.cat) &&
+              (!q || (`${c.title} ${(c.tags || []).join(" ")} ${c.summary} ${c.issue} ${c.court || ""} ${c.case_no || ""}`.toLowerCase().includes(q)))).length;
+            return { value: v, label: v ? l : "전체 출처", count: fmtNum(n) };
+          }),
+        onSelect: (val) => {
+          state.src = val; state.limit = 40;
+          $$("[data-src]").forEach((x) => x.classList.toggle("is-on", x.dataset.src === val));
+          syncMobSrc();
+          paint();
+        },
+      });
+    });
     $$("[data-src]").forEach((b) => b.addEventListener("click", () => {
       state.src = b.dataset.src; state.limit = 40;
       $$("[data-src]").forEach((x) => x.classList.toggle("is-on", x === b));
@@ -231,6 +265,21 @@
     const nbBody = nb && nb.querySelector(".body");
     if (nbBody) nbBody.innerHTML = `<p>법원 판결을 보험사 귀속으로 세지 않고 원고 승소·원고 패소·일부 파기로 분류했습니다. 분류 건수는 수집된 사례 안의 결과 분포일 뿐 전체 소송의 승패 비율이 아닙니다. ${esc(d.notice)} 각 항목의 판결 법원·사건번호와 보도 원문 링크를 그대로 붙였으니, 세부 사실은 원문에서 확인하세요.</p>`;
     if (nb) nb.hidden = false;
+    const ow = $("#mOutcomeWrap");
+    if (ow) {
+      ow.innerHTML = window.LI.mFilterBtnHTML("mOutcomeBtn", state.courtOutcome ? esc(state.courtOutcome) : "전체 판결결과", !!state.courtOutcome);
+      $("#mOutcomeBtn")?.addEventListener("click", (e) => {
+        window.LI.openFilterSheet({
+          title: "법원 판결 결과",
+          layout: "list",
+          selected: state.courtOutcome,
+          trigger: e.currentTarget,
+          options: [{ value: "", label: "전체 판결결과", count: fmtNum(d.cases.length) }]
+            .concat(names.map(([n, v]) => ({ value: n, label: n, count: fmtNum(v) }))),
+          onSelect: (val) => { state.courtOutcome = val; paintCourtOutcome(); },
+        });
+      });
+    }
     $$("[data-court-outcome]").forEach((b) => b.addEventListener("click", () => {
       state.courtOutcome = b.dataset.courtOutcome;
       paintCourtOutcome();
@@ -242,6 +291,32 @@
     state.data.cases.forEach((c) => { counts[c.category] = (counts[c.category] || 0) + 1; });
     $("#cats").innerHTML = CATS.map(([label, v]) =>
       `<button type="button" class="ins-chip ${state.cat === v ? "is-on" : ""}" data-cat="${v}">${label} <span>${fmtNum(v ? counts[v] || 0 : state.data.cases.length)}</span></button>`).join("");
+    function syncMobCat() {
+      const mb = $("#mCatBtn");
+      if (!mb) return;
+      mb.classList.toggle("is-active", !!state.cat);
+      mb.querySelector(".m-filter-btn__val").textContent = state.cat || "전체 보종·쟁점";
+    }
+    syncMobCat();
+    const mCatBtn = $("#mCatBtn");
+    if (mCatBtn && !mCatBtn.dataset.bound) {
+      mCatBtn.dataset.bound = "1";
+      mCatBtn.addEventListener("click", () => {
+        window.LI.openFilterSheet({
+          title: "보종·쟁점 선택",
+          layout: "grid",
+          selected: state.cat,
+          trigger: mCatBtn,
+          options: CATS.map(([label, v]) => ({ value: v, label: v ? label : "전체 보종·쟁점", count: fmtNum(v ? counts[v] || 0 : state.data.cases.length) })),
+          onSelect: (val) => {
+            state.cat = val; state.limit = 40;
+            $$("[data-cat]").forEach((x) => x.classList.toggle("is-on", x.dataset.cat === val));
+            syncMobCat();
+            paint();
+          },
+        });
+      });
+    }
     $$("[data-cat]").forEach((b) => b.addEventListener("click", () => {
       state.cat = b.dataset.cat; state.limit = 40;
       $$("[data-cat]").forEach((x) => x.classList.toggle("is-on", x === b));

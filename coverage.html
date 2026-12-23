@@ -12,7 +12,8 @@
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261222g">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261223a">
+<link rel="stylesheet" href="css/mobile-breadcrumb.css?v=20261223b">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -30,7 +31,7 @@
 .cv-table td{padding:13px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .cv-table td{overflow-wrap:anywhere}.cv-table td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cv-name{display:flex;align-items:center;gap:9px;font-weight:620}
-.cv-name .logo,.cv-name .logo-fallback{width:20px;height:20px;display:inline-grid;place-items:center;overflow:hidden;font-size:8px}
+.cv-name .logo,.cv-name .logo-fallback{width:20px;height:20px;display:inline-grid;place-items:center;overflow:hidden;font-size:12px}
 .cv-name .logo-img{width:20px;height:20px;object-fit:contain}
 .cv-tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
 .cv-tag--ok{border-color:#1a7f4b;color:#1a7f4b}
@@ -38,6 +39,8 @@
 .cv-reason{display:block;margin-top:5px;font-size:12.5px;line-height:1.55;color:var(--ink-3)}
 .cv-note{margin-top:22px;font-size:12.5px;line-height:1.7;color:var(--ink-3)}
 @media(max-width:700px){.cv-table .hide-m{display:none}}
+
+@media(max-width:767px){.cv-stats,.cv-filter{display:none}.cv-body{padding-block:10px 72px}#mCovWrap{margin-bottom:10px}}
 </style>
 </head>
 <body data-page="coverage">
@@ -50,13 +53,14 @@
     <div class="cv-stats" id="stats"></div>
   </section>
   <section class="container cv-body">
+    <div class="m-filter-stack" id="mCovWrap"></div>
     <div class="cv-filter" id="filter" role="group" aria-label="상태 필터"></div>
     <div id="out"><div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중"><span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></div>
     <p class="cv-note" id="note"></p>
   </section>
 </main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261222g"></script>
+<script src="js/v3.js?v=20261223a"></script>
 <script>
 (function(){
   const {$,esc,fmtNum,fmtDate,fetchJSON,logoHTML,initHeader}=window.LI;
@@ -67,6 +71,21 @@
   function render(){
     const rows=data.insurers.filter(r=>cur==="all"||(cur==="has"&&r.has_products)||(cur==="collected"&&r.terms_status==="collected")||(cur==="gap"&&(!r.has_products||r.terms_status!=="collected")));
     $("#filter").innerHTML=FILTERS.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===cur}">${l}</button>`).join("");
+    const cw=$("#mCovWrap");
+    if(cw){
+      const curItem=FILTERS.find(([k])=>k===cur)||FILTERS[0];
+      cw.innerHTML=window.LI.mFilterBtnHTML("mCovBtn",cur==="all"?"전체 상태":esc(curItem[1]),cur!=="all");
+      $("#mCovBtn")?.addEventListener("click",(e)=>{
+        window.LI.openFilterSheet({
+          title:"수집 상태 선택",
+          layout:"list",
+          selected:cur,
+          trigger:e.currentTarget,
+          options:FILTERS.map(([k,l])=>({value:k,label:k==="all"?"전체 상태":l,count:fmtNum(data.insurers.filter(r=>k==="all"||(k==="has"&&r.has_products)||(k==="collected"&&r.terms_status==="collected")||(k==="gap"&&(!r.has_products||r.terms_status!=="collected"))).length)})),
+          onSelect:(val)=>{cur=val;render();},
+        });
+      });
+    }
     $("#out").innerHTML=`<div style="overflow-x:auto"><table class="cv-table"><thead><tr><th>보험사</th><th>수집 상태</th><th class="n hide-m">상품</th><th class="n hide-m">원문 문서</th><th class="n hide-m">약관 판매기간</th><th>공시실</th></tr></thead><tbody>`+rows.map(r=>{
       const cls=r.terms_status==="collected"?"cv-tag--ok":(r.terms_status==="blocked"?"cv-tag--warn":"");
       const u=safe(r.official_url);

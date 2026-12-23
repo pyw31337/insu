@@ -12,7 +12,8 @@
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261222g">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261223a">
+<link rel="stylesheet" href="css/mobile-breadcrumb.css?v=20261223b">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -39,7 +40,7 @@
 .mp-chip{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px;cursor:pointer}
 .mp-chip:hover,.mp-chip[aria-pressed="true"]{border-color:var(--ink)}
 .mp-chip[aria-pressed="true"]{background:var(--ink);color:#fff}
-.mp-chip .logo,.mp-chip .logo-fallback{width:20px;height:20px;flex:none;display:inline-grid;place-items:center;overflow:hidden;font-size:8px}
+.mp-chip .logo,.mp-chip .logo-fallback{width:20px;height:20px;flex:none;display:inline-grid;place-items:center;overflow:hidden;font-size:12px}
 .mp-chip .logo-img{width:20px;height:20px;object-fit:contain;display:block}
 .mp-chip small{color:var(--ink-3);font-size:12px}
 .mp-chip[aria-pressed="true"] small{color:#ddd}
@@ -47,7 +48,7 @@
 .mp-row{display:flex;align-items:center;gap:10px;width:100%;padding:12px 2px;border:0;border-bottom:1px solid var(--line-soft,var(--line));background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
 .mp-row:hover{background:var(--canvas,#f7f7f7)}
 .mp-row__n{flex:1;min-width:0;font-size:14px;line-height:1.45}
-.mp-tag{display:inline-block;margin-right:7px;padding:1px 7px;border:1px solid var(--line);border-radius:999px;font-size:11px;color:var(--ink-3);vertical-align:1px}
+.mp-tag{display:inline-block;margin-right:7px;padding:1px 7px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--ink-3);vertical-align:1px}
 .mp-row__s{flex:none;font-size:12px;color:var(--ink-3)}
 .mp-note{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink-3)}
 .mp-note--warn{color:#8a5a00}
@@ -64,6 +65,15 @@
 .mp-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .mp-empty{padding:18px 0;color:var(--ink-2);font-size:14px;line-height:1.7}
 @media(max-width:560px){.mp-doc{flex-direction:column;align-items:flex-start;gap:8px}.mp-step__sum{display:none}}
+
+@media (max-width:767px){
+  .mp-body{padding-block:12px 72px}
+  .mp-step{padding:12px 0}
+  .mp-step__head{margin-bottom:8px}
+  .mp-chips{display:none}
+  .mp-field{height:42px;font-size:14px}
+  .mp-note{font-size:12px;margin-top:6px;line-height:1.5}
+}
 </style>
 </head>
 <body data-page="mypolicy">
@@ -78,6 +88,7 @@
   <section class="container mp-body">
     <div class="mp-step" id="s1">
       <div class="mp-step__head"><span class="mp-step__no">01</span><span class="mp-step__title">보험사</span><span class="mp-step__sum" id="sum1"></span></div>
+      <button type="button" class="m-filter-btn" id="insurerSheetBtn" aria-haspopup="dialog" aria-expanded="false"><span class="m-filter-btn__val">전체 보험사 선택</span><svg class="m-filter-btn__chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="mp-chips" id="insurers"><span class="lds-skeleton" style="display:inline-block;width:110px;height:34px;border-radius:999px" aria-hidden="true"></span><span class="lds-skeleton" style="display:inline-block;width:110px;height:34px;border-radius:999px" aria-hidden="true"></span><span class="lds-skeleton" style="display:inline-block;width:110px;height:34px;border-radius:999px" aria-hidden="true"></span><span class="lds-skeleton" style="display:inline-block;width:110px;height:34px;border-radius:999px" aria-hidden="true"></span></div>
       <p class="mp-note">목록에 없는 보험사는 아직 상품을 수집하지 못한 곳입니다. <a class="link-quiet" href="coverage.html">수집 현황</a>에서 이유와 공식 공시실 링크를 확인하세요.</p>
     </div>
@@ -101,7 +112,7 @@
   </section>
 </main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261222g"></script>
+<script src="js/v3.js?v=20261223a"></script>
 <script src="js/lds-datepick.js?v=20261219a"></script>
 <script>
 (function () {
@@ -120,17 +131,32 @@
     history.replaceState(null, "", p.toString() ? "?" + p : location.pathname);
   }
 
+  function syncInsurerBtn() {
+    const btn = $("#insurerSheetBtn");
+    if (!btn) return;
+    const valEl = btn.querySelector(".m-filter-btn__val");
+    if (S.ins) {
+      btn.classList.add("is-active");
+      valEl.innerHTML = logoHTML(S.ins) + esc(S.ins.name);
+    } else {
+      btn.classList.remove("is-active");
+      valEl.textContent = "전체 보험사 선택";
+    }
+  }
+
   function renderInsurers() {
     const list = S.meta.insurers.slice().sort((a, b) => (b.products || 0) - (a.products || 0));
+    S.insList = list;
     $("#insurers").innerHTML = list.map((x) =>
       `<button class="mp-chip" type="button" data-i="${esc(x.id)}" aria-pressed="false">${logoHTML(x)}${esc(x.name)}<small>${fmtNum(x.products)}</small></button>`).join("");
+    syncInsurerBtn();
   }
 
   function pickInsurer(id) {
     S.ins = S.meta.insurers.find((x) => x.id === id) || null;
     S.prod = null; S.detail = null;
     document.querySelectorAll("#insurers .mp-chip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.i === id)));
-    $("#sum1").textContent = S.ins ? S.ins.name : "";
+    $("#sum1").textContent = S.ins ? S.ins.name : ""; syncInsurerBtn();
     $("#sum2").textContent = "";
     $("#q").value = "";
     unlock("s2", !!S.ins); unlock("s3", false);
@@ -157,7 +183,7 @@
     if (!S.prod) return;
     if (!S.ins || S.ins.id !== S.prod.i) { S.ins = S.meta.insurers.find((x) => x.id === S.prod.i) || S.ins; }
     $("#sum2").textContent = S.prod.n;
-    $("#sum1").textContent = S.ins ? S.ins.name : "";
+    $("#sum1").textContent = S.ins ? S.ins.name : ""; syncInsurerBtn();
     document.querySelectorAll("#insurers .mp-chip").forEach((b) => b.setAttribute("aria-pressed", String(S.ins && b.dataset.i === S.ins.id)));
     unlock("s2", true); unlock("s3", true);
     try { S.detail = await fetchJSON(`data/site/product/${encodeURIComponent(k)}.json`); }
@@ -238,6 +264,19 @@
   }
 
   $("#insurers").addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) pickInsurer(b.dataset.i); });
+  const insSheetBtn = $("#insurerSheetBtn");
+  if (insSheetBtn) insSheetBtn.addEventListener("click", () => {
+    const list = S.insList || [];
+    window.LI.openFilterSheet({
+      title: "보험사 선택",
+      searchable: true,
+      layout: "list",
+      selected: S.ins ? S.ins.id : "",
+      trigger: insSheetBtn,
+      options: list.map((x) => ({ value: x.id, label: x.name, html: logoHTML(x) + '<span class="m-sheet__lbl">' + esc(x.name) + '</span>', count: fmtNum(x.products) + "개" })),
+      onSelect: (id) => { if (id) pickInsurer(id); },
+    });
+  });
   $("#plist").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) pickProduct(b.dataset.k); });
   $("#q").addEventListener("input", renderProducts);
   $("#d").addEventListener("change", renderResult);

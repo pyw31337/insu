@@ -29,6 +29,7 @@ on:
       - "data/insu/product_guides.json"
       - "data/insu/product_facts.json"
       - "data/insu/manual_text/**"
+      - "data/insu/text_packs/**"
       - "data/insu/manual_pdf/**"
       - "product.html"
       - "js/product.js"

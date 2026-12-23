@@ -12,7 +12,8 @@
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261222g">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261223a">
+<link rel="stylesheet" href="css/mobile-breadcrumb.css?v=20261223b">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 
@@ -44,7 +45,7 @@
 <div id="site-header"></div>
 <main id="app"><div class="container"><div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중"><span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></div></main>
 <div id="site-footer"></div>
-<script src="js/v3.js?v=20261222g"></script>
+<script src="js/v3.js?v=20261223a"></script>
 <script>
 (function () {
   const { $, $$, esc, fmtDate, fmtNum, fetchJSON, initHeader, bindPull, rollNumbers } = window.LI;
@@ -85,17 +86,21 @@
       </section>
 
       <section class="container" style="padding-top:10px;padding-bottom:90px">
-        <div class="news-filters">
+        <div class="news-filters news-filters--desktop">
           <button type="button" data-agency="" class="${state.agency === "" ? "is-on" : ""}">전체 기관</button>
           ${agencies.map(([a, n]) => `<button type="button" data-agency="${esc(a)}" class="${state.agency === a ? "is-on" : ""}">${esc(a)} <span style="opacity:.55">${n}</span></button>`).join("")}
         </div>
-        <div class="news-filters" style="padding-top:0">
+        <div class="news-filters news-filters--desktop" style="padding-top:0">
           <button type="button" data-cat="" class="${state.category === "" ? "is-on" : ""}">전체 분류</button>
           ${cats.map(([c, n]) => `<button type="button" data-cat="${esc(c)}" class="${state.category === c ? "is-on" : ""}">${esc(c)} <span style="opacity:.55">${n}</span></button>`).join("")}
+        </div>
+        <div class="m-news-bar" style="display:flex">
           <label class="toolbar__search" style="max-width:280px;margin-left:auto">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
             <input id="newsQ" type="search" placeholder="제목 검색" value="${esc(state.q)}" aria-label="소식 제목 검색">
           </label>
+          ${window.LI.mFilterBtnHTML("mAgencyBtn", state.agency ? esc(state.agency) : "전체 기관", !!state.agency)}
+          ${window.LI.mFilterBtnHTML("mCatBtn", state.category ? esc(state.category) : "전체 분류", !!state.category)}
         </div>
         <div class="list-meta"><span id="newsCount"><b>${fmtNum(filtered.length)}</b>건${state.q ? ` · ‘${esc(state.q)}’` : ""}</span><span>${state.q ? "" : "게시일 최신순"}</span></div>
         <div class="news-list" id="newsList"></div>
@@ -108,6 +113,28 @@
     $$("[data-agency]").forEach((b) => b.addEventListener("click", () => { state.agency = b.dataset.agency; state.limit = 40; render(); }));
     $$("[data-cat]").forEach((b) => b.addEventListener("click", () => { state.category = b.dataset.cat; state.limit = 40; render(); }));
     $("#newsQ").addEventListener("input", (e) => { state.q = e.target.value; state.limit = 40; paintList(); });
+    $("#mAgencyBtn")?.addEventListener("click", (e) => {
+      window.LI.openFilterSheet({
+        title: "기관 선택",
+        layout: "list",
+        selected: state.agency,
+        trigger: e.currentTarget,
+        options: [{ value: "", label: "전체 기관", count: fmtNum(items.length) }]
+          .concat(agencies.map(([a, n]) => ({ value: a, label: a, count: fmtNum(n) }))),
+        onSelect: (val) => { state.agency = val; state.limit = 40; render(); },
+      });
+    });
+    $("#mCatBtn")?.addEventListener("click", (e) => {
+      window.LI.openFilterSheet({
+        title: "분류 선택",
+        layout: "grid",
+        selected: state.category,
+        trigger: e.currentTarget,
+        options: [{ value: "", label: "전체 분류", count: fmtNum(items.length) }]
+          .concat(cats.map(([c, n]) => ({ value: c, label: c, count: fmtNum(n) }))),
+        onSelect: (val) => { state.category = val; state.limit = 40; render(); },
+      });
+    });
     $("#more")?.addEventListener("click", () => { state.limit += 40; paintList(); });
     bindPull($("#newsList"));
     paintList();

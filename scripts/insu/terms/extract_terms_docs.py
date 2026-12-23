@@ -33,6 +33,8 @@ def resolve(base: str, spec) -> tuple[str, bytes | None, dict | None, str]:
     import urllib.parse
     if isinstance(spec, dict) and spec.get("hi_apnfl"):      # 현대해상: 받기 직전에 실제 경로를 묻는다(fetch 단계)
         return f'hi_apnfl:{spec["hi_apnfl"]}', None, None, f'{spec["hi_apnfl"]}.pdf'
+    if isinstance(spec, dict) and not spec.get("form"):      # 주소만 있는 항목
+        return spec["url"], None, None, spec["url"].rsplit("/", 1)[-1]
     if isinstance(spec, dict):
         q = urllib.parse.urlencode(spec["form"])
         return f'{spec["url"]}?{q}', q.encode(), {"Content-Type": "application/x-www-form-urlencoded"}, \

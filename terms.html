@@ -14,7 +14,8 @@
 <link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
 <link rel="stylesheet" href="css/insu.css?v=20261222b">
 <link rel="stylesheet" href="css/lds-controls.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261222g">
+<link rel="stylesheet" href="css/insu-v3.css?v=20261223a">
+<link rel="stylesheet" href="css/mobile-breadcrumb.css?v=20261223b">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 <style>
@@ -45,7 +46,7 @@
 .terms-empty{padding:56px 12px;text-align:center;color:var(--ink-3)}
 .terms-warn{color:var(--caution)}
 @media (max-width:900px){.terms-controls{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){.terms-controls{grid-template-columns:1fr}.terms-period{grid-template-columns:1fr;gap:4px;padding:11px 0}.terms-card{padding:16px 0}}
+@media (max-width:767px){.terms-body{padding-block:12px 72px}.terms-controls{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.terms-controls select,.terms-controls input,.terms-date-btn{height:40px;min-height:40px;padding:0 10px;font-size:13px}.terms-period{grid-template-columns:1fr;gap:4px;padding:11px 0}.terms-card{padding:16px 0}}
 </style>
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -230,7 +231,7 @@ async function init(){
   await init();
 })();
 </script>
-<script src="js/v3.js?v=20261222g"></script>
+<script src="js/v3.js?v=20261223a"></script>
 <script>window.LI && window.LI.initHeader("terms");</script>
 <script src="js/lds-controls.js"></script>
 <script src="js/lds-datepick.js?v=20261219a"></script>

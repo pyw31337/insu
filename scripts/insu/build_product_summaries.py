@@ -518,7 +518,7 @@ def main() -> int:
     ap.add_argument("--only", default="", help="상품 키 하나만")
     ap.add_argument("--product-limit", type=int, default=0)
     ap.add_argument("--kpi", action="store_true")
-    ap.add_argument("--manual", action="store_true", help="직접 받은 문서(import_manual_docs.py)가 붙은 상품만 다시 만든다")
+    ap.add_argument("--manual", action="store_true", help="직접 받은 문서(import_manual_docs.py)·대량 수집 묶음(import_bulk.py)이 붙은 상품만 다시 만든다")
     ap.add_argument("--no-pdf", action="store_true", help="PDF 조판 대신 색인 텍스트로만 구조화(빠른 전수 처리)")
     ap.add_argument("--pdf-only", action="store_true", help="PDF 조판이 있는 문서만 다시 계산(품질 승급)")
     ap.add_argument("--for-products", action="store_true",
@@ -531,7 +531,7 @@ def main() -> int:
     docs = [d for d in (index.get("documents") or []) if d.get("sha256") and not d.get("low_value")
             and d.get("doc_kind") in ("product_summary", "business_method")]
     if args.manual:
-        docs = [d for d in docs if d.get("origin") == "manual"]
+        docs = [d for d in docs if d.get("origin") == "manual" or d.get("text_pack")]
         mine = {(d.get("insurer_id"), d.get("product_name")) for d in docs}
         keys = [p["k"] for p in (load(f, {}) for f in SITE_PRODUCT.glob("*.json")) if (p.get("i"), p.get("n")) in mine] if docs else []
         cache = build_doc_cache(docs, 1, False) if docs else {}
