@@ -191,6 +191,101 @@
   .product-row__top .m-status--top.is-on { background: var(--positive); color: #fff; }
   .product-row__top .m-status--top:not(.is-on) { background: var(--muted); color: var(--ink); }
 }
+
+/* ===== 2026-12-23 필터 재배치 · 비교 담기 백드롭 드로어 ===== */
+.pick-btn--top { display: none; }
+.lm-short { display: none; }
+.toolbar__search-btn {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  height: 40px; box-sizing: border-box; padding: 0 16px;
+  border: 1px solid var(--ink); border-radius: var(--lds-r-md, 10px);
+  background: var(--ink); color: var(--ink-inverse); font-size: 13px; font-weight: 700;
+  white-space: nowrap; cursor: pointer;
+}
+.toolbar__search-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+/* 데스크톱: 보험사 칩(대분류)을 검색 줄 위로 올린다 */
+@media (min-width: 768px) {
+  .toolbar .container { display: flex; flex-direction: column; }
+  .toolbar .container > .ins-filter { order: -3; margin-top: 0; margin-bottom: 10px; }
+  .toolbar .container > .ins-filter__toggle { order: -2; align-self: flex-start; margin-bottom: 10px; }
+  .toolbar .container > .toolbar__row--products { order: -1; }
+  .toolbar__row--products .toolbar__search { flex: 1 1 240px; }
+}
+.list-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.list-meta #resultMeta { flex: 1 1 auto; min-width: 0; }
+.list-meta__filters { display: flex; align-items: center; gap: 6px; flex: none; margin-left: auto; }
+.lm-select .select-v3__btn { white-space: nowrap; }
+.lm-select.is-active .select-v3__btn { border-color: var(--ink); color: var(--ink); font-weight: 700; }
+.lm-select .select-v3__menu { z-index: 30; }
+
+/* 비교 담기 드로어 — 기존 .compare-tray 위치·표시 규칙을 이어받고 펼침 패널을 더한다 */
+.cmp-drawer { flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden;
+  transition: opacity .24s ease, transform .28s cubic-bezier(.2,.8,.2,1); }
+.cmp-drawer__bar { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px;
+  padding: 0 18px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; text-align: left; position: relative; }
+.cmp-drawer__bar:focus-visible { outline: 2px solid var(--ink-inverse); outline-offset: -4px; }
+.cmp-drawer__handle { display: none; }
+.cmp-drawer__txt, .cmp-drawer .compare-tray__txt { flex: 1 1 auto; min-width: 0; }
+.cmp-drawer__chev { flex: none; display: inline-flex; transition: transform .24s ease; transform: rotate(180deg); }
+.cmp-drawer__chev svg { width: 16px; height: 16px; }
+.cmp-drawer.is-expanded .cmp-drawer__chev { transform: rotate(0deg); }
+.cmp-drawer__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s cubic-bezier(.2,.8,.2,1); }
+.cmp-drawer.is-expanded .cmp-drawer__body { grid-template-rows: 1fr; }
+.cmp-drawer__inner { overflow: hidden; min-height: 0; }
+.cmp-drawer__list { list-style: none; margin: 0; padding: 4px 12px 0; border-top: 1px solid rgba(255,255,255,.14); max-height: 46vh; overflow-y: auto; }
+.cmp-drawer__item { display: flex; align-items: center; gap: 10px; padding: 10px 4px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.cmp-drawer__logo { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 26px; border-radius: 6px; background: #fff; overflow: hidden; }
+.cmp-drawer__logo .logo, .cmp-drawer__logo img, .cmp-drawer__logo .logo-fallback { width: auto; max-width: 40px; height: 18px; max-height: 18px; object-fit: contain; }
+.cmp-drawer__txt a { display: block; color: var(--ink-inverse); font-size: 13.5px; font-weight: 600; line-height: 1.35; text-decoration: none;
+  overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.cmp-drawer__txt small { display: block; margin-top: 2px; font-size: 12px; color: rgba(255,255,255,.6); }
+.cmp-drawer__rm { flex: none; width: 32px; height: 32px; aspect-ratio: 1 / 1; border: 0; border-radius: 50%; background: transparent; color: rgba(255,255,255,.7); font-size: 14px; cursor: pointer; }
+.cmp-drawer__rm:hover { background: rgba(255,255,255,.12); color: #fff; }
+.cmp-drawer__foot { display: flex; align-items: center; gap: 10px; padding: 12px; }
+.cmp-drawer__clear { flex: none; height: 44px; padding: 0 14px; border: 1px solid rgba(255,255,255,.3); border-radius: 10px; background: transparent; color: var(--ink-inverse); font-size: 13px; cursor: pointer; }
+.cmp-drawer__go { flex: 1 1 auto; height: 44px; border-radius: 10px; font-size: 14px; font-weight: 700; }
+.cmp-drawer.is-flash .cmp-drawer__bar { align-items: center; }
+
+@media (max-width: 767px) {
+  .toolbar__row--products { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .toolbar__row--products #mInsBtn { order: 1; flex: 1 1 100%; }
+  .toolbar__row--products #mSecBtn { order: 2; flex: 1 1 100%; }
+  .toolbar__row--products .toolbar__search { order: 3; flex: 1 1 0; min-width: 0; padding: 0 10px; }
+  .toolbar__row--products .toolbar__search input { font-size: 14px; }
+  .toolbar__row--products #qBtn { order: 4; }
+  .toolbar__row--products #mInsBtn,
+  .toolbar__row--products #mSecBtn,
+  .toolbar__row--products .toolbar__search,
+  .toolbar__row--products #qBtn {
+    box-sizing: border-box; height: 38px; min-height: 38px;
+  }
+  .list-meta { flex-wrap: nowrap; align-items: center; gap: 6px; padding-top: 14px; }
+  .list-meta #resultMeta { white-space: nowrap; flex: 0 1 auto; font-size: 13px; }
+  .list-meta__filters .select-v3__btn { box-sizing: border-box; height: 34px; min-height: 34px; padding: 0 8px 0 10px; gap: 4px; font-size: 12.5px; }
+  .lm-full { display: none; }
+  .lm-short { display: inline; }
+  /* 카드 첫 줄: [로고] [판매중] ... [비교 담기] */
+  .product-row__top .pick-btn--top {
+    order: 3;
+    display: inline-flex; align-items: center; justify-content: center; margin-left: auto; flex: none;
+    height: 24px; padding: 0 9px; border: 1px solid var(--line-strong); border-radius: 999px;
+    background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 600; line-height: 1;
+  }
+  .product-row__top .pick-btn--top.is-on { background: #111827; background: var(--ink); border-color: var(--ink); color: #fff; color: var(--ink-inverse); }
+  .product-row__pick { display: none; }
+  /* 드로어: 화면 폭을 채우는 하단 시트 */
+  .cmp-drawer { left: 0; right: 0; bottom: 0; max-width: none; width: 100%; border-radius: 16px 16px 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px); transform: translateY(100%); }
+  .cmp-drawer.is-on { transform: translateY(0); }
+  .cmp-drawer__handle { display: block; position: absolute; top: 6px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: rgba(255,255,255,.35); }
+  .cmp-drawer__bar { padding-top: 6px; }
+}
+@media (min-width: 768px) {
+  .cmp-drawer { width: min(440px, calc(100vw - 32px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmp-drawer, .cmp-drawer__body, .cmp-drawer__chev { transition: none; }
+}
 </style>
 <link rel="stylesheet" href="css/mobile-320-p1p2.css?v=20261222s">
 
@@ -373,31 +468,14 @@
       <div class="toolbar">
         <div class="container">
           <div class="toolbar__row toolbar__row--products">
+            ${window.LI.mFilterBtnHTML("mInsBtn", "전체 보험사", false)}
+            ${(cat.sections || []).length >= 2 ? window.LI.mFilterBtnHTML("mSecBtn", "3대 전체", false) : ""}
+            ${secSegHTML(cat)}
             <label class="toolbar__search">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
               <input id="q" type="search" placeholder="상품명 검색" aria-label="상품명 검색" value="${esc(state.q)}">
             </label>
-            <div class="seg seg--desktop" role="group" aria-label="판매 상태">
-              <button type="button" data-status="전체">전체</button>
-              <button type="button" data-status="판매중">판매중</button>
-              <button type="button" data-status="판매중지">판매중지</button>
-            </div>
-            ${secSegHTML(cat)}
-            <div class="select-v3" id="sortBox">
-              <button class="select-v3__btn" type="button" aria-haspopup="listbox"><span class="select-v3__label">최근 판매 개시순</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6-6 6"/></svg></button>
-              <div class="select-v3__menu" role="listbox">
-                <button type="button" data-sort="latest" class="is-on">최근 판매 개시순</button>
-                <button type="button" data-sort="name">상품명순</button>
-                <button type="button" data-sort="insurer">보험사순</button>
-                <button type="button" data-sort="versions">판매기간 많은순</button>
-                <button type="button" data-sort="docs">약관 문서 많은순</button>
-              </div>
-            </div>
-            ${window.LI.mFilterBtnHTML("mInsBtn", "전체 보험사", false)}
-            ${(cat.sections || []).length >= 2 ? window.LI.mFilterBtnHTML("mSecBtn", "3대 전체", false) : ""}
-            ${window.LI.mFilterBtnHTML("mStatusBtn", state.status === "전체" ? "전체 상태" : esc(state.status), state.status !== "전체")}
-            <span class="info-only-wrap"><button type="button" class="info-only" id="infoOnly" aria-pressed="false">정보가 있는 상품만 보기</button>${tip("요약서에서 원 단위 금액이 확인된 담보가 1개라도 있는 상품만 보여줍니다. 담보 금액이 확인되지 않은 상품은 비교해도 표가 비어 보일 수 있습니다.", "정보가 있는 상품이란")}</span>
+            <button type="button" class="toolbar__search-btn" id="qBtn">검색</button>
           </div>
           <div class="q-hint" id="qHint" role="status" aria-live="polite" hidden></div>
           <div class="ins-filter is-folded" id="insFilter" role="group" aria-label="보험사 필터"></div>
@@ -409,62 +487,111 @@
       </div>
 
       <section class="container" style="padding-bottom:100px">
-        <div class="list-meta"><span id="resultMeta">—</span><span id="pickMeta"></span></div>
+        <div class="list-meta">
+          <span id="resultMeta">—</span>
+          <div class="list-meta__filters">
+            <div class="select-v3 lm-select" id="statusBox">
+              <button class="select-v3__btn" type="button" aria-haspopup="listbox" aria-label="판매 상태"><span class="select-v3__label">${state.status === "전체" ? "전체 상태" : esc(state.status)}</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+              <div class="select-v3__menu" role="listbox">
+                <button type="button" data-status="전체">전체 상태</button>
+                <button type="button" data-status="판매중">판매중</button>
+                <button type="button" data-status="판매중지">판매중지</button>
+              </div>
+            </div>
+            <div class="select-v3 lm-select" id="sortBox">
+              <button class="select-v3__btn" type="button" aria-haspopup="listbox" aria-label="정렬"><span class="select-v3__label lm-full">최근 판매 개시순</span><span class="select-v3__label lm-short">최근 판매순</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+              <div class="select-v3__menu" role="listbox">
+                <button type="button" data-sort="latest" class="is-on">최근 판매 개시순</button>
+                <button type="button" data-sort="name">상품명순</button>
+                <button type="button" data-sort="insurer">보험사순</button>
+                <button type="button" data-sort="versions">판매기간 많은순</button>
+                <button type="button" data-sort="docs">약관 문서 많은순</button>
+              </div>
+            </div>
+          </div>
+          <span id="pickMeta" hidden></span>
+        </div>
         <div class="product-list" id="list"></div>
         <div class="load-more" id="moreWrap" hidden><button class="btn-v3 btn-v3--ghost" id="moreBtn" type="button">더 보기</button></div>
       </section>
-      <div class="compare-tray" id="tray">
-        <span class="compare-tray__txt"><b id="trayN" data-lds-roll>0</b>개 선택 <span class="dim" style="color:rgba(255,255,255,.55)">· 최대 4개</span></span>
-        <button class="btn-v3 btn-v3--sm" type="button" id="goCompare">스펙 비교</button>
-        <button class="compare-tray__clear" type="button" id="clearPick">비우기</button>
+      <div class="compare-tray cmp-drawer" id="tray" aria-live="polite">
+        <button type="button" class="cmp-drawer__bar" id="drawerToggle" aria-expanded="false" aria-controls="drawerBody">
+          <span class="cmp-drawer__handle" aria-hidden="true"></span>
+          <span class="compare-tray__txt"><b id="trayN" data-lds-roll>0</b>개 비교 담김 <span class="dim" style="color:rgba(255,255,255,.55)">· 최대 4개</span></span>
+          <span class="cmp-drawer__chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </button>
+        <div class="cmp-drawer__body" id="drawerBody">
+          <div class="cmp-drawer__inner">
+            <ul class="cmp-drawer__list" id="drawerList"></ul>
+            <div class="cmp-drawer__foot">
+              <button class="cmp-drawer__clear" type="button" id="clearPick">비우기</button>
+              <button class="btn-v3 cmp-drawer__go" type="button" id="goCompare">비교하기</button>
+            </div>
+          </div>
+        </div>
       </div>`;
     lockPicker(app);
     bindPull($("#list"));
     $("#q").addEventListener("input", (e) => { state.q = e.target.value; state.shown = PAGE; apply(); });
-    $$("[data-status]").forEach((b) => b.addEventListener("click", () => { state.status = b.dataset.status; $$("[data-status]").forEach((x) => x.classList.toggle("is-on", x === b)); state.shown = PAGE; apply(); }));
-    $$("[data-sort]").forEach((b) => b.addEventListener("click", () => {
-      state.sort = b.dataset.sort; state.shown = PAGE;
-      $$("[data-sort]").forEach((x) => x.classList.toggle("is-on", x === b));
-      const sl = $("#sortBox .select-v3__label"); if (sl) sl.textContent = b.textContent;
+    $("#qBtn").addEventListener("click", () => { state.q = $("#q").value; state.shown = PAGE; apply(); });
+    $("#q").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); state.q = e.target.value; state.shown = PAGE; apply(); } });
+    function setStatus(val) {
+      state.status = val; state.shown = PAGE;
+      syncStatusUI();
+      apply();
+    }
+    function syncStatusUI() {
+      $$("[data-status]").forEach((x) => x.classList.toggle("is-on", x.dataset.status === state.status));
+      const sl = $("#statusBox .select-v3__label");
+      if (sl) sl.textContent = state.status === "전체" ? "전체 상태" : state.status;
+      $("#statusBox").classList.toggle("is-active", state.status !== "전체");
+    }
+    $$("[data-status]").forEach((b) => b.addEventListener("click", () => { $("#statusBox").classList.remove("is-open"); setStatus(b.dataset.status); }));
+    const SORT_LABEL = { latest: ["최근 판매 개시순", "최근 판매순"], name: ["상품명순", "상품명순"], insurer: ["보험사순", "보험사순"], versions: ["판매기간 많은순", "판매기간순"], docs: ["약관 문서 많은순", "약관 많은순"] };
+    function setSort(val) {
+      state.sort = val; state.shown = PAGE;
+      $$("[data-sort]").forEach((x) => x.classList.toggle("is-on", x.dataset.sort === val));
+      const f = $("#sortBox .lm-full"); if (f) f.textContent = SORT_LABEL[val][0];
+      const sh = $("#sortBox .lm-short"); if (sh) sh.textContent = SORT_LABEL[val][1];
       $("#sortBox").classList.remove("is-open");
       apply();
-    }));
-    $("#moreBtn").addEventListener("click", () => { state.shown += PAGE; paint(); });
-    $("#infoOnly").addEventListener("click", () => { state.infoOnly = !state.infoOnly; state.shown = PAGE; syncInfoOnly(); apply(); });
-    $("#goCompare").addEventListener("click", goCompare);
-    $("#clearPick").addEventListener("click", () => { state.picked.clear(); state.pickedCat = ""; try { localStorage.removeItem("insu.picked"); localStorage.removeItem("insu.pickedCat"); } catch (e) { /* ignore */ } paint(); });
-    $$("[data-status]").forEach((b) => b.classList.toggle("is-on", b.dataset.status === state.status));
-    function syncMobStatus() {
-      const mb = $("#mStatusBtn");
-      if (!mb) return;
-      mb.classList.toggle("is-active", state.status !== "전체");
-      mb.querySelector(".m-filter-btn__val").textContent = state.status === "전체" ? "전체 상태" : state.status;
     }
-    syncMobStatus();
-    const mStatusBtn = $("#mStatusBtn");
-    if (mStatusBtn) mStatusBtn.addEventListener("click", () => {
+    $$("[data-sort]").forEach((b) => b.addEventListener("click", () => setSort(b.dataset.sort)));
+    /* 모바일(<=767px)에서는 드롭다운 대신 백드롭 바텀시트로 고른다 (2026-12-23). */
+    const isMobile = () => window.matchMedia("(max-width: 767px)").matches;
+    const statusBtn = $("#statusBox .select-v3__btn");
+    statusBtn.addEventListener("click", (e) => {
+      if (!isMobile()) return;
+      e.preventDefault(); e.stopPropagation();
+      const c = (st) => fmtNum(matchRows({ ...state, status: st }).length);
       window.LI.openFilterSheet({
-        title: "판매 상태",
-        layout: "list",
-        selected: state.status,
-        trigger: mStatusBtn,
-        options: (() => {
-          /* 다른 조건(검색·보험사·구획·정보 필터)은 유지하고 상태만 바꿔 실제 건수를 센다. */
-          const c = (st) => fmtNum(matchRows({ ...state, status: st }).length);
-          return [
-            { value: "전체", label: "전체 상태", count: c("전체") },
-            { value: "판매중", label: "판매중", count: c("판매중") },
-            { value: "판매중지", label: "판매중지", count: c("판매중지") },
-          ];
-        })(),
-        onSelect: (val) => {
-          state.status = val; state.shown = PAGE;
-          $$("[data-status]").forEach((x) => x.classList.toggle("is-on", x.dataset.status === val));
-          syncMobStatus();
-          apply();
-        },
+        title: "판매 상태", layout: "list", selected: state.status, trigger: statusBtn,
+        options: [
+          { value: "전체", label: "전체 상태", count: c("전체") },
+          { value: "판매중", label: "판매중", count: c("판매중") },
+          { value: "판매중지", label: "판매중지", count: c("판매중지") },
+        ],
+        onSelect: (val) => setStatus(val),
       });
-    });
+    }, true);
+    const sortBtn = $("#sortBox .select-v3__btn");
+    sortBtn.addEventListener("click", (e) => {
+      if (!isMobile()) return;
+      e.preventDefault(); e.stopPropagation();
+      window.LI.openFilterSheet({
+        title: "정렬", layout: "list", selected: state.sort, trigger: sortBtn,
+        options: $$("[data-sort]").map((b) => ({ value: b.dataset.sort, label: b.textContent.trim() })),
+        onSelect: (val) => setSort(val),
+      });
+    }, true);
+    $("#moreBtn").addEventListener("click", () => { state.shown += PAGE; paint(); });
+    $("#goCompare").addEventListener("click", goCompare);
+    $("#drawerToggle").addEventListener("click", () => setDrawerOpen(!drawerOpen));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && drawerOpen) setDrawerOpen(false); });
+    $("#clearPick").addEventListener("click", () => { state.picked.clear(); state.pickedCat = ""; try { localStorage.removeItem("insu.picked"); localStorage.removeItem("insu.pickedCat"); } catch (e) { /* ignore */ } paint(); });
+    syncStatusUI();
     function syncMobSec() {
       const mb = $("#mSecBtn");
       if (!mb) return;
@@ -649,7 +776,7 @@
     box.hidden = false;
     $$("[data-qh]", box).forEach((b) => b.addEventListener("click", () => {
       const k = b.dataset.qh;
-      if (k === "status") { state.status = "전체"; $$("[data-status]").forEach((x) => x.classList.toggle("is-on", x.dataset.status === "전체")); }
+      if (k === "status") { state.status = "전체"; syncStatusUI(); }
       if (k === "info") { state.infoOnly = false; syncInfoOnly(); }
       if (k === "filters") { state.insurer = ""; state.sec = ""; $$("[data-ins]").forEach((x) => { x.classList.toggle("is-on", x.dataset.ins === ""); x.setAttribute("aria-pressed", String(x.dataset.ins === "")); }); $$("[data-sec]").forEach((x) => x.classList.toggle("is-on", x.dataset.sec === "")); }
       if (k === "clear") { state.q = ""; $("#q").value = ""; $("#q").focus(); }
@@ -670,7 +797,7 @@
     rows = [...rows].sort(by);
     state.filtered = rows;
     const secName = (state.cat && (state.cat.sections || []).find((s) => s.id === state.sec) || {}).name || "";
-    $("#resultMeta").innerHTML = `<b data-roll="${rows.length}">0</b>개 상품${state.status === "전체" ? "" : ` · ${state.status === "판매중" ? "판매중" : "판매중지"}`}${secName ? ` · ${esc(secName)}` : ""}${state.insurer ? ` · ${esc(state.insurer)}` : ""}${state.infoOnly ? " · 정보 있는 상품만" : ""}`;
+    $("#resultMeta").innerHTML = `<b data-roll="${rows.length}">0</b>개 상품`;
     rollNumbers($("#resultMeta"));
     updatePickMeta();
     renderQHint(rows.length);
@@ -697,6 +824,7 @@
       return `
       <div class="product-row ${p.st === "판매중" ? "is-live" : "is-off"}">
         <div class="product-row__top">
+          <button type="button" class="pick-btn pick-btn--top ${on ? "is-on" : ""}" data-pick="${esc(p.k)}" aria-pressed="${on}">${on ? "담김" : "비교 담기"}</button>
           <a class="product-row__logo" href="product.html?k=${esc(p.k)}" aria-label="${esc(p.n)}">${logoHTML(Object.assign({ name: p.in }, state.logoMap[p.i] || {}), "", "logo")}</a>
           <span class="m-status m-status--top ${p.st === "판매중" ? "is-on" : ""}">${esc(p.st || "상태 미상")}</span>
         </div>
@@ -708,16 +836,13 @@
             <span>· ${fmtSaleDate(p.d) || "판매일 미상"} 개시</span>
             <span>· 판매기간 ${p.v}개</span>
           </div>
-          <div class="product-row__pick-mobile">
-            <button type="button" class="pick-btn ${on ? "is-on" : ""}" data-pick="${esc(p.k)}" aria-pressed="${on}">${on ? "✓ 담김" : "비교 담기"}</button>
-          </div>
         </div>
         <div class="product-row__side">
           <div class="product-row__tags">${(p.tags || []).slice(0, 3).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
           <div class="product-row__status">${statusBadge(p.st)}<div class="product-row__docs">${esc(docs.join(" · "))}</div></div>
         </div>
         <div class="product-row__pick">
-          <button type="button" class="pick-btn ${on ? "is-on" : ""}" data-pick="${esc(p.k)}" aria-pressed="${on}">${on ? "✓ 담김" : "비교 담기"}</button>
+          <button type="button" class="pick-btn ${on ? "is-on" : ""}" data-pick="${esc(p.k)}" aria-pressed="${on}">${on ? "담김" : "비교 담기"}</button>
         </div>
       </div>`;
     }).join("") : (state.q.trim() ? '' : '<div class="empty-v3"><b>조건에 맞는 상품이 없습니다</b><span>판매 상태나 보험사 필터를 바꿔 보세요.</span></div>');
@@ -858,8 +983,50 @@
     /* 2개 이상 담겼으면 CTA에 개수를 넣어 "N개 비교하기"로 보여 준다 (사용성 3차 개선 2026-12-11).
        1개일 때는 기존 "스펙 비교"를 유지한다 — goCompare()가 2개 미만이면 "2개 이상 담아 주세요"를 띄운다. */
     const go = $("#goCompare");
-    if (go) go.textContent = state.picked.size >= 2 ? `${state.picked.size}개 비교하기` : "스펙 비교";
+    if (go) go.textContent = state.picked.size >= 2 ? `${state.picked.size}개 비교하기` : "비교하기";
+    if (!state.picked.size) setDrawerOpen(false);
+    renderDrawerList();
     persistPicked();
+  }
+  /* 장바구니형 비교 담기 드로어 (2026-12-23) — 접힌 미니 바를 누르면 담긴 상품 목록이 위로 펼쳐진다. */
+  let drawerOpen = false;
+  function setDrawerOpen(open) {
+    const tray = $("#tray");
+    if (!tray) return;
+    drawerOpen = !!open && state.picked.size > 0;
+    tray.classList.toggle("is-expanded", drawerOpen);
+    const t = $("#drawerToggle");
+    if (t) t.setAttribute("aria-expanded", String(drawerOpen));
+  }
+  let allRowsCache = null;
+  async function allRows() {
+    if (allRowsCache) return allRowsCache;
+    try { allRowsCache = await fetchJSON("data/site/list/all.json"); } catch (e) { allRowsCache = []; }
+    return allRowsCache;
+  }
+  function drawerItemHTML(k, p) {
+    const logo = p ? logoHTML(Object.assign({ name: p.in }, state.logoMap[p.i] || {}), "", "logo") : "";
+    return `<li class="cmp-drawer__item" data-k="${esc(k)}">
+      <span class="cmp-drawer__logo">${logo}</span>
+      <span class="cmp-drawer__txt"><a href="product.html?k=${esc(k)}">${esc(p ? p.n : "상품 정보를 불러오는 중…")}</a>${p ? `<small>${esc(p.in || "")}${p.st && p.st !== "판매중" ? ` · ${esc(p.st)}` : ""}</small>` : ""}</span>
+      <button type="button" class="cmp-drawer__rm" data-unpick="${esc(k)}" aria-label="${esc(p ? p.n : "상품")} 비교 담기 해제">✕</button>
+    </li>`;
+  }
+  function renderDrawerList() {
+    const ul = $("#drawerList");
+    if (!ul) return;
+    const keys = [...state.picked];
+    const find = (k) => state.rows.find((x) => x.k === k) || (allRowsCache || []).find((x) => x.k === k);
+    ul.innerHTML = keys.map((k) => drawerItemHTML(k, find(k))).join("");
+    ul.querySelectorAll("[data-unpick]").forEach((b) => b.addEventListener("click", () => togglePick(b.dataset.unpick)));
+    if (keys.some((k) => !find(k))) {
+      allRows().then(() => {
+        if (!allRowsCache) return;
+        const again = [...state.picked];
+        ul.innerHTML = again.map((k) => drawerItemHTML(k, find(k) || { n: "상품 정보 없음", in: "", i: "" })).join("");
+        ul.querySelectorAll("[data-unpick]").forEach((b) => b.addEventListener("click", () => togglePick(b.dataset.unpick)));
+      });
+    }
   }
   /* "정보가 있는 상품만 보기" 토글의 표시 상태를 state와 맞춘다 (토글 클릭·검색 힌트 해제 공용). */
   function syncInfoOnly() {
