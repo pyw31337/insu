@@ -58,3 +58,8 @@ def test_changed_original_is_skipped(tmp_path, monkeypatch):
         f.write_bytes(b"other")
     run(m, monkeypatch, store, cats, "a")
     assert len(json.loads(index.read_text())["documents"]) == 1
+
+
+def test_resolve_url_only_doc():
+    from extract_terms_docs import resolve
+    assert resolve("https://e.kr", {"url": "https://a.kr/x.pdf"}) == ("https://a.kr/x.pdf", None, None, "x.pdf")
