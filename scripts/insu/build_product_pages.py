@@ -48,6 +48,7 @@ PAGE = """<!DOCTYPE html>
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
 <link rel="stylesheet" href="../__CSS_LDS__">
 <link rel="stylesheet" href="../__CSS_INSU__">
+<link rel="stylesheet" href="../css/mobile-breadcrumb.css?v=20261223b">
 <link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
 <script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
 <link rel="icon" href="../favicon.ico" sizes="any">
