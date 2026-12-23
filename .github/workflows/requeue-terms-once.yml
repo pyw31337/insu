@@ -40,7 +40,7 @@ jobs:
           f = 'scripts/insu/terms/validate_catalog.py'
           repl(f, 'import json\n', 'import json\nimport os\n')
           repl(f, 'from common import CATALOG_DIR\n',
-               'from common import CATALOG_DIR, TEXT_DIR, WORK_DIR, raw_root, vault_root\n')
+               'from common import CATALOG_DIR, WORK_DIR, raw_root, vault_root\n')
           check_fn = '''
           def check_fetched_files() -> list:
               """카탈로그 fetched 해시의 raw PDF와 text 실존 검사. 볼트 경로가 없으면 경고만 하고 건너뛴다."""
@@ -63,8 +63,8 @@ jobs:
                               continue
                           if not (raw / f"{sha}.pdf").exists():
                               errors.append(f"{iid} {v['id']} fetched.{kind} raw 없음: {raw / (sha + '.pdf')}")
-                          if not (TEXT_DIR / f"{sha}.txt").exists():
-                              errors.append(f"{iid} {v['id']} fetched.{kind} text 없음: {TEXT_DIR / (sha + '.txt')}")
+                          if not (WORK_DIR / "text" / f"{sha}.txt").exists():
+                              errors.append(f"{iid} {v['id']} fetched.{kind} text 없음: {WORK_DIR / "text" / (sha + '.txt')}")
               return errors
           '''
           repl(f, '\n\ndef main() -> int:\n', '\n' + check_fn + '\ndef main() -> int:\n')
