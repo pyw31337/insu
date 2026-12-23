@@ -1,5 +1,5 @@
 // 렛츠인슈 셸 캐시 — 화면(HTML)은 네트워크 우선, 정적 자산은 캐시 우선.
-const CACHE = 'lets-insu-shell-v4';
+const CACHE = 'lets-insu-shell-v5';
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled([c.add('./'), c.add('./manifest.webmanifest')])));

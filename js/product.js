@@ -893,7 +893,7 @@
     if (state.simLoading) return;
     state.simLoading = true;
     const s = document.createElement("script");
-    s.src = `${ROOT}js/sim.js?v=20261222g`; s.onload = fillSim;
+    s.src = `${ROOT}js/sim.js?v=20261224a`; s.onload = fillSim;
     document.body.append(s);
   }
   function fillCmp() {
