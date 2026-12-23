@@ -562,14 +562,21 @@ def summarize(doc: dict) -> dict:
             all_sent.extend(sentences(p))
 
     # ---- 가입대상
+    _ELIG_FOOTNOTE = re.compile(r"^(?:주\s*\d*\s*[).:]|※|참고\s*[:)])")
     elig: list[str] = []
+    elig_notes: list[str] = []
     for s in sections:
         if s["key"] != "elig":
             continue
         for p in s["p"]:
-            for cand in re.split(r"(?<=[.다])\s+|\n|·", p):
+            # '보다', '마다' 같은 단어 중간의 '다'나 '풍수해·지진'의 가운뎃점에서는 자르지 않는다
+            for cand in re.split(r"(?<=[.?!])\s+|\n|\s+·\s+", p):
                 cand = clean(BULLET_RE.sub("", cand))
-                if 10 <= len(cand) <= 220 and korean_ratio(cand) > 0.4 and not FRAGMENT_START_ANY.match(cand):
+                if not (10 <= len(cand) <= 260 and korean_ratio(cand) > 0.4 and not FRAGMENT_START_ANY.match(cand)):
+                    continue
+                if _ELIG_FOOTNOTE.match(cand):
+                    elig_notes.append(cand)
+                else:
                     elig.append(cand)
         for row in s["t"]:
             for r in row[1:]:
@@ -585,7 +592,7 @@ def summarize(doc: dict) -> dict:
                     elig.append(line)
         if len(elig) >= 3:
             break
-    elig = _dedupe_elig(elig)[:5]
+    elig = _dedupe_elig(elig if elig else elig_notes)[:5]
 
     # ---- 핵심 보장 ①: 요약서 보장표(지급사유·지급금액)
     benefits: list[dict] = []
@@ -597,7 +604,10 @@ def summarize(doc: dict) -> dict:
             break
     # ---- 핵심 보장 ②: 보장 구획의 소제목 + 설명 한 문장
     if len(benefits) < 3:
-        top_level = re.compile(r"보험금\s*지급|지급\s*사유|담보\s*내용|보장\s*내용|의무보험|관련\s*사항|보장\s*사항|지급\s*제한")
+        top_level = re.compile(
+            r"보험금\s*지급|지급\s*사유|담보\s*내용|보장\s*내용|의무보험|관련\s*사항|보장\s*사항|지급\s*제한"
+            r"|^제\s*\d+\s*조|산정\s*방식|지급\s*한도|지급보험금의\s*계산|지급\s*기준"
+        )
         for s in sections:
             if s["key"] != "benefit" or not s["h"]:
                 continue
@@ -606,9 +616,9 @@ def summarize(doc: dict) -> dict:
             if not _clean_benefit_name(name) or top_level.search(name):
                 continue
             sent = next((x for x in sec_sent_ids(s) if 15 <= len(x) <= 220), "")
-            item = {"n": name}
-            if sent:
-                item["d"] = sent
+            if not sent:
+                continue
+            item = {"n": name, "d": sent}
             if name not in [x["n"] for x in benefits]:
                 benefits.append(item)
             # 한 문단 안에 ①대인배상Ⅰ ②대인배상Ⅱ 처럼 이어 붙은 담보 구획도 담는다

@@ -8,7 +8,7 @@
   const key = window.INSU_PRODUCT_KEY || params.get("k") || params.get("id") || "";
   const DOC_LABEL = { t: "약관", m: "사업방법서", s: "상품요약서", p: "상품설명서" };
   const DOC_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M14 3H6v18h12V7l-4-4Z"/><path d="M14 3v4h4"/></svg>';
-  const state = { detail: null, meta: null, cat: null, peers: [], showAllPeriods: false, picked: new Set(), caseCount: null, caseCat: "", cov: null, covUrl: "", covQuery: "", covOnly: false, sum: null };
+  const state = { detail: null, meta: null, cat: null, peers: [], showAllPeriods: false, picked: new Set(), caseCount: null, caseCat: "", cov: null, covUrl: "", covQuery: "", covOnly: false, sum: null, joinDate: "", joinMatch: null };
   const CASE_CAT = {
     indemnity_health: "실손", cancer: "암·진단비", critical_illness: "암·진단비", brain_heart: "암·진단비",
     dementia_care: "간병·치매", auto: "자동차", auto_driver: "자동차", fire_property: "화재·배상책임",
@@ -127,33 +127,206 @@
       </div>
     </div>`;
   }
-  function docButton(url, label, more) {
+  function localPdfFor(d, kindCode, saleStart) {
+    const label = DOC_LABEL[kindCode] || kindCode;
+    const list = (d.summary_docs || []).filter((x) => x.pdf && x.kind === label);
+    if (!list.length) return null;
+    if (saleStart) return list.find((x) => (x.date || "").slice(0, 10) === saleStart.slice(0, 10)) || null;
+    return list[0];
+  }
+
+  function docButton(url, label, more, localPdf) {
+    if (localPdf) {
+      return `<a class="doc-btn doc-btn--local${more ? " doc-btn--more" : ""}" href="${ROOT}${esc(localPdf.pdf)}" target="_blank" rel="noopener" data-view="${esc(localPdf.title || label)}" title="${esc(label)} 저장된 PDF 바로 열기">${DOC_ICON}${esc(label)} 바로 보기</a>`;
+    }
     return window.LI.docLink(url, `doc-btn${more ? " doc-btn--more" : ""}`, `${DOC_ICON}${esc(label)} ↗`, `${label} PDF 열기 · 다운로드`);
+  }
+
+  function matchJoinDate(versions, isoDate) {
+    if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return null;
+    const valid = (versions || [])
+      .map((v, idx) => {
+        const s = (v.s || "").slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+        const rawE = (v.e || "").slice(0, 10);
+        const e = (/^\d{4}-\d{2}-\d{2}$/.test(rawE) && !rawE.startsWith("9999"))
+          ? rawE
+          : (v.st === "판매중" ? "9999-12-31" : s);
+        return { v, idx, s, e };
+      })
+      .filter(Boolean);
+    if (!valid.length) return null;
+    const exact = valid.find((x) => x.s <= isoDate && isoDate <= x.e);
+    if (exact) return { kind: "exact", version: exact.v, idx: exact.idx };
+    const before = valid.filter((x) => x.s <= isoDate).sort((a, b) => b.s.localeCompare(a.s));
+    const after = valid.filter((x) => x.s > isoDate).sort((a, b) => a.s.localeCompare(b.s));
+    if (before.length && after.length) {
+      return { kind: "gap", version: before[0].v, idx: before[0].idx, nextVersion: after[0].v };
+    }
+    if (before.length) return { kind: "after", version: before[0].v, idx: before[0].idx };
+    return { kind: "before", version: after[0].v, idx: after[0].idx };
+  }
+
+  function joinLookupHTML(d) {
+    const m = state.joinMatch;
+    const targetV = (m && m.version) || (d.versions && d.versions[0]) || null;
+    let msg = "";
+    if (state.joinDate && m) {
+      const pText = periodLabel(m.version);
+      if (m.kind === "exact") {
+        msg = `<div class="pd-join-msg pd-join-msg--exact"><b>${fmtDate(state.joinDate)} 가입 기준 적용 기간</b><span>${pText} (${esc(m.version.st || "—")}) — 아래 강조된 행의 약관을 확인하세요.</span></div>`;
+      } else if (m.kind === "gap") {
+        msg = `<div class="pd-join-msg pd-join-msg--gap"><b>판매기간 사이 공백 구간 안내</b><span>입력한 가입일(${fmtDate(state.joinDate)})은 공시된 판매기간 사이 공백입니다. 가장 가까운 직전 판매기간 <strong>${pText}</strong> 약관을 우선 참고하시고(다음 개정: ${fmtDate(m.nextVersion.s)}), 보험증권의 약관 버전으로 재확인하세요.</span></div>`;
+      } else if (m.kind === "after") {
+        msg = `<div class="pd-join-msg pd-join-msg--gap"><b>최신 판매기간 이후 날짜</b><span>입력한 가입일(${fmtDate(state.joinDate)})은 마지막 공시 판매기간(${pText}) 이후입니다. 가장 최근 판매기간 약관을 우선 참고하세요.</span></div>`;
+      } else {
+        msg = `<div class="pd-join-msg pd-join-msg--gap"><b>최초 공시 기간 이전 날짜</b><span>입력한 가입일(${fmtDate(state.joinDate)})보다 앞선 공시 기록이 없습니다. 확인되는 가장 이른 판매기간(${pText})을 표시합니다.</span></div>`;
+      }
+    }
+    const targetLabel = targetV ? `${periodLabel(targetV)} 기준` : "상품 정보 기준";
+    return `<div class="pd-join-lookup" id="joinLookup">
+      <div class="pd-join-lookup__row">
+        <label class="pd-join-lookup__field" for="joinDateInput">
+          <span>가입일로 내 약관 찾기</span>
+          <input type="date" id="joinDateInput" value="${esc(state.joinDate)}" max="${esc(typeof todayISO === "function" ? todayISO() : (todayISO || ""))}" aria-label="가입일 선택">
+        </label>
+        ${state.joinDate ? '<button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="joinDateClear">초기화</button>' : ""}
+        <div class="pd-join-lookup__ai">
+          <button class="btn-v3 btn-v3--sm" type="button" id="aiDownloadBtn" title="${esc(targetLabel)} AI 상담용 마크다운(.md) 내려받기">AI 상담용 약관 받기 (.md)</button>
+          <button class="btn-v3 btn-v3--ghost btn-v3--sm" type="button" id="aiCopyBtn" title="${esc(targetLabel)} AI 상담 프롬프트와 약관 정보 복사">프롬프트 복사</button>
+        </div>
+      </div>
+      ${msg}
+      <p class="pd-join-lookup__note" id="aiPkgNote">${esc(targetLabel)} · 내려받은 파일을 ChatGPT·Claude·Grok 등 에이전트에 첨부해 보상 가능 여부를 바로 상담할 수 있습니다.</p>
+    </div>`;
+  }
+
+  async function buildAiPackage(d) {
+    const m = state.joinMatch;
+    const v = (m && m.version) || (d.versions && d.versions[0]) || null;
+    const periodStr = v ? `${v.s || "미상"} ~ ${v.e && !v.e.startsWith("9999") ? v.e : (v.st === "판매중" ? "현재(판매중)" : "미상")}` : "확인 불가";
+    const matchDesc = !state.joinDate ? "가입일 미입력 (최신 판매기간 기준)"
+      : m?.kind === "exact" ? `${state.joinDate} 가입 — 판매기간 정확 일치`
+      : m?.kind === "gap" ? `${state.joinDate} 가입 — 공시 판매기간 공백 구간(직전 기간 참고)`
+      : m?.kind === "after" ? `${state.joinDate} 가입 — 마지막 공시 기간 이후(최신 기간 참고)`
+      : `${state.joinDate} 가입 — 최초 공시 기간 이전(가장 이른 기간 참고)`;
+
+    const pageUrl = `${location.origin}${location.pathname.replace(/product\.html$/, `product/${d.k}.html`)}`;
+    const docs = (v && v.docs) || {};
+    const docLines = [];
+    for (const k of ["t", "m", "s", "p"]) {
+      const label = DOC_LABEL[k] || k;
+      const own = localPdfFor(d, k, v && v.s);
+      if (own) {
+        const absPdf = new URL(`${ROOT}${own.pdf}`, location.href).href;
+        docLines.push(`- **${label}** (렛츠인슈 보관 PDF): ${absPdf}`);
+      } else if (docs[k] && docs[k].length) {
+        const raw = docs[k][0];
+        const u = typeof raw === "string" ? raw : (raw && raw.u) || "";
+        const site = window.LI.siteOnly(raw);
+        if (site) docLines.push(`- **${label}**: ${site.url} (${site.name} 공시실에서 상품명 "${d.n}" 검색 필요)`);
+        else if (raw && raw.f) docLines.push(`- **${label}**: ${u} (보험사 공시실 POST 다운로드)`);
+        else if (u) docLines.push(`- **${label}**: ${u}`);
+      }
+    }
+
+    const sds = (d.summary_docs || []).filter((x) => x.text);
+    const periodSds = v && v.s ? sds.filter((x) => (x.date || "").slice(0, 10) === v.s.slice(0, 10)) : [];
+    const chosenSds = periodSds.length ? periodSds : (!state.joinDate && sds.length ? sds.slice(0, 2) : []);
+    chosenSds.sort((a, b) => (a.kind === "약관" ? -1 : b.kind === "약관" ? 1 : 0));
+
+    const fetchedTexts = [];
+    for (const sd of chosenSds.slice(0, 2)) {
+      try {
+        const r = await fetch(sd.text);
+        if (r.ok) {
+          const body = (await r.text()).trim();
+          if (body) fetchedTexts.push({ kind: sd.kind || "문서", date: sd.date || "", url: sd.text, body });
+        }
+      } catch (e) { /* ignore fetch fallback */ }
+    }
+
+    const lines = [
+      `# ${d.in} ${d.n} — AI 보상 상담용 약관 패키지`,
+      "",
+      "## 1. AI 상담 프롬프트 (아래 내용을 채워 에이전트에 질문하세요)",
+      "> 아래 약관·상품 정보를 근거로 내 보험금 청구 가능 여부를 검토해 주세요.",
+      `> - **가입일**: ${state.joinDate || "(가입일을 입력하세요)"}`,
+      `> - **보험사 / 상품명**: ${d.in} / ${d.n}`,
+      "> - **사고·진단명·수술명**: (예: 질병코드/진단명, 수술명, 입원·통원 기간, 청구 예정 금액)",
+      "> - **요청 사항**: 가입일, 상품명, 진단명/수술명 기준으로 ① 보장 해당 여부, ② 지급 조건 및 지급 금액 산정 기준, ③ 면책·감액·지급제한 사유, ④ 청구 시 준비 서류와 분쟁 가능성을 **약관 조항을 인용해** 판단해 주세요.",
+      "",
+      "## 2. 상품 및 적용 판매기간 정보",
+      `- **보험사**: ${d.in}`,
+      `- **상품명**: ${d.n}`,
+      d.codes && d.codes.length ? `- **상품코드**: ${d.codes.join(", ")}` : null,
+      `- **판매 상태**: ${d.status || "—"}`,
+      `- **가입일 매칭**: ${matchDesc}`,
+      `- **적용 판매기간**: ${periodStr}`,
+      `- **출처**: ${pageUrl}`,
+      "",
+      "## 3. 해당 판매기간 공시 문서",
+      ...(docLines.length ? docLines : ["- 공시 문서 링크가 아직 확보되지 않았습니다."]),
+      "",
+    ].filter((x) => x !== null);
+
+    if (state.sum) {
+      const s = state.sum;
+      lines.push("## 4. 상품요약서 핵심 발췌");
+      if (s.lead) lines.push(`- **요약**: ${s.lead}`);
+      if (s.elig && s.elig.length) lines.push(`- **가입 대상**: ${s.elig.join(" / ")}`);
+      if (s.excl && s.excl.length) lines.push(`- **면책·지급제한**: ${s.excl.join(" / ")}`);
+      if (s.reduc && s.reduc.length) lines.push(`- **감액 조건**: ${s.reduc.join(" / ")}`);
+      if (s.caution && s.caution.length) lines.push(`- **유의사항**: ${s.caution.join(" / ")}`);
+      lines.push("");
+    }
+
+    lines.push("## 5. 확보된 약관·요약서 원문 텍스트");
+    if (fetchedTexts.length) {
+      for (const ft of fetchedTexts) {
+        lines.push(`### ${ft.kind} (${ft.date || "기준일 미상"})`, `원문 텍스트 출처: ${ft.url}`, "", ft.body, "");
+      }
+    } else {
+      lines.push(
+        "> ※ 이 판매기간의 약관 전문 텍스트는 아직 색인되지 않았습니다.",
+        "> 위 **3. 해당 판매기간 공시 문서** 링크에서 PDF를 내려받아 이 파일과 함께 에이전트에 첨부해 주세요.",
+        ""
+      );
+    }
+
+    const safe = (x) => String(x || "").replace(/[^\w가-힣-]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 40);
+    const fname = `${safe(d.in)}_${safe(d.n)}_${(v && v.s) || "latest"}_AI상담용.md`;
+    return { text: lines.join("\n"), filename: fname, hasText: fetchedTexts.length > 0, periodStr };
   }
 
   function renderVersions(d) {
     const versions = d.versions || [];
+    const m = state.joinMatch;
+    if (m && m.idx >= 12) state.showAllPeriods = true;
     const shown = state.showAllPeriods ? versions : versions.slice(0, 12);
     const groups = [];
-    shown.forEach((v) => {
+    shown.forEach((v, idx) => {
       const y = (v.s || "").slice(0, 4) || "연도 미상";
       if (!groups.length || groups[groups.length - 1].year !== y) groups.push({ year: y, rows: [] });
-      groups[groups.length - 1].rows.push(v);
+      groups[groups.length - 1].rows.push({ v, idx });
     });
     const missingAll = versions.every((v) => !Object.keys(v.docs || {}).length);
     return `
+      ${joinLookupHTML(d)}
       <div class="timeline">
-        ${groups.map((g) => `<div class="tl-year">${esc(g.year)}</div>` + g.rows.map((v) => {
+        ${groups.map((g) => `<div class="tl-year">${esc(g.year)}</div>` + g.rows.map(({ v, idx }) => {
           const docs = v.docs || {};
           const order = ["t", "m", "s", "p"].filter((k) => docs[k]?.length);
           const first = order.slice(0, 3);
-          const rest = order.slice(3);
           const extra = order.reduce((n, k) => n + docs[k].length - 1, 0);
-          return `<div class="tl-row">
-            <div class="tl-row__period">${periodLabel(v)}<small>${v.st || "상태 미상"}${extra ? ` · 문서 ${extra + order.length}건` : ""}</small></div>
-            <div><span class="badge-v3 ${v.st === "판매중" ? "badge-v3--on" : "badge-v3--off"}">${esc(v.st || "—")}</span></div>
+          const isMatched = m && m.idx === idx;
+          const matchCls = isMatched ? (m.kind === "exact" ? " is-matched" : " is-fallback") : "";
+          const matchTag = isMatched ? `<span class="badge-v3 badge-v3--match">${m.kind === "exact" ? "가입일 일치" : "직전 기간 참고"}</span>` : "";
+          return `<div class="tl-row${matchCls}" data-period-idx="${idx}">
+            <div class="tl-row__period">${periodLabel(v)}${extra ? `<small>문서 ${extra + order.length}건</small>` : ""}</div>
+            <div class="tl-row__status"><span class="badge-v3 ${v.st === "판매중" ? "badge-v3--on" : "badge-v3--off"}">${esc(v.st || "—")}</span>${matchTag}</div>
             <div class="tl-docs">
-              ${first.map((k) => docButton(docs[k][0], DOC_LABEL[k] || k)).join("")}
+              ${first.map((k) => docButton(docs[k][0], DOC_LABEL[k] || k, false, localPdfFor(d, k, v.s))).join("")}
               ${extra ? `<button class="doc-btn doc-btn--more" type="button" data-more="${esc(v.s)}|${esc(v.e)}">문서 ${extra + order.length}건</button>` : ""}
             </div>
             ${extra ? `<div class="doc-more-list" hidden data-morelist="${esc(v.s)}|${esc(v.e)}">
@@ -188,7 +361,7 @@
     const desc = (lead
       ? `${head} — ${lead.slice(0, 110)}${lead.length > 110 ? "…" : ""}`
       : `${head} — 판매기간별 약관·사업방법서·상품요약서 원문과 보장 스펙을 확인합니다.`).slice(0, 200);
-    const url = `${location.origin}${location.pathname}`;
+    const url = /\/product\.html$/.test(location.pathname) ? new URL(`product/${encodeURIComponent(d.k)}.html`, location.href).href : `${location.origin}${location.pathname}`;
     const canon = document.querySelector('link[rel="canonical"]');
     if (canon) canon.setAttribute("href", url);
     setMeta("description", desc, "name");
@@ -869,8 +1042,8 @@
           ${state.cov === false ? "" : `<div class="pd-block" id="covBlock">${covSectionHTML()}</div>`}
 
           <div class="pd-block" id="periods">
-            <div class="pd-block__head"><h2>가입시기별 약관 ${tip("같은 상품도 판매기간이 바뀌면 약관이 개정됩니다. 가입일이 포함된 기간의 약관·사업방법서·상품요약서 원문을 보험사 공시실에서 바로 엽니다. 공시실이 세션을 요구해 파일이 열리지 않으면 ‘공시 원문 바로가기’의 공시실 링크를 이용하세요.", "가입시기별 약관")}</h2><span>판매기간 ${fmtNum(d.versions.length)}개</span></div>
-            ${renderVersions(d)}
+            <div class="pd-block__head"><h2>가입시기별 약관 ${tip("같은 상품도 판매기간이 바뀌면 약관이 개정됩니다. 가입일을 입력하면 해당 판매기간을 바로 찾아 강조하고, AI 상담용 약관 패키지(.md)를 내려받을 수 있습니다.", "가입시기별 약관")}</h2><span>판매기간 ${fmtNum(d.versions.length)}개</span></div>
+            <div id="periodsBody">${renderVersions(d)}</div>
           </div>
 
           <div class="pd-block">
@@ -951,9 +1124,9 @@
             </a>
             <div class="pd-card">
               <div class="pd-card__title">공시 원문 바로가기</div>
-              ${lT ? window.LI.docLink(lT.url, "side-doc", `약관 · ${periodLabel(lT.period)} ↗`) : ""}
-              ${lM ? window.LI.docLink(lM.url, "side-doc", `사업방법서 · ${periodLabel(lM.period)} ↗`) : ""}
-              ${lS ? window.LI.docLink(lS.url, "side-doc", `상품요약서 · ${periodLabel(lS.period)} ↗`) : ""}
+              ${(() => { const own = localPdfFor(d, "t", lT && lT.period && lT.period.s); return own ? `<a class="side-doc" href="${ROOT}${esc(own.pdf)}" target="_blank" rel="noopener" data-view="${esc(own.title || "약관")}">약관 · ${fmtDate(own.date)} 기준 (바로 보기)</a>` : (lT ? window.LI.docLink(lT.url, "side-doc", `약관 · ${periodLabel(lT.period)} ↗`) : ""); })()}
+              ${(() => { const own = localPdfFor(d, "m", lM && lM.period && lM.period.s); return own ? `<a class="side-doc" href="${ROOT}${esc(own.pdf)}" target="_blank" rel="noopener" data-view="${esc(own.title || "사업방법서")}">사업방법서 · ${fmtDate(own.date)} 기준 (바로 보기)</a>` : (lM ? window.LI.docLink(lM.url, "side-doc", `사업방법서 · ${periodLabel(lM.period)} ↗`) : ""); })()}
+              ${(() => { const own = localPdfFor(d, "s", lS && lS.period && lS.period.s); return own ? `<a class="side-doc" href="${ROOT}${esc(own.pdf)}" target="_blank" rel="noopener" data-view="${esc(own.title || "상품요약서")}">상품요약서 · ${fmtDate(own.date)} 기준 (바로 보기)</a>` : (lS ? window.LI.docLink(lS.url, "side-doc", `상품요약서 · ${periodLabel(lS.period)} ↗`) : ""); })()}
               ${!lT && !lM && !lS ? '<div style="font-size:12px;color:var(--ink-3)">공시 파일 링크가 없습니다.</div>' : ""}
               <a class="side-doc" href="${esc((state.meta.insurers.find((x) => x.id === d.i) || {}).homepage || "#")}" target="_blank" rel="noopener">${insBrand(d.in)} 공시실 ↗</a>
             </div>
@@ -976,11 +1149,76 @@
       el.classList.toggle("is-clamped");
       $("#moreExcerpt").childNodes[0].nodeValue = el.classList.contains("is-clamped") ? "전문 보기" : "접기";
     });
-    $$("[data-more]").forEach((b) => b.addEventListener("click", () => {
-      const list = $(`[data-morelist="${CSS.escape(b.dataset.more)}"]`);
-      if (list) list.hidden = !list.hidden;
-    }));
-    $("#allPeriods")?.addEventListener("click", () => { state.showAllPeriods = true; render(); });
+    function bindPeriods() {
+      const box = $("#periodsBody");
+      if (!box) return;
+      box.querySelectorAll("[data-more]").forEach((b) => b.addEventListener("click", () => {
+        const list = box.querySelector(`[data-morelist="${CSS.escape(b.dataset.more)}"]`);
+        if (list) list.hidden = !list.hidden;
+      }));
+      box.querySelector("#allPeriods")?.addEventListener("click", () => {
+        state.showAllPeriods = true;
+        box.innerHTML = renderVersions(d);
+        bindPeriods();
+      });
+      box.querySelector("#joinDateInput")?.addEventListener("change", (e) => {
+        state.joinDate = e.target.value || "";
+        state.joinMatch = state.joinDate ? matchJoinDate(d.versions, state.joinDate) : null;
+        box.innerHTML = renderVersions(d);
+        bindPeriods();
+        const row = state.joinMatch ? box.querySelector(`[data-period-idx="${state.joinMatch.idx}"]`) : null;
+        if (row) row.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+      box.querySelector("#joinDateClear")?.addEventListener("click", () => {
+        state.joinDate = "";
+        state.joinMatch = null;
+        box.innerHTML = renderVersions(d);
+        bindPeriods();
+      });
+      box.querySelector("#aiDownloadBtn")?.addEventListener("click", async (e) => {
+        const btn = e.currentTarget, note = box.querySelector("#aiPkgNote");
+        const prev = btn.textContent;
+        btn.disabled = true; btn.textContent = "약관 정리 중…";
+        try {
+          const pkg = await buildAiPackage(d);
+          const blob = new Blob([pkg.text], { type: "text/markdown;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url; a.download = pkg.filename;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          if (note) note.textContent = pkg.hasText
+            ? `${pkg.periodStr} 약관 원문과 AI 상담 프롬프트를 ${pkg.filename} 으로 내려받았습니다.`
+            : `${pkg.periodStr} AI 상담 패키지(${pkg.filename})를 내려받았습니다. 원문 텍스트는 미확보라 문서 링크를 함께 담았습니다.`;
+        } finally {
+          btn.disabled = false; btn.textContent = prev;
+        }
+      });
+      box.querySelector("#aiCopyBtn")?.addEventListener("click", async (e) => {
+        const btn = e.currentTarget, note = box.querySelector("#aiPkgNote");
+        const prev = btn.textContent;
+        btn.disabled = true; btn.textContent = "복사 준비 중…";
+        try {
+          const pkg = await buildAiPackage(d);
+          const okMsg = pkg.hasText
+            ? "약관 원문과 AI 상담 프롬프트를 복사했습니다. 에이전트에 바로 붙여 넣으세요."
+            : "AI 상담 프롬프트와 문서 링크를 복사했습니다(이 기간 원문 텍스트는 미확보).";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(pkg.text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = pkg.text; document.body.appendChild(ta); ta.select();
+            document.execCommand("copy"); ta.remove();
+          }
+          if (note) note.textContent = okMsg;
+        } catch (err) {
+          if (note) note.textContent = "클립보드 복사에 실패했습니다. .md 내려받기를 이용해 주세요.";
+        } finally {
+          btn.disabled = false; btn.textContent = prev;
+        }
+      });
+    }
+    bindPeriods();
     $("#pickBtn").addEventListener("click", async () => {
       const pickBtn = $("#pickBtn"), M = window.LDSMotion || window.LdsMotion;
       try {
