@@ -1,0 +1,131 @@
+name: requeue-terms-once
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/insu-terms-requeue
+      - name: 코드와 데이터 변경 및 검증
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, sys, tempfile
+          from pathlib import Path
+
+          def repl(path, old, new):
+              p = Path(path); s = p.read_text(encoding='utf-8')
+              assert s.count(old) == 1, (path, old[:80], s.count(old))
+              p.write_text(s.replace(old, new), encoding='utf-8')
+
+          # 1) fetch_terms.py --only-id
+          f = 'scripts/insu/terms/fetch_terms.py'
+          repl(f, '    args = ap.parse_args()\n',
+               '    ap.add_argument("--only-id", action="append", metavar="VERSION_ID",\n'
+               '                    help="이 버전 id만 큐에 넣는다(여러 번 가능). 없으면 기존 큐 전체")\n'
+               '    args = ap.parse_args()\n'
+               '    only_ids = set(args.only_id or [])\n')
+          repl(f, '            if doc and not (v.get("fetched") or {}).get(args.kind):\n',
+               '            if doc and not (v.get("fetched") or {}).get(args.kind) and \\\n'
+               '                    (not only_ids or v.get("id") in only_ids):\n')
+          repl(f, '    queue = spread_by_year(queue, args.limit)\n'
+                  '    print(f"대기 {len(queue)}건(할당 {args.limit}) · 원본 저장: {raw_root()}")\n',
+               '    limit = max(args.limit, len(only_ids)) if only_ids else args.limit\n'
+               '    queue = spread_by_year(queue, limit)\n'
+               '    print(f"대기 {len(queue)}건(할당 {limit}) · 원본 저장: {raw_root()}")\n')
+
+          # 2) validate_catalog.py fetched raw/text 실존 검사
+          f = 'scripts/insu/terms/validate_catalog.py'
+          repl(f, 'import json\nimport sys\n', 'import json\nimport os\nimport sys\n')
+          repl(f, 'from common import CATALOG_DIR, PROVIDER_CATALOG, load_catalog, sale_date, topic_counts, write_json\n',
+               'from common import (CATALOG_DIR, PROVIDER_CATALOG, TEXT_DIR, WORK_DIR, load_catalog,\n'
+               '                    raw_root, sale_date, topic_counts, vault_root, write_json)\n')
+          check_fn = '''
+          def check_fetched_files(cats: dict) -> list:
+              """카탈로그 fetched 해시의 raw PDF와 text 실존 검사. 볼트 경로가 없으면 경고만 하고 건너뛴다."""
+              if vault_root() is None and not os.environ.get("INSU_TERMS_WORK_DIR") \\
+                      and not os.environ.get("INSU_TERMS_RAW_DIR"):
+                  print(f"⚠ 볼트 경로 없음 — fetched raw/text 실존 검사 건너뜀 (작업 경로 {WORK_DIR})")
+                  return []
+              if not WORK_DIR.exists():
+                  return [f"볼트 작업 경로 없음: {WORK_DIR}"]
+              errors = []
+              raw = raw_root()
+              for iid, cat in sorted(cats.items()):
+                  for v in cat["versions"]:
+                      for kind, info in (v.get("fetched") or {}).items():
+                          sha = (info or {}).get("sha256")
+                          if not sha:
+                              errors.append(f"{iid} {v['id']} fetched.{kind} sha256 없음")
+                              continue
+                          if not (raw / f"{sha}.pdf").exists():
+                              errors.append(f"{iid} {v['id']} fetched.{kind} raw 없음: {raw / (sha + '.pdf')}")
+                          if not (TEXT_DIR / f"{sha}.txt").exists():
+                              errors.append(f"{iid} {v['id']} fetched.{kind} text 없음: {TEXT_DIR / (sha + '.txt')}")
+              return errors
+          '''
+          repl(f, '\n\ndef main() -> int:\n', '\n' + check_fn + '\ndef main() -> int:\n')
+          repl(f, '    cats = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in CATALOG_DIR.glob("insurer-*.json")}\n',
+               '    cats = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in CATALOG_DIR.glob("insurer-*.json")}\n'
+               '    errors += check_fetched_files(cats)\n')
+
+          # 3) 누락 23건 fetched.terms 제거
+          TARGETS = {
+              'insurer-004': ['10108:2025-09-01','25499:2026-11-23','15319:2017-05-01','21580:2014-10-01','0050:2022-07-01','22704:2019-04-01','0050:2023-07-01','23416:2021-09-25','0059:2024-01-01','15317:2015-09-01','17365:2012-12-07','22099:2016-09-01','15319:2013-08-12','22540:2018-12-01','23107:2020-10-19','10108:2023-05-01'],
+              'insurer-001': ['96968:2016-11-01','50906:2026-10-07','JD5589:2026-11-23'],
+              'insurer-008': ['국내여행 실손의료보험:2015-09-01'],
+              'insurer-017': ['772:2023-07-01'],
+              'insurer-019': ['(무) 백년친구 의료비케어보험(갱신형)(2404):2024-10-01'],
+              'insurer-030': ['E413:2025-09-01'],
+          }
+          total = 0
+          for iid, ids in TARGETS.items():
+              p = Path(f'data/terms/{iid}.json')
+              cat = json.loads(p.read_text(encoding='utf-8'))
+              by = {v['id']: v for v in cat['versions']}
+              assert len(by) == len(cat['versions']), iid
+              for vid in ids:
+                  v = by.get(vid)
+                  assert v is not None, (iid, vid)
+                  assert 'terms' in (v.get('fetched') or {}), (iid, vid, v.get('fetched'))
+                  del v['fetched']['terms']
+                  total += 1
+              p.write_text(json.dumps(cat, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+              print(iid, len(ids), '건 fetched.terms 제거')
+          assert total == 23, total
+          print('fetched.terms 제거 합계', total)
+
+          # summary 재계산
+          sys.path.insert(0, 'scripts/insu/terms')
+          from collect_catalog import refresh_summary
+          summary = refresh_summary()
+          print('summary totals', summary['totals'])
+          assert summary['totals']['fetched_terms'] == 495, summary['totals']
+
+          # 4) 검증: 문법, --help, validate(볼트 없음=경고 후 통과), 가짜 볼트(누락 검출)
+          for py in ['scripts/insu/terms/fetch_terms.py', 'scripts/insu/terms/validate_catalog.py']:
+              subprocess.run([sys.executable, '-m', 'py_compile', py], check=True)
+          r = subprocess.run([sys.executable, 'scripts/insu/terms/fetch_terms.py', '--help'], text=True, capture_output=True)
+          print(r.stdout); assert r.returncode == 0 and '--only-id' in r.stdout
+          r = subprocess.run([sys.executable, 'scripts/insu/terms/validate_catalog.py'], text=True, capture_output=True)
+          print(r.stdout, r.stderr); assert r.returncode == 0, r.returncode
+          with tempfile.TemporaryDirectory() as td:
+              Path(td, 'raw').mkdir(); Path(td, 'text').mkdir()
+              env = {**os.environ, 'INSU_TERMS_WORK_DIR': td}
+              r = subprocess.run([sys.executable, 'scripts/insu/terms/validate_catalog.py'], text=True, capture_output=True, env=env)
+              print('\n'.join(r.stdout.splitlines()[:5]))
+              assert r.returncode == 1 and 'raw 없음' in r.stdout and 'text 없음' in r.stdout
+          Path('.github/workflows/requeue-terms-once.yml').unlink()
+          print('모든 검증 통과')
+          PY
+      - name: 커밋하고 푸시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --stat
+          git commit -m "fix(insu): 약관 누락 23건 재큐잉 (--only-id, fetched 실존 검사, fetched.terms 제거)"
+          git push origin HEAD:fix/insu-terms-requeue
