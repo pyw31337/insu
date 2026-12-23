@@ -1,11 +1,11 @@
 {
   "schema": "letsinsu.live_intel.v1",
-  "updated_at": "2026-12-23T07:42:45.089263+09:00",
+  "updated_at": "2026-12-24T07:30:11.903994+09:00",
   "counts": {
-    "fss_live_notices": 299,
+    "fss_live_notices": 320,
     "insurers_catalog": 32,
-    "official_policy_docs": 9041,
-    "law_crosslinked_precedents": 29,
+    "official_policy_docs": 9481,
+    "law_crosslinked_precedents": 33,
     "law_crosslinked_bills": 40,
     "curated_claim_terms": 11
   },
@@ -2700,6 +2700,195 @@
       "keyword": "분쟁조정",
       "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2570&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=9",
       "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:2509",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "2509",
+      "title": "금융분쟁조정위원회 조정 결정 내용",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2509&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=10",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:2470",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "2470",
+      "title": "금융분쟁조정위원회 조정 결정 내용",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2470&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=10",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:2402",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "2402",
+      "title": "금융분쟁조정위원회 조정 결정 내용",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2402&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=10",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:2401",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "2401",
+      "title": "금융분쟁조정위원회 조정 결정 내용",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2401&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=10",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:2357",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "2357",
+      "title": "금융분쟁조정위원회 조정 결정 내용",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2357&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=10",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:2306",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "2306",
+      "title": "금융분쟁조정위원회 조정 결정 내용",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2306&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=10",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:2283",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "2283",
+      "title": "금융분쟁조정위원회 조정 결정 내용",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2283&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=10",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:2240",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "2240",
+      "title": "금융회사간 수익증권 환매분쟁조정 결과",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2240&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=10",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:2207",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "2207",
+      "title": "금융분쟁조정위원회 조정결정 내용",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2207&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=10",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:2111",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "2111",
+      "title": "금융분쟁조정위원회 조정결정 내용",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2111&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=10",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:2080",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "2080",
+      "title": "금융분쟁조정위원회 조정 결정 내용",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2080&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=11",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:2056",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "2056",
+      "title": "금융분쟁조정위원회 조정결정 내용",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2056&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=11",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:1987",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "1987",
+      "title": "금융분쟁조정위원회 조정결정 내용",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=1987&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=11",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:1891",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "1891",
+      "title": "금융분쟁조정위원회 조정결정 내용",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=1891&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=11",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:1847",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "1847",
+      "title": "금융분쟁조정위원회 조정 결정 내용",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=1847&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=11",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:1781",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "1781",
+      "title": "금융분쟁조정위원회 조정 결정 내용",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=1781&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=11",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:1760",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "1760",
+      "title": "금융분쟁조정위원회 조정결정 내용",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=1760&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=11",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:914",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "914",
+      "title": "금융분쟁조정위원회 운영현황",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=914&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=11",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:815",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "815",
+      "title": "통합 금융분쟁조정위원회 발족",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=815&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=11",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:800",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "800",
+      "title": "99년 1월중 금융분쟁조정신청 처리 현황",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=800&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=11",
+      "provenance": "external_live_fss"
+    },
+    {
+      "id": "fss:784",
+      "source": "fss.or.kr/B0000188",
+      "source_id": "784",
+      "title": "금융민원상담 및 분쟁조정 안내",
+      "keyword": "분쟁조정",
+      "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=784&menuNo=200218&searchCnd=1&searchWrd=%EB%B6%84%EC%9F%81%EC%A1%B0%EC%A0%95&pageIndex=12",
+      "provenance": "external_live_fss"
     }
   ],
   "providers": [
@@ -2931,6 +3120,246 @@
   "law_crosslinks": {
     "precedents": [
       {
+        "id": "prec:630253",
+        "source": "law.go.kr/prec",
+        "source_id": "630253",
+        "case_name": "구상금",
+        "case_number": "2025다220538",
+        "judgment_date": "2026.10.30",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=630253"
+      },
+      {
+        "id": "prec:630305",
+        "source": "law.go.kr/prec",
+        "source_id": "630305",
+        "case_name": "청구이의",
+        "case_number": "2026다202200",
+        "judgment_date": "2026.10.27",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=630305"
+      },
+      {
+        "id": "prec:630289",
+        "source": "law.go.kr/prec",
+        "source_id": "630289",
+        "case_name": "의사면허자격정지처분취소",
+        "case_number": "2026두30919",
+        "judgment_date": "2026.10.27",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=630289"
+      },
+      {
+        "id": "prec:626211",
+        "source": "law.go.kr/prec",
+        "source_id": "626211",
+        "case_name": "구상금",
+        "case_number": "2024다261859",
+        "judgment_date": "2026.10.08",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=626211"
+      },
+      {
+        "id": "prec:626213",
+        "source": "law.go.kr/prec",
+        "source_id": "626213",
+        "case_name": "구상금",
+        "case_number": "2026다203092",
+        "judgment_date": "2026.10.01",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=626213"
+      },
+      {
+        "id": "prec:626223",
+        "source": "law.go.kr/prec",
+        "source_id": "626223",
+        "case_name": "임금",
+        "case_number": "2024다279324",
+        "judgment_date": "2026.10.01",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=626223"
+      },
+      {
+        "id": "prec:626215",
+        "source": "law.go.kr/prec",
+        "source_id": "626215",
+        "case_name": "도로교통법위반(음주운전)",
+        "case_number": "2025도16613",
+        "judgment_date": "2026.10.01",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=626215"
+      },
+      {
+        "id": "prec:626251",
+        "source": "law.go.kr/prec",
+        "source_id": "626251",
+        "case_name": "보건범죄단속에관한특별조치법위반(부정의료업자)·의료법위반·사기·근로기준법위반·근로자퇴직급여보장법위반",
+        "case_number": "2024도19179",
+        "judgment_date": "2026.10.01",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=626251"
+      },
+      {
+        "id": "prec:625899",
+        "source": "law.go.kr/prec",
+        "source_id": "625899",
+        "case_name": "소유권이전등기",
+        "case_number": "2024다304077",
+        "judgment_date": "2026.09.23",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625899"
+      },
+      {
+        "id": "prec:625907",
+        "source": "law.go.kr/prec",
+        "source_id": "625907",
+        "case_name": "손해배상(기)",
+        "case_number": "2024다202935",
+        "judgment_date": "2026.09.23",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625907"
+      },
+      {
+        "id": "prec:625901",
+        "source": "law.go.kr/prec",
+        "source_id": "625901",
+        "case_name": "손해배상(기)",
+        "case_number": "2025다213197",
+        "judgment_date": "2026.09.23",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625901"
+      },
+      {
+        "id": "prec:630221",
+        "source": "law.go.kr/prec",
+        "source_id": "630221",
+        "case_name": "구상금",
+        "case_number": "2026가단30345",
+        "judgment_date": "2026.09.17",
+        "court": "서울중앙지방법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=630221"
+      },
+      {
+        "id": "prec:625905",
+        "source": "law.go.kr/prec",
+        "source_id": "625905",
+        "case_name": "손해배상(기)",
+        "case_number": "2022가합58532",
+        "judgment_date": "2026.09.17",
+        "court": "광주지방법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625905"
+      },
+      {
+        "id": "prec:625911",
+        "source": "law.go.kr/prec",
+        "source_id": "625911",
+        "case_name": "수목수거등",
+        "case_number": "2026다203472",
+        "judgment_date": "2026.09.10",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625911"
+      },
+      {
+        "id": "prec:625929",
+        "source": "law.go.kr/prec",
+        "source_id": "625929",
+        "case_name": "재해위로금지급청구",
+        "case_number": "2023두35562",
+        "judgment_date": "2026.09.10",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625929"
+      },
+      {
+        "id": "prec:625909",
+        "source": "law.go.kr/prec",
+        "source_id": "625909",
+        "case_name": "손해배상(기)",
+        "case_number": "2024다321591",
+        "judgment_date": "2026.09.10",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625909"
+      },
+      {
+        "id": "prec:625903",
+        "source": "law.go.kr/prec",
+        "source_id": "625903",
+        "case_name": "손해배상(기)",
+        "case_number": "2026다203203",
+        "judgment_date": "2026.09.10",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625903"
+      },
+      {
+        "id": "prec:625689",
+        "source": "law.go.kr/prec",
+        "source_id": "625689",
+        "case_name": "사용료",
+        "case_number": "2024다312269",
+        "judgment_date": "2026.09.10",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625689"
+      },
+      {
+        "id": "prec:625683",
+        "source": "law.go.kr/prec",
+        "source_id": "625683",
+        "case_name": "보험금",
+        "case_number": "2026다203157",
+        "judgment_date": "2026.09.10",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625683"
+      },
+      {
+        "id": "prec:625343",
+        "source": "law.go.kr/prec",
+        "source_id": "625343",
+        "case_name": "손해배상(기)",
+        "case_number": "2025다212572",
+        "judgment_date": "2026.09.03",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625343"
+      },
+      {
+        "id": "prec:625411",
+        "source": "law.go.kr/prec",
+        "source_id": "625411",
+        "case_name": "차별구제청구",
+        "case_number": "2022다203507",
+        "judgment_date": "2026.09.03",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625411"
+      },
+      {
+        "id": "prec:625289",
+        "source": "law.go.kr/prec",
+        "source_id": "625289",
+        "case_name": "기타(금전)·손해배상(기)",
+        "case_number": "2024다322068",
+        "judgment_date": "2026.09.03",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625289"
+      },
+      {
+        "id": "prec:625287",
+        "source": "law.go.kr/prec",
+        "source_id": "625287",
+        "case_name": "구상금",
+        "case_number": "2026다203412",
+        "judgment_date": "2026.09.02",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625287"
+      },
+      {
+        "id": "prec:625399",
+        "source": "law.go.kr/prec",
+        "source_id": "625399",
+        "case_name": "재해위로금지급청구의소",
+        "case_number": "2023두53478",
+        "judgment_date": "2026.09.02",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625399"
+      },
+      {
         "id": "prec:624755",
         "source": "law.go.kr/prec",
         "source_id": "624755",
@@ -2939,6 +3368,16 @@
         "judgment_date": "2026.09.01",
         "court": "창원지방법원",
         "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624755"
+      },
+      {
+        "id": "prec:630205",
+        "source": "law.go.kr/prec",
+        "source_id": "630205",
+        "case_name": "추심금",
+        "case_number": "2025나208792",
+        "judgment_date": "2026.08.28",
+        "court": "서울고등법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=630205"
       },
       {
         "id": "prec:624961",
@@ -3009,219 +3448,41 @@
         "judgment_date": "2026.08.12",
         "court": "대법원",
         "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624567"
-      },
-      {
-        "id": "prec:624553",
-        "source": "law.go.kr/prec",
-        "source_id": "624553",
-        "case_name": "손해배상(기)",
-        "case_number": "2026다202857",
-        "judgment_date": "2026.08.12",
-        "court": "대법원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624553"
-      },
-      {
-        "id": "prec:624501",
-        "source": "law.go.kr/prec",
-        "source_id": "624501",
-        "case_name": "보험금",
-        "case_number": "2026다200535",
-        "judgment_date": "2026.08.12",
-        "court": "대법원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624501"
-      },
-      {
-        "id": "prec:624321",
-        "source": "law.go.kr/prec",
-        "source_id": "624321",
-        "case_name": "업무상과실치상",
-        "case_number": "2023도3217",
-        "judgment_date": "2026.07.16",
-        "court": "대법원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624321"
-      },
-      {
-        "id": "prec:624319",
-        "source": "law.go.kr/prec",
-        "source_id": "624319",
-        "case_name": "손해배상(기)",
-        "case_number": "2026다202526",
-        "judgment_date": "2026.07.16",
-        "court": "대법원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624319"
-      },
-      {
-        "id": "prec:624317",
-        "source": "law.go.kr/prec",
-        "source_id": "624317",
-        "case_name": "손해배상(기)",
-        "case_number": "2024므12628",
-        "judgment_date": "2026.07.16",
-        "court": "대법원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624317"
-      },
-      {
-        "id": "prec:624309",
-        "source": "law.go.kr/prec",
-        "source_id": "624309",
-        "case_name": "법인세부과처분등취소",
-        "case_number": "2026두30111",
-        "judgment_date": "2026.07.16",
-        "court": "대법원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624309"
-      },
-      {
-        "id": "prec:624307",
-        "source": "law.go.kr/prec",
-        "source_id": "624307",
-        "case_name": "건물인도·손해배상(기)",
-        "case_number": "2026다201337",
-        "judgment_date": "2026.07.16",
-        "court": "대법원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624307"
-      },
-      {
-        "id": "prec:624231",
-        "source": "law.go.kr/prec",
-        "source_id": "624231",
-        "case_name": "도로교통법위반(음주운전)·도로교통법위반(무면허운전)",
-        "case_number": "2025도18361",
-        "judgment_date": "2026.07.16",
-        "court": "대법원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624231"
-      },
-      {
-        "id": "prec:624233",
-        "source": "law.go.kr/prec",
-        "source_id": "624233",
-        "case_name": "보험금",
-        "case_number": "2026다201325",
-        "judgment_date": "2026.07.16",
-        "court": "대법원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624233"
-      },
-      {
-        "id": "prec:623717",
-        "source": "law.go.kr/prec",
-        "source_id": "623717",
-        "case_name": "추징보전청구인용결정에대한재항고",
-        "case_number": "2026모683",
-        "judgment_date": "2026.07.09",
-        "court": "대법원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=623717"
-      },
-      {
-        "id": "prec:623839",
-        "source": "law.go.kr/prec",
-        "source_id": "623839",
-        "case_name": "채무부존재확인·부정경쟁행위금지및손해배상",
-        "case_number": "2023다290355",
-        "judgment_date": "2026.07.09",
-        "court": "대법원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=623839"
-      },
-      {
-        "id": "prec:622919",
-        "source": "law.go.kr/prec",
-        "source_id": "622919",
-        "case_name": "계약금반환등·손해배상(기)",
-        "case_number": "2026다201948",
-        "judgment_date": "2026.06.25",
-        "court": "대법원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622919"
-      },
-      {
-        "id": "prec:622961",
-        "source": "law.go.kr/prec",
-        "source_id": "622961",
-        "case_name": "손해배상(기)",
-        "case_number": "2025다220404",
-        "judgment_date": "2026.06.25",
-        "court": "대법원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622961"
-      },
-      {
-        "id": "prec:622945",
-        "source": "law.go.kr/prec",
-        "source_id": "622945",
-        "case_name": "구상금",
-        "case_number": "2026다200335",
-        "judgment_date": "2026.06.25",
-        "court": "대법원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622945"
-      },
-      {
-        "id": "prec:622971",
-        "source": "law.go.kr/prec",
-        "source_id": "622971",
-        "case_name": "보증금반환",
-        "case_number": "2026다201978",
-        "judgment_date": "2026.06.24",
-        "court": "대법원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622971"
-      },
-      {
-        "id": "prec:623069",
-        "source": "law.go.kr/prec",
-        "source_id": "623069",
-        "case_name": "범인도피방조·도로교통법위반(음주운전)",
-        "case_number": "2025도11170",
-        "judgment_date": "2026.06.18",
-        "court": "대법원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=623069"
-      },
-      {
-        "id": "prec:623955",
-        "source": "law.go.kr/prec",
-        "source_id": "623955",
-        "case_name": "부당이득반환청구의소",
-        "case_number": "2026가합3511",
-        "judgment_date": "2026.06.18",
-        "court": "서울중앙지방법원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=623955"
-      },
-      {
-        "id": "prec:622897",
-        "source": "law.go.kr/prec",
-        "source_id": "622897",
-        "case_name": "약정금",
-        "case_number": "2025가단51631",
-        "judgment_date": "2026.06.11",
-        "court": "전주지방법원군산지원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622897"
-      },
-      {
-        "id": "prec:622875",
-        "source": "law.go.kr/prec",
-        "source_id": "622875",
-        "case_name": "배당이의",
-        "case_number": "2025나204080",
-        "judgment_date": "2026.06.11",
-        "court": "의정부지방법원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622875"
-      },
-      {
-        "id": "prec:624003",
-        "source": "law.go.kr/prec",
-        "source_id": "624003",
-        "case_name": "손해배상(기)",
-        "case_number": "2025나10110",
-        "judgment_date": "2026.06.05",
-        "court": "서울중앙지방법원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624003"
-      },
-      {
-        "id": "prec:622259",
-        "source": "law.go.kr/prec",
-        "source_id": "622259",
-        "case_name": "손해배상(기)[지방자치단체가 다함께돌봄센터를 설치하여 민간단체에 운영을 위탁한 경우, 민간단체에 고용된 돌봄교사의 불법행위에 대하여 지방자치단체의 사용자책임이 인정되는지 여부가 문제 된 사건]",
-        "case_number": "2025다219520",
-        "judgment_date": "2026.05.29",
-        "court": "대법원",
-        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=622259"
       }
     ],
     "bills": [
+      {
+        "id": "bill:2224244",
+        "bill_no": "2224244",
+        "bill_name": "의료법 일부개정법률안",
+        "propose_dt": "2026-12-22",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D531326C2DF54562B94F09789E9CA3&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224220",
+        "bill_no": "2224220",
+        "bill_name": "농어업재해보험법 일부개정법률안",
+        "propose_dt": "2026-12-22",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_719D234D4DE14E03B2A8DD19E7A799&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224195",
+        "bill_no": "2224195",
+        "bill_name": "공공보건의료에 관한 법률 일부개정법률안",
+        "propose_dt": "2026-12-22",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_888BC62685C3412EBD81B000DC83FE&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224193",
+        "bill_no": "2224193",
+        "bill_name": "국민건강보험법 일부개정법률안",
+        "propose_dt": "2026-12-22",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_P2N6O0W9U1V5T1U0S1T5B2Z8Z7Y8Z4&ageFrom=22&ageTo=22"
+      },
       {
         "id": "bill:2224154",
         "bill_no": "2224154",
@@ -3509,38 +3770,6 @@
         "propose_dt": "2026-11-02",
         "proc_result": "계류",
         "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2Y6Z0Y4Y2G1F1F0D4E8D3D2L3L1J1&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2222214",
-        "bill_no": "2222214",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-10-28",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E299BB67AECC4B1C9998AA46F03B96&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2222068",
-        "bill_no": "2222068",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-10-23",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_39AAB30937334A96B3087D22BCE1EF&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2222066",
-        "bill_no": "2222066",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-10-23",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2Z6Z0H9I1G5E1F0D0Z1A1Z5X1Y4W1&ageFrom=22&ageTo=22"
-      },
-      {
-        "id": "bill:2221902",
-        "bill_no": "2221902",
-        "bill_name": "국민건강보험법 일부개정법률안",
-        "propose_dt": "2026-10-15",
-        "proc_result": "계류",
-        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_8ED32CA4E74B4058BAE7D2751D2787&ageFrom=22&ageTo=22"
       }
     ]
   }

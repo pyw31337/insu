@@ -1,20 +1,20 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "insu-20261223T221307Z",
-  "observed_at": "2026-12-23T22:13:07.419447+00:00",
+  "run_id": "insu-20261223T223208Z",
+  "observed_at": "2026-12-23T22:32:08.736754+00:00",
   "service_id": "insu",
   "source": "fss.or.kr + 32_korean_insurers_catalog + law(crosslink)",
   "stages": {
     "collect": {
       "status": "success",
-      "ok": 368,
-      "external_fetched": 368,
+      "ok": 393,
+      "external_fetched": 393,
       "ledger_verified": 9524,
       "artifact": true
     },
     "analyze": {
       "status": "success",
-      "ok": 9550,
+      "ok": 9554,
       "detail": "Official insurer document index & law precedent/bill cross-links"
     },
     "quality": {
@@ -30,20 +30,20 @@
     }
   },
   "counts": {
-    "records": 9892,
-    "external_fetched": 368,
-    "fss_live_notices": 299,
+    "records": 9917,
+    "external_fetched": 393,
+    "fss_live_notices": 320,
     "insurers_catalog": 32,
     "official_policy_docs": 9481,
-    "law_crosslinked_precedents": 29,
+    "law_crosslinked_precedents": 33,
     "law_crosslinked_bills": 40,
     "curated_claim_terms": 11,
-    "published_total": 9892,
-    "increment": 0
+    "published_total": 9917,
+    "increment": 25
   },
   "artifacts": {
-    "ledger": "69251e3412d355d63ad9cad7ee46197867a25d4c135a97f2922736cc2052c9e5",
-    "live_intel": "a43835ccabfb8f0f170c1e72b37b87df6ac09f6f8d358ba7a0f5bc1819a7723a",
+    "ledger": "9eaf3557737c7bb95326b9249b1e6d1935c99d19cbb48f71e2495b7296413c80",
+    "live_intel": "439bd2e1df64a68fcf69348b267583bdeed779dc0afa98636d11bd5d7cff2f74",
     "docs_index": "f68a094fe8884fec813303dc1d1062cc8b865b7bc78a6974da093ed39dfa97b7"
   },
   "note": "External FSS advisories, insurer disclosure documents, and Let's Law insurance cross-links separated from curated ledger."
