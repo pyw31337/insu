@@ -2,7 +2,7 @@
 """대량 수집(bulk_fetch.py) 결과를 사이트 색인에 넣는다.
 
 - 판매 중인 상품 가운데 요약서가 아직 없는 것만, 상품마다 가장 최근 판매분 1건을 고른다.
-- --kind method: 요약서도 사업방법서도 없는 상품에 사업방법서를 넣는다. 여러 상품이 한 문서를 같이 쓰면
+- --kind method: 요약서도 사업방법서도 없고 사이트에 가입연령이 비어 있는 상품에 사업방법서를 넣는다. 여러 상품이 한 문서를 같이 쓰면
   다른 상품의 가입연령이 붙을 수 있으므로 한 상품만 쓰는 문서로 제한한다.
 - 텍스트는 data/insu/text_packs/<이름>.tar.xz 한 묶음으로 저장소에 둔다. R2 쓰기 열쇠가 없는 기기에서도
   재생성 작업이 읽을 수 있게 하기 위해서다(pull_archive.py 가 먼저 풀어 쓴다). PDF 는 저장소에 넣지 않는다.
@@ -47,12 +47,13 @@ def rows_of(path: Path):
             continue
 
 
-def pick(state_dir: Path, catalogs: Path, docs: list[dict], kind: str = "summary") -> list[tuple[dict, dict, dict]]:
+def pick(state_dir: Path, catalogs: Path, docs: list[dict], kind: str = "summary",
+         skip: frozenset = frozenset()) -> list[tuple[dict, dict, dict]]:
     """[(카탈로그, 버전, 수집 기록)] — 해당 문서가 없는 판매 중 상품의 최신 문서."""
     covered = ("product_summary",) if kind == "summary" else ("product_summary", "business_method")
     shas = {d.get("sha256") for d in docs}
     has = {(d.get("insurer_id"), norm(d.get("product_name"))) for d in docs
-           if d.get("doc_kind") in covered and not d.get("low_value")}
+           if d.get("doc_kind") in covered and not d.get("low_value")} | skip
     out, used = [], set()
     for f in sorted(state_dir.glob("insurer-*.jsonl")):
         cp = catalogs / f.name.replace(".jsonl", ".json")
@@ -124,8 +125,12 @@ def main() -> int:
         print(f"이미 있는 묶음 이름입니다: {pack.name}")
         return 1
     idx = json.loads(INDEX.read_text(encoding="utf-8"))
+    skip = frozenset()
+    if a.kind == "method":      # 이미 확인된 가입연령을 갱신 나이 등으로 바꾸지 않는다
+        rows = json.loads((DATA / "site" / "list" / "all.json").read_text(encoding="utf-8"))
+        skip = frozenset((x["i"], norm(x["n"])) for x in rows if x.get("age") or x["st"] != "판매중")
     texts, new, bad = {}, [], 0
-    for cat, v, r in pick(a.store / "state", a.catalogs, idx["documents"], a.kind):
+    for cat, v, r in pick(a.store / "state", a.catalogs, idx["documents"], a.kind, skip):
         raw = a.store / "raw" / f"{r['sha256']}.pdf"
         if raw.exists() and hashlib.sha256(raw.read_bytes()).hexdigest() != r["sha256"]:
             print(f"원본 해시가 다름, 건너뜀: {r['sha256']}")

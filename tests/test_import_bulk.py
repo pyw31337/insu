@@ -77,3 +77,4 @@ def test_shared_method_doc_is_not_used(tmp_path, monkeypatch):
     assert m.pick(store / "state", cats, [], "method") == []
     f.write_text(json.dumps({"id": rows[0][0], "kind": "method", "sha256": "s1"}))
     assert [r["sha256"] for _, _, r in m.pick(store / "state", cats, [], "method")] == ["s1"]
+    assert m.pick(store / "state", cats, [], "method", frozenset({("insurer-001", "가보험")})) == []
