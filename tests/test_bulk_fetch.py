@@ -17,7 +17,7 @@ def load(tmp_path, monkeypatch):
     (cats / "insurer-001.json").write_text(json.dumps({"insurer": "시험", "base": "https://e.kr", "versions": V}))
     monkeypatch.setattr(m, "CATALOG_DIR", cats)
     monkeypatch.setattr(m, "pdf_to_pages", lambda p: ["본문"])
-    for d in ("raw", "text", "state"):
+    for d in ("raw", "text", "state", "tmp"):
         (tmp_path / d).mkdir()
     return m, V
 
@@ -30,7 +30,7 @@ class Fake:
         return 200, {}, b"%PDF-1.7 " + url.encode()
 
 
-ARGS = argparse.Namespace(stage=None, limit=0, interval=0, min_free_gb=0)
+ARGS = argparse.Namespace(stage=None, limit=0, interval=0, min_free_gb=0, text_only=False)
 
 
 def test_order_and_resume(tmp_path, monkeypatch):
@@ -41,6 +41,26 @@ def test_order_and_resume(tmp_path, monkeypatch):
     with (tmp_path / "state/insurer-001.jsonl").open("a") as f: f.write('{"id": "잘린')
     m.run_insurer("insurer-001", ARGS, threading.Event(), c)
     assert len(c.urls) == 2 and len(list((tmp_path / "raw").glob("*.pdf"))) == 2
+
+
+def test_text_only_keeps_no_pdf_but_leaves_old_ones(tmp_path, monkeypatch):
+    import gzip
+    m, _ = load(tmp_path, monkeypatch)
+    args = argparse.Namespace(**{**vars(ARGS), "text_only": True})
+    seen = []
+    monkeypatch.setattr(m, "pdf_to_pages", lambda p: seen.append(p.exists()) or ["본문"])
+    c = Fake()
+    assert m.run_insurer("insurer-001", args, threading.Event(), c) == {"받음": 2}
+    assert seen == [True, True] and not list((tmp_path / "tmp").iterdir()) and not list((tmp_path / "raw").iterdir())
+    rows = [json.loads(x) for x in (tmp_path / "state/insurer-001.jsonl").read_text().splitlines()]
+    assert all(r["pdf_kept"] is False and r["bytes"] and len(r["sha256"]) == 64 for r in rows)
+    assert gzip.decompress((tmp_path / "text" / f"{rows[0]['sha256']}.txt.gz").read_bytes()).decode() == "본문"
+    # 이미 보관 중인 PDF 는 그대로 둔다
+    (tmp_path / "state/insurer-001.jsonl").unlink()
+    kept = tmp_path / "raw" / f"{rows[0]['sha256']}.pdf"
+    kept.write_bytes(b"%PDF- old")
+    m.run_insurer("insurer-001", args, threading.Event(), Fake())
+    assert kept.read_bytes() == b"%PDF- old"
 
 
 def test_block_stops_at_once_and_is_retried_later(tmp_path, monkeypatch):
