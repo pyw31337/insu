@@ -44,7 +44,7 @@ def test_order_and_resume(tmp_path, monkeypatch):
 
 
 def test_text_only_keeps_no_pdf_but_leaves_old_ones(tmp_path, monkeypatch):
-    import gzip
+    import lzma
     m, _ = load(tmp_path, monkeypatch)
     args = argparse.Namespace(**{**vars(ARGS), "text_only": True})
     seen = []
@@ -54,7 +54,7 @@ def test_text_only_keeps_no_pdf_but_leaves_old_ones(tmp_path, monkeypatch):
     assert seen == [True, True] and not list((tmp_path / "tmp").iterdir()) and not list((tmp_path / "raw").iterdir())
     rows = [json.loads(x) for x in (tmp_path / "state/insurer-001.jsonl").read_text().splitlines()]
     assert all(r["pdf_kept"] is False and r["bytes"] and len(r["sha256"]) == 64 for r in rows)
-    assert gzip.decompress((tmp_path / "text" / f"{rows[0]['sha256']}.txt.gz").read_bytes()).decode() == "본문"
+    assert lzma.decompress((tmp_path / "text" / f"{rows[0]['sha256']}.txt.xz").read_bytes()).decode() == "본문"
     # 이미 보관 중인 PDF 는 그대로 둔다
     (tmp_path / "state/insurer-001.jsonl").unlink()
     kept = tmp_path / "raw" / f"{rows[0]['sha256']}.pdf"
