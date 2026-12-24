@@ -49,6 +49,7 @@ ARCHIVE_BRANCH = "origin/insu-archive"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import product_summary as ps  # noqa: E402
+from build_site_v3 import same_product_name  # noqa: E402
 
 DOC_LABEL = {"product_summary": "상품요약서", "business_method": "사업방법서", "policy_terms": "약관"}
 
@@ -385,6 +386,8 @@ def compose(detail: dict, docs: list[dict], cache: dict) -> dict | None:
     names = [detail.get("n") or ""] + list(detail.get("variants") or [])
     rows = []
     for d in docs:
+        if not same_product_name(d.get("product_name"), names):
+            continue
         sha = d.get("sha256") or ""
         s = cache.get(sha)
         if not s or s.get("score", 0) < 2:
@@ -443,6 +446,18 @@ def _cap_sections(sections: list[dict], limit: int = 3200) -> list[dict]:
             total += len(p)
         out.append({"h": s.get("h") or "", "p": ps, "t": (s.get("t") or [])[:2]})
     return out
+
+
+def drop_wrong_summaries() -> int:
+    """이름이 전혀 다른 상품의 문서로 만든 옛 요약을 지운다(롯데손보 줄 번호 코드로 잘못 이어진 것 등)."""
+    n = 0
+    for f in SITE_SUMMARY.glob("*.json"):
+        detail = load(SITE_PRODUCT / f.name, {})
+        src = (load(f, {}).get("src") or {}).get("doc")
+        if detail.get("k") and not same_product_name(src, [detail.get("n") or "", *(detail.get("variants") or [])]):
+            f.unlink()
+            n += 1
+    return n
 
 
 def build_products(cache: dict, only: str = "", limit: int = 0) -> dict:
@@ -531,6 +546,7 @@ def main() -> int:
     docs = [d for d in (index.get("documents") or []) if d.get("sha256") and not d.get("low_value")
             and d.get("doc_kind") in ("product_summary", "business_method")]
     if args.manual:
+        print(f"남의 문서로 만든 요약 삭제 {drop_wrong_summaries()}건")
         docs = [d for d in docs if d.get("origin") == "manual" or d.get("text_pack")]
         mine = {(d.get("insurer_id"), d.get("product_name")) for d in docs}
         keys = [p["k"] for p in (load(f, {}) for f in SITE_PRODUCT.glob("*.json")) if (p.get("i"), p.get("n")) in mine] if docs else []
