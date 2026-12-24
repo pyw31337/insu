@@ -1,7 +1,7 @@
 {
  "schema": "letsinsu.type_coverage.v2",
- "updated_at": "2026-12-24T00:09:35+00:00",
- "source_updated_at": "2026-12-24T00:09:34+00:00",
+ "updated_at": "2026-12-24T00:20:02+00:00",
+ "source_updated_at": "2026-12-24T00:20:01+00:00",
  "population": {
   "basis": "screen_products",
   "source": "data/site/list/all.json",
@@ -14,13 +14,13 @@
  "counts": {
   "categories": 16,
   "categories_visible": 14,
-  "products": 5734,
-  "categorized": 4004,
-  "other": 1730,
-  "versions": 37344,
+  "products": 5756,
+  "categorized": 4019,
+  "other": 1737,
+  "versions": 37488,
   "documents": 9911,
   "indexed_docs": 9749,
-  "insurers": 29
+  "insurers": 30
  },
  "categories": [
   {
@@ -291,9 +291,9 @@
    "id": "critical_illness",
    "name": "3대 진단비 (암·뇌·심장) 보험",
    "short": "3대 진단",
-   "products": 742,
-   "versions": 3019,
-   "documents": 705,
+   "products": 743,
+   "versions": 3027,
+   "documents": 706,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -407,9 +407,13 @@
     {
      "insurer": "KB라이프생명",
      "products": 1
+    },
+    {
+     "insurer": "교보라이프플래닛생명",
+     "products": 1
     }
    ],
-   "insurer_count": 28,
+   "insurer_count": 29,
    "samples": [
     {
      "insurer": "동양생명",
@@ -1055,9 +1059,9 @@
    "id": "cancer",
    "name": "암 보험",
    "short": "암",
-   "products": 553,
-   "versions": 2346,
-   "documents": 580,
+   "products": 554,
+   "versions": 2354,
+   "documents": 581,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -1169,11 +1173,15 @@
      "products": 1
     },
     {
+     "insurer": "교보라이프플래닛생명",
+     "products": 1
+    },
+    {
      "insurer": "카디프생명",
      "products": 1
     }
    ],
-   "insurer_count": 28,
+   "insurer_count": 29,
    "samples": [
     {
      "insurer": "동양생명",
@@ -1613,9 +1621,9 @@
    "id": "comprehensive_health",
    "name": "종합건강보험",
    "short": "종합건강",
-   "products": 1062,
-   "versions": 4978,
-   "documents": 1267,
+   "products": 1067,
+   "versions": 5015,
+   "documents": 1270,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -1703,6 +1711,10 @@
      "products": 6
     },
     {
+     "insurer": "교보라이프플래닛생명",
+     "products": 5
+    },
+    {
      "insurer": "동양생명",
      "products": 4
     },
@@ -1727,7 +1739,7 @@
      "products": 1
     }
    ],
-   "insurer_count": 27,
+   "insurer_count": 28,
    "samples": [
     {
      "insurer": "DB생명",
@@ -1917,9 +1929,9 @@
    "id": "life_term",
    "name": "종신·정기보험",
    "short": "종신·정기",
-   "products": 317,
-   "versions": 1525,
-   "documents": 253,
+   "products": 319,
+   "versions": 1543,
+   "documents": 255,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -2003,6 +2015,10 @@
      "products": 5
     },
     {
+     "insurer": "교보라이프플래닛생명",
+     "products": 2
+    },
+    {
      "insurer": "메리츠화재",
      "products": 1
     },
@@ -2011,7 +2027,7 @@
      "products": 1
     }
    ],
-   "insurer_count": 22,
+   "insurer_count": 23,
    "samples": [
     {
      "insurer": "iM라이프생명",
@@ -2201,9 +2217,9 @@
    "id": "child_fetal",
    "name": "어린이·태아 보험",
    "short": "어린이·태아",
-   "products": 141,
-   "versions": 760,
-   "documents": 269,
+   "products": 143,
+   "versions": 774,
+   "documents": 270,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -2243,6 +2259,10 @@
      "products": 2
     },
     {
+     "insurer": "교보라이프플래닛생명",
+     "products": 2
+    },
+    {
      "insurer": "동양생명",
      "products": 2
     },
@@ -2255,7 +2275,7 @@
      "products": 1
     }
    ],
-   "insurer_count": 12,
+   "insurer_count": 13,
    "samples": [
     {
      "insurer": "메리츠화재",
@@ -2390,6 +2410,16 @@
      "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
+     "insurer": "교보라이프플래닛생명",
+     "title": "(무)교보라플어린이보험 · 상품요약서 · 2026-07-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": null,
+     "source_url": "https://www.lifeplanet.co.kr/common/file/FileDownload.dev?fileName=20260701_10007_01.pdf&downloadPathType=1",
+     "text_chars": 31528,
+     "indexed_at": "2026-12-23T08:08:59+00:00"
+    },
+    {
      "insurer": "하나손해보험",
      "title": "무배당 하나더스타트 어린이보험 2종(세만기형, 해약환급금미지급형Ⅱ) · 상품요약서 · 2026-10-01",
      "kind": "product_summary",
@@ -2427,16 +2457,6 @@
      "text_url": null,
      "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=25282_2_3.pdf",
      "text_chars": 575405,
-     "indexed_at": "2026-12-23T08:08:57+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "KB 다이렉트 자녀보험(무배당)(26.07) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=25353_1_3.pdf",
-     "text_chars": 85148,
      "indexed_at": "2026-12-23T08:08:57+00:00"
     }
    ]
@@ -2673,9 +2693,9 @@
    "id": "dental",
    "name": "치아보험",
    "short": "치아",
-   "products": 91,
-   "versions": 433,
-   "documents": 169,
+   "products": 92,
+   "versions": 438,
+   "documents": 170,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -2735,6 +2755,10 @@
      "products": 2
     },
     {
+     "insurer": "교보라이프플래닛생명",
+     "products": 1
+    },
+    {
      "insurer": "교보생명",
      "products": 1
     },
@@ -2755,7 +2779,7 @@
      "products": 1
     }
    ],
-   "insurer_count": 19,
+   "insurer_count": 20,
    "samples": [
     {
      "insurer": "메리츠화재",
@@ -2870,6 +2894,16 @@
      "indexed_at": "2026-12-23T22:06:44+00:00"
     },
     {
+     "insurer": "교보라이프플래닛생명",
+     "title": "(무)교보라플치아보험 · 상품요약서 · 2026-04-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": null,
+     "source_url": "https://www.lifeplanet.co.kr/common/file/FileDownload.dev?fileName=20260401_10043_01.pdf&downloadPathType=1",
+     "text_chars": 21152,
+     "indexed_at": "2026-12-23T08:08:59+00:00"
+    },
+    {
      "insurer": "KB손해보험",
      "title": "건강한치아보험이야기(무배당)(26.01) · 상품요약서 · 2026-01-01",
      "kind": "product_summary",
@@ -2928,16 +2962,6 @@
      "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/B00434003_0_B.pdf",
      "text_chars": 4276,
      "indexed_at": "2026-12-18T00:35:58+00:00"
-    },
-    {
-     "insurer": "라이나생명",
-     "title": "무배당새로운치아보험:덴탈어카운트(해약환급금미지급형_갱신형)_기본지원금액형 · 사업방법서 · 2026-09-01",
-     "kind": "business_method",
-     "kind_label": "사업방법서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/b7aca8ea03fc6abbf3f89b697e494711965d60bacbdfe2975fe78678115e4e8f.txt",
-     "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/B00432003_0_B.pdf",
-     "text_chars": 4285,
-     "indexed_at": "2026-12-18T00:35:56+00:00"
     }
    ]
   },
@@ -3229,9 +3253,9 @@
    "id": "annuity_saving",
    "name": "연금·저축보험",
    "short": "연금·저축",
-   "products": 448,
-   "versions": 3772,
-   "documents": 736,
+   "products": 452,
+   "versions": 3800,
+   "documents": 740,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -3327,6 +3351,10 @@
      "products": 6
     },
     {
+     "insurer": "교보라이프플래닛생명",
+     "products": 4
+    },
+    {
      "insurer": "DB손해보험",
      "products": 3
     },
@@ -3339,7 +3367,7 @@
      "products": 1
     }
    ],
-   "insurer_count": 26,
+   "insurer_count": 27,
    "samples": [
     {
      "insurer": "교보생명",

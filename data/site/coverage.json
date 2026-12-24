@@ -1,19 +1,19 @@
 {
  "schema": "letsinsu.coverage.v1",
- "updated_at": "2026-12-24T00:09:35+00:00",
+ "updated_at": "2026-12-24T00:20:02+00:00",
  "basis": {
-  "meta": "2026-12-24T00:09:34+00:00",
+  "meta": "2026-12-24T00:20:01+00:00",
   "stats": "2026-12-23T22:12:01+00:00",
-  "terms": "2026-12-23T18:39:11+00:00"
+  "terms": "2026-12-24T00:06:00+00:00"
  },
  "totals": {
-  "providers": 32,
-  "with_products": 29,
-  "terms_collected": 21,
+  "providers": 33,
+  "with_products": 30,
+  "terms_collected": 22,
   "blocked": 11,
   "pending": 0,
-  "products": 5734,
-  "versions": 37344,
+  "products": 5756,
+  "versions": 37488,
   "documents": 9911
  },
  "insurers": [
@@ -340,6 +340,18 @@
    "terms_versions": 0,
    "reason": "robots.txt 가 사이트 전체 수집을 금지(Yeti 만 허용)",
    "official_url": "https://www.kdblife.co.kr/ajax.do?scrId=HDLMA002M02P"
+  },
+  {
+   "id": "insurer-033",
+   "name": "교보라이프플래닛생명",
+   "has_products": true,
+   "products": 22,
+   "documents": 20,
+   "terms_status": "collected",
+   "terms_status_label": "가입일별 약관 수집 완료",
+   "terms_versions": 957,
+   "reason": "",
+   "official_url": "https://www.lifeplanet.co.kr/disclosure/good/HPDA11S0.dev"
   },
   {
    "id": "insurer-032",
