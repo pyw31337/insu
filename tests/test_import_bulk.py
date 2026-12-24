@@ -63,3 +63,18 @@ def test_changed_original_is_skipped(tmp_path, monkeypatch):
 def test_resolve_url_only_doc():
     from extract_terms_docs import resolve
     assert resolve("https://e.kr", {"url": "https://a.kr/x.pdf"}) == ("https://a.kr/x.pdf", None, None, "x.pdf")
+
+
+def test_shared_method_doc_is_not_used(tmp_path, monkeypatch):
+    m, store, cats, _ = setup(tmp_path, monkeypatch)
+    cat = json.loads((cats / "insurer-001.json").read_text())
+    for v in cat["versions"]:
+        v["docs"]["method"] = "/m.pdf"
+    (cats / "insurer-001.json").write_text(json.dumps(cat))
+    rows = [("가 보험:2026-01-01", "s1"), ("나 보험:2026-01-01", "s1"), ("가 보험:2025-01-01", "s2")]
+    f = store / "state/insurer-001.jsonl"
+    f.write_text("\n".join(json.dumps({"id": i, "kind": "method", "sha256": s}) for i, s in rows))
+    assert m.pick(store / "state", cats, [], "method") == []
+    f.write_text(json.dumps({"id": rows[0][0], "kind": "method", "sha256": "s1"}))
+    assert [r["sha256"] for _, _, r in m.pick(store / "state", cats, [], "method")] == ["s1"]
+    assert m.pick(store / "state", cats, [], "method", frozenset({("insurer-001", "가보험")})) == []

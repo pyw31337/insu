@@ -21,6 +21,7 @@ import sys
 from collections import Counter, defaultdict
 
 from datetime import date, datetime, timezone
+from difflib import SequenceMatcher
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -165,6 +166,21 @@ def load(path: Path, default):
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
         return default
+
+
+def series_mark(name: str) -> tuple[str, ...]:
+    """상품 차수(Ⅰ·Ⅱ·Ⅲ …). 이름 비교에서 지워지므로 따로 견준다 — Super 와 SuperⅢ 는 다른 상품이다.
+    담보 표시처럼 특약 이름 안에 든 숫자도 같은 상품이면 같으므로 순서대로 모두 본다."""
+    return tuple(re.findall(r"[Ⅰ-Ⅻ]", (name or "").upper()))
+
+
+def same_product_name(doc_name: str | None, names) -> bool:
+    """코드가 같아도 이름이 전혀 다르면 다른 상품이다. 롯데손보의 'lotte:0079' 는 목록 줄 번호라 날마다 바뀌고,
+    삼성화재 '99999' 처럼 여러 특약이 같이 쓰는 코드도 있다. 문서에 이름이 없으면 코드를 믿는다."""
+    doc = norm_name(doc_name or "").replace("무배당", "")
+    if not doc:
+        return True
+    return any(SequenceMatcher(None, doc, norm_name(n).replace("무배당", "")).ratio() >= 0.45 for n in names if n)
 
 
 def norm_name(value: str) -> str:
@@ -508,12 +524,13 @@ def main() -> int:
         seen: dict[str, dict] = {}
         for code in g["codes"]:
             for d in docs_by_code.get(code, []):
-                if d.get("insurer_id") == g["i"]:
+                if d.get("insurer_id") == g["i"] and same_product_name(d.get("product_name"), g["names"]):
                     seen.setdefault(d["sha256"], d)
         name = g["n"]
         for key in ((g["i"], norm_full(name)),) if g.get("strict") else ((g["i"], norm_full(name)), (g["i"], norm_name(name))):
             for d in docs_by_product.get(key, []) if key[1] == norm_full(name) else docs_by_loose.get(key, []):
-                seen.setdefault(d["sha256"], d)
+                if series_mark(d.get("product_name") or d.get("title") or "") == series_mark(name):
+                    seen.setdefault(d["sha256"], d)
         for u in gurls:
             for d in docs_by_url.get(u, []):
                 if d.get("insurer_id") == g["i"]:
