@@ -1,7 +1,7 @@
 {
  "schema": "letsinsu.type_coverage.v2",
- "updated_at": "2026-12-23T22:12:01+00:00",
- "source_updated_at": "2026-12-23T11:00:38+00:00",
+ "updated_at": "2026-12-24T00:09:35+00:00",
+ "source_updated_at": "2026-12-24T00:09:34+00:00",
  "population": {
   "basis": "screen_products",
   "source": "data/site/list/all.json",
@@ -18,8 +18,8 @@
   "categorized": 4004,
   "other": 1730,
   "versions": 37344,
-  "documents": 9354,
-  "indexed_docs": 9192,
+  "documents": 9911,
+  "indexed_docs": 9749,
   "insurers": 29
  },
  "categories": [
@@ -29,7 +29,7 @@
    "short": "실손",
    "products": 123,
    "versions": 814,
-   "documents": 652,
+   "documents": 522,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -206,84 +206,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "DB생명",
-     "title": "(무) DB 기본형 급여 실손의료비보장보험(갱신형)(2605) · 상품요약서 · 2026-11-23",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "KB손해보험",
+     "title": "표준화이전 실손의료비 안정화할인Ⅷ · 사업방법서 · 2023-04-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://www.idblife.com/notice/product/file/3651/2",
-     "text_chars": 26337,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
+     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=0054_1_2.pdf",
+     "text_chars": 213368,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "DB생명",
-     "title": "(무) DB 기본형 급여 실손의료비보장보험(계약전환용)(갱신형) · 상품요약서 · 2026-11-23",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "흥국화재",
+     "title": "단체 실손의료보험Ⅱ · 사업방법서 · 2026-06-06",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://www.idblife.com/notice/product/file/3652/2",
-     "text_chars": 26881,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
-    },
-    {
-     "insurer": "동양생명",
-     "title": "무배당우리WON하는급여실손의료비보장보험(갱신형) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://pbano.myangel.co.kr/process/CO_ComDownload?_biz_op_code=FDL&FILE_GRP_ID=34D0mcpfsYTtnFS3GP9AAGEUokPfPCV7",
-     "text_chars": 22907,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
-    },
-    {
-     "insurer": "동양생명",
-     "title": "무배당우리WON하는급여실손의료비보장보험(계약전환용·계약재개용·재가입용)(갱신형) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://pbano.myangel.co.kr/process/CO_ComDownload?_biz_op_code=FDL&FILE_GRP_ID=34D0mcpfsYQS%2BWBl70A2I%2BnOn9szUEbn",
-     "text_chars": 22805,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
-    },
-    {
-     "insurer": "동양생명",
-     "title": "무배당우리WON하는급여실손의료비보장보험(계약전환할인용)(갱신형) · 상품요약서 · 2026-11-23",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://pbano.myangel.co.kr/process/CO_ComDownload?_biz_op_code=FDL&FILE_GRP_ID=34D0mcpfsYSnckYL2rO2OhniVyyCrGdM",
-     "text_chars": 22590,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
-    },
-    {
-     "insurer": "미래에셋생명",
-     "title": "미래에셋생명 급여 실손의료비보장보험[계약전환용](갱신형) 무배당 · 상품요약서 · 2026-11-23",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://life.miraeasset.com/micro/cmmnFileDown.do?pathType=gongci_u1&fileName=%EB%AF%B8%EB%9E%98%EC%97%90%EC%85%8B%EC%83%9D%EB%AA%85+%EA%B8%89%EC%97%AC+%EC%8B%A4%EC%86%90%EC%9D%98%EB%A3%8C%EB%B9%84%EB%B3%B4%EC%9E%A5%EB%B3%B4%ED%97%98%5B%EA%B3%84%EC%95%BD%EC%A0%84%ED%99%98%EC%9A%A9%5D%28%EA%B0%B1%EC%8B%A0%ED%98%95%29+%EB%AC%B4%EB%B0%B0%EB%8B%B9_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_20260506.pdf&orgFileName=%EB%AF%B8%EB%9E%98%EC%97%90%EC%85%8B%EC%83%9D%EB%AA%85+%EA%B8%89%EC%97%AC+%EC%8B%A4%EC%86%90%EC%9D%98%EB%A3%8C%EB%B9%84%EB%B3%B4%EC%9E%A5%EB%B3%B4%ED%97%98%5B%EA%B3%84%EC%95%BD%EC%A0%84%ED%99%98%EC%9A%A9%5D%28%EA%B0%B1%EC%8B%A0%ED%98%95%29+%EB%AC%B4%EB%B0%B0%EB%8B%B9_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_20260506.pdf&filePath=%2Fuploadwas%2Flife%2F%2Fhtml%2Fgongci%2Fupload%2F1%2F",
-     "text_chars": 1171,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?filePath=%2FUpload%2Fgongsi%2Fgoods%2F&fileRealName=%EB%8B%A8%EC%B2%B4+%EC%8B%A4%EC%86%90%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%98%E2%85%A1_3.%EC%82%AC%EC%97%85%EB%B0%A9%EB%B2%95%EC%84%9C%EB%B3%84%EC%A7%80.pdf&fileSaveName=1781836743058128.pdf&mode=View",
+     "text_chars": 2512,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
      "insurer": "AIG손해보험",
-     "title": "무배당 AIG 실손의료비보험(계약전환용) · 상품요약서 · 2025-09-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "title": "AIG 단체 단독실손의료보험 · 사업방법서 · 2026-12-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=414194&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 18477,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=525002&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 3406,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "교보생명",
-     "title": "교보실손의료비보험Ⅴ (무배당,갱신형,개인실손전환) · 상품요약서 · 2026-06-29",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "ABL생명",
+     "title": "(무)5세대급여실손의료비보장보험(갱신형)(계약전환용) · 사업방법서 · 2026-11-23",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/NDE3YjNkYzQt_교보실손의료비보험Ⅴ (무배당,갱신형,개인실손전환) 상품요약서(2026.06.29).pdf",
-     "text_chars": 48290,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
+     "source_url": "https://www.abllife.co.kr/cms/pban/prdtPban/whlPrdt/__icsFiles/afieldfile/2026/11/24/NP_5세대급여실손의료비보장보험(갱신형)(계약전환용)_사업방법서(261123)_1.pdf",
+     "text_chars": 8795,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "하나손해보험",
+     "title": "하나 실손의료보험(단체상해용) · 사업방법서 · 2026-06-06",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.hanainsure.co.kr/download/90c48fb288",
+     "text_chars": 1165,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "삼성화재",
+     "title": "무배당 삼성화재 다이렉트 유병력자실손의료비보험(2601.10) · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/b0f4e242b53582a58c7fe3fcefff6746fb23ff6489b574c2d853d3a84b40e631.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB252100_0_20260701_file1.pdf",
+     "text_chars": 163863,
+     "indexed_at": "2026-12-23T22:07:36+00:00"
+    },
+    {
+     "insurer": "삼성화재",
+     "title": "무배당 삼성화재 유병력자 실손의료비보험(2601.13) · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/7694622f4a762304e8b003b15698e01fbb355a4d88cfb3dda4fee732c36a016d.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB215130_0_20260701_file1.pdf",
+     "text_chars": 163864,
+     "indexed_at": "2026-12-23T22:07:26+00:00"
+    },
+    {
+     "insurer": "삼성화재",
+     "title": "무배당 삼성화재 노후실손의료비보험(2601.20) · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/1cdbb89a6ac447e148a9e15782d8b5c3a246c3649d4c26a6d69c5b1155a09640.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/ZPB167200_0_20260701_file1.pdf",
+     "text_chars": 202776,
+     "indexed_at": "2026-12-23T22:07:22+00:00"
     }
    ]
   },
@@ -293,7 +293,7 @@
    "short": "3대 진단",
    "products": 742,
    "versions": 3019,
-   "documents": 703,
+   "documents": 705,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -515,6 +515,76 @@
    "doc_samples": [
     {
      "insurer": "농협생명",
+     "title": "NHe편한암보험(갱신형,비갱신형,무배당) · 사업방법서 · 2026-01-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.nhlife.co.kr/pdfViewer.nhl?apdFlid=FILE_000000000023674&fileSeqn=1",
+     "text_chars": 12003,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "DB생명",
+     "title": "(무) 백년친구 더블업 암치료 보장보험(해약환급금 일부지급형)(2611) · 사업방법서 · 2026-11-16",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.idblife.com/notice/product/file/3648/1",
+     "text_chars": 33606,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "DB생명",
+     "title": "(무) 간편한(3105) 생활비 암보험, 하이파이브(High-5)(2605) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.idblife.com/notice/product/file/3629/1",
+     "text_chars": 24054,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "DB생명",
+     "title": "(무) AI 라이프케어 암보험(2605) · 사업방법서 · 2026-08-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.idblife.com/notice/product/file/3258/1",
+     "text_chars": 13844,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "DB생명",
+     "title": "(무) 생활비 암보험, 하이파이브(High-5)(2605) · 사업방법서 · 2026-08-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.idblife.com/notice/product/file/3293/1",
+     "text_chars": 17524,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "ABL생명",
+     "title": "(무)우리WON더담은암보험(해약환급금 미지급형) · 사업방법서 · 2026-07-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.abllife.co.kr/cms/pban/prdtPban/whlPrdt/__icsFiles/afieldfile/2026/07/01/NP_우리WON더담은암보험(해약환급금미지급형)_사업방법서(260701).pdf",
+     "text_chars": 21671,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "카디프생명",
+     "title": "(무)더세이프 단체신용보험(갱신형, 3대질병보장형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.cardif.co.kr/common/rest/fileDownloadFront.do?fileId=353528&atchFileDiv=DIS",
+     "text_chars": 6748,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "농협생명",
      "title": "행복두배NH통합암보험(갱신형,비갱신형,무배당)_2404 · 상품요약서 · 2026-08-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
@@ -522,76 +592,6 @@
      "source_url": "https://www.nhlife.co.kr/pdfViewer.nhl?apdFlid=FILE_000000000024513&fileSeqn=0",
      "text_chars": 103340,
      "indexed_at": "2026-12-23T08:08:59+00:00"
-    },
-    {
-     "insurer": "농협생명",
-     "title": "해피콜행복나눔NH통합암보험(갱신형,비갱신형,무배당)_2404 · 상품요약서 · 2026-08-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.nhlife.co.kr/pdfViewer.nhl?apdFlid=FILE_000000000024514&fileSeqn=0",
-     "text_chars": 102628,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
-    },
-    {
-     "insurer": "메트라이프생명",
-     "title": "무배당 메트라이프간암및췌장암진단보험 · 상품요약서 · 2026-01-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://brand.metlife.co.kr/pn/mcvrgProd/mcvrgProdDownloadFile.do?insProdSeq=771&seq=3935&fnum=02",
-     "text_chars": 12331,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
-    },
-    {
-     "insurer": "동양생명",
-     "title": "무배당우리WON하는다시온암보험(갱신형) · 상품요약서 · 2026-11-23",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://pbano.myangel.co.kr/process/CO_ComDownload?_biz_op_code=FDL&FILE_GRP_ID=34D0mcpfsYSnckYL2rO2OrCd2V9BSA8m",
-     "text_chars": 61014,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
-    },
-    {
-     "insurer": "미래에셋생명",
-     "title": "온라인 뇌심보장보험 무배당 · 상품요약서 · 2026-05-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://life.miraeasset.com/micro/cmmnFileDown.do?pathType=gongci_u1&fileName=%EC%98%A8%EB%9D%BC%EC%9D%B8+%EB%87%8C%EC%8B%AC%EB%B3%B4%EC%9E%A5%EB%B3%B4%ED%97%98+%EB%AC%B4%EB%B0%B0%EB%8B%B9_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_20260401.pdf&orgFileName=%EC%98%A8%EB%9D%BC%EC%9D%B8+%EB%87%8C%EC%8B%AC%EB%B3%B4%EC%9E%A5%EB%B3%B4%ED%97%98+%EB%AC%B4%EB%B0%B0%EB%8B%B9_%EC%83%81%ED%92%88%EC%9A%94%EC%95%BD%EC%84%9C_20260401.pdf&filePath=%2Fuploadwas%2Flife%2F%2Fhtml%2Fgongci%2Fupload%2F1%2F",
-     "text_chars": 378,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 든든한 간편암보험2604(355간편심사형) · 상품요약서 · 2026-07-09",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=480084&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 50548,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 든든한 간편암보험2604(325간편심사형) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=478000&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 49302,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 든든한 암보험2604 · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=478003&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 47327,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
     }
    ]
   },
@@ -601,7 +601,7 @@
    "short": "일상배상",
    "products": 25,
    "versions": 185,
-   "documents": 86,
+   "documents": 87,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -738,6 +738,16 @@
    ],
    "doc_samples": [
     {
+     "insurer": "흥국화재",
+     "title": "발달장애인 배상책임보험 · 사업방법서 · 2026-10-14",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?filePath=%2FUpload%2Fgongsi%2Fgoods%2F&fileRealName=%EB%B0%9C%EB%8B%AC%EC%9E%A5%EC%95%A0%EC%9D%B8+%EB%B0%B0%EC%83%81%EC%B1%85%EC%9E%84%EB%B3%B4%ED%97%98_3.%EC%82%AC%EC%97%85%EB%B0%A9%EB%B2%95%EC%84%9C%EB%B3%84%EC%A7%80.pdf&fileSaveName=179212404263720.pdf&mode=View",
+     "text_chars": 1161,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
      "insurer": "현대해상",
      "title": "재난배상책임보험 · 상품요약서 · 2026-01-01",
      "kind": "product_summary",
@@ -806,16 +816,6 @@
      "source_url": "hi_apnfl:f607d290-071a-49f9-921e-605cbaad51bb",
      "text_chars": 736,
      "indexed_at": "2026-12-14T08:11:21+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "수렵배상책임보험(유해야생동물 구제활동 포함) · 사업방법서 · 2026-10-07",
-     "kind": "business_method",
-     "kind_label": "사업방법서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/3c0ce5998fa1d444c87d9a359a313616d1453b34c03b66b79f67c5ef5329f8c0.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/KR1536P_0_20261007_file2.pdf",
-     "text_chars": 4823,
-     "indexed_at": "2026-12-14T06:23:31+00:00"
     }
    ]
   },
@@ -825,7 +825,7 @@
    "short": "운전자",
    "products": 184,
    "versions": 1119,
-   "documents": 608,
+   "documents": 599,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -970,6 +970,46 @@
    ],
    "doc_samples": [
     {
+     "insurer": "현대해상",
+     "title": "하이운전자종합보험 · 상품요약서 · 2026-03-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8d3ea6ed53d9d0ce2f91c0eeca34cf2c1d86687d4ead98baeb316759f5a387fd.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202603/ca5833a7f2e04ee4fd7bda75e77e9e00.pdf",
+     "text_chars": 5054,
+     "indexed_at": "2026-12-23T22:06:36+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "하이운전자상해보험(구 하이운전자보험) · 상품요약서 · 2026-06-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/3b80b75909bbe9931cca6ab5ed1b80678f86fc7372af1d9627c0f1de207bea54.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202606/cd753483ef134aa9b594403139f65589.pdf",
+     "text_chars": 4654,
+     "indexed_at": "2026-12-23T22:06:30+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "하이운전자상해보험(구 하이운전자보험) · 상품요약서 · 2026-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/48481c75f4c67596dad827c94fef712978c6e2ff073fdcbc6428f2884a413aa3.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/2d1af401066f76abfa34327449321db4.pdf",
+     "text_chars": 3020,
+     "indexed_at": "2026-12-23T22:06:27+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "하이운전자보험(이륜차전용) · 상품요약서 · 2026-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/dace42e9eea211ce4f36d6f764a45eff29bfffa311b5a9c320f40f955ea34fb0.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/998b9ed8271358efacc61364e13aa3d7.pdf",
+     "text_chars": 3340,
+     "indexed_at": "2026-12-23T22:06:26+00:00"
+    },
+    {
      "insurer": "하나손해보험",
      "title": "무배당 하나더베스트 운전자보험(다이렉트)(2604) · 상품요약서 · 2026-11-01",
      "kind": "product_summary",
@@ -1008,46 +1048,6 @@
      "source_url": "https://www.hanainsure.co.kr/download/dce65e66e4",
      "text_chars": 7978,
      "indexed_at": "2026-12-23T08:08:58+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "KB 다이렉트 플러스 오토바이 운전자보험(무배당)(26.07) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=25356_1_3.pdf",
-     "text_chars": 26922,
-     "indexed_at": "2026-12-23T08:08:57+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "KB 다이렉트 플러스 운전자보험(무배당)(26.11) · 상품요약서 · 2026-11-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=25496_1_3.pdf",
-     "text_chars": 51497,
-     "indexed_at": "2026-12-23T08:08:57+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "KB 플러스 오토바이 운전자보험(무배당)(26.07) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=25328_1_3.pdf",
-     "text_chars": 26920,
-     "indexed_at": "2026-12-23T08:08:57+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "KB 플러스 운전자상해보험(무배당)(26.11) · 상품요약서 · 2026-11-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=25494_1_3.pdf",
-     "text_chars": 109378,
-     "indexed_at": "2026-12-23T08:08:57+00:00"
     }
    ]
   },
@@ -1057,7 +1057,7 @@
    "short": "암",
    "products": 553,
    "versions": 2346,
-   "documents": 579,
+   "documents": 580,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -1279,6 +1279,66 @@
    "doc_samples": [
     {
      "insurer": "농협생명",
+     "title": "NHe편한암보험(갱신형,비갱신형,무배당) · 사업방법서 · 2026-01-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.nhlife.co.kr/pdfViewer.nhl?apdFlid=FILE_000000000023674&fileSeqn=1",
+     "text_chars": 12003,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "DB생명",
+     "title": "(무) 백년친구 더블업 암치료 보장보험(해약환급금 일부지급형)(2611) · 사업방법서 · 2026-11-16",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.idblife.com/notice/product/file/3648/1",
+     "text_chars": 33606,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "DB생명",
+     "title": "(무) 간편한(3105) 생활비 암보험, 하이파이브(High-5)(2605) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.idblife.com/notice/product/file/3629/1",
+     "text_chars": 24054,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "DB생명",
+     "title": "(무) AI 라이프케어 암보험(2605) · 사업방법서 · 2026-08-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.idblife.com/notice/product/file/3258/1",
+     "text_chars": 13844,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "DB생명",
+     "title": "(무) 생활비 암보험, 하이파이브(High-5)(2605) · 사업방법서 · 2026-08-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.idblife.com/notice/product/file/3293/1",
+     "text_chars": 17524,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "ABL생명",
+     "title": "(무)우리WON더담은암보험(해약환급금 미지급형) · 사업방법서 · 2026-07-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.abllife.co.kr/cms/pban/prdtPban/whlPrdt/__icsFiles/afieldfile/2026/07/01/NP_우리WON더담은암보험(해약환급금미지급형)_사업방법서(260701).pdf",
+     "text_chars": 21671,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "농협생명",
      "title": "행복두배NH통합암보험(갱신형,비갱신형,무배당)_2404 · 상품요약서 · 2026-08-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
@@ -1296,66 +1356,6 @@
      "source_url": "https://www.nhlife.co.kr/pdfViewer.nhl?apdFlid=FILE_000000000024514&fileSeqn=0",
      "text_chars": 102628,
      "indexed_at": "2026-12-23T08:08:59+00:00"
-    },
-    {
-     "insurer": "메트라이프생명",
-     "title": "무배당 메트라이프간암및췌장암진단보험 · 상품요약서 · 2026-01-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://brand.metlife.co.kr/pn/mcvrgProd/mcvrgProdDownloadFile.do?insProdSeq=771&seq=3935&fnum=02",
-     "text_chars": 12331,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
-    },
-    {
-     "insurer": "동양생명",
-     "title": "무배당우리WON하는다시온암보험(갱신형) · 상품요약서 · 2026-11-23",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://pbano.myangel.co.kr/process/CO_ComDownload?_biz_op_code=FDL&FILE_GRP_ID=34D0mcpfsYSnckYL2rO2OrCd2V9BSA8m",
-     "text_chars": 61014,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 든든한 간편암보험2604(355간편심사형) · 상품요약서 · 2026-07-09",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=480084&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 50548,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 든든한 간편암보험2604(325간편심사형) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=478000&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 49302,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 든든한 암보험2604 · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=478003&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 47327,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 올케어 암보험2604 · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=477932&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 29658,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
     }
    ],
    "hidden": true,
@@ -1615,7 +1615,7 @@
    "short": "종합건강",
    "products": 1062,
    "versions": 4978,
-   "documents": 1256,
+   "documents": 1267,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -1832,84 +1832,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "DB생명",
-     "title": "(무) 백년친구 New 내가고른 건강보험(2601) · 상품요약서 · 2026-12-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.idblife.com/notice/product/file/3656/2",
-     "text_chars": 104652,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
-    },
-    {
-     "insurer": "DB생명",
-     "title": "(무) 백년친구 New 간편N 내가고른 건강보험(2601) · 상품요약서 · 2026-12-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.idblife.com/notice/product/file/3657/2",
-     "text_chars": 122510,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
-    },
-    {
-     "insurer": "DB생명",
-     "title": "(무) 간편한 TM 내가고른 건강보험(2603) · 상품요약서 · 2026-12-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.idblife.com/notice/product/file/3658/2",
-     "text_chars": 111551,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
-    },
-    {
-     "insurer": "DB생명",
-     "title": "(무) 초경증 간편 내가고른 건강보험(2601) · 상품요약서 · 2026-12-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.idblife.com/notice/product/file/3653/2",
-     "text_chars": 111139,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
-    },
-    {
      "insurer": "KB손해보험",
-     "title": "(무)KB 신간편가입건강보험(16.09)(재가입계약용) · 상품요약서 · 2026-09-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "title": "KB 입원/수술 하나만 물어보는 간편건강보험(연만기갱신형)(무배당)(26.07)_해약환급금 미지급형 · 사업방법서 · 2026-07-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=25386_1_3.pdf",
-     "text_chars": 43715,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
+     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=25299_1_2%28%B0%A3%C6%ED%29.pdf",
+     "text_chars": 461634,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "KB손해보험",
-     "title": "(무)KB큰병든든건강보험(16.09)(재가입계약용) · 상품요약서 · 2026-09-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "교보생명",
+     "title": "(무)단체연수건강보험 · 사업방법서 · 2026-01-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=25387_1_3.pdf",
-     "text_chars": 20096,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
+     "source_url": "https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/OWI5MGYxYTkt_(무)단체연수건강보험 사업방법서(2024.04.15).pdf",
+     "text_chars": 3669,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "KB손해보험",
-     "title": "KB 헬스케어+ 건강보험(무배당)(26.07)_세만기 · 상품요약서 · 2026-10-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "교보생명",
+     "title": "교보간편평생건강보험 PLUS (무배당) · 사업방법서 · 2026-06-29",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=25313_3_3.pdf",
-     "text_chars": 336926,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
+     "source_url": "https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/NzljZDk2NjMt_교보간편평생건강보험 PLUS (무배당) 사업방법서(2026.06.29).pdf",
+     "text_chars": 51822,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "KB손해보험",
-     "title": "슬기로운 간편건강보험Ⅱ(무배당)(26.11) · 상품요약서 · 2026-11-16",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "교보생명",
+     "title": "교보평생건강보험 PLUS (무배당) · 사업방법서 · 2026-06-29",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=25493_1_3.pdf",
-     "text_chars": 68810,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
+     "source_url": "https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/OTRlY2UzYzMt_교보평생건강보험 PLUS (무배당) 사업방법서(2026.06.29).pdf",
+     "text_chars": 15348,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "농협생명",
+     "title": "건강플러스NH통합보험(무배당)_2609 · 사업방법서 · 2026-09-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.nhlife.co.kr/pdfViewer.nhl?apdFlid=FILE_000000000024583&fileSeqn=1",
+     "text_chars": 19343,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "농협생명",
+     "title": "치료비안심해2NH건강보험(무배당)_2607 · 사업방법서 · 2026-07-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.nhlife.co.kr/pdfViewer.nhl?apdFlid=FILE_000000000024350&fileSeqn=1",
+     "text_chars": 28590,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "농협생명",
+     "title": "혈관튼튼NH건강보험(갱신형,비갱신형,무배당) · 사업방법서 · 2026-09-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.nhlife.co.kr/pdfViewer.nhl?apdFlid=FILE_000000000024585&fileSeqn=1",
+     "text_chars": 27576,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "농협생명",
+     "title": "9988NH건강보험(갱신형,비갱신형,무배당)_2404 · 사업방법서 · 2026-01-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.nhlife.co.kr/pdfViewer.nhl?apdFlid=FILE_000000000023666&fileSeqn=1",
+     "text_chars": 17976,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     }
    ]
   },
@@ -1919,7 +1919,7 @@
    "short": "종신·정기",
    "products": 317,
    "versions": 1525,
-   "documents": 225,
+   "documents": 253,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -2116,84 +2116,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "메트라이프생명",
-     "title": "무배당 미리받는GI종신보험 2종(저해약환급금형) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "교보생명",
+     "title": "(무)교보새단체정기보험 · 사업방법서 · 2026-01-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://brand.metlife.co.kr/pn/mcvrgProd/mcvrgProdDownloadFile.do?insProdSeq=691&seq=4186&fnum=02",
-     "text_chars": 134987,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
+     "source_url": "https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/MzIxMjJmZjYt_(무)교보새단체정기보험 사업방법서(2023.01.01).pdf",
+     "text_chars": 3950,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "메트라이프생명",
-     "title": "무배당 백만인을위한달러종신보험Plus(저해약환급금형) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "교보생명",
+     "title": "교보실속간편건강종신보험 [2409](무배당,보증비용부과형) · 사업방법서 · 2026-06-29",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://brand.metlife.co.kr/pn/mcvrgProd/mcvrgProdDownloadFile.do?insProdSeq=878&seq=4167&fnum=02",
-     "text_chars": 30127,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
+     "source_url": "https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/YjIxOThmZDgt_02. 교보실속간편건강종신보험 [2409](무배당,보증비용부과형) 사업방법서(2026.06.29).pdf",
+     "text_chars": 54743,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "메트라이프생명",
-     "title": "무배당 유니버셜달러종신보험 Plus(보증비용부과형)_해약환급금미보증형 · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "교보생명",
+     "title": "교보실속건강종신보험 [2409](무배당,보증비용부과형) · 사업방법서 · 2026-06-29",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://brand.metlife.co.kr/pn/mcvrgProd/mcvrgProdDownloadFile.do?insProdSeq=881&seq=4193&fnum=02",
-     "text_chars": 38403,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
+     "source_url": "https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/YmRhZjJkOTAt_교보실속건강종신보험 [2409](무배당,보증비용부과형) 사업방법서(2026.06.29).pdf",
+     "text_chars": 21675,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "메트라이프생명",
-     "title": "무배당 백만인을위한종신보험Plus(저해약환급금형) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "농협생명",
+     "title": "인생든든NH유니버셜종신보험(무배당,보증비용부과형)_2601 · 사업방법서 · 2026-07-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://brand.metlife.co.kr/pn/mcvrgProd/mcvrgProdDownloadFile.do?insProdSeq=851&seq=4168&fnum=02",
-     "text_chars": 101928,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
+     "source_url": "https://www.nhlife.co.kr/pdfViewer.nhl?apdFlid=FILE_000000000024337&fileSeqn=1",
+     "text_chars": 16968,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "메트라이프생명",
-     "title": "무배당 3년내고만족하는달러종신보험(무해약환급금형)(일반가입형) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "농협생명",
+     "title": "행복한NH경영인정기보험(무배당)_2601 · 사업방법서 · 2026-07-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://brand.metlife.co.kr/pn/mcvrgProd/mcvrgProdDownloadFile.do?insProdSeq=1040&seq=4170&fnum=02",
-     "text_chars": 13893,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
+     "source_url": "https://www.nhlife.co.kr/pdfViewer.nhl?apdFlid=FILE_000000000024347&fileSeqn=1",
+     "text_chars": 22376,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "메트라이프생명",
-     "title": "무배당 3년내고만족하는달러종신보험(무해약환급금형)(간편가입형) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "농협생명",
+     "title": "행복나눔NH정기보험(무배당)_2404 · 사업방법서 · 2026-07-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://brand.metlife.co.kr/pn/mcvrgProd/mcvrgProdDownloadFile.do?insProdSeq=1041&seq=4169&fnum=02",
-     "text_chars": 11609,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
+     "source_url": "https://www.nhlife.co.kr/pdfViewer.nhl?apdFlid=FILE_000000000024345&fileSeqn=1",
+     "text_chars": 4614,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "메트라이프생명",
-     "title": "무배당 TheClassic 경영인정기보험(저해약환급금형) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "DB생명",
+     "title": "(무) 백년친구 알차고 행복한 리턴 종신보험(해약환급금 일부지급형)(2610) · 사업방법서 · 2026-10-26",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://brand.metlife.co.kr/pn/mcvrgProd/mcvrgProdDownloadFile.do?insProdSeq=1035&seq=4173&fnum=02",
-     "text_chars": 11188,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
+     "source_url": "https://www.idblife.com/notice/product/file/3646/1",
+     "text_chars": 17664,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "메트라이프생명",
-     "title": "무배당 TheClassic 달러경영인정기보험(저해약환급금형) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "DB생명",
+     "title": "(무) 10년 더 드림 플러스 유니버셜 간편종신보험(보증비용부과형)(2404) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://brand.metlife.co.kr/pn/mcvrgProd/mcvrgProdDownloadFile.do?insProdSeq=950&seq=4176&fnum=02",
-     "text_chars": 12668,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
+     "source_url": "https://www.idblife.com/notice/product/file/3644/1",
+     "text_chars": 34111,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     }
    ]
   },
@@ -2203,7 +2203,7 @@
    "short": "어린이·태아",
    "products": 141,
    "versions": 760,
-   "documents": 288,
+   "documents": 269,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -2360,6 +2360,36 @@
    ],
    "doc_samples": [
     {
+     "insurer": "DB생명",
+     "title": "(무) 백년친구 내가고른 어린이보험(2601) · 사업방법서 · 2026-08-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.idblife.com/notice/product/file/3271/1",
+     "text_chars": 31402,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "ABL생명",
+     "title": "(무)우리WON어린이보험(해약환급금 미지급형) · 사업방법서 · 2026-07-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.abllife.co.kr/cms/pban/prdtPban/whlPrdt/__icsFiles/afieldfile/2026/07/01/NP_우리WON어린이보험(해약환급금미지급형)_사업방법서(260508).pdf",
+     "text_chars": 8311,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "하나손해보험",
+     "title": "출산육아휴직 보험료 할인 · 사업방법서 · 2026-04-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.hanainsure.co.kr/download/b5855c2c94",
+     "text_chars": 2209,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
      "insurer": "하나손해보험",
      "title": "무배당 하나더스타트 어린이보험 2종(세만기형, 해약환급금미지급형Ⅱ) · 상품요약서 · 2026-10-01",
      "kind": "product_summary",
@@ -2408,36 +2438,6 @@
      "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=25353_1_3.pdf",
      "text_chars": 85148,
      "indexed_at": "2026-12-23T08:08:57+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "KB 신생아지원프로젝트자녀보험(무배당)(26.01) · 상품요약서 · 2026-01-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=25047_1_3.pdf",
-     "text_chars": 30829,
-     "indexed_at": "2026-12-23T08:08:57+00:00"
-    },
-    {
-     "insurer": "롯데손해보험",
-     "title": "(무) 네꿈을펼쳐라! 자녀종합보험 · 사업방법서 · 2000-05-01",
-     "kind": "business_method",
-     "kind_label": "사업방법서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/5bc32cc16ae5d6941698df7cd754ccd0865c449ee74fa2abe5d0fab8de412550.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/FCKFilesFile/sangpum/pdt_dream.pdf",
-     "text_chars": 781,
-     "indexed_at": "2026-12-15T02:25:28+00:00"
-    },
-    {
-     "insurer": "롯데손해보험",
-     "title": "네꿈을펼쳐라!자녀종합보험Ⅱ · 사업방법서 · 1999-05-01",
-     "kind": "business_method",
-     "kind_label": "사업방법서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/22c8ce0fc2512e67a9e03cd106971bd3a2b7bff433329c1562b3ab144fb39ec2.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/FCKFilesFile/sangpum/dream990501_sb.pdf",
-     "text_chars": 1741,
-     "indexed_at": "2026-12-15T02:25:19+00:00"
     }
    ]
   },
@@ -2447,7 +2447,7 @@
    "short": "자동차",
    "products": 191,
    "versions": 5601,
-   "documents": 370,
+   "documents": 329,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -2588,84 +2588,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "하나손해보험",
-     "title": "공동인수 자동차보험(개인용) · 상품요약서 · 2026-09-10",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "흥국화재",
+     "title": "영업용자동차보험(공동) · 사업방법서 · 2026-09-10",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://www.hanainsure.co.kr/download/f42461acb5",
-     "text_chars": 12326,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?filePath=%2FUpload%2Fgongsi%2Fgoods%2F&fileRealName=%EC%9E%90%EB%8F%99%EC%B0%A8%EB%B3%B4%ED%97%98_%EA%B3%B5%EB%8F%99%EB%AC%BC%EA%B1%B4_%EA%B8%B0%EC%B4%88%EC%84%9C%EB%A5%98_%EC%82%AC%EC%97%85%EB%B0%A9%EB%B2%95%EC%84%9C_20250816a.pdf&fileSaveName=1790138936755198.pdf&mode=View",
+     "text_chars": 3801,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "개인용애니카다이렉트자동차보험 · 상품요약서 · 2026-12-11",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "흥국화재",
+     "title": "개인용자동차보험(공동) · 사업방법서 · 2026-09-10",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://www.samsungfire.com/publication/pdf/vehicle/2026/12/20071_0_20261211_file3.pdf",
-     "text_chars": 11993,
-     "indexed_at": "2026-12-23T08:08:56+00:00"
-    },
-    {
-     "insurer": "롯데손해보험",
-     "title": "let:click 업무용개인소유자동차보험(인터넷) · 보험약관 · 2026-09-10",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/7156e336c9b6d1a7d3fe0705b1162301df504c23c629fa41e804fb3df4a1b6a0.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/CA00203001_20260910.pdf",
-     "text_chars": 252266,
-     "indexed_at": "2026-12-22T22:10:41+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "영업용애니카버스·택시 다이렉트자동차보험(TM/직판) · 보험약관 · 2026-12-11",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/83beb6e753983efed0476d5d55d88efdaf8e385ad4045dcb848e74a9e0771fef.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/vehicle/2026/12/20094_0_20261211_file1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-22T22:10:20+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "업무용애니카법인소유다이렉트자동차보험(TM/직판) · 보험약관 · 2026-12-11",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c04c0b664d05a319df3fc18331d63ae6945a0761fd60c220fb78544501009f94.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/vehicle/2026/12/20083_0_20261211_file1.pdf",
-     "text_chars": 247961,
-     "indexed_at": "2026-12-22T22:10:14+00:00"
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?filePath=%2FUpload%2Fgongsi%2Fgoods%2F&fileRealName=%EA%B3%B5%EB%8F%99%EB%AC%BC%EA%B1%B4%2B%EA%B0%9C%EC%9D%B8%EC%9A%A9_%EC%9E%90%EB%8F%99%EC%B0%A8%EB%B3%B4%ED%97%98%2B%EC%82%AC%EC%97%85%EB%B0%A9%EB%B2%95%EC%84%9C%2B%EB%B3%84%EC%A7%80.pdf&fileSaveName=1790138684758674.pdf&mode=View",
+     "text_chars": 3834,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
      "insurer": "현대해상",
-     "title": "Hicar 다이렉트 개인용자동차보험(CM) · 보험약관 · 2026-08-11",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/7c1e2f83b2523b81a55d15674c71eba6043f0c831377ad66bb960e8406e2b7b1.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/3f76540e54f0c3cc5be017d792771d62.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-22T22:10:05+00:00"
+     "title": "Hicar 개인용자동차보험 · 상품요약서 · 2026-07-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8906118e5de121a5d774a3e40e33b900e56e0277dbf46a154f93348157dd087d.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202606/7126987f6887b645566ee0d9c3307438.pdf",
+     "text_chars": 12499,
+     "indexed_at": "2026-12-23T22:09:41+00:00"
     },
     {
      "insurer": "현대해상",
-     "title": "Hicar 다이렉트 개인용자동차보험(CM) · 보험약관 · 2026-07-28",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/9f37a9406c9ecaed98fbf079d159580cb28adaf58760e20c039d8a4205bc47fc.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/76538ce02278dddc657273737b82aa70.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-22T22:09:51+00:00"
+     "title": "Hicar 개인용자동차보험 · 상품요약서 · 2026-02-16",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/a86ddfa220bf6ec9e1b73f806f085b5c83328dcb1e5559ac757300babd65ec2d.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202602/889ee4640f8b5e17818f00a8bd57754c.pdf",
+     "text_chars": 12499,
+     "indexed_at": "2026-12-23T22:09:20+00:00"
     },
     {
-     "insurer": "삼성화재",
-     "title": "개인용애니카다이렉트자동차보험(플랫폼) · 보험약관 · 2026-12-11",
+     "insurer": "현대해상",
+     "title": "Hicar 다이렉트 업무용자동차보험 · 보험약관 · 2026-01-01",
      "kind": "policy_terms",
      "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/ed9d3a1beb11373de2c369f575933ce01459c95b07711bac6711c5b73f6b24b5.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/vehicle/2026/12/21001_0_20261211_file1.pdf",
-     "text_chars": 150000,
-     "indexed_at": "2026-12-22T22:09:28+00:00"
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/92bafa7fcd4aeb4229c54c4f22eb80c1beb6339d278d9129d1c69350399a6b0a.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202512/101065948c339a837a6dad622993d609.pdf",
+     "text_chars": 228110,
+     "indexed_at": "2026-12-23T22:08:58+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "Hicar 업무용자동차보험 · 보험약관 · 2026-10-25",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/cbb1da8d75571c2ac557ff6004606296d098b51825121519d46e8028d6124779.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202610/5cc2f496af1fa7fff67954384e5ef921.pdf",
+     "text_chars": 227352,
+     "indexed_at": "2026-12-23T22:08:56+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "Hicar 업무용자동차보험 · 보험약관 · 2026-09-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/db7b81ecba2fe716440d5f170c78de2466a9ff3b74c5067dc2c6b26383518fea.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/73f9830c1c57d88bb4a7a7466870dcf4.pdf",
+     "text_chars": 229158,
+     "indexed_at": "2026-12-23T22:08:52+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "Hicar 업무용자동차보험 · 보험약관 · 2026-03-16",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/fc7e09c8a7b91333dc916f418e5c9212076578d914216d45c04d4d0a4fff07a7.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202603/b947f330948264e12c7d453ed75d3a1b.pdf",
+     "text_chars": 228344,
+     "indexed_at": "2026-12-23T22:08:42+00:00"
     }
    ]
   },
@@ -2675,7 +2675,7 @@
    "short": "치아",
    "products": 91,
    "versions": 433,
-   "documents": 172,
+   "documents": 169,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -2860,6 +2860,16 @@
    ],
    "doc_samples": [
     {
+     "insurer": "현대해상",
+     "title": "하이좋은치아보험 · 상품요약서 · 2026-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c291db2bf2e9b69cb4dfea1ed196b7021074ab8e259dd964e226f83c1a6d27ae.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/63492fe9dd5f0280d27f0558b53039f4.pdf",
+     "text_chars": 1732,
+     "indexed_at": "2026-12-23T22:06:44+00:00"
+    },
+    {
      "insurer": "KB손해보험",
      "title": "건강한치아보험이야기(무배당)(26.01) · 상품요약서 · 2026-01-01",
      "kind": "product_summary",
@@ -2928,16 +2938,6 @@
      "source_url": "https://www.lina.co.kr/cms/upload/upload/docs/disclosure/B00432003_0_B.pdf",
      "text_chars": 4285,
      "indexed_at": "2026-12-18T00:35:56+00:00"
-    },
-    {
-     "insurer": "롯데손해보험",
-     "title": "(무) let:care 치아보험(2601) · 상품요약서 · 2026-01-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/e541333041ea1169b3b5a4126124ab01861c24fa586cb3fea2914e767b1e8e51.txt",
-     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/ch_yoyak.pdf",
-     "text_chars": 34465,
-     "indexed_at": "2026-12-15T02:20:51+00:00"
     }
    ]
   },
@@ -2947,7 +2947,7 @@
    "short": "치매·간병",
    "products": 356,
    "versions": 1075,
-   "documents": 285,
+   "documents": 276,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -3144,6 +3144,36 @@
    ],
    "doc_samples": [
     {
+     "insurer": "농협생명",
+     "title": "NH올원더풀간병안심요양보험(무배당) · 사업방법서 · 2026-07-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.nhlife.co.kr/pdfViewer.nhl?apdFlid=FILE_000000000024364&fileSeqn=1",
+     "text_chars": 15988,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "DB생명",
+     "title": "(무) 백년친구 당신곁에 치매간병보험(2601) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.idblife.com/notice/product/file/3633/1",
+     "text_chars": 29352,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "하나손해보험",
+     "title": "무배당 하나더넥스트 간병보험(방카)(2609) (간편고지(3.3.5) 간병인형)(해약환급금일부지급형) · 사업방법서 · 2026-09-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.hanainsure.co.kr/download/448fce2b0b",
+     "text_chars": 74272,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
      "insurer": "동양생명",
      "title": "무배당우리WON하는건강검진주요양성종양수술보험 · 상품요약서 · 2026-01-01",
      "kind": "product_summary",
@@ -3192,36 +3222,6 @@
      "source_url": "https://www.hanainsure.co.kr/download/f017c8cc8a",
      "text_chars": 103656,
      "indexed_at": "2026-12-23T08:08:58+00:00"
-    },
-    {
-     "insurer": "하나손해보험",
-     "title": "무배당 하나더넥스트 간편 치매간병보험 1종(세만기형, 일반형) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.hanainsure.co.kr/download/4ebf136341",
-     "text_chars": 52874,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
-    },
-    {
-     "insurer": "하나손해보험",
-     "title": "무배당 하나더넥스트 간편치매플러스보험 1종(세만기형, 일반형) · 상품요약서 · 2026-11-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.hanainsure.co.kr/download/90fe9c9e2e",
-     "text_chars": 42814,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
-    },
-    {
-     "insurer": "하나손해보험",
-     "title": "무배당 하나더넥스트 치매간병보험(2601) 1종(세만기형, 일반형) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.hanainsure.co.kr/download/70cff47656",
-     "text_chars": 55909,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
     }
    ]
   },
@@ -3231,7 +3231,7 @@
    "short": "연금·저축",
    "products": 448,
    "versions": 3772,
-   "documents": 747,
+   "documents": 736,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -3444,84 +3444,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "농협생명",
-     "title": "해피콜 마음든든NH연금보험(무배당) · 상품요약서 · 2026-01-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "KB손해보험",
+     "title": "무배당 KB손보 확정급여형 퇴직연금 자산관리보험 · 사업방법서 · 2026-12-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://www.nhlife.co.kr/pdfViewer.nhl?apdFlid=FILE_000000000023646&fileSeqn=0",
-     "text_chars": 46512,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
+     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=db-asset%28261201%29.pdf",
+     "text_chars": 27440,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "메트라이프생명",
-     "title": "무배당 오늘의달러연금보험 · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "KB손해보험",
+     "title": "무배당 KB손보 확정기여형 퇴직연금 자산관리보험 · 사업방법서 · 2026-12-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://brand.metlife.co.kr/pn/mcvrgProd/mcvrgProdDownloadFile.do?insProdSeq=913&seq=4189&fnum=02",
-     "text_chars": 32219,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
+     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=dc-asset%28261201%29.pdf",
+     "text_chars": 29362,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "메트라이프생명",
-     "title": "무배당 eThe Best Choice 달러연금보험 · 상품요약서 · 2026-04-16",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "교보생명",
+     "title": "(무)교보바로받는웰스연금보험 · 사업방법서 · 2026-06-29",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://brand.metlife.co.kr/pn/mcvrgProd/mcvrgProdDownloadFile.do?insProdSeq=1042&seq=4002&fnum=02",
-     "text_chars": 70576,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
+     "source_url": "https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/YjlkMGM5Y2Yt_02.무배당 교보바로받는웰스연금보험 사업방법서(2026.06.29).pdf",
+     "text_chars": 9906,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "메트라이프생명",
-     "title": "무배당 TheBestChoice달러연금보험 · 상품요약서 · 2026-04-16",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "교보생명",
+     "title": "(무)교보개인형자산관리퇴직연금보험(개인형) · 사업방법서 · 2026-12-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://brand.metlife.co.kr/pn/mcvrgProd/mcvrgProdDownloadFile.do?insProdSeq=914&seq=4001&fnum=02",
-     "text_chars": 71028,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
+     "source_url": "https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/MGU2YWFlOGIt_1-1. (무)교보개인형자산관리퇴직연금보험 사업방법서(2026.12.01).pdf",
+     "text_chars": 34337,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "메트라이프생명",
-     "title": "무배당 TheBestChoice연금보험II · 상품요약서 · 2026-10-20",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "교보생명",
+     "title": "(무)교보개인형자산관리퇴직연금보험(기업형) · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://brand.metlife.co.kr/pn/mcvrgProd/mcvrgProdDownloadFile.do?insProdSeq=909&seq=4207&fnum=02",
-     "text_chars": 50762,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
+     "source_url": "https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/NTRkMjUyOTYt_(무)교보개인형자산관리퇴직연금보험 사업방법서(2026.10.1).pdf",
+     "text_chars": 29826,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "메트라이프생명",
-     "title": "무배당 오로지연금을위한달러연금보험(미보증형) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "교보생명",
+     "title": "(무)교보신탁제공용이율보증형보험 · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://brand.metlife.co.kr/pn/mcvrgProd/mcvrgProdDownloadFile.do?insProdSeq=1085&seq=4166&fnum=02",
-     "text_chars": 26849,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
+     "source_url": "https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/MWEwMDUxNzIt_(무)교보신탁제공용이율보증형보험 사업방법서(2026.10.01).pdf",
+     "text_chars": 6981,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "메트라이프생명",
-     "title": "무배당 변액연금보험 동행 Plus(사망보장형-월납) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "교보생명",
+     "title": "(무)교보표준형확정기여형자산관리퇴직연금보험 · 사업방법서 · 2024-04-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://brand.metlife.co.kr/pn/mcvrgProd/mcvrgProdDownloadFile.do?insProdSeq=912&seq=4153&fnum=02",
-     "text_chars": 84740,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
+     "source_url": "https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/NjMyYWE1NWMt_02.무배당 교보표준형확정기여형자산관리퇴직연금보험 사업방법서(2023.07.07).pdf",
+     "text_chars": 23805,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "메트라이프생명",
-     "title": "무배당 변액연금보험동행(고도재해장해보장형-월납) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "교보생명",
+     "title": "(무)교보확정급여형자산관리퇴직연금보험 · 사업방법서 · 2026-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://brand.metlife.co.kr/pn/mcvrgProd/mcvrgProdDownloadFile.do?insProdSeq=679&seq=4156&fnum=02",
-     "text_chars": 68135,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
+     "source_url": "https://www.kyobo.com/file/ajax/download?fName=/dtc/pdf/mm/YmE3MDRhN2Yt_(무)교보확정급여형자산관리퇴직연금보험 사업방법서(2026.10.1).pdf",
+     "text_chars": 28746,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     }
    ]
   },
@@ -3531,7 +3531,7 @@
    "short": "여행",
    "products": 138,
    "versions": 2564,
-   "documents": 575,
+   "documents": 556,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -3684,84 +3684,84 @@
    ],
    "doc_samples": [
     {
-     "insurer": "DB생명",
-     "title": "(무) e로운 스포츠앤레저보험(2501) · 상품요약서 · 2026-01-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "insurer": "흥국화재",
+     "title": "파크골프보험 · 사업방법서 · 2026-07-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://www.idblife.com/notice/product/file/3141/2",
-     "text_chars": 6425,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?filePath=%2FUpload%2Fgongsi%2Fgoods%2F&fileRealName=%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84%EB%B3%B4%ED%97%98_3.%EC%82%AC%EC%97%85%EB%B0%A9%EB%B2%95%EC%84%9C+%EB%B3%84%EC%A7%80.pdf&fileSaveName=1783911460923503.pdf&mode=View",
+     "text_chars": 2438,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "신용카드회원 해외여행 실손의료보험Ⅱ · 사업방법서 · 2026-06-10",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?filePath=%2FUpload%2Fgongsi%2Fgoods%2F&fileRealName=%EC%8B%A0%EC%9A%A9%EC%B9%B4%EB%93%9C%ED%9A%8C%EC%9B%90+%ED%95%B4%EC%99%B8%EC%97%AC%ED%96%89+%EC%8B%A4%EC%86%90%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%98%E2%85%A1_3.%EC%82%AC%EC%97%85%EB%B0%A9%EB%B2%95%EC%84%9C+%EB%B3%84%EC%A7%80.pdf&fileSaveName=1782369426173828.pdf&mode=View",
+     "text_chars": 2174,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "흥국화재",
+     "title": "신용카드회원 여행보험 · 사업방법서 · 2026-02-28",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?filePath=%2FUpload%2Fgongsi%2Fgoods%2F&fileRealName=%EC%8B%A0%EC%9A%A9%EC%B9%B4%EB%93%9C%ED%9A%8C%EC%9B%90+%EC%97%AC%ED%96%89%EB%B3%B4%ED%97%98_3.%EC%82%AC%EC%97%85%EB%B0%A9%EB%B2%95%EC%84%9C%EB%B3%84%EC%A7%80.pdf&fileSaveName=1773309232549456.pdf&mode=View",
+     "text_chars": 3259,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "AIG손해보험",
+     "title": "해외직구상품 고장수리보험 · 사업방법서 · 2026-01-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=428772&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 731,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
      "insurer": "하나손해보험",
-     "title": "원데이 레저보험(Ⅱ) · 상품요약서 · 2026-06-06",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
+     "title": "하나 해외여행보험(III) · 사업방법서 · 2026-06-06",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
      "text_url": null,
-     "source_url": "https://www.hanainsure.co.kr/download/4c0bd1aa1d",
-     "text_chars": 9279,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
+     "source_url": "https://www.hanainsure.co.kr/download/aa3ee0b3b9",
+     "text_chars": 5168,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
     },
     {
-     "insurer": "하나손해보험",
-     "title": "하나 골프보험(Ⅰ) · 상품요약서 · 2026-10-27",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.hanainsure.co.kr/download/ccf81a205c",
-     "text_chars": 3831,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
+     "insurer": "롯데손해보험",
+     "title": "let:safe 롯데카드회원여행보험 · 보험약관 · 2026-01-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/aac3162d569f096ecef2d1f3326506be3639d411a467c4407fed2945bf3c0c3d.txt",
+     "source_url": "https://www.lotteins.co.kr/upload/C/newProduct/25_20260101_yak.pdf",
+     "text_chars": 196092,
+     "indexed_at": "2026-12-23T22:08:58+00:00"
     },
     {
-     "insurer": "하나손해보험",
-     "title": "하나 골프보험(Ⅱ) · 상품요약서 · 2026-06-06",
+     "insurer": "현대해상",
+     "title": "해외장기체류보험 · 상품요약서 · 2026-06-06",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.hanainsure.co.kr/download/0cedfb5c48",
-     "text_chars": 3835,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/98908648322bd4cce5711bcbb52301e7a7fc3376c48482d15cb2fe8e76ddfda6.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202606/4eec17f00d36204cf760faac5a9e24b3.pdf",
+     "text_chars": 4409,
+     "indexed_at": "2026-12-23T22:07:20+00:00"
     },
     {
-     "insurer": "하나손해보험",
-     "title": "하나 골프보험(방카) · 상품요약서 · 2026-06-06",
+     "insurer": "현대해상",
+     "title": "해외여행보험(플랫폼 전용) · 상품요약서 · 2026-06-06",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.hanainsure.co.kr/download/8cab53d8f0",
-     "text_chars": 4591,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
-    },
-    {
-     "insurer": "하나손해보험",
-     "title": "하나 국내여행보험 · 상품요약서 · 2026-06-06",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.hanainsure.co.kr/download/5da0207a05",
-     "text_chars": 5210,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
-    },
-    {
-     "insurer": "하나손해보험",
-     "title": "하나 실손의료보험(국내여행용) · 상품요약서 · 2026-06-06",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.hanainsure.co.kr/download/de139bf4be",
-     "text_chars": 5170,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
-    },
-    {
-     "insurer": "하나손해보험",
-     "title": "하나 실손의료보험(해외여행용) · 상품요약서 · 2026-06-06",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.hanainsure.co.kr/download/6f05f989ff",
-     "text_chars": 5373,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/91b1ec75bc629a5bc47a9494aa0ae59efe949b2d7fc0a5277208da44ce5f07b1.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202606/74a11222dff44ebb349c7dd69291a6b1.pdf",
+     "text_chars": 6161,
+     "indexed_at": "2026-12-23T22:07:17+00:00"
     }
    ]
   },
@@ -3771,7 +3771,7 @@
    "short": "펫 ",
    "products": 69,
    "versions": 343,
-   "documents": 130,
+   "documents": 122,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -3904,6 +3904,36 @@
    ],
    "doc_samples": [
     {
+     "insurer": "KB손해보험",
+     "title": "반려동물 특정질병 보장제한부 인수 · 사업방법서 · 2024-10-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=0057_2_2.pdf",
+     "text_chars": 356,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "하이펫애견보험 · 상품요약서 · 2026-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/453c60f1027300896badd4c81171a7a86e035e87b5ff624951f13cd475826111.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/15be5d6645e77d351f57e6b6be3f4045.pdf",
+     "text_chars": 3811,
+     "indexed_at": "2026-12-23T22:07:07+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "하이펫보험(구 하이반려동물보험) · 상품요약서 · 2026-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f668185f510aaecb2ce1e65ca6fc2dcefef4055f1a6bdea208f716b9b7050d69.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/08b411efb22c52a256a7d505741ce7d8.pdf",
+     "text_chars": 4363,
+     "indexed_at": "2026-12-23T22:07:04+00:00"
+    },
+    {
      "insurer": "현대해상",
      "title": "(무)현대해상다이렉트굿앤굿우리펫보험(재가입용)(Hi2605) 2종 · 상품요약서 · 2026-05-01",
      "kind": "product_summary",
@@ -3952,36 +3982,6 @@
      "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=25197_1_3.pdf",
      "text_chars": 15064,
      "indexed_at": "2026-12-23T08:08:57+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "KB 다이렉트 금쪽같은 펫보험(강아지)(무배당)(26.07) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=25357_1_3.pdf",
-     "text_chars": 27630,
-     "indexed_at": "2026-12-23T08:08:57+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "KB 다이렉트 금쪽같은 펫보험(강아지)(재가입용)(무배당)(26.05) · 상품요약서 · 2026-05-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=25199_1_3.pdf",
-     "text_chars": 16173,
-     "indexed_at": "2026-12-23T08:08:57+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "KB 다이렉트 금쪽같은 펫보험(고양이)(무배당)(26.07) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=25358_1_3.pdf",
-     "text_chars": 25129,
-     "indexed_at": "2026-12-23T08:08:57+00:00"
     }
    ]
   },
@@ -3991,7 +3991,7 @@
    "short": "화재·재물",
    "products": 117,
    "versions": 1376,
-   "documents": 503,
+   "documents": 452,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -4136,6 +4136,46 @@
    ],
    "doc_samples": [
     {
+     "insurer": "흥국화재",
+     "title": "아파트종합보험Ⅱ · 사업방법서 · 2026-07-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.heungkukfire.co.kr/common/download.do?filePath=%2FUpload%2Fgongsi%2Fgoods%2F&fileRealName=%EC%95%84%ED%8C%8C%ED%8A%B8%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%98%E2%85%A1_3.%EC%82%AC%EC%97%85%EB%B0%A9%EB%B2%95%EC%84%9C%EB%B3%84%EC%A7%80.pdf&fileSaveName=1783909605749172.pdf&mode=View",
+     "text_chars": 932,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "AIG손해보험",
+     "title": "주택화재보험II · 사업방법서 · 2021-08-01",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=114065&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 379,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "하나손해보험",
+     "title": "하나 아파트종합보험(Ⅱ) · 사업방법서 · 2025-10-22",
+     "kind": "business_method",
+     "kind_label": "사업방법서",
+     "text_url": null,
+     "source_url": "https://www.hanainsure.co.kr/download/c63e161fc5",
+     "text_chars": 1617,
+     "indexed_at": "2026-12-23T23:53:41+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "주택화재보험 · 상품요약서 · 2026-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/e30dd3e57528436029d4fc8d69bfb1dad4f8ebb5363cc6f815d5836f7a4dd729.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/e2f5f2145beeb607c5aac6dbaf03a24c.pdf",
+     "text_chars": 1220,
+     "indexed_at": "2026-12-23T22:06:05+00:00"
+    },
+    {
      "insurer": "하나손해보험",
      "title": "무배당 하나더퍼스트 화재보험(2604) · 상품요약서 · 2026-10-01",
      "kind": "product_summary",
@@ -4174,46 +4214,6 @@
      "source_url": "https://www.hanainsure.co.kr/download/246ce4b062",
      "text_chars": 6197,
      "indexed_at": "2026-12-23T08:08:58+00:00"
-    },
-    {
-     "insurer": "하나손해보험",
-     "title": "하나 주택화재보험(방카) · 상품요약서 · 2026-01-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.hanainsure.co.kr/download/f4f8a0eded",
-     "text_chars": 6197,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "KB 다이렉트 주택화재종합보험(무배당)(26.10) · 상품요약서 · 2026-11-17",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=25382_1_3.pdf",
-     "text_chars": 35672,
-     "indexed_at": "2026-12-23T08:08:57+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "주택ㆍ온실 풍수해·지진재해보험（I）(구 주택ㆍ온실 풍수해보험（I）) · 상품요약서 · 2026-01-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/a72279fe709ac2052aedaeaa0ea5fb2ebde7961871e2c64a2439461200ee4462.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/557e4350dc1ed3747c675a73608fbc84.pdf",
-     "text_chars": 4181,
-     "indexed_at": "2026-12-22T22:23:00+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "실손·비례보상 주택 풍수해·지진재해보험（III）(구 실손·비례보상 주택 풍수해보험（III）) · 상품요약서 · 2026-01-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c193d004ba26d47513e044fbf982ecffdc0c3e9981ef7008a94f946de6250f0e.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/095b1619b143c3a3c6413a59088fa070.pdf",
-     "text_chars": 4106,
-     "indexed_at": "2026-12-22T22:22:53+00:00"
     }
    ]
   }
