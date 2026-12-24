@@ -5,6 +5,8 @@
 - 순서: 판매 중(약관 → 요약서 → 방법서) → 판매중지 상품의 마지막 판매분(약관 → 요약서).
 - 차단 신호(401·403·429, 빈 응답)나 연속 실패가 나오면 그 보험사만 이번 실행에서 멈춘다. 우회하지 않는다.
 - 문서 1건마다 state/<보험사>.jsonl 에 기록하므로 언제 꺼져도 그 자리에서 이어진다.
+- --text-only: PDF 는 글자를 뽑는 동안만 임시로 두고 남기지 않는다. 글자는 .txt.xz 로 압축해 둔다.
+  주소·해시·크기·받은 시각은 똑같이 기록하므로 공시가 살아 있는 동안은 다시 받을 수 있다. 이미 받은 PDF 는 지우지 않는다.
 - 디스크 여유가 --min-free-gb 아래로 내려가면 전체를 멈춘다.
 
 사용: python3 scripts/insu/terms/bulk_fetch.py --out <폴더> [--insurer insurer-001] [--stage 1|2] [--limit N]
@@ -15,6 +17,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import lzma
 import os
 import shutil
 import sys
@@ -88,6 +91,20 @@ def is_pdf(blob: bytes) -> bool:
     return b"%PDF-" in blob[:1024]
 
 
+def save_text(sha: str, text: str, packed: bool) -> None:
+    """글자를 저장한다. 끊겨도 반쪽 파일이 남지 않게 임시 이름으로 쓰고 바꾼다."""
+    plain = OUT / "text" / f"{sha}.txt"
+    if not packed:
+        plain.write_text(text, encoding="utf-8")
+        return
+    if plain.exists():
+        return
+    dest = OUT / "text" / f"{sha}.txt.xz"
+    tmp = dest.with_name(f"{sha}.{threading.get_ident()}.part")
+    tmp.write_bytes(lzma.compress(text.encode("utf-8"), preset=6))
+    tmp.replace(dest)
+
+
 def free_gb(path: Path) -> float:
     return shutil.disk_usage(path).free / 1e9
 
@@ -137,18 +154,27 @@ def run_insurer(iid: str, args, stop: threading.Event, client=None) -> dict:
                     if not is_pdf(blob):
                         raise ValueError(f"PDF 아님({hdr.get('Content-Type')}, {len(blob)}B)")
                     sha = hashlib.sha256(blob).hexdigest()
-                    dest = OUT / "raw" / f"{sha}.pdf"
-                    if not dest.exists():
+                    dest = kept = OUT / "raw" / f"{sha}.pdf"
+                    if args.text_only and not kept.exists():
+                        dest = OUT / "tmp" / f"{sha}.{iid}.pdf"
+                        dest.write_bytes(blob)
+                    elif not dest.exists():
                         tmp = dest.with_name(f"{sha}.{iid}.part")
                         tmp.write_bytes(blob)
                         tmp.replace(dest)
                     try:
                         with _extract:
                             pages = pdf_to_pages(dest)
-                    except Exception:  # noqa: BLE001 — 글자 추출은 나중에 다시 할 수 있다. 원본은 지킨다
+                    except Exception as e:  # noqa: BLE001 — 글자 추출은 나중에 다시 할 수 있다. 기록에 남긴다
                         pages = []
+                        row["extract_error"] = f"{type(e).__name__}: {str(e)[:120]}"
+                    finally:
+                        if dest != kept:   # 이번에 만든 임시 파일만 지운다
+                            dest.unlink(missing_ok=True)
                     text = "\f".join(pages)
-                    (OUT / "text" / f"{sha}.txt").write_text(text, encoding="utf-8")
+                    save_text(sha, text, args.text_only)
+                    if args.text_only and not kept.exists():
+                        row["pdf_kept"] = False
                     row.update(sha256=sha, bytes=len(blob), pages=len(pages), text_chars=len(text))
                 by_doc[dkey] = row
                 n["받음"] += 1
@@ -205,9 +231,10 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=0, help="보험사당 최대 건수(0=전부)")
     ap.add_argument("--interval", type=float, default=2.0)
     ap.add_argument("--min-free-gb", type=float, default=25.0)
+    ap.add_argument("--text-only", action="store_true", help="PDF 를 남기지 않고 글자와 기록만 저장")
     ap.add_argument("--status", action="store_true")
     args = ap.parse_args()
-    for d in ("raw", "text", "state"):
+    for d in ("raw", "text", "state", "tmp"):
         (OUT / d).mkdir(parents=True, exist_ok=True)
     if args.status:
         status()
@@ -219,6 +246,8 @@ def main() -> int:
     except OSError:
         print("이미 실행 중")
         return 0
+    for f in (OUT / "tmp").glob("*.pdf"):   # 꺼지면서 남은 임시 파일
+        f.unlink()
     stop = threading.Event()
 
     def guarded(i: str) -> None:

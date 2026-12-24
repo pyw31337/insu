@@ -79,7 +79,8 @@ def manifest_rows(state: Path, catalogs: Path):
             if r.get("sha256") and r["id"] in ver:
                 url = resolve((cat.get("base") or "").rstrip("/"), ver[r["id"]]["docs"][r["kind"]])[0]
                 yield {"insurer_id": f.stem, "id": r["id"], "kind": r["kind"], "url": url, "sha256": r["sha256"],
-                       "bytes": r["bytes"], "pages": r.get("pages"), "at": r["at"]}
+                       "bytes": r["bytes"], "pages": r.get("pages"), "at": r["at"],
+                       **({"pdf_kept": False} if r.get("pdf_kept") is False else {})}
 
 
 def main() -> int:
@@ -98,7 +99,7 @@ def main() -> int:
         print(f"다른 컴퓨터가 볼트를 쓰는 중({who}) — 시작하지 않음")
         return 1
     work = root / "services" / "insu" / "data" / "terms_work"
-    n, same, size = copy_new(sorted((a.store / "text").glob("*.txt")), work / "text")
+    n, same, size = copy_new(sorted((a.store / "text").glob("*.txt*")), work / "text")
     print(f"텍스트: 새로 {n:,} · 이미 있음 {same:,} · {size / 1e9:.2f}GB")
     if a.raw:
         n, same, size = copy_new(sorted((a.store / "raw").glob("*.pdf")), work / "raw", a.raw_cap_gb * 1e9)

@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import io
 import json
+import lzma
 import re
 import sys
 import tarfile
@@ -45,6 +46,14 @@ def rows_of(path: Path):
             yield json.loads(line)
         except ValueError:      # 끊겨서 잘린 마지막 줄
             continue
+
+
+def read_text(folder: Path, sha: str) -> str:
+    """--text-only 로 받은 문서는 .txt.xz 로 들어 있다."""
+    plain = folder / f"{sha}.txt"
+    if plain.exists():
+        return plain.read_text(encoding="utf-8")
+    return lzma.decompress((folder / f"{sha}.txt.xz").read_bytes()).decode("utf-8")
 
 
 def pick(state_dir: Path, catalogs: Path, docs: list[dict], kind: str = "summary",
@@ -136,7 +145,7 @@ def main() -> int:
             print(f"원본 해시가 다름, 건너뜀: {r['sha256']}")
             bad += 1
             continue
-        text = (a.store / "text" / f"{r['sha256']}.txt").read_text(encoding="utf-8")
+        text = read_text(a.store / "text", r["sha256"])
         if len(text) < 200 or text_problem(text):
             bad += 1
             continue
