@@ -269,9 +269,9 @@
     return `
 <header class="site-header">
   <div class="container site-header__in">
-    <a class="brand" href="${BASE}index.html" aria-label="렛츠인슈 홈">
+    <a class="brand" href="${BASE}index.html" aria-label="Let's Insu 홈">
       <img class="brand__sym" src="${BASE}favicon-64.png" alt="" width="22" height="22" decoding="async">
-      <span class="brand__word">렛츠인슈</span>
+      <span class="brand__word">Let's Insu</span>
     </a>
     <nav class="site-nav" aria-label="주 메뉴">${links}</nav>
     <div class="header-tools">
