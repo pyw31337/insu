@@ -84,6 +84,15 @@ def _news_insu_json(name: str):
         return None
 
 
+def keep_local_providers(remote: dict, local: dict) -> dict:
+    """원격 회사 목록에 없는, 이 저장소에서 직접 등록한 보험사(교보라이프플래닛 등)를 지우지 않는다."""
+    rows = remote.setdefault("providers", [])
+    have = {p.get("id") for p in rows}
+    rows += [p for p in local.get("providers") or [] if p.get("id") not in have]
+    remote["count"] = len(rows)
+    return remote
+
+
 def sync_provider_docs() -> tuple[list[dict], list[dict]]:
     """newsboard-local/news/data/insu 또는 기존 저장 데이터에서 32개 보험사 & 260건 약관 문서 인덱스 동기화."""
     nb_insu = DEV_DIR / "newsboard-local" / "news" / "data" / "insu"
@@ -98,6 +107,9 @@ def sync_provider_docs() -> tuple[list[dict], list[dict]]:
     # 보험사 카탈로그는 원장 그대로 동기화
     _remote_catalog = _news_insu_json("provider_catalog.json")
     if _remote_catalog:
+        _local_catalog = json.loads((DATA / "provider_catalog.json").read_text(encoding="utf-8")) \
+            if (DATA / "provider_catalog.json").exists() else {}
+        keep_local_providers(_remote_catalog, _local_catalog)
         (DATA / "provider_catalog.json").write_text(
             json.dumps(_remote_catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )

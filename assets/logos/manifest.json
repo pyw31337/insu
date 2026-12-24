@@ -482,6 +482,20 @@
    "collected_at": "2026-12-06T00:13:05.923316+00:00",
    "source_kind": "favicon.ico",
    "symbol_shape": "mark"
+  },
+  {
+   "id": "insurer-033",
+   "insurer": "교보라이프플래닛생명",
+   "symbol": "assets/symbols/insurer-033.png",
+   "logo": "assets/logos/insurer-033.png",
+   "symbol_size": "128x128",
+   "logo_size": "128x128",
+   "symbol_source": "https://www.lifeplanet.co.kr (favicon 256px)",
+   "logo_source": "https://www.lifeplanet.co.kr (favicon 256px)",
+   "note": "가로형 로고를 못 구해 심볼을 같이 쓴다",
+   "collected_at": "2026-12-09T01:13:23+00:00",
+   "source_kind": "favicon",
+   "symbol_shape": "mark"
   }
  ]
 }

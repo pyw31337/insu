@@ -47,7 +47,7 @@ SUPPLEMENT_FROM_TERMS = {"insurer-023"}
 # 2026-12-22 약관 카탈로그를 상품 화면에 연결한다.
 # - LINK: 협회 출처라 약관 링크가 없는 생보 상품에 같은 상품의 판매기간·문서를 붙인다.
 # - 두 그룹 모두: 화면에 없는 '판매중' 주계약 상품을 추가한다(특약·제도성 약관과 판매중지는 terms.html 에서 찾는다).
-LINK_FROM_TERMS = {f"insurer-{n:03d}" for n in range(13, 33)} - SUPPLEMENT_FROM_TERMS
+LINK_FROM_TERMS = {f"insurer-{n:03d}" for n in range(13, 34)} - SUPPLEMENT_FROM_TERMS
 ADD_FROM_TERMS = LINK_FROM_TERMS | {"insurer-004", "insurer-005", "insurer-011", "insurer-012"}
 _TERMS_KIND = {"terms": "policy_terms", "method": "business_method", "summary": "product_summary"}
 
@@ -1098,6 +1098,8 @@ def main() -> int:
                        "symbol": b.get("symbol") or "", "logo": b.get("logo") or "",
                        "symbol_shape": b.get("symbol_shape") or "mark"})
     for x in load(ROOT / "assets" / "brands" / "manifest.json", {}).get("brands", []):
+        if x["id"] == "kyobo-lifeplanet":   # insurer-033 으로 등록됨(2026-12-24) — 같은 회사를 두 번 싣지 않는다
+            continue
         brands.append({"id": x["id"], "name": x.get("name") or "",
                        "aliases": x.get("aliases") or [x.get("name") or ""],
                        "symbol": x.get("symbol") or "", "logo": x.get("logo") or "",
@@ -1108,6 +1110,7 @@ def main() -> int:
         "insurer-007": ["롯데손보"], "insurer-010": ["농협손보", "농협손해보험"],
         "insurer-012": ["하나손보"], "insurer-016": ["NH농협생명"],
         "insurer-025": ["신한라이프생명"], "insurer-032": ["BNP파리바카디프생명"],
+        "insurer-033": ["교보라이프플래닛", "라이프플래닛"],
         "insurer-030": ["라이나손해보험"],   # 라이나손해보험은 처브그룹 계열 — 같은 마크를 쓴다
     }
     for row in brands:

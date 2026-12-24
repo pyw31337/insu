@@ -1,8 +1,8 @@
 {
  "schema": "letsinsu.insurer_logos.v1",
  "updated_at": "2026-12-07T15:33:22+00:00",
- "total_insurers": 32,
- "collected": 32,
+ "total_insurers": 33,
+ "collected": 33,
  "missing": [],
  "policy": "공식 홈페이지 og:image·apple-touch-icon·rel=icon·favicon.ico 우선, 미확보 시에만 위키미디어 커먼즈. 핫링크 없음(로컬 번들).",
  "insurers": [
@@ -1797,6 +1797,23 @@
    ],
    "fallback_reason": null,
    "brand_color": "#00843D"
+  },
+  {
+   "id": "insurer-033",
+   "insurer": "교보라이프플래닛생명",
+   "homepage": "https://www.lifeplanet.co.kr",
+   "collected_at": "2026-12-09T01:13:23+00:00",
+   "source": "https://www.lifeplanet.co.kr (favicon 256px)",
+   "source_kind": "favicon",
+   "file": "assets/logos/insurer-033.png",
+   "format": "png",
+   "width": 128,
+   "height": 128,
+   "bytes": 8445,
+   "sha256": "c7dc9ccf82481078d4c3f43c89f47c970752559a49a1b4334200a83898f0c80c",
+   "candidates": [],
+   "fallback_reason": null,
+   "brand_color": null
   }
  ]
 }

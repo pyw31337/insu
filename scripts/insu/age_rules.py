@@ -33,11 +33,20 @@ def _clean(text: str) -> str:
     t = re.sub(r"갱 신 형", "갱신형", t)
     t = re.sub(r"세(?:\s*세)+", "세", t)        # 겹쳐 찍힌 글자('세 세세')
     t = re.sub(r"년(?:\s*납?년)+", "년", t)
+    # 태아 상품의 '17세 ~ 47세(다만, 여성에 한함)'은 어머니 나이다
+    t = re.sub(r"\d{2}\s*세\s*" + T + r"\s*\d{2}\s*세\s*\(\s*다만,?\s*여성에\s*한함\s*\)", " ", t)
+    # '0세(태아포함) ~ 15세' — 설명 괄호가 범위를 끊으면 하한 0세를 놓치고 다음 행의 1세를 쓰게 된다
+    t = re.sub(r"(\d\s*세)\s*\(\s*태아[^()]{0,12}\)(?=\s*" + T + ")", r"\1", t)
     return t
 
 
 def _drop_renewal(seg: str) -> str:
     """'갱신계약' 행부터 다음 '최초계약'·종 구분 앞까지 버린다."""
+    # 최초가입계약과 재가입계약이 한 표에 있으면(실손) 처음 나오는 '최초계약' 나이만 새로 가입하는 나이다
+    if re.search(r"최초\s*가입\s*계약", seg) and re.search(r"재가입\s*계약", seg):
+        first = re.search(r"최초\s*계약\s*[:：][^~～∼]{0,20}" + T + r"\s*(?:만\s*)?\d{2}\s*세", seg)
+        if first:
+            return first.group(0)
     seg = re.sub(r"\(\s*갱신\s*[:：][^)]*\)", " ", seg)
     return re.sub(r"(?<!최초계약 )갱신\s*(?:후\s*)?계약.*?(?=최초\s*계약(?!\s*시)|$)", " ", seg)
 
@@ -143,6 +152,9 @@ def main_age(text: str, name: str = "") -> tuple[list[int] | None, str, str]:
         win = _part(win, name)
         first = min([x.start() for x in (RANGE.search(win), MINMAX.search(win), FORMULA.search(win), LOWHIGH.search(win)) if x] or [-1])
         if not 0 <= first <= 420 or re.search(r"니다", win[:first]):
+            continue
+        # 산모 특약처럼 특약 이름만 늘어선 표의 나이는 주계약 나이가 아니다
+        if "특약" not in name and re.match(r"(?:가입\s*나이|가입\s*연령)\s*(?:\S+특약Ⅱ?\s+){2,}", win):
             continue
         s = STOP.search(win, first)
         win = win[: s.start()] if s else win[:1200]

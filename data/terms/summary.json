@@ -1,15 +1,15 @@
 {
  "schema": "letsinsu.terms_summary.v1",
- "updated_at": "2026-12-23T18:39:11+00:00",
+ "updated_at": "2026-12-24T00:06:00+00:00",
  "totals": {
-  "insurers_collected": 21,
+  "insurers_collected": 22,
   "insurers_blocked": 11,
   "insurers_in_progress": 0,
   "insurers_pending": 0,
-  "versions": 91687,
-  "products": 29841,
+  "versions": 92644,
+  "products": 29926,
   "fetched_terms": 600,
-  "date_searchable": 90845,
+  "date_searchable": 91802,
   "undated_versions": 616,
   "invalid_periods": 226
  },
@@ -649,6 +649,31 @@
     "암·3대진단": 72
    },
    "file": "data/terms/insurer-032.json"
+  },
+  "insurer-033": {
+   "insurer": "교보라이프플래닛생명",
+   "status": "collected",
+   "collected_at": "2026-12-22T21:30:37+00:00",
+   "versions": 957,
+   "products": 85,
+   "on_sale": 152,
+   "with_terms_pdf": 957,
+   "fetched_terms": 0,
+   "date_searchable": 957,
+   "undated_versions": 0,
+   "invalid_periods": 0,
+   "earliest_sale_start": "2013-11-24",
+   "latest_sale_start": "2026-09-14",
+   "topics": {
+    "상해·질병": 391,
+    "연금·저축": 301,
+    "암·3대진단": 140,
+    "종신·정기": 114,
+    "기타": 91,
+    "치아": 23,
+    "치매·간병": 10
+   },
+   "file": "data/terms/insurer-033.json"
   }
  },
  "http_last_run": {
