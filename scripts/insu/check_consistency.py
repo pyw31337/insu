@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """렛츠인슈 v2 정합성 검사(배포 전 게이트).
 
-- 32개 보험사 카탈로그 / 로고 매니페스트 / 공시문서 색인 / 금감원·판례 연결의 **실측 건수** 확인
+- 33개 보험사 카탈로그 / 로고 매니페스트 / 공시문서 색인 / 금감원·판례 연결의 **실측 건수** 확인
 - 로고 파일이 실제 이미지인지(PIL 디코딩) 확인
 - index.html 이 참조하는 자산·데이터 파일이 저장소에 있는지 확인
 하나라도 어긋나면 종료코드 1.
@@ -35,8 +35,8 @@ def load(name: str):
 
 catalog = load("provider_catalog.json")
 providers = catalog.get("providers") or []
-if len(providers) != 32:
-    errors.append(f"provider_catalog: expected 32 providers, got {len(providers)}")
+if len(providers) != 33:
+    errors.append(f"provider_catalog: expected 33 providers, got {len(providers)}")
 ids = {p["id"] for p in providers}
 
 logos = load("insurer_logos.json")

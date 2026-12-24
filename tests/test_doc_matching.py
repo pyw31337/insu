@@ -25,3 +25,19 @@ def test_wrong_summary_removed(tmp_path, monkeypatch):
         (s / f"{k}.json").write_text(json.dumps({"src": {"doc": doc}}))
     monkeypatch.setattr(b, "SITE_SUMMARY", s); monkeypatch.setattr(b, "SITE_PRODUCT", p)
     assert b.drop_wrong_summaries() == 1 and [f.name for f in s.iterdir()] == ["a.json"]
+
+
+def test_daily_sync_keeps_registered_insurer():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from collect_korean_insu_live import keep_local_providers
+    r = keep_local_providers({"providers": [{"id": "insurer-001"}]}, {"providers": [{"id": "insurer-001"}, {"id": "insurer-033"}]})
+    assert [p["id"] for p in r["providers"]] == ["insurer-001", "insurer-033"] and r["count"] == 2
+
+
+def test_fetal_note_does_not_break_age():
+    from age_rules import main_age
+    t = "피보험자 가입나이 및 보험료 납입주기 보험기간 가입나이 20년만기 0세(태아포함) ~ 15세 전기납 1세 ~ 15세 6. 가입한도"
+    assert main_age(t, "어린이보험")[0] == [0, 15]
+    t = "가입나이 최초계약 : 0세(태아포함) ~ 60세 최초가입계약 갱신계약 : 1세 ~ 99세 최초계약 : 5세 ~ 99세 재가입계약 갱신계약 : 6세 ~ 99세 3. 보험기간"
+    assert main_age(t, "실손의료비보험(갱신형)")[0] == [0, 60]
+    assert main_age("종피보험자 가입나이 1년만기 태아 17세 ~ 47세(다만, 여성에 한함) 8", "손주사랑건강보험")[0] is None

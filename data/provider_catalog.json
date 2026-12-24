@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-24T07:32:03.458995+09:00",
-  "count": 32,
+  "count": 33,
   "providers": [
     {
       "id": "insurer-001",
@@ -224,6 +224,13 @@
       "insurer": "카디프생명",
       "official_url": "https://www.cardif.co.kr/disclosure/papag101.do",
       "discovery_source": "https://dazabi.com/Content/insu_link/insurance_Terms.php?back_category=insurance&from_unified=true",
+      "enabled": true
+    },
+    {
+      "id": "insurer-033",
+      "insurer": "교보라이프플래닛생명",
+      "official_url": "https://www.lifeplanet.co.kr/disclosure/good/HPDA11S0.dev",
+      "discovery_source": "scripts/insu/terms/adapters.py",
       "enabled": true
     }
   ]

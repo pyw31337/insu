@@ -9,7 +9,7 @@
 - 어떤 출처에서 무엇을 받았고 왜 못 받았는지 data/insurer_logos.json 에 남긴다(정직 표기).
 
 사용
-    python3 scripts/insu/collect_insurer_logos.py            # 전체 32개사
+    python3 scripts/insu/collect_insurer_logos.py            # 전체 33개사
     python3 scripts/insu/collect_insurer_logos.py --only insurer-001 insurer-013
     python3 scripts/insu/collect_insurer_logos.py --force    # 이미 있어도 다시 받기
 """
