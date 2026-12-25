@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T22:28:39+00:00",
+ "updated_at": "2026-12-25T22:20:50+00:00",
  "runs": [
   {
    "at": "2026-12-06T03:38:34+00:00",
@@ -550,6 +550,110 @@
      "seconds": null,
      "tail": [
       "Insu observability recorded: external_fetched=393, persisted=10055, published_total=10448"
+     ]
+    }
+   ],
+   "ok": true
+  },
+  {
+   "at": "2026-12-25T22:20:50+00:00",
+   "budget": 150,
+   "before": {
+    "documents": 10012,
+    "with_product": 9739,
+    "by_insurer_docs": 33,
+    "type_coverage_docs": 7040,
+    "products": 9677,
+    "versions": 27818,
+    "doc_links": 75298,
+    "product_insurers": 27,
+    "association_items": 342
+   },
+   "after": {
+    "documents": 10121,
+    "with_product": 9848,
+    "by_insurer_docs": 33,
+    "type_coverage_docs": 7040,
+    "products": 9677,
+    "versions": 27818,
+    "doc_links": 75298,
+    "product_insurers": 27,
+    "association_items": 342
+   },
+   "delta": {
+    "documents": 109,
+    "with_product": 109,
+    "by_insurer_docs": 0,
+    "type_coverage_docs": 0,
+    "products": 0,
+    "versions": 0,
+    "doc_links": 0,
+    "product_insurers": 0,
+    "association_items": 0
+   },
+   "steps": [
+    {
+     "step": "카탈로그 수집",
+     "ok": true,
+     "code": 0,
+     "seconds": null,
+     "tail": [
+      "32개사 카탈로그 갱신 · products 9677 · versions 27818 · doc_links 75298 (변동 없음)"
+     ]
+    },
+    {
+     "step": "원본 수집·텍스트 추출",
+     "ok": true,
+     "code": 0,
+     "seconds": null,
+     "tail": [
+      "1차 --budget 150: 270초 도구 제한으로 중단(109건 처리 · ok 107 · 체크포인트 8865 보존) → --budget 60 --recheck 40 --workers 4 재개 {\"requested\": 33, \"ok\": 33, \"known_urls\": 8898, \"unique_docs\": 4312, \"seconds\": 40}"
+     ]
+    },
+    {
+     "step": "색인 재구축",
+     "ok": true,
+     "code": 0,
+     "seconds": null,
+     "tail": [
+      "+109 새 문서 · 색인 10121건"
+     ]
+    },
+    {
+     "step": "보종별 커버리지 재집계",
+     "ok": true,
+     "code": 0,
+     "seconds": null,
+     "tail": [
+      "화면 상품 기준 재집계 완료 · type_coverage_docs 7040"
+     ]
+    },
+    {
+     "step": "아카이브 텍스트 업로드(R2)",
+     "ok": true,
+     "code": 0,
+     "seconds": null,
+     "tail": [
+      "R2 업로드 완료 110/110건 · 실패 0건",
+      "R2 아카이브 검증: 원격 텍스트 9397개 · 색인 누락 0건(로컬 복구 가능 0건)"
+     ]
+    },
+    {
+     "step": "정합성 검사",
+     "ok": true,
+     "code": 0,
+     "seconds": null,
+     "tail": [
+      "\"errors\": [], \"warnings\": []"
+     ]
+    },
+    {
+     "step": "관측 원장 기록",
+     "ok": true,
+     "code": 0,
+     "seconds": null,
+     "tail": [
+      "Insu observability recorded: external_fetched=393, persisted=10165, published_total=10558"
      ]
     }
    ],
