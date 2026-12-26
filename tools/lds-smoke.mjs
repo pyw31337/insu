@@ -249,7 +249,40 @@ const CHECKS = {
     },
   },
 
-  music: { label: '렛츠뮤직 · 첫 목록', sel: 'article', min: 3 },
+  music: {
+    label: '렛츠뮤직 · 첫 목록',
+    async run(page) {
+      // 2026-12-24 v6 홈 개편으로 목록이 <article> 카드에서 .tr6(곡 행)·.ab6(앨범 카드)로 바뀌었다.
+      // 카탈로그를 불러와 그린 뒤에야 목록이 생기므로(로딩 중에는 .sk6 뼈대만) 목록이나 실패 안내가 뜰 때까지 기다린다.
+      await page.goto(`${BASE}/music/`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      let ready = true;
+      try {
+        await page.waitForSelector('#v6 .tr6, #v6 .row6:not(.sk6) .ab6, #v6 .em6', { timeout: 30000 });
+      } catch (e) {
+        ready = false;
+      }
+      const r = await page.evaluate(() => {
+        const root = document.querySelector('#v6');
+        const tr = root ? root.querySelectorAll('.tr6').length : 0;
+        const ab = root ? [...root.querySelectorAll('.ab6')].filter((el) => !el.closest('.sk6')).length : 0;
+        return {
+          hasRoot: !!root,
+          tr,
+          ab,
+          sk: root ? root.querySelectorAll('.sk6').length : 0,
+          fail: (root && root.querySelector('.em6') ? root.querySelector('.em6').innerText : '').replace(/\s+/g, ' ').trim(),
+          text: (document.body.innerText || '').replace(/\s+/g, ' ').slice(0, 100),
+        };
+      });
+      const n = r.tr + r.ab;
+      return {
+        ok: r.hasRoot && n >= 3 && !r.fail,
+        detail: `곡 행(.tr6) ${r.tr}개 · 앨범 카드(.ab6) ${r.ab}개 (최소 3)`
+          + (r.fail ? ` · 안내 "${r.fail.slice(0, 80)}"` : '')
+          + (!ready ? ` · 30초 기다려도 목록 없음 · 뼈대 ${r.sk}개 · 화면 "${r.text}"` : ''),
+      };
+    },
+  },
   art: { label: '렛츠아트 · 첫 카드', sel: 'li, a[href*="artwork"], img', min: 3 },
   people: { label: '렛츠피플 · 첫 목록', sel: '[class*="item"], article, li', min: 5 },
   news: { label: '렛츠뉴스 · 첫 기사', sel: 'article, li, a[href*="story"], a[href*="news"]', min: 3 },
