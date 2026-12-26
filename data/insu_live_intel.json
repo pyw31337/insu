@@ -5,8 +5,8 @@
     "fss_live_notices": 320,
     "insurers_catalog": 33,
     "official_policy_docs": 10121,
-    "law_crosslinked_precedents": 0,
-    "law_crosslinked_bills": 0,
+    "law_crosslinked_precedents": 33,
+    "law_crosslinked_bills": 40,
     "curated_claim_terms": 11
   },
   "fss_notices": [
@@ -3125,7 +3125,659 @@
     }
   ],
   "law_crosslinks": {
-    "precedents": [],
-    "bills": []
+    "precedents": [
+      {
+        "id": "prec:630253",
+        "source": "law.go.kr/prec",
+        "source_id": "630253",
+        "case_name": "구상금",
+        "case_number": "2025다220538",
+        "judgment_date": "2026.10.30",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=630253"
+      },
+      {
+        "id": "prec:630305",
+        "source": "law.go.kr/prec",
+        "source_id": "630305",
+        "case_name": "청구이의",
+        "case_number": "2026다202200",
+        "judgment_date": "2026.10.27",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=630305"
+      },
+      {
+        "id": "prec:630289",
+        "source": "law.go.kr/prec",
+        "source_id": "630289",
+        "case_name": "의사면허자격정지처분취소",
+        "case_number": "2026두30919",
+        "judgment_date": "2026.10.27",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=630289"
+      },
+      {
+        "id": "prec:626211",
+        "source": "law.go.kr/prec",
+        "source_id": "626211",
+        "case_name": "구상금",
+        "case_number": "2024다261859",
+        "judgment_date": "2026.10.08",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=626211"
+      },
+      {
+        "id": "prec:626213",
+        "source": "law.go.kr/prec",
+        "source_id": "626213",
+        "case_name": "구상금",
+        "case_number": "2026다203092",
+        "judgment_date": "2026.10.01",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=626213"
+      },
+      {
+        "id": "prec:626223",
+        "source": "law.go.kr/prec",
+        "source_id": "626223",
+        "case_name": "임금",
+        "case_number": "2024다279324",
+        "judgment_date": "2026.10.01",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=626223"
+      },
+      {
+        "id": "prec:626215",
+        "source": "law.go.kr/prec",
+        "source_id": "626215",
+        "case_name": "도로교통법위반(음주운전)",
+        "case_number": "2025도16613",
+        "judgment_date": "2026.10.01",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=626215"
+      },
+      {
+        "id": "prec:626251",
+        "source": "law.go.kr/prec",
+        "source_id": "626251",
+        "case_name": "보건범죄단속에관한특별조치법위반(부정의료업자)·의료법위반·사기·근로기준법위반·근로자퇴직급여보장법위반",
+        "case_number": "2024도19179",
+        "judgment_date": "2026.10.01",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=626251"
+      },
+      {
+        "id": "prec:625899",
+        "source": "law.go.kr/prec",
+        "source_id": "625899",
+        "case_name": "소유권이전등기",
+        "case_number": "2024다304077",
+        "judgment_date": "2026.09.23",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625899"
+      },
+      {
+        "id": "prec:625907",
+        "source": "law.go.kr/prec",
+        "source_id": "625907",
+        "case_name": "손해배상(기)",
+        "case_number": "2024다202935",
+        "judgment_date": "2026.09.23",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625907"
+      },
+      {
+        "id": "prec:625901",
+        "source": "law.go.kr/prec",
+        "source_id": "625901",
+        "case_name": "손해배상(기)",
+        "case_number": "2025다213197",
+        "judgment_date": "2026.09.23",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625901"
+      },
+      {
+        "id": "prec:630221",
+        "source": "law.go.kr/prec",
+        "source_id": "630221",
+        "case_name": "구상금",
+        "case_number": "2026가단30345",
+        "judgment_date": "2026.09.17",
+        "court": "서울중앙지방법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=630221"
+      },
+      {
+        "id": "prec:625905",
+        "source": "law.go.kr/prec",
+        "source_id": "625905",
+        "case_name": "손해배상(기)",
+        "case_number": "2022가합58532",
+        "judgment_date": "2026.09.17",
+        "court": "광주지방법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625905"
+      },
+      {
+        "id": "prec:625911",
+        "source": "law.go.kr/prec",
+        "source_id": "625911",
+        "case_name": "수목수거등",
+        "case_number": "2026다203472",
+        "judgment_date": "2026.09.10",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625911"
+      },
+      {
+        "id": "prec:625929",
+        "source": "law.go.kr/prec",
+        "source_id": "625929",
+        "case_name": "재해위로금지급청구",
+        "case_number": "2023두35562",
+        "judgment_date": "2026.09.10",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625929"
+      },
+      {
+        "id": "prec:625909",
+        "source": "law.go.kr/prec",
+        "source_id": "625909",
+        "case_name": "손해배상(기)",
+        "case_number": "2024다321591",
+        "judgment_date": "2026.09.10",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625909"
+      },
+      {
+        "id": "prec:625903",
+        "source": "law.go.kr/prec",
+        "source_id": "625903",
+        "case_name": "손해배상(기)",
+        "case_number": "2026다203203",
+        "judgment_date": "2026.09.10",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625903"
+      },
+      {
+        "id": "prec:625689",
+        "source": "law.go.kr/prec",
+        "source_id": "625689",
+        "case_name": "사용료",
+        "case_number": "2024다312269",
+        "judgment_date": "2026.09.10",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625689"
+      },
+      {
+        "id": "prec:625683",
+        "source": "law.go.kr/prec",
+        "source_id": "625683",
+        "case_name": "보험금",
+        "case_number": "2026다203157",
+        "judgment_date": "2026.09.10",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625683"
+      },
+      {
+        "id": "prec:625343",
+        "source": "law.go.kr/prec",
+        "source_id": "625343",
+        "case_name": "손해배상(기)",
+        "case_number": "2025다212572",
+        "judgment_date": "2026.09.03",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625343"
+      },
+      {
+        "id": "prec:625411",
+        "source": "law.go.kr/prec",
+        "source_id": "625411",
+        "case_name": "차별구제청구",
+        "case_number": "2022다203507",
+        "judgment_date": "2026.09.03",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625411"
+      },
+      {
+        "id": "prec:625289",
+        "source": "law.go.kr/prec",
+        "source_id": "625289",
+        "case_name": "기타(금전)·손해배상(기)",
+        "case_number": "2024다322068",
+        "judgment_date": "2026.09.03",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625289"
+      },
+      {
+        "id": "prec:625287",
+        "source": "law.go.kr/prec",
+        "source_id": "625287",
+        "case_name": "구상금",
+        "case_number": "2026다203412",
+        "judgment_date": "2026.09.02",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625287"
+      },
+      {
+        "id": "prec:625399",
+        "source": "law.go.kr/prec",
+        "source_id": "625399",
+        "case_name": "재해위로금지급청구의소",
+        "case_number": "2023두53478",
+        "judgment_date": "2026.09.02",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=625399"
+      },
+      {
+        "id": "prec:624755",
+        "source": "law.go.kr/prec",
+        "source_id": "624755",
+        "case_name": "업무상과실치사",
+        "case_number": "2026고합1",
+        "judgment_date": "2026.09.01",
+        "court": "창원지방법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624755"
+      },
+      {
+        "id": "prec:630205",
+        "source": "law.go.kr/prec",
+        "source_id": "630205",
+        "case_name": "추심금",
+        "case_number": "2025나208792",
+        "judgment_date": "2026.08.28",
+        "court": "서울고등법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=630205"
+      },
+      {
+        "id": "prec:624961",
+        "source": "law.go.kr/prec",
+        "source_id": "624961",
+        "case_name": "자동차불법사용",
+        "case_number": "2022도924",
+        "judgment_date": "2026.08.13",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624961"
+      },
+      {
+        "id": "prec:624945",
+        "source": "law.go.kr/prec",
+        "source_id": "624945",
+        "case_name": "손해배상(기)",
+        "case_number": "2025다217842",
+        "judgment_date": "2026.08.13",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624945"
+      },
+      {
+        "id": "prec:624907",
+        "source": "law.go.kr/prec",
+        "source_id": "624907",
+        "case_name": "임대료청구의소",
+        "case_number": "2024다208865",
+        "judgment_date": "2026.08.13",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624907"
+      },
+      {
+        "id": "prec:624943",
+        "source": "law.go.kr/prec",
+        "source_id": "624943",
+        "case_name": "손해배상(기)",
+        "case_number": "2026다202771",
+        "judgment_date": "2026.08.13",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624943"
+      },
+      {
+        "id": "prec:624525",
+        "source": "law.go.kr/prec",
+        "source_id": "624525",
+        "case_name": "종합소득세부과처분취소",
+        "case_number": "2026두30419",
+        "judgment_date": "2026.08.12",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624525"
+      },
+      {
+        "id": "prec:624503",
+        "source": "law.go.kr/prec",
+        "source_id": "624503",
+        "case_name": "보험금",
+        "case_number": "2023다282927",
+        "judgment_date": "2026.08.12",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624503"
+      },
+      {
+        "id": "prec:624567",
+        "source": "law.go.kr/prec",
+        "source_id": "624567",
+        "case_name": "채권압류및추심명령",
+        "case_number": "2026마6750",
+        "judgment_date": "2026.08.12",
+        "court": "대법원",
+        "official_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=624567"
+      }
+    ],
+    "bills": [
+      {
+        "id": "bill:2224397",
+        "bill_no": "2224397",
+        "bill_name": "풍수해ㆍ지진재해보험법 일부개정법률안",
+        "propose_dt": "2026-12-24",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_551D350E5902439DB0F5552FACBDC9&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224392",
+        "bill_no": "2224392",
+        "bill_name": "응급의료에 관한 법률 일부개정법률안",
+        "propose_dt": "2026-12-24",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E48A758D750F415398411F5EEDA96E&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224387",
+        "bill_no": "2224387",
+        "bill_name": "농어업재해보험법 일부개정법률안",
+        "propose_dt": "2026-12-24",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_5FEA710F207945B7AAB75660884BF5&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224365",
+        "bill_no": "2224365",
+        "bill_name": "국립중앙의료원의 설립 및 운영에 관한 법률 일부개정법률안",
+        "propose_dt": "2026-12-24",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_045419AA8DB842DEA56103F0ABD06B&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224354",
+        "bill_no": "2224354",
+        "bill_name": "보험업법 일부개정법률안",
+        "propose_dt": "2026-12-24",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_AC97E1076B36494E97185E9B6C64B3&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224351",
+        "bill_no": "2224351",
+        "bill_name": "환경친화적 자동차의 개발 및 보급 촉진에 관한 법률 일부개정법률안",
+        "propose_dt": "2026-12-24",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A160FEB3B1804B33B784CC75EB687D&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224349",
+        "bill_no": "2224349",
+        "bill_name": "자동차관리법 일부개정법률안",
+        "propose_dt": "2026-12-24",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_8F5B4DA7C9BF48D8A986A8155CCE1B&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224329",
+        "bill_no": "2224329",
+        "bill_name": "노인장기요양보험법 일부개정법률안",
+        "propose_dt": "2026-12-23",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_07DEB401D4F74103A46D031F12AAB1&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224324",
+        "bill_no": "2224324",
+        "bill_name": "공공보건의료에 관한 법률 일부개정법률안",
+        "propose_dt": "2026-12-23",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_816F69E691D84CA0989BB10D1C125E&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224319",
+        "bill_no": "2224319",
+        "bill_name": "필수의료 강화 지원 및 지역 간 의료격차 해소를 위한 특별법 일부개정법률안",
+        "propose_dt": "2026-12-23",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_6B7CB973A2AA43B182B9D398BA5357&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224306",
+        "bill_no": "2224306",
+        "bill_name": "응급의료에 관한 법률 일부개정법률안",
+        "propose_dt": "2026-12-23",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E456DAEB53DE401F93F1331E0AF91B&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224304",
+        "bill_no": "2224304",
+        "bill_name": "국민건강보험법 일부개정법률안",
+        "propose_dt": "2026-12-23",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_485459D736A148838362852A0ECF01&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224303",
+        "bill_no": "2224303",
+        "bill_name": "국민건강보험법 일부개정법률안",
+        "propose_dt": "2026-12-23",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_9ACF9C1182A243A193F0281C0C6294&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224293",
+        "bill_no": "2224293",
+        "bill_name": "고용보험법 일부개정법률안",
+        "propose_dt": "2026-12-23",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_5CCA2C7EC100421D999E7416A729E9&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224285",
+        "bill_no": "2224285",
+        "bill_name": "화물자동차 운수사업법 일부개정법률안",
+        "propose_dt": "2026-12-23",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_FA813E9FA19847389DA65AB80633EB&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224271",
+        "bill_no": "2224271",
+        "bill_name": "여객자동차 운수사업법 일부개정법률안",
+        "propose_dt": "2026-12-23",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_75D598E0C7614B06B24D4A47EEFF42&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224244",
+        "bill_no": "2224244",
+        "bill_name": "의료법 일부개정법률안",
+        "propose_dt": "2026-12-22",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_D531326C2DF54562B94F09789E9CA3&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224220",
+        "bill_no": "2224220",
+        "bill_name": "농어업재해보험법 일부개정법률안",
+        "propose_dt": "2026-12-22",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_719D234D4DE14E03B2A8DD19E7A799&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224195",
+        "bill_no": "2224195",
+        "bill_name": "공공보건의료에 관한 법률 일부개정법률안",
+        "propose_dt": "2026-12-22",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_888BC62685C3412EBD81B000DC83FE&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224193",
+        "bill_no": "2224193",
+        "bill_name": "국민건강보험법 일부개정법률안",
+        "propose_dt": "2026-12-22",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_P2N6O0W9U1V5T1U0S1T5B2Z8Z7Y8Z4&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224154",
+        "bill_no": "2224154",
+        "bill_name": "국민건강보험법 일부개정법률안",
+        "propose_dt": "2026-12-21",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A64A29FAE45C4C02B833763CBA6D0A&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224070",
+        "bill_no": "2224070",
+        "bill_name": "국민건강보험법 일부개정법률안",
+        "propose_dt": "2026-12-17",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_11FDC5AB3F3141B9A333AA9833747D&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224054",
+        "bill_no": "2224054",
+        "bill_name": "의료법 일부개정법률안",
+        "propose_dt": "2026-12-17",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_7F52E6C003DE45409AC734309D7C95&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2224045",
+        "bill_no": "2224045",
+        "bill_name": "의료기기법 일부개정법률안",
+        "propose_dt": "2026-12-17",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F69EE326FE0E4F679754D7E9013593&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223999",
+        "bill_no": "2223999",
+        "bill_name": "응급의료에 관한 법률 일부개정법률안",
+        "propose_dt": "2026-12-16",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B148ACC2E6464D4CBD164196BFC9EA&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223977",
+        "bill_no": "2223977",
+        "bill_name": "국민건강보험법 일부개정법률안",
+        "propose_dt": "2026-12-15",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_6EA13EC780BD44BCAA4D064BCCF1E0&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223974",
+        "bill_no": "2223974",
+        "bill_name": "국민건강보험법 일부개정법률안",
+        "propose_dt": "2026-12-15",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_92067219E0CD49D7825712D6423004&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223927",
+        "bill_no": "2223927",
+        "bill_name": "의료급여법 일부개정법률안",
+        "propose_dt": "2026-12-14",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_372B84A49D014FE7A68A9FD33C753D&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223925",
+        "bill_no": "2223925",
+        "bill_name": "자동차관리법 일부개정법률안",
+        "propose_dt": "2026-12-14",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C9A991938F024E9C9779AA057BD7CC&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223921",
+        "bill_no": "2223921",
+        "bill_name": "국민건강보험법 일부개정법률안",
+        "propose_dt": "2026-12-14",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C6969CDCC6D849858CF376CD744A00&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223888",
+        "bill_no": "2223888",
+        "bill_name": "의료기기법 일부개정법률안",
+        "propose_dt": "2026-12-11",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_C50F585323C8434EBA431994FF16B7&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223881",
+        "bill_no": "2223881",
+        "bill_name": "보건의료기본법 일부개정법률안",
+        "propose_dt": "2026-12-11",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_BED21417ECA246118D6DB6D7C776ED&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223872",
+        "bill_no": "2223872",
+        "bill_name": "의료기기법 일부개정법률안",
+        "propose_dt": "2026-12-10",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_FCEEF7886E3A407680213119B7FB81&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223867",
+        "bill_no": "2223867",
+        "bill_name": "의료급여법 일부개정법률안",
+        "propose_dt": "2026-12-10",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Q2O6O0M9V2V0T1U9T5T5R3N0O3M8M3&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223862",
+        "bill_no": "2223862",
+        "bill_name": "의료법 일부개정법률안",
+        "propose_dt": "2026-12-10",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E12C19B755BD42D08C289B35785E6C&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223861",
+        "bill_no": "2223861",
+        "bill_name": "산업재해보상보험법 일부개정법률안",
+        "propose_dt": "2026-12-10",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2U6T0T9R0S1Q1M1N3L8L2K8L5J1R8&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223823",
+        "bill_no": "2223823",
+        "bill_name": "무역보험법 일부개정법률안",
+        "propose_dt": "2026-12-10",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_68933E05309F428CAF7D17923A7CAE&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223813",
+        "bill_no": "2223813",
+        "bill_name": "보건의료기술 진흥법 일부개정법률안",
+        "propose_dt": "2026-12-10",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_2EF8F6B5AC66431EAD421B2D684BB4&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223674",
+        "bill_no": "2223674",
+        "bill_name": "국민건강보험법 일부개정법률안",
+        "propose_dt": "2026-12-08",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_7F9BE5B9CEE04FF591AF3CCF19F737&ageFrom=22&ageTo=22"
+      },
+      {
+        "id": "bill:2223659",
+        "bill_no": "2223659",
+        "bill_name": "보험업법 일부개정법률안",
+        "propose_dt": "2026-12-08",
+        "proc_result": "계류",
+        "detail_link": "https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_B780574D0FDB41C4A69DD7EC18EEB8&ageFrom=22&ageTo=22"
+      }
+    ]
   }
 }
