@@ -1,12 +1,12 @@
 {
   "schema": "letsinsu.integrated_analytics.v1",
-  "generated_at": "2026-12-26T07:26:58.648974+09:00",
+  "generated_at": "2026-12-27T06:20:22.132168+09:00",
   "totals": {
     "insurers_catalog": 33,
     "official_policy_docs": 10121,
     "fss_advisories": 320,
-    "linked_precedents": 33,
-    "linked_bills": 40,
+    "linked_precedents": 0,
+    "linked_bills": 0,
     "curated_claim_terms": 16
   },
   "insurer_sectors": {
