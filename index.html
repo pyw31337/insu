@@ -1,22 +1,15 @@
 <!DOCTYPE html>
 <html lang="ko" data-lets-app="insu" data-lets-nobell>
 <head>
-<script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>렛츠인슈 — 내 보험 약관은 가입일로, 새 보험은 스펙으로</title>
-<meta name="description" content="공시 수집 대상 33곳의 생·손보사 공시 원문으로 14개 보종의 상품을 찾고, 판매기간별 약관과 상품요약서를 내려받고, 타사 유사 상품의 스펙을 나란히 비교합니다.">
+<script>window.LETS_SEARCH={trigger:"#btnSearch",placeholder:"상황·상품·약관 검색 — 백내장, 실손 5세대"};</script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
+<title>렛츠인슈 — 내 상황의 보험 약관·판례·상품 비교</title>
+<meta name="description" content="렛츠인슈: 약관 원문 10,208건·보험사 33곳·판례·분쟁 403건. 상황별 청구 판정, 상품 비교, 가입일 약관 찾기.">
 <link rel="canonical" href="https://pyw31337.github.io/insu/">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
-<link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261224a">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
-<script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
-
-<!-- brand:brand-2026-12-07 -->
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
@@ -26,329 +19,407 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="렛츠인슈">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="렛츠인슈 — 내 보험 약관은 가입일로, 새 보험은 스펙으로">
-<meta property="og:description" content="공시 수집 대상 33곳의 생·손보사 공시 원문으로 14개 보종의 상품을 찾고, 판매기간별 약관과 상품요약서를 내려받고, 타사 유사 상품의 스펙을 나란히 비교합니다.">
+<meta property="og:title" content="렛츠인슈 — 내 상황의 보험 약관·판례·상품 비교">
+<meta property="og:description" content="렛츠인슈: 약관 원문 10,208건·보험사 33곳·판례·분쟁 403건. 상황별 청구 판정, 상품 비교, 가입일 약관 찾기.">
 <meta property="og:url" content="https://pyw31337.github.io/insu/">
 <meta property="og:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="렛츠인슈 — 보험은 가입 전에 스펙부터">
-<meta name="twitter:description" content="공시 수집 대상 33곳의 생·손보사 공시 원문으로 14개 보종의 상품을 찾고, 판매기간별 약관과 상품요약서를 내려받고, 타사 유사 상품의 스펙을 나란히 비교합니다.">
+<meta name="twitter:title" content="렛츠인슈 — 내 상황의 보험 약관·판례·상품 비교">
+<meta name="twitter:description" content="렛츠인슈: 약관 원문 10,208건·보험사 33곳·판례·분쟁 403건. 상황별 청구 판정, 상품 비교, 가입일 약관 찾기.">
 <meta name="twitter:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
-<link rel="manifest" href="manifest.webmanifest">
-<!-- /brand:brand-2026-12-07 -->
-<link rel="stylesheet" href="css/mobile-320-p1p2.css?v=20261222s">
+<link rel="stylesheet" href="shared.css">
 </head>
-<body data-page="home">
-<div id="site-header"></div>
+<body data-page="index">
+<div id="siteHeader"></div>
 
-<main>
-  <!-- HERO -->
-  <section class="hero-v3">
-    <div class="container hero-v3__grid">
+<section class="hero" id="top" aria-roledescription="carousel" aria-label="오늘의 보험 이슈">
+  <div id="heroBgs"></div>
+  <div class="wrap in">
+    <div id="heroText" aria-live="polite"></div>
+    <div class="rail" id="heroRail" role="tablist" aria-label="이슈 고르기"></div>
+  </div>
+  <div class="meta">
+    <span class="src" id="heroCredit"></span>
+    <span class="ctl"><span><b id="heroIdx">01</b> / <span id="heroTotal">05</span></span><button type="button" id="heroToggle" aria-label="자동 넘김 멈춤"></button></span>
+  </div>
+</section>
+
+<main id="main">
+  <div class="wrap dock">
+    <div class="box">
+      <form id="searchForm" role="search" onsubmit="return false">
+        <span class="ic" id="dockIc"></span>
+        <input id="q" type="search" autocomplete="off" placeholder="증상·진단명·사고로 찾기 — 백내장, 도수치료, 아파트 누수" aria-label="보험 쟁점 검색">
+        <button class="btn pri" type="submit">찾기</button>
+      </form>
+      <div class="quick" id="quick"><span>많이 찾는 상황</span></div>
+    </div>
+  </div>
+
+  <!-- 1. 상황별 케이스 탐색 -->
+  <section class="sec wrap" id="explore">
+    <div class="sec-h">
       <div>
-        <div class="eyebrow hero-v3__eyebrow"><span class="dot"></span> 실측 카탈로그</div>
-        <h1>내 보험 <span class="accent">약관</span>은 가입일로,<br>새 보험은 스펙으로.</h1>
-        <p class="hero-v3__lead">보험사·상품·가입일만 고르면 그날 적용되던 약관 원문을 찾고, 가입을 고민 중이라면 보험사별 같은 상품을 나란히 비교합니다.</p>
-        <div class="hero-paths">
-          <a class="hero-path hero-path--primary" href="mypolicy.html"><b>이미 가입했어요</b><span>내 약관 찾기 · 청구 판단</span></a>
-          <a class="hero-path" href="compare.html"><b>가입을 고민해요</b><span>같은 보종 상품 스펙 비교</span></a>
-        </div>
-        <form class="hero-search" id="heroForm" role="search">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" style="color:var(--ink-3);flex:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-          <input id="heroQuery" type="search" placeholder="상품명·보험사로 검색" aria-label="상품 검색" autocomplete="off">
-          <button type="submit">검색</button>
-        </form>
-        <div class="hero-quick">
-          <span>바로 찾기</span>
-          <a href="products.html?c=indemnity_health">실손</a>
-          <a href="products.html?c=critical_illness&sec=cancer">암</a>
-          <a href="products.html?c=auto_driver">운전자</a>
-          <a href="products.html?c=dental">치아</a>
-          <a href="products.html?c=pet_insurance">펫</a>
-          <a href="products.html?c=annuity_saving">연금</a>
-        </div>
+        <div class="ey" id="eyExplore"></div>
+        <h2>내 상황을 고르면 근거 약관·판례·준비 서류가 한 번에</h2>
       </div>
-
-      <aside class="hero-figure" aria-label="최근 판매 개시 상품">
-        <div class="hero-figure__label"><b>최근 판매 개시</b></div>
-        <div class="hero-figure__list" id="heroFigure">
-          <div class="lds-skeleton" style="height:54px;margin:8px 0"></div>
-          <div class="lds-skeleton" style="height:54px;margin:8px 0"></div>
-          <div class="lds-skeleton" style="height:54px;margin:8px 0"></div>
-        </div>
-        <div class="hero-figure__more">
-          <span id="figureNote"></span>
-          <a class="link-arrow" href="products.html?c=all">전체 상품
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg>
-          </a>
-        </div>
-      </aside>
+      <a class="more" href="situations.html">상황·청구 전체 <span id="moreArrow"></span></a>
     </div>
+    <div class="tabs" id="sceneCats" role="tablist" aria-label="상황 분류"></div>
+    <div class="tiles" id="tiles" role="group" aria-label="상황 선택"></div>
+    <div class="explorer" id="explorer" aria-live="polite"></div>
+    <p class="disclaimer">ⓘ 지급 가능성 ‘확률’은 표시하지 않습니다. 결과는 개별 약관·의무기록·사실관계에 따라 달라집니다. 판례·약관 근거는 렛츠인슈가 수집한 원문에서 가져왔습니다.</p>
+  </section>
 
-    <div class="statband-v3">
-      <div class="container statband-v3__in">
-        <div class="statband-v3__cell"><div class="statband-v3__k">공시 상품 <button class="lds-i" type="button" aria-label="집계 기준" aria-expanded="false" data-tip="같은 이름의 변형·상품코드는 한 상품으로 묶어 센 수치입니다. 보종이 정해지지 않은 상품은 보종 탭에는 안 나오지만 전체 상품 검색에는 포함됩니다. 변형을 묶지 않은 공시 원본 건수는 수집 통계(data/insu_collection_stats.json)에 따로 있습니다.">i</button></div><div class="statband-v3__v"><span id="statProducts" data-roll="0">0</span><small>개</small></div></div>
-        <div class="statband-v3__cell"><div class="statband-v3__k">판매기간 버전</div><div class="statband-v3__v"><span id="statVersions" data-roll="0">0</span><small>개</small></div></div>
-        <div class="statband-v3__cell"><div class="statband-v3__k">약관·요약서 원문</div><div class="statband-v3__v"><span id="statDocs" data-roll="0">0</span><small>건</small></div></div>
-        <div class="statband-v3__cell"><div class="statband-v3__k">상품을 확보한 보험사</div><div class="statband-v3__v"><span id="statInsurers" data-roll="0">0</span><small>곳</small></div></div>
+  <!-- 2. 보종별 상품 탐색 -->
+  <section class="sec wrap" id="categories">
+    <div class="sec-h">
+      <div>
+        <div class="ey" id="eyCats"></div>
+        <h2>보종별 상품 탐색 — 3대 진단비는 묶어서, 나머지는 사진으로</h2>
       </div>
+      <a class="more" href="products.html">상품·비교 전체 <span class="ic-arrow"></span></a>
+    </div>
+    <p class="lead">암·뇌·심장은 <b>하나의 3대 진단비 묶음</b>으로 접어 두고, 실손·운전자·치아·펫처럼 생활에 바로 닿는 보종은 사진 카드로 먼저 봅니다. 카드를 누르면 그 보종의 상품 비교로 바로 갑니다.</p>
+    <div class="catfolder" id="catfolder"></div>
+    <div class="cats" id="cats"></div>
+    <div class="catmini" id="catmini"></div>
+  </section>
+
+  <!-- 3. 보험료 비교 -->
+  <section class="sec wrap" id="premium">
+    <div class="sec-h">
+      <div>
+        <div class="ey" id="eyPrem"></div>
+        <h2>같은 보장, 보험료는 최대 2.75배 차이</h2>
+      </div>
+      <a class="more" href="products.html#compare">6개 보종 비교표 <span class="ic-arrow"></span></a>
+    </div>
+    <p class="lead">협회 공시에 나온 <b>월 보험료</b>를 같은 조건으로 나란히 놓았습니다. 보장이 거의 같은 실손 5세대는 11,525원부터 31,697원까지, <b>가장 비싼 상품이 가장 싼 상품의 2.75배</b>입니다.</p>
+    <div class="cmpbox" id="premBox">
+      <div class="cmp-top">
+        <div class="cmp-tabs" id="premTabs" role="tablist" aria-label="보종 선택"></div>
+        <div class="cmp-note" id="premNote"></div>
+      </div>
+      <div class="cmp-body" id="premBody"></div>
+    </div>
+    <p class="sectionnote">출처: 생명보험협회·손해보험협회 공시 비교(보험다모아, 2026-12-09 기준) · 보험료는 표준 가입조건 기준이며 나이·성별·담보 구성에 따라 달라집니다.</p>
+  </section>
+
+  <!-- 4. 판례·분쟁 + 부지급률 -->
+  <section class="sec wrap" id="cases">
+    <div class="sec-h">
+      <div>
+        <div class="ey" id="eyCases"></div>
+        <h2>실제 판결과 조정결정, 그리고 보험사가 얼마나 거절하는지</h2>
+      </div>
+      <a class="more" href="market.html">시장·소식 전체 <span class="ic-arrow"></span></a>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="stories" id="storiesGrid"></div>
+        <div class="briefs" id="caseLinks" style="margin-top:14px"></div>
+      </div>
+      <div class="chartpanel" id="kliaChart"></div>
     </div>
   </section>
 
-  <!-- CATEGORIES -->
-  <section data-reveal class="section-v3 container" id="categories">
-    <div class="sec-head-v3">
-      <div class="sec-head-v3__text">
-        <div class="eyebrow">보종별 찾기</div>
-        <h2>내가 필요한 보험은,<br>어느 보종에 있나</h2>
+  <!-- 5. 보험사·브리핑·CTA -->
+  <section class="sec wrap" id="directory">
+    <div class="sec-h">
+      <div>
+        <div class="ey" id="eyDir"></div>
+        <h2>보험사 33곳, 약관 원문 <span data-live="documents">10,208</span>건을 한 곳에</h2>
       </div>
-      <div class="sec-head-v3__side"><a class="link-arrow" href="products.html">보종 전체 보기
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></a>
-      </div>
+      <a class="more" href="terms.html">약관 아카이브 <span class="ic-arrow"></span></a>
     </div>
-    <div class="cat-grid" id="catGrid">
-      <div class="lds-skeleton" style="height:168px"></div><div class="lds-skeleton" style="height:168px"></div><div class="lds-skeleton" style="height:168px"></div><div class="lds-skeleton" style="height:168px"></div>
-    </div>
-  </section>
+    <div class="iwall" id="iwall"></div>
+    <div class="statsline" id="statsLine" style="margin-top:14px"></div>
 
-  <!-- INSIGHT -->
-  <section data-reveal class="section-v3 container" id="insight" style="padding-top:0">
-    <div class="sec-head-v3">
-      <div class="sec-head-v3__text">
-        <div class="eyebrow">분석</div>
-        <h2>공시로 본 보험사 성적표</h2>
-      </div>
-    </div>
-    <div class="insight-strip" id="insightStrip">
-      <div class="lds-skeleton" style="height:132px"></div><div class="lds-skeleton" style="height:132px"></div><div class="lds-skeleton" style="height:132px"></div><div class="lds-skeleton" style="height:132px"></div>
-    </div>
-  </section>
-
-  <!-- FEATURED -->
-  <section data-reveal class="section-v3 section-v3--canvas">
-    <div class="container">
-      <div class="sec-head-v3">
-        <div class="sec-head-v3__text">
-          <div class="eyebrow">최근 판매 개시</div>
-          <h2>최근 공시에 올라온 상품</h2>
+    <div class="sec tight" id="briefs">
+      <div class="sec-h">
+        <div>
+          <div class="ey" id="eyBrief"></div>
+          <h2>금감원 공지 · 대법원 판례 · 국회 계류 법안</h2>
         </div>
-        <div class="sec-head-v3__side"><a class="link-arrow" href="products.html?c=all">전체 상품
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></a>
+        <a class="more" href="market.html#feed">통합 이슈 피드 <span class="ic-arrow"></span></a>
+      </div>
+      <div class="briefs" id="briefsGrid"></div>
+    </div>
+
+    <div class="ctabnr" id="ctaBanner">
+      <img src="assets/photos/hero-contract.jpg" alt="계약서와 펜" loading="lazy">
+      <div class="in">
+        <div class="ey" id="eyCta"></div>
+        <h2>가입하던 그날의 약관 원문, <span data-live="versions">27,818</span>개 버전에서 바로 찾기</h2>
+        <p>보험사 → 상품 → 가입일을 고르면 그날 적용된 약관 버전과 PDF·요약서 링크가 바로 나옵니다. 찾은 약관은 ‘내 보험’에 저장해 두세요.</p>
+        <div class="actions">
+          <a class="btn pri lg" href="terms.html">약관 원문 찾기</a>
+          <a class="btn lg line-light" href="me.html">내 보험 관리</a>
         </div>
       </div>
-      <div class="featured-list" id="featuredList"><div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중"><span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></div>
     </div>
-  </section>
-
-  <!-- HOW -->
-  <section data-reveal class="section-v3 container">
-    <div class="sec-head-v3">
-      <div class="sec-head-v3__text">
-        <div class="eyebrow">이용 순서</div>
-        <h2>내 보험 약관을 찾고, 청구까지</h2>
-      </div>
-    </div>
-    <div class="steps-v3 steps-v3--4" id="howSteps">
-      <a class="step-card" href="mypolicy.html">
-        <span class="step-card__no">01</span>
-        <h3>보험사·상품·가입일 고르기</h3>
-        <span class="step-card__link">내 보험 찾기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></span>
-      </a>
-      <a class="step-card" href="mypolicy.html">
-        <span class="step-card__no">02</span>
-        <h3>그날의 약관 원문 내려받기</h3>
-        <span class="step-card__link">약관 확인 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></span>
-      </a>
-      <a class="step-card" href="claim.html">
-        <span class="step-card__no">03</span>
-        <h3>약관으로 청구 판단하기</h3>
-        <span class="step-card__link">청구 판단 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></span>
-      </a>
-      <a class="step-card" href="compare.html">
-        <span class="step-card__no">04</span>
-        <h3>가입 전 타사 스펙 비교</h3>
-        <span class="step-card__link">스펙 비교 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></span>
-      </a>
-    </div>
-  </section>
-
-  <!-- NEWS -->
-  <section data-reveal class="section-v3 container" style="padding-top:0">
-    <div class="sec-head-v3">
-      <div class="sec-head-v3__text">
-        <div class="eyebrow">협회·감독당국 소식</div>
-        <h2>약관 밖에서 바뀌는 것</h2>
-      </div>
-      <div class="sec-head-v3__side"><a class="link-arrow" href="news.html">소식 전체
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></a>
-      </div>
-    </div>
-    <div class="news-strip" id="newsStrip"></div>
   </section>
 </main>
 
-<div id="site-footer"></div>
-<script src="js/v3.js?v=20261224a"></script>
+<div id="siteFooter"></div>
+
+<script src="data.js"></script>
+<script src="shared.js"></script>
 <script>
-(function () {
-  const { $, esc, fmtDate, fmtSaleDate, fmtNum, fetchJSON, tip, icon, logoHTML, initHeader, sampleGuard, payoutDenominator, rollNumbers, bindPull } = window.LI;
-  initHeader("home");
+document.addEventListener("DOMContentLoaded", function () {
+  var V3 = INSU.v3, esc = LI.esc, fmt = LI.fmt, $ = LI.$, $$ = LI.$$;
+  var ic = function (n, s) { return '<span style="display:inline-flex">' + LI.icon(n, s || 16) + '</span>'; };
+  $("#eyExplore").innerHTML = LI.icon("compass", 16) + "상황 탐색";
+  $("#eyCats").innerHTML = LI.icon("shield", 16) + "보종별 탐색";
+  $("#eyPrem").innerHTML = LI.icon("chart", 16) + "보험료 비교";
+  $("#eyCases").innerHTML = LI.icon("scale", 16) + "판례·분쟁 · 지급 비교공시";
+  $("#eyDir").innerHTML = LI.icon("doc", 16) + "약관 원문 33곳";
+  $("#eyBrief").innerHTML = LI.icon("bell", 16) + "오늘의 브리핑";
+  $("#eyCta").innerHTML = LI.icon("doc", 16) + "약관 아카이브";
+  $("#dockIc").innerHTML = LI.icon("search", 22);
+  $$(".ic-arrow, #moreArrow").forEach(function (e) { e.innerHTML = LI.icon("arrow", 15); });
 
-  document.getElementById("heroForm").addEventListener("submit", (e) => {
+  /* ---------- hero carousel ---------- */
+  var slides = V3.slides || [];
+  var hi = 0, heroTimer = null, heroPaused = false;
+  var heroBgs = $("#heroBgs"), heroText = $("#heroText"), heroRail = $("#heroRail");
+  function creditOf(file) {
+    var slug = file.replace(".jpg", "");
+    var c = (V3.photoCredits || {})[slug] || {};
+    return c.source && c.author ? "사진: " + c.source + " · " + c.author + " · " + c.license : "";
+  }
+  heroBgs.innerHTML = slides.map(function (s, i) {
+    return '<div class="bg' + (i === 0 ? ' on' : '') + '"><img src="assets/photos/' + s.img + '" alt="' + esc(s.title) + '"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + '></div>';
+  }).join("");
+  heroRail.innerHTML = slides.map(function (s, i) {
+    return '<button type="button" role="tab" aria-current="' + (i === 0 ? 'true' : 'false') + '" data-i="' + i + '">' +
+      '<span class="im"><img src="assets/photos/' + s.img + '" alt=""></span><span class="bar"><i></i></span><span class="t">' + esc(s.tag) + '</span></button>';
+  }).join("");
+  function renderHero(i) {
+    hi = i;
+    var s = slides[i];
+    var bgs = heroBgs.children, rbs = heroRail.children;
+    for (var k = 0; k < bgs.length; k++) bgs[k].classList.toggle("on", k === i);
+    for (var j = 0; j < rbs.length; j++) {
+      rbs[j].setAttribute("aria-current", j === i ? "true" : "false");
+      var bar = rbs[j].querySelector(".bar i");
+      if (bar) { bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; }
+    }
+    heroText.innerHTML = '<div class="k"><span class="tag"><i class="live"></i>오늘의 보험 이슈</span><span>2026. 12. 27.</span></div>' +
+      '<h1>' + esc(s.title) + '</h1><p class="sum">' + esc(s.sum) + '</p>' +
+      '<div class="cta"><button type="button" data-scene="' + esc(s.scene || "") + '" data-page="' + esc(s.page || "") + '">' + esc(s.cta) + ' ' + LI.icon("arrow", 16) + '</button></div>';
+    $("#heroCredit").textContent = creditOf(s.img);
+    $("#heroIdx").textContent = String(i + 1).padStart(2, "0");
+    $("#heroTotal").textContent = String(slides.length).padStart(2, "0");
+  }
+  function startHero() {
+    clearInterval(heroTimer);
+    if (heroPaused) return;
+    heroTimer = setInterval(function () { renderHero((hi + 1) % slides.length); }, 7000);
+  }
+  heroRail.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-i]"); if (!b) return;
+    renderHero(+b.dataset.i); startHero();
+  });
+  heroText.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-scene], button[data-page]"); if (!b) return;
+    if (b.dataset.page) { window.location.href = b.dataset.page; return; }
+    if (b.dataset.scene) { selectScene(b.dataset.scene); $("#explore").scrollIntoView({ behavior: "smooth" }); }
+  });
+  $("#heroToggle").innerHTML = LI.icon("pause", 12);
+  $("#heroToggle").addEventListener("click", function () {
+    heroPaused = !heroPaused;
+    document.querySelector(".hero").classList.toggle("paused", heroPaused);
+    this.setAttribute("aria-label", heroPaused ? "자동 넘김 시작" : "자동 넘김 멈춤");
+    this.innerHTML = LI.icon(heroPaused ? "play" : "pause", 12);
+    startHero();
+  });
+  renderHero(0); startHero();
+
+  /* ---------- dock search + quick chips ---------- */
+  if (window.innerWidth < 620) $("#q").setAttribute("placeholder", "증상·진단명·사고로 찾기 — 백내장, 누수");
+  var quickHost = $("#quick");
+  V3.lifeScenes.slice(0, 8).forEach(function (t) {
+    var b = document.createElement("button");
+    b.type = "button"; b.dataset.scene = t.id; b.textContent = t.name; quickHost.appendChild(b);
+  });
+  quickHost.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-scene]"); if (!b) return;
+    selectScene(b.dataset.scene);
+    $("#explorer").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  $("#searchForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    const inp = $("#heroQuery");
-    const q = inp.value.trim();
-    if (!q) { const m = window.LDSMotion || window.LdsMotion; if (m && m.shake) m.shake(inp.closest(".hero-search") || inp); inp.focus(); return; }
-    location.href = `products.html?c=all&q=${encodeURIComponent(q)}`;
+    var q = $("#q").value.trim(); if (!q) return;
+    var hit = V3.lifeScenes.filter(function (t) {
+      var sc = LI.SC[t.id] || {}, g = (V3.guides || {})[t.id] || {};
+      return ((t.name + " " + t.q + " " + (sc.issue_name || "") + " " + (sc.category || "") + " " + (sc.target_years || "") + " " + (g.title || "") + " " + (g.summary || "")).toLowerCase()).indexOf(q.toLowerCase()) >= 0;
+    })[0];
+    if (hit) { selectScene(hit.id); $("#explorer").scrollIntoView({ behavior: "smooth", block: "center" }); }
+    else { var sb = $("#btnSearch"); if (sb) sb.click(); }
   });
 
-  fetchJSON("data/site/meta.json").then((meta) => {
-    const c = meta.counts;
-    [["statProducts", c.products], ["statVersions", c.versions], ["statDocs", c.documents], ["statInsurers", c.insurers]].forEach(([id, v]) => {
-      const el = $("#" + id); if (el) el.setAttribute("data-roll", String(v));
-    });
-    rollNumbers(document);
-
-    const fig = meta.featured.slice(0, 5).map((p) => `
-      <a class="hero-figure__row" href="product.html?k=${esc(p.k)}">
-        ${logoHTML(meta.insurers.find((x) => x.id === p.i) || { name: p.in })}
-        <span>
-          <span class="hero-figure__name">${esc(p.n)}</span>
-          <span class="hero-figure__ins">${esc(p.in)} · ${esc(p.tags[0] || "보장성")}</span>
-        </span>
-        <span class="hero-figure__days">${fmtSaleDate(p.d)}</span>
-      </a>`).join("");
-    $("#heroFigure").innerHTML = fig;
-    $("#figureNote").textContent = `최근 개시 ${meta.featured.length}건 · 판매 중`;
-
-    const logoMap = Object.fromEntries(meta.insurers.map((x) => [x.id, x]));
-    $("#featuredList").innerHTML = meta.featured.map((p) => `
-      <a class="featured-row" href="product.html?k=${esc(p.k)}">
-        ${logoHTML(Object.assign({ name: p.in }, logoMap[p.i] || {}))}
-        <span>
-          <span class="featured-row__name">${esc(p.n)}</span>
-          <span class="featured-row__ins">${esc(p.in)} · ${esc(p.st)}</span>
-        </span>
-        <span class="featured-row__tags">${(p.tags || []).slice(0, 3).map((t) => `<span>${esc(t)}</span>`).join("") || '<span>판매기간 ' + p.v + '개</span>'}</span>
-        <span class="featured-row__date"><b>${fmtSaleDate(p.d) || "—"}</b>판매 개시</span>
-        <span class="featured-row__go">→</span>
-      </a>`).join("");
-
-    { const fl = $("#featuredList"); if (fl) { fl.querySelectorAll("[data-roll]").forEach(x => x.removeAttribute("data-roll")); rollNumbers(fl); bindPull(fl); } }
-    $("#newsStrip").innerHTML = (meta.latest_news || []).slice(0, 4).map((n) => `
-      <a class="news-cell" href="${esc(n.url)}" target="_blank" rel="noopener">
-        <span class="news-cell__meta"><span class="news-cell__agency">${esc(n.agency)}</span><span>${fmtDate(n.published_at) || "게시일 미상"}</span></span>
-        <span class="news-cell__title">${esc(n.title)}</span>
-      </a>`).join("");
-  }).catch(() => {
-    $("#featuredList").innerHTML = window.LI.errorHTML("공시 데이터를 불러오지 못했습니다");
-    ["statProducts", "statVersions", "statDocs", "statInsurers"].forEach((id) => { const el = $("#" + id); if (el) el.innerHTML = '<span class="stat-na" title="데이터를 불러오지 못했습니다">확인 불가</span>'; });
+  /* ---------- scenes ---------- */
+  var curCat = "전체", curScene = V3.lifeScenes[0].id;
+  var catHost = $("#sceneCats"), tileHost = $("#tiles"), explorer = $("#explorer");
+  function renderSceneCats() {
+    catHost.innerHTML = V3.sceneCats.map(function (c) {
+      var n = c === "전체" ? V3.lifeScenes.length : V3.lifeScenes.filter(function (s) { return s.cat === c; }).length;
+      return '<button class="tab" type="button" role="tab" data-cat="' + esc(c) + '" aria-selected="' + (c === curCat) + '">' + esc(c) + ' <small>' + n + '</small></button>';
+    }).join("");
+  }
+  function renderTiles() {
+    var list = V3.lifeScenes.filter(function (s) { return curCat === "전체" || s.cat === curCat; });
+    tileHost.innerHTML = list.map(function (t) {
+      var bcls = t.badge === "판례 확인" ? "ver" : (t.badge === "보종 가이드" ? "guide" : "warn");
+      return '<button class="tile" type="button" data-scene="' + esc(t.id) + '" aria-pressed="' + (t.id === curScene) + '">' +
+        '<span class="ph"><span class="badge ' + bcls + '">' + esc(t.badge) + '</span><img src="assets/photos/' + t.photo + '.jpg" alt="' + esc(t.name) + ' 상황 사진" loading="lazy"></span>' +
+        '<span class="body"><span class="cat">' + esc(t.cat) + '</span><b>' + esc(t.name) + '</b><span class="q">' + esc(t.q) + '</span></span></button>';
+    }).join("");
+  }
+  function selectScene(id) {
+    curScene = id;
+    $$(".tile", tileHost).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.scene === id ? "true" : "false"); });
+    $$("#quick button").forEach(function (b) { b.classList.toggle("on", b.dataset.scene === id); });
+    explorer.innerHTML = LI.sceneHTML(id, { checklist: false });
+  }
+  catHost.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-cat]"); if (!b) return;
+    curCat = b.dataset.cat; renderSceneCats(); renderTiles();
+    var list = V3.lifeScenes.filter(function (s) { return curCat === "전체" || s.cat === curCat; });
+    if (list.length && !list.some(function (s) { return s.id === curScene; })) selectScene(list[0].id);
   });
-
-  /* 홈 분석 인사이트: 전용 페이지(rankings/cases/compare)의 분석 결과를 한 줄씩 끌어온다.
-     출처·기준일·주의 문구는 (i) 뒤에 둔다. 파일별 실패는 해당 카드만 비운다. */
-  const insightCard = (label, tipText, href, value, sub, linkText) => `
-    <article class="insight-cell">
-      <div class="insight-cell__meta"><span class="insight-cell__label">${esc(label)}</span>${tip(tipText, label + " 출처·기준")}</div>
-      <a class="insight-cell__main" href="${esc(href)}">
-        <span class="insight-cell__value">${value}</span>
-        <span class="insight-cell__sub">${sub}</span>
-        <span class="insight-cell__go">${esc(linkText)} →</span>
-      </a>
-    </article>`;
-
-  const insightPayout = (d) => {
-    const all = (d && d.rows) || [];    // 분석 정직 표기 가드: 소표본(small_sample·분모 n<30)은 부지급률 순위에서 제외한다.
-    const rows = all.filter((r) => r.insurer !== "합계" && !(r.no_pay_rate === 0 && r.fast_pay_ratio === 0) && !r.small_sample && sampleGuard(payoutDenominator(r)).level !== "suppress" && sampleGuard(payoutDenominator(r)).level !== "weak")
-      .sort((a, b) => a.no_pay_rate - b.no_pay_rate);
-    const total = all.find((r) => r.insurer === "합계");
-    if (!rows.length || !total) return "";
-    const low = rows[0];
-    return insightCard("보험금 부지급률",
-      `${d.source} ${d.as_of} · ${d.basis}. ${d.metric_note} ${d.caveat}`,
-      "rankings.html",
-      `${LI.insBrand(low.insurer)} <b>${low.no_pay_rate.toFixed(2)}%</b>`,
-      `가장 낮음(소표본 순위 제외) · 전체 합계 ${total.no_pay_rate.toFixed(2)}% · 분모(청구건수) ${payoutDenominator(low) == null ? "미공개" : "n=" + fmtNum(payoutDenominator(low)) + "건"}`,
-      "순위 전체 보기");
-  };
-
-  const insightSales = (d) => {
-    const top = d && d.life && d.life.rankings && d.life.rankings.contracts_personal
-      && d.life.rankings.contracts_personal.rows && d.life.rankings.contracts_personal.rows[0];
-    if (!top) return "";
-    return insightCard("생보 신계약 1위",
-      `${d.life.source.name} · ${d.life.period.label}. 개인보험(보장성+저축성) 신계약 건수 기준입니다.`,
-      "rankings.html",
-      `${LI.insBrand(top.insurer)} <b>${fmtNum(top.value)}건</b>`,
-      `개인보험 신계약 · 점유율 ${Number(top.share).toFixed(1)}%(분모: 전체 개인보험 신계약)`,
-      "판매실적 순위 보기");
-  };
-
-  const insightCases = (d) => {
-    const cases = ((d && d.cases) || []).slice().sort((a, b) => String(b.decided || "").localeCompare(String(a.decided || "")));
-    if (!cases.length || !d.counts) return "";
-    const outcomeOf = (x) => /원고 승소/.test(x.outcome || "") ? "원고 승소" : /(원고 패소|보험사 승소)/.test(x.outcome || "") ? "원고 패소" : "일부 파기"; const byOutcome = ["원고 승소", "원고 패소", "일부 파기"].map((k) => `${k} ${cases.filter((x) => outcomeOf(x) === k).length}건`).join(" · "); const c = cases[0];
-    return insightCard("지급분쟁 사례",
-      `법원 판결을 보험사 귀속 대신 원고 승소·원고 패소·일부 파기로 분류했습니다. ${d.notice}`,
-      "cases.html#courtOutcomeSec",
-      `법원 결과 <b>${fmtNum(d.counts.cases)}건</b> 분류`,
-      `${esc(byOutcome)} — ${esc(c.title)}`,
-      "법원 결과 분류 보기");
-  };
-
-  const insightCoverage = (d) => {
-    const items = (d && d.items) || [];
-    const cov = (d && d.coverage && d.coverage.comprehensive_health) || {};
-    const labelOf = Object.fromEntries(items.map((x) => [x.key, x.label]));
-    const best = Object.entries(cov)
-      .map(([key, v]) => ({ key, n: (v && (v.total || v.daily)) || 0 }))
-      .sort((a, b) => b.n - a.n)[0];
-    if (!items.length || !best || !best.n) return "";
-    return insightCard("담보 금액 비교",
-      `상품 공시 원문에서 담보 금액을 읽은 상품만 셉니다. 금액이 확인되지 않은 상품은 비교에서 빠지므로, 담보별 확인 건수가 다릅니다.`,
-      "compare.html",
-      `담보 <b>${fmtNum(items.length)}종</b>`,
-      `종합건강 ${esc(labelOf[best.key] || best.key)} 금액 확인 ${fmtNum(best.n)}개 상품`,
-      "담보 비교하기");
-  };
-
-  Promise.allSettled([
-    fetchJSON("data/vendor/klia_payout_disclosure.json").then(insightPayout),
-    fetchJSON("data/site/rankings_products.json").then(insightSales),
-    fetchJSON("data/vendor/insurer_cases.json").then(insightCases),
-    fetchJSON("data/site/cov/meta.json").then(insightCoverage),
-  ]).then((rs) => {
-    const cards = rs.map((r) => (r.status === "fulfilled" ? r.value : "")).filter(Boolean);
-    const strip = $("#insightStrip");
-    if (cards.length) strip.innerHTML = cards.join("");
-    else document.getElementById("insight").hidden = true;
+  tileHost.addEventListener("click", function (e) {
+    var b = e.target.closest(".tile"); if (!b) return;
+    selectScene(b.dataset.scene);
   });
+  renderSceneCats(); renderTiles(); selectScene(curScene);
 
-  fetchJSON("data/site/cats.json").then((cats) => {
-    $("#catGrid").innerHTML = cats.filter((c) => !c.hidden).map((c, i) => `
-      <a class="cat-card" href="products.html?c=${esc(c.id)}">
-        <span class="cat-card__top">
-          <span class="cat-card__icon">${icon(c.id)}</span>
-          <span class="cat-card__idx">${String(i + 1).padStart(2, "0")}</span>
-        </span>
-        <span class="cat-card__name">${esc(c.name)}</span>
-        <span class="cat-card__meta"><b>${fmtNum(c.products)}</b>개 상품 · 보험사 ${c.insurer_count}곳</span>
-        <span class="cat-card__foot">
-          <span class="cat-card__tags">${(c.subcategories || []).slice(0, 2).map((s) => `<span>${esc((s.name || "").replace(/\(.*?\)/g, "").slice(0, 12))}</span>`).join("")}</span>
-          <span class="cat-card__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></span>
-        </span>
-      </a>`).join("") + `
-      <div class="cat-all">
-        <a class="link-arrow" href="products.html?c=all">전체 상품 검색
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></a>
-      </div>`;
-  }).catch(() => {
-    $("#catGrid").innerHTML = window.LI.errorHTML("보종 목록을 불러오지 못했습니다");
+  /* ---------- categories ---------- */
+  var catById = {}; V3.catCards.forEach(function (c) { catById[c.id] = c; });
+  var ci = catById["critical_illness"];
+  var subs = [
+    { key: "cancer", name: "암", photo: "mri", cnt: (INSU.categories.filter(function (c) { return c.id === "cancer"; })[0] || {}).products || 554 },
+    { key: "brain_heart", name: "뇌·심장", photo: "hospital-ward", cnt: (INSU.categories.filter(function (c) { return c.id === "brain_heart"; })[0] || {}).products || 167 },
+    { key: "critical_illness", name: "단독(3대질병 보장형)", photo: "hero-surgery", cnt: 22 }
+  ];
+  $("#catfolder").innerHTML = '<div class="cf-h"><h3>' + LI.icon("shield", 18) + '3대 진단비 <span class="tagpill">암 · 뇌·심장 · 단독</span></h3>' +
+    '<span>' + esc(ci.desc) + '</span></div>' +
+    '<div class="cf-sub">' + subs.map(function (s) {
+      return '<a class="subcat" href="products.html?cat=critical_illness&sub=' + s.key + '"><img src="assets/photos/' + s.photo + '.jpg" alt="' + esc(s.name) + '" loading="lazy"><span class="cnt">' + fmt(s.cnt) + '개 상품</span>' +
+        '<span class="in"><b>' + esc(s.name) + '</b><span>' + (s.key === "cancer" ? "유사암 감액·원발부위 기준 분류" : s.key === "brain_heart" ? "질병분류코드·협착률 기준" : "3대질병 묶음 간편 건강보험") + '</span></span></a>';
+    }).join("") + '</div>';
+
+  var topIds = ["indemnity_health", "comprehensive_health", "auto_driver", "child_fetal", "dental", "pet_insurance", "fire_property", "dementia_care"];
+  $("#cats").innerHTML = topIds.map(function (id) {
+    var c = catById[id];
+    return '<a class="catcard" href="products.html?cat=' + c.id + '">' +
+      '<img src="assets/photos/' + c.photo + '.jpg" alt="' + esc(c.name) + ' 대표 사진" loading="lazy">' +
+      '<span class="cnt"><b>' + fmt(c.products) + '</b>개 상품</span>' +
+      '<span class="in"><h3>' + esc(c.short) + '</h3><span class="issue">' + esc(c.issue) + '</span>' +
+      '<span class="meta"><span>' + c.insurers + '개 보험사</span><span>약관 ' + fmt(c.versions) + '버전</span><span>원문 ' + fmt(c.docs) + '건</span></span></span></a>';
+  }).join("");
+  var miniIds = ["life_term", "auto", "annuity_saving", "travel_leisure", "civil_liability"];
+  $("#catmini").innerHTML = miniIds.map(function (id) {
+    var c = catById[id];
+    return '<a href="products.html?cat=' + c.id + '">' + esc(c.name) + ' <small>' + fmt(c.products) + '</small></a>';
+  }).join("") + '<a href="products.html">14개 보종 전체 보기 ' + LI.icon("arrow", 14) + '</a>';
+
+  /* ---------- premium compare (index: 3 tabs x 4 insurers) ---------- */
+  var premTabs = V3.compareTabs.filter(function (t) { return ["silson5", "cancer", "driver"].indexOf(t.id) >= 0; });
+  var curTab = "silson5";
+  function pickFour(items) {
+    var s = items.slice().sort(function (a, b) { return a.p - b.p; });
+    if (s.length <= 4) return s;
+    var idx = [0, Math.round((s.length - 1) / 3), Math.round((s.length - 1) * 2 / 3), s.length - 1];
+    return idx.map(function (i) { return s[i]; });
+  }
+  function renderPrem(tid) {
+    var t = V3.compareTabs.filter(function (x) { return x.id === tid; })[0];
+    curTab = tid;
+    $("#premTabs").innerHTML = premTabs.map(function (x) {
+      return '<button class="tab" type="button" role="tab" aria-selected="' + (x.id === tid) + '" data-t="' + x.id + '">' + esc(x.title) + ' <small>' + x.total + '</small></button>';
+    }).join("");
+    $("#premNote").textContent = "기준: " + (t.cond || t.note || "협회 공시 표준조건");
+    var pick = pickFour(t.items), lo = pick[0].p, hi = pick[pick.length - 1].p;
+    var bars = pick.map(function (it, i) {
+      var cls = i === 0 ? "low" : (i === pick.length - 1 ? "high" : "");
+      return '<div class="brow ' + cls + '"><span class="s"><img src="' + esc(it.sym) + '" alt=""></span>' +
+        '<span class="nm"><b>' + esc(it.i) + '</b><span>' + esc(it.n) + '</span><span class="track"><i style="width:' + Math.max(6, Math.round(it.p / hi * 100)) + '%"></i></span></span>' +
+        '<span class="pr">' + fmt(it.p) + '원</span></div>';
+    }).join("");
+    var g = t.guide || {};
+    var side = '<div class="panel"><h4>' + esc(t.title) + ' 소비자 체크포인트</h4><p>' + esc(g.what || t.note || "") + '</p>' +
+      (g.check && g.check.length ? '<ul>' + g.check.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join("") + '</ul>' : '') + '</div>' +
+      '<div class="panel"><h4>가장 싼 상품 vs 가장 비싼 상품</h4><p><b>' + fmt(lo) + '원</b> (' + esc(pick[0].i) + ') ↔ <b>' + fmt(hi) + '원</b> (' + esc(pick[pick.length - 1].i) + ') — 차이 ' + fmt(hi - lo) + '원, ' + (hi / lo).toFixed(2) + '배</p>' +
+      '<div style="margin-top:10px"><a class="btn pri sm" href="products.html#compare">' + t.total + '개 상품 전체 비교표 보기 ' + LI.icon("arrow", 15) + '</a></div></div>';
+    $("#premBody").innerHTML = '<div><div class="cmphead"><span class="big">' + (t.ratio || (t.max / t.min)).toFixed(2) + '배</span>' +
+      '<span class="desc">' + esc(t.title) + ' 월 보험료 ' + fmt(t.min) + '원 ~ ' + fmt(t.max) + '원</span><span class="ratio">최고가 ÷ 최저가</span></div>' +
+      '<div class="bars">' + bars + '</div></div><div class="cmp-side">' + side + '</div>';
+  }
+  $("#premTabs").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-t]"); if (b) renderPrem(b.dataset.t);
   });
-  })();
+  renderPrem(curTab);
+
+  /* ---------- stories ---------- */
+  var D = INSU;
+  var st = [];
+  if (D.disputes.stories[0]) st.push({ photo: "hero-court", src: "대법원", kind: "판례", date: "2025-03-13", no: "2023다250746", title: "갑상선암 림프절 전이, 유사암이 아니라 일반암", body: D.disputes.stories[0].holding || "" , href: "situations.html?scene=cancer_c77_metastasis_primary" });
+  if (D.disputes.stories[1]) st.push({ photo: "leak-pipe", src: "대법원", kind: "판례", date: "2022-03-31", no: "2021다201085", title: "아파트 누수 손해방지비용, 일배책으로 어디까지", body: D.disputes.stories[1].holding || "", href: "situations.html?scene=liability_water_leak_preservation" });
+  if (D.disputes.fss[0]) st.push({ photo: "hero-contract", src: "금융감독원", kind: "조정결정", date: D.disputes.fss[0].date, no: "조정 " + D.disputes.fss[0].case_no + "호", title: "간편심사보험 ‘질병으로 인한 입원’ 해석과 고지의무", body: D.disputes.fss[0].summary || "", href: "market.html#feed" });
+  if (D.disputes.fss[2]) st.push({ photo: "crash-car", src: "금융감독원", kind: "조정결정", date: D.disputes.fss[2].date, no: "일반교통사고", title: "상해 1~3급을 입힌 일반교통사고, 형사합의금 지급 여부", body: D.disputes.fss[2].summary || "", href: "situations.html?scene=traffic_victim_fault_ratio_680" });
+  $("#storiesGrid").innerHTML = st.map(function (s) {
+    return '<article class="story"><a class="ph" href="' + s.href + '"><img src="assets/photos/' + s.photo + '.jpg" alt="' + esc(s.title) + '" loading="lazy"></a>' +
+      '<div class="in"><div class="src">' + esc(s.src) + ' ' + esc(s.kind) + '<span>· ' + esc(s.date) + '</span></div>' +
+      '<h3>' + esc(s.title) + '</h3><p>' + esc(s.body) + '</p>' +
+      '<div class="foot"><span>' + esc(s.no) + '</span><span>' + (s.kind === "판례" ? "대법원 판례" : "분쟁조정 결과") + '</span></div></div></article>';
+  }).join("");
+
+  /* ---------- KLIA chart ---------- */
+  var kl = D.klia;
+  var chartItems = kl.topNoPay.map(function (r, i) { return { k: r.insurer, v: r.no_pay_rate, hot: i < 3 }; });
+  $("#kliaChart").innerHTML = '<div class="ch-h"><div><h3>생명보험사 보험금 부지급률 상위 10개사</h3><p>생명보험협회 보험금 지급 비교공시 · ' + esc(kl.as_of) + ' · 22개사 평균 ' + kl.avg.no_pay_rate.toFixed(2) + '%</p></div><a href="market.html">공시 전체 보기 →</a></div>' +
+    LI.hbarChart(chartItems, { avg: kl.avg.no_pay_rate, max: 3, aria: "생명보험사 보험금 부지급률 상위 10개사 가로 막대 차트" }) +
+    '<p class="sectionnote">부지급률 = 부지급건수 ÷ 청구건수 × 100. ' + esc(kl.caveat || "") + '</p>';
+
+  /* ---------- insurer wall ---------- */
+  $("#iwall").innerHTML = D.insurers.map(function (x) {
+    return '<a href="terms.html?insurer=' + encodeURIComponent(x.name) + '" title="' + esc(x.name) + ' 약관 찾기"><img src="' + esc(x.symbol) + '" alt="' + esc(x.name) + ' 심볼" loading="lazy"><span>' + esc(x.name.replace("생명", "생명").replace("손해보험", "손보").replace("생명보험", "생보")) + '</span></a>';
+  }).join("");
+  var s = D.stats;
+  $("#statsLine").innerHTML =
+    '<span>약관 원문 <b class="num" data-live="documents">' + fmt(s.documents) + '</b>건</span>' +
+    '<span>추출 텍스트 <b class="num" data-live="chars">' + (s.totalChars / 100000000).toFixed(1) + '억</b>자</span>' +
+    '<span>보험사 <b class="num">' + s.providers + '</b>곳</span>' +
+    '<span>상품 <b class="num" data-live="products">' + fmt(s.products) + '</b>개 · 약관 버전 <b class="num" data-live="versions">' + fmt(s.versions) + '</b></span>' +
+    '<span>문서 링크 <b class="num" data-live="links">' + fmt(s.links) + '</b>개</span>' +
+    '<span>판례·분쟁 <b class="num">' + fmt(D.disputes.total) + '</b>건</span>';
+
+  /* ---------- briefs 3 columns ---------- */
+  function extLink(url) { return url ? ' target="_blank" rel="noopener"' : ""; }
+  var bF = D.live.fss.slice(0, 3), bP = D.live.precs.slice(0, 3), bB = D.live.billsList.slice(0, 3);
+  $("#briefsGrid").innerHTML =
+    '<div class="brief"><div class="bh"><b>금융감독원 공지</b><span class="tagpill">' + fmt(D.live.fssCount) + '건</span></div><ul>' +
+      bF.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + '</a><small>fss.or.kr · 공지 ' + esc(x.source_id) + '</small></li>'; }).join("") +
+      '</ul><a class="more" href="market.html#feed">공지 전체 ' + LI.icon("arrow", 14) + '</a></div>' +
+    '<div class="brief"><div class="bh"><b>대법원 판례</b><span class="tagpill">' + D.live.precedents + '건</span></div><ul>' +
+      bP.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.case_name) + ' · ' + esc(x.case_number) + '</a><small>' + esc(x.court) + ' · ' + esc(x.judgment_date) + '</small></li>'; }).join("") +
+      '</ul><a class="more" href="market.html#feed">판례 전체 ' + LI.icon("arrow", 14) + '</a></div>' +
+    '<div class="brief"><div class="bh"><b>국회 계류 법안</b><span class="tagpill">' + D.live.bills + '건</span></div><ul>' +
+      bB.map(function (x) { return '<li><a href="' + esc(x.link) + '" target="_blank" rel="noopener">' + esc(x.bill_name) + '</a><small>' + esc(x.propose_dt) + ' · ' + esc(x.proc_result) + '</small></li>'; }).join("") +
+      '</ul><a class="more" href="market.html#feed">법안 전체 ' + LI.icon("arrow", 14) + '</a></div>';
+
+  /* case links strip (under stories) */
+  $("#caseLinks").innerHTML =
+    '<a class="card" href="situations.html#cases" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b style="display:block;font-size:13.5px">판례·분쟁 403건 탐색기</b><small style="color:var(--ink3);font-size:11.5px">법원 판례 244 · 금감원 결정례 79 · 분쟁조정 80</small></span>' + LI.icon("arrow", 16) + '</a>' +
+    '<a class="card" href="market.html#klia" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b style="display:block;font-size:13.5px">지급 비교공시 표</b><small style="color:var(--ink3);font-size:11.5px">부지급률·해지율·신속지급 정렬</small></span>' + LI.icon("arrow", 16) + '</a>' +
+    '<a class="card" href="terms.html#timeline" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b style="display:block;font-size:13.5px">실손 1~5세대 개정 타임라인</b><small style="color:var(--ink3);font-size:11.5px">약관 원문 기준 자기부담·한도 변화</small></span>' + LI.icon("arrow", 16) + '</a>';
+});
 </script>
 </body>
 </html>

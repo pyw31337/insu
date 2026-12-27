@@ -1,54 +1,15 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko" data-lets-app="insu" data-lets-nobell>
 <head>
-<script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>가입일별 약관 찾기 — 렛츠인슈</title>
-<meta name="description" content="보험사 공시 상품을 14개 보종과 판매기간별로 찾아 가입일에 적용되던 약관 원문을 확인합니다.">
+<script>window.LETS_SEARCH={trigger:"#btnSearch",placeholder:"상황·상품·약관 검색 — 백내장, 실손 5세대"};</script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
+<title>약관 아카이브 — 렛츠인슈</title>
+<meta name="description" content="가입하던 그날의 약관 원문, 27,818개 버전에서 바로 찾기. 보험사 → 상품 → 가입일을 고르면 그날의 약관 버전이 나옵니다.">
 <link rel="canonical" href="https://pyw31337.github.io/insu/terms.html">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
-<link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
-<link rel="stylesheet" href="css/insu.css?v=20261222b">
-<link rel="stylesheet" href="css/lds-controls.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261224a">
-<link rel="stylesheet" href="css/mobile-breadcrumb.css?v=20261223b">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
-<script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
-<style>
-/* 가입일별 약관 — v3 공통 양식(구분선·여백·타이포) */
-.terms-body{padding-block:26px 90px}
-.terms-controls{display:grid;grid-template-columns:minmax(140px,1fr) minmax(170px,1fr) minmax(200px,1.6fr) minmax(150px,1fr);gap:10px;margin:0 0 14px}
-.terms-controls select,.terms-controls input{min-width:0;width:100%;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px}
-.terms-controls select:focus,.terms-controls input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.terms-typebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
-.terms-typebar__label{font-size: 12px;font-weight:600;color:var(--ink-3);letter-spacing:.05em}
-.terms-typebar__hint{font-size: 12px;color:var(--ink-3)}
-.terms-note{color:var(--ink-3);font-size:12.5px;line-height:1.7;margin:10px 0 0}
-#sourceStatus:not(:empty){margin:14px 0 4px;border-top:1px solid var(--line)}
-.terms-status{padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:13px;color:var(--ink-2);line-height:1.6}
-.terms-status b{color:var(--ink)}
-.terms-status a{color:var(--accent)}
-.terms-list{display:grid;gap:0;margin-top:8px;border-top:1px solid var(--line)}
-.terms-card{padding:20px 0;border-bottom:1px solid var(--line);background:none}
-.terms-card h2{margin:0 0 4px;font-size:16.5px;font-weight:760;letter-spacing:-.02em}
-.terms-meta{color:var(--ink-3);font-size:12.5px;margin-bottom:8px}
-.terms-period{display:grid;grid-template-columns:minmax(190px,1fr) 1.6fr auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line-soft);font-size:13.5px;color:var(--ink-2)}
-.terms-period.is-match{background:var(--accent-soft);margin:0 -12px;padding:9px 12px;border-radius:8px;border-top-color:transparent}
-.terms-period__date{font-weight:650;color:var(--ink)}
-.terms-period__docs{display:flex;gap:12px;flex-wrap:wrap}
-.terms-period__docs a,.terms-period__docs button,.terms-expand,.terms-more{border:0;background:none;color:var(--accent);cursor:pointer;font:inherit;font-size:12.5px;font-weight:650;text-decoration:underline;text-underline-offset:3px;padding:0}
-.terms-expand{margin-top:10px}
-.terms-more{margin-top:22px;height:40px;padding:0 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink-2);font-weight:700}
-.terms-empty{padding:56px 12px;text-align:center;color:var(--ink-3)}
-.terms-warn{color:var(--caution)}
-@media (max-width:900px){.terms-controls{grid-template-columns:1fr 1fr}}
-@media (max-width:767px){.terms-body{padding-block:12px 72px}.terms-controls{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.terms-controls select,.terms-controls input,.terms-date-btn{height:40px;min-height:40px;padding:0 10px;font-size:13px}.terms-period{grid-template-columns:1fr;gap:4px;padding:11px 0}.terms-card{padding:16px 0}}
-</style>
-<!-- brand:brand-2026-12-07 -->
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
@@ -58,182 +19,332 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="렛츠인슈">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="렛츠인슈 · 내 보험이 이 사고를 보상할까">
-<meta property="og:description" content="실손부터 3대 진단비·치매·펫까지 14개 보종, 전 보험사 공시 약관 원문과 금감원 최신 안내.">
-<meta property="og:url" content="https://pyw31337.github.io/insu/">
+<meta property="og:title" content="약관 아카이브 — 렛츠인슈">
+<meta property="og:description" content="가입하던 그날의 약관 원문, 27,818개 버전에서 바로 찾기. 보험사 → 상품 → 가입일을 고르면 그날의 약관 버전이 나옵니다.">
+<meta property="og:url" content="https://pyw31337.github.io/insu/terms.html">
 <meta property="og:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="렛츠인슈 — 실손부터 3대 진단비·치매·펫까지 14개 보종, 전 보험사 공시 약관 원문과 금감원 최신 안내.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="렛츠인슈 · 내 보험이 이 사고를 보상할까">
-<meta name="twitter:description" content="실손부터 3대 진단비·치매·펫까지 14개 보종, 전 보험사 공시 약관 원문과 금감원 최신 안내.">
+<meta name="twitter:title" content="약관 아카이브 — 렛츠인슈">
+<meta name="twitter:description" content="가입하던 그날의 약관 원문, 27,818개 버전에서 바로 찾기. 보험사 → 상품 → 가입일을 고르면 그날의 약관 버전이 나옵니다.">
 <meta name="twitter:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
-<link rel="manifest" href="manifest.webmanifest">
-<!-- /brand:brand-2026-12-07 -->
+<link rel="stylesheet" href="shared.css">
 </head>
 <body data-page="terms">
-<div id="site-header"></div>
+<div id="siteHeader"></div>
+
+<section class="phero">
+  <div class="wrap in">
+    <div>
+      <div class="ey" id="ey1"></div>
+      <h1>가입하던 그날의 약관 원문,<br><span data-live="versions">27,818</span>개 버전에서 바로 찾기</h1>
+      <p class="sub">보험사 33곳의 상품요약서·약관·사업방법서 <span data-live="documents">10,208</span>건을 판매기간별로 모았습니다. <b>보험사 → 상품 → 가입일</b> 순서로 고르면 그날 실제로 적용된 약관 버전과 PDF 링크가 바로 나옵니다.</p>
+      <div class="pstats">
+        <span>약관 원문 <b id="stDocs" data-live="documents">10,208</b>건</span>
+        <span>추출 텍스트 <b id="stChars" data-live="chars">5.4억</b>자</span>
+        <span>약관 버전 <b id="stVer" data-live="versions">27,818</b>개</span>
+        <span>문서 링크 <b id="stLinks" data-live="links">75,298</b>개</span>
+      </div>
+      <div class="actions">
+        <a class="btn pri" href="#picker">약관 찾기 시작</a>
+        <a class="btn" href="#timeline">실손 1~5세대 개정 타임라인</a>
+      </div>
+    </div>
+    <div class="pmedia">
+      <figure><img src="assets/photos/hero-contract.jpg" alt="계약서" fetchpriority="high"><figcaption>가입일 기준 약관 버전</figcaption></figure>
+      <figure><img src="assets/photos/court-door.jpg" alt="법원 입구" loading="lazy"><figcaption>약관 해석의 기준</figcaption></figure>
+      <figure><img src="assets/photos/city-gate.jpg" alt="도시 전경" loading="lazy"><figcaption>33개 보험사</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <main>
-  <section class="container page-head">
-    <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>가입일별 약관</span></div>
-    <h1>가입한 날짜의 약관 원문 찾기</h1>
-    <div class="page-head__stats" id="summaryStats" aria-live="polite"></div>
+  <!-- 3단계 가이드 피커 -->
+  <section class="sec wrap" id="picker" style="padding-top:40px">
+    <div class="sec-h">
+      <div>
+        <div class="ey" id="ey2"></div>
+        <h2>3단계로 찾는 내 가입일 약관</h2>
+      </div>
+      <span class="tagpill green">보험사 → 상품 → 가입일</span>
+    </div>
+    <div class="picker">
+      <div class="psteps">
+        <!-- step 1 -->
+        <div class="pstep active" id="step1">
+          <div class="sh"><span class="no">1</span><b>보험사 선택</b><span id="s1state">33곳 중 선택</span></div>
+          <div class="field" style="margin-bottom:10px">
+            <span id="insSearchIc"></span>
+            <input id="insSearch" type="search" placeholder="보험사 검색 — 삼성화재, 현대해상, 흥국화재" aria-label="보험사 검색">
+          </div>
+          <div class="insgrid" id="insGrid" role="group" aria-label="보험사 목록"></div>
+        </div>
+        <!-- step 2 -->
+        <div class="pstep" id="step2">
+          <div class="sh"><span class="no">2</span><b>상품 선택</b><span id="s2state">보험사를 먼저 고르세요</span></div>
+          <div class="field" style="margin-bottom:10px">
+            <span id="prodSearchIc"></span>
+            <input id="prodSearch" type="search" placeholder="상품 검색 — 실손, 암보험, 운전자" aria-label="상품 검색" disabled>
+          </div>
+          <div class="plist" id="prodList"></div>
+        </div>
+        <!-- step 3 -->
+        <div class="pstep" id="step3">
+          <div class="sh"><span class="no">3</span><b>가입일 선택</b><span id="s3state">상품을 먼저 고르세요</span></div>
+          <div class="datepick" id="datePick">
+            <span class="selwrap"><select id="dY" aria-label="가입 연도" disabled></select><span class="chev"></span></span>
+            <span class="gap">년</span>
+            <span class="selwrap"><select id="dM" aria-label="가입 월" disabled></select><span class="chev"></span></span>
+            <span class="gap">월</span>
+            <span class="selwrap"><select id="dD" aria-label="가입 일" disabled></select><span class="chev"></span></span>
+            <span class="gap">일</span>
+            <button class="btn sm soft" type="button" id="btnToday" disabled>오늘로</button>
+          </div>
+          <p class="sectionnote" id="dateHint" style="margin-top:10px">가입일은 실제 계약일(승낙일)을 고르세요. 그날 판매 중이던 약관 버전을 찾아 드립니다.</p>
+        </div>
+      </div>
+      <!-- match -->
+      <aside class="matchcard" id="matchCard" aria-live="polite"></aside>
+    </div>
   </section>
-  <section class="container terms-body">
-    <div class="terms-controls">
-      <select id="type" aria-label="보종"></select>
-      <select id="insurer" aria-label="보험사"></select>
-      <input id="query" type="search" placeholder="상품명 검색 — 실손, 암, 운전자" aria-label="상품명 검색">
-      <input id="date" type="hidden" aria-label="가입일">
-      <button type="button" class="lds-date-btn terms-date-btn" id="datePick" aria-haspopup="dialog" aria-expanded="false" aria-label="가입일 선택"><span class="lds-date-btn__v">가입일</span><svg class="lds-date-btn__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></button>
+
+  <!-- 최근 수집 약관 피드 -->
+  <section class="sec wrap" id="recent" style="padding-top:44px">
+    <div class="sec-h">
+      <div>
+        <div class="ey" id="ey3"></div>
+        <h2>최근 수집 약관 피드</h2>
+      </div>
+      <span class="tagpill grey">자동 수집 · <span data-live="updatedAt">2026-12-27</span> 갱신</span>
     </div>
-    <div class="terms-typebar" id="typeBar" hidden>
-      <span class="terms-typebar__label">세부 구획</span>
-      <div class="seg" role="group" aria-label="세부 구획" id="typeSeg"></div>
-      <span class="terms-typebar__hint" id="typeHint"></span>
+    <div class="feed cols3" id="recentList"></div>
+  </section>
+
+  <!-- 실손 세대 개정 타임라인 -->
+  <section class="sec wrap" id="timeline" style="padding-top:56px">
+    <div class="sec-h">
+      <div>
+        <div class="ey" id="ey4"></div>
+        <h2>실손의료비 1세대 → 5세대, 무엇이 바뀌었나</h2>
+      </div>
+      <a class="more" href="situations.html?scene=indemnity_chiro_10th_audit">도수치료 판정 보기 <span class="ic-arrow"></span></a>
     </div>
-    <div id="qualityNote" class="terms-note" aria-live="polite"></div>
-    <div id="sourceStatus" aria-label="보험사별 수집 상태"></div>
-    <section id="results" class="terms-list" aria-live="polite"></section>
-    <button id="more" class="terms-more" hidden>더 보기</button>
-    <p class="terms-note" style="margin-top:26px">검색 제외 기준 <button class="lds-i" type="button" aria-label="검색 제외 기준" aria-expanded="false" data-tip="날짜가 빠지거나 공시 날짜가 서로 맞지 않는 행은 검색 결과에서 제외하며, 각 보험사 공식 공시실에서 확인할 수 있게 남깁니다.">i</button> 이 자료는 보장 여부나 보험금 지급을 판정하지 않습니다. 내 사고가 이 약관으로 보장되는지는 <a href="claim.html">청구 판정에서 확인하기</a> — 참고 계산이며 지급 결정이 아닙니다.</p>
+    <p class="lead">실손의료비는 <b>가입 시점</b>이 세대와 약관을 가릅니다. 렛츠인슈가 수집한 약관 원문에서 확인한 자기부담률·통원 공제·한도만 정리했습니다. 내 가입일이 어느 세대인지 먼저 확인하세요.</p>
+    <div class="gen-timeline" id="genTimeline"></div>
+    <div class="panel" style="margin-top:16px;overflow-x:auto">
+      <div class="panel-h"><div><h3>세대별 한눈 비교</h3><p>약관 원문 기준 · 자기부담·통원 공제·한도</p></div></div>
+      <table class="covtable gencmp" style="min-width:640px">
+        <thead><tr><th>구분</th><th>입원 자기부담</th><th>통원 공제</th><th>통원 1회 한도</th><th>도수치료</th></tr></thead>
+        <tbody id="genCompare"></tbody>
+      </table>
+    </div>
+    <p class="sectionnote">ⓘ 2026-07-01부터 도수치료는 관리급여(1회 43,850원 · 본인부담 95% · 연 15회)로 바뀌었습니다. 5세대 비중증 비급여 특약은 근골격계 이학요법·체외충격파·주사료를 보상하지 않습니다. 개별 상품·특약에 따라 달라질 수 있습니다.</p>
   </section>
 </main>
+
+<div id="siteFooter"></div>
+
+<script src="data.js"></script>
+<script src="shared.js"></script>
 <script>
-const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return '';const d=new Date(s+'T00:00:00Z');return Number.isNaN(d.valueOf())?'':new Intl.DateTimeFormat('ko-KR',{timeZone:'UTC',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)};
-/* LDS v5 §18 — 보험사 이름은 [심볼 + 텍스트] (v3.js 공용 헬퍼) */
-const insBrand=(n,o)=>(window.LI&&window.LI.insBrand?window.LI.insBrand(n,o):String(n??''));
-const state={summary:null,catalog:null,cats:[],types:{},open:new Set(),limit:20,cat:'',sec:'',map:{},mapFor:''};
-/* 3대 진단비로 접힌 암·뇌심장 — 카드가 아니라 이 카드 안의 구획으로 남는다(14보종 통일). */
-const SECTION_OF={cancer:'critical_illness',brain_heart:'critical_illness'};
-const SECTIONS=[{id:'cancer',name:'암'},{id:'brain_heart',name:'뇌·심장'},{id:'critical_illness',name:'3대 진단'}];
-function stat(label,value){return `<div class="page-head__stat"><b style="display:block;font-size:20px;font-weight:760;color:var(--ink);letter-spacing:-.02em">${Number(value||0).toLocaleString('ko-KR')}</b>${esc(label)}</div>`}
-function safeHref(url){try{const u=new URL(url,location.href);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}}
-function docControl(cat,v,k){const d=v.docs?.[k];if(!d)return '';const label={terms:'약관',method:'사업방법서',summary:'상품요약서'}[k];if(typeof d==='string'){const href=safeHref((cat.base||'')+d);return href?`<a href="${esc(href)}" target="_blank" rel="noopener">${label} ↗</a>`:''}if(d.form&&d.url&&window.LI?.siteOnly?.({u:d.url,f:d.form}))return LI.docLink({u:d.url,f:d.form},'',`${label}(공시실) ↗`);if(d.form&&d.url)return `<button type="button" data-doc="${esc(JSON.stringify(d))}">${label} ↗</button>`;const href=safeHref(d.url?new URL(d.url,cat.base||location.href).href:cat.source);return href?`<a href="${esc(href)}" target="_blank" rel="noopener">${label}(공시실) ↗</a>`:''}
-function submitDoc(d){const u=safeHref(d.url);if(!u)return;const f=document.createElement('form');f.method='POST';f.action=u;f.target='_blank';f.rel='noopener';for(const [k,v] of Object.entries(d.form||{})){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.append(i)}document.body.append(f);f.submit();f.remove()}
-function covers(v,date){if(!v.sale_start||v.sale_start==='0000-00-00'||!/^\d{4}-\d{2}-\d{2}$/.test(v.sale_start))return false;if(v.sale_end&&(!/^\d{4}-\d{2}-\d{2}$/.test(v.sale_end)||v.sale_end<v.sale_start))return false;if(!v.sale_end&&!v.on_sale)return false;return v.sale_start<=date&&(!v.sale_end||v.sale_end>=date)}
+document.addEventListener("DOMContentLoaded", function () {
+  var V3 = INSU.v3, esc = LI.esc, fmt = LI.fmt, $ = LI.$, $$ = LI.$$;
+  $("#ey1").innerHTML = LI.icon("doc", 16) + "약관 아카이브";
+  $("#ey2").innerHTML = LI.icon("compass", 16) + "3단계 가이드 피커";
+  $("#ey3").innerHTML = LI.icon("bell", 16) + "최근 수집 약관";
+  $("#ey4").innerHTML = LI.icon("clock", 16) + "개정 타임라인";
+  $("#insSearchIc").innerHTML = LI.icon("search", 18);
+  $("#prodSearchIc").innerHTML = LI.icon("search", 18);
+  $$(".chev").forEach(function (e) { e.innerHTML = LI.icon("chev", 14); });
+  $$(".ic-arrow").forEach(function (e) { e.innerHTML = LI.icon("arrow", 15); });
+  $("#stDocs").textContent = fmt(INSU.stats.documents);
+  $("#stChars").textContent = (INSU.stats.totalChars / 100000000).toFixed(1) + "억";
+  $("#stVer").textContent = fmt(INSU.stats.versions);
+  $("#stLinks").textContent = fmt(INSU.stats.links);
 
-/* ---------------------------------------------------------------- 보종 필터 */
-function catOfVersion(v){ return state.map[v.product_name||''] || ''; }
-function catMatches(v){
-  if (!state.cat) return true;
-  const c = catOfVersion(v);
-  if (!c) return false;
-  if (state.sec) return c === state.sec;
-  if (state.cat === 'critical_illness') return c === 'cancer' || c === 'brain_heart' || c === 'critical_illness';
-  return c === state.cat;
-}
-async function loadTypeMap(insurerId){
-  if (state.mapFor === insurerId) return;
-  state.map = {}; state.mapFor = insurerId;
-  if (!insurerId) return;
-  try {
-    const r = await fetch(`data/site/terms-cats/${encodeURIComponent(insurerId)}.json`, {cache:'no-cache'});
-    if (r.ok) state.map = (await r.json()).map || {};
-  } catch { state.map = {}; }
-}
-function renderTypeSeg(){
-  const bar = $('#typeBar'), seg = $('#typeSeg'), hint = $('#typeHint');
-  const cat = state.cats.find(c => c.id === state.cat);
-  const secs = (cat && cat.sections || []).filter(s => s.id !== 'critical_illness');
-  if (!state.cat || secs.length < 2){ bar.hidden = true; seg.innerHTML = ''; hint.textContent = ''; return; }
-  bar.hidden = false;
-  seg.innerHTML = `<button type="button" data-sec="" class="${state.sec===''?'is-on':''}">3대 전체</button>` +
-    secs.map(s => `<button type="button" data-sec="${esc(s.id)}" class="${state.sec===s.id?'is-on':''}" title="상품 ${(s.products||0).toLocaleString()}건 · 원문 ${(s.docs||0).toLocaleString()}건">${esc(s.name)} ${(s.products||0).toLocaleString()}</button>`).join('');
-  seg.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => { state.sec = b.dataset.sec || ''; state.limit = 20; renderTypeSeg(); render(); });
-  const label = state.sec ? (secs.find(s => s.id === state.sec) || {}).name : '암·뇌·심장 전체';
-  hint.textContent = state.sec ? `${label} 구획만 표시` : '3대 진단비로 묶인 암·뇌·심장을 모두 표시';
-}
-function renderStatus(){const ins=state.summary?.insurers||{};$('#sourceStatus').innerHTML=Object.entries(ins).filter(([,v])=>v.status!=='collected').map(([,v])=>`<div class="terms-status"><b>${insBrand(v.insurer, { cls: 'ins-brand--sm' })}</b> · ${esc(v.status==='blocked'?'자동 수집 중단':v.status==='in_progress'?'수집 진행 중':'수집 어댑터 준비 중')} — ${esc(v.reason||v.note||'현재 카탈로그 없음')} ${v.official_url?`<a href="${esc(safeHref(v.official_url))}" target="_blank" rel="noopener">공식 공시실 ↗</a>`:''}</div>`).join('')}
+  var archive = V3.termsArchive.products || [];
+  var insurers = INSU.insurers || [];
+  var catLabel = {}; V3.catCards.forEach(function (c) { catLabel[c.id] = c.short; });
+  var CAT_KO = { cancer: "암", brain_heart: "뇌·심장", critical_illness: "단독" };
+  var prodByK = {}; archive.forEach(function (p) { prodByK[p.k] = p; });
+  var insByName = {}; insurers.forEach(function (x) { insByName[x.name] = x; });
+  var insCount = {}; archive.forEach(function (p) { insCount[p.in] = (insCount[p.in] || 0) + 1; });
 
-function render(){
-  const cat=state.catalog;
-  if(!cat){$('#results').innerHTML='<div class="terms-empty">보험사를 선택하면 카탈로그를 불러옵니다.</div>';return}
-  const q=$('#query').value.trim().toLocaleLowerCase('ko');
-  const day=$('#date').value;
-  let typeFiltered=0, unmapped=0;
-  const groups=new Map();
-  for(const v of cat.versions||[]){
-    const name=v.product_name||'';
-    if(q&&!name.toLocaleLowerCase('ko').includes(q))continue;
-    if(state.cat){
-      if(!catOfVersion(v)) { unmapped++; continue; }
-      if(!catMatches(v)){ typeFiltered++; continue; }
-    }
-    const key=(v.product_code||name)+(v.variant?'~'+v.variant:'');
-    if(!groups.has(key))groups.set(key,[]);
-    groups.get(key).push(v)
+  var selIns = null, selProd = null, dateVal = { y: 2026, m: 12, d: 27 }, pendingDate = null;
+
+  /* ---------- step 1: insurer grid ---------- */
+  function renderInsGrid() {
+    var q = ($("#insSearch").value || "").trim().toLowerCase();
+    $("#insGrid").innerHTML = insurers.filter(function (x) { return !q || x.name.toLowerCase().indexOf(q) >= 0; }).map(function (x) {
+      var n = insCount[x.name] || 0;
+      return '<button class="insbtn" type="button" data-ins="' + esc(x.name) + '" aria-pressed="' + (selIns === x.name) + '"' + (n ? "" : " disabled") + ' title="' + esc(x.name) + (n ? " · 수록 상품 " + n + "개" : " · 약관 수집 준비 중") + '">' +
+        '<img src="' + esc(x.symbol) + '" alt="" loading="lazy"><span>' + esc(x.name) + '</span></button>';
+    }).join("");
   }
-  let list=[...groups.entries()].map(([key,vs])=>{vs.sort((a,b)=>(b.sale_start||'').localeCompare(a.sale_start||''));return {key,vs,hit:day?vs.find(v=>covers(v,day)):null}});
-  if(day)list=list.filter(g=>g.hit);
-  list.sort((a,b)=>(b.hit?1:0)-(a.hit?1:0)||(b.vs[0].sale_start||'').localeCompare(a.vs[0].sale_start||''));
-  const missing=Number(state.summary.insurers[$('#insurer').value]?.undated_versions||0),invalid=Number(state.summary.insurers[$('#insurer').value]?.invalid_periods||0);
-  const typeName = state.cat ? ((state.cats.find(c=>c.id===state.cat)||{}).short || (state.cats.find(c=>c.id===state.cat)||{}).name || '') : '';
-  const secName = state.sec ? (SECTIONS.find(s=>s.id===state.sec)||{}).name : '';
-  const filterNote = state.cat ? ` · 보종 ${esc(secName || typeName)}${state.sec?'':(state.cat==='critical_illness'?' (암·뇌심장 포함)':'')}` : '';
-  const dropNote = state.cat ? ` · 보종 미분류 ${unmapped.toLocaleString()}건은 보종 필터에서 제외` : '';
-  $('#qualityNote').innerHTML=`${insBrand(cat.insurer, { cls: 'ins-brand--sm' })} · 상품 ${list.length.toLocaleString()}종 · 판매기간 ${list.reduce((n,g)=>n+g.vs.length,0).toLocaleString()}개${filterNote}${day?' · 가입일에 판매 중인 검증된 버전만 표시':''} · 날짜 미상 ${missing.toLocaleString()}건 / 기간 오류 ${invalid.toLocaleString()}건은 가입일 매칭에서 제외${dropNote}`;
-  const shown=list.slice(0,state.limit);
-  $('#results').innerHTML=shown.map(g=>{const v0=g.vs[0],idx=g.hit?g.vs.indexOf(g.hit):0,opened=state.open.has(g.key);let items=opened?g.vs:g.vs.slice(Math.max(0,idx-1),idx+3);return `<article class="terms-card"><h2>${esc(v0.product_name||'상품명 미상')}</h2><div class="terms-meta">${esc([v0.line,v0.category].filter(Boolean).join(' · ')||'분류 미상')} · 버전 ${g.vs.length}개${v0.on_sale?' · 판매 중':''}</div>${items.map(v=>{const invalid=!covers(v,v.sale_start||'');const start=fmt(v.sale_start),end=fmt(v.sale_end);const period=invalid?'판매기간 확인 필요':`${start||'판매 시작일 미상'} ~ ${end|| (v.on_sale?'현재(판매중)':'판매 종료일 미상')}`;return `<div class="terms-period ${g.hit===v?'is-match':''}"><span class="terms-period__date">${esc(period)}${g.hit===v?' · 가입일 해당':''}</span><span>${esc(v.topics?.join(' · ')||v.category||'')}</span><span class="terms-period__docs">${['terms','method','summary'].map(k=>docControl(cat,v,k)).join('')||`<a href="${esc(safeHref(cat.source))}" target="_blank" rel="noopener">공식 공시실 ↗</a>`}</span></div>`}).join('')}${g.vs.length>items.length?`<button class="terms-expand" data-expand="${esc(g.key)}">${opened?'접기':`판매기간 ${g.vs.length}개 모두 보기`}</button>`:''}</article>`}).join('')||'<div class="terms-empty">조건에 맞는 상품이 없습니다. 보종·보험사·가입일을 바꾸거나 상품명을 지워 보세요.</div>';
-  $('#more').hidden=list.length<=state.limit;
-  document.querySelectorAll('[data-expand]').forEach(b=>b.onclick=()=>{const k=b.dataset.expand;state.open.has(k)?state.open.delete(k):state.open.add(k);render()});
-  document.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>submitDoc(JSON.parse(b.dataset.doc)));
-}
+  $("#insSearch").addEventListener("input", renderInsGrid);
+  $("#insGrid").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-ins]"); if (!b || b.disabled) return;
+    selIns = b.dataset.ins; selProd = null;
+    $("#insSearch").value = ""; renderInsGrid();
+    $("#prodSearch").disabled = false; $("#prodSearch").value = "";
+    renderProdList(); setSteps(); renderMatch();
+  });
 
-async function loadCatalog(){
-  const id=$('#insurer').value;state.open.clear();state.limit=20;state.catalog=null;render();
-  if(!id)return;
-  await loadTypeMap(id);
-  const r=await fetch(`data/terms/${encodeURIComponent(id)}.json`);
-  if(!r.ok){$('#results').innerHTML='<div class="terms-empty">카탈로그를 불러오지 못했습니다. 이전 화면 결과는 보존되며, 잠시 후 다시 시도해 주세요.</div>';return}
-  state.catalog=await r.json();render();
-}
-
-async function init(){
-  try{
-    if(window.LI&&window.LI.brandsReady) await window.LI.brandsReady;
-    const r=await fetch('data/terms/summary.json',{cache:'no-cache'});
-    if(!r.ok)throw Error('summary unavailable');
-    state.summary=await r.json();
-    const t=state.summary.totals;
-    $('#summaryStats').innerHTML=stat('보험사 수집',t.insurers_collected)+stat('상품',t.products)+stat('판매기간 버전',t.versions)+stat('가입일 매칭 가능',t.date_searchable);
-    const rows=Object.entries(state.summary.insurers).filter(([,v])=>v.status==='collected');
-    $('#insurer').innerHTML=rows.map(([id,v])=>`<option value="${esc(id)}">${esc(v.insurer)} · ${Number(v.versions).toLocaleString()}개</option>`).join('');
-    renderStatus();
-    /* 보종 목록은 홈·상품 탐색과 같은 14보종(data/site/cats.json)에서 가져온다. */
-    try {
-      const cr=await fetch('data/site/cats.json',{cache:'no-cache'});
-      if(cr.ok){
-        const cats=await cr.json();
-        state.cats=cats.filter(c=>!c.hidden);
-        state.types=Object.fromEntries(cats.map(c=>[c.id,c]));
-      }
-    } catch {}
-    $('#type').innerHTML='<option value="">전체 보종</option>'+state.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.short||c.name)} · 상품 ${Number(c.products||0).toLocaleString()}</option>`).join('');
-    $('#type').addEventListener('change',()=>{state.cat=$('#type').value;state.sec='';state.limit=20;renderTypeSeg();render()});
-    $('#insurer').addEventListener('change',loadCatalog);
-    $('#query').addEventListener('input',render);
-    $('#date').addEventListener('change',render);
-    window.LdsDatePick.attach($('#datePick'), $('#date'), { max: () => new Date().toISOString().slice(0,10), placeholder: '가입일', title: '가입일 선택' });
-    $('#more').addEventListener('click',()=>{state.limit+=20;render()});
-    await loadCatalog();
-  }catch{
-    $('#results').innerHTML='<div class="terms-empty">약관 카탈로그 요약을 읽지 못했습니다. 다시 불러와 주세요.</div>';
+  /* ---------- step 2: product list ---------- */
+  function renderProdList() {
+    var host = $("#prodList");
+    if (!selIns) { host.innerHTML = '<p class="empty" style="padding:18px"><b>보험사를 먼저 고르세요</b>30곳 보험사의 약관이 수록되어 있습니다. (한화손해보험·MG손해보험·NH손해보험은 수집 준비 중)</p>'; return; }
+    var q = ($("#prodSearch").value || "").trim().toLowerCase();
+    var list = archive.filter(function (p) { return p.in === selIns && (!q || (p.n + " " + (catLabel[p.c] || "")).toLowerCase().indexOf(q) >= 0); });
+    if (!list.length) { host.innerHTML = '<p class="empty" style="padding:18px"><b>이 보험사에 맞는 상품이 없어요</b>검색어를 바꿔 보세요.</p>'; return; }
+    host.innerHTML = list.map(function (p) {
+      return '<button class="pbtn" type="button" data-prod="' + p.k + '" aria-pressed="' + (selProd === p.k) + '">' +
+        '<span><b>' + esc(p.n) + '</b><small>' + esc(catLabel[p.c] || p.c) + (p.sec ? " · " + esc(CAT_KO[p.sec] || "") : "") + ' · 약관 버전 ' + p.versions.length + '개</small></span>' +
+        '<span class="r tagpill ' + (p.st === "판매중" ? "green" : "grey") + '">' + esc(p.st || "") + '</span></button>';
+    }).join("");
   }
-}
-/* v3.js(공용 심볼 해석표)가 이 인라인 스크립트 뒤에 로드된다 — 붙은 뒤에 그린다. */
-(async () => {
-  for (let i = 0; i < 80 && !window.LI; i += 1) await new Promise((r) => setTimeout(r, 25));
-  if (window.LI && window.LI.brandsReady) await window.LI.brandsReady;
-  await init();
-})();
+  $("#prodSearch").addEventListener("input", renderProdList);
+  $("#prodList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-prod]"); if (!b) return;
+    selProd = b.dataset.prod; renderProdList(); setupDateSelects(); setSteps(); renderMatch();
+  });
+
+  /* ---------- step 3: date selects ---------- */
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function dateStr() { return dateVal.y + "-" + pad(dateVal.m) + "-" + pad(dateVal.d); }
+  function setupDateSelects() {
+    var p = prodByK[selProd]; if (!p) return;
+    var years = p.versions.map(function (v) { return +v.s.slice(0, 4); }).filter(function (y) { return y > 1990; });
+    var minY = Math.min.apply(null, years), maxY = 2026;
+    var ySel = $("#dY"), mSel = $("#dM"), dSel = $("#dD");
+    var opts = "";
+    for (var y = maxY; y >= minY; y--) opts += '<option value="' + y + '">' + y + '년</option>';
+    ySel.innerHTML = opts;
+    mSel.innerHTML = Array.apply(null, Array(12)).map(function (_, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + '월</option>'; }).join("");
+    dSel.innerHTML = Array.apply(null, Array(31)).map(function (_, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + '일</option>'; }).join("");
+    ySel.disabled = mSel.disabled = dSel.disabled = false; $("#btnToday").disabled = false;
+    if (pendingDate) { dateVal = { y: pendingDate.y, m: pendingDate.m, d: pendingDate.d }; pendingDate = null; }
+    dateVal.y = Math.min(Math.max(dateVal.y, minY), maxY); dateVal.m = Math.min(Math.max(dateVal.m, 1), 12); dateVal.d = Math.min(Math.max(dateVal.d, 1), 31);
+    ySel.value = dateVal.y; mSel.value = dateVal.m; dSel.value = dateVal.d;
+    $("#dateHint").textContent = "이 상품의 수집된 약관은 " + p.versions.map(function (v) { return v.s; }).sort()[0] + " 버전부터입니다. 그 이후 가입일을 고르세요.";
+  }
+  ["dY", "dM", "dD"].forEach(function (id) {
+    $("#" + id).addEventListener("change", function () {
+      dateVal.y = +$("#dY").value; dateVal.m = +$("#dM").value; dateVal.d = +$("#dD").value;
+      $("#s3state").textContent = "선택: " + dateStr();
+      renderMatch();
+    });
+  });
+  $("#btnToday").addEventListener("click", function () {
+    var t = LI.todayStr().split("-"); dateVal.y = +t[0]; dateVal.m = +t[1]; dateVal.d = +t[2];
+    $("#dY").value = dateVal.y; $("#dM").value = dateVal.m; $("#dD").value = dateVal.d; $("#s3state").textContent = "선택: " + dateStr(); renderMatch();
+  });
+
+  /* ---------- matching ---------- */
+  function findVersion(p, ds) {
+    var exact = null, prev = null;
+    var sorted = p.versions.slice().sort(function (a, b) { return a.s < b.s ? -1 : 1; });
+    sorted.forEach(function (v) {
+      var end = v.e || "9999-12-31";
+      if (v.s <= ds && ds <= end) exact = v;
+      if (v.s <= ds) prev = v;
+    });
+    if (exact) return { v: exact, kind: "exact" };
+    if (prev) return { v: prev, kind: "prev" };
+    return { v: sorted[0], kind: "before" };
+  }
+  function docBtn(url, label) {
+    return '<a class="doclink" href="' + esc(url) + '" target="_blank" rel="noopener">' + LI.icon("doc", 14) + label + ' <span style="font-size:10.5px;font-weight:600;color:var(--ink3)">원문 PDF</span> ' + LI.icon("ext", 12) + '</a>';
+  }
+  function renderMatch() {
+    var mc = $("#matchCard");
+    if (!selIns) { mc.innerHTML = '<div class="mc-top"><img src="assets/icon.svg" alt=""><div><small>시작하기</small><b>보험사 → 상품 → 가입일</b></div></div><p class="mc-empty" style="margin-top:12px">1단계에서 보험사를 고르면, 그 보험사의 수록 상품이 나타납니다. 상품을 고르고 가입일을 선택하면 그날의 약관 버전과 원문 링크가 여기에 표시됩니다.</p>'; return; }
+    if (!selProd) {
+      var ins = insByName[selIns] || {};
+      mc.innerHTML = '<div class="mc-top"><img src="' + esc(ins.symbol || "assets/icon.svg") + '" alt=""><div><small>' + esc(selIns) + ' · 수록 상품 ' + (insCount[selIns] || 0) + '개</small><b>2단계: 상품을 고르세요</b></div></div>' +
+        '<p class="mc-empty" style="margin-top:12px">상품을 고르면 판매기간별 약관 버전과 가입일 선택기가 준비됩니다.</p>'; return; }
+    var p = prodByK[selProd];
+    var ins = insByName[p.in] || {};
+    var ds = dateStr();
+    var m = findVersion(p, ds);
+    var v = m.v;
+    var vp = v.e && v.e !== "9999-12-31" ? LI.fmtDate(v.s) + " ~ " + LI.fmtDate(v.e) : LI.fmtDate(v.s) + " ~ 현재";
+    var note, pill;
+    if (m.kind === "exact") { pill = '<span class="tagpill green">가입일 적용 약관</span>'; note = "선택한 가입일(" + ds + ")에 판매 중이던 버전입니다. 이 버전의 약관이 계약 내용이 됩니다."; }
+    else if (m.kind === "prev") { pill = '<span class="tagpill amber">판매 종료 · 가장 가까운 이전 버전</span>'; note = "선택한 가입일에 정확히 대응하는 버전이 수집 범위 밖이거나 판매 공백입니다. 그 이전 최신 버전(" + v.s + "~" + (v.e || "") + ")을 표시합니다."; }
+    else { pill = '<span class="tagpill red">수집 범위 이전</span>'; note = "선택한 가입일(" + ds + ") 이전 버전은 수집되지 않았습니다. 아래는 이 상품의 가장 오래된 수집 버전입니다."; }
+    var docs = '<div class="doclinks">';
+    var any = false;
+    [["t", "약관 원문"], ["m", "사업방법서"], ["s", "상품요약서"]].forEach(function (kd) {
+      var arr = (v.docs && v.docs[kd[0]]) || [];
+      if (arr.length) { docs += docBtn(arr[0], kd[1]); any = true; }
+    });
+    docs += "</div>";
+    if (!any) docs = '<p class="mnote">이 버전은 문서 링크가 수집되지 않았습니다. 보험사 공시실에서 직접 확인하세요.</p>';
+    mc.innerHTML = '<div class="mc-top"><img src="' + esc(ins.symbol || p.sym || "assets/icon.svg") + '" alt=""><div><small>' + esc(p.in) + ' · ' + esc(catLabel[p.c] || p.c) + (p.sec ? " · " + esc(CAT_KO[p.sec] || "") : "") + '</small><b>' + esc(p.n) + '</b></div></div>' +
+      '<h3>가입일 ' + esc(LI.fmtDate(ds)) + ' → 약관 버전 ' + esc(v.s) + '</h3>' +
+      '<div class="period">' + pill + '<span class="tagpill grey">' + esc(v.st || "") + '</span><span class="tagpill line">판매기간 ' + esc(vp) + '</span></div>' +
+      '<div class="mnote">' + esc(note) + '</div>' +
+      docs +
+      '<div class="macts"><button class="btn pri sm" type="button" id="saveTerm">' + LI.icon("bookmark", 15) + ' 내 보험으로 저장</button>' +
+      (v.docs && v.docs.t && v.docs.t[0] ? '<a class="btn sm" href="' + esc(v.docs.t[0]) + '" target="_blank" rel="noopener">약관 원문 열기 ' + LI.icon("ext", 13) + '</a>' : "") +
+      '<a class="btn sm ghost" href="me.html#terms">내 약관 보관함</a></div>';
+    $("#saveTerm").addEventListener("click", function () {
+      LI.saveTerm({ k: p.k, name: p.n, insurer: p.in, sym: ins.symbol || "", date: ds, end: v.e || "", ver: v.s, at: LI.todayStr(), url: (v.docs && v.docs.t && v.docs.t[0]) || "" });
+      LI.toast("‘내 보험 > 약관 보관함’에 저장했어요");
+    });
+  }
+  function setSteps() {
+    $("#step1").classList.toggle("active", !selIns); $("#step1").classList.toggle("done", !!selIns);
+    $("#step2").classList.toggle("active", !!selIns && !selProd); $("#step2").classList.toggle("done", !!selProd);
+    $("#step3").classList.toggle("active", !!selProd); $("#step3").classList.toggle("done", false);
+    $("#s1state").textContent = selIns ? selIns : "33곳 중 선택";
+    $("#s2state").textContent = selProd ? prodByK[selProd].n.slice(0, 22) + (prodByK[selProd].n.length > 22 ? "…" : "") : (selIns ? selIns + " 상품 " + (insCount[selIns] || 0) + "개" : "보험사를 먼저 고르세요");
+    $("#s3state").textContent = selProd ? "선택: " + dateStr() : "상품을 먼저 고르세요";
+  }
+
+  /* initial from query */
+  var qIns = LI.qs("insurer"), qProd = LI.qs("product"), qQ = LI.qs("q"), qDate = LI.qs("date");
+  if (qDate && /^\d{4}-\d{2}-\d{2}$/.test(qDate)) { var dp = qDate.split("-"); pendingDate = { y: +dp[0], m: +dp[1], d: +dp[2] }; }
+  if (qIns && insCount[qIns]) selIns = qIns;
+  if (qProd && prodByK[qProd]) { selProd = qProd; selIns = prodByK[qProd].in; }
+  if (!selIns && qQ) {
+    var qq = qQ.toLowerCase();
+    var hitP = archive.filter(function (p) { return (p.n + " " + p.in).toLowerCase().indexOf(qq) >= 0; })[0];
+    if (hitP) { selProd = hitP.k; selIns = hitP.in; }
+  }
+  renderInsGrid(); setSteps(); renderProdList(); if (selProd) { $("#prodSearch").disabled = false; setupDateSelects(); } renderMatch();
+
+  /* ---------- recent feed ---------- */
+  var recent = V3.termsArchive.recent || [];
+  $("#recentList").innerHTML = recent.map(function (r) {
+    return '<article class="feedcard"><div class="fh"><span class="tagpill">' + esc(LI.fmtDate(r.s)) + '</span><span>' + esc(catLabel[r.c] || r.c) + ' · ' + (r.docs || 0) + '개 문서</span></div>' +
+      '<h3>' + esc(r.in) + ' · ' + esc(r.n) + '</h3>' +
+      '<p>최근 약관 버전 ' + esc(r.s) + ' · ' + esc(r.st || "") + '</p>' +
+      '<button class="btn sm soft" type="button" style="margin-top:auto;align-self:flex-start" data-pick="' + esc(r.in) + '" data-pk="' + esc(r.k) + '">이 상품 약관 찾기 ' + LI.icon("arrow", 14) + '</button></article>';
+  }).join("");
+  $("#recentList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-pick]"); if (!b) return;
+    selIns = b.dataset.pick; selProd = b.dataset.pk;
+    renderInsGrid(); renderProdList(); setupDateSelects(); setSteps(); renderMatch();
+    $("#picker").scrollIntoView({ behavior: "smooth" });
+    LI.toast(selIns + " · " + prodByK[selProd].n.slice(0, 20) + " 선택됨");
+  });
+
+  /* ---------- silson timeline ---------- */
+  var tl = V3.silsonTimeline || [];
+  $("#genTimeline").innerHTML = tl.map(function (g) {
+    return '<div class="gen' + (g.gen === "5" ? " now" : "") + '"><span class="glabel">' + esc(g.label) + '</span>' +
+      '<div class="gperiod">' + esc(g.period) + '</div>' +
+      '<dl><dt>입원 자기부담</dt><dd>' + esc(g.in) + '</dd><dt>통원 공제·한도</dt><dd>' + esc(g.out) + '</dd><dt>도수치료</dt><dd>' + esc(g.dosu) + '</dd></dl>' +
+      '<ul>' + g.highlights.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join("") + '</ul></div>';
+  }).join("");
+  $("#genCompare").innerHTML = tl.map(function (g) {
+    return '<tr><td class="n">' + esc(g.label) + ' <span style="font-weight:600;color:var(--ink3);font-size:11.5px">' + esc(g.period) + '</span></td><td>' + esc(g.in) + '</td><td>' + esc(g.deduct || g.out) + '</td><td>' + esc(g.cap || g.out) + '</td><td>' + esc(g.dosu) + '</td></tr>';
+  }).join("");
+});
 </script>
-<script src="js/v3.js?v=20261224a"></script>
-<script>window.LI && window.LI.initHeader("terms");</script>
-<script src="js/lds-controls.js"></script>
-<script src="js/lds-datepick.js?v=20261219a"></script>
 </body>
 </html>

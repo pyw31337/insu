@@ -124,9 +124,12 @@ scen = matrix.get("claim_scenarios") or []
 if len(scen) != 16:
     warn.append(f"claim scenarios: {len(scen)} (expected 16)")
 
-html = (ROOT / "index.html").read_text(encoding="utf-8")
+html_raw = (ROOT / "index.html").read_text(encoding="utf-8")
+# v3 홈은 카드의 href/src를 인라인 스크립트에서 조립한다 — <script> 안의 문자열은 건너뛰고
+# 정적 마크업이 참조하는 자산만 검사한다.
+html = re.sub(r"<script\b[^>]*>.*?</script>", "", html_raw, flags=re.S | re.I)
 for ref in set(re.findall(r'(?:href|src)="(?!https?:|#|mailto:)([^"]+)"', html)):
-    if ref.startswith("data:") or ref == "" or "${" in ref:
+    if ref.startswith("data:") or ref == "" or "${" in ref or "' +" in ref or '" +' in ref:
         continue
     path = ref.split("?", 1)[0].split("#", 1)[0]   # 캐시 버스팅 쿼리 제거
     if not (ROOT / path).exists():

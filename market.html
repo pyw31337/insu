@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko" data-lets-app="insu" data-lets-nobell>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<script>window.LETS_SEARCH={trigger:"#btnSearch",placeholder:"상황·상품·약관 검색 — 백내장, 실손 5세대"};</script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
+<title>시장·소식 — 렛츠인슈</title>
+<meta name="description" content="보험사 부지급률·지급 비교공시, 생보·손보 판매실적 랭킹, 금감원 공지·대법원 판례·국회 계류 법안 통합 피드.">
+<link rel="canonical" href="https://pyw31337.github.io/insu/market.html">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="./favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="렛츠인슈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="시장·소식 — 렛츠인슈">
+<meta property="og:description" content="보험사 부지급률·지급 비교공시, 생보·손보 판매실적 랭킹, 금감원 공지·대법원 판례·국회 계류 법안 통합 피드.">
+<meta property="og:url" content="https://pyw31337.github.io/insu/market.html">
+<meta property="og:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="시장·소식 — 렛츠인슈">
+<meta name="twitter:description" content="보험사 부지급률·지급 비교공시, 생보·손보 판매실적 랭킹, 금감원 공지·대법원 판례·국회 계류 법안 통합 피드.">
+<meta name="twitter:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body data-page="market">
+<div id="siteHeader"></div>
+
+<section class="phero">
+  <div class="wrap in">
+    <div>
+      <div class="ey" id="ey1"></div>
+      <h1>보험사가 얼마나 거절하고,<br>어디에 팔고, 무엇이 바뀌는지</h1>
+      <p class="sub">생명보험협회 지급 비교공시와 생명·손해보험협회 판매실적, 금융감독원 공지·대법원 판례·국회 계류 법안을 한 화면에 모았습니다. 숫자는 출처와 기준 기간을 함께 봅니다.</p>
+      <div class="pstats">
+        <span>부지급률 평균 <b id="psAvg">1.03%</b></span>
+        <span>신속지급률 <b id="psFast">93.3%</b></span>
+        <span>판매실적 <b>2026년 9월</b></span>
+        <span>이슈 피드 <b id="psFeed">0</b>건</span>
+      </div>
+      <div class="actions">
+        <a class="btn pri" href="#klia">부지급률 공시</a>
+        <a class="btn" href="#feed">통합 이슈 피드</a>
+      </div>
+    </div>
+    <div class="pmedia">
+      <figure><img src="assets/photos/hero-seoul-night.jpg" alt="도시 야경" fetchpriority="high"><figcaption>시장 관제</figcaption></figure>
+      <figure><img src="assets/photos/city-gate.jpg" alt="도시 성문" loading="lazy"><figcaption>보험사 33곳</figcaption></figure>
+      <figure><img src="assets/photos/court-door.jpg" alt="법원 입구" loading="lazy"><figcaption>대법원 판례</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <div class="kpis" id="kpiStrip">
+      <div class="kpi"><small>수집 약관 원문</small><b id="k1" data-live="documents">10,208</b><span>건 · 버전 <span data-live="versions">27,818</span>개</span></div>
+      <div class="kpi"><small>생보 부지급률 평균</small><b id="k2">1.03%</b><span>2025년 하반기 · 22개사</span></div>
+      <div class="kpi"><small>금융감독원 공지</small><b id="k3">320</b><span>건 · 보험 분야</span></div>
+      <div class="kpi"><small>국회 계류 법안</small><b id="k4">40</b><span>건 · 대법원 판례 33건</span></div>
+    </div>
+  </div>
+
+  <!-- 부지급률 & 지급 비교공시 -->
+  <section class="sec wrap" id="klia" style="padding-top:48px">
+    <div class="sec-h">
+      <div>
+        <div class="ey" id="ey2"></div>
+        <h2>생명보험협회 보험금 부지급률 · 지급 비교공시</h2>
+      </div>
+      <span class="tagpill grey" id="kliaAsOf">2025년 하반기</span>
+    </div>
+    <p class="lead">청구가 들어왔을 때 <b>얼마나 거절하는지(부지급률)</b>와 <b>얼마나 빨리 주는지(신속지급률)</b>를 회사별로 봅니다. 막대가 길수록 부지급률이 높고, 점선은 22개사 평균입니다.</p>
+    <div class="grid2 eq">
+      <div class="chartpanel" id="kliaChart"></div>
+      <div class="panel" style="padding:14px 14px 10px">
+        <div class="panel-h" style="padding:0 4px">
+          <div><h3 style="font-size:15px">지급 비교공시 표</h3><p>열 제목을 눌러 정렬 · 상위·특이 회사 13곳</p></div>
+        </div>
+        <div class="ctable-wrap">
+          <table class="ctable" id="kliaTable" style="min-width:560px">
+            <thead><tr>
+              <th>보험사</th>
+              <th class="sortable" data-k="no_pay_rate">부지급률</th>
+              <th class="sortable" data-k="cancel_after_claim">청구 후<br>해지율</th>
+              <th class="sortable" data-k="fast_pay_ratio">신속지급률</th>
+              <th class="sortable" data-k="fast_pay_days">신속지급<br>평균일</th>
+              <th class="sortable" data-k="extra_pay_ratio">추가지급률</th>
+            </tr></thead>
+            <tbody id="kliaBody"></tbody>
+          </table>
+        </div>
+        <p class="sectionnote" id="kliaCaveat"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 판매실적 랭킹 -->
+  <section class="sec wrap" id="rankings">
+    <div class="sec-h">
+      <div>
+        <div class="ey" id="ey3"></div>
+        <h2>생보 · 손보 판매실적 랭킹</h2>
+      </div>
+      <span class="tagpill grey" id="rankPeriod">2026년 9월</span>
+    </div>
+    <p class="lead">협회가 공개하는 <b>회사별 신계약 건수·보험료</b>입니다. 상품 단위 판매량은 협회 표에 없어 보종(회사) 단위까지만 보여 드립니다 — 없는 수치는 만들지 않습니다.</p>
+    <div class="panel">
+      <div class="panel-h">
+        <div class="tabs" id="rkMain" role="tablist" aria-label="생보·손보 선택"></div>
+        <div class="tabs" id="rkSub" role="tablist" aria-label="지표 선택"></div>
+      </div>
+      <div class="rankcols">
+        <div>
+          <div class="panel-h" style="margin-bottom:4px"><div><h3 id="rkTitle" style="font-size:15px"></h3><p id="rkDef"></p></div><span class="tagpill" id="rkUnit"></span></div>
+          <div id="rkList"></div>
+        </div>
+        <div>
+          <div id="rkSide"></div>
+        </div>
+      </div>
+      <p class="sectionnote" id="rkSource"></p>
+    </div>
+  </section>
+
+  <!-- 통합 이슈 피드 -->
+  <section class="sec wrap" id="feed">
+    <div class="sec-h">
+      <div>
+        <div class="ey" id="ey4"></div>
+        <h2>통합 이슈 피드 — 금감원 · 대법원 · 국회</h2>
+      </div>
+      <span class="tagpill grey" id="feedCount"></span>
+    </div>
+    <p class="lead">보험과 관련된 최신 공지·판례·법안을 한 곳에서 봅니다. 외부 원문으로 바로 이동합니다.</p>
+    <div class="tabs" id="feedTabs" role="tablist" aria-label="피드 유형"></div>
+    <div class="feed" id="feedList"></div>
+  </section>
+</main>
+
+<div id="siteFooter"></div>
+
+<script src="data.js"></script>
+<script src="shared.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var V3 = INSU.v3, esc = LI.esc, fmt = LI.fmt, $ = LI.$, $$ = LI.$$;
+  var D = INSU;
+  $("#ey1").innerHTML = LI.icon("chart", 16) + "시장·소식";
+  $("#ey2").innerHTML = LI.icon("scale", 16) + "지급 비교공시";
+  $("#ey3").innerHTML = LI.icon("chart", 16) + "판매실적 랭킹";
+  $("#ey4").innerHTML = LI.icon("bell", 16) + "통합 이슈 피드";
+
+  var K = V3.kpis;
+  $("#k1").textContent = fmt(K.documents);
+  $("#k2").textContent = K.noPayAvg.toFixed(2) + "%";
+  $("#k3").textContent = fmt(K.fss);
+  $("#k4").textContent = fmt(K.bills);
+  $("#psAvg").textContent = K.noPayAvg.toFixed(2) + "%";
+  $("#psFast").textContent = K.fastPayRatio.toFixed(1) + "%";
+
+  /* ---------- KLIA ---------- */
+  var kl = D.klia;
+  $("#kliaAsOf").textContent = kl.as_of;
+  var chartItems = kl.topNoPay.map(function (r, i) { return { k: r.insurer, v: r.no_pay_rate, hot: i < 3 }; });
+  $("#kliaChart").innerHTML = '<div class="ch-h"><div><h3>부지급률 상위 10개사</h3><p>단위 % · ' + esc(kl.as_of) + ' · 22개사 평균 ' + kl.avg.no_pay_rate.toFixed(2) + '%</p></div></div>' +
+    LI.hbarChart(chartItems, { avg: kl.avg.no_pay_rate, max: 3, aria: "생명보험사 보험금 부지급률 상위 10개사 가로 막대 차트" });
+  $("#kliaCaveat").textContent = "ⓘ " + (kl.caveat || "") + " (지표: " + kl.metric + ")";
+
+  var fmap = {};
+  kl.topNoPay.concat(kl.topFast, kl.topCancel, kl.topExtra).forEach(function (r) { fmap[r.insurer] = r; });
+  var krows = Object.keys(fmap).map(function (n) { return fmap[n]; });
+  var ksort = { k: "no_pay_rate", dir: -1 };
+  function kSym(name) {
+    var x = (D.insurers || []).filter(function (i) { return i.name === name || i.name.replace("생명", "생명") === name; })[0];
+    if (!x) x = (D.insurers || []).filter(function (i) { return name.indexOf(i.name.replace("라이프생명", "라이프")) === 0 || i.name.indexOf(name) === 0; })[0];
+    return x ? x.symbol : "";
+  }
+  function renderKliaTable() {
+    var rows = krows.slice().sort(function (a, b) { return (a[ksort.k] - b[ksort.k]) * ksort.dir; });
+    $("#kliaBody").innerHTML = rows.map(function (r) {
+      var s = kSym(r.insurer);
+      var hot = r.no_pay_rate >= kl.avg.no_pay_rate;
+      return '<tr><td><div class="pname">' + (s ? '<img src="' + esc(s) + '" alt="" loading="lazy">' : "") + '<div><b>' + esc(r.insurer) + '</b></div></div></td>' +
+        '<td class="pr" style="color:' + (hot ? "var(--dan)" : "var(--pos)") + '">' + r.no_pay_rate.toFixed(2) + '%</td>' +
+        '<td>' + r.cancel_after_claim.toFixed(2) + '%</td>' +
+        '<td>' + r.fast_pay_ratio.toFixed(1) + '%</td>' +
+        '<td>' + r.fast_pay_days.toFixed(2) + '일</td>' +
+        '<td>' + r.extra_pay_ratio.toFixed(2) + '%</td></tr>';
+    }).join("") + '<tr style="background:var(--soft)"><td><b>22개사 평균</b></td><td class="pr">' + kl.avg.no_pay_rate.toFixed(2) + '%</td><td>' + kl.avg.cancel_after_claim.toFixed(2) + '%</td><td>' + kl.avg.fast_pay_ratio.toFixed(1) + '%</td><td>' + kl.avg.fast_pay_days.toFixed(2) + '일</td><td>' + kl.avg.extra_pay_ratio.toFixed(2) + '%</td></tr>';
+    $$("#kliaTable th.sortable").forEach(function (th) {
+      th.setAttribute("aria-sort", th.dataset.k === ksort.k ? (ksort.dir < 0 ? "descending" : "ascending") : "none");
+    });
+  }
+  $("#kliaTable").addEventListener("click", function (e) {
+    var th = e.target.closest("th.sortable"); if (!th) return;
+    var k = th.dataset.k;
+    if (ksort.k === k) ksort.dir *= -1; else ksort = { k: k, dir: -1 };
+    renderKliaTable();
+  });
+  renderKliaTable();
+
+  /* ---------- rankings ---------- */
+  var R = V3.rankings;
+  var rkMain = "life", rkSub = { life: "contracts", nonlife: "total" };
+  function rkData() {
+    if (rkMain === "life") {
+      var d = R.life;
+      return {
+        sub: [
+          { id: "contracts", label: "신계약 건수", obj: d.contracts },
+          { id: "premium", label: "초회보험료", obj: d.premium },
+          { id: "protection", label: "보장성보험 건수", obj: d.protection }
+        ],
+        period: d.period.label || "", source: d.source, extra: d
+      };
+    }
+    var n = R.nonlife;
+    return {
+      sub: [
+        { id: "total", label: "보험료 합계", obj: n.total },
+        { id: "general", label: "일반손해보험", obj: n.general },
+        { id: "long_term", label: "장기손해보험", obj: n.long_term }
+      ],
+      period: n.period.label || "", source: n.source, extra: n
+    };
+  }
+  function fmtVal(v, unit) {
+    if (unit === "백만원") return fmt(Math.round(v / 100)) + "억원";
+    if (unit === "억원") return fmt(Math.round(v * 10) / 10) + "억원";
+    return fmt(Math.round(v)) + "건";
+  }
+  function renderRank() {
+    var data = rkData();
+    var sub = data.sub.filter(function (x) { return x.id === rkSub[rkMain]; })[0] || data.sub[0];
+    $("#rkMain").innerHTML = '<button class="tab" type="button" role="tab" data-m="life" aria-selected="' + (rkMain === "life") + '">생명보험</button>' +
+      '<button class="tab" type="button" role="tab" data-m="nonlife" aria-selected="' + (rkMain === "nonlife") + '">손해보험</button>';
+    $("#rkSub").innerHTML = data.sub.map(function (x) { return '<button class="tab" type="button" role="tab" data-s="' + x.id + '" aria-selected="' + (x.id === sub.id) + '">' + esc(x.label) + '</button>'; }).join("");
+    $("#rankPeriod").textContent = data.period;
+    $("#rkTitle").textContent = sub.obj.label;
+    $("#rkDef").textContent = sub.obj.definition || "";
+    $("#rkUnit").textContent = sub.obj.unit + " 기준";
+    var rows = sub.obj.rows, max = Math.max.apply(null, rows.map(function (r) { return r.value; }));
+    $("#rkList").innerHTML = rows.map(function (r) {
+      return '<div class="rankrow"><span class="r">' + r.rank + '</span>' +
+        (r.sym ? '<img src="' + esc(r.sym) + '" alt="" loading="lazy">' : '<span></span>') +
+        '<span class="nm"><b>' + esc(r.insurer) + '</b><span class="tr"><i style="width:' + Math.max(3, Math.round(r.value / max * 100)) + '%"></i></span></span>' +
+        '<span class="val"><b>' + fmtVal(r.value, sub.obj.unit) + '</b><small>점유 ' + (r.share != null ? r.share + "%" : "-") + '</small></span></div>';
+    }).join("");
+    // side panel
+    var side = "";
+    if (rkMain === "life") {
+      var ct = R.life.class_totals || [];
+      var sum = ct.reduce(function (a, c) { return a + c.value; }, 0);
+      side = '<div class="card" style="margin-bottom:12px"><h4 style="font-size:13.5px;font-weight:800;margin-bottom:8px">보험종류별 신계약 구성</h4>' +
+        '<div class="balance">' + ct.map(function (c) {
+          return '<div class="balrow" style="grid-template-columns:84px minmax(0,1fr) 64px"><span class="lbl">' + esc(c.name) + '</span><span class="tr"><i style="width:' + Math.max(3, Math.round(c.value / sum * 100)) + '%"></i></span><span class="st">' + c.share + '%</span></div>';
+        }).join("") + '</div><p style="font-size:11.5px;color:var(--ink3);margin-top:8px">개인보험 신계약 건수 기준 · 총 ' + fmt(sum) + '건</p></div>' +
+        '<div class="card"><h4 style="font-size:13.5px;font-weight:800;margin-bottom:6px">이 랭킹이 다루지 않는 것</h4><p style="font-size:12.3px;color:var(--ink2);line-height:1.6">개별 상품의 판매량(계약 건수)은 협회 집계 표에 없어 표시하지 않습니다. 보종(상품종류)·회사 단위까지만 공개됩니다.</p></div>';
+    } else {
+      var cl = R.nonlife.classes || [], tot = cl.reduce(function (a, c) { return a + c.value; }, 0);
+      side = '<div class="card" style="margin-bottom:12px"><h4 style="font-size:13.5px;font-weight:800;margin-bottom:8px">손해보험 종목별 보험료 구성</h4>' +
+        '<div class="balance">' + cl.slice(0, 8).map(function (c) {
+          return '<div class="balrow" style="grid-template-columns:84px minmax(0,1fr) 64px"><span class="lbl">' + esc(c.name) + '</span><span class="tr"><i style="width:' + Math.max(3, Math.round(c.value / tot * 100)) + '%"></i></span><span class="st">' + c.share + '%</span></div>';
+        }).join("") + '</div><p style="font-size:11.5px;color:var(--ink3);margin-top:8px">원수보험료 기준 · 상위 종목</p></div>' +
+        '<div class="card"><h4 style="font-size:13.5px;font-weight:800;margin-bottom:6px">단위 안내</h4><p style="font-size:12.3px;color:var(--ink2);line-height:1.6">손해보험협회 분기별 손해보험통계의 종목별 보험료입니다. 원수보험료 기준, 재보험 전용사·보증기관은 제외합니다.</p></div>';
+    }
+    $("#rkSide").innerHTML = side;
+    $("#rkSource").textContent = "출처: " + (data.source.name || "") + " · " + data.period + " — " + (data.source.url || "");
+  }
+  $("#rkMain").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-m]"); if (!b) return; rkMain = b.dataset.m; renderRank();
+  });
+  $("#rkSub").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-s]"); if (!b) return; rkSub[rkMain] = b.dataset.s; renderRank();
+  });
+  renderRank();
+
+  /* ---------- unified feed ---------- */
+  var feed = [];
+  (D.live.fss || []).forEach(function (x) { feed.push({ type: "금감원 공지", date: "", title: x.title, desc: "금융감독원 보도자료 · 공지 " + x.source_id, url: x.url }); });
+  (D.live.precs || []).forEach(function (x) { feed.push({ type: "대법원 판례", date: x.judgment_date || "", title: x.case_name + " · " + x.case_number, desc: (x.court || "대법원") + " · " + x.case_number + " · " + (x.judgment_date || ""), url: x.url }); });
+  (D.live.billsList || []).forEach(function (x) { feed.push({ type: "국회 법안", date: x.propose_dt || "", title: x.bill_name, desc: "의안번호 " + x.bill_no + " · " + (x.proc_result || ""), url: x.link }); });
+  var feedTypes = ["전체", "금감원 공지", "대법원 판례", "국회 법안"];
+  var curFeed = "전체";
+  $("#psFeed").textContent = feed.length;
+  function renderFeed() {
+    var counts = { "전체": feed.length };
+    feed.forEach(function (f) { counts[f.type] = (counts[f.type] || 0) + 1; });
+    $("#feedTabs").innerHTML = feedTypes.map(function (t) { return '<button class="tab" type="button" role="tab" data-ft="' + esc(t) + '" aria-selected="' + (t === curFeed) + '">' + esc(t) + ' <small>' + (counts[t] || 0) + '</small></button>'; }).join("");
+    var list = curFeed === "전체" ? feed.slice(0, 12) : feed.filter(function (f) { return f.type === curFeed; });
+    $("#feedCount").textContent = (curFeed === "전체" ? "최신 12 / " : "") + list.length + "건";
+    $("#feedList").innerHTML = list.map(function (f) {
+      var cls = f.type === "금감원 공지" ? "" : (f.type === "대법원 판례" ? "green" : "amber");
+      return '<article class="feedcard"><div class="fh"><span class="tagpill ' + cls + '">' + esc(f.type) + '</span><span>' + esc(f.date) + '</span></div>' +
+        '<h3>' + esc(f.title) + '</h3><p>' + esc(f.desc) + '</p>' +
+        '<a class="ext" href="' + esc(f.url || "#") + '" target="_blank" rel="noopener">원문 보기 ' + LI.icon("ext", 13) + '</a></article>';
+    }).join("");
+  }
+  $("#feedTabs").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-ft]"); if (!b) return; curFeed = b.dataset.ft; renderFeed();
+  });
+  renderFeed();
+});
+</script>
+</body>
+</html>
