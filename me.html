@@ -1,27 +1,588 @@
 <!DOCTYPE html>
-<html lang="ko" data-lets-app="insu" data-lets-nobar data-lets-noview>
+<html lang="ko" data-lets-app="insu" data-lets-nobell>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>마이페이지 · 렛츠인슈</title>
-<meta name="description" content="렛츠인슈에서 비교에 담아 둔 상품·최근 본 약관·관심 상품과 계정을 봅니다.">
-<meta name="robots" content="noindex">
+<script>window.LETS_SEARCH={trigger:"#btnSearch",placeholder:"상황·상품·약관 검색 — 백내장, 실손 5세대"};</script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
+<title>마이 보험 — 렛츠인슈</title>
+<meta name="description" content="렛츠인슈 전용 마이페이지 — 내 증권, 청구·서류 체크리스트, 비교함, 약관 보관함, 알림 설정.">
 <link rel="canonical" href="https://pyw31337.github.io/insu/me.html">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="./favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="렛츠인슈">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="마이 보험 — 렛츠인슈">
+<meta property="og:description" content="렛츠인슈 전용 마이페이지 — 내 증권, 청구·서류 체크리스트, 비교함, 약관 보관함, 알림 설정.">
+<meta property="og:url" content="https://pyw31337.github.io/insu/me.html">
+<meta property="og:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="마이 보험 — 렛츠인슈">
+<meta name="twitter:description" content="렛츠인슈 전용 마이페이지 — 내 증권, 청구·서류 체크리스트, 비교함, 약관 보관함, 알림 설정.">
+<meta name="twitter:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
+<link rel="stylesheet" href="shared.css">
 </head>
-<body>
-<main id="lets-mypage"></main>
-<script src="https://pyw31337.github.io/lets/sdk/lets-mypage.js?v=20261219b"></script>
+<body data-page="me">
+<div id="siteHeader"></div>
 
+<main class="wrap">
+  <div class="crumbs" style="padding-top:20px"><a href="index.html">홈</a><span class="sep">›</span><b>마이 보험</b></div>
+
+  <!-- 대시보드 히어로 -->
+  <section class="me-hero" id="meHero" aria-label="내 보험 요약"></section>
+
+  <div class="me-layout">
+    <!-- 사이드 내비 -->
+    <nav class="me-side" id="meSide" aria-label="마이 보험 메뉴"></nav>
+
+    <div class="me-main">
+      <!-- 대시보드 -->
+      <section class="me-sec" id="sec-dash" data-sec="dash">
+        <h2>내 보험 대시보드</h2>
+        <p class="sub">증권·청구·약관 보관함을 한눈에. 모든 정보는 이 브라우저에만 저장됩니다.</p>
+        <div class="me-grid2">
+          <div class="panel">
+            <div class="panel-h"><div><h3>보장 밸런스</h3><p>실손·암·뇌심장·운전자·화재·치아 (SVG 레이더 · 참고 진단)</p></div></div>
+            <div id="radarBox" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:center"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-h"><div><h3>다음에 챙길 일</h3><p>갱신·청구 서류·약관 보관함</p></div></div>
+            <div id="todoBox"></div>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <div class="panel-h"><div><h3>월 납입 요약</h3><p>증권별 월 보험료와 연간 예상 납입액</p></div><span class="tagpill grey" id="premTag">내 증권 기준</span></div>
+          <div id="premSummary"></div>
+        </div>
+      </section>
+
+      <!-- 내 증권 -->
+      <section class="me-sec" id="sec-policies" data-sec="policies">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px">
+          <div><h2>내 증권</h2><p class="sub" style="margin-bottom:0">가입일을 누르면 그날의 약관을, 보장 상세를 누르면 담보표를 바로 봅니다.</p></div>
+          <button class="btn pri" type="button" id="btnAddPolicy">+ 증권 추가</button>
+        </div>
+        <div id="policyList" style="margin-top:16px"></div>
+      </section>
+
+      <!-- 청구·서류 -->
+      <section class="me-sec" id="sec-claims" data-sec="claims">
+        <h2>진행 중인 청구 · 서류 체크리스트</h2>
+        <p class="sub">‘상황·청구’ 작업대에서 체크한 준비 서류가 여기에 그대로 반영됩니다. 체크 상태는 이 브라우저에 자동 저장됩니다.</p>
+        <div id="claimList"></div>
+        <div class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center">
+          <span style="font-size:13px;color:var(--ink2)">새 상황을 청구에 추가하려면?</span>
+          <a class="btn sm soft" href="situations.html">상황·청구 작업대에서 ‘내 청구로 진행’ 누르기 →</a>
+        </div>
+      </section>
+
+      <!-- 비교함·관심 -->
+      <section class="me-sec" id="sec-saved" data-sec="saved">
+        <h2>비교함 · 관심 · 약관 보관함</h2>
+        <p class="sub">상품·비교에서 담아 둔 상품, 챙겨 보는 약관 버전, 관심 판례·개정 알림을 모았습니다.</p>
+
+        <div class="panel">
+          <div class="panel-h"><div><h3>비교함 <span class="tagpill" id="cmpN">0/4</span></h3><p>최대 4개까지 담아 소비자 관점 비교표에서 나란히 봅니다</p></div>
+            <div style="display:flex;gap:6px"><button class="btn sm ghost" type="button" id="cmpClear">비우기</button><a class="btn sm pri" href="products.html#compare">한 번에 비교하기</a></div></div>
+          <div id="cmpList"></div>
+        </div>
+
+        <div class="panel" style="margin-top:14px">
+          <div class="panel-h"><div><h3>관심 상품</h3><p>상품 상세에서 ‘관심 등록’한 상품</p></div><a class="btn sm" href="products.html">상품 더 보기</a></div>
+          <div id="wishList"></div>
+        </div>
+
+        <div class="panel" style="margin-top:14px" id="terms">
+          <div class="panel-h"><div><h3>약관 보관함</h3><p>약관 아카이브·상품 상세에서 ‘내 보험으로 저장’한 버전</p></div><a class="btn sm" href="terms.html">약관 찾기</a></div>
+          <div id="termList"></div>
+        </div>
+
+        <div class="panel" style="margin-top:14px">
+          <h3 style="font-size:15.5px;font-weight:800;margin-bottom:6px">관심 알림</h3>
+          <div class="toggle-row"><div><b>새 판례·분쟁 조정 소식</b><small>관심 보종의 판례·결정례가 새로 수집되면 알림</small></div><button class="tg" type="button" role="switch" data-alert="prec" aria-label="새 판례·분쟁 조정 소식"></button></div>
+          <div class="toggle-row"><div><b>약관 개정 알림</b><small>내 증권 보험사의 약관 버전이 새로 올라오면 알림</small></div><button class="tg" type="button" role="switch" data-alert="terms" aria-label="약관 개정 알림"></button></div>
+        </div>
+      </section>
+
+      <!-- 알림·계정·데이터 -->
+      <section class="me-sec" id="sec-settings" data-sec="settings">
+        <h2>알림 · 계정 · 데이터 관리</h2>
+        <p class="sub">렛츠인슈 전용 설정입니다. 모든 데이터는 이 브라우저(localStorage)에만 저장됩니다.</p>
+
+        <div class="panel">
+          <h3 style="font-size:15.5px;font-weight:800;margin-bottom:4px">알림 설정</h3>
+          <div class="toggle-row"><div><b>갱신 30일 전 알림</b><small>내 증권의 갱신일이 30일 앞으로 다가오면 알림</small></div><button class="tg" type="button" role="switch" data-alert="renew" aria-label="갱신 30일 전 알림"></button></div>
+          <div class="toggle-row"><div><b>약관 개정 알림</b><small>가입한 상품의 약관 버전이 바뀌면 알림</small></div><button class="tg" type="button" role="switch" data-alert="terms" aria-label="약관 개정 알림"></button></div>
+          <div class="toggle-row"><div><b>금감원 소비자 경보</b><small>금융감독원 보험 소비자 경보·공지가 올라오면 알림</small></div><button class="tg" type="button" role="switch" data-alert="fss" aria-label="금감원 소비자 경보"></button></div>
+        </div>
+
+        <div class="panel" style="margin-top:14px">
+          <div class="panel-h"><div><h3>렛츠 통합 로그인(lets-account)</h3><p>렛츠 시리즈 공통 계정과 연결하면 이름이 표시되고, 증권·비교함은 이 기기에 저장됩니다</p></div><span class="tagpill amber" id="authBadge">로그인 전</span></div>
+          <p id="authNote" style="font-size:13px;color:var(--ink2);line-height:1.62">이 화면은 <b>렛츠인슈 전용 마이페이지</b>입니다. 로그인하지 않아도 증권·비교함·약관 보관함이 이 브라우저에 저장됩니다.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn sm pri" type="button" id="btnAuthLogin" data-auth="login">렛츠 통합 로그인</button><a class="btn sm soft" href="terms.html">약관 아카이브로 이동</a><a class="btn sm" href="products.html">상품·비교로 이동</a></div>
+        </div>
+
+        <div class="panel" style="margin-top:14px">
+          <div class="panel-h"><div><h3>데이터 관리</h3><p>체크리스트·비교함·관심·추가한 증권까지 이 브라우저에만 저장</p></div></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn sm" type="button" id="btnExport">JSON 내보내기</button>
+            <button class="btn sm soft" type="button" id="btnLoadDemo">예시 데이터 불러오기</button>
+            <button class="btn sm" type="button" id="btnReset">내 보험 데이터 초기화</button>
+          </div>
+          <p class="sectionnote">ⓘ 증권·청구·체크리스트는 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. ‘예시 데이터 불러오기’는 화면을 둘러보기 위한 가상의 증권 5건입니다.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- 증권 추가 모달 -->
+<div class="modal-ov" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <div class="modal">
+    <div class="mh"><div><h3 id="pmTitle">증권 추가</h3><p>보험사 → 상품 → 가입일·보험료를 입력하면 내 증권에 바로 추가됩니다</p></div><button class="icbtn" type="button" id="pmClose" aria-label="닫기"></button></div>
+    <div class="mf">
+      <div><label class="fl">1. 보험사</label><div class="minigrid" id="pmIns"></div></div>
+      <div><label class="fl">2. 상품</label><select class="inp" id="pmProd" aria-label="상품 선택"></select></div>
+      <div>
+        <label class="fl">3. 가입일</label>
+        <div class="datepick">
+          <span class="selwrap"><select id="pmY" aria-label="가입 연도"></select><span class="chev"></span></span><span class="gap">년</span>
+          <span class="selwrap"><select id="pmM" aria-label="가입 월"></select><span class="chev"></span></span><span class="gap">월</span>
+          <span class="selwrap"><select id="pmD" aria-label="가입 일"></select><span class="chev"></span></span><span class="gap">일</span>
+        </div>
+      </div>
+      <div><label class="fl" for="pmPrem">4. 월 보험료 (원)</label><input class="inp" id="pmPrem" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 15000"></div>
+    </div>
+    <div class="mfoot"><button class="btn" type="button" id="pmCancel">취소</button><button class="btn pri" type="button" id="pmSave" disabled>내 증권에 추가</button></div>
+  </div>
+</div>
+
+<div id="siteFooter"></div>
+
+<script src="data.js"></script>
+<script src="shared.js"></script>
 <script>
-/* 서비스 워커 등록 — /insu/ */
-(function () {
-  if (!('serviceWorker' in navigator)) return;
-  var go = function () { navigator.serviceWorker.register('sw.js').catch(function () {}); };
-  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
-})();
+document.addEventListener("DOMContentLoaded", function () {
+  var V3 = INSU.v3, esc = LI.esc, fmt = LI.fmt, $ = LI.$, $$ = LI.$$;
+  var catLabel = {}; V3.catCards.forEach(function (c) { catLabel[c.id] = c.short; });
+  var demo = V3.demoPolicies || [];
+  var archive = V3.termsArchive.products || [];
+  var archiveByIns = {}; archive.forEach(function (p) { (archiveByIns[p.in] = archiveByIns[p.in] || []).push(p); });
+  var archiveK = {}; archive.forEach(function (p) { archiveK[p.k] = p; });
+  var sceneDocs = function (rule) {
+    var sc = (LI.SC || {})[rule], g = (V3.guides || {})[rule];
+    if (sc && sc.docs) return { title: sc.issue_name, cat: sc.category, docs: sc.docs, photo: (LI.sceneMeta(rule) || {}).photo };
+    if (g) return { title: g.title, cat: (catLabel[g.catId] || ""), docs: g.docs, photo: (LI.sceneMeta(rule) || {}).photo };
+    return { title: rule, cat: "", docs: [], photo: "hero-hospital" };
+  };
+  var CLAIM_STEPS = ["서류 준비", "청구 접수", "심사 중", "지급 완료"];
+
+  /* ---------- date helpers ---------- */
+  function nextAnniversary(dateStr) {
+    var d = LI.parseDate(dateStr); if (!d) return null;
+    var now = new Date(); now.setHours(0, 0, 0, 0);
+    var y = now.getFullYear();
+    var cand = new Date(y, d.getMonth(), d.getDate());
+    if (cand < now) cand = new Date(y + 1, d.getMonth(), d.getDate());
+    return cand;
+  }
+  function daysTo(d) { var now = new Date(); now.setHours(0, 0, 0, 0); return Math.round((d - now) / 86400000); }
+  function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+
+  function allPolicies() {
+    var st = LI.getState();
+    return (st.demo ? demo : []).concat(st.policies || []);
+  }
+  function policyNext(p) {
+    var base = p.renew || p.start;
+    var d = nextAnniversary(base);
+    return d ? { date: d, days: daysTo(d), str: iso(d) } : null;
+  }
+  function monthlySum() {
+    return allPolicies().reduce(function (a, p) { return a + (p.cycle === "월" ? (p.premium || 0) : 0); }, 0);
+  }
+
+  /* ---------- hero ---------- */
+  function renderHero() {
+    var pols = allPolicies();
+    var sum = monthlySum();
+    var nexts = pols.map(policyNext).filter(Boolean).sort(function (a, b) { return a.days - b.days; })[0];
+    var claims = LI.getState().claims || [];
+    var openClaims = claims.filter(function (c) { return c.status < 3; }).length;
+    var logged = !!LI.user(), demoOn = LI.isDemo();
+    var un = LI.displayName();
+    var sub = logged ? "렛츠 통합 로그인 세션 · 이 기기에만 저장" : (demoOn ? "예시 데이터 · 이 기기에만 저장" : "로그인 전 · 이 기기에만 저장");
+    var added = (LI.getState().policies || []).length;
+    var extraBtn = (!demoOn && !pols.length && !claims.length)
+      ? '<button class="btn sm soft" type="button" id="heroDemo">예시 데이터 불러오기</button>'
+      : (demoOn ? '<button class="btn sm ghost" type="button" id="heroDemoOff">예시 데이터 빼기</button>' : "");
+    $("#meHero").innerHTML = '<div class="mh-top"><div class="who"><span class="av">' + (un ? esc(un.trim().slice(0, 1)) : "내") + '</span><div>' +
+      '<small>렛츠인슈 전용 마이페이지 · ' + esc(sub) + '</small><h1>' + (un ? esc(un) + ' 님, ' : '') + '내 보험 현황</h1></div></div>' +
+      '<div class="mh-actions"><button class="btn sm pri" type="button" id="heroAdd">+ 증권 추가</button>' + extraBtn + '<a class="btn sm" href="terms.html">약관 찾기</a><a class="btn sm" href="products.html">상품 비교</a></div></div>' +
+      '<div class="mh-kpis">' +
+      '<div class="mkpi"><small>등록 증권</small><b>' + pols.length + '건</b><span>' + (demoOn ? '예시 ' + demo.length + '건' + (added ? " + 내가 추가 " + added + "건" : "") : (added ? '내가 추가 ' + added + '건' : '아직 없음')) + '</span></div>' +
+      '<div class="mkpi"><small>월 납입 합계</small><b>' + fmt(sum) + '원</b><span>연 ' + fmt(sum * 12) + '원 예상</span></div>' +
+      '<div class="mkpi"><small>다음 갱신</small><b>' + (nexts ? "D-" + nexts.days : "-") + '</b><span>' + (nexts ? LI.fmtDate(nexts.str) + ' 갱신 예정' : '갱신일 없음') + '</span></div>' +
+      '<div class="mkpi"><small>진행 중인 청구</small><b>' + openClaims + '건</b><span>전체 청구 ' + claims.length + '건</span></div>' +
+      '</div>';
+    var ha = $("#heroAdd"); if (ha) ha.addEventListener("click", openPolicyModal);
+    var hd = $("#heroDemo"); if (hd) hd.addEventListener("click", function () { LI.loadDemo(); LI.toast("예시 데이터를 불러왔어요"); renderAll(); });
+    var hdo = $("#heroDemoOff"); if (hdo) hdo.addEventListener("click", function () { LI.reset(); LI.toast("예시 데이터를 지웠어요"); renderAll(); });
+  }
+
+  /* ---------- radar ---------- */
+  function balanceScores() {
+    var pols = allPolicies();
+    var has = function (catId) { return pols.some(function (p) { return p.catId === catId; }); };
+    var s = [
+      { id: "silson", label: "실손", score: has("indemnity_health") ? 86 : 12 },
+      { id: "cancer", label: "암", score: has("critical_illness") ? 76 : 20 },
+      { id: "brain", label: "뇌·심장", score: 26 },
+      { id: "driver", label: "운전자", score: has("auto_driver") ? 74 : 18 },
+      { id: "fire", label: "화재", score: has("fire_property") ? 70 : 0 },
+      { id: "dental", label: "치아", score: has("dental") ? 62 : 10 }
+    ];
+    // user-added policies add to their category
+    (LI.getState().policies || []).forEach(function (p) {
+      if (p.catId === "fire_property") s[4].score = Math.max(s[4].score, 68);
+      if (p.catId === "critical_illness") s[2].score = Math.max(s[2].score, 60);
+    });
+    return s;
+  }
+  function radarSVG(scores) {
+    var cx = 110, cy = 108, R = 78, n = scores.length;
+    function pt(i, r) { var ang = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(ang) * r, cy + Math.sin(ang) * r]; }
+    var svg = '<svg width="230" height="226" viewBox="0 0 230 226" role="img" aria-label="보장 밸런스 레이더 차트">';
+    [0.25, 0.5, 0.75, 1].forEach(function (k) {
+      var pts = scores.map(function (_, i) { return pt(i, R * k).map(function (v) { return v.toFixed(1); }).join(","); }).join(" ");
+      svg += '<polygon points="' + pts + '" fill="none" stroke="#e2e8f0" stroke-width="1"/>';
+    });
+    scores.forEach(function (_, i) {
+      var p = pt(i, R); svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#e2e8f0" stroke-width="1"/>';
+      var lp = pt(i, R + 18);
+      svg += '<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + 4).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#38445a">' + esc(scores[i].label) + '</text>';
+    });
+    var poly = scores.map(function (s, i) { return pt(i, R * Math.max(s.score, 4) / 100).map(function (v) { return v.toFixed(1); }).join(","); }).join(" ");
+    svg += '<polygon points="' + poly + '" fill="rgba(27,100,218,.2)" stroke="#1b64da" stroke-width="2"/>';
+    scores.forEach(function (s, i) { var p = pt(i, R * Math.max(s.score, 4) / 100); svg += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.2" fill="#1b64da"/>'; });
+    return svg + "</svg>";
+  }
+  function renderRadar() {
+    if (!allPolicies().length) {
+      $("#radarBox").innerHTML = '<div class="empty" style="width:100%"><b>아직 등록한 증권이 없어요</b>‘+ 증권 추가’로 가입한 보험을 더하거나, ‘예시 데이터 불러오기’로 먼저 둘러보세요.</div>';
+      return;
+    }
+    var scores = balanceScores();
+    var rows = scores.map(function (s) {
+      var cls = s.score === 0 ? "low" : (s.score >= 70 ? "ok" : (s.score >= 40 ? "warn" : "low"));
+      var st = s.score === 0 ? "미가입" : (s.score >= 70 ? "충분" : (s.score >= 40 ? "보통" : "부족"));
+      return '<div class="balrow ' + cls + '"><span class="lbl">' + esc(s.label) + '</span><span class="tr"><i style="width:' + s.score + '%"></i></span><span class="st">' + st + '</span></div>';
+    }).join("");
+    $("#radarBox").innerHTML = radarSVG(scores) + '<div class="balance" style="flex:1;min-width:180px">' + rows + '<p class="sectionnote" style="margin-top:4px">ⓘ ' + (LI.isDemo() ? '예시 증권' : '등록한 증권') + ' 보종 기준 참고 진단입니다. 실제 보장은 가입 담보·한도에 따라 다릅니다.</p></div>';
+  }
+
+  /* ---------- todo & premium summary ---------- */
+  function renderTodo() {
+    var st = LI.getState();
+    var items = [];
+    var pols = allPolicies().map(function (p) { return { p: p, n: policyNext(p) }; }).filter(function (x) { return x.n; }).sort(function (a, b) { return a.n.days - b.n.days; });
+    if (pols[0]) items.push({ ic: "clock", t: pols[0].p.insurer + " " + (catLabel[pols[0].p.catId] || pols[0].p.cat) + " 갱신 D-" + pols[0].n.days, d: LI.fmtDate(pols[0].n.str) + " · " + pols[0].p.name, act: "policies", btn: "증권 보기" });
+    (st.claims || []).forEach(function (c) {
+      if (c.status >= 3) return;
+      var info = sceneDocs(c.rule);
+      var total = info.docs.length, done = LI.checkedCount(c.rule, total);
+      if (done < total) items.push({ ic: "doc", t: "청구 서류 " + (total - done) + "개 남음 — " + info.cat, d: info.title, act: "claims", btn: "체크리스트" });
+    });
+    if ((st.savedTerms || []).length) items.push({ ic: "bookmark", t: "보관한 약관 " + st.savedTerms.length + "건", d: st.savedTerms[0].insurer + " · " + LI.shortName(st.savedTerms[0].name), act: "saved", btn: "보관함" });
+    if ((st.compare || []).length) items.push({ ic: "shield", t: "비교함에 " + st.compare.length + "개 담김", d: "소비자 관점 비교표에서 나란히 보기", act: "saved", btn: "비교함" });
+    if (!items.length) items.push(LI.isDemo() || allPolicies().length
+      ? { ic: "check", t: "챙길 일이 없어요", d: "증권을 추가하거나 약관을 저장해 보세요.", act: "policies", btn: "증권" }
+      : { ic: "plus", t: "아직 등록한 증권이 없어요", d: "‘+ 증권 추가’로 내 보험을 더해 보세요.", act: "policies", btn: "증권 추가" });
+    $("#todoBox").innerHTML = items.slice(0, 5).map(function (x) {
+      return '<div style="display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2)"><span style="width:32px;height:32px;border-radius:9px;background:var(--acc-s);color:var(--acc-d);display:grid;place-items:center;flex:none">' + LI.icon(x.ic, 16) + '</span>' +
+        '<div style="flex:1;min-width:0"><b style="display:block;font-size:13.5px;font-weight:800">' + esc(x.t) + '</b><small style="display:block;font-size:12px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(x.d) + '</small></div>' +
+        '<button class="btn sm ghost" type="button" data-goto="' + x.act + '">' + esc(x.btn) + '</button></div>';
+    }).join("");
+  }
+  function renderPremSummary() {
+    var pols = allPolicies().filter(function (p) { return p.cycle === "월" && p.premium; }).sort(function (a, b) { return b.premium - a.premium; });
+    if (!pols.length) { $("#premSummary").innerHTML = '<p class="empty" style="padding:18px"><b>납입 중인 월 보험료가 없어요</b>증권을 추가할 때 월 보험료를 입력하면 여기에 요약됩니다.</p>'; var tg0 = $("#premTag"); if (tg0) tg0.textContent = LI.isDemo() ? "예시 데이터" : "내 증권 기준"; return; }
+    var sum = monthlySum(), max = Math.max.apply(null, pols.map(function (p) { return p.premium; }).concat([1]));
+    var tg = $("#premTag"); if (tg) tg.textContent = LI.isDemo() ? "예시 데이터" : "내 증권 기준";
+    $("#premSummary").innerHTML = '<div class="balance">' + pols.map(function (p) {
+      return '<div class="balrow" style="grid-template-columns:118px minmax(0,1fr) 86px"><span class="lbl" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(catLabel[p.catId] || p.cat) + '</span><span class="tr"><i style="width:' + Math.round(p.premium / max * 100) + '%"></i></span><span class="st" style="color:var(--ink)">' + fmt(p.premium) + '원</span></div>';
+    }).join("") + '</div><p class="sectionnote">월 합계 <b>' + fmt(sum) + '원</b> · 연간 예상 <b>' + fmt(sum * 12) + '원</b>' + (LI.isDemo() ? ' (예시 데이터)' : '') + '</p>';
+  }
+
+  /* ---------- policies ---------- */
+  function policyCard(p, isUser) {
+    var n = policyNext(p);
+    var termsHref = "terms.html?insurer=" + encodeURIComponent(p.insurer) + (archiveK[p.k] ? "&product=" + p.k : "") + "&date=" + p.start;
+    var detailHref = "product.html?id=" + p.k;
+    return '<article class="policy" data-pid="' + esc(p.id) + '">' +
+      '<span class="sym"><img src="' + esc(p.sym) + '" alt="' + esc(p.insurer) + ' 심볼" loading="lazy"></span>' +
+      '<div><div class="ptop"><span class="ins">' + esc(p.insurer) + '</span><span class="tagpill grey">' + esc(catLabel[p.catId] || p.cat) + '</span>' +
+      '<span class="tagpill ' + (p.status === "활용" ? "green" : "amber") + '">' + esc(p.status || "활용") + '</span>' + (isUser ? '<span class="tagpill line">내가 추가</span>' : '<span class="tagpill line">예시</span>') + '</div>' +
+      '<h3>' + esc(p.name) + '</h3>' +
+      '<div class="pmeta"><span>가입일 <b>' + esc(LI.fmtDate(p.start)) + '</b></span><span>갱신일 <b>' + esc(LI.fmtDate(p.renew || p.start)) + '</b>' + (n ? ' <b style="color:var(--acc-d)">D-' + n.days + '</b>' : "") + '</span><span>보장 <b>' + esc(p.cover || "-") + '</b></span></div>' +
+      '<div class="pf"><a class="btn sm soft" href="' + termsHref + '">' + LI.icon("doc", 14) + ' 가입일 약관 보기</a><a class="btn sm" href="' + detailHref + '">보장 상세</a>' + (isUser ? '<button class="btn sm ghost" type="button" data-del="' + esc(p.id) + '">삭제</button>' : "") + '</div></div>' +
+      '<div class="pact"><div class="prem">' + fmt(p.premium || 0) + '원<small> /' + esc(p.cycle || "월") + '</small></div><div class="dday">' + (n ? "갱신까지 <b>" + n.days + '일</b>' : "") + '</div></div></article>';
+  }
+  function renderPolicies() {
+    var st = LI.getState();
+    var html = (st.demo ? demo.map(function (p) { return policyCard(p, false); }).join("") : "") + (st.policies || []).map(function (p) { return policyCard(p, true); }).join("");
+    $("#policyList").innerHTML = html || '<p class="empty"><b>추가한 증권이 없어요</b>상단 ‘+ 증권 추가’로 내 증권을 더해 보세요. <button class="btn sm soft" type="button" data-demo-load>예시 데이터 불러오기</button></p>';
+  }
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest("[data-demo-load]")) return;
+    LI.loadDemo(); LI.toast("예시 데이터를 불러왔어요"); renderAll();
+  });
+  $("#policyList").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-del]"); if (!b) return;
+    LI.removePolicy(b.dataset.del); LI.toast("증권을 삭제했어요"); renderAll();
+  });
+
+  /* ---------- claims ---------- */
+  function renderClaims() {
+    var st = LI.getState();
+    var list = st.claims || [];
+    if (!list.length) { $("#claimList").innerHTML = '<p class="empty"><b>진행 중인 청구가 없어요</b>상황·청구 작업대에서 ‘내 청구로 진행’을 누르면 여기에 추가됩니다.</p>'; return; }
+    $("#claimList").innerHTML = list.map(function (c) {
+      var info = sceneDocs(c.rule);
+      var total = info.docs.length, done = LI.checkedCount(c.rule, total);
+      var pct = total ? Math.round(done / total * 100) : 0;
+      var stepper = CLAIM_STEPS.map(function (s, i) {
+        var cls = i < c.status ? "done" : (i === c.status ? "now" : "");
+        return '<div class="st ' + cls + '"><span class="dot">' + LI.icon("check", 11) + '</span><span>' + s + '</span></div>';
+      }).join("");
+      return '<article class="claim" data-rule="' + esc(c.rule) + '">' +
+        '<div class="ch"><div><h3>' + esc(info.cat ? "[" + info.cat + "] " : "") + esc(info.title) + '</h3><div class="cmeta">내 청구 · ' + esc(CLAIM_STEPS[c.status] || "") + ' 단계</div></div>' +
+        '<span class="tagpill ' + (c.status >= 3 ? "green" : "amber") + '">' + esc(CLAIM_STEPS[c.status] || "") + '</span></div>' +
+        '<div class="stepper">' + stepper + '</div>' +
+        '<div class="pbar"><i style="width:' + pct + '%"></i></div><div class="pmeta"><span>서류 ' + done + ' / ' + total + ' 준비 완료</span><span>' + pct + '%</span></div>' +
+        '<div class="cl">' + info.docs.map(function (d, i) {
+          return '<label class="ck"><input type="checkbox" data-idx="' + i + '"' + (LI.isChecked(c.rule, i) ? " checked" : "") + '><span class="bx">' + LI.icon("check", 12) + '</span><span>' + esc(d) + '</span></label>';
+        }).join("") + '</div>' +
+        '<div class="cf"><a class="btn sm ghost" href="situations.html?scene=' + esc(c.rule) + '">작업대에서 보기 →</a>' +
+        (c.status < 3 ? '<button class="btn sm pri" type="button" data-next="' + esc(c.rule) + '">다음 단계: ' + CLAIM_STEPS[c.status + 1] + '로</button>' : '<span class="tagpill green">지급 완료</span>') + '</div></article>';
+    }).join("");
+  }
+  $("#claimList").addEventListener("change", function (e) {
+    var inp = e.target.closest('input[type="checkbox"][data-idx]'); if (!inp) return;
+    var card = inp.closest(".claim"); var rule = card.dataset.rule;
+    LI.setChecked(rule, +inp.dataset.idx, inp.checked);
+    // update progress within card
+    var info = sceneDocs(rule), total = info.docs.length, done = LI.checkedCount(rule, total), pct = total ? Math.round(done / total * 100) : 0;
+    card.querySelector(".pbar i").style.width = pct + "%";
+    card.querySelector(".pmeta").innerHTML = '<span>서류 ' + done + ' / ' + total + ' 준비 완료</span><span>' + pct + '%</span>';
+  });
+  $("#claimList").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-next]"); if (!b) return;
+    var rule = b.dataset.next;
+    var c = (LI.getState().claims || []).filter(function (x) { return x.rule === rule; })[0];
+    if (!c || c.status >= 3) return;
+    LI.setClaimStatus(rule, c.status + 1);
+    LI.toast("청구 상태를 ‘" + CLAIM_STEPS[c.status + 1] + "’로 바꿨어요");
+    renderAll();
+  });
+
+  /* ---------- saved: compare, wishlist, terms ---------- */
+  function miniProd(p, removable) {
+    return '<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2)">' +
+      '<img src="' + esc(p.sym) + '" alt="" style="width:34px;height:34px;border-radius:9px;background:var(--soft);object-fit:contain;flex:none">' +
+      '<div style="flex:1;min-width:0"><b style="display:block;font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(p.n) + '</b><small style="font-size:11.5px;color:var(--ink3)">' + esc(p.in) + ' · ' + esc(catLabel[p.c] || p.c) + (p.prem != null ? " · 월 " + fmt(p.prem) + "원" : "") + '</small></div>' +
+      '<a class="btn sm ghost" href="product.html?id=' + p.k + '">상세</a>' +
+      (removable ? '<button class="btn sm ghost" type="button" data-rm="' + p.k + '" data-kind="' + removable + '">빼기</button>' : '') + '</div>';
+  }
+  function renderSaved() {
+    var st = LI.getState();
+    var cmp = (st.compare || []).map(LI.getProduct).filter(Boolean);
+    $("#cmpN").textContent = cmp.length + "/4";
+    $("#cmpList").innerHTML = cmp.length ? cmp.map(function (p) { return miniProd(p, "cmp"); }).join("") : '<p class="empty" style="padding:18px"><b>비교함이 비어 있어요</b>상품·비교에서 ‘비교 담기’를 눌러 보세요.</p>';
+    var wish = (st.wishlist || []).map(LI.getProduct).filter(Boolean);
+    $("#wishList").innerHTML = wish.length ? wish.map(function (p) { return miniProd(p, "wish"); }).join("") : '<p class="empty" style="padding:18px"><b>관심 상품이 없어요</b>상품 상세에서 ‘관심 등록’을 눌러 보세요.</p>';
+    var terms = st.savedTerms || [];
+    $("#termList").innerHTML = terms.length ? terms.map(function (t, i) {
+      return '<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2)">' +
+        (t.sym ? '<img src="' + esc(t.sym) + '" alt="" style="width:34px;height:34px;border-radius:9px;background:var(--soft);object-fit:contain;flex:none">' : '') +
+        '<div style="flex:1;min-width:0"><b style="display:block;font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(t.insurer) + ' · ' + esc(t.name) + '</b>' +
+        '<small style="font-size:11.5px;color:var(--ink3)">가입일 ' + esc(t.date) + ' → 적용 버전 ' + esc(t.ver) + (t.end && t.end !== "9999-12-31" ? " (판매 " + esc(t.end) + "까지)" : "") + '</small></div>' +
+        (t.url ? '<a class="btn sm" href="' + esc(t.url) + '" target="_blank" rel="noopener">PDF ' + LI.icon("ext", 13) + '</a>' : '') +
+        '<a class="btn sm ghost" href="terms.html?insurer=' + encodeURIComponent(t.insurer) + (t.k ? "&product=" + t.k : "") + '&date=' + encodeURIComponent(t.date) + '">다시 찾기</a>' +
+        '<button class="btn sm ghost" type="button" data-rmterm="' + i + '">빼기</button></div>';
+    }).join("") : '<p class="empty" style="padding:18px"><b>보관한 약관이 없어요</b>약관 아카이브에서 가입일을 골라 ‘내 보험으로 저장’을 눌러 보세요.</p>';
+    // toggles
+    $$("[data-alert]").forEach(function (tg) {
+      tg.setAttribute("aria-checked", st.alerts && st.alerts[tg.dataset.alert] ? "true" : "false");
+    });
+  }
+  $("#sec-saved").addEventListener("click", function (e) {
+    var rm = e.target.closest("[data-rm]");
+    if (rm) { if (rm.dataset.kind === "cmp") LI.toggleCompare(rm.dataset.rm); else LI.toggleWish(rm.dataset.rm); renderAll(); return; }
+    if (e.target.closest("#cmpClear")) { (LI.getState().compare || []).slice().forEach(function (k) { LI.toggleCompare(k); }); renderAll(); return; }
+    var rt = e.target.closest("[data-rmterm]");
+    if (rt) { LI.getState().savedTerms.splice(+rt.dataset.rmterm, 1); LI.save(); renderAll(); return; }
+  });
+  document.addEventListener("click", function (e) {
+    var tg = e.target.closest("[data-alert]");
+    if (tg) {
+      var k = tg.dataset.alert, st = LI.getState();
+      st.alerts[k] = !st.alerts[k]; LI.save(); renderSaved();
+      LI.toast($$( '[data-alert="' + k + '"]').length > 1 ? "알림을 " + (st.alerts[k] ? "켰어요" : "껐어요") + " (알림 설정과 함께 바뀝니다)" : "알림을 " + (st.alerts[k] ? "켰어요" : "껐어요"));
+    }
+    var go = e.target.closest("[data-goto]");
+    if (go) switchTab(go.dataset.goto);
+  });
+
+  /* ---------- tabs ---------- */
+  var TABS = [
+    { id: "dash", label: "대시보드", ic: "chart" },
+    { id: "policies", label: "내 증권", ic: "shield" },
+    { id: "claims", label: "청구·서류", ic: "doc" },
+    { id: "saved", label: "비교함·관심", ic: "bookmark" },
+    { id: "settings", label: "알림·데이터", ic: "bell" }
+  ];
+  var curTab = "dash";
+  function renderSide() {
+    var st = LI.getState();
+    var cnt = { policies: allPolicies().length, claims: (st.claims || []).length, saved: (st.compare || []).length + (st.wishlist || []).length + (st.savedTerms || []).length };
+    $("#meSide").innerHTML = TABS.map(function (t) {
+      return '<button type="button" data-tab="' + t.id + '" class="' + (t.id === curTab ? "on" : "") + '" aria-current="' + (t.id === curTab ? "true" : "false") + '">' + LI.icon(t.ic, 18) + '<span>' + t.label + '</span>' + (cnt[t.id] != null ? '<span class="cnt">' + cnt[t.id] + '</span>' : '') + '</button>';
+    }).join("");
+  }
+  function switchTab(id) {
+    if (!TABS.some(function (t) { return t.id === id; })) id = "dash";
+    curTab = id;
+    $$(".me-sec").forEach(function (s) { s.classList.toggle("on", s.dataset.sec === id); });
+    renderSide();
+    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+  }
+  $("#meSide").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-tab]"); if (b) switchTab(b.dataset.tab);
+  });
+
+  /* ---------- add-policy modal ---------- */
+  var pmIns = null, pmProdK = null;
+  var insList = INSU.insurers || [];
+  function openPolicyModal() {
+    pmIns = null; pmProdK = null;
+    $("#pmPrem").value = "";
+    $("#pmIns").innerHTML = insList.filter(function (x) { return archiveByIns[x.name]; }).map(function (x) {
+      return '<button class="insbtn" type="button" data-pins="' + esc(x.name) + '" aria-pressed="false" style="padding:6px"><img src="' + esc(x.symbol) + '" alt="" style="width:22px;height:22px"><span>' + esc(x.name) + '</span></button>';
+    }).join("");
+    $("#pmProd").innerHTML = '<option value="">보험사를 먼저 고르세요</option>';
+    var yNow = new Date().getFullYear();
+    $("#pmY").innerHTML = Array.apply(null, Array(12)).map(function (_, i) { return '<option value="' + (yNow - 11 + i) + '">' + (yNow - 11 + i) + '년</option>'; }).join("");
+    $("#pmY").value = yNow;
+    $("#pmM").innerHTML = Array.apply(null, Array(12)).map(function (_, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + '월</option>'; }).join("");
+    $("#pmD").innerHTML = Array.apply(null, Array(31)).map(function (_, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + '일</option>'; }).join("");
+    $("#pmM").value = new Date().getMonth() + 1; $("#pmD").value = new Date().getDate();
+    $$("#policyModal .chev").forEach(function (c) { c.innerHTML = LI.icon("chev", 14); });
+    $("#pmSave").disabled = true;
+    $("#policyModal").classList.add("open");
+  }
+  function closePolicyModal() { $("#policyModal").classList.remove("open"); }
+  $("#pmClose").innerHTML = LI.icon("close", 18);
+  $("#pmClose").addEventListener("click", closePolicyModal);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("#policyModal").classList.contains("open")) closePolicyModal(); });
+  $("#pmCancel").addEventListener("click", closePolicyModal);
+  $("#policyModal").addEventListener("click", function (e) { if (e.target.id === "policyModal") closePolicyModal(); });
+  $("#pmIns").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-pins]"); if (!b) return;
+    pmIns = b.dataset.pins; pmProdK = null;
+    $$("#pmIns .insbtn").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.pins === pmIns ? "true" : "false"); });
+    var list = archiveByIns[pmIns] || [];
+    $("#pmProd").innerHTML = '<option value="">상품을 고르세요 (' + list.length + '개)</option>' + list.map(function (p) { return '<option value="' + p.k + '">' + esc(p.n) + ' (' + (catLabel[p.c] || p.c) + ')</option>'; }).join("");
+    checkPmSave();
+  });
+  $("#pmProd").addEventListener("change", function () { pmProdK = this.value || null; checkPmSave(); });
+  function checkPmSave() { $("#pmSave").disabled = !(pmIns && pmProdK); }
+  $("#pmSave").addEventListener("click", function () {
+    if (!pmIns || !pmProdK) return;
+    var p = archiveK[pmProdK];
+    var start = $("#pmY").value + "-" + String($("#pmM").value).padStart(2, "0") + "-" + String($("#pmD").value).padStart(2, "0");
+    var prem = parseInt($("#pmPrem").value, 10) || 0;
+    var ins = insList.filter(function (x) { return x.name === pmIns; })[0] || {};
+    var d0 = LI.parseDate(start); var renew = d0 ? iso(new Date(d0.getFullYear() + 1, d0.getMonth(), d0.getDate())) : start;
+    LI.addPolicy({ id: "u" + Date.now(), k: p.k, name: p.n, insurer: p.in, sym: ins.symbol || "", cat: catLabel[p.c] || p.c, catId: p.c,
+      premium: prem, cycle: "월", start: start, renew: renew, cover: categoryCover(p.c), status: "활용", added: true });
+    closePolicyModal(); LI.toast("‘" + p.n.slice(0, 18) + "’을(를) 내 증권에 추가했어요");
+    switchTab("policies"); renderAll();
+  });
+  function categoryCover(catId) {
+    var map = { indemnity_health: "실손의료비", critical_illness: "3대 진단비", auto_driver: "교통사고 처리지원금", dental: "임플란트·크라운", child_fetal: "선천이상·납입면제", pet_insurance: "반려동물 치료비", fire_property: "화재·배상책임", travel_leisure: "여행 중 질병·휴대품", dementia_care: "치매·간병", comprehensive_health: "종합 건강", life_term: "사망·종신", auto: "자동차", annuity_saving: "연금·저축", civil_liability: "일상생활배상" };
+    return map[catId] || (catLabel[catId] || "보장");
+  }
+
+  /* ---------- auth (렛츠 통합 로그인 lets-account) ---------- */
+  function renderAuth() {
+    var u = LI.user();
+    var badge = $("#authBadge"), note = $("#authNote"), btn = $("#btnAuthLogin");
+    if (!badge || !note || !btn) return;
+    if (u) {
+      badge.className = "tagpill green"; badge.textContent = "로그인됨";
+      note.innerHTML = "렛츠 통합 로그인 계정 <b>" + esc(u.name || u.email || "") + "</b>으로 연결되어 있습니다. 증권·청구·비교함·체크리스트는 이 브라우저에만 저장됩니다.";
+      btn.textContent = "계정 관리"; btn.dataset.auth = "account";
+    } else {
+      badge.className = "tagpill amber"; badge.textContent = "로그인 전";
+      note.innerHTML = "이 화면은 <b>렛츠인슈 전용 마이페이지</b>입니다. 로그인하지 않아도 증권·비교함·약관 보관함이 이 브라우저에 저장되며, 렛츠 통합 로그인(lets-account)으로 로그인하면 이름이 표시됩니다.";
+      btn.textContent = "렛츠 통합 로그인"; btn.dataset.auth = "login";
+    }
+  }
+  $("#btnAuthLogin").addEventListener("click", function () {
+    var A = window.LetsAuth;
+    if (A && A.openPanel) { A.openPanel(this.dataset.auth === "account" ? "account" : "login"); return; }
+    LI.toast("통합 로그인을 불러오는 중이에요. 잠시 후 다시 눌러 주세요");
+  });
+  document.addEventListener("insu:auth", function () { renderAuth(); renderHero(); });
+
+  /* ---------- export / reset ---------- */
+  $("#btnExport").addEventListener("click", function () {
+    var data = { exported_at: LI.todayStr(), service: "letsinsu", demo: LI.isDemo(), state: LI.getState() };
+    if (LI.isDemo()) data.demo_policies = demo;
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "letsinsu-my-insurance-" + LI.todayStr() + ".json";
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    LI.toast("JSON 파일로 내보냈어요");
+  });
+  $("#btnLoadDemo").addEventListener("click", function () {
+    LI.loadDemo(); LI.toast("예시 데이터를 불러왔어요"); renderAll();
+  });
+  var resetArmed = 0;
+  $("#btnReset").addEventListener("click", function () {
+    var b = this;
+    if (!resetArmed) {
+      resetArmed = 1; b.textContent = "한 번 더 누르면 초기화";
+      setTimeout(function () { resetArmed = 0; if (b) b.textContent = "내 보험 데이터 초기화"; }, 3000);
+      return;
+    }
+    resetArmed = 0; b.textContent = "내 보험 데이터 초기화";
+    LI.reset(); LI.toast("이 브라우저의 내 보험 데이터를 초기화했어요"); renderAll();
+  });
+
+  /* ---------- render all ---------- */
+  function renderAll() {
+    renderHero(); renderRadar(); renderTodo(); renderPremSummary(); renderPolicies(); renderClaims(); renderSaved(); renderSide(); renderAuth(); renderPolicies();
+  }
+  $("#btnAddPolicy").addEventListener("click", openPolicyModal);
+
+  var initial = (window.location.hash || "#dash").slice(1);
+  if (initial === "terms") initial = "saved";
+  renderAll();
+  switchTab(TABS.some(function (t) { return t.id === initial; }) ? initial : "dash");
+});
 </script>
 </body>
 </html>

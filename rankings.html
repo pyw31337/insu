@@ -1,258 +1,48 @@
 <!DOCTYPE html>
 <html lang="ko" data-lets-app="insu" data-lets-nobell>
 <head>
-<script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
-<title>순위·통계 — 렛츠인슈</title>
-<meta name="description" content="생명보험협회 공시의 보험금 부지급률·지급기간 지표와 공시 카탈로그 기준 보험사·보종 순위를 기준일과 출처와 함께 봅니다.">
-<link rel="canonical" href="https://pyw31337.github.io/insu/rankings.html">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
-<link rel="stylesheet" href="css/lds-v2.css?v=20261212a">
-<link rel="stylesheet" href="css/insu-v3.css?v=20261224a">
-<link rel="stylesheet" href="css/mobile-breadcrumb.css?v=20261223b">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
-<script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
-<!-- brand:brand-2026-12-07 -->
-<link rel="icon" href="./favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
-<link rel="icon" type="image/svg+xml" href="./favicon.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-180.png">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="렛츠인슈">
-<meta property="og:title" content="순위·통계 — 렛츠인슈">
-<meta property="og:description" content="보험금 부지급률·지급기간 공시 지표와 공시 카탈로그 순위를 기준일과 출처와 함께.">
-<meta property="og:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
-<link rel="manifest" href="manifest.webmanifest">
-<!-- /brand:brand-2026-12-07 -->
-</head>
-<body data-page="rankings">
-<div id="site-header"></div>
-<main id="app"><div class="container"><div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중"><span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span><span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div></div></main>
-<div id="site-footer"></div>
-<script src="js/v3.js?v=20261224a"></script>
+<title>이동 중 — 렛츠인슈</title>
+<link rel="canonical" href="https://pyw31337.github.io/insu/market.html#rankings">
+<meta http-equiv="refresh" content="0; url=market.html#rankings">
 <script>
+/* 구 주소(rankings.html) → 렛츠인슈 v3 시장·소식 — 판매실적 랭킹 로 이동. 검색 파라미터·앵커를 최대한 유지한다. */
 (function () {
-  const { $, $$, esc, fmtNum, fetchJSON, tip, initHeader, insBrand, brandsReady, sampleGuard, payoutDenominator } = window.LI;
-  initHeader("rankings");
-  const app = $("#app");
-  const params = new URLSearchParams(location.search);
-  const state = { tab: params.get("tab") || "products", rows: [], payout: null, sales: null, stab: "contracts_personal" };
-
-  const CAT_LABEL = { auto: "자동차", indemnity_health: "실손", cancer: "암", comprehensive_health: "종합건강", life_term: "종신", annuity_saving: "연금·저축", fire_property: "화재·재물", driver: "운전자", critical_illness: "3대진단", brain_heart: "뇌·심장", child_fetal: "어린이·태아", dental: "치아", dementia_care: "치매·간병", travel_leisure: "여행·레저", pet_insurance: "반려동물", civil_liability: "배상책임", other: "기타", all: "전체" };
-
-  async function boot() {
-    try {
-      await brandsReady;   // 이름→심볼 해석표(§18)
-      const [all, payout, sales] = await Promise.all([
-        fetchJSON("data/site/list/all.json"),
-        fetchJSON("data/vendor/klia_payout_disclosure.json").catch(() => fetchJSON("https://pyw31337.github.io/law/data/klia_payout_disclosure.json")),
-        fetchJSON("data/site/rankings_products.json").catch(() => null),
-      ]);
-      state.rows = all;
-      state.payout = payout;
-      state.sales = sales;
-      renderShell();
-      paint();
-    } catch (e) {
-      app.innerHTML = '<div class="container">' + window.LI.errorHTML("순위 데이터를 불러오지 못했습니다", { style: "margin-top:70px" }) + '</div>';
-    }
+  var p = new URLSearchParams(location.search);
+  var q = location.search || "";
+  var h = location.hash || "";
+  var target = "market.html#rankings";
+  var mode = "keep";
+  if (mode === "claim") {
+    var k = (p.get("product") || p.get("k") || "").trim();
+    target = k ? ("product.html?id=" + encodeURIComponent(k)) : ("situations.html" + h);
+  } else if (mode === "mypolicy") {
+    var kk = (p.get("k") || "").trim();
+    target = kk ? ("product.html?id=" + encodeURIComponent(kk)) : (h ? "me.html" + h : "me.html#policies");
+  } else if (mode === "coverage") {
+    target = "terms.html" + h;
+  } else if (mode === "fire") {
+    target = "products.html?cat=fire_property" + h;
+  } else if (mode === "news") {
+    target = "market.html#feed";
+  } else if (mode === "keep") {
+    var parts = "market.html#rankings".split("#");
+    target = parts[0] + (q ? q : "") + (parts[1] ? "#" + parts[1] : "");
   }
-
-  function renderShell() {
-    app.innerHTML = `
-      <section class="container page-head">
-        <div class="page-head__top">
-          <div>
-            <div class="breadcrumb"><a href="index.html">홈</a><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg><span>순위·통계</span></div>
-            <h1>숫자로 보는 보험의 결</h1>
-          </div>
-          <div class="page-head__side-note">
-            <div class="note-line"><span>지급 지표</span><b>${esc(state.payout.as_of)}</b> ${tip('기준: ' + state.payout.as_of + ' · 출처: 생명보험협회 공시실 · 보험금 지급관련 비교공시', '지급 지표 기준·출처')}</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="container rank-wrap">
-        <div class="rank-sec">
-          <div class="rank-head">
-            <h2>보험금 부지급률 — 낮은 순 ${tip('생명보험협회 공시실 「보험금 지급관련 비교공시」 ' + state.payout.as_of + ' · 부지급률은 청구건수(분모) 대비 부지급건수입니다. 분모 n<10은 값을 표시하지 않고, 10~29와 소표본으로 확인된 곳은 약화 표시하며 순위에서 제외합니다. 분모가 공개되지 않은 곳은 그 사실을 값 옆에 적습니다.', '부지급률 기준')}</h2>
-          </div>
-          <div class="rank-table" id="payoutTable"></div>
-          <div class="rank-note">
-            <a class="doc-btn" href="${esc(state.payout.source_url)}" target="_blank" rel="noopener">협회 공시 원문 ↗</a>
-            <span>${esc(state.payout.caveat)}</span>
-          </div>
-        </div>
-
-        <div class="rank-sec" id="salesSec"></div>
-
-        <div class="rank-sec">
-          <div class="rank-head">
-            <h2>공시 카탈로그 순위 ${tip('가입자 수가 아니라 공시실에 올라 있는 판매중 상품 기준입니다. 판매를 많이 한 것과는 다릅니다.', '카탈로그 순위 기준')}</h2>
-          </div>
-          <div class="seg rank-tabs" role="group">
-            <button type="button" data-tab="products">보험사별 판매중 상품</button>
-            <button type="button" data-tab="recent">최근 90일 신규 개시</button>
-            <button type="button" data-tab="cats">보종별 판매중 상품</button>
-          </div>
-          <div class="rank-table" id="catTable"></div>
-        </div>
-
-        <div class="rank-sec">
-          <div class="rank-head">
-            <h2>판매실적 — 무엇이 공개되고 무엇이 없는가 ${tip('협회 집계표는 보종(상품종류) 단위까지만 공개합니다. 상품 한 개씩의 계약건수는 공개 자료가 없어 만들지 않았습니다.', '판매실적 공개 범위')}</h2>
-          </div>
-          <div class="status-table" id="salesStatus"></div>
-          <p class="rank-foot">판매실적 출처·방법 ${tip('숫자는 협회 통계연보·손해보험통계 원본 표에서 단위만 맞춰 옮겼습니다. 추정·보간으로 빈칸을 채우지 않았고, 수집하지 못한 원천은 이유와 함께 아래에 적었습니다.', '판매실적 출처·방법')}</p>
-        </div>
-      </section>`;
-    $$("[data-tab]").forEach((b) => b.addEventListener("click", () => {
-      state.tab = b.dataset.tab;
-      $$("[data-tab]").forEach((x) => x.classList.toggle("is-on", x === b));
-      paint();
-    }));
-    $$("[data-tab]").forEach((x) => x.classList.toggle("is-on", x.dataset.tab === state.tab));
-  }
-
-  function paintSales() {
-    const box = $("#salesSec");
-    const s = state.sales;
-    if (!s || !s.life) {
-      box.innerHTML = `<div class="rank-head"><h2>많이 가입한 상품 — 판매실적 순위</h2><p>판매실적 자료를 준비 중입니다. 협회 통계 연동이 끝나면 이 자리에 표시됩니다.</p></div>`;
-      $("#salesStatus").innerHTML = statusRows();
-      return;
-    }
-    const life = s.life, non = s.nonlife;
-    const tabs = [
-      { id: "contracts_personal", label: "신계약 건수" },
-      { id: "premium_total", label: "초회보험료" },
-      { id: "class", label: "보험종류별" },
-    ];
-    if (non) tabs.push({ id: "nl_total", label: "손보 보험료" }, { id: "nl_class", label: "손보 종목별" });
-    const active = tabs.find((t) => t.id === state.stab) || tabs[0];
-    const isNL = active.id.startsWith("nl_");
-    const src = isNL ? non.source : life.source;
-    const period = isNL ? non.period.label : life.period.label;
-    let body = "";
-    if (active.id === "class" || active.id === "nl_class") {
-      const cls = active.id === "class" ? (life.class_totals || []) : (non.industry_classes || []);
-      const mx = Math.max(...cls.map((c) => c.value), 1);
-      const unit = active.id === "class" ? "건" : "억원";
-      const tops = active.id === "class"
-        ? (life.per_company_top || []).map((t) => ({ insurer: t.insurer, cls: t.class, value: t.value, share: t.share }))
-        : (non.companies || []).map((c) => ({ insurer: c.name, cls: c.top_class, value: c.top_class_value, share: c.class_share }));
-      body = `
-        <div class="rk-row rk-row--sales rk-row--head"><span></span><span>${active.id === "class" ? "보험종류" : "손해보험 종목"}</span><span>${active.id === "class" ? "신계약 건수" : "보험료"}</span><span>비중(분모: 합계)</span></div>
-        ${cls.map((c) => `<div class="rk-row rk-row--sales"><span></span><span class="rk-name">${esc(c.name)}</span><span class="rk-val"><b>${fmtNum(c.value)}<small>${unit}</small></b>${bar(c.value, mx)}</span><span>${c.share}%</span></div>`).join("")}
-        <div class="rank-subhead"><b>보험사별 최다 ${active.id === "class" ? "판매 보험종류" : "종목"}</b><span>${esc(period)}</span></div>
-        <div class="rk-row rk-row--sales5 rk-row--head"><span>순위</span><span>보험사</span><span>최다 ${active.id === "class" ? "보험종류" : "종목"}</span><span>값</span><span>해당 비중(분모: 해당 보험사 합계)</span></div>
-        ${tops.map((t, i) => `<div class="rk-row rk-row--sales5"><span class="rk-no">${i + 1}</span><span class="rk-name">${insBrand(t.insurer, { cls: "ins-brand--sm" })}</span><span>${esc(t.cls)}</span><span class="rk-val"><b>${fmtNum(t.value)}<small>${unit}</small></b></span><span>${t.share == null ? "—" : t.share + "%"}</span></div>`).join("")}`;
-    } else if (active.id === "nl_total") {
-      const rk = non.rankings.total;
-      const rows = rk.rows || [];
-      const mx = Math.max(...rows.map((r) => r.value), 1);
-      body = `
-        <div class="rk-row rk-row--sales rk-row--head"><span>순위</span><span>보험사</span><span>보험료(억원)</span><span>비중(분모: 합계)</span></div>
-        ${rows.map((r, i) => `<div class="rk-row rk-row--sales"><span class="rk-no">${i + 1}</span><span class="rk-name">${insBrand(r.insurer, { cls: "ins-brand--sm" })}</span><span class="rk-val"><b>${fmtNum(r.value)}<small>억</small></b>${bar(r.value, mx)}</span><span>${r.share}%</span></div>`).join("")}
-        <div class="rk-row rk-row--sales rk-row--total"><span></span><span class="rk-name">${rk.sample}개사 합계</span><span class="rk-val"><b>${fmtNum(rk.sum)}<small>억</small></b></span><span>100%</span></div>
-        <p class="rank-foot" style="margin-top:14px">손보 보험료 범위 ${tip('일반손해보험(자동차·화재·책임 등)과 장기손해보험(질병·상해·종합)을 합한 보험료입니다. 회사별 일반/장기 분해는 데이터에 함께 담았습니다.', '손보 보험료 범위')}</p>`;
-    } else {
-      const rk = life.rankings[active.id];
-      const rows = (rk && rk.rows) || [];
-      const mx = Math.max(...rows.map((r) => r.value), 1);
-      const isPrem = active.id === "premium_total";
-      body = `
-        <div class="rk-row rk-row--sales rk-row--head"><span>순위</span><span>보험사</span><span>${isPrem ? "초회보험료(억원)" : "신계약 건수"}</span><span>비중(분모: 합계)</span></div>
-        ${rows.map((r, i) => `<div class="rk-row rk-row--sales"><span class="rk-no">${i + 1}</span><span class="rk-name">${insBrand(r.insurer, { cls: "ins-brand--sm" })}</span><span class="rk-val"><b>${fmtNum(isPrem ? r.value / 100 : r.value)}${isPrem ? "<small>억</small>" : "<small>건</small>"}</b>${bar(r.value, mx)}</span><span>${r.share}%</span></div>`).join("")}
-        <div class="rk-row rk-row--sales rk-row--total"><span></span><span class="rk-name">${rk.sample}개사 합계</span><span class="rk-val"><b>${fmtNum(isPrem ? rk.sum / 100 : rk.sum)}${isPrem ? "<small>억</small>" : "<small>건</small>"}</b></span><span>100%</span></div>`;
-    }
-    box.innerHTML = `
-      <div class="rank-head">
-        <h2>많이 가입한 상품 — 판매실적 순위 ${tip(src.name + ' ' + period + ' · ' + (isNL ? '종목별 보험료(원수보험료)를 억원으로 환산한 값' : active.id === 'premium_total' ? '계약 첫 해에 들어온 보험료(초회보험료)를 원천 백만원에서 억원으로 환산한 값' : '원천 표의 신계약 건수') + '입니다. ' + (isNL ? '보험사 ' + (non.companies || []).length + '곳' : '보험사 ' + life.companies.length + '곳') + '.', '판매실적 출처·방법')}</h2>
-      </div>
-      <div class="seg rank-tabs" role="group">
-        ${tabs.map((t) => `<button type="button" data-stab="${t.id}" class="${t.id === active.id ? "is-on" : ""}">${t.label}</button>`).join("")}
-      </div>
-      <div class="rank-table">${body}</div>
-      <div class="rank-note">
-        <a class="doc-btn" href="${esc(src.url)}" target="_blank" rel="noopener">협회 통계 원문 ↗</a>
-        <span>${tip((src.note || "") + ' 보험종류·종목 단위 집계이며, 개별 상품의 계약건수는 공개되지 않습니다.', '통계 원문 안내')}</span>
-      </div>`;
-    $$("[data-stab]").forEach((b) => b.addEventListener("click", () => {
-      state.stab = b.dataset.stab;
-      paintSales();
-    }));
-    $("#salesStatus").innerHTML = statusRows();
-  }
-
-  function statusRows() {
-    const st = (state.sales && state.sales.status) || [];
-    const cls = (s) => s === "ok" ? "st st--ok" : s === "collecting" ? "st st--ing" : "st st--no";
-    const txt = (s) => s === "ok" ? "수집 완료" : s === "collecting" ? "수집 중" : "공개 안 됨";
-    return `<div class="status-row status-row--head"><span>지표</span><span>출처</span><span>상태</span></div>` +
-      st.map((x) => `<div class="status-row"><span>${esc(x.indicator)}</span><span>${esc(x.source || "")}${x.reason ? ` — ${esc(x.reason)}` : x.period ? ` · ${esc(x.period)}` : ""}</span><span class="${cls(x.state)}">${txt(x.state)}</span></div>`).join("");
-  }
-
-  function bar(v, max) {
-    const w = Math.max(2, Math.round((v / max) * 100));
-    return `<span class="rk-bar"><i style="width:${w}%"></i></span>`;
-  }
-
-  function paint() {
-    paintSales();
-    // 지급 지표
-    const all = [...state.payout.rows].filter((r) => r.insurer !== "합계");    const inactive = all.filter((r) => r.no_pay_rate === 0 && r.fast_pay_ratio === 0);
-    // 분석 정직 표기 가드: 분모(청구건수) n<10 값 미표시, 10~29 약화·순위 제외.
-    // 분모 미공개 행 중 소표본으로 확인된 행(small_sample)도 순위에서 제외해 아래에 약화 표시한다.
-    const guardOf = (r) => sampleGuard(payoutDenominator(r));
-    const isSmall = (r) => { const g = guardOf(r); return g.level === "suppress" || g.level === "weak" || (g.level === "unknown" && r.small_sample); };
-    const activeRows = all.filter((r) => !(r.no_pay_rate === 0 && r.fast_pay_ratio === 0));
-    const rows = activeRows.filter((r) => !isSmall(r)).sort((a, b) => a.no_pay_rate - b.no_pay_rate);
-    const smallRows = activeRows.filter(isSmall).sort((a, b) => a.no_pay_rate - b.no_pay_rate);
-    const max = Math.max(...rows.map((r) => r.no_pay_rate), 3);
-    const payoutRow = (r, rank) => { const g = guardOf(r); const denom = g.n == null ? "분모(청구건수) 미공개" : "분모 n=" + fmtNum(g.n) + "건"; const note = denom + (g.level === "suppress" ? " · 표본 부족·값 미표시" : (g.level === "weak" || r.small_sample) ? " · 소표본" : "") + (rank ? "" : " · 순위 제외"); return `
-        <div class="rk-row"${g.level === "weak" || g.level === "suppress" || r.small_sample ? ' style="opacity:.55"' : ""}>
-          <span class="rk-no">${rank || "—"}</span>
-          <span class="rk-name">${insBrand(r.insurer, { cls: "ins-brand--sm" })}</span>
-          <span class="rk-val">${g.showValue ? `<b>${r.no_pay_rate.toFixed(2)}<small>%</small></b>${bar(r.no_pay_rate, max)}` : "<b>표본 부족</b>"}<small style="display:block">${note}</small></span>
-          <span class="rk-hide">${g.showValue ? r.cancel_after_claim.toFixed(2) + "%" : "—"}</span>
-          <span class="rk-hide">${g.showValue ? r.fast_pay_ratio.toFixed(1) + "%" : "—"}</span>
-          <span class="rk-hide">${g.showValue ? r.fast_pay_days.toFixed(2) + "일" : "—"}</span>
-        </div>`; };
-    $("#payoutTable").innerHTML = `
-      <div class="rk-row rk-row--head"><span>순위</span><span>보험사</span><span>부지급률(분모 병기)</span><span class="rk-hide">청구이후 해지율</span><span class="rk-hide">신속지급 비율</span><span class="rk-hide">지급 평균</span></div>      ${rows.map((r, i) => payoutRow(r, i + 1)).join("")}      ${rows.map((r, i) => payoutRow(r, i + 1)).join("")}
-      ${smallRows.map((r) => payoutRow(r, null)).join("")}
-      ${inactive.length ? `<div class="rk-row rk-row--void"><span></span><span class="rk-name" style="display:flex;flex-wrap:wrap;gap:4px 10px">${inactive.map((r) => insBrand(r.insurer, { cls: "ins-brand--sm" })).join("")}</span><span class="rk-val" style="grid-column: span 4">해당 기간 청구·지급 실적이 없어 비율이 0으로 표시됩니다(순위 제외).</span></div>` : ""}
-      <div class="rk-row rk-row--total"><span></span><span class="rk-name">전체 합계</span><span class="rk-val"><b>${(state.payout.rows.find((x) => x.insurer === "합계") || { no_pay_rate: 0 }).no_pay_rate.toFixed(2)}<small>%</small></b></span><span class="rk-hide">${(state.payout.rows.find((x) => x.insurer === "합계") || { cancel_after_claim: 0 }).cancel_after_claim.toFixed(2)}%</span><span class="rk-hide">${(state.payout.rows.find((x) => x.insurer === "합계") || { fast_pay_ratio: 0 }).fast_pay_ratio.toFixed(1)}%</span><span class="rk-hide">${(state.payout.rows.find((x) => x.insurer === "합계") || { fast_pay_days: 0 }).fast_pay_days.toFixed(2)}일</span></div>`;
-
-    // 카탈로그
-    const active = state.rows.filter((p) => p.st === "판매중");
-    let items = [];
-    if (state.tab === "cats") {
-      const m = {};
-      active.forEach((p) => { m[p.c] = (m[p.c] || 0) + 1; });
-      items = Object.entries(m).map(([k, v]) => ({ name: CAT_LABEL[k] || k, v })).sort((a, b) => b.v - a.v);
-    } else {
-      const since = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
-      const src = state.tab === "recent" ? active.filter((p) => (p.d || "") >= since) : active;
-      const m = {};
-      src.forEach((p) => { m[p.in] = (m[p.in] || 0) + 1; });
-      items = Object.entries(m).map(([k, v]) => ({ name: k, v })).sort((a, b) => b.v - a.v);
-    }    const top = items.slice(0, 15);
-    const mx = Math.max(...top.map((x) => x.v), 1);
-    const denom = state.tab === "recent" ? active.filter((p) => (p.d || "") >= new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10)).length : active.length;
-    const dg = sampleGuard(denom);
-    $("#catTable").innerHTML = `
-      <div class="rk-row rk-row--head"><span>순위</span><span>${state.tab === "cats" ? "보종" : "보험사"}</span><span>판매중 상품</span><span class="rk-hide">비중(분모 n=${fmtNum(denom)}개)</span></div>
-      ${top.map((x, i) => `<div class="rk-row"${dg.level === "weak" || dg.level === "suppress" ? ' style="opacity:.55"' : ""}><span class="rk-no">${i + 1}</span><span class="rk-name">${state.tab === "cats" ? esc(x.name) : insBrand(x.name, { cls: "ins-brand--sm" })}</span><span class="rk-val"><b>${fmtNum(x.v)}<small>개</small></b>${bar(x.v, mx)}</span><span class="rk-hide">${dg.showValue ? ((x.v / denom) * 100).toFixed(1) + "%" + (dg.level === "weak" ? " · 소표본" : "") : "표본 부족 · 값 미표시"}</span></div>`).join("")}`;
-  }
-
-  boot();
+  location.replace(target);
 })();
 </script>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff;color:#08111f;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;text-align:center;padding:24px}
+  p{font-size:14px;line-height:1.7;color:#66748a;margin:0}
+  a{color:#124aad;font-weight:700}
+  b{display:block;font-size:17px;font-weight:800;color:#08111f;margin-bottom:6px}
+</style>
+</head>
+<body>
+  <p><b>페이지가 옮겨졌습니다</b>잠시 후 <a href="market.html#rankings">렛츠인슈 시장·소식 — 판매실적 랭킹</a>로 이동합니다.</p>
 </body>
 </html>
