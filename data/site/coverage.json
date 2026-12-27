@@ -1,9 +1,9 @@
 {
  "schema": "letsinsu.coverage.v1",
- "updated_at": "2026-12-24T00:20:02+00:00",
+ "updated_at": "2026-12-27T11:18:25+00:00",
  "basis": {
-  "meta": "2026-12-24T00:20:01+00:00",
-  "stats": "2026-12-23T22:12:01+00:00",
+  "meta": "2026-12-27T11:18:24+00:00",
+  "stats": "2026-12-26T22:22:18+00:00",
   "terms": "2026-12-24T00:06:00+00:00"
  },
  "totals": {
@@ -14,7 +14,7 @@
   "pending": 0,
   "products": 5756,
   "versions": 37488,
-  "documents": 9911
+  "documents": 10208
  },
  "insurers": [
   {
@@ -34,7 +34,7 @@
    "name": "삼성화재",
    "has_products": true,
    "products": 893,
-   "documents": 2172,
+   "documents": 2279,
    "terms_status": "collected",
    "terms_status_label": "가입일별 약관 수집 완료",
    "terms_versions": 9657,
@@ -58,7 +58,7 @@
    "name": "현대해상",
    "has_products": true,
    "products": 503,
-   "documents": 873,
+   "documents": 900,
    "terms_status": "collected",
    "terms_status_label": "가입일별 약관 수집 완료",
    "terms_versions": 6977,
@@ -70,7 +70,7 @@
    "name": "AIG손해보험",
    "has_products": true,
    "products": 501,
-   "documents": 848,
+   "documents": 916,
    "terms_status": "collected",
    "terms_status_label": "가입일별 약관 수집 완료",
    "terms_versions": 2427,
@@ -94,7 +94,7 @@
    "name": "롯데손해보험",
    "has_products": true,
    "products": 263,
-   "documents": 996,
+   "documents": 1091,
    "terms_status": "collected",
    "terms_status_label": "가입일별 약관 수집 완료",
    "terms_versions": 4457,
