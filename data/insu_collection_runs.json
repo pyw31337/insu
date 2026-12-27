@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-26T22:26:10+00:00",
+ "updated_at": "2026-12-27T22:40:46+00:00",
  "runs": [
   {
    "at": "2026-12-06T03:38:34+00:00",
@@ -762,6 +762,174 @@
     }
    ],
    "ok": true
+  },
+  {
+   "at": "2026-12-27T22:40:46+00:00",
+   "budget": 150,
+   "before": {
+    "documents": 10208,
+    "with_product": 9935,
+    "by_insurer_docs": 33,
+    "type_coverage_docs": 7255,
+    "products": 9677,
+    "versions": 27818,
+    "doc_links": 75298,
+    "product_insurers": 27,
+    "association_items": 342
+   },
+   "after": {
+    "documents": 10304,
+    "with_product": 10031,
+    "by_insurer_docs": 33,
+    "type_coverage_docs": 7350,
+    "products": 9677,
+    "versions": 27818,
+    "doc_links": 75298,
+    "product_insurers": 27,
+    "association_items": 342
+   },
+   "delta": {
+    "documents": 96,
+    "with_product": 96,
+    "by_insurer_docs": 0,
+    "type_coverage_docs": 95,
+    "products": 0,
+    "versions": 0,
+    "doc_links": 0,
+    "product_insurers": 0,
+    "association_items": 0
+   },
+   "steps": [
+    {
+     "step": "카탈로그 수집",
+     "ok": true,
+     "code": 0,
+     "seconds": null,
+     "tail": [
+      "harvest.py 완료(07:04) · products 9677 · versions 27818 · doc_links 75298"
+     ]
+    },
+    {
+     "step": "원본 수집·텍스트 추출",
+     "ok": true,
+     "code": 0,
+     "seconds": null,
+     "tail": [
+      "1차 --budget 150: 270초 도구 제한으로 110건 처리 후 중단(체크포인트 9141 보존) → --budget 40 --recheck 40 재개 {\"requested\": 27, \"ok\": 27, \"known_urls\": 9168, \"unique_docs\": 4527, \"seconds\": 53} (오늘 URL 137 · ok 137 · error 0)"
+     ]
+    },
+    {
+     "step": "협회·감독당국 콘텐츠 수집",
+     "ok": false,
+     "code": "blocked_overseas_ip",
+     "seconds": 240,
+     "tail": [
+      "www.fss.or.kr·consumer.klia.or.kr 연결 불가(해외 IP 차단, 우회 안 함)로 240초 내 미완료 — data/insu_associations.json 기존 값(12-16, 342건) 유지"
+     ]
+    },
+    {
+     "step": "판매실적 통계 수집(생명보험협회)",
+     "ok": true,
+     "code": 0,
+     "seconds": 6,
+     "tail": [
+      "[KLIA] 기준년월 2026-10 통계연보 조회 · 저장 data/vendor/klia_sales_stats.json"
+     ]
+    },
+    {
+     "step": "색인 재구축",
+     "ok": true,
+     "code": 0,
+     "seconds": 102,
+     "tail": [
+      "+96 새 문서 · 색인 10,304건 (검색어 137건 중 신규 96 · 중복 41) · 총 텍스트 564,375,979자"
+     ]
+    },
+    {
+     "step": "잘린·깨진 원문 재추출",
+     "ok": true,
+     "code": 0,
+     "seconds": 101,
+     "tail": [
+      "{\"시도\": 60, \"고침\": 55, \"나아지지 않음\": 5, \"원본 없음(수집 금지)\": 5}"
+     ]
+    },
+    {
+     "step": "보장(담보) 표 추출 — 새 문서",
+     "ok": true,
+     "code": 0,
+     "seconds": 52,
+     "tail": [
+      "200/200 처리 · 항목 61 · 오류 0 · 시간초과 0 · 저장 5324건(항목 있음 4098, 77.0%)"
+     ]
+    },
+    {
+     "step": "상품 요약 구조화(새 요약서)",
+     "ok": true,
+     "code": 0,
+     "seconds": null,
+     "tail": [
+      "셸 270초 캡으로 분할 실행 · 캐시 7,051 → 7,301건(오늘 250건, 일일 상한 400 중) · 중간 저장 보존"
+     ]
+    },
+    {
+     "step": "v3 사이트 데이터 재생성",
+     "ok": true,
+     "code": 0,
+     "seconds": 61,
+     "tail": [
+      "build_site_v3 완료 · 출력 data/site"
+     ]
+    },
+    {
+     "step": "보종별 커버리지 재집계(화면 상품)",
+     "ok": true,
+     "code": 0,
+     "seconds": 1,
+     "tail": [
+      "type_coverage_docs 7,255 → 7,350"
+     ]
+    },
+    {
+     "step": "판매실적 순위 데이터 재생성",
+     "ok": true,
+     "code": 0,
+     "seconds": 0,
+     "tail": [
+      "[판매실적] 저장: data/site/rankings_products.json"
+     ]
+    },
+    {
+     "step": "아카이브 텍스트 업로드(R2)",
+     "ok": true,
+     "code": 0,
+     "seconds": 50,
+     "tail": [
+      "R2 업로드 완료 95/95건 · 실패 0건",
+      "R2 아카이브 검증: 원격 텍스트 9579개 · 색인 누락 0건(로컬 복구 가능 0건)"
+     ]
+    },
+    {
+     "step": "정합성 검사",
+     "ok": true,
+     "code": 0,
+     "seconds": 1,
+     "tail": [
+      "errors [] · warnings [] · documents 10304 · precedents 33 · bills 40"
+     ]
+    },
+    {
+     "step": "관측 원장 기록",
+     "ok": true,
+     "code": 0,
+     "seconds": 1,
+     "tail": [
+      "Insu observability recorded: external_fetched=393, persisted=10348, published_total=10741"
+     ]
+    }
+   ],
+   "ok": true,
+   "note": "협회·감독당국 콘텐츠 수집 1단계는 해외 IP 차단 소스(fss.or.kr·consumer.klia.or.kr) 연결 불가로 건너뜀(기존 데이터 유지)"
   }
  ]
 }
