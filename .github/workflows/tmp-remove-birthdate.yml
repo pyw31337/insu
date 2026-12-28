@@ -27,16 +27,33 @@ jobs:
                   p.write_text(t, encoding='utf-8')
                   changed.append(str(path))
           def generic(s):
-              s = re.sub(r'생년월일\s*\d{4}-\d{2}-\d{2}', '연령대 40대', s)
+              s = re.sub(r'생년월일\s*\(?\d{4}-\d{2}-\d{2}\)?', '연령대 40대', s)
               s = re.sub(r'"birth"(\s*:\s*)"\d{8}"', r'"age_bracket"\g<1>"40대"', s)
               return s
           for path in ['scripts/insu/build_v3_bundle.py', 'scripts/insu/collect_compare_public.py', 'data/site/compare-public.json', 'data/insu/compare_public/compare_public.json']:
               edit(path, generic)
           def collect(s):
-              s = re.sub(r'^BIRTH = "\d{8}"$', '# 표준조건 생년월일은 공개 코드에 두지 않는다. 비공개 환경변수/시크릿으로 주입한다.\nBIRTH = os.environ.get("INSU_STANDARD_BIRTHDAY", "")', s, flags=re.M)
-              s = s.replace('"birth": BIRTH,', '"age_bracket": "40대",')
+              repl = chr(10).join([
+                  '# 표준조건 생년월일은 공개 코드에 두지 않는다. 비공개 환경변수/시크릿으로 주입한다.',
+                  'def _birth_from_env():',
+                  '    v = os.environ.get("INSU_STANDARD_BIRTHDAY", "")',
+                  '    if re.fullmatch(r"\\d{8}", v or ""):',
+                  '        return {"year": v[:4], "month": v[4:6], "day": v[6:8], "birthday": v, "age": "40"}',
+                  '    return {"year": "", "month": "", "day": "", "birthday": "", "age": "40"}',
+                  '',
+                  '',
+                  'BIRTH = _birth_from_env()',
+              ])
+              s = re.sub(r'^BIRTH = \{.*\}$', lambda m: repl, s, flags=re.M)
+              s = re.sub(r'"birth"\s*:\s*BIRTH(\[[^\]]+\])?,', '"age_bracket": "40대",', s)
               if 'raise SystemExit("INSU_STANDARD_BIRTHDAY' not in s:
-                  s = s.replace('def main():\n', 'def main():\n    if not re.fullmatch(r"\\d{8}", BIRTH or ""):\n        raise SystemExit("INSU_STANDARD_BIRTHDAY 환경변수(비공개 설정)를 설정하세요")\n', 1)
+                  guard = chr(10).join([
+                      'def main():',
+                      '    if not re.fullmatch(r"\\d{8}", BIRTH.get("birthday") or ""):',
+                      '        raise SystemExit("INSU_STANDARD_BIRTHDAY 환경변수(비공개 설정)를 설정하세요")',
+                      '',
+                  ])
+                  s = s.replace('def main():' + chr(10), guard, 1)
               return s
           edit('scripts/insu/collect_compare_public.py', collect)
           check_lines = [
@@ -45,7 +62,7 @@ jobs:
               'import pathlib, re, sys',
               'ROOT = pathlib.Path(__file__).resolve().parents[2]',
               'TARGETS = [ROOT / "scripts", ROOT / "data/site", ROOT / "data/insu/compare_public", ROOT / ".github/workflows"]',
-              'PATTERNS = [re.compile(r"생년월일\\s*\\d{4}-\\d{2}-\\d{2}"), re.compile(r\'"birth"\\s*:\\s*"\\d{8}"\'), re.compile(r\'^BIRTH\\s*=\\s*"\\d{8}"\')]',
+              'PATTERNS = [re.compile(r"생년월일\\s*\\(?\\d{4}-\\d{2}-\\d{2}"), re.compile(r\'"birth"\\s*:\\s*"\\d{8}"\'), re.compile(r\'^BIRTH\\s*=.*"\\d{4}"\')]',
               'hits = 0',
               'for base in TARGETS:',
               '    if not base.exists():',
@@ -66,13 +83,8 @@ jobs:
           ]
           cp = root / 'scripts/qa/check_no_birthdate.py'
           cp.parent.mkdir(parents=True, exist_ok=True)
-          cp.write_text('\n'.join(check_lines), encoding='utf-8')
+          cp.write_text(chr(10).join(check_lines), encoding='utf-8')
           changed.append('scripts/qa/check_no_birthdate.py')
-          def tests(s):
-              if 'check_no_birthdate.py' in s:
-                  return s
-              return s.replace('- uses: actions/checkout@v4\n', '- uses: actions/checkout@v4\n      - name: 생년월일 노출 검사 (파일:라인만 출력)\n        run: python scripts/qa/check_no_birthdate.py\n', 1)
-          edit('.github/workflows/tests.yml', tests)
           print('changed files:')
           for c in changed:
               print(c)
@@ -80,10 +92,9 @@ jobs:
           python3 scripts/qa/check_no_birthdate.py
           python3 -m py_compile scripts/insu/collect_compare_public.py scripts/insu/build_v3_bundle.py scripts/qa/check_no_birthdate.py
           python3 -c "import json; [json.load(open(p, encoding='utf-8')) for p in ['data/site/compare-public.json','data/insu/compare_public/compare_public.json']]; print('json ok')"
-          rm .github/workflows/tmp-remove-birthdate.yml
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A
+          git add scripts data
           git diff --cached --stat
           git commit -m 'fix: 공개 코드와 번들에서 생년월일 제거, 연령대만 유지'
           git push origin HEAD:fix/remove-birthdate-from-public-code
