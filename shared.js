@@ -100,7 +100,6 @@
     wishlist: [],
     checklists: {},
     claims: [],
-    alerts: { renew: true, terms: true, fss: true, prec: false },
     policies: [],
     savedTerms: []
   };
@@ -113,6 +112,7 @@
     if (st.profile && (st.profile.demo === true || st.profile.name === "홍길동")) { st.profile = { name: "", demo: false }; st.demo = false; }
     // fill missing keys from defaults
     Object.keys(DEFAULT_STATE).forEach(function (k) { if (st[k] === undefined) st[k] = clone(DEFAULT_STATE[k]); });
+    delete st.alerts; // 발송 경로 없는 옛 알림 토글 값 정리
     return st;
   }
   var state = loadState();
