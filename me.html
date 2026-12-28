@@ -7,7 +7,7 @@
 <script>window.LETS_SEARCH={trigger:"#btnSearch",placeholder:"상황·상품·약관 검색 — 백내장, 실손 5세대"};</script>
 <script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
 <title>마이 보험 — 렛츠인슈</title>
-<meta name="description" content="렛츠인슈 전용 마이페이지 — 내 증권, 청구·서류 체크리스트, 비교함, 약관 보관함, 알림 설정.">
+<meta name="description" content="렛츠인슈 전용 마이페이지 — 내 증권, 청구·서류 체크리스트, 비교함, 약관 보관함, 계정·데이터 관리.">
 <link rel="canonical" href="https://pyw31337.github.io/insu/me.html">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
@@ -21,7 +21,7 @@
 <meta property="og:site_name" content="렛츠인슈">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="마이 보험 — 렛츠인슈">
-<meta property="og:description" content="렛츠인슈 전용 마이페이지 — 내 증권, 청구·서류 체크리스트, 비교함, 약관 보관함, 알림 설정.">
+<meta property="og:description" content="렛츠인슈 전용 마이페이지 — 내 증권, 청구·서류 체크리스트, 비교함, 약관 보관함, 계정·데이터 관리.">
 <meta property="og:url" content="https://pyw31337.github.io/insu/me.html">
 <meta property="og:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="마이 보험 — 렛츠인슈">
-<meta name="twitter:description" content="렛츠인슈 전용 마이페이지 — 내 증권, 청구·서류 체크리스트, 비교함, 약관 보관함, 알림 설정.">
+<meta name="twitter:description" content="렛츠인슈 전용 마이페이지 — 내 증권, 청구·서류 체크리스트, 비교함, 약관 보관함, 계정·데이터 관리.">
 <meta name="twitter:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
 <link rel="stylesheet" href="shared.css">
 </head>
@@ -90,7 +90,7 @@
       <!-- 비교함·관심 -->
       <section class="me-sec" id="sec-saved" data-sec="saved">
         <h2>비교함 · 관심 · 약관 보관함</h2>
-        <p class="sub">상품·비교에서 담아 둔 상품, 챙겨 보는 약관 버전, 관심 판례·개정 알림을 모았습니다.</p>
+        <p class="sub">상품·비교에서 담아 둔 상품과 챙겨 보는 약관 버전을 모았습니다.</p>
 
         <div class="panel">
           <div class="panel-h"><div><h3>비교함 <span class="tagpill" id="cmpN">0/4</span></h3><p>최대 4개까지 담아 소비자 관점 비교표에서 나란히 봅니다</p></div>
@@ -107,25 +107,12 @@
           <div class="panel-h"><div><h3>약관 보관함</h3><p>약관 아카이브·상품 상세에서 ‘내 보험으로 저장’한 버전</p></div><a class="btn sm" href="terms.html">약관 찾기</a></div>
           <div id="termList"></div>
         </div>
-
-        <div class="panel" style="margin-top:14px">
-          <h3 style="font-size:15.5px;font-weight:800;margin-bottom:6px">관심 알림</h3>
-          <div class="toggle-row"><div><b>새 판례·분쟁 조정 소식</b><small>관심 보종의 판례·결정례가 새로 수집되면 알림</small></div><button class="tg" type="button" role="switch" data-alert="prec" aria-label="새 판례·분쟁 조정 소식"></button></div>
-          <div class="toggle-row"><div><b>약관 개정 알림</b><small>내 증권 보험사의 약관 버전이 새로 올라오면 알림</small></div><button class="tg" type="button" role="switch" data-alert="terms" aria-label="약관 개정 알림"></button></div>
-        </div>
       </section>
 
-      <!-- 알림·계정·데이터 -->
+      <!-- 계정·데이터 -->
       <section class="me-sec" id="sec-settings" data-sec="settings">
-        <h2>알림 · 계정 · 데이터 관리</h2>
+        <h2>계정 · 데이터 관리</h2>
         <p class="sub">렛츠인슈 전용 설정입니다. 모든 데이터는 이 브라우저(localStorage)에만 저장됩니다.</p>
-
-        <div class="panel">
-          <h3 style="font-size:15.5px;font-weight:800;margin-bottom:4px">알림 설정</h3>
-          <div class="toggle-row"><div><b>갱신 30일 전 알림</b><small>내 증권의 갱신일이 30일 앞으로 다가오면 알림</small></div><button class="tg" type="button" role="switch" data-alert="renew" aria-label="갱신 30일 전 알림"></button></div>
-          <div class="toggle-row"><div><b>약관 개정 알림</b><small>가입한 상품의 약관 버전이 바뀌면 알림</small></div><button class="tg" type="button" role="switch" data-alert="terms" aria-label="약관 개정 알림"></button></div>
-          <div class="toggle-row"><div><b>금감원 소비자 경보</b><small>금융감독원 보험 소비자 경보·공지가 올라오면 알림</small></div><button class="tg" type="button" role="switch" data-alert="fss" aria-label="금감원 소비자 경보"></button></div>
-        </div>
 
         <div class="panel" style="margin-top:14px">
           <div class="panel-h"><div><h3>렛츠 통합 로그인(lets-account)</h3><p>렛츠 시리즈 공통 계정과 연결하면 이름이 표시되고, 증권·비교함은 이 기기에 저장됩니다</p></div><span class="tagpill amber" id="authBadge">로그인 전</span></div>
@@ -422,10 +409,6 @@ document.addEventListener("DOMContentLoaded", function () {
         '<a class="btn sm ghost" href="terms.html?insurer=' + encodeURIComponent(t.insurer) + (t.k ? "&product=" + t.k : "") + '&date=' + encodeURIComponent(t.date) + '">다시 찾기</a>' +
         '<button class="btn sm ghost" type="button" data-rmterm="' + i + '">빼기</button></div>';
     }).join("") : '<p class="empty" style="padding:18px"><b>보관한 약관이 없어요</b>약관 아카이브에서 가입일을 골라 ‘내 보험으로 저장’을 눌러 보세요.</p>';
-    // toggles
-    $$("[data-alert]").forEach(function (tg) {
-      tg.setAttribute("aria-checked", st.alerts && st.alerts[tg.dataset.alert] ? "true" : "false");
-    });
   }
   $("#sec-saved").addEventListener("click", function (e) {
     var rm = e.target.closest("[data-rm]");
@@ -435,12 +418,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (rt) { LI.getState().savedTerms.splice(+rt.dataset.rmterm, 1); LI.save(); renderAll(); return; }
   });
   document.addEventListener("click", function (e) {
-    var tg = e.target.closest("[data-alert]");
-    if (tg) {
-      var k = tg.dataset.alert, st = LI.getState();
-      st.alerts[k] = !st.alerts[k]; LI.save(); renderSaved();
-      LI.toast($$( '[data-alert="' + k + '"]').length > 1 ? "알림을 " + (st.alerts[k] ? "켰어요" : "껐어요") + " (알림 설정과 함께 바뀝니다)" : "알림을 " + (st.alerts[k] ? "켰어요" : "껐어요"));
-    }
     var go = e.target.closest("[data-goto]");
     if (go) switchTab(go.dataset.goto);
   });
@@ -451,7 +428,7 @@ document.addEventListener("DOMContentLoaded", function () {
     { id: "policies", label: "내 증권", ic: "shield" },
     { id: "claims", label: "청구·서류", ic: "doc" },
     { id: "saved", label: "비교함·관심", ic: "bookmark" },
-    { id: "settings", label: "알림·데이터", ic: "bell" }
+    { id: "settings", label: "계정·데이터", ic: "user" }
   ];
   var curTab = "dash";
   function renderSide() {
