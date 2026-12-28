@@ -1,7 +1,7 @@
 {
  "schema": "letsinsu.type_coverage.v2",
- "updated_at": "2026-12-28T08:14:15+00:00",
- "source_updated_at": "2026-12-28T08:14:14+00:00",
+ "updated_at": "2026-12-28T23:00:35+00:00",
+ "source_updated_at": "2026-12-28T23:00:33+00:00",
  "population": {
   "basis": "screen_products",
   "source": "data/site/list/all.json",
@@ -18,8 +18,8 @@
   "categorized": 4019,
   "other": 1737,
   "versions": 37488,
-  "documents": 10304,
-  "indexed_docs": 10142,
+  "documents": 10402,
+  "indexed_docs": 10240,
   "insurers": 30
  },
  "categories": [
@@ -29,7 +29,7 @@
    "short": "실손",
    "products": 123,
    "versions": 814,
-   "documents": 544,
+   "documents": 561,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -207,12 +207,52 @@
    "doc_samples": [
     {
      "insurer": "현대해상",
+     "title": "(무)현대해상실손의료비보장보험(계약전환용)(갱신형)(Hi2607)1종(계약전환용) · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/e78267f19ec63ec26bf68cf48fd46d40f3b93288b833346271116db9824c679b.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/fc9844caa19abf288ff970e15d53d046.pdf",
+     "text_chars": 350683,
+     "indexed_at": "2026-12-28T22:18:53+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "무배당현대해상유병력자실손의료비보장보험(재개용)(갱신형)(Hi2607) · 상품요약서 · 2026-07-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f61d4299c1b6e2b2e5b3ebbd31d10a5b8e91aefa183243e5b73d240fc006ecf2.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/39f8888ef4454d1afe9b1ddd6c8943cd.pdf",
+     "text_chars": 12709,
+     "indexed_at": "2026-12-28T22:14:04+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "무배당현대해상유병력자실손의료비보장보험(갱신형)(Hi2607) · 상품요약서 · 2026-07-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/49390d5dbe3f01107f7eb6ded633ce248700a3c9379ad2e919754a1263416c40.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/2727861406dc80146b54cb3c1fa22915.pdf",
+     "text_chars": 11146,
+     "indexed_at": "2026-12-28T22:14:03+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "무배당현대해상실손의료비보장보험(갱신형)(Hi2607) · 상품요약서 · 2026-07-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/cf7c83efa2956812b8236ac678897f58adef990f387a9367c488c48778a1980f.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/d66578765d89af254b9a586242112459.pdf",
+     "text_chars": 20348,
+     "indexed_at": "2026-12-28T22:14:00+00:00"
+    },
+    {
+     "insurer": "현대해상",
      "title": "(무)현대해상실손의료비보장보험(계약전환용)(갱신형)(Hi2607)1종(계약전환용) · 상품요약서 · 2026-07-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/b9b1b3ec38e86380ae7a7b0eda7cb0c10dc00ac4c4e3c768c8d8f81c5152597a.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/6956a14460df8a44b6349ec2d45e23ae.pdf",
-     "text_chars": 47855,
+     "text_chars": 24510,
      "indexed_at": "2026-12-27T22:07:03+00:00"
     },
     {
@@ -232,7 +272,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8c9558a29a0b6ffbade46eae85959dc98ee7f31d860ced6357570ff20f3f882c.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/1194bb7963371219d0353f6cb9dad5d0.pdf",
-     "text_chars": 42788,
+     "text_chars": 20964,
      "indexed_at": "2026-12-27T22:07:00+00:00"
     },
     {
@@ -242,48 +282,8 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/66bc8e5f3bfdd7e25a4c144822a34d4bf6b033442bf7bbaf67ee8c1f464cbcd0.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/48489ed5f6df733afc8e542e1771940b.pdf",
-     "text_chars": 42137,
+     "text_chars": 20242,
      "indexed_at": "2026-12-27T22:06:58+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "(무)현대해상노후실손의료비보장보험(재개용)(갱신형)(Hi2607) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/05482186d97b5036e3189b0f3026f03e51e808bd667212892856a35a50aae616.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/cb1b40b3a8a9ca5eb668c9aab4c9ac60.pdf",
-     "text_chars": 18088,
-     "indexed_at": "2026-12-27T22:06:54+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "(무)현대해상노후실손의료비보장보험(갱신형)(Hi2607) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/633838f8e28c38a1671712b501d42d8490116079501224c8ed1fcf77d9b6c8f9.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/3c24269c254d35baa05b7ecbcb0d9bd4.pdf",
-     "text_chars": 16160,
-     "indexed_at": "2026-12-27T22:06:53+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "(무)현대해상다이렉트실손의료비보장보험(계약전환할인용)(갱신형)(Hi2611) · 보험약관 · 2026-11-23",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/bc0fba19b6ea8d84cd7def8e165f59167135aea5e14f1696165a260054d68b19.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202611/6292ea6e3826d414b668c4a9ccbf0909.pdf",
-     "text_chars": 337329,
-     "indexed_at": "2026-12-25T22:16:22+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "무배당현대해상실손의료비보장보험(계약전환할인용)(갱신형)(Hi2611) · 보험약관 · 2026-11-23",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/5f9a0327a2d50b20604dc47fc2e7820716407ec0b6a5097ce7272b9f71adc9e2.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202612/312d514e3275ee463437eb865c4a696f.pdf",
-     "text_chars": 337145,
-     "indexed_at": "2026-12-25T22:16:21+00:00"
     }
    ]
   },
@@ -758,7 +758,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/9d86942ba1dbde744cf13e9ace9190fd07fcc19b94357b5f55890c955cc978ce.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/5e99f2121cfa60f8b86043c5c107de16.pdf",
-     "text_chars": 2691,
+     "text_chars": 1675,
      "indexed_at": "2026-12-22T22:22:57+00:00"
     },
     {
@@ -829,7 +829,7 @@
    "short": "운전자",
    "products": 184,
    "versions": 1119,
-   "documents": 621,
+   "documents": 627,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -975,12 +975,32 @@
    "doc_samples": [
     {
      "insurer": "현대해상",
+     "title": "무배당현대해상하이콜운전자상해보험(Hi2607) · 보험약관 · 2026-08-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/7f9549ae4c1f959ad8d2bac445183e6ed4c1d076cc2ce7e338ed915de01881b1.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/20260810092832936.pdf",
+     "text_chars": 1212884,
+     "indexed_at": "2026-12-28T22:16:03+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "무배당현대해상뉴하이카운전자상해보험(Hi2607) · 보험약관 · 2026-08-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/84bb0486fb2a00c3cb9fcfd367dadaca4e8b56c675a7fc8b2db337d20826037a.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/20260807162622280.pdf",
+     "text_chars": 1246873,
+     "indexed_at": "2026-12-28T22:14:00+00:00"
+    },
+    {
+     "insurer": "현대해상",
      "title": "무배당현대해상하이콜운전자상해보험(Hi2607) · 상품요약서 · 2026-08-01",
      "kind": "product_summary",
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/a26d3ef963d5e480e92a77614dcc5a1dc60ffbdc99be55538342c076f7c3e6f1.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/20260810092855383.pdf",
-     "text_chars": 161837,
+     "text_chars": 62498,
      "indexed_at": "2026-12-27T22:06:36+00:00"
     },
     {
@@ -990,7 +1010,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/9751c0bb62ee25c8692bfec4061e28ef918f165e70822f39d6644bd87536bdf0.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/20260810095346101.pdf",
-     "text_chars": 52413,
+     "text_chars": 20180,
      "indexed_at": "2026-12-27T22:06:17+00:00"
     },
     {
@@ -1000,7 +1020,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/34b2e0fd5aef7c37c88455a35f8990396a8de66c0a98f0df3ada884cdbafc729.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/20260807162640651.pdf",
-     "text_chars": 184848,
+     "text_chars": 69774,
      "indexed_at": "2026-12-27T22:06:16+00:00"
     },
     {
@@ -1010,7 +1030,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8d3ea6ed53d9d0ce2f91c0eeca34cf2c1d86687d4ead98baeb316759f5a387fd.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202603/ca5833a7f2e04ee4fd7bda75e77e9e00.pdf",
-     "text_chars": 5054,
+     "text_chars": 3263,
      "indexed_at": "2026-12-23T22:06:36+00:00"
     },
     {
@@ -1020,7 +1040,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/3b80b75909bbe9931cca6ab5ed1b80678f86fc7372af1d9627c0f1de207bea54.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202606/cd753483ef134aa9b594403139f65589.pdf",
-     "text_chars": 4654,
+     "text_chars": 2896,
      "indexed_at": "2026-12-23T22:06:30+00:00"
     },
     {
@@ -1032,26 +1052,6 @@
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/2d1af401066f76abfa34327449321db4.pdf",
      "text_chars": 3020,
      "indexed_at": "2026-12-23T22:06:27+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "하이운전자보험(이륜차전용) · 상품요약서 · 2026-01-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/dace42e9eea211ce4f36d6f764a45eff29bfffa311b5a9c320f40f955ea34fb0.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/998b9ed8271358efacc61364e13aa3d7.pdf",
-     "text_chars": 3340,
-     "indexed_at": "2026-12-23T22:06:26+00:00"
-    },
-    {
-     "insurer": "하나손해보험",
-     "title": "무배당 하나더베스트 운전자보험(다이렉트)(2604) · 상품요약서 · 2026-11-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.hanainsure.co.kr/download/46613741ad",
-     "text_chars": 29078,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
     }
    ]
   },
@@ -1549,7 +1549,7 @@
      "kind_label": "상품요약서",
      "text_url": null,
      "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=477962&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 13828,
+     "text_chars": 10139,
      "indexed_at": "2026-12-23T08:08:58+00:00"
     },
     {
@@ -1623,7 +1623,7 @@
    "short": "종합건강",
    "products": 1067,
    "versions": 5015,
-   "documents": 1341,
+   "documents": 1344,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -1845,6 +1845,66 @@
    "doc_samples": [
     {
      "insurer": "현대해상",
+     "title": "무배당현대해상인생의품격종합보험(세만기형)(Hi2607)1종(해약환급금미지급형Ⅱ)(간편맞춤고지) · 보험약관 · 2026-08-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/67901f3b57f92565adf7e9b187986f03995a438effcf59dbb7b36d004d077496.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/f0bc11cb2224fa490ed5a44dcb8be683.pdf",
+     "text_chars": 2131358,
+     "indexed_at": "2026-12-28T22:15:52+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "무배당현대해상다이렉트퍼펙트건강보험(Hi2607) · 상품요약서 · 2026-07-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/aae912ace0596252fe44fb96db311562689ea75f96ebaa1739e6559cc47e6c4f.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/3c0f1d4fba19d2e0bcf5b3b4794e72ac.pdf",
+     "text_chars": 29243,
+     "indexed_at": "2026-12-28T22:14:00+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "무배당현대해상내몸엔(N)맞춤간편건강보험(연만기갱신형)(Hi2607)(해약환급금미지급형)(간편맞춤고지) · 상품요약서 · 2026-07-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/ff99211d9909b43af580d3c31872d4d740b0308974d7153f3e5b68c5ef5aad3c.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/50454a7b94dda03c89e857e654e41148.pdf",
+     "text_chars": 116568,
+     "indexed_at": "2026-12-28T22:13:58+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "무배당현대해상내몸엔(N)맞춤간편건강보험(세만기형)(Hi2607)(해약환급금미지급형)(간편맞춤고지) · 상품요약서 · 2026-07-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/b648b087a1bae792bb8a8dc0bc4f8b6d9ef5e725593f86fb2d9c9a8b32f38239.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/f384d2524061797684fe280ee5b75e6a.pdf",
+     "text_chars": 128492,
+     "indexed_at": "2026-12-28T22:13:55+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "무배당현대해상간편한3.10.10건강보험(연만기갱신형)(Hi2607) 1종(표준형)(간편건강고지) · 보험약관 · 2026-08-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/95561297534f6d487dd817ccb92192336c0f601ac1e2c065696fd6087dd2d1a6.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/20260806101648830.pdf",
+     "text_chars": 2178689,
+     "indexed_at": "2026-12-28T22:13:49+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "무배당현대해상간편한3.10.10건강보험(세만기형)(Hi2607) 1종(표준형)(간편건강고지) · 보험약관 · 2026-08-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/09638f3329558899c36023d03bd1bd9b4ee54021bd855faffeebcac8c3478d1a.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/2d3b8dcd9d9853f20f2afeb279f35662.pdf",
+     "text_chars": 2263094,
+     "indexed_at": "2026-12-28T22:13:43+00:00"
+    },
+    {
+     "insurer": "현대해상",
      "title": "(무)현대해상내삶엔(3N)맞춤간편건강보험(연만기갱신형)(Hi2607) 3종(표준형)(일반심사) · 보험약관 · 2026-08-01",
      "kind": "policy_terms",
      "kind_label": "약관",
@@ -1862,66 +1922,6 @@
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/20260804164202493.pdf",
      "text_chars": 2157119,
      "indexed_at": "2026-12-27T22:11:20+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "(무)현대해상내삶엔(3N)맞춤간편건강보험(세만기형)(Hi2607) 4종(해약환급금미지급형)(일반심사) · 보험약관 · 2026-08-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/0e9d072514a4263cac482e70ba1f110b192e961b2b1a3cd3ff5ea90f82a9e163.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/20260804114114449.pdf",
-     "text_chars": 2237171,
-     "indexed_at": "2026-12-27T22:11:13+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 3N5플러스 간편건강보험(4종, 일반심사형) · 보험약관 · 2025-11-17",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/7b4b786f4d12fd17500e529f9363345243801f1712b22ee1845b7ff6054b5bb2.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=411967&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 417241,
-     "indexed_at": "2026-12-27T22:07:17+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 3N5플러스 간편건강보험(1종, 315간편고지형) · 보험약관 · 2025-11-17",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/910489a39fbfda9a5f3481cab4c08e75a83d5612302eda3901d4a044c33543f5.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=411958&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 420219,
-     "indexed_at": "2026-12-27T22:07:08+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 올인원 3N5 간편건강보험2506(4종, 일반심사형) · 보험약관 · 2025-09-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/66946c050f011d25abc71b00bdfb2781c25f85abfe0f6d0f6b4ad61db1cc74e0.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=413609&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 226548,
-     "indexed_at": "2026-12-27T22:06:32+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "무배당현대해상인생의품격종합보험(세만기형)(Hi2607)1종(해약환급금미지급형Ⅱ)(간편맞춤고지) · 상품요약서 · 2026-08-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/6407d1698c2f763e4d3c7363c248124d927f2b87ed21dc50d24a7f917c1a5e21.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/35c122b3aa166d42c3ec108edb447d45.pdf",
-     "text_chars": 340333,
-     "indexed_at": "2026-12-27T22:06:27+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 올인원 3N5 간편건강보험2506(1종, 315간편고지형) · 보험약관 · 2025-09-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/a4c51d3435fe3a80d4b9314a16b4ddf37e1d6afc4f08df1ae3e9f27b285f2137.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=413537&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 227633,
-     "indexed_at": "2026-12-27T22:06:14+00:00"
     }
    ]
   },
@@ -2386,7 +2386,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/af87705c6c45fff6c6bdfcfe498a828167a9d3eef14a72f5635f7b1e1c39e366.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/20260708142615617.pdf",
-     "text_chars": 404190,
+     "text_chars": 152064,
      "indexed_at": "2026-12-27T22:07:14+00:00"
     },
     {
@@ -2396,7 +2396,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/9a53b93e029543138f160b0edddbbd618e1e5158ca54494d7772d5511ebcd858.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202611/554f3b48f10dd4a1be2fb62a036bbe20.pdf",
-     "text_chars": 85091,
+     "text_chars": 34865,
      "indexed_at": "2026-12-26T22:15:24+00:00"
     },
     {
@@ -2467,7 +2467,7 @@
    "short": "자동차",
    "products": 191,
    "versions": 5601,
-   "documents": 421,
+   "documents": 440,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -2608,13 +2608,73 @@
    ],
    "doc_samples": [
     {
+     "insurer": "삼성화재",
+     "title": "영업용애니카개인면허다이렉트자동차보험 · 보험약관 · 2026-10-21",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/56389cf7ce223f07fba00c4708670a56ff27b785fdaa1942f9c382858229768e.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/20076_0_20261021_file1.pdf",
+     "text_chars": 158836,
+     "indexed_at": "2026-12-28T22:15:47+00:00"
+    },
+    {
+     "insurer": "삼성화재",
+     "title": "영업용애니카개인면허다이렉트자동차보험 · 보험약관 · 2026-08-31",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/782dfe23f2ae4fecfd6f18aa374649d4d55b0e95cc744cabd4eb5ee4d560f057.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/20076_0_20260831_file1.pdf",
+     "text_chars": 158704,
+     "indexed_at": "2026-12-28T22:15:43+00:00"
+    },
+    {
+     "insurer": "삼성화재",
+     "title": "영업용애니카개인면허다이렉트자동차보험 · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/9ab988f63c7adfc2c9386c0c8a62d35d30556def91587f145bcf625230e36f0b.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/20076_0_20260701_file1.pdf",
+     "text_chars": 158084,
+     "indexed_at": "2026-12-28T22:15:42+00:00"
+    },
+    {
+     "insurer": "삼성화재",
+     "title": "이륜다이렉트자동차보험(TM/직판) · 보험약관 · 2026-10-21",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/db39e262ac210ab66d27998331ea37e4cbc51a906c2172bb85057856961f38a1.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/20085_0_20261021_file1.pdf",
+     "text_chars": 158615,
+     "indexed_at": "2026-12-28T22:15:31+00:00"
+    },
+    {
+     "insurer": "삼성화재",
+     "title": "이륜다이렉트자동차보험(TM/직판) · 보험약관 · 2026-09-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/ef640f435946d27e5b2970a98e11c77eb204f9da9f0d05221c1fdc7c78c64b08.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/20085_0_20260901_file1.pdf",
+     "text_chars": 158775,
+     "indexed_at": "2026-12-28T22:14:21+00:00"
+    },
+    {
+     "insurer": "삼성화재",
+     "title": "이륜다이렉트자동차보험(TM/직판) · 보험약관 · 2026-03-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/4e95716409d9c9d06ed347d3af2776f14a3ef07511b30c3f25d51fd2675365c8.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/20085_0_20260301_file1.pdf",
+     "text_chars": 159409,
+     "indexed_at": "2026-12-28T22:14:15+00:00"
+    },
+    {
      "insurer": "현대해상",
      "title": "이륜자동차보험(공동) · 상품요약서 · 2026-09-10",
      "kind": "product_summary",
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f8cc82cb2b27327a43b97248b340c308cd22d0df3099452e580541e7cffcd3fb.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/10fd76ed9a4d6af37aadedd47013a244.pdf",
-     "text_chars": 11813,
+     "text_chars": 12545,
      "indexed_at": "2026-12-26T22:15:11+00:00"
     },
     {
@@ -2626,66 +2686,6 @@
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/cd6307209e7c34dab1ed7f7cf4d19f99.pdf",
      "text_chars": 130643,
      "indexed_at": "2026-12-25T22:16:06+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "업무용자동차보험(공동) · 보험약관 · 2026-09-10",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8ceda3a4bff1a1417af9d36dd9924162b0a2c174565b1d5723beb6920ebf4baa.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/8c89677d0b536610c513dbd4a838c96c.pdf",
-     "text_chars": 164224,
-     "indexed_at": "2026-12-25T22:15:54+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "영업용자동차보험(공동) · 보험약관 · 2026-09-10",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/9d839232fa1b0004fae37c20a2d715725297ef29d6767566c64fcddf4cb78262.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/cd3bbb41b49b2aff05572615ca708c5a.pdf",
-     "text_chars": 135098,
-     "indexed_at": "2026-12-25T22:15:54+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "Hicar 다이렉트 업무용자동차보험(CM) · 상품요약서 · 2026-03-16",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/a86ddfa220bf6ec9e1b73f806f085b5c83328dcb1e5559ac757300babd65ec2d.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202603/026d87af250d32bc7c1e153e3ed894bf.pdf",
-     "text_chars": 12499,
-     "indexed_at": "2026-12-25T22:13:28+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "Hicar 다이렉트 업무용자동차보험 · 상품요약서 · 2026-01-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/85aa150111fbd8ee5d4fb8edcd8dfdecbc7c4f8c4ae16d37ad87c739fc61ba30.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202512/fa7a517a06fd1abe48bfdf8086ab6f23.pdf",
-     "text_chars": 12499,
-     "indexed_at": "2026-12-25T22:12:59+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "자동차사고 변호사선임비용 선지급(2508) · 보험약관 · 2025-08-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/4aeb35c22e16ea9aec2bea14cacfcf33fdeb4eef7f5b85c6a6ead037cf02ad23.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/JD5552_0_20250801_file1.pdf",
-     "text_chars": 14949,
-     "indexed_at": "2026-12-25T22:12:33+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "Hicar 다이렉트 개인용자동차보험(플랫폼) · 상품요약서 · 2026-07-28",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8906118e5de121a5d774a3e40e33b900e56e0277dbf46a154f93348157dd087d.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/48a7492e71158008e4af7b1e0b65ea5b.pdf",
-     "text_chars": 12499,
-     "indexed_at": "2026-12-25T22:12:17+00:00"
     }
    ]
   },
@@ -2890,7 +2890,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c291db2bf2e9b69cb4dfea1ed196b7021074ab8e259dd964e226f83c1a6d27ae.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/63492fe9dd5f0280d27f0558b53039f4.pdf",
-     "text_chars": 1732,
+     "text_chars": 1302,
      "indexed_at": "2026-12-23T22:06:44+00:00"
     },
     {
@@ -3168,6 +3168,36 @@
    ],
    "doc_samples": [
     {
+     "insurer": "현대해상",
+     "title": "무배당현대해상퍼펙트케어간병보험(Hi2607)(일반형) 1종(일반심사) 및 3종(간편심사Ⅲ) · 상품요약서 · 2026-07-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/af3a2ea78fccf072f99a287f3b97ce59b348e3563a48fdc99c7a69ea9ffc8e5e.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/20260710133149446.pdf",
+     "text_chars": 19092,
+     "indexed_at": "2026-12-28T22:16:07+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "무배당현대해상케어더블암치매보험(세만기형)(Hi2607)3종(표준형)(일반심사) · 상품요약서 · 2026-07-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/498a9b3012aaf3b37206b112b922ad56ff8e9a3e6664868d18652d1a337c3035.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/866c73efdef80ad97e1626e526ee4801.pdf",
+     "text_chars": 65234,
+     "indexed_at": "2026-12-28T22:16:02+00:00"
+    },
+    {
+     "insurer": "현대해상",
+     "title": "무배당현대해상케어더블암치매보험(세만기형)(Hi2607)1종(표준형)(간편맞춤고지) · 상품요약서 · 2026-07-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/48577de098c891493d4e9eef00f1193baf1b5d96da44bd2d9ba648765068bbc7.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/457990164af53584794a93188d639ddb.pdf",
+     "text_chars": 70159,
+     "indexed_at": "2026-12-28T22:14:07+00:00"
+    },
+    {
      "insurer": "AIG손해보험",
      "title": "무배당 AIG 더 든든한 간병보험(2종(일반심사형)) · 보험약관 · 2025-09-01",
      "kind": "policy_terms",
@@ -3216,36 +3246,6 @@
      "source_url": "https://www.hanainsure.co.kr/download/448fce2b0b",
      "text_chars": 74272,
      "indexed_at": "2026-12-23T23:53:41+00:00"
-    },
-    {
-     "insurer": "동양생명",
-     "title": "무배당우리WON하는건강검진주요양성종양수술보험 · 상품요약서 · 2026-01-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://pbano.myangel.co.kr/process/CO_ComDownload?_biz_op_code=FDL&FILE_GRP_ID=34D0mcpfsYQWEyAEH7Es8MvD%2BKrD1kWV",
-     "text_chars": 5283,
-     "indexed_at": "2026-12-23T08:08:59+00:00"
-    },
-    {
-     "insurer": "KB손해보험",
-     "title": "슬기로운 간편간병인보험(무배당)(26.01)_세만기 · 상품요약서 · 2026-01-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.kbinsure.co.kr/CG802030003.ec?fileNm=25071_1_3.pdf",
-     "text_chars": 40564,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 더 든든한 간병보험2604(1종(간편심사형)) · 상품요약서 · 2026-07-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=477946&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 15650,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
     }
    ]
   },
@@ -3488,7 +3488,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/976c3125d21e1557775ffb0fef3ea383aa67305a6595d75d12cd225e6aee8822.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/20260929092918931.pdf",
-     "text_chars": 8249,
+     "text_chars": 6411,
      "indexed_at": "2026-12-26T22:15:59+00:00"
     },
     {
@@ -3498,7 +3498,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/df00b7b521a8e9f8c0d86de187d6c61985ba5887ba69e935bd5b497020728491.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/20260929093447438.pdf",
-     "text_chars": 9850,
+     "text_chars": 7608,
      "indexed_at": "2026-12-26T22:15:57+00:00"
     },
     {
@@ -3559,7 +3559,7 @@
    "short": "여행",
    "products": 138,
    "versions": 2564,
-   "documents": 584,
+   "documents": 599,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -3713,6 +3713,36 @@
    "doc_samples": [
     {
      "insurer": "삼성화재",
+     "title": "여행카드상해보험 · 보험약관 · 2026-06-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d74345e7ffa284a89feb254ac8940f79aef7606799e39878d1c92ca7ed350b51.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/KR1341P_0_20260601_file1.pdf",
+     "text_chars": 230605,
+     "indexed_at": "2026-12-28T22:13:55+00:00"
+    },
+    {
+     "insurer": "삼성화재",
+     "title": "여행카드상해보험 · 보험약관 · 2026-01-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/165ea7cb918e7517301501d3892707dc2f8d7cf3f275047528d8b3e848f34e75.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/KR1341P_0_20260101_file1.pdf",
+     "text_chars": 228085,
+     "indexed_at": "2026-12-28T22:13:34+00:00"
+    },
+    {
+     "insurer": "삼성화재",
+     "title": "단체해외여행보험 · 보험약관 · 2026-01-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/bd60e0571f9a41ca0126299097c5f18f7e02fe54f5684216f06ad7c32f037b2d.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/KR1343P_0_20260101_file1.pdf",
+     "text_chars": 203090,
+     "indexed_at": "2026-12-28T22:13:28+00:00"
+    },
+    {
+     "insurer": "삼성화재",
      "title": "국내여행 실손의료보험 · 보험약관 · 2026-06-06",
      "kind": "policy_terms",
      "kind_label": "약관",
@@ -3760,36 +3790,6 @@
      "source_url": "https://www.samsungfire.com/publication/pdf/50002_0_20260606_file1.pdf",
      "text_chars": 257505,
      "indexed_at": "2026-12-27T22:05:46+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "365연간해외여행실손의료비보험 · 보험약관 · 2026-10-07",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/7bc1ceaa8cd6a4e51cd60094199fae3eda1ed647e64553051cf58d071a177110.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/KR9999P_0_20261007_file1.pdf",
-     "text_chars": 151438,
-     "indexed_at": "2026-12-26T22:19:25+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "365연간해외여행보험 · 보험약관 · 2026-10-07",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/272040ce4c201e22aed1206e0c74a05ff20433860f0ef2dcd8394da349a53abb.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/KR1626P_0_20261007_file1.pdf",
-     "text_chars": 255693,
-     "indexed_at": "2026-12-26T22:14:56+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "해외여행 단독 실손의료보험 · 보험약관 · 2025-06-30",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/99b230121deab680dc61eae976b14533f8f3d6db7ccd1c3d907491a9e84c1b72.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=381357&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 77571,
-     "indexed_at": "2026-12-24T22:19:21+00:00"
     }
    ]
   },
@@ -3948,7 +3948,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/453c60f1027300896badd4c81171a7a86e035e87b5ff624951f13cd475826111.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/15be5d6645e77d351f57e6b6be3f4045.pdf",
-     "text_chars": 3811,
+     "text_chars": 2591,
      "indexed_at": "2026-12-23T22:07:07+00:00"
     },
     {
@@ -3958,7 +3958,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f668185f510aaecb2ce1e65ca6fc2dcefef4055f1a6bdea208f716b9b7050d69.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/08b411efb22c52a256a7d505741ce7d8.pdf",
-     "text_chars": 4363,
+     "text_chars": 2762,
      "indexed_at": "2026-12-23T22:07:04+00:00"
     },
     {
@@ -4019,7 +4019,7 @@
    "short": "화재·재물",
    "products": 117,
    "versions": 1376,
-   "documents": 462,
+   "documents": 467,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -4164,6 +4164,26 @@
    ],
    "doc_samples": [
     {
+     "insurer": "삼성화재",
+     "title": "아파트안심보험 · 보험약관 · 2026-01-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/6c27d139144f9dc74f0ae34efb1ce43085c1ecc81e8cf556f60adb21516589be.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/KR1003P0D_0_20260101_file1.pdf",
+     "text_chars": 117816,
+     "indexed_at": "2026-12-28T22:13:20+00:00"
+    },
+    {
+     "insurer": "삼성화재",
+     "title": "전기차화재안심보험 · 보험약관 · 2026-07-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/17d5a01b8a8e8a3e2635ddd16ced8fd82c241c2e4b760b637326abdb9e2ad4f1.txt",
+     "source_url": "https://www.samsungfire.com/publication/pdf/KR1657P_0_20260701_file1.pdf",
+     "text_chars": 32096,
+     "indexed_at": "2026-12-28T22:13:14+00:00"
+    },
+    {
      "insurer": "롯데손해보험",
      "title": "(무) let:care 생활상해종합보험(주택플러스)(2604) · 보험약관 · 2026-04-01",
      "kind": "policy_terms",
@@ -4210,7 +4230,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/e30dd3e57528436029d4fc8d69bfb1dad4f8ebb5363cc6f815d5836f7a4dd729.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/e2f5f2145beeb607c5aac6dbaf03a24c.pdf",
-     "text_chars": 1220,
+     "text_chars": 1204,
      "indexed_at": "2026-12-23T22:06:05+00:00"
     },
     {
@@ -4221,26 +4241,6 @@
      "text_url": null,
      "source_url": "https://www.hanainsure.co.kr/download/33c84d61c5",
      "text_chars": 26372,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
-    },
-    {
-     "insurer": "하나손해보험",
-     "title": "하나 Grade 주택화재보험 · 상품요약서 · 2026-01-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.hanainsure.co.kr/download/3846f76ac6",
-     "text_chars": 4435,
-     "indexed_at": "2026-12-23T08:08:58+00:00"
-    },
-    {
-     "insurer": "하나손해보험",
-     "title": "하나 도난보험 · 상품요약서 · 2026-01-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": null,
-     "source_url": "https://www.hanainsure.co.kr/download/ab78cfa1c0",
-     "text_chars": 1529,
      "indexed_at": "2026-12-23T08:08:58+00:00"
     }
    ]
