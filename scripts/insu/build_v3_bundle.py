@@ -189,7 +189,7 @@ base = {
 }
 
 compare_cats = base["compare"]["cats"]
-# 개인정보 가드레일: 공시 표준조건 메타의 생년월일(1985-08-15)은 사용자 생일과 겹칠 수 있어 번들에서 제외
+# 개인정보 가드레일: 공시 표준조건 메타의 연령대 40대은 사용자 생일과 겹칠 수 있어 번들에서 제외
 base["compare"].pop("standard", None)
 
 def clean(s):

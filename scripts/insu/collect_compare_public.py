@@ -35,7 +35,15 @@ KPUB = "https://kpub.knia.or.kr"
 
 # 표준 가입조건(개인 특성) — 화면이 요구하는 생년월일·성별. 보험다모아 목록 화면의
 # 기본 표준조건(남자 40세)과 같은 값으로 맞춘다.
-BIRTH = {"year": "1985", "month": "08", "day": "15", "birthday": "19850815", "age": "40"}
+# 표준조건 생년월일은 공개 코드에 두지 않는다. 비공개 환경변수/시크릿으로 주입한다.
+def _birth_from_env():
+    v = os.environ.get("INSU_STANDARD_BIRTHDAY", "")
+    if re.fullmatch(r"\d{8}", v or ""):
+        return {"year": v[:4], "month": v[4:6], "day": v[6:8], "birthday": v, "age": "40"}
+    return {"year": "", "month": "", "day": "", "birthday": "", "age": "40"}
+
+
+BIRTH = _birth_from_env()
 
 INSMARKET_CATEGORIES = [
     # key, path, label, group, note
@@ -419,8 +427,8 @@ def fetch_insmarket(s: requests.Session, raw: Path, pages_max: int = 6) -> dict:
         cats.append(meta)
         time.sleep(0.4)
     return {"source": "보험다모아(온라인보험슈퍼마켓)", "source_url": IM + "/",
-            "standard": {"birth": BIRTH["birthday"], "age": int(BIRTH["age"]),
-                         "note": "화면 기본 표준조건(남자 40세·상해1급·월납·최초계약) 외 개인특성은 생년월일 1985-08-15로 통일"},
+            "standard": {"age_bracket": "40대", "age": int(BIRTH["age"]),
+                         "note": "화면 기본 표준조건(남자 40세·상해1급·월납·최초계약) 외 개인특성은 연령대 40대로 통일"},
             "categories": cats}
 
 
