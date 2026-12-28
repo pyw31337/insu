@@ -125,8 +125,10 @@ python3 scripts/insu/pull_archive.py --via-legacy-git  # (레거시) insu-archiv
   → `data/site/covdetail/`. 표가 없는 상품은 파일을 만들지 않는다(화면도 구획을 그리지 않음).
   `--check` 로 현재 파일이 원본과 같은지 볼 수 있고, `--only <k>` 로 한 상품만 만든다.
 - **빌드 순서**: `build_site_v3.py` → `build_coverage_tables.py` → `build_product_pages.py`.
-  마지막 단계가 `product.html` 의 `js/product.js?v=`·`css/insu-v3.css?v=` 를 3,983개 셸에 복사하므로,
-  JS/CSS를 고치면 `product.html` 버전 문자열을 올린 뒤 셸을 다시 만들어야 한다.
+  마지막 단계는 `product.html` 원본을 복제해 상품별 title·description·OG·`window.INSU_PRODUCT_KEY` 만 바꿔
+  `product/<k>.html` 셸을 만든다(`<base href="../">`, `js/product.js?v=` 태그는 `product.html` 그대로).
+  상품 상세 스크립트는 `js/product.js`(product.html 이 `<script src="js/product.js?v=...">` 로 불러온다)이므로
+  고치면 `product.html` 의 버전 문자열을 올린 뒤 `build_product_pages.py` 로 셸을 다시 만든다(`--check` 로 확인).
 - **화면 규칙**: 구획은 첫 계열만 펼치고 나머지는 접는다(계열당 12행까지, "N개 모두 보기").
   검색(담보명·지급사유)과 "금액 기재만" 필터는 DOM을 다시 그리지 않고 행만 숨긴다.
   행 끝 `p.N` 은 `cov_doc#page=N` 으로 요약서 원문 페이지를 연다.

@@ -63,7 +63,7 @@ python3 scripts/insu/pull_archive.py --via-legacy-git  # (레거시) insu-archiv
 ```bash
 python3 scripts/insu/build_site_v3.py          # data/site/ 재생성 (공시 카탈로그·요약서 표 변경 후)
 python3 scripts/insu/build_coverage_tables.py  # data/site/covdetail/ — 상품 상세 담보 보장표(요약서 표)
-python3 scripts/insu/build_product_pages.py    # product/*.html 정적 셸 (js/product.js 버전 문자열까지 반영)
+python3 scripts/insu/build_product_pages.py    # product/*.html 정적 셸 — product.html 원본에서 상품별 메타·키만 바꿔 생성 (--check 로 정합성 확인)
 ```
 
 - `data/site/covdetail/<k>.json` 은 상품 상세의 **담보 보장표**다. `data/insu/document_coverages.json`

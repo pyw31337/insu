@@ -499,7 +499,7 @@ body.drawer-open .drawer-ov{opacity:1;pointer-events:auto}
 .pdp-hero .sym img{width:100%;height:100%;object-fit:contain}
 .pdp-hero .who b{font-size:14px;font-weight:800;display:block}
 .pdp-hero .who span{font-size:12px;color:var(--ink3)}
-.pdp-hero h1{font-size:clamp(22px,2.6vw,31px);line-height:1.26;font-weight:800;letter-spacing:-0.04em;margin-top:14px;text-wrap:balance}
+.pdp-hero h1{font-size:clamp(22px,2.6vw,31px);line-height:1.26;font-weight:800;letter-spacing:-0.04em;margin-top:14px;text-wrap:balance;overflow-wrap:anywhere}
 .pdp-hero .kchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .pdp-hero .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
 .pdp-hero .facts div{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
@@ -827,7 +827,7 @@ body.drawer-open .drawer-ov{opacity:1;pointer-events:auto}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .feed{grid-template-columns:1fr}
   .feed.cols2,.feed.cols3,.pgrid.cols3{grid-template-columns:1fr}
-  .pdp-hero{grid-template-columns:1fr;padding:18px 16px}
+  .pdp-hero{grid-template-columns:minmax(0,1fr);padding:18px 16px}
   .pdp-actions{flex-direction:row;flex-wrap:wrap}
   .pdp-actions .btn{width:auto;flex:1 1 130px}
   .pdp-hero .facts{grid-template-columns:repeat(2,minmax(0,1fr))}

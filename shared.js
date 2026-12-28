@@ -40,6 +40,11 @@
     if (!d) return s || "";
     return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
   }
+  /* 2026-12-28 → 2026. 12. 28. (홈 히어로 「오늘의 보험 이슈」 날짜) */
+  function dotDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || "");
+    return m ? m[1] + ". " + m[2] + ". " + m[3] + "." : "";
+  }
 
   /* ---------------- icons ---------------- */
   var IC = {
@@ -154,7 +159,7 @@
   function shortName(n) { return n.length > 22 ? n.slice(0, 21) + "…" : n; }
 
   var LI = {
-    esc: esc, fmt: fmt, won: won, $: $, $$: $$, qs: qs, icon: icon, fmtDate: fmtDate, parseDate: parseDate,
+    esc: esc, fmt: fmt, won: won, $: $, $$: $$, qs: qs, icon: icon, fmtDate: fmtDate, dotDate: dotDate, parseDate: parseDate,
     todayStr: todayStr, daysBetween: daysBetween, state: state, save: saveState, onState: onState, reset: resetState,
     getProduct: getProduct, shortName: shortName, MAX_CMP: MAX_CMP,
     getState: function () { return state; },
@@ -277,12 +282,12 @@
   }
   function drawerHTML() {
     var links = '<a href="index.html"' + (ACTIVE === "index" ? ' class="on"' : "") + ">홈<small>오늘의 보험 이슈</small></a>" +
-      NAV.map(function (n) { return '<a href="' + n.href + '"' + (ACTIVE === n.id ? ' class="on"' : "") + ">" + n.label + "<small>" + (n.id === "situations" ? "약관·판례·서류" : n.id === "products" ? ((V3.products || []).length + "개 상품 비교") : n.id === "terms" ? "27,818개 버전" : "랭킹·브리핑") + "</small></a>"; }).join("") +
+      NAV.map(function (n) { return '<a href="' + n.href + '"' + (ACTIVE === n.id ? ' class="on"' : "") + ">" + n.label + (n.id === "terms" ? '<small data-live="drawerVersions">' : "<small>") + (n.id === "situations" ? "약관·판례·서류" : n.id === "products" ? ((V3.products || []).length + "개 상품 비교") : n.id === "terms" ? (fmt((V3.kpis || {}).versions) + "개 버전") : "랭킹·브리핑") + "</small></a>"; }).join("") +
       '<a href="me.html"' + (ACTIVE === "me" ? ' class="on"' : "") + ">마이 보험<small>내 증권·청구</small></a>";
     return '<div class="drawer-ov" id="drawerOv"></div><aside class="drawer" id="drawer" aria-label="모바일 메뉴">' +
       '<div class="drawer-h"><a class="brand" href="index.html"><img src="assets/icon.svg" alt=""><b>렛츠인슈</b></a><button class="icb" id="btnDrawerClose" type="button" aria-label="메뉴 닫기">' + icon("close", 20) + "</button></div>" +
       "<nav>" + links + "</nav>" +
-      '<div class="dr-cta"><b>약관 원문 ' + fmt((V3.kpis || {}).documents) + '건 · 보험사 ' + ((V3.kpis || {}).providers || 33) + '곳</b>가입하던 그날의 약관을 날짜로 찾고, 내 상황의 판례·준비 서류를 확인하세요.</div></aside>';
+      '<div class="dr-cta"><b>약관 원문 <span data-live="documents">' + fmt((V3.kpis || {}).documents) + '건</span> · 보험사 <span data-live="insurers">' + ((V3.kpis || {}).providers || 33) + '곳</span></b>가입하던 그날의 약관을 날짜로 찾고, 내 상황의 판례·준비 서류를 확인하세요.</div></aside>';
   }
   function bnavHTML() {
     return '<nav class="bnav" aria-label="모바일 하단 메뉴"><div class="bnav-in">' +
@@ -318,33 +323,50 @@
       '<div class="sres" id="sRes"></div></div></div>';
   }
 
-  /* 실시간 데이터 신선도 — 저장소의 data/insu_collection_stats.json(매일 갱신)을 읽어
-     번들(data.js)을 다시 빌드하지 않아도 핵심 수치와 갱신일을 최신으로 맞춘다. */
-  var LIVE_STATS_URL = "data/insu_collection_stats.json";
+  /* 실시간 데이터 신선도 — 저장소의 data/insu_collection_stats.json 과 data/site/meta.json(매일 갱신)을
+     함께 읽어, 번들(data.js)을 다시 빌드하지 않아도 핵심 수치와 갱신일을 최신 실측치로 맞춘다.
+     두 파일은 같은 날 함께 갱신되지만 시각이 다르면 더 최근에 갱신된 쪽의 값을 쓴다. */
+  var LIVE_STATS_URLS = ["data/insu_collection_stats.json", "data/site/meta.json"];
   var LIVE_TEXT = {
     documents: function (k) { return fmt(k.documents); },
     versions: function (k) { return fmt(k.versions); },
     links: function (k) { return fmt(k.links); },
     products: function (k) { return fmt(k.products); },
+    insurers: function (k) { return String(k.providers || ""); },
     chars: function (k) { return k.totalChars ? (k.totalChars / 100000000).toFixed(1) + "억" : "-"; },
-    updatedAt: function (k) { return esc(k.updatedAt || ""); }
+    updatedAt: function (k) { return esc(k.updatedAt || ""); },
+    dateDot: function (k) { return dotDate(k.updatedAt || ""); },
+    drawerVersions: function (k) { return fmt(k.versions) + "개 버전"; }
   };
-  function applyLiveStats(st) {
-    if (!st) return;
-    var d = st.documents || {}, p = st.products || {}, k = V3.kpis || (V3.kpis = {});
-    if (d.documents != null) k.documents = d.documents;
-    if (d.total_text_chars != null) k.totalChars = d.total_text_chars;
-    if (p.products != null) k.products = p.products;
-    if (p.versions != null) k.versions = p.versions;
-    if (p.documents != null) k.links = p.documents;
-    if (st.providers_total != null) k.providers = st.providers_total;
-    if (st.updated_at) {
-      var dt = new Date(st.updated_at);
+  function applyLiveStats(st, meta) {
+    if (!st && !meta) return;
+    var d = (st && st.documents) || {}, p = (st && st.products) || {};
+    var mc = (meta && meta.counts) || {}, k = V3.kpis || (V3.kpis = {});
+    var stUp = Date.parse((st && st.updated_at) || "") || 0;
+    var metaUp = Date.parse((meta && meta.updated_at) || "") || 0;
+    var newerMeta = metaUp > stUp;
+    if (st) {
+      if (d.documents != null) k.documents = d.documents;
+      if (d.total_text_chars != null) k.totalChars = d.total_text_chars;
+      if (p.products != null) k.products = p.products;
+      if (p.versions != null) k.versions = p.versions;
+      if (p.documents != null) k.links = p.documents;
+      if (st.providers_total != null) k.providers = st.providers_total;
+    }
+    if (meta) {
+      if (newerMeta && mc.documents != null) k.documents = mc.documents;
+      if (newerMeta && mc.providers != null) k.providers = mc.providers;
+      if (mc.insurers != null) k.insurers = mc.insurers;
+    }
+    var latest = newerMeta ? (meta && meta.updated_at) : ((st && st.updated_at) || (meta && meta.updated_at));
+    if (latest) {
+      var dt = new Date(latest);
       if (!isNaN(dt.getTime())) k.updatedAt = new Date(dt.getTime() + 9 * 3600000).toISOString().slice(0, 10);
     }
     if (window.INSU && window.INSU.stats) {
       window.INSU.stats.documents = k.documents; window.INSU.stats.totalChars = k.totalChars;
       window.INSU.stats.products = k.products; window.INSU.stats.versions = k.versions; window.INSU.stats.links = k.links;
+      if (st && st.updated_at) window.INSU.stats.updated_at = st.updated_at;
     }
     $$("[data-live]").forEach(function (el) {
       var key = el.getAttribute("data-live");
@@ -352,12 +374,16 @@
       else if (LIVE_TEXT[key]) el.textContent = LIVE_TEXT[key](k);
     });
     var ft = $("#ftTrans"); if (ft) ft.innerHTML = transHTML();
-    try { document.dispatchEvent(new CustomEvent("insu:live", { detail: st })); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent("insu:live", { detail: { stats: st, meta: meta, kpis: k } })); } catch (e) {}
   }
   function refreshLive() {
     if (window.location.protocol === "file:" || typeof fetch !== "function") return;
-    fetch(LIVE_STATS_URL, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (st) { if (st) applyLiveStats(st); }).catch(function () {});
+    var get = function (u) {
+      return fetch(u, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    };
+    Promise.all([get(LIVE_STATS_URLS[0]), get(LIVE_STATS_URLS[1])]).then(function (res) {
+      if (res[0] || res[1]) applyLiveStats(res[0], res[1]);
+    });
   }
 
   function mountChrome() {

@@ -40,11 +40,24 @@ meta = rj("data/site/meta.json")
 rankings_raw = rj("data/site/rankings_products.json")
 BY_K = {x["k"]: x for x in lst}
 
-try:
-    _up = datetime.datetime.fromisoformat(str(stats.get("updated_at", "")).replace("Z", "+00:00"))
-    built_at = (_up.astimezone(datetime.timezone(datetime.timedelta(hours=9)))).date().isoformat()
-except Exception:
-    built_at = datetime.date.today().isoformat()
+
+def _ts(value):
+    try:
+        return datetime.datetime.fromisoformat(str(value or "").replace("Z", "+00:00"))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+# 수집 통계(data/insu_collection_stats.json)와 사이트 메타(data/site/meta.json) 중
+# 더 최근에 갱신된 실측치를 쓴다 — 일일 수집이 둘을 함께 갱신하지만 시각이 어긋날 수 있다.
+_stats_up, _meta_up = _ts(stats.get("updated_at")), _ts(meta.get("updated_at"))
+_latest_up = max([x for x in (_stats_up, _meta_up) if x], default=None)
+documents = stats["documents"]["documents"]
+_meta_docs = (meta.get("counts") or {}).get("documents")
+if isinstance(_meta_docs, int) and _meta_up and (not _stats_up or _meta_up > _stats_up):
+    documents = _meta_docs
+built_at = (_latest_up.astimezone(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
+            if _latest_up else datetime.date.today().isoformat())
 
 
 # ---------- scenarios (16) ----------
@@ -162,7 +175,7 @@ bills = [{"bill_no": b["bill_no"], "bill_name": b["bill_name"], "propose_dt": b[
 base = {
     "generated_at": built_at,
     "stats": {
-        "documents": stats["documents"]["documents"], "textExtracted": stats["documents"]["text_extracted"],
+        "documents": documents, "textExtracted": stats["documents"]["text_extracted"],
         "totalChars": stats["documents"]["total_text_chars"], "providers": stats["providers_total"],
         "products": stats["products"]["products"], "versions": stats["products"]["versions"],
         "links": stats["products"]["documents"], "insurersWithProducts": stats["products"]["insurers"],
@@ -865,8 +878,10 @@ slides = [
     {"img": "hero-court.jpg", "tag": "대법원 판례", "title": "갑상선암이 림프절로 번졌다면, 유사암 20%가 아니라 일반암 100%",
      "sum": "‘원발부위 기준 분류조항’은 설명의무 대상인 중요한 내용입니다. 대법원 2023다250746 파기환송.",
      "cta": "갑상선암 전이 보기", "scene": "cancer_c77_metastasis_primary"},
-    {"img": "hero-contract.jpg", "tag": "약관 아카이브", "title": "가입하던 그날의 약관 원문, 27,818개 버전에서 바로 찾기",
-     "sum": "33개 보험사 10,208건의 상품요약서·약관·사업방법서를 날짜별로 모았습니다. 가입일을 고르면 그날의 약관이 나옵니다.",
+    # 숫자는 번들에 넣은 실측값에서 만든다 — 문구에 고정 숫자를 쓰면 수집이 늘 때마다 어긋난다
+    {"img": "hero-contract.jpg", "tag": "약관 아카이브",
+     "title": "가입하던 그날의 약관 원문, {:,}개 버전에서 바로 찾기".format(stats["products"]["versions"]),
+     "sum": "{}개 보험사 {:,}건의 상품요약서·약관·사업방법서를 날짜별로 모았습니다. 가입일을 고르면 그날의 약관이 나옵니다.".format(stats["providers_total"], documents),
      "cta": "약관 원문 찾기", "page": "terms.html"},
 ]
 
