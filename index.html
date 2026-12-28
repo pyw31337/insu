@@ -7,7 +7,7 @@
 <script>window.LETS_SEARCH={trigger:"#btnSearch",placeholder:"상황·상품·약관 검색 — 백내장, 실손 5세대"};</script>
 <script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
 <title>렛츠인슈 — 내 상황의 보험 약관·판례·상품 비교</title>
-<meta name="description" content="렛츠인슈: 약관 원문 10,208건·보험사 33곳·판례·분쟁 403건. 상황별 청구 판정, 상품 비교, 가입일 약관 찾기.">
+<meta name="description" content="렛츠인슈: 보험 약관 원문·상품요약서·판례·분쟁을 한곳에 모아 상황별 청구 판정, 상품 비교, 가입일 약관 찾기를 돕습니다.">
 <link rel="canonical" href="https://pyw31337.github.io/insu/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="./favicon.ico" sizes="any">
@@ -20,7 +20,7 @@
 <meta property="og:site_name" content="렛츠인슈">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="렛츠인슈 — 내 상황의 보험 약관·판례·상품 비교">
-<meta property="og:description" content="렛츠인슈: 약관 원문 10,208건·보험사 33곳·판례·분쟁 403건. 상황별 청구 판정, 상품 비교, 가입일 약관 찾기.">
+<meta property="og:description" content="렛츠인슈: 보험 약관 원문·상품요약서·판례·분쟁을 한곳에 모아 상황별 청구 판정, 상품 비교, 가입일 약관 찾기를 돕습니다.">
 <meta property="og:url" content="https://pyw31337.github.io/insu/">
 <meta property="og:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
 <meta property="og:image:width" content="1200">
@@ -28,7 +28,7 @@
 <meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="렛츠인슈 — 내 상황의 보험 약관·판례·상품 비교">
-<meta name="twitter:description" content="렛츠인슈: 약관 원문 10,208건·보험사 33곳·판례·분쟁 403건. 상황별 청구 판정, 상품 비교, 가입일 약관 찾기.">
+<meta name="twitter:description" content="렛츠인슈: 보험 약관 원문·상품요약서·판례·분쟁을 한곳에 모아 상황별 청구 판정, 상품 비교, 가입일 약관 찾기를 돕습니다.">
 <meta name="twitter:image" content="https://pyw31337.github.io/insu/og-1200x630.png">
 <link rel="stylesheet" href="shared.css">
 </head>
@@ -132,7 +132,7 @@
     <div class="sec-h">
       <div>
         <div class="ey" id="eyDir"></div>
-        <h2>보험사 33곳, 약관 원문 <span data-live="documents">10,208</span>건을 한 곳에</h2>
+        <h2>보험사 33곳, 약관 원문 <span data-live="documents">10,304</span>건을 한 곳에</h2>
       </div>
       <a class="more" href="terms.html">약관 아카이브 <span class="ic-arrow"></span></a>
     </div>
@@ -209,7 +209,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var bar = rbs[j].querySelector(".bar i");
       if (bar) { bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; }
     }
-    heroText.innerHTML = '<div class="k"><span class="tag"><i class="live"></i>오늘의 보험 이슈</span><span>2026. 12. 27.</span></div>' +
+    heroText.innerHTML = '<div class="k"><span class="tag"><i class="live"></i>오늘의 보험 이슈</span><span data-live="dateDot">' + esc(LI.dotDate((V3.kpis || {}).updatedAt)) + '</span></div>' +
       '<h1>' + esc(s.title) + '</h1><p class="sum">' + esc(s.sum) + '</p>' +
       '<div class="cta"><button type="button" data-scene="' + esc(s.scene || "") + '" data-page="' + esc(s.page || "") + '">' + esc(s.cta) + ' ' + LI.icon("arrow", 16) + '</button></div>';
     $("#heroCredit").textContent = creditOf(s.img);
@@ -416,7 +416,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   /* case links strip (under stories) */
   $("#caseLinks").innerHTML =
-    '<a class="card" href="situations.html#cases" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b style="display:block;font-size:13.5px">판례·분쟁 403건 탐색기</b><small style="color:var(--ink3);font-size:11.5px">법원 판례 244 · 금감원 결정례 79 · 분쟁조정 80</small></span>' + LI.icon("arrow", 16) + '</a>' +
+    '<a class="card" href="situations.html#cases" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b style="display:block;font-size:13.5px">판례·분쟁 ' + fmt(D.disputes.total) + '건 탐색기</b><small style="color:var(--ink3);font-size:11.5px">법원 판례 ' + fmt(D.disputes.bySource.court) + ' · 금감원 결정례 ' + fmt(D.disputes.bySource.fss_decision) + ' · 분쟁조정 ' + fmt(D.disputes.bySource.fss_case) + '</small></span>' + LI.icon("arrow", 16) + '</a>' +
     '<a class="card" href="market.html#klia" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b style="display:block;font-size:13.5px">지급 비교공시 표</b><small style="color:var(--ink3);font-size:11.5px">부지급률·해지율·신속지급 정렬</small></span>' + LI.icon("arrow", 16) + '</a>' +
     '<a class="card" href="terms.html#timeline" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b style="display:block;font-size:13.5px">실손 1~5세대 개정 타임라인</b><small style="color:var(--ink3);font-size:11.5px">약관 원문 기준 자기부담·한도 변화</small></span>' + LI.icon("arrow", 16) + '</a>';
 });

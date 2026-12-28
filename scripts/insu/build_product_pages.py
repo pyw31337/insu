@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
-"""렛츠인슈 상품 상세 — 상품별 정적 HTML 생성기.
+"""렛츠인슈 상품 상세 — 상품별 정적 HTML 셸 생성기.
 
 왜 필요한가
-    상품 상세는 data/site/product/<k>.json 을 JS로 그리는 한 장짜리 product.html 이었다.
-    그래서 공유 카드(카카오·슬랙·X)와 검색 크롤러가 읽는 값이 언제나 사이트 기본값
-    ("상품 상세 — 렛츠인슈", og:url=사이트 루트)이었다. 상품별 OG 메타는 정적 HTML 에만
-    실을 수 있으므로 상품마다 product/<k>.html 을 만든다.
+    상품 상세는 data.js·js/product.js 가 그리는 한 장짜리 product.html 이다. 공유 카드(카카오·슬랙·X)와
+    검색 크롤러가 읽는 title·description·OG 메타는 정적 HTML 에만 실을 수 있으므로 상품마다
+    product/<k>.html 셸을 만든다.
+
+    셸은 product.html 한 장을 원본으로 삼아 상품별 메타만 바꿔 만든다(디자인·스크립트 버전 단일 출처).
+    - <base href="../"> 로 shared.css·data.js·shared.js·js/product.js?v=·assets/* 같은 상대 경로가
+      사이트 루트(/insu/)를 가리키게 한다.
+    - window.INSU_PRODUCT_KEY 로 상품 키를 넘긴다(product.html 은 주소의 ?id= · ?k=).
+    - js/product.js?v= 버전은 product.html 의 <script src="js/product.js?v=..."> 태그를 그대로 따른다.
+      「Regenerate product shells」 워크플로가 product.html 에서 뽑는 기대값과 같은 출처를 본다.
 
 출력
-    product/<k>.html    상품명·보험사·보종·상태·대표 요약이 든 title/description/OG 메타.
-                        본문은 product.html 과 같은 셸이고 js/product.js 가 그린다.
+    product/<k>.html    상품명·보험사·보종·상태·대표 요약이 든 title/description/OG 메타 + product.html 셸.
     (원본 JSON 이 사라진 상품의 HTML 은 지운다)
 
 사용
-    python3 scripts/insu/build_product_pages.py [--check]
+    python3 scripts/insu/build_product_pages.py [--only k1,k2] [--check]
 """
 from __future__ import annotations
 
@@ -27,78 +32,24 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "site"
 PRODUCT = DATA / "product"
 OUT = ROOT / "product"
+TEMPLATE = ROOT / "product.html"
 SITE = "https://pyw31337.github.io/insu"
 IMG = f"{SITE}/og-1200x630.png"
 
 META_MAX = 200
 LEAD_MAX = 110
 
-PAGE = """<!DOCTYPE html>
-<html lang="ko" data-lets-app="insu" data-product="__KEY__" data-lets-nobell>
-<head>
-<script>window.LETS_SEARCH={hide:'.header-tools [data-search-open]'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>__TITLE__</title>
-<meta name="description" content="__DESC__">
-<link rel="canonical" href="__URL__">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
-<link rel="stylesheet" href="../__CSS_LDS__">
-<link rel="stylesheet" href="../__CSS_INSU__">
-<link rel="stylesheet" href="../css/mobile-breadcrumb.css?v=20261223b">
-<link rel="stylesheet" href="https://pyw31337.github.io/lets/css/lds-motion.css?v=5.6.0">
-<script defer src="https://pyw31337.github.io/lets/js/lds-states.js?v=5.6.0"></script>
-<link rel="icon" href="../favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon-180.png">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="렛츠인슈">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="__TITLE__">
-<meta property="og:description" content="__DESC__">
-<meta property="og:url" content="__URL__">
-<meta property="og:image" content="__IMG__">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="__ALT__">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="__TITLE__">
-<meta name="twitter:description" content="__DESC__">
-<meta name="twitter:image" content="__IMG__">
-<link rel="manifest" href="../manifest.webmanifest">
-</head>
-<body data-page="products">
-<div id="site-header"></div>
-<main id="app">
-  <div class="container">
-    <div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중">
-      <span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span>
-      <span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span>
-      <span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span>
-      <span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span>
-      <span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span>
-    </div>
-    <noscript>
-      <div class="container" style="padding-block:var(--lds-sp-8, 32px)">
-        <h1 style="font-size:var(--lds-fs-h2, 24px);line-height:1.3;margin:0 0 var(--lds-sp-3, 12px)">__H1__</h1>
-        <p style="margin:0 0 var(--lds-sp-2, 8px);color:var(--ink-2)">__SUBLINE__</p>
-        <p style="margin:0 0 var(--lds-sp-5, 20px)"><a class="link-quiet" href="../products.html">상품 탐색으로 이동</a></p>
-      </div>
-    </noscript>
+# product.html 이 실제로 불러오는 상품 상세 스크립트 태그(버전 쿼리 포함)
+PRODUCT_JS_RE = re.compile(r'<script src="(js/product\.js\?v=[^"]+)"></script>')
+
+NOSCRIPT = """
+<noscript>
+  <div class="wrap" style="padding-block:24px">
+    <h1 style="font-size:22px;line-height:1.35;margin:0 0 8px">{h1}</h1>
+    <p style="margin:0 0 12px;color:var(--ink2)">{sub}</p>
+    <p style="margin:0"><a href="products.html" style="font-weight:700">상품 탐색으로 이동</a></p>
   </div>
-</main>
-<div id="site-footer"></div>
-<script>window.INSU_PRODUCT_KEY = "__KEY__"; window.INSU_ROOT = "../";</script>
-<script src="../__JS_V3__"></script>
-<script src="../__JS_PRODUCT__"></script>
-</body>
-</html>
-"""
+</noscript>"""
 
 
 def load(path: Path, default):
@@ -108,26 +59,22 @@ def load(path: Path, default):
         return default
 
 
-def asset_versions() -> dict[str, str]:
-    """product.html 이 쓰는 CSS·JS 버전 쿼리를 그대로 따라간다(따로 관리하지 않는다)."""
-    try:
-        src = (ROOT / "product.html").read_text(encoding="utf-8")
-    except Exception:  # noqa: BLE001
-        src = ""
+def product_js_tag(src: str) -> str:
+    """product.html 의 상품 상세 스크립트 태그(js/product.js?v=...).
 
-    def grab(path: str, fallback: str) -> str:
-        m = re.search(r'''["'](?:\.\./)?(''' + re.escape(path) + r'''(?:\?v=[^"']+)?)["']''', src)
-        return m.group(1) if m else fallback
+    없으면 셸 버전을 정할 수 없고 워크플로 버전 검증도 통과할 수 없으므로 중단한다.
+    """
+    m = PRODUCT_JS_RE.search(src)
+    if not m:
+        raise SystemExit('product.html 에서 <script src="js/product.js?v=..."></script> 를 찾지 못했습니다')
+    return m.group(1)
 
-    return {
-        "CSS_LDS": grab("css/lds-v2.css", "css/lds-v2.css"),
-        "CSS_INSU": grab("css/insu-v3.css", "css/insu-v3.css"),
-        "JS_V3": grab("js/v3.js", "js/v3.js"),
-        # product.html(L59)의 product.js 버전 쿼리를 그대로 따라간다.
-        # 이전에는 "js/product.js?v=20261222g"로 하드코드돼 있어 product.html만
-        # 올리면 정적 셸이 옛 버전을 계속 쓰는 탈동이 생겼다(PR #17 당시 수동 동반 수정 필요).
-        "JS_PRODUCT": grab("js/product.js", "js/product.js?v=20261222g"),
-    }
+
+def sub_once(text: str, pattern: str, repl: str, what: str) -> str:
+    new, n = re.subn(pattern, lambda _m: repl, text, count=1, flags=re.S)
+    if n != 1:
+        raise SystemExit(f"product.html 템플릿에서 {what} 를 찾지 못했습니다")
+    return new
 
 
 def one_line(text: str, limit: int) -> str:
@@ -169,16 +116,54 @@ def subline(d: dict, cat_name: str) -> str:
     return " · ".join(x for x in bits if x)
 
 
-def build_pages(only: set[str] | None = None) -> int:
-    """상품 상세 정적 페이지 생성.
+def render_shell(tpl: str, tag: str, k: str, title: str, desc: str, name: str, sub: str) -> str:
+    """product.html 원본에 상품별 메타·상품 키·base 만 얹어 셸 한 장을 만든다."""
+    url = f"{SITE}/product/{k}.html"
+    q = lambda s: html.escape(s, quote=True)  # 속성값
+    h = tpl
+    h = sub_once(h, r"<title>.*?</title>", f"<title>{html.escape(title, quote=False)}</title>", "<title>")
+    h = sub_once(h, r'<meta name="description" content="[^"]*">',
+                 f'<meta name="description" content="{q(desc)}">', "meta description")
+    h = sub_once(h, r'<link rel="canonical" href="[^"]*">',
+                 f'<link rel="canonical" href="{q(url)}">', "canonical")
+    h = sub_once(h, r'<meta property="og:title" content="[^"]*">',
+                 f'<meta property="og:title" content="{q(title)}">', "og:title")
+    h = sub_once(h, r'<meta property="og:description" content="[^"]*">',
+                 f'<meta property="og:description" content="{q(desc)}">', "og:description")
+    h = sub_once(h, r'<meta property="og:url" content="[^"]*">',
+                 f'<meta property="og:url" content="{q(url)}">', "og:url")
+    h = sub_once(h, r'<meta name="twitter:title" content="[^"]*">',
+                 f'<meta name="twitter:title" content="{q(title)}">', "twitter:title")
+    h = sub_once(h, r'<meta name="twitter:description" content="[^"]*">',
+                 f'<meta name="twitter:description" content="{q(desc)}">', "twitter:description")
+    # 한 단계 아래(product/)에서도 product.html 과 같은 상대 경로를 쓰도록 기준 경로를 사이트 루트로 둔다
+    h = sub_once(h, r'<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">', '<meta charset="utf-8">')
+    h = sub_once(h, r'<html lang="ko" data-lets-app="insu" data-lets-nobell>',
+                 f'<html lang="ko" data-lets-app="insu" data-product="{q(k)}" data-lets-nobell>', "<html> 시작 태그")
+    # 상품 키를 스크립트보다 먼저 넘긴다
+    h = sub_once(h, re.escape(f'<script src="{tag}"></script>'),
+                 f'<script>window.INSU_PRODUCT_KEY = {json.dumps(k)};</script>\n<script src="{tag}"></script>',
+                 "js/product.js 태그")
+    # 자바스크립트를 실행하지 않는 크롤러·미리보기용 본문
+    h = sub_once(h, r'<div id="siteHeader"></div>',
+                 '<div id="siteHeader"></div>' + NOSCRIPT.format(h1=html.escape(name), sub=html.escape(sub)),
+                 "siteHeader")
+    if tag not in h:
+        raise SystemExit(f"{k}: 셸에 js/product.js 태그가 실리지 않았습니다")
+    return h
+
+
+def build_pages(only: set[str] | None = None, check: bool = False) -> int:
+    """상품 상세 정적 셸 생성.
 
     only 가 주어지면 그 상품 키만 다시 쓰고(다른 페이지·정리는 건드리지 않는다),
-    보종 이동처럼 일부 페이지의 메타만 바뀌었을 때 쓴다.
+    check 가 참이면 파일을 쓰지 않고 product.html 원본과 어긋난 셸 개수만 센다.
     """
+    tpl = TEMPLATE.read_text(encoding="utf-8")
+    tag = product_js_tag(tpl)
     cats = {c["id"]: c.get("name") or "" for c in load(DATA / "cats.json", [])}
-    ver = asset_versions()
     OUT.mkdir(parents=True, exist_ok=True)
-    made = 0
+    made = changed = same = 0
     keep: set[str] = set()
     for path in sorted(PRODUCT.glob("*.json")):
         d = load(path, None)
@@ -188,34 +173,34 @@ def build_pages(only: set[str] | None = None) -> int:
         keep.add(f"{k}.html")
         if only is not None and k not in only:
             continue
-        title, desc = meta_for(d, cats.get(d.get("c"), ""))
-        url = f"{SITE}/product/{k}.html"
-        alt = f"{d.get('n') or '상품'} · {d.get('in') or ''}".strip(" ·")
-        body = (PAGE
-                .replace("__KEY__", html.escape(k, quote=True))
-                .replace("__TITLE__", html.escape(title, quote=True))
-                .replace("__DESC__", html.escape(desc, quote=True))
-                .replace("__URL__", url)
-                .replace("__IMG__", IMG)
-                .replace("__ALT__", html.escape(alt, quote=True))
-                .replace("__H1__", html.escape(d.get("n") or "상품", quote=False))
-                .replace("__SUBLINE__", html.escape(subline(d, cats.get(d.get("c"), "")), quote=False))
-                .replace("__CSS_LDS__", ver["CSS_LDS"])
-                .replace("__CSS_INSU__", ver["CSS_INSU"])
-                .replace("__JS_V3__", ver["JS_V3"])
-                .replace("__JS_PRODUCT__", ver["JS_PRODUCT"]))
+        cat_name = cats.get(d.get("c"), "")
+        title, desc = meta_for(d, cat_name)
+        body = render_shell(tpl, tag, k, title, desc, d.get("n") or "상품", subline(d, cat_name))
         target = OUT / f"{k}.html"
-        if not target.exists() or target.read_text(encoding="utf-8") != body:
-            target.write_text(body, encoding="utf-8")
+        exists = target.exists()
+        old = target.read_text(encoding="utf-8") if exists else None
         made += 1
+        if old == body:
+            same += 1
+            continue
+        changed += 1
+        if not check:
+            target.write_text(body, encoding="utf-8")
     removed = 0
+    stale: list[str] = []
     if only is None:
-        for old in OUT.glob("*.html"):
+        for old in sorted(OUT.glob("*.html")):
             if old.name not in keep:
-                old.unlink()
-                removed += 1
-    print(f"상품 상세 정적 페이지 {made}개 · 정리 {removed}개 → {OUT}")
-    return made
+                stale.append(old.name)
+                if not check:
+                    old.unlink()
+                    removed += 1
+    verb = "생성" if not check else "확인"
+    print(f"상품 상세 정적 셸 {verb} {made}개 · 변경 {changed}개 · 그대로 {same}개 · 정리 {len(stale) if check else removed}개"
+          f" · product.js {tag} → {OUT}")
+    if check:
+        return 1 if (changed or stale) else 0
+    return 0
 
 
 def main() -> int:
@@ -223,8 +208,7 @@ def main() -> int:
     if "--only" in sys.argv:
         raw = sys.argv[sys.argv.index("--only") + 1] if len(sys.argv) > sys.argv.index("--only") + 1 else ""
         only = {x.strip() for x in raw.split(",") if x.strip()}
-    build_pages(only)
-    return 0
+    return build_pages(only, check="--check" in sys.argv)
 
 
 if __name__ == "__main__":
