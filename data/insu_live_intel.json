@@ -1,10 +1,10 @@
 {
   "schema": "letsinsu.live_intel.v1",
-  "updated_at": "2026-12-29T18:46:20.014377+09:00",
+  "updated_at": "2026-12-30T07:59:53.009447+09:00",
   "counts": {
     "fss_live_notices": 320,
     "insurers_catalog": 33,
-    "official_policy_docs": 10402,
+    "official_policy_docs": 10477,
     "law_crosslinked_precedents": 33,
     "law_crosslinked_bills": 40,
     "curated_claim_terms": 11
