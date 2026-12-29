@@ -6,7 +6,7 @@
  *   ② ?q= 검색어가 목록에 적용되지 않음
  *   ③ 헤더에 같은 기능이 두 번(검색 2개·계정 2개)
  *   ④ 상세 공유 메타(og:title)가 상품 값이 아님
- *   ⑤ 다크 테마에서 흰 구분선
+ *   ⑤ 라이트 강제가 깨져 다크로 넘어가거나 구분선 토큰이 어긋남
  *   ⑥ 첫 카드/목록이 그려지지 않음
  *
  * 사용
@@ -207,44 +207,61 @@ const CHECKS = {
   },
 
   asset: {
-    label: '렛츠에셋 · 다크 테마 구분선',
+    label: '렛츠에셋 · v3-C 100% 라이트 강제 · 구분선',
     async run(page) {
-      // 2026-12-18 v6 리뉴얼 뒤 렛츠에셋은 data-theme 속성이 아니라 prefers-color-scheme 로 다크가 켜진다.
+      // 2026-12-28 v3-C 리뉴얼(#130)으로 렛츠에셋은 '100% 라이트'가 확정됐다(사용자 선택 — 다크 테마는 없어졌다).
+      // 홈 셸은 .v3c-page, 카드는 .icard·.gst·.dock·.mapcard, 구분선은 --line 토큰(tone-c #E7EBF1)이다.
+      // OS 가 다크 선호여도 통합 로그인 SDK 가 라이트로 고정하므로, 다크 선호에서 흰 바탕·어두운 글자·라이트 구분선이 유지되는지 본다.
       await page.emulateMedia({ colorScheme: 'dark' });
       await page.goto(`${BASE}/asset/`, { waitUntil: 'domcontentloaded', timeout: 60000 });
-      // 2026-12-17 v4 리뉴얼(home)으로 홈의 요약 스트립은 .sig 가 아니라 .v4-card 다.
-      // 홈 카드가 그려질 때까지 기다린 뒤(최대 15초) 다크 테마를 세운다.
-      await page.waitForSelector('.v4-card, .sig, .card', { timeout: 40000 }).catch(() => {});
-      await page.waitForTimeout(500);
+      await page.waitForSelector('.v3c-page .dock, .v3c-page .icard, .v3c-page .gst', { timeout: 40000 }).catch(() => {});
+      await page.waitForTimeout(800);
       const r = await page.evaluate(() => {
-        // 통합 로그인 SDK 는 html[data-lets-theme="dark"] 를 세운다(레거시 data-theme 도 함께).
-        document.documentElement.setAttribute('data-theme', 'dark');
-        document.documentElement.setAttribute('data-lets-theme', 'dark');
-        const v4 = document.querySelector('.v4-card');
-        const el = v4 || document.querySelector('.sig') || document.querySelector('.card');
-        const c = el ? getComputedStyle(el).borderTopColor : '';
-        // v6 카드(.card)는 테두리 없이 배경+그림자라 borderTopColor 가 글자색(밝음)으로 나온다 → 두께 0 이면 테두리 검사는 건너뛴다.
-        const noBorder = el ? parseFloat(getComputedStyle(el).borderTopWidth) === 0 : false;
-        const bg = el ? getComputedStyle(el).backgroundColor : '';
-        const m = c.match(/\d+/g) || [];
-        const bm = bg.match(/\d+/g) || [];
-        const bright = (rgb) => rgb.length === 3 && (rgb[0] + rgb[1] + rgb[2]) / 3 > 200;
+        const rgbOf = (c) => (String(c).match(/\d+/g) || []).slice(0, 3).map(Number);
+        const root = document.documentElement;
+        const body = document.body;
+        const bs = getComputedStyle(body);
+        // 구분선은 --line 을 쓰는 카드(.dock·.gst·.mapcard)에서 본다. .icard 첫 두 개는 border-top 2px var(--ink) 라 지표에서 뺀다.
+        const cands = [
+          ['.dock', document.querySelector('.v3c-page .dock')],
+          ['.gst', document.querySelector('.v3c-page .gst')],
+          ['.mapcard', document.querySelector('.v3c-page .mapcard')],
+        ];
+        const hit = cands.find(([, el]) => el && parseFloat(getComputedStyle(el).borderTopWidth) > 0);
+        const sel = hit ? hit[0] : '없음';
+        const el = hit ? hit[1] : null;
+        const s = el ? getComputedStyle(el) : null;
+        const tok = el ? getComputedStyle(el).getPropertyValue('--line').trim() : '';
+        const hex = /^#([0-9a-f]{6})$/i.exec(tok);
+        const tokRgb = hex ? [0, 2, 4].map((i) => parseInt(hex[1].slice(i, i + 2), 16)) : [];
         return {
-          sel: el ? (v4 ? '.v4-card' : el.classList.contains('sig') ? '.sig' : '.card') : '없음',
-          color: c, rgb: m.slice(0, 3).map(Number),
-          bg, bgRgb: bm.slice(0, 3).map(Number),
-          sig: !!el,
-          borderBright: !noBorder && bright(m.slice(0, 3).map(Number)),
-          bgBright: bright(bm.slice(0, 3).map(Number)),
+          sel,
+          theme: root.getAttribute('data-lets-theme') || '',
+          rootScheme: getComputedStyle(root).colorScheme || '',
+          bodyBg: bs.backgroundColor, bodyBgRgb: rgbOf(bs.backgroundColor),
+          bodyInk: bs.color, bodyInkRgb: rgbOf(bs.color),
+          borderTop: s ? `${s.borderTopWidth} ${s.borderTopColor}` : '',
+          borderRgb: s ? rgbOf(s.borderTopColor) : [],
+          tok, tokRgb,
+          cardBg: s ? s.backgroundColor : '', cardBgRgb: s ? rgbOf(s.backgroundColor) : [],
+          page: !!document.querySelector('.v3c-page'),
         };
       });
-      const tokenNote = r.sel === '.v4-card'
-        ? (r.color === 'rgb(46, 46, 49)' ? ' (--v4-line 토큰과 일치)' : '')
-        : r.sel === '.card' ? (r.color === 'rgb(42, 46, 53)' ? ' (--line 다크 토큰과 일치)' : '')
-        : (r.color === 'rgb(58, 58, 63)' ? ' (--rule 토큰과 일치)' : '');
+      const avg = (a) => (a.length === 3 ? (a[0] + a[1] + a[2]) / 3 : NaN);
+      const bgLight = avg(r.bodyBgRgb) > 200;
+      const inkDark = avg(r.bodyInkRgb) < 100;
+      const cardLight = avg(r.cardBgRgb) > 200;
+      const lineMatch = r.tokRgb.length === 3 && r.borderRgb.length === 3 && r.borderRgb.every((v, i) => v === r.tokRgb[i]);
+      const borderOk = r.borderRgb.length === 3 && (lineMatch || (avg(r.borderRgb) > 150 && avg(r.borderRgb) < 250));
+      const ok = r.page && r.sel !== '없음' && bgLight && inkDark && cardLight && borderOk;
       return {
-        ok: r.sig && r.rgb.length === 3 && !r.borderBright && r.bgRgb.length === 3 && !r.bgBright,
-        detail: `${r.sel} border-top ${r.color}${tokenNote} · bg ${r.bg}${r.borderBright ? ' — 흰 구분선(밝음)' : ''}${r.bgBright ? ' — 흰 카드(밝음)' : ''}`,
+        ok,
+        detail: `body bg ${r.bodyBg} · 글자 ${r.bodyInk} · ${r.sel} border-top ${r.borderTop} (--line ${r.tok || '없음'}${lineMatch ? ' 토큰과 일치' : ''}) · 카드 bg ${r.cardBg}`
+          + ` · data-lets-theme ${r.theme || '없음'} · color-scheme ${r.rootScheme}`
+          + (bgLight ? '' : ' — 어두운 바탕(라이트 강제 깨짐)')
+          + (inkDark ? '' : ' — 밝은 글자(가독성 위험)')
+          + (cardLight ? '' : ' — 밝지 않은 카드')
+          + (borderOk ? '' : ' — 구분선이 --line 토큰과 다르거나 없음'),
       };
     },
   },
