@@ -14,11 +14,19 @@ import datetime
 import json
 import os
 import re
+import sys
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(ROOT, "data")
 SITE = os.path.join(DATA, "site")
+
+sys.path.insert(0, os.path.join(ROOT, "scripts", "insu"))
+from law_links import LawLinks  # noqa: E402
+
+# 렛츠로(law) 판례·법안 검증 지도 — scripts/insu/build_law_links.py 가 렛츠로 원장과 대조해 만든다.
+# 지도에 있는 항목만 내부 딥링크(law_url)를 붙이고, 공식 원문 링크(url·link)는 그대로 둔다.
+LAW = LawLinks.load(ROOT)
 
 
 def rj(rel):
@@ -64,15 +72,21 @@ built_at = (_latest_up.astimezone(datetime.timezone(datetime.timedelta(hours=9))
 scen = []
 for s in matrix["claim_scenarios"]:
     ev = s.get("evidence", {})
+    scen_precs = []
+    for p in ev.get("precedents", []):
+        item = {"court": p["court"], "case_no": p["case_no"], "decided": p["decided"],
+                "holding": p["holding"], "direction": p.get("direction"), "url": p.get("url")}
+        u = LAW.precedent_url(url=p.get("url"), case_no=p.get("case_no"))
+        if u:
+            item["law_url"] = u
+        scen_precs.append(item)
     scen.append({
         "rule_id": s["rule_id"], "category": s["category"], "issue_name": s["issue_name"],
         "target_years": s["target_years"], "deny": s["insurer_denial_logic"],
         "clause": s["policy_clause"], "docs": s["required_documents"],
         "strategy": s["winning_defense_strategy"], "status": ev.get("status"),
         "outcome_note": ev.get("outcome_note"),
-        "precedents": [{"court": p["court"], "case_no": p["case_no"], "decided": p["decided"],
-                        "holding": p["holding"], "direction": p.get("direction"), "url": p.get("url")}
-                       for p in ev.get("precedents", [])],
+        "precedents": scen_precs,
     })
 
 # ---------- disputes ----------
@@ -125,14 +139,21 @@ if "2021다201085, 201092" not in [s.get("case_no") for s in stories]:
                            "case_no": "2021다201085, 201092", "title": "보험금", "category": "화재·배상책임",
                            "summary": "아파트 누수로 인한 손해방지비용 범위가 문제된 사건",
                            "holding": h["holding"], "url": h["url"]})
+for st in stories:
+    u = LAW.precedent_url(url=st.get("url"), case_no=st.get("case_no"))
+    if u:
+        st["law_url"] = u
 
 court_highlights = []
 for no in ["2023다228244", "2023다282927", "2026다201325"]:
     c = find_case(no)
     if c:
-        court_highlights.append({"case_no": c.get("case_no"), "date": c.get("date"), "category": c.get("category"),
-                                 "title": c.get("title"), "summary": short(c, 300)})
-
+        hl = {"case_no": c.get("case_no"), "date": c.get("date"), "category": c.get("category"),
+              "title": c.get("title"), "summary": short(c, 300)}
+        u = LAW.precedent_url(case_no=c.get("case_no"))
+        if u:
+            hl["law_url"] = u
+        court_highlights.append(hl)
 fss_pick = []
 for c in fss_dec[:6]:
     fss_pick.append({"kind": "조정결정", "date": c.get("date"), "category": c.get("category"), "title": c.get("title"),
@@ -167,10 +188,23 @@ providers = live["providers"]
 insurers = [{"id": p["id"].split("-")[1], "name": p["insurer"], "symbol": "assets/symbols/%s.png" % p["id"]} for p in providers]
 brands = [{"name": b["name"], "symbol": b["symbol"]} for b in brands_manifest["brands"] if b.get("symbol")]
 fss = [{"id": n["id"], "source_id": n["source_id"], "title": n["title"], "url": n["url"]} for n in live["fss_notices"][:12]]
-precs = [{"case_name": p["case_name"], "case_number": p["case_number"], "judgment_date": p["judgment_date"],
-          "court": p["court"], "url": p["official_url"]} for p in live["law_crosslinks"]["precedents"][:12]]
-bills = [{"bill_no": b["bill_no"], "bill_name": b["bill_name"], "propose_dt": b["propose_dt"],
-          "proc_result": b["proc_result"], "link": b["detail_link"]} for b in live["law_crosslinks"]["bills"][:12]]
+precs = []
+for p in live["law_crosslinks"]["precedents"]:
+    seq = str(p.get("source_id") or "")
+    item = {"case_name": p["case_name"], "case_number": p["case_number"], "judgment_date": p["judgment_date"],
+            "court": p["court"], "url": p["official_url"], "seq": seq}
+    u = LAW.precedent_url(seq=seq, case_no=p["case_number"], url=p["official_url"])
+    if u:
+        item["law_url"] = u
+    precs.append(item)
+bills = []
+for b in live["law_crosslinks"]["bills"]:
+    item = {"bill_no": b["bill_no"], "bill_name": b["bill_name"], "propose_dt": b["propose_dt"],
+            "proc_result": b["proc_result"], "link": b["detail_link"]}
+    u = LAW.bill_url(b["bill_no"], b["bill_name"])
+    if u:
+        item["law_url"] = u
+    bills.append(item)
 
 base = {
     "generated_at": built_at,
@@ -643,10 +677,13 @@ def build_case_refs(keys):
         if parts[0] == "story":
             for s in base["disputes"]["stories"]:
                 if s.get("case_no", "").startswith(parts[1]):
-                    out.append({"kind": "판례" if s["kind"] == "판례" else "조정결정", "src": s.get("court", "금융감독원"),
-                                "date": s.get("date", ""), "no": s.get("case_no", ""),
-                                "title": clean(s.get("title", ""))[:90], "body": clean(s.get("holding") or s.get("summary") or "")[:260],
-                                "url": s.get("url", "")})
+                    ref = {"kind": "판례" if s["kind"] == "판례" else "조정결정", "src": s.get("court", "금융감독원"),
+                           "date": s.get("date", ""), "no": s.get("case_no", ""),
+                           "title": clean(s.get("title", ""))[:90], "body": clean(s.get("holding") or s.get("summary") or "")[:260],
+                           "url": s.get("url", "")}
+                    if s.get("law_url"):
+                        ref["law_url"] = s["law_url"]
+                    out.append(ref)
         elif parts[0] == "fss":
             for s in base["disputes"]["fss"]:
                 if len(parts) > 2 and parts[2] in s.get("title", ""):
@@ -656,8 +693,11 @@ def build_case_refs(keys):
         elif parts[0] == "court":
             for s in base["disputes"]["courtHighlights"]:
                 if s.get("case_no") == parts[1]:
-                    out.append({"kind": "판례", "src": "대법원", "date": s.get("date", ""), "no": s.get("case_no", ""),
-                                "title": clean(s.get("title", ""))[:90], "body": clean(s.get("summary", ""))[:260], "url": ""})
+                    ref = {"kind": "판례", "src": "대법원", "date": s.get("date", ""), "no": s.get("case_no", ""),
+                           "title": clean(s.get("title", ""))[:90], "body": clean(s.get("summary", ""))[:260], "url": ""}
+                    if s.get("law_url"):
+                        ref["law_url"] = s["law_url"]
+                    out.append(ref)
     return out
 
 

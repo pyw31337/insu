@@ -496,7 +496,7 @@
     var sc = SC[id];
     var ver = sc.status === "verified_precedent";
     var precHtml = (sc.precedents || []).length ? sc.precedents.map(function (p) {
-      return '<div class="case"><div class="no">' + esc(p.court) + " · " + esc(p.case_no) + " <span>" + esc(p.decided || "") + "</span></div><p>" + esc(p.holding) + "</p>" + (p.url ? '<a class="ext" style="display:inline-flex;gap:4px;align-items:center;font-size:11.5px;font-weight:700;color:var(--acc-d);margin-top:4px" href="' + esc(p.url) + '" target="_blank" rel="noopener">원문 보기 ' + icon("ext", 12) + "</a>" : "") + "</div>";
+      return '<div class="case"><div class="no">' + esc(p.court) + " · " + esc(p.case_no) + " <span>" + esc(p.decided || "") + "</span></div><p>" + esc(p.holding) + "</p>" + (p.url ? '<a class="ext" style="display:inline-flex;gap:4px;align-items:center;font-size:11.5px;font-weight:700;color:var(--acc-d);margin-top:4px" href="' + esc(p.url) + '" target="_blank" rel="noopener">원문 보기 ' + icon("ext", 12) + "</a>" : "") + (p.law_url ? '<a class="ext" style="display:inline-flex;gap:4px;align-items:center;font-size:11.5px;font-weight:700;color:var(--acc-d);margin-top:4px;margin-left:10px" href="' + esc(p.law_url) + '" target="_blank" rel="noopener">렛츠로에서 보기 ' + icon("arrow", 12) + "</a>" : "") + "</div>";
     }).join("") : '<div class="nonecase">공개 판례가 아직 확인되지 않은 쟁점입니다. ' + esc(sc.outcome_note || "") + "</div>";
     var strat = String(sc.strategy || "").split(/\n+/).filter(Boolean).map(function (x) { return x.replace(/^(\d+)\.\s*/, "$1. "); }).join("\n");
     var docsHtml;

@@ -408,10 +408,10 @@ document.addEventListener("DOMContentLoaded", function () {
       bF.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + '</a><small>fss.or.kr · 공지 ' + esc(x.source_id) + '</small></li>'; }).join("") +
       '</ul><a class="more" href="market.html#feed">공지 전체 ' + LI.icon("arrow", 14) + '</a></div>' +
     '<div class="brief"><div class="bh"><b>대법원 판례</b><span class="tagpill">' + D.live.precedents + '건</span></div><ul>' +
-      bP.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.case_name) + ' · ' + esc(x.case_number) + '</a><small>' + esc(x.court) + ' · ' + esc(x.judgment_date) + '</small></li>'; }).join("") +
+      bP.map(function (x) { return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.case_name) + ' · ' + esc(x.case_number) + '</a><small>' + esc(x.court) + ' · ' + esc(x.judgment_date) + (x.law_url ? ' · <a href="' + esc(x.law_url) + '" target="_blank" rel="noopener" style="color:var(--acc-d);font-weight:700">렛츠로 판례</a>' : '') + '</small></li>'; }).join("") +
       '</ul><a class="more" href="market.html#feed">판례 전체 ' + LI.icon("arrow", 14) + '</a></div>' +
     '<div class="brief"><div class="bh"><b>국회 계류 법안</b><span class="tagpill">' + D.live.bills + '건</span></div><ul>' +
-      bB.map(function (x) { return '<li><a href="' + esc(x.link) + '" target="_blank" rel="noopener">' + esc(x.bill_name) + '</a><small>' + esc(x.propose_dt) + ' · ' + esc(x.proc_result) + '</small></li>'; }).join("") +
+      bB.map(function (x) { return '<li><a href="' + esc(x.link) + '" target="_blank" rel="noopener">' + esc(x.bill_name) + '</a><small>' + esc(x.propose_dt) + ' · ' + esc(x.proc_result) + (x.law_url ? ' · <a href="' + esc(x.law_url) + '" target="_blank" rel="noopener" style="color:var(--acc-d);font-weight:700">렛츠로 법안</a>' : '') + '</small></li>'; }).join("") +
       '</ul><a class="more" href="market.html#feed">법안 전체 ' + LI.icon("arrow", 14) + '</a></div>';
 
   /* case links strip (under stories) */

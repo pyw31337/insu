@@ -269,7 +269,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return '<article class="feedcard"><div class="fh"><span class="tagpill ' + (c.kind === "판례" ? "" : "amber") + '">' + esc(c.kind) + '</span><span>' + esc(c.src) + ' · ' + esc(c.date) + '</span></div>' +
         '<h3>' + esc(c.title) + '</h3><p style="display:block;-webkit-line-clamp:unset">' + esc(c.body) + '</p>' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto"><span style="font-size:11.5px;font-weight:600;color:var(--ink3)">' + esc(c.no) + '</span>' +
-        (c.url ? '<a class="btn sm" href="' + esc(c.url) + '" target="_blank" rel="noopener">원문 ' + LI.icon("ext", 13) + '</a>' : '<a class="btn sm ghost" href="situations.html#cases">사례 탐색</a>') + '</div></article>';
+        '<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' + (c.law_url ? '<a class="btn sm" href="' + esc(c.law_url) + '" target="_blank" rel="noopener">렛츠로 판례 ' + LI.icon("arrow", 13) + '</a>' : '') + (c.url ? '<a class="btn sm" href="' + esc(c.url) + '" target="_blank" rel="noopener">원문 ' + LI.icon("ext", 13) + '</a>' : '<a class="btn sm ghost" href="situations.html#cases">사례 탐색</a>') + '</span></div></article>';
     }).join("");
   }
 

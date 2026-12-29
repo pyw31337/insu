@@ -288,8 +288,8 @@ document.addEventListener("DOMContentLoaded", function () {
   /* ---------- unified feed ---------- */
   var feed = [];
   (D.live.fss || []).forEach(function (x) { feed.push({ type: "금감원 공지", date: "", title: x.title, desc: "금융감독원 보도자료 · 공지 " + x.source_id, url: x.url }); });
-  (D.live.precs || []).forEach(function (x) { feed.push({ type: "대법원 판례", date: x.judgment_date || "", title: x.case_name + " · " + x.case_number, desc: (x.court || "대법원") + " · " + x.case_number + " · " + (x.judgment_date || ""), url: x.url }); });
-  (D.live.billsList || []).forEach(function (x) { feed.push({ type: "국회 법안", date: x.propose_dt || "", title: x.bill_name, desc: "의안번호 " + x.bill_no + " · " + (x.proc_result || ""), url: x.link }); });
+  (D.live.precs || []).forEach(function (x) { feed.push({ type: "대법원 판례", date: x.judgment_date || "", title: x.case_name + " · " + x.case_number, desc: (x.court || "대법원") + " · " + x.case_number + " · " + (x.judgment_date || ""), url: x.url, law_url: x.law_url || "" }); });
+  (D.live.billsList || []).forEach(function (x) { feed.push({ type: "국회 법안", date: x.propose_dt || "", title: x.bill_name, desc: "의안번호 " + x.bill_no + " · " + (x.proc_result || ""), url: x.link, law_url: x.law_url || "" }); });
   var feedTypes = ["전체", "금감원 공지", "대법원 판례", "국회 법안"];
   var curFeed = "전체";
   $("#psFeed").textContent = feed.length;
@@ -303,7 +303,9 @@ document.addEventListener("DOMContentLoaded", function () {
       var cls = f.type === "금감원 공지" ? "" : (f.type === "대법원 판례" ? "green" : "amber");
       return '<article class="feedcard"><div class="fh"><span class="tagpill ' + cls + '">' + esc(f.type) + '</span><span>' + esc(f.date) + '</span></div>' +
         '<h3>' + esc(f.title) + '</h3><p>' + esc(f.desc) + '</p>' +
-        '<a class="ext" href="' + esc(f.url || "#") + '" target="_blank" rel="noopener">원문 보기 ' + LI.icon("ext", 13) + '</a></article>';
+        '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">' +
+        (f.law_url ? '<a class="ext" href="' + esc(f.law_url) + '" target="_blank" rel="noopener">렛츠로에서 보기 ' + LI.icon("arrow", 13) + '</a>' : '') +
+        '<a class="ext" href="' + esc(f.url || "#") + '" target="_blank" rel="noopener">원문 보기 ' + LI.icon("ext", 13) + '</a></div></article>';
     }).join("");
   }
   $("#feedTabs").addEventListener("click", function (e) {

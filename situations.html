@@ -248,13 +248,13 @@ document.addEventListener("DOMContentLoaded", function () {
   /* ---------- case explorer ---------- */
   var cases = [];
   (D.disputes.stories || []).forEach(function (s) {
-    cases.push({ type: "법원 판례", cat: s.category || "기타", date: s.date || s.decided || "", no: s.case_no || "", title: (s.title || "").replace(/\s*\[.*$/, "") || s.kind, body: s.summary || "", holding: s.holding || "", url: s.url || "", src: s.court || "대법원" });
+    cases.push({ type: "법원 판례", cat: s.category || "기타", date: s.date || s.decided || "", no: s.case_no || "", title: (s.title || "").replace(/\s*\[.*$/, "") || s.kind, body: s.summary || "", holding: s.holding || "", url: s.url || "", law_url: s.law_url || "", src: s.court || "대법원" });
   });
   (D.disputes.courtHighlights || []).forEach(function (s) {
-    cases.push({ type: "법원 판례", cat: s.category || "기타", date: s.date || "", no: s.case_no || "", title: (s.title || "").replace(/\s*\[.*$/, ""), body: s.summary || "", holding: "", url: s.url || "", src: "대법원" });
+    cases.push({ type: "법원 판례", cat: s.category || "기타", date: s.date || "", no: s.case_no || "", title: (s.title || "").replace(/\s*\[.*$/, ""), body: s.summary || "", holding: "", url: s.url || "", law_url: s.law_url || "", src: "대법원" });
   });
   (D.live.precs || []).forEach(function (s) {
-    cases.push({ type: "법원 판례", cat: "대법원 최신", date: (s.judgment_date || "").replace(/\./g, "-"), no: s.case_number || "", title: "대법원 " + (s.case_name || "판례"), body: (s.court || "대법원") + " · " + (s.judgment_date || ""), holding: "", url: s.url || "", src: s.court || "대법원" });
+    cases.push({ type: "법원 판례", cat: "대법원 최신", date: (s.judgment_date || "").replace(/\./g, "-"), no: s.case_number || "", title: "대법원 " + (s.case_name || "판례"), body: (s.court || "대법원") + " · " + (s.judgment_date || ""), holding: "", url: s.url || "", law_url: s.law_url || "", src: s.court || "대법원" });
   });
   (D.disputes.fss || []).forEach(function (s) {
     var tp = s.kind === "조정결정" ? "금감원 결정례" : "분쟁조정";
@@ -293,6 +293,7 @@ document.addEventListener("DOMContentLoaded", function () {
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto">' +
         '<span style="font-size:11.5px;color:var(--ink3);font-weight:600">' + esc(c.src) + (c.no ? " · " + esc(c.no) : "") + '</span>' +
         '<span style="display:flex;gap:8px;align-items:center"><button class="btn sm ghost" type="button" data-toggle="' + c._i + '">' + (open ? "접기" : "자세히") + '</button>' +
+        (c.law_url ? '<a class="btn sm" href="' + esc(c.law_url) + '" target="_blank" rel="noopener">렛츠로 판례 ' + LI.icon("arrow", 13) + '</a>' : '') +
         (c.url ? '<a class="btn sm" href="' + esc(c.url) + '" target="_blank" rel="noopener">원문 ' + LI.icon("ext", 13) + '</a>' : '') + '</span></div></article>';
     }).join("");
   }
