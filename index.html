@@ -154,7 +154,7 @@
     </div>
 
     <div class="ctabnr" id="ctaBanner">
-      <img src="assets/photos/hero-contract.jpg" alt="계약서와 펜" loading="lazy">
+      <img src="assets/photos/hero-contract-800.webp" srcset="assets/photos/hero-contract-400.webp 400w, assets/photos/hero-contract-800.webp 800w, assets/photos/hero-contract-1200.webp 1200w" sizes="(max-width: 1264px) 100vw, 1136px" data-fallback="assets/photos/hero-contract.jpg" alt="계약서와 펜" loading="lazy" decoding="async">
       <div class="in">
         <div class="ey" id="eyCta"></div>
         <h2>가입하던 그날의 약관 원문, <span data-live="versions">27,818</span>개 버전에서 바로 찾기</h2>
@@ -188,6 +188,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
   /* ---------- hero carousel ---------- */
   var slides = V3.slides || [];
+  var stemOf = function (file) { return String(file).replace(/\.jpg$/, ""); };
+  /* srcset/sizes — CSS 레이아웃 폭에 맞는 WebP 파생본을 브라우저가 고른다 (shared.js LI.photoImg) */
+  var PHOTO_SIZES = {
+    hero: "100vw",
+    heroThumb: "146px",
+    tile: "(max-width: 860px) 47vw, (max-width: 1120px) 32vw, 280px",
+    subcat: "(max-width: 860px) 100vw, 33vw",
+    catcard: "(max-width: 420px) 100vw, (max-width: 860px) 48vw, (max-width: 1120px) 32vw, 280px",
+    story: "(max-width: 860px) 100vw, (max-width: 1120px) 45vw, 165px"
+  };
   var hi = 0, heroTimer = null, heroPaused = false;
   var heroBgs = $("#heroBgs"), heroText = $("#heroText"), heroRail = $("#heroRail");
   function creditOf(file) {
@@ -196,11 +206,11 @@ document.addEventListener("DOMContentLoaded", function () {
     return c.source && c.author ? "사진: " + c.source + " · " + c.author + " · " + c.license : "";
   }
   heroBgs.innerHTML = slides.map(function (s, i) {
-    return '<div class="bg' + (i === 0 ? ' on' : '') + '"><img src="assets/photos/' + s.img + '" alt="' + esc(s.title) + '"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + '></div>';
+    return '<div class="bg' + (i === 0 ? ' on' : '') + '">' + LI.photoImg(stemOf(s.img), s.title, { sizes: PHOTO_SIZES.hero, priority: i === 0 }) + '</div>';
   }).join("");
   heroRail.innerHTML = slides.map(function (s, i) {
     return '<button type="button" role="tab" aria-current="' + (i === 0 ? 'true' : 'false') + '" data-i="' + i + '">' +
-      '<span class="im"><img src="assets/photos/' + s.img + '" alt=""></span><span class="bar"><i></i></span><span class="t">' + esc(s.tag) + '</span></button>';
+      '<span class="im">' + LI.photoImg(stemOf(s.img), '', { sizes: PHOTO_SIZES.heroThumb }) + '</span><span class="bar"><i></i></span><span class="t">' + esc(s.tag) + '</span></button>';
   }).join("");
   function renderHero(i) {
     hi = i;
@@ -280,7 +290,7 @@ document.addEventListener("DOMContentLoaded", function () {
     tileHost.innerHTML = list.map(function (t) {
       var bcls = t.badge === "판례 확인" ? "ver" : (t.badge === "보종 가이드" ? "guide" : "warn");
       return '<button class="tile" type="button" data-scene="' + esc(t.id) + '" aria-pressed="' + (t.id === curScene) + '">' +
-        '<span class="ph"><span class="badge ' + bcls + '">' + esc(t.badge) + '</span><img src="assets/photos/' + t.photo + '.jpg" alt="' + esc(t.name) + ' 상황 사진" loading="lazy"></span>' +
+        '<span class="ph"><span class="badge ' + bcls + '">' + esc(t.badge) + '</span>' + LI.photoImg(t.photo, t.name + ' 상황 사진', { sizes: PHOTO_SIZES.tile }) + '</span>' +
         '<span class="body"><span class="cat">' + esc(t.cat) + '</span><b>' + esc(t.name) + '</b><span class="q">' + esc(t.q) + '</span></span></button>';
     }).join("");
   }
@@ -313,7 +323,7 @@ document.addEventListener("DOMContentLoaded", function () {
   $("#catfolder").innerHTML = '<div class="cf-h"><h3>' + LI.icon("shield", 18) + '3대 진단비 <span class="tagpill">암 · 뇌·심장 · 단독</span></h3>' +
     '<span>' + esc(ci.desc) + '</span></div>' +
     '<div class="cf-sub">' + subs.map(function (s) {
-      return '<a class="subcat" href="products.html?cat=critical_illness&sub=' + s.key + '"><img src="assets/photos/' + s.photo + '.jpg" alt="' + esc(s.name) + '" loading="lazy"><span class="cnt">' + fmt(s.cnt) + '개 상품</span>' +
+      return '<a class="subcat" href="products.html?cat=critical_illness&sub=' + s.key + '">' + LI.photoImg(s.photo, s.name, { sizes: PHOTO_SIZES.subcat }) + '<span class="cnt">' + fmt(s.cnt) + '개 상품</span>' +
         '<span class="in"><b>' + esc(s.name) + '</b><span>' + (s.key === "cancer" ? "유사암 감액·원발부위 기준 분류" : s.key === "brain_heart" ? "질병분류코드·협착률 기준" : "3대질병 묶음 간편 건강보험") + '</span></span></a>';
     }).join("") + '</div>';
 
@@ -321,7 +331,7 @@ document.addEventListener("DOMContentLoaded", function () {
   $("#cats").innerHTML = topIds.map(function (id) {
     var c = catById[id];
     return '<a class="catcard" href="products.html?cat=' + c.id + '">' +
-      '<img src="assets/photos/' + c.photo + '.jpg" alt="' + esc(c.name) + ' 대표 사진" loading="lazy">' +
+      LI.photoImg(c.photo, c.name + ' 대표 사진', { sizes: PHOTO_SIZES.catcard }) +
       '<span class="cnt"><b>' + fmt(c.products) + '</b>개 상품</span>' +
       '<span class="in"><h3>' + esc(c.short) + '</h3><span class="issue">' + esc(c.issue) + '</span>' +
       '<span class="meta"><span>' + c.insurers + '개 보험사</span><span>약관 ' + fmt(c.versions) + '버전</span><span>원문 ' + fmt(c.docs) + '건</span></span></span></a>';
@@ -377,7 +387,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (D.disputes.fss[0]) st.push({ photo: "hero-contract", src: "금융감독원", kind: "조정결정", date: D.disputes.fss[0].date, no: "조정 " + D.disputes.fss[0].case_no + "호", title: "간편심사보험 ‘질병으로 인한 입원’ 해석과 고지의무", body: D.disputes.fss[0].summary || "", href: "market.html#feed" });
   if (D.disputes.fss[2]) st.push({ photo: "crash-car", src: "금융감독원", kind: "조정결정", date: D.disputes.fss[2].date, no: "일반교통사고", title: "상해 1~3급을 입힌 일반교통사고, 형사합의금 지급 여부", body: D.disputes.fss[2].summary || "", href: "situations.html?scene=traffic_victim_fault_ratio_680" });
   $("#storiesGrid").innerHTML = st.map(function (s) {
-    return '<article class="story"><a class="ph" href="' + s.href + '"><img src="assets/photos/' + s.photo + '.jpg" alt="' + esc(s.title) + '" loading="lazy"></a>' +
+    return '<article class="story"><a class="ph" href="' + s.href + '">' + LI.photoImg(s.photo, s.title, { sizes: PHOTO_SIZES.story }) + '</a>' +
       '<div class="in"><div class="src">' + esc(s.src) + ' ' + esc(s.kind) + '<span>· ' + esc(s.date) + '</span></div>' +
       '<h3>' + esc(s.title) + '</h3><p>' + esc(s.body) + '</p>' +
       '<div class="foot"><span>' + esc(s.no) + '</span><span>' + (s.kind === "판례" ? "대법원 판례" : "분쟁조정 결과") + '</span></div></div></article>';

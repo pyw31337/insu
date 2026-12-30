@@ -160,8 +160,41 @@
   function getProduct(k) { return productsByK[k] || (V3.details || {})[k] || null; }
   function shortName(n) { return n.length > 22 ? n.slice(0, 21) + "…" : n; }
 
+  /* ---------------- 사진 <img> — 홈 사진 표시용 WebP 파생본 ----------------
+   * scripts/insu/build_photo_webp.py 가 assets/photos/<stem>.jpg 원본은 그대로 두고
+   * 폭별 WebP 파생본(<stem>-400/-800/-1200.webp)을 만든다. PHOTO_W[stem] = 가장 큰 파생본 폭
+   * (원본 폭이 1200px 미만인 사진은 1200 파생본이 없어 800).
+   * <img srcset="…webp 400w, …800w…" sizes> 로 화면 폭에 맞는 파생본을 고르고,
+   * WebP 를 못 쓰는 브라우저·로드 실패 시에는 data-fallback 원본 JPG 로 되돌아간다. */
+  var PHOTO_W = {
+    "child-doctor": 1200, "crash-car": 800, "dental": 1200, "dental-implant": 1200, "eye-exam": 1200,
+    "eye-machine": 1200, "family-park": 1200, "fire-smoke": 800, "hero-contract": 1200, "hero-court": 1200,
+    "hero-crash": 800, "hero-hospital": 1200, "hero-rainroad": 1200, "hero-surgery": 800, "hospital-ward": 1200,
+    "leak-pipe": 1200, "mri": 1200, "pet-dog": 800, "pet-vet": 1200, "physio": 1200, "travel-plane": 800
+  };
+  var EX_PHOTO_SIZES = "(max-width: 860px) 100vw, 300px";
+  function photoImg(stem, alt, opts) {
+    opts = opts || {};
+    var dir = "assets/photos/", maxW = PHOTO_W[stem];
+    var attrs = ' alt="' + esc(alt) + '"' + (opts.priority ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"';
+    if (!maxW) return '<img src="' + dir + esc(stem) + '.jpg"' + attrs + '>';
+    var srcset = dir + esc(stem) + "-400.webp 400w, " + dir + esc(stem) + "-800.webp 800w" +
+      (maxW >= 1200 ? ", " + dir + esc(stem) + "-1200.webp 1200w" : "");
+    return '<img src="' + dir + esc(stem) + '-800.webp" srcset="' + srcset + '" sizes="' + esc(opts.sizes || "100vw") +
+      '" data-fallback="' + dir + esc(stem) + '.jpg"' + attrs + '>';
+  }
+  /* WebP 파생본 로드 실패(미지원 브라우저 포함) → 원본 JPG 한 번만 폴백. error 는 버블하지 않아 캡처 단계로 듣는다. */
+  document.addEventListener("error", function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== "IMG" || !img.getAttribute("data-fallback") || img.getAttribute("data-fell-back")) return;
+    img.setAttribute("data-fell-back", "1");
+    img.removeAttribute("srcset");
+    img.removeAttribute("sizes");
+    img.src = img.getAttribute("data-fallback");
+  }, true);
+
   var LI = {
-    esc: esc, fmt: fmt, won: won, $: $, $$: $$, qs: qs, icon: icon, fmtDate: fmtDate, dotDate: dotDate, parseDate: parseDate,
+    esc: esc, fmt: fmt, won: won, $: $, $$: $$, qs: qs, icon: icon, fmtDate: fmtDate, dotDate: dotDate, parseDate: parseDate, photoImg: photoImg,
     todayStr: todayStr, daysBetween: daysBetween, state: state, save: saveState, onState: onState, reset: resetState,
     getProduct: getProduct, shortName: shortName, MAX_CMP: MAX_CMP,
     getState: function () { return state; },
@@ -518,7 +551,7 @@
         ? '<button class="btn pri sm" type="button" data-action="start-claim" data-rule="' + esc(id) + '">' + icon("plus", 15) + ' 내 청구로 진행</button><a class="btn sm" href="terms.html?q=' + encodeURIComponent(meta.name) + '">' + icon("doc", 15) + ' 가입일 약관 찾기</a>'
         : '<a class="btn pri sm" href="situations.html?scene=' + esc(id) + '">청구 판정 작업대에서 보기 ' + icon("arrow", 15) + '</a><a class="btn sm" href="terms.html?q=' + encodeURIComponent(meta.name) + '">' + icon("doc", 15) + ' 약관 원문 찾기</a>') +
       "</div>";
-    return '<div class="ex-grid"><div class="ex-media"><img src="assets/photos/' + esc(meta.photo) + '.jpg" alt="' + esc(meta.name) + ' 상황 사진"><div class="ex-cap"><div class="t">상황 사진 · ' + esc(sc.category) + '</div><div class="n">' + esc(meta.name) + '</div></div></div>' +
+    return '<div class="ex-grid"><div class="ex-media">' + photoImg(meta.photo, meta.name + ' 상황 사진', { sizes: EX_PHOTO_SIZES }) + '<div class="ex-cap"><div class="t">상황 사진 · ' + esc(sc.category) + '</div><div class="n">' + esc(meta.name) + '</div></div></div>' +
       '<div class="ex-main"><div class="ex-top"><span class="tagpill">' + esc(sc.category) + '</span><span class="tagpill ' + (ver ? "green" : "amber") + '">' + (ver ? "판례 확인" : "판례 미확인 · 분쟁 주의") + '</span><span class="ex-years">' + esc(sc.target_years || "") + '</span></div>' +
       "<h3>" + esc(sc.issue_name) + "</h3>" +
       '<div class="ex-cols">' +
@@ -556,7 +589,7 @@
       (cat ? '<a class="btn sm" href="products.html?cat=' + g.catId + '">' + esc(cat.short) + ' 상품 비교 ' + icon("arrow", 15) + "</a>" : "") +
       '<a class="btn sm" href="terms.html?q=' + encodeURIComponent(meta ? meta.name : g.title) + '">' + icon("doc", 15) + ' 약관 원문 찾기</a>' +
       "</div>";
-    return '<div class="ex-grid"><div class="ex-media"><img src="assets/photos/' + esc(meta.photo) + '.jpg" alt="' + esc(g.title) + ' 사진"><div class="ex-cap"><div class="t">보종 가이드 · ' + esc(cat ? cat.name : "") + '</div><div class="n">' + esc(meta.name) + '</div></div></div>' +
+    return '<div class="ex-grid"><div class="ex-media">' + photoImg(meta.photo, g.title + ' 사진', { sizes: EX_PHOTO_SIZES }) + '<div class="ex-cap"><div class="t">보종 가이드 · ' + esc(cat ? cat.name : "") + '</div><div class="n">' + esc(meta.name) + '</div></div></div>' +
       '<div class="ex-main"><div class="ex-top"><span class="tagpill">' + esc(cat ? cat.name : "") + '</span><span class="tagpill grey">보종 가이드</span><span class="ex-years">청구 판정 매트릭스 16개 시나리오에 미포함 · 보종 안내</span></div>' +
       "<h3>" + esc(g.title) + "</h3>" +
       '<div class="ex-cols">' +
