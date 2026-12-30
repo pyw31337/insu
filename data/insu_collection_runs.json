@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29T22:36:39+00:00",
+ "updated_at": "2026-12-30T22:31:18+00:00",
  "runs": [
   {
    "at": "2026-12-06T03:38:34+00:00",
@@ -1269,6 +1269,185 @@
    ],
    "ok": true,
    "note": "셸 300초 제한으로 파이프라인 단계를 분할 실행(기존 체크포인트·캐시 보존). 재추출 후 build_index 재실행으로 collection_stats 동기화(truncated 507→457, 총 텍스트 762,169,515자) 뒤 사이트·커버리지·순위 재생성. 보험개발원(kidi.or.kr) 연결 실패 3건·손해보험협회 2개 호스트 해외 IP 차단은 기록만 하고 우회 안 함. 협회 콘텐츠는 재수집 결과 339→319건(보험개발원 20건 빠짐). main의 audit residual cleanup이 pretty-print했던 대형 JSON(insurer-001·compare-public·rankings 등)은 파이프라인 재생성으로 compact 형태로 돌아감."
+  },
+  {
+   "at": "2026-12-30T22:31:18+00:00",
+   "budget": 150,
+   "before": {
+    "documents": 10477,
+    "with_product": 10204,
+    "by_insurer_docs": 33,
+    "type_coverage_docs": 7475,
+    "products": 9677,
+    "versions": 27818,
+    "doc_links": 75298,
+    "product_insurers": 27,
+    "association_items": 319
+   },
+   "after": {
+    "documents": 10543,
+    "with_product": 10270,
+    "by_insurer_docs": 33,
+    "type_coverage_docs": 7513,
+    "products": 9677,
+    "versions": 27818,
+    "doc_links": 75298,
+    "product_insurers": 27,
+    "association_items": 340
+   },
+   "delta": {
+    "documents": 66,
+    "with_product": 66,
+    "by_insurer_docs": 0,
+    "type_coverage_docs": 38,
+    "products": 0,
+    "versions": 0,
+    "doc_links": 0,
+    "product_insurers": 0,
+    "association_items": 21
+   },
+   "steps": [
+    {
+     "step": "카탈로그 수집",
+     "ok": true,
+     "code": 0,
+     "seconds": 46,
+     "tail": [
+      "harvest.py 완료 · products 9677 · versions 27818 · doc_links 75298 (변동 없음, updated_at만 갱신)"
+     ]
+    },
+    {
+     "step": "원본 수집·텍스트 추출",
+     "ok": true,
+     "code": 0,
+     "seconds": 351,
+     "tail": [
+      "셸 300초 제한으로 3분할 실행(--budget 60→32 · 60→43 · 30→20, robots 제외 28·17·10) · requested 95 · ok 95 · error 0",
+      "recheck 40건 확인·변경 0 · known_urls 9421→9516 (+95)"
+     ]
+    },
+    {
+     "step": "협회·감독당국 콘텐츠 수집",
+     "ok": true,
+     "code": 0,
+     "seconds": 96,
+     "tail": [
+      "items 340(금융감독원 198·생명보험협회 102·보험개발원 20·보험연구원 20) · sources_ok 21 · sources_error 1",
+      "손해보험협회 2개 호스트 접속 실패/차단(해외 IP) — 우회 안 함"
+     ]
+    },
+    {
+     "step": "판매실적 통계 수집(생명보험협회)",
+     "ok": true,
+     "code": 0,
+     "seconds": 6,
+     "tail": [
+      "[KLIA] 기준년월 2026-10 · 저장: data/vendor/klia_sales_stats.json (36,505 bytes)"
+     ]
+    },
+    {
+     "step": "색인 재구축",
+     "ok": true,
+     "code": 0,
+     "seconds": 198,
+     "tail": [
+      "+66 새 문서(전부 policy_terms: 롯데 27·AIG 25·삼성화재 8·현대해상 6) · 색인 10,543건"
+     ]
+    },
+    {
+     "step": "잘린·깨진 원문 재추출",
+     "ok": true,
+     "code": 0,
+     "seconds": 86,
+     "tail": [
+      "15건씩 4분할 실행 · 시도 60 · 고침 53 · 나아지지 않음 7 · 원본 없음(수집 금지) 64 · truncated 457→404"
+     ]
+    },
+    {
+     "step": "색인 재구축(재추출 동기화)",
+     "ok": true,
+     "code": 0,
+     "seconds": 61,
+     "tail": [
+      "build_index 재실행으로 collection_stats 동기화 · truncated 404 · 총 텍스트 801,063,805자"
+     ]
+    },
+    {
+     "step": "보장(담보) 표 추출 — 새 문서",
+     "ok": true,
+     "code": 0,
+     "seconds": 32,
+     "tail": [
+      "200/200 처리 · 항목 85 · 오류 0 · 시간초과 0 · 저장 5924건(항목 있음 4400, 74.3%)"
+     ]
+    },
+    {
+     "step": "상품 요약 구조화(새 요약서)",
+     "ok": true,
+     "code": 0,
+     "seconds": 25,
+     "tail": [
+      "새로 계산할 문서 없음(캐시 7,703건) · 상품 요약 written 3178건"
+     ]
+    },
+    {
+     "step": "v3 사이트 데이터 재생성",
+     "ok": true,
+     "code": 0,
+     "seconds": 46,
+     "tail": [
+      "build_site_v3 완료 · 출력 data/site (meta documents 10543 · association_items 340)"
+     ]
+    },
+    {
+     "step": "보종별 커버리지 재집계(화면 상품)",
+     "ok": true,
+     "code": 0,
+     "seconds": 1,
+     "tail": [
+      "type_coverage_docs 7,475 → 7,513 (+38)"
+     ]
+    },
+    {
+     "step": "판매실적 순위 데이터 재생성",
+     "ok": true,
+     "code": 0,
+     "seconds": 0,
+     "tail": [
+      "[판매실적] 저장: data/site/rankings_products.json (39,883B)"
+     ]
+    },
+    {
+     "step": "아카이브 텍스트 업로드(R2)",
+     "ok": true,
+     "code": 0,
+     "seconds": 44,
+     "tail": [
+      "R2 업로드 완료 66/66건 · 실패 0건",
+      "R2 아카이브 검증: 원격 텍스트 9818개 · 색인 누락 0건(로컬 복구 가능 0건)"
+     ]
+    },
+    {
+     "step": "정합성 검사",
+     "ok": true,
+     "code": 0,
+     "seconds": 1,
+     "tail": [
+      "errors [] · warnings [] · documents 10543 · precedents 33 · bills 40"
+     ]
+    },
+    {
+     "step": "관측 원장 기록",
+     "ok": true,
+     "code": 0,
+     "seconds": 0,
+     "tail": [
+      "Insu observability recorded: external_fetched=393, persisted=10587, published_total=10980"
+     ]
+    }
+   ],
+   "ok": true,
+   "note": "셸 300초 제한으로 파이프라인 단계를 분할 실행(기존 체크포인트·캐시 보존). 재추출 후 build_index 재실행으로 collection_stats 동기화(truncated 457→404, 총 텍스트 801,063,805자) 뒤 사이트·커버리지·순위 재생성. 보험개발원(kidi.or.kr) 정상 수집(20건) 복귀, 손해보험협회 2개 호스트 해외 IP 차단은 기록만 하고 우회 안 함. 협회 콘텐츠 319→340건(+21, 금감원 197→198)."
   }
  ]
 }
