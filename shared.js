@@ -35,16 +35,18 @@
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
     return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
   }
+  /* 날짜 표기 — LDS §27 · docs/DATE_FORMAT.md
+   *   2026-12-28 → 2026.12.28 (월)   (긴 날짜, 요일은 실제 날짜에서 계산)
+   *   값은 데이터(YYYY-MM-DD) 그대로 두고 화면 문구만 이 함수로 만든다. */
+  var DOW_KO = ["일", "월", "화", "수", "목", "금", "토"];
   function fmtDate(s) {
-    var d = parseDate(s);
-    if (!d) return s || "";
-    return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ""));
+    if (!m) return s || "";
+    var dow = DOW_KO[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()];
+    return m[1] + "." + m[2] + "." + m[3] + " (" + dow + ")";
   }
-  /* 2026-12-28 → 2026. 12. 28. (홈 히어로 「오늘의 보험 이슈」 날짜) */
-  function dotDate(s) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || "");
-    return m ? m[1] + ". " + m[2] + ". " + m[3] + "." : "";
-  }
+  /* 홈 히어로 「오늘의 보험 이슈」 날짜 — 같은 표준(요일 포함) */
+  function dotDate(s) { return fmtDate(s); }
 
   /* ---------------- icons ---------------- */
   var IC = {
