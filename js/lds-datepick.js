@@ -8,7 +8,8 @@
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function toISO(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function parseISO(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
-  function fmt(s) { var d = parseISO(s); return d ? d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) : ''; }
+  /* LDS §27 — 선택한 날짜도 2026.12.30 (수) 로 보인다(요일은 실제 날짜에서 계산) */
+  function fmt(s) { var d = parseISO(s); return d ? d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + ' (' + WEEK[d.getDay()] + ')' : ''; }
 
   function attach(btn, input, opts) {
     if (!btn || !input) return null;
