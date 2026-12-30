@@ -1,7 +1,7 @@
 {
  "schema": "letsinsu.type_coverage.v2",
- "updated_at": "2026-12-29T22:34:51+00:00",
- "source_updated_at": "2026-12-29T22:34:50+00:00",
+ "updated_at": "2026-12-30T05:25:22+00:00",
+ "source_updated_at": "2026-12-30T05:25:21+00:00",
  "population": {
   "basis": "screen_products",
   "source": "data/site/list/all.json",
@@ -222,7 +222,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f61d4299c1b6e2b2e5b3ebbd31d10a5b8e91aefa183243e5b73d240fc006ecf2.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/39f8888ef4454d1afe9b1ddd6c8943cd.pdf",
-     "text_chars": 12709,
+     "text_chars": 20547,
      "indexed_at": "2026-12-28T22:14:04+00:00"
     },
     {
@@ -232,7 +232,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/49390d5dbe3f01107f7eb6ded633ce248700a3c9379ad2e919754a1263416c40.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/2727861406dc80146b54cb3c1fa22915.pdf",
-     "text_chars": 11146,
+     "text_chars": 18381,
      "indexed_at": "2026-12-28T22:14:03+00:00"
     },
     {
@@ -242,7 +242,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/cf7c83efa2956812b8236ac678897f58adef990f387a9367c488c48778a1980f.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/d66578765d89af254b9a586242112459.pdf",
-     "text_chars": 20348,
+     "text_chars": 42315,
      "indexed_at": "2026-12-28T22:14:00+00:00"
     },
     {
@@ -252,7 +252,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/b9b1b3ec38e86380ae7a7b0eda7cb0c10dc00ac4c4e3c768c8d8f81c5152597a.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/6956a14460df8a44b6349ec2d45e23ae.pdf",
-     "text_chars": 24510,
+     "text_chars": 47855,
      "indexed_at": "2026-12-27T22:07:03+00:00"
     },
     {
@@ -272,7 +272,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8c9558a29a0b6ffbade46eae85959dc98ee7f31d860ced6357570ff20f3f882c.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/1194bb7963371219d0353f6cb9dad5d0.pdf",
-     "text_chars": 20964,
+     "text_chars": 42788,
      "indexed_at": "2026-12-27T22:07:00+00:00"
     },
     {
@@ -282,7 +282,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/66bc8e5f3bfdd7e25a4c144822a34d4bf6b033442bf7bbaf67ee8c1f464cbcd0.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/48489ed5f6df733afc8e542e1771940b.pdf",
-     "text_chars": 20242,
+     "text_chars": 42137,
      "indexed_at": "2026-12-27T22:06:58+00:00"
     }
    ]
@@ -758,7 +758,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/9d86942ba1dbde744cf13e9ace9190fd07fcc19b94357b5f55890c955cc978ce.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/5e99f2121cfa60f8b86043c5c107de16.pdf",
-     "text_chars": 1675,
+     "text_chars": 2691,
      "indexed_at": "2026-12-22T22:22:57+00:00"
     },
     {
@@ -1000,7 +1000,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/a26d3ef963d5e480e92a77614dcc5a1dc60ffbdc99be55538342c076f7c3e6f1.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/20260810092855383.pdf",
-     "text_chars": 62498,
+     "text_chars": 161837,
      "indexed_at": "2026-12-27T22:06:36+00:00"
     },
     {
@@ -1010,7 +1010,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/9751c0bb62ee25c8692bfec4061e28ef918f165e70822f39d6644bd87536bdf0.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/20260810095346101.pdf",
-     "text_chars": 20180,
+     "text_chars": 52413,
      "indexed_at": "2026-12-27T22:06:17+00:00"
     },
     {
@@ -1020,7 +1020,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/34b2e0fd5aef7c37c88455a35f8990396a8de66c0a98f0df3ada884cdbafc729.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/20260807162640651.pdf",
-     "text_chars": 69774,
+     "text_chars": 184848,
      "indexed_at": "2026-12-27T22:06:16+00:00"
     },
     {
@@ -1030,7 +1030,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8d3ea6ed53d9d0ce2f91c0eeca34cf2c1d86687d4ead98baeb316759f5a387fd.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202603/ca5833a7f2e04ee4fd7bda75e77e9e00.pdf",
-     "text_chars": 3263,
+     "text_chars": 5054,
      "indexed_at": "2026-12-23T22:06:36+00:00"
     },
     {
@@ -1040,7 +1040,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/3b80b75909bbe9931cca6ab5ed1b80678f86fc7372af1d9627c0f1de207bea54.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202606/cd753483ef134aa9b594403139f65589.pdf",
-     "text_chars": 2896,
+     "text_chars": 4654,
      "indexed_at": "2026-12-23T22:06:30+00:00"
     },
     {
@@ -1549,7 +1549,7 @@
      "kind_label": "상품요약서",
      "text_url": null,
      "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=477962&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 10139,
+     "text_chars": 13828,
      "indexed_at": "2026-12-23T08:08:58+00:00"
     },
     {
@@ -1920,7 +1920,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/aae912ace0596252fe44fb96db311562689ea75f96ebaa1739e6559cc47e6c4f.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/3c0f1d4fba19d2e0bcf5b3b4794e72ac.pdf",
-     "text_chars": 29243,
+     "text_chars": 81365,
      "indexed_at": "2026-12-28T22:14:00+00:00"
     }
    ]
@@ -2396,7 +2396,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/af87705c6c45fff6c6bdfcfe498a828167a9d3eef14a72f5635f7b1e1c39e366.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/20260708142615617.pdf",
-     "text_chars": 152064,
+     "text_chars": 404190,
      "indexed_at": "2026-12-27T22:07:14+00:00"
     },
     {
@@ -2406,7 +2406,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/9a53b93e029543138f160b0edddbbd618e1e5158ca54494d7772d5511ebcd858.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202611/554f3b48f10dd4a1be2fb62a036bbe20.pdf",
-     "text_chars": 34865,
+     "text_chars": 85091,
      "indexed_at": "2026-12-26T22:15:24+00:00"
     },
     {
@@ -2890,7 +2890,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/04e06ba75871d5baba75d3f68068ad58774d1c1b288ff360911156aa341c6c23.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260109094509057.pdf",
-     "text_chars": 15345,
+     "text_chars": 41336,
      "indexed_at": "2026-12-29T22:16:27+00:00"
     },
     {
@@ -2900,7 +2900,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c291db2bf2e9b69cb4dfea1ed196b7021074ab8e259dd964e226f83c1a6d27ae.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/63492fe9dd5f0280d27f0558b53039f4.pdf",
-     "text_chars": 1302,
+     "text_chars": 1732,
      "indexed_at": "2026-12-23T22:06:44+00:00"
     },
     {
@@ -3184,7 +3184,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/af3a2ea78fccf072f99a287f3b97ce59b348e3563a48fdc99c7a69ea9ffc8e5e.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/20260710133149446.pdf",
-     "text_chars": 19092,
+     "text_chars": 49616,
      "indexed_at": "2026-12-28T22:16:07+00:00"
     },
     {
@@ -3194,7 +3194,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/498a9b3012aaf3b37206b112b922ad56ff8e9a3e6664868d18652d1a337c3035.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/866c73efdef80ad97e1626e526ee4801.pdf",
-     "text_chars": 65234,
+     "text_chars": 187108,
      "indexed_at": "2026-12-28T22:16:02+00:00"
     },
     {
@@ -3204,7 +3204,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/48577de098c891493d4e9eef00f1193baf1b5d96da44bd2d9ba648765068bbc7.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/457990164af53584794a93188d639ddb.pdf",
-     "text_chars": 70159,
+     "text_chars": 202476,
      "indexed_at": "2026-12-28T22:14:07+00:00"
     },
     {
@@ -3488,7 +3488,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/976c3125d21e1557775ffb0fef3ea383aa67305a6595d75d12cd225e6aee8822.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/20260929092918931.pdf",
-     "text_chars": 6411,
+     "text_chars": 8249,
      "indexed_at": "2026-12-26T22:15:59+00:00"
     },
     {
@@ -3498,7 +3498,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/df00b7b521a8e9f8c0d86de187d6c61985ba5887ba69e935bd5b497020728491.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/20260929093447438.pdf",
-     "text_chars": 7608,
+     "text_chars": 9850,
      "indexed_at": "2026-12-26T22:15:57+00:00"
     },
     {
@@ -3938,7 +3938,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/0000c5693ee7b91e18125e97157591885f2826f988eccfcbe24b0d011e9446f0.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260114142738115.pdf",
-     "text_chars": 20629,
+     "text_chars": 50591,
      "indexed_at": "2026-12-29T22:16:21+00:00"
     },
     {
@@ -3948,7 +3948,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/17b0f186edaa6da6f71cff308bd0c3da7a769e165dee02aee41d4a84229d2a10.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/679d54263745a4979f1244766dc4709e.pdf",
-     "text_chars": 18194,
+     "text_chars": 46073,
      "indexed_at": "2026-12-29T22:14:32+00:00"
     },
     {
@@ -3958,7 +3958,7 @@
      "kind_label": "상품요약서",
      "text_url": null,
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202605/d3b96d20d8f4fb64f58721d162d2bc45.pdf",
-     "text_chars": 6965,
+     "text_chars": 17867,
      "indexed_at": "2026-12-29T22:14:28+00:00"
     },
     {
@@ -3968,7 +3968,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/07cca74c4d40154ed5c33100ca2af6b9a58c5bce3c78c0ff6e2ab32613818664.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202605/9d5a42e3deadc9bc83fff71ec4de5e17.pdf",
-     "text_chars": 6945,
+     "text_chars": 17873,
      "indexed_at": "2026-12-29T22:14:18+00:00"
     },
     {
@@ -3988,7 +3988,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/453c60f1027300896badd4c81171a7a86e035e87b5ff624951f13cd475826111.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/15be5d6645e77d351f57e6b6be3f4045.pdf",
-     "text_chars": 2591,
+     "text_chars": 3811,
      "indexed_at": "2026-12-23T22:07:07+00:00"
     },
     {
@@ -3998,7 +3998,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f668185f510aaecb2ce1e65ca6fc2dcefef4055f1a6bdea208f716b9b7050d69.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/08b411efb22c52a256a7d505741ce7d8.pdf",
-     "text_chars": 2762,
+     "text_chars": 4363,
      "indexed_at": "2026-12-23T22:07:04+00:00"
     },
     {
@@ -4170,7 +4170,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/9cbbe4e3bd8eb41cb790616a307e6c8797e2216060df68820fa6eca5af2e3f5c.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260114113105749.pdf",
-     "text_chars": 12985,
+     "text_chars": 28447,
      "indexed_at": "2026-12-29T22:16:37+00:00"
     },
     {
@@ -4180,7 +4180,7 @@
      "kind_label": "상품요약서",
      "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/b295cbea6468e594a4333f4d1a40b7c17d1beb9ffc910efb99a6bad5d1a79052.txt",
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260109162940584.pdf",
-     "text_chars": 12959,
+     "text_chars": 28503,
      "indexed_at": "2026-12-29T22:16:36+00:00"
     },
     {
