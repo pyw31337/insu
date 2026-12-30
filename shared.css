@@ -1,5 +1,6 @@
 /* 렛츠인슈 v3 풀사이트 — 공용 디자인 시스템 (LDS v5.9.0 토큰 + LetsInsu 전용 컴포넌트) */
-@font-face{font-family:"Pretendard Variable";src:url("assets/fonts/PretendardVariable.woff2") format("woff2-variations");font-weight:45 920;font-style:normal;font-display:block}
+/* Pretendard Variable 은 2MB 단일 파일 자체 호스팅(@font-face) 대신 각 HTML head 에서 jsDelivr 동적 서브셋
+   CSS(unicode-range 조각, font-display:swap)를 불러온다 — lds-v2.css·렛츠 공용 방식과 같다. */
 :root{
   --bg:#ffffff; --soft:#f5f7fa; --soft2:#eef2f7;
   --ink:#08111f; --ink2:#38445a; --ink3:#66748a; --ink4:#96a2b4;
