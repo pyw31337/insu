@@ -33,4 +33,4 @@ jobs:
         # PR 에서는 새 규칙이 아직 데이터에 반영되기 전이라 값만 보여 준다
         run: python3 scripts/qa/measure_accuracy.py ${{ github.event_name == 'schedule' && '--min-precision 0.9' || '' }}
       - name: 생년월일 노출 검사 (파일:라인만 출력)     
-              run: python3 scripts/qa/check_no_birthdate.py
+        run: python3 scripts/qa/check_no_birthdate.py

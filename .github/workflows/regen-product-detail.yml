@@ -39,8 +39,10 @@ permissions:
   contents: write
 
 concurrency:
-  group: regen-product-detail-${{ github.ref }}
+  group: insu-main-writer
   cancel-in-progress: false
+  # 서로 다른 워크플로가 함께 대기해도 대기 중인 실행이 취소되지 않게 한다.
+  queue: max
 
 jobs:
   regen:
@@ -49,6 +51,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: 대기 중 갱신된 최신 브랜치 반영
+        run: git pull --ff-only --no-tags origin "$GITHUB_REF_NAME"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -104,4 +108,4 @@ jobs:
           fi
           git diff --cached --stat | tail -5
           git commit -m "data: 상품 요약·가입 스펙·담보표 재생성 (요약서 원문 기준)"
-          git push origin HEAD:${{ github.ref_name }}
+          bash scripts/ci/push_retry.sh "$GITHUB_REF_NAME" --product-shells
