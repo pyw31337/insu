@@ -2,7 +2,7 @@
 """렛츠인슈 일일 갭 큐 보강 스크립트 (매일 04:00 KST).
 
 허브가 발행하는 소유자별 미해결 큐:
-  https://pyw31337.github.io/lets/data/gap-queue/by-owner/insu.json
+  https://pyw31337.github.io/lets-sdk/data/gap-queue/by-owner/insu.json
 
 동작:
   1. 큐 파일이 아직 없으면(HTTP 404 등) 아무것도 건드리지 않고 성공(exit 0)으로 건너뛴다.
@@ -28,7 +28,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_ledger  # noqa: E402
 
 KST = datetime.timezone(datetime.timedelta(hours=9))
-DEFAULT_QUEUE_URL = "https://pyw31337.github.io/lets/data/gap-queue/by-owner/insu.json"
+DEFAULT_QUEUE_URL = "https://pyw31337.github.io/lets-sdk/data/gap-queue/by-owner/insu.json"
 
 KIND_TO_SHARD_DIR = {
     "insu_product": "product",

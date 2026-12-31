@@ -1,6 +1,6 @@
 // 평문 링크화: 정확 1건 상세, 동명 검색, 모호 평문(SDK 규칙)
 (function(){
- var SDK='https://pyw31337.github.io/lets/sdk/lets-entity.js?v=20261230';
+ var SDK='https://pyw31337.github.io/lets-sdk/sdk/lets-entity.js?v=20261230';
  var RULES=[['[data-insurer],.insurer-name,.company-name','insu_insurer'],['[data-product],.product-name','insu_product']];
  var NAMES={insu_insurer:['NH농협손해보험','NH농협생명','KB손해보험','DB손해보험','한화손해보험','롯데손해보험','하나손해보험','캐롯손해보험','악사손해보험','미래에셋생명','푸본현대생명','IBK연금보험','신한라이프','KB라이프','메트라이프','처브라이프','라이나생명','ABL생명','AIA생명','IM라이프','KDB생명','삼성생명','한화생명','교보생명','동양생명','흥국생명','DB생명','하나생명','삼성화재','현대해상','메리츠화재','흥국화재','MG손해보험']};
  var INLINE={SPAN:1,A:1,B:1,STRONG:1,EM:1,I:1,SMALL:1,MARK:1,U:1,ABBR:1,CITE:1};
