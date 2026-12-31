@@ -85,12 +85,33 @@
 
   var memCache = Object.create(null);
   var pending = Object.create(null);
+  var NEGATIVE_TTL_MS = 10 * 60 * 1000;
+
+  function isData(value) {
+    return value !== null && typeof value === "object" && !Array.isArray(value);
+  }
+
+  function isFailure(value) {
+    return !isData(value) || value.__insuLawFetchFailure === true;
+  }
+
+  function sessionRemove(key) {
+    try {
+      if (typeof sessionStorage !== "undefined") sessionStorage.removeItem(CACHE_PREFIX + key);
+    } catch (e) {}
+  }
 
   function sessionGet(key) {
     try {
       if (typeof sessionStorage === "undefined") return undefined;
       var raw = sessionStorage.getItem(CACHE_PREFIX + key);
-      return raw === null ? undefined : JSON.parse(raw);
+      if (raw === null) return undefined;
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
+        sessionRemove(key);
+        return undefined;
+      }
     } catch (e) {
       return undefined;
     }
@@ -104,37 +125,72 @@
     } catch (e) {}
   }
 
+  function cacheValue(entry) {
+    if (entry === undefined) return undefined;
+    if (!isFailure(entry)) return entry;
+    /* 이전 버전이 저장한 시각 없는 null은 만료로 처리한다. */
+    if (!entry || typeof entry.failed_at !== "number" || !isFinite(entry.failed_at)) return undefined;
+    var age = Date.now() - entry.failed_at;
+    if (age < 0 || age >= NEGATIVE_TTL_MS) return undefined;
+    return null;
+  }
+
+  function readCache(key) {
+    if (key in memCache) {
+      var mem = cacheValue(memCache[key]);
+      if (mem !== undefined) return mem;
+      delete memCache[key];
+    }
+    var stored = sessionGet(key);
+    if (stored === undefined) return undefined;
+    var value = cacheValue(stored);
+    if (value === undefined) {
+      sessionRemove(key);
+      return undefined;
+    }
+    memCache[key] = stored;
+    return value;
+  }
+
   function fetchJsonSafe(url, fetcher) {
     var fn = fetcher || (typeof fetch === "function" ? function (u) { return fetch(u, { credentials: "omit" }); } : null);
     if (!fn) return Promise.resolve(null);
     return Promise.resolve().then(function () { return fn(url); }).then(function (resp) {
       if (!resp || !resp.ok) return null;
       return resp.json().catch(function () { return null; });
+    }).then(function (data) {
+      return isFailure(data) ? null : data;
     }).catch(function () {
       return null;
     });
   }
 
-  function loadIndex(opts) {
-    var base = ((opts && opts.lawBase) || DEFAULT_LAW_BASE).replace(/\/+$/, "") + "/";
-    var key = "idx:" + base;
+  function loadCached(key, url, opts) {
     if (!opts || !opts.noCache) {
-      if (key in memCache) return Promise.resolve(memCache[key]);
-      var cached = sessionGet(key);
-      if (cached !== undefined) {
-        memCache[key] = cached;
-        return Promise.resolve(cached);
-      }
+      var cached = readCache(key);
+      if (cached !== undefined) return Promise.resolve(cached);
     }
     if (!pending[key]) {
-      pending[key] = fetchJsonSafe(base + "ledger/index.json", opts && opts.fetch).then(function (data) {
-        memCache[key] = data;
-        if (!opts || !opts.noCache) sessionSet(key, data);
+      pending[key] = fetchJsonSafe(url, opts && opts.fetch).then(function (data) {
+        if (!opts || !opts.noCache) {
+          var entry = data === null ? { __insuLawFetchFailure: true, failed_at: Date.now() } : data;
+          memCache[key] = entry;
+          sessionSet(key, entry);
+        } else if (data !== null) {
+          memCache[key] = data;
+        } else if ((key in memCache) && isData(memCache[key]) && isFailure(memCache[key])) {
+          delete memCache[key];
+        }
         delete pending[key];
         return data;
       });
     }
     return pending[key];
+  }
+
+  function loadIndex(opts) {
+    var base = ((opts && opts.lawBase) || DEFAULT_LAW_BASE).replace(/\/+$/, "") + "/";
+    return loadCached("idx:" + base, base + "ledger/index.json", opts);
   }
 
   function loadShard(kind, shard, opts) {
@@ -144,24 +200,7 @@
       var tpl = kindMeta && kindMeta.shard_template;
       if (!tpl) return null;
       var url = base + String(tpl).replace(/^\/+/, "").replace("{shard}", shard);
-      var key = "sh:" + url;
-      if (!opts || !opts.noCache) {
-        if (key in memCache) return memCache[key];
-        var cached = sessionGet(key);
-        if (cached !== undefined) {
-          memCache[key] = cached;
-          return cached;
-        }
-      }
-      if (!pending[key]) {
-        pending[key] = fetchJsonSafe(url, opts && opts.fetch).then(function (data) {
-          memCache[key] = data;
-          if (!opts || !opts.noCache) sessionSet(key, data);
-          delete pending[key];
-          return data;
-        });
-      }
-      return pending[key];
+      return loadCached("sh:" + url, url, opts);
     });
   }
 

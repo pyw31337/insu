@@ -88,3 +88,140 @@ test("extractStatutes and extractCaseNo find expected references", () => {
     ["약관의 규제에 관한 법률", "상법"]
   );
 });
+
+function setupCacheTest(t) {
+  const savedStorage = Object.getOwnPropertyDescriptor(globalThis, "sessionStorage");
+  const originalNow = Date.now;
+  const store = new Map();
+  const storage = {
+    getItem: key => store.has(key) ? store.get(key) : null,
+    setItem: (key, value) => store.set(key, String(value)),
+    removeItem: key => store.delete(key)
+  };
+  Object.defineProperty(globalThis, "sessionStorage", { value: storage, configurable: true, writable: true });
+  let now = 1800000000000;
+  Date.now = () => now;
+  const modulePath = require.resolve("../js/law-ledger-link.js");
+  const reload = () => {
+    delete require.cache[modulePath];
+    return require(modulePath);
+  };
+  let api = reload();
+
+  const base = "https://pyw31337.github.io/law/";
+  const caseNo = "2023다250746";
+  const indexKey = "insu.law.ledger.v1.idx:" + base;
+  const shardKey = "insu.law.ledger.v1.sh:" + base + "ledger/name-shards/precedent/" + api.shardOf(caseNo) + ".json";
+  const state = { indexFailure: null, shardFailure: null, calls: { index: 0, shard: 0 } };
+
+  async function mockFetch(url) {
+    const type = url.endsWith("ledger/index.json") ? "index" : "shard";
+    state.calls[type]++;
+    const failure = type === "index" ? state.indexFailure : state.shardFailure;
+    if (failure === "404") return { ok: false, status: 404, json: async () => ({}) };
+    if (failure === "network") throw new Error("network error");
+    if (failure === "json") return { ok: true, json: async () => { throw new SyntaxError("invalid JSON"); } };
+    if (failure === "null") return { ok: true, json: async () => null };
+    return {
+      ok: true,
+      json: async () => type === "index"
+        ? { kinds: { precedent: { shard_template: "ledger/name-shards/precedent/{shard}.json", buckets: 256 } } }
+        : { [caseNo]: [{ id: "601234", y: "2025", t: "prec" }] }
+    };
+  }
+
+  t.after(() => {
+    Date.now = originalNow;
+    api.clearCache();
+    delete require.cache[modulePath];
+    require(modulePath);
+    if (savedStorage) Object.defineProperty(globalThis, "sessionStorage", savedStorage);
+    else delete globalThis.sessionStorage;
+  });
+
+  return {
+    store, storage, indexKey, shardKey, state,
+    resolve: () => api.resolve("precedent", caseNo, { fetch: mockFetch }),
+    reload: () => { api = reload(); },
+    advance: ms => { now += ms; },
+    now: () => now
+  };
+}
+
+for (const type of ["index", "shard"]) {
+  for (const failure of ["404", "network", "json", "null"]) {
+    test(type + " " + failure + " failure is retried after 10 minutes", async t => {
+      const h = setupCacheTest(t);
+      h.state[type + "Failure"] = failure;
+      assert.equal((await h.resolve()).ok, false);
+      const key = type === "index" ? h.indexKey : h.shardKey;
+      assert.equal(JSON.parse(h.storage.getItem(key)).failed_at, h.now());
+
+      h.state[type + "Failure"] = null;
+      h.advance(10 * 60 * 1000 - 1);
+      assert.equal((await h.resolve()).ok, false);
+      assert.equal(h.state.calls[type], 1);
+
+      h.advance(1);
+      const recovered = await h.resolve();
+      assert.equal(recovered.ok, true);
+      assert.equal(h.state.calls[type], 2);
+      assert.equal(JSON.parse(h.storage.getItem(key)).__insuLawFetchFailure, undefined);
+    });
+  }
+
+  test(type + " negative session cache expires across page reloads", async t => {
+    const h = setupCacheTest(t);
+    h.state[type + "Failure"] = "404";
+    assert.equal((await h.resolve()).ok, false);
+    h.state[type + "Failure"] = null;
+
+    h.reload();
+    h.advance(9 * 60 * 1000);
+    assert.equal((await h.resolve()).ok, false);
+    assert.equal(h.state.calls[type], 1);
+
+    h.advance(60 * 1000);
+    assert.equal((await h.resolve()).ok, true);
+    assert.equal(h.state.calls[type], 2);
+
+    h.state[type + "Failure"] = "404";
+    h.storage.setItem(type === "index" ? h.indexKey : h.shardKey, JSON.stringify({
+      __insuLawFetchFailure: true, failed_at: h.now() - 10 * 60 * 1000
+    }));
+    h.reload();
+    h.state[type + "Failure"] = null;
+    assert.equal((await h.resolve()).ok, true);
+    assert.equal(h.state.calls[type], 3);
+  });
+
+  test(type + " legacy null session entry is ignored", async t => {
+    const h = setupCacheTest(t);
+    const key = type === "index" ? h.indexKey : h.shardKey;
+    if (type === "shard") {
+      assert.equal((await h.resolve()).ok, true);
+      h.reload();
+    }
+    h.storage.setItem(key, "null");
+    const before = h.state.calls[type];
+    assert.equal((await h.resolve()).ok, true);
+    assert.equal(h.state.calls[type], before + 1);
+    assert.notEqual(h.storage.getItem(key), "null");
+  });
+}
+
+test("successful index and shard results remain cached in memory and sessionStorage", async t => {
+  const h = setupCacheTest(t);
+  assert.equal((await h.resolve()).ok, true);
+  assert.deepEqual(h.state.calls, { index: 1, shard: 1 });
+
+  h.state.indexFailure = "404";
+  h.state.shardFailure = "404";
+  h.advance(24 * 60 * 60 * 1000);
+  assert.equal((await h.resolve()).ok, true);
+  h.reload();
+  assert.equal((await h.resolve()).ok, true);
+  assert.deepEqual(h.state.calls, { index: 1, shard: 1 });
+  assert.ok(JSON.parse(h.storage.getItem(h.indexKey)).kinds.precedent);
+  assert.equal(JSON.parse(h.storage.getItem(h.shardKey))["2023다250746"][0].id, "601234");
+});
