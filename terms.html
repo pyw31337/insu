@@ -78,6 +78,7 @@
         <!-- step 1 -->
         <div class="pstep active" id="step1">
           <div class="sh"><span class="no">1</span><b>보험사 선택</b><span id="s1state">33곳 중 선택</span></div>
+          <div id="insurerPeopleHost"></div>
           <div class="field" style="margin-bottom:10px">
             <span id="insSearchIc"></span>
             <input id="insSearch" type="search" placeholder="보험사 검색 — 삼성화재, 현대해상, 흥국화재" aria-label="보험사 검색">
@@ -151,6 +152,7 @@
 
 <script src="data.js?v=20261231"></script>
 <script src="shared.js?v=20261231"></script>
+<script src="js/insurer-people-link.js?v=20261231"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   var V3 = INSU.v3, esc = LI.esc, fmt = LI.fmt, $ = LI.$, $$ = LI.$$;
@@ -305,6 +307,11 @@ document.addEventListener("DOMContentLoaded", function () {
     $("#step2").classList.toggle("active", !!selIns && !selProd); $("#step2").classList.toggle("done", !!selProd);
     $("#step3").classList.toggle("active", !!selProd); $("#step3").classList.toggle("done", false);
     $("#s1state").textContent = selIns ? selIns : "33곳 중 선택";
+    if (window.InsuPeopleLink) {
+      var peopleName = selIns || (typeof qIns !== "undefined" ? qIns : null);
+      var peopleIns = peopleName && insByName[peopleName];
+      InsuPeopleLink.render($("#insurerPeopleHost"), peopleIns && peopleIns.id ? peopleIns.id : null, peopleName || null, { block: true, prefix: peopleName ? peopleName + " · " : "" });
+    }
     $("#s2state").textContent = selProd ? prodByK[selProd].n.slice(0, 22) + (prodByK[selProd].n.length > 22 ? "…" : "") : (selIns ? selIns + " 상품 " + (insCount[selIns] || 0) + "개" : "보험사를 먼저 고르세요");
     $("#s3state").textContent = selProd ? "선택: " + dateStr() : "상품을 먼저 고르세요";
   }
@@ -350,6 +357,6 @@ document.addEventListener("DOMContentLoaded", function () {
   }).join("");
 });
 </script>
-<script src="js/plain-linkify.js" defer></script>
+<script src="js/plain-linkify.js?v=20261231" defer></script>
 </body>
 </html>

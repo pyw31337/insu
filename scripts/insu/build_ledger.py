@@ -212,6 +212,12 @@ def build_insurer_shards(root: pathlib.Path) -> tuple[int, dict[str, dict[str, l
             "stock_code": item.get("stock_code"),
             "asset_symbol": item.get("asset_symbol"),
             "people_org_id": item.get("people_org_id"),
+            "people_url": (
+                "https://pyw31337.github.io/people/org.html?id=" + item["people_org_id"]
+                if isinstance(item.get("people_org_id"), str)
+                and re.fullmatch(r"org-[0-9a-f]{12}", item["people_org_id"])
+                else None
+            ),
         }
         if item.get("holding_company"):
             hc = item["holding_company"]
