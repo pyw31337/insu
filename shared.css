@@ -883,3 +883,10 @@ img[src*="assets/symbols/insurer-"],img[src*="assets/brands/"]{background:#e8edf
 .my-pill .av svg{display:block}
 /* 렛츠 통합 로그인 SDK 가 자체으로 넣는 검색 단추 — 렛츠인슈 헤더의 검색(#btnSearch)과 중복이라 감춘다 */
 .lauth-searchbtn,.lauth-btn.lauth-searchbtn{display:none!important}
+
+/* 렛츠 원장 인라인 링크 (ledger-link-contract §4 + lets-ui-standards) */
+.lds-entity{color:var(--acc-d,#124aad);text-decoration:none;border-bottom:1px solid rgba(18,74,173,.35);overflow-wrap:anywhere;word-break:break-word;transition:border-color .15s,color .15s}
+.lds-entity:hover{border-bottom-color:currentColor}
+.law-refs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;color:var(--ink3);margin-top:4px;overflow-wrap:anywhere}
+.law-ref{overflow-wrap:anywhere}
+@media (hover:none){.lds-entity:hover{border-bottom-color:rgba(18,74,173,.35)}}

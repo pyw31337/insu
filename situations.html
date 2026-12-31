@@ -33,7 +33,7 @@
 <!-- Pretendard Variable 동적 서브셋(unicode-range, font-display:swap) — 2MB 단일 폰트 자체 호스팅 대체 (렛츠 공용 방식) -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="shared.css?v=20261231">
+<link rel="stylesheet" href="shared.css?v=20261231b">
 </head>
 <body data-page="situations">
 <div id="siteHeader"></div>
@@ -130,6 +130,7 @@
 
 <script src="data.js?v=20261231"></script>
 <script src="shared.js?v=20261231"></script>
+<script src="js/law-ledger-link.js?v=20261231"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   var V3 = INSU.v3, esc = LI.esc, fmt = LI.fmt, $ = LI.$, $$ = LI.$$;
@@ -293,12 +294,20 @@ document.addEventListener("DOMContentLoaded", function () {
         '<h3>' + esc(c.title) + '</h3>' +
         (open ? '<p style="display:block;-webkit-line-clamp:unset">' + esc(c.body) + (c.holding ? '<br><br><b>' + esc(c.holding) + '</b>' : '') + '</p>'
               : '<p>' + esc(c.body) + '</p>') +
+        (function () {
+          var sts = window.InsuLawLink ? InsuLawLink.extractStatutes(c.title + " " + c.body + " " + c.holding) : [];
+          if (!sts.length) return "";
+          return '<div class="law-refs"><span>근거 법령:</span> ' + sts.map(function (st) {
+            return '<span class="law-ref" data-law-kind="statute" data-law-ref="' + esc(st) + '">' + esc(st) + '</span>';
+          }).join(" · ") + '</div>';
+        })() +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto">' +
-        '<span style="font-size:11.5px;color:var(--ink3);font-weight:600">' + esc(c.src) + (c.no ? " · " + esc(c.no) : "") + '</span>' +
+        '<span style="font-size:11.5px;color:var(--ink3);font-weight:600;overflow-wrap:anywhere">' + esc(c.src) + (c.no ? " · " + (window.InsuLawLink && InsuLawLink.extractCaseNo(c.no) ? '<span class="law-ref" data-law-kind="precedent" data-law-ref="' + esc(InsuLawLink.extractCaseNo(c.no)) + '">' + esc(c.no) + '</span>' : esc(c.no)) : "") + '</span>' +
         '<span style="display:flex;gap:8px;align-items:center"><button class="btn sm ghost" type="button" data-toggle="' + c._i + '">' + (open ? "접기" : "자세히") + '</button>' +
         (c.law_url ? '<a class="btn sm" href="' + esc(c.law_url) + '" target="_blank" rel="noopener">렛츠로 판례 ' + LI.icon("arrow", 13) + '</a>' : '') +
         (c.url ? '<a class="btn sm" href="' + esc(c.url) + '" target="_blank" rel="noopener">원문 ' + LI.icon("ext", 13) + '</a>' : '') + '</span></div></article>';
     }).join("");
+    if (window.InsuLawLink) InsuLawLink.enhanceRoot($("#caseList"));
   }
   $("#caseTypes").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-type]"); if (!b) return;
