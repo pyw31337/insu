@@ -1,22 +1,22 @@
 {
  "schema": "letsinsu.products_index.v1",
- "updated_at": "2026-12-31T07:13:07+09:00",
+ "updated_at": "2027-01-01T07:14:11+09:00",
  "counts": {
   "insurers": 27,
-  "products": 9677,
-  "versions": 27818,
-  "documents": 75298
+  "products": 9682,
+  "versions": 27842,
+  "documents": 75338
  },
  "insurers": [
   {
    "id": "insurer-001",
    "insurer": "삼성화재",
-   "products": 2912,
-   "versions": 9667,
-   "documents": 27585,
+   "products": 2917,
+   "versions": 9683,
+   "documents": 27601,
    "sale_status": {
     "판매중": 328,
-    "판매중지": 9339
+    "판매중지": 9355
    },
    "sources": [
     "삼성화재 상품공시실"
@@ -100,11 +100,11 @@
    "id": "insurer-011",
    "insurer": "AIG손해보험",
    "products": 669,
-   "versions": 2031,
-   "documents": 5901,
+   "versions": 2039,
+   "documents": 5925,
    "sale_status": {
     "판매중": 70,
-    "판매중지": 1961
+    "판매중지": 1969
    },
    "sources": [
     "AIG손해보험 상품공시 API"

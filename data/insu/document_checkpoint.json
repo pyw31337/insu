@@ -82045,5 +82045,959 @@
   "etag": null,
   "last_modified": null,
   "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202605/a74381c40d138352d2851cc777d5fc7f.pdf": {
+  "sha256": "da855d6bbf36b0720c722c6362540f208408642f7db5536cdbdfb79cdf179b9c",
+  "status": "ok",
+  "bytes": 59544,
+  "at": "2026-12-31T22:15:18+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/25_20250630_yak.pdf": {
+  "sha256": "0d887d13ec76b96b505fe3e62d310049ea5ddca86275f120eeb170846903b0ff",
+  "status": "ok",
+  "bytes": 1774270,
+  "at": "2026-12-31T22:15:24+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/long/2026/12/ZPB453010_0_20270101_file1.pdf": {
+  "sha256": "31e519b0da89d0e37722c35f5e30873db7cdd497b199cac07f8c750068269e0a",
+  "status": "ok",
+  "bytes": 2829122,
+  "at": "2026-12-31T22:15:25+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/long/2026/12/ZPB477010_0_20270101_file1.pdf": {
+  "sha256": "a95392d84f9d3e629a08a8e42c6ee27d261d81536e68c751996e95e3998ff9bb",
+  "status": "ok",
+  "bytes": 2822786,
+  "at": "2026-12-31T22:15:26+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/25_20250901_yak.pdf": {
+  "sha256": "4169988bde9fdc0b5db7d31fb2c5f3e3b1370f14490a3aee1f342de8ba54ad7a",
+  "status": "ok",
+  "bytes": 1893626,
+  "at": "2026-12-31T22:15:27+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=531319&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "9abbd287cb77e6d391d08489000fe3f77cb8f80dce87d9257d3e6ef1aaf2b8ad",
+  "status": "ok",
+  "bytes": 6421355,
+  "at": "2026-12-31T22:15:32+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/long/2026/12/ZPB479010_0_20270101_file1.pdf": {
+  "sha256": "6bc9b6ab50a79d146525df78eb2ff27658a8e091e0517c61ca77203d68b21687",
+  "status": "ok",
+  "bytes": 2804735,
+  "at": "2026-12-31T22:15:33+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=531322&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "a1e428be921de3cbc1a353444a7a4978e841dd91ba8f217b500f16ca269df75b",
+  "status": "ok",
+  "bytes": 6928074,
+  "at": "2026-12-31T22:15:34+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/28_20250101_yak.pdf": {
+  "sha256": "5c3f403074cee91f83e4f53494a34ec9541a235a5a8a6d17bd27f33ac9cd88e0",
+  "status": "ok",
+  "bytes": 4350524,
+  "at": "2026-12-31T22:15:36+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202604/20260430173534085.pdf": {
+  "sha256": "32e036adfd58fc7cb41ad11f7b53d01151ccc88099759cabd712c544b12d2fda",
+  "status": "ok",
+  "bytes": 4302604,
+  "at": "2026-12-31T22:15:38+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202604/20260430173542555.pdf": {
+  "sha256": "32e036adfd58fc7cb41ad11f7b53d01151ccc88099759cabd712c544b12d2fda",
+  "status": "ok",
+  "bytes": 4302604,
+  "at": "2026-12-31T22:15:38+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/long/2026/12/ZPB447010_0_20270101_file1.pdf": {
+  "sha256": "1923f88b3ff7624d7d994f63c55f03f41fa4330967b5c512000d7002fe8fa5e0",
+  "status": "ok",
+  "bytes": 2886156,
+  "at": "2026-12-31T22:15:40+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/28_20250401_yak.pdf": {
+  "sha256": "c8587ead4afee07c505bff2ab0ca465401d597d8eaf2133adcdab3630420e385",
+  "status": "ok",
+  "bytes": 4273233,
+  "at": "2026-12-31T22:15:42+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/long/2026/12/ZPB448010_0_20270101_file1.pdf": {
+  "sha256": "a619791a126daa8234dcb3cb5eb1d8c12c759bee0b9c7adba5f96e1acecf4a25",
+  "status": "ok",
+  "bytes": 2887329,
+  "at": "2026-12-31T22:15:45+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202604/20260430171151336.pdf": {
+  "sha256": "41078d0158dd47eb86871bdb3dafd248a5b27714dec6fff1bc55687e21a29ab3",
+  "status": "ok",
+  "bytes": 4300576,
+  "at": "2026-12-31T22:15:45+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=531327&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "98d246b4601bb0f5c2302d5bfe8adbbe94c4f3dff4964563bbb1b572b3fc8ea9",
+  "status": "ok",
+  "bytes": 9930136,
+  "at": "2026-12-31T22:15:48+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=531334&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "a228a8b846d5510865bc8fbed970f629919a7e009d38e36e2ec9d213248f1542",
+  "status": "ok",
+  "bytes": 6041038,
+  "at": "2026-12-31T22:15:48+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/28_20250630_yak.pdf": {
+  "sha256": "1099e94dc1e3bf9901dffb40d9101244f78a9a83b6895f05e1491a0bd485aea7",
+  "status": "ok",
+  "bytes": 4277719,
+  "at": "2026-12-31T22:15:49+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202603/20260331171710187.pdf": {
+  "sha256": "b805014b19329677c7dc8419b85768032eb991ceeb501230e43aa00112cea571",
+  "status": "ok",
+  "bytes": 68992,
+  "at": "2026-12-31T22:15:49+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202604/20260430171200892.pdf": {
+  "sha256": "41078d0158dd47eb86871bdb3dafd248a5b27714dec6fff1bc55687e21a29ab3",
+  "status": "ok",
+  "bytes": 4300576,
+  "at": "2026-12-31T22:15:51+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/long/2026/12/ZPB449010_0_20270101_file1.pdf": {
+  "sha256": "849def34e94bf057eda77142f905afb522bf65b983cb817544df61c43d6f2ff5",
+  "status": "ok",
+  "bytes": 2887329,
+  "at": "2026-12-31T22:15:51+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/28_20250822_yak.pdf": {
+  "sha256": "1af131388d61bd0f66e82943530eb46e62e83f18ffc96cdd928adbeadc4ff8b1",
+  "status": "ok",
+  "bytes": 4397124,
+  "at": "2026-12-31T22:15:52+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260114134804791.pdf": {
+  "sha256": "bb7840c8b0c9e862a82192bdb0b4188e7e0a0a4e97255b16dd54b7f4823ba753",
+  "status": "ok",
+  "bytes": 228975,
+  "at": "2026-12-31T22:15:53+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/28_20250901_yak.pdf": {
+  "sha256": "fcded01369edd4f730ea7f6205b5ed74d8c5a79afb74ea60db9f6b85e3627101",
+  "status": "ok",
+  "bytes": 4219731,
+  "at": "2026-12-31T22:15:54+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=531286&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "64707617de69079bd1b196da070a0c2338305276613de8098d4d45199fe92a6b",
+  "status": "ok",
+  "bytes": 6372091,
+  "at": "2026-12-31T22:15:56+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260114140101998.pdf": {
+  "sha256": "9f8e8a33763efd374ab2dca46fc20bd78c526e69df1cb62f25e4c6a6b152ead8",
+  "status": "ok",
+  "bytes": 228975,
+  "at": "2026-12-31T22:15:57+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/30_20250101_yak.pdf": {
+  "sha256": "168302dc54405075c76c0950f3932a80f37f174dbdc16e63c0b0e8d99a4719c8",
+  "status": "ok",
+  "bytes": 876780,
+  "at": "2026-12-31T22:15:58+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/long/2026/12/ZPY011010_0_20270101_file1.pdf": {
+  "sha256": "268bcc10bcd52e1b303b9409245dde657bc50145ea4d543557ef865a9d9fbb04",
+  "status": "ok",
+  "bytes": 2750459,
+  "at": "2026-12-31T22:15:58+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=531289&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "64707617de69079bd1b196da070a0c2338305276613de8098d4d45199fe92a6b",
+  "status": "ok",
+  "bytes": 6372091,
+  "at": "2026-12-31T22:16:03+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260109095156269.pdf": {
+  "sha256": "c354d2169c5996ebb3e1a10a24c8358fc179c9faab1153391c8914fa752a86e2",
+  "status": "ok",
+  "bytes": 140615,
+  "at": "2026-12-31T22:16:05+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/long/2026/12/ZPY010010_0_20270101_file1.pdf": {
+  "sha256": "08b2fb32a893e40bcd5dcb5d26bad8b2926f2792119426073af31e406a5ec94d",
+  "status": "ok",
+  "bytes": 2782056,
+  "at": "2026-12-31T22:16:06+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/30_20250401_yak.pdf": {
+  "sha256": "7050aee855a3423c41d614f964dbb9c12780ef18fe8a6c18de01f0fa51057223",
+  "status": "ok",
+  "bytes": 872870,
+  "at": "2026-12-31T22:16:06+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=531292&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "64707617de69079bd1b196da070a0c2338305276613de8098d4d45199fe92a6b",
+  "status": "ok",
+  "bytes": 6372091,
+  "at": "2026-12-31T22:16:06+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/long/2026/12/ZPB450010_0_20270101_file1.pdf": {
+  "sha256": "f2d818821053548794fb814113080f5d5ee6fbcb50672ae40c3d8830cc3e34cc",
+  "status": "ok",
+  "bytes": 2887329,
+  "at": "2026-12-31T22:16:07+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260113160049300.pdf": {
+  "sha256": "d2474d0110626df6590557d870cebba677cfa25732ff8e3bf63aa163075c9dca",
+  "status": "ok",
+  "bytes": 168889,
+  "at": "2026-12-31T22:16:07+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/30_20250404_yak.pdf": {
+  "sha256": "43a87221c9913fc1b85bc93ab467fe3f21118fcb58a32c2184e1886d5964a15c",
+  "status": "ok",
+  "bytes": 872870,
+  "at": "2026-12-31T22:16:08+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=531295&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "784213d3ba5df35135c6bfe33376e14b9aeea1e4ffb95b97d4664a96edeed2f5",
+  "status": "ok",
+  "bytes": 6361531,
+  "at": "2026-12-31T22:16:09+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260114134641954.pdf": {
+  "sha256": "bda0348001bda1cf19ec8b686752ccd20ab3ba13d34cb11c317001ac2715357a",
+  "status": "ok",
+  "bytes": 191278,
+  "at": "2026-12-31T22:16:10+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/long/2026/12/ZPB215140_0_20270101_file1.pdf": {
+  "sha256": "f90ab7b79f63e830acc7054f590efea83ff130d9c0e3b9d6d68bdd594aedd5b7",
+  "status": "ok",
+  "bytes": 1869626,
+  "at": "2026-12-31T22:16:10+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=293518&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "7b7ed12ca13e773f11dc5b611401e57d4e6e3d163f442ad299d4c47446100c07",
+  "status": "ok",
+  "bytes": 5223863,
+  "at": "2026-12-31T22:16:11+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/long/2026/12/ZPB252110_0_20270101_file1.pdf": {
+  "sha256": "79ffad878fdbddec87d76399addc6c03b341f213c028523223bdec8c01915db3",
+  "status": "ok",
+  "bytes": 1861619,
+  "at": "2026-12-31T22:16:15+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=278402&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "f103c6d9b4d97d02d5b7163af8e4b14bf719c24f212e821d8815694a1226b10b",
+  "status": "ok",
+  "bytes": 5193540,
+  "at": "2026-12-31T22:16:22+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=316466&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "917c4f2d8577aa767e9b1bf6fcb3b03fe57486fc8ec20d44572d92418dd0b33d",
+  "status": "ok",
+  "bytes": 7185401,
+  "at": "2026-12-31T22:16:27+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202603/20260331171340910.pdf": {
+  "sha256": "d804f59dcdbe36e8f74280c60d589a8bc46efca08313dc7351b2c49ccc1b2620",
+  "status": "ok",
+  "bytes": 52442,
+  "at": "2026-12-31T22:17:16+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/long/2026/12/ZPB454020_0_20270101_file1.pdf": {
+  "sha256": "2bce8ae89f04468c063e4717b9b5e64f86ad975ee98b7a033badb28c5aca38c7",
+  "status": "ok",
+  "bytes": 1880618,
+  "at": "2026-12-31T22:17:20+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/30_20250630_yak.pdf": {
+  "sha256": "447db2514c6b4ce959ace55d2ce26ff56abaff17bfd33abe7a185e8b433dd4fc",
+  "status": "ok",
+  "bytes": 881037,
+  "at": "2026-12-31T22:17:20+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/long/2026/12/ZPB167210_0_20270101_file1.pdf": {
+  "sha256": "49604954979cf05feb91e16b0005f96e6c5c2053d34f021c19215f696981cc5c",
+  "status": "ok",
+  "bytes": 2342188,
+  "at": "2026-12-31T22:17:21+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/30_20250901_yak.pdf": {
+  "sha256": "edd558ce9ebb95998169644291d11b22082967bb76077cbf224d5179a0071f49",
+  "status": "ok",
+  "bytes": 968160,
+  "at": "2026-12-31T22:17:22+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/31_20250101_yak.pdf": {
+  "sha256": "bb9c6e049dbfd67149912445c1a4c8f86a63cef9dc03404901f3a337ffd4a77b",
+  "status": "ok",
+  "bytes": 1466522,
+  "at": "2026-12-31T22:17:25+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/long/2026/12/ZPB451020_0_20270101_file1.pdf": {
+  "sha256": "8450c97afb7fcc48fcb47bbcd45baefe18c8760e26b0fa697276f549a604d91b",
+  "status": "ok",
+  "bytes": 2317115,
+  "at": "2026-12-31T22:17:26+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=293523&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "3c23f475a87a3a24c80937ef822dca2504d169dd9f6dc80d0b5a7ca9cd1fd67f",
+  "status": "ok",
+  "bytes": 7054124,
+  "at": "2026-12-31T22:17:31+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/80366799bed38ee3df1a759790c68eff.pdf": {
+  "sha256": "82b90deff5ada2eae8ef770f9f0ed155870e13cf9fb183a5c42d8b3e8d103564",
+  "status": "ok",
+  "bytes": 9154305,
+  "at": "2026-12-31T22:17:33+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/long/2026/12/ZPB452010_0_20270101_file1.pdf": {
+  "sha256": "73a8922d35c0b2ea8e33b496cd7a4ccecde21116f8cab62059ac8ccd0a083a56",
+  "status": "ok",
+  "bytes": 2828214,
+  "at": "2026-12-31T22:17:33+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/31_20250401_yak.pdf": {
+  "sha256": "1b909ee900637218e31e7efd65342a675244a0778ff435ba883aa14545091e86",
+  "status": "ok",
+  "bytes": 1333012,
+  "at": "2026-12-31T22:17:34+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=278076&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "9a04d6da7ec93f35d02de0b622f5f8d5efcfe1d3983c9b2627a78153cc507d51",
+  "status": "ok",
+  "bytes": 5240327,
+  "at": "2026-12-31T22:17:37+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=316469&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "e27abee184451192b3ff69b46062f4b662093c00164e44cad3470c71b322e2af",
+  "status": "ok",
+  "bytes": 7184245,
+  "at": "2026-12-31T22:17:39+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/030f33488ac6b135f55aa5c8c4043217.pdf": {
+  "sha256": "82b90deff5ada2eae8ef770f9f0ed155870e13cf9fb183a5c42d8b3e8d103564",
+  "status": "ok",
+  "bytes": 9154305,
+  "at": "2026-12-31T22:17:40+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/long/2026/12/ZPB478010_0_20270101_file1.pdf": {
+  "sha256": "2047dfb5cf7e2e4374d0ba6580f59b6b2442f16a5f9addd01aa356b1cd8c5001",
+  "status": "ok",
+  "bytes": 2793227,
+  "at": "2026-12-31T22:17:40+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/31_20250630_yak.pdf": {
+  "sha256": "fd2f1f9e255c7c4460a34cf130422d4ea76c52e94a90573d0affd2777bf10850",
+  "status": "ok",
+  "bytes": 1335264,
+  "at": "2026-12-31T22:17:41+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202602/a7b4b6a164f757604aa9e8e006864818.pdf": {
+  "sha256": "76060171294583f8f60237bbe956d3b0e12723006f27f3cbacb2404a9cd43c8a",
+  "status": "ok",
+  "bytes": 5172995,
+  "at": "2026-12-31T22:17:42+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/31_20250901_yak.pdf": {
+  "sha256": "d9a6a8f071afa1f864f1a21ae2f7edc6f8850432d35fa1d54bc54c96b134f8ed",
+  "status": "ok",
+  "bytes": 1459222,
+  "at": "2026-12-31T22:17:43+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=293530&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "167dbbffa22d357921d73622d48a859e099ea1d762129bf49e3399314e9706aa",
+  "status": "ok",
+  "bytes": 5240364,
+  "at": "2026-12-31T22:17:45+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202602/33254dced42c90e5d5b5bd7692d3b5b5.pdf": {
+  "sha256": "76060171294583f8f60237bbe956d3b0e12723006f27f3cbacb2404a9cd43c8a",
+  "status": "ok",
+  "bytes": 5172995,
+  "at": "2026-12-31T22:17:48+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202602/d4a77251c00f322e65508dfa57f7ce3c.pdf": {
+  "sha256": "4fcf63d2669f458d00a9b2fa14a07e22f155553980ed7c099dc076d63be7a78b",
+  "status": "ok",
+  "bytes": 3809696,
+  "at": "2026-12-31T22:17:49+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20063_0_20260211_file1.pdf": {
+  "sha256": "96b8ba4f769b3f9dce139fc8d5c6eb4f55c2077f6afbfc8cbf584cc949c832ec",
+  "status": "ok",
+  "bytes": 5478792,
+  "at": "2026-12-31T22:17:49+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260114143553124.pdf": {
+  "sha256": "376f6948e66b51c4f30bec8710d2e256fba639d6488a6c256589ca26e2893685",
+  "status": "ok",
+  "bytes": 173403,
+  "at": "2026-12-31T22:17:50+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/32_20250101_yak.pdf": {
+  "sha256": "c56aa9d6407d32579fd58f772d4f91fe25808e3337af0a65cbec19605abe74a7",
+  "status": "ok",
+  "bytes": 4802310,
+  "at": "2026-12-31T22:17:53+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/3f4a2cb53bc55a25142d7f6a4796d311.pdf": {
+  "sha256": "b07f5fa2d1442c322da37aad5bae168a08ffc1e7229ffb568633f827d0fdfbbe",
+  "status": "ok",
+  "bytes": 98920,
+  "at": "2026-12-31T22:17:53+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=278164&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "385a56f4c4db16b23b8f2a7f4eb3d91848b9d62c9ad68e4c2e2daec022e4cb02",
+  "status": "ok",
+  "bytes": 5178511,
+  "at": "2026-12-31T22:17:55+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/32_20250401_yak.pdf": {
+  "sha256": "3109324e7158ca37a194d8ad59854c8afc5fdf3925ba8831e7de76dbe91b9e2f",
+  "status": "ok",
+  "bytes": 4701185,
+  "at": "2026-12-31T22:17:56+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=316921&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "2421445ce169b81b524d62dbef0323485ca6c54604dab463b65d83c1e0ff8e9b",
+  "status": "ok",
+  "bytes": 7169898,
+  "at": "2026-12-31T22:17:57+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/32b6e127850e69daff746025bf19b532.pdf": {
+  "sha256": "c88be1b327f757aa0260b685b65d71b5cee49e76397bf2501b02154d8079bdde",
+  "status": "ok",
+  "bytes": 91065,
+  "at": "2026-12-31T22:17:58+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20063_0_20260301_file1.pdf": {
+  "sha256": "43bf1066490b26b00b48e4e5759ea88dcdc378d9d9988c93df32bbcbf74dbe90",
+  "status": "ok",
+  "bytes": 6042696,
+  "at": "2026-12-31T22:17:58+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20063_0_20260831_file1.pdf": {
+  "sha256": "782dfe23f2ae4fecfd6f18aa374649d4d55b0e95cc744cabd4eb5ee4d560f057",
+  "status": "ok",
+  "bytes": 6094173,
+  "at": "2026-12-31T22:17:59+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/32_20250630_yak.pdf": {
+  "sha256": "e08d66575260e92f7f2220109cbd8bc2c8f00ea932bce338a4a53d273a1e6d13",
+  "status": "ok",
+  "bytes": 4706399,
+  "at": "2026-12-31T22:18:01+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/16339950e10e5d571c307f639a2db44f.pdf": {
+  "sha256": "adef29396107152bc61a4050a522ea64ee40e8a990a6c3f2d926b76ff4f783d3",
+  "status": "ok",
+  "bytes": 45321,
+  "at": "2026-12-31T22:18:01+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/32_20250901_yak.pdf": {
+  "sha256": "dd6d9c8bfeffc8a26e4cf80cf02f65aa6037c1a477b0c3a833e9c51e50fbce8c",
+  "status": "ok",
+  "bytes": 4743398,
+  "at": "2026-12-31T22:18:03+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=318583&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "d9a4c9aa06c4164cecdb749a5a5f0e94b895bd3d91d1d7117448c570c61b8677",
+  "status": "ok",
+  "bytes": 7191144,
+  "at": "2026-12-31T22:18:07+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=278167&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "fc2997475670322ddc83a36f00f068ae1d3cdfce7f0af43997073316376bd459",
+  "status": "ok",
+  "bytes": 5187078,
+  "at": "2026-12-31T22:18:08+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/6ac0e29acccd5578238135120d243b47.pdf": {
+  "sha256": "adef29396107152bc61a4050a522ea64ee40e8a990a6c3f2d926b76ff4f783d3",
+  "status": "ok",
+  "bytes": 45321,
+  "at": "2026-12-31T22:18:09+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/33_20250101_yak.pdf": {
+  "sha256": "7e894d08baabde1b6a7a3915f6f5e7b8f778e28c2ee7840b6c287302acc8814e",
+  "status": "ok",
+  "bytes": 3571779,
+  "at": "2026-12-31T22:18:12+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20063_0_20261021_file1.pdf": {
+  "sha256": "56389cf7ce223f07fba00c4708670a56ff27b785fdaa1942f9c382858229768e",
+  "status": "ok",
+  "bytes": 6292370,
+  "at": "2026-12-31T22:18:12+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=277982&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "f2a2181bbd68e93368ddef4030ccdd8f085380fb6470df1558f61ecc9a935121",
+  "status": "ok",
+  "bytes": 5365401,
+  "at": "2026-12-31T22:18:13+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20082_0_20260211_file1.pdf": {
+  "sha256": "a6b5c847a0e88e433ac52e7bf268dd49aeb2d1b0a98ab42b8a28cb35ae3f7321",
+  "status": "ok",
+  "bytes": 10707205,
+  "at": "2026-12-31T22:18:13+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=293535&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "9e1c1a854607a852a258023198afc02f8ae6bc60d37978788899ac1ca1752148",
+  "status": "ok",
+  "bytes": 5390704,
+  "at": "2026-12-31T22:18:19+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20082_0_20260301_file1.pdf": {
+  "sha256": "6fd6b8b902ed1219e97f00c00baeceaa658093eaee63d92bd77fdffcca58e3d4",
+  "status": "ok",
+  "bytes": 11330044,
+  "at": "2026-12-31T22:18:26+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/33_20250401_yak.pdf": {
+  "sha256": "d43777a591d81f58a2945f8b6243bad6117e92be2780a2a8923f5ace64b1ba8c",
+  "status": "ok",
+  "bytes": 1723937,
+  "at": "2026-12-31T22:19:21+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260114113053264.pdf": {
+  "sha256": "24167d0432ddb6c1c5d36c9f5a7cb824b12f1906f45d91ed9c502963f9488ae3",
+  "status": "ok",
+  "bytes": 4955688,
+  "at": "2026-12-31T22:19:22+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/33_20250630_yak.pdf": {
+  "sha256": "46b4dda47b5281831c95d69d9d4d63b145c0f5c91fc687a38a103b233de38935",
+  "status": "ok",
+  "bytes": 1726167,
+  "at": "2026-12-31T22:19:24+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202602/a9a63f1b6c0cea8209553603a29d81c7.pdf": {
+  "sha256": "a0c30962a13463d281993dc8ca51cb098412c00a9ed54d083e87928e8de7e7b2",
+  "status": "ok",
+  "bytes": 6158109,
+  "at": "2026-12-31T22:19:25+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202602/8722aef49629707927100ecc3f179581.pdf": {
+  "sha256": "78ad65d1c381e07c3f2a8f3c8cb40085694cd947705c97c3c4df6d0b652c1b78",
+  "status": "ok",
+  "bytes": 2827462,
+  "at": "2026-12-31T22:19:31+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=316482&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "a2adcbb90121a420d561ab762259d5407bb0bb8222009c66f0ee9f6bdc3b6b52",
+  "status": "ok",
+  "bytes": 6719824,
+  "at": "2026-12-31T22:19:32+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/33_20250901_yak.pdf": {
+  "sha256": "55275e048a43920b82ba2ed344402f2e1c0f06da1169df67a9d825c4c1473550",
+  "status": "ok",
+  "bytes": 1848069,
+  "at": "2026-12-31T22:19:33+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=277985&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "828243e465816b6c5191c69b141295e0d686b3b63b2cb562bd73d1726e2c935d",
+  "status": "ok",
+  "bytes": 5358138,
+  "at": "2026-12-31T22:19:37+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20082_0_20260411_file1.pdf": {
+  "sha256": "7ffb8416d252776fae89e1b2e90939b5891ba3b35a07ff5c9e643bb944cd3e1d",
+  "status": "ok",
+  "bytes": 11832422,
+  "at": "2026-12-31T22:19:39+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260109145806541.pdf": {
+  "sha256": "d3fa96f72f9dca38ddf0032db956032b48f390dea048c8cc578e7ee05db256dd",
+  "status": "ok",
+  "bytes": 2396003,
+  "at": "2026-12-31T22:19:39+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/34_20250101_yak.pdf": {
+  "sha256": "8bc7c73649f9df1f8743ee46fab80dfbadc2af3f8f06a385df065d55a6bfdc56",
+  "status": "ok",
+  "bytes": 619613,
+  "at": "2026-12-31T22:19:40+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20082_0_20261021_file1.pdf": {
+  "sha256": "8148cc2a7b1b92a58fe10cc4370f478b8c73d17cbe0c6825db72f520367b161b",
+  "status": "ok",
+  "bytes": 13131154,
+  "at": "2026-12-31T22:19:41+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=293538&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "e0dffc230157804a1fc24ce6cdc3aab36f2168cc0c3aebdfb75c9b7c22d80b4c",
+  "status": "ok",
+  "bytes": 5383716,
+  "at": "2026-12-31T22:19:47+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/20260702111842960.pdf": {
+  "sha256": "0b4dca1ee47c64cbb5bb9b6d25ad94852529974fef7563b9d66ec7919c1ded41",
+  "status": "ok",
+  "bytes": 4210893,
+  "at": "2026-12-31T22:19:48+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.lotteins.co.kr/upload/C/newProduct/34_20250401_yak.pdf": {
+  "sha256": "609a34fd3d11d848a4b8ca4807248d4be005732230f2c0c0d0caaf57513ce726",
+  "status": "ok",
+  "bytes": 620660,
+  "at": "2026-12-31T22:19:48+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20082_0_20261025_file1.pdf": {
+  "sha256": "14efd651328ac7d5c1cfebef08164b9b69e3156c7e5d6d72bb19991332d2d01b",
+  "status": "ok",
+  "bytes": 13128846,
+  "at": "2026-12-31T22:19:54+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20083_0_20260211_file1.pdf": {
+  "sha256": "a6b5c847a0e88e433ac52e7bf268dd49aeb2d1b0a98ab42b8a28cb35ae3f7321",
+  "status": "ok",
+  "bytes": 10707205,
+  "at": "2026-12-31T22:19:56+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=316485&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "f3c1c27c0eb4c168353faab0a2a27ed30f2425235830451396b00851e122eee2",
+  "status": "ok",
+  "bytes": 6707141,
+  "at": "2026-12-31T22:19:56+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.samsungfire.com/publication/pdf/20083_0_20260110_file1.pdf": {
+  "sha256": "09f74c0fac04a4f2192cd38f8eadc5c764888d720cbd0ad3784bda582e011249",
+  "status": "ok",
+  "bytes": 10679138,
+  "at": "2026-12-31T22:20:01+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
+ },
+ "https://www.aig.co.kr/downLoadFiles.do?fileId=277988&fileSeq=1&fileType=&fileGb=&viewType=": {
+  "sha256": "6ebae60e8059fbadff407678e5fe5d918096c8f4cd03020a5f553c2afdf9ec3f",
+  "status": "ok",
+  "bytes": 5925160,
+  "at": "2026-12-31T22:20:02+00:00",
+  "etag": null,
+  "last_modified": null,
+  "error": null
  }
 }

@@ -1,18 +1,17 @@
 {
  "schema": "letsinsu.associations.v1",
- "updated_at": "2026-12-30T22:20:51+00:00",
+ "updated_at": "2026-12-31T22:23:36+00:00",
  "counts": {
-  "items": 340,
+  "items": 320,
   "by_agency": {
    "금융감독원": 198,
    "생명보험협회": 102,
-   "보험개발원": 20,
    "보험연구원": 20
   },
   "by_category": {
-   "보도자료": 47,
+   "보도자료": 37,
    "소비자안내": 60,
-   "업계동향": 40,
+   "업계동향": 30,
    "연구·통계": 20,
    "공지": 10,
    "공시": 16,
@@ -21,8 +20,8 @@
    "보험사기": 3,
    "자료": 29
   },
-  "sources_ok": 21,
-  "sources_error": 1
+  "sources_ok": 18,
+  "sources_error": 4
  },
  "sources": [
   {
@@ -165,9 +164,9 @@
    "agency_key": "kidi",
    "board": "보도자료",
    "url": "https://www.kidi.or.kr/user/nd11592.do",
-   "items": 20,
-   "status": "ok",
-   "error": null
+   "items": 0,
+   "status": "error",
+   "error": "HTTPSConnectionPool(host='www.kidi.or.kr', port=443): Max retries exceeded with url: /user/nd11592.do?pageIndex=1 (Cause"
   },
   {
    "agency": "보험개발원",
@@ -175,17 +174,17 @@
    "board": "공지사항",
    "url": "https://www.kidi.or.kr/user/nd29455.do",
    "items": 0,
-   "status": "ok",
-   "error": null
+   "status": "error",
+   "error": "HTTPSConnectionPool(host='www.kidi.or.kr', port=443): Max retries exceeded with url: /user/nd29455.do?pageIndex=1 (Cause"
   },
   {
    "agency": "보험개발원",
    "agency_key": "kidi",
    "board": "보험뉴스",
    "url": "https://www.kidi.or.kr/user/nd6941.do",
-   "items": 20,
-   "status": "ok",
-   "error": null
+   "items": 0,
+   "status": "error",
+   "error": "HTTPSConnectionPool(host='www.kidi.or.kr', port=443): Max retries exceeded with url: /user/nd6941.do?pageIndex=1 (Caused"
   },
   {
    "agency": "보험연구원",
@@ -262,39 +261,6 @@
    "department": null
   },
   {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072754",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "보험개발원 승진 및 보직 인사 실시",
-   "published_at": "2026-12-30",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072754",
-   "department": null
-  },
-  {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072753",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "더 낸 자동차보험료, 찾아가지 않은 자동차보험금 돌려 받으세요!",
-   "published_at": "2026-12-30",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072753",
-   "department": null
-  },
-  {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072752",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "'서류는 접고, 실손24는 켜고!' 실손24 대국민 홍보영상 공모전 수상작 발표",
-   "published_at": "2026-12-30",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072752",
-   "department": null
-  },
-  {
    "id": "fss:8/view.do?nttId=250695&menuNo=200218&pageIndex=1",
    "agency": "금융감독원",
    "agency_key": "fss",
@@ -347,28 +313,6 @@
    "title": "[보도설명자료] 27년도 실손의료보험 보험료 조정 관련 안내",
    "published_at": "2026-12-23",
    "url": "https://www.klia.or.kr/board/2/view.do?boardNo=123877&boardMngNo=2&seq=1",
-   "department": null
-  },
-  {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072720",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "보험개발원 부원장에 현 손해보험부문장 임주혁 선임",
-   "published_at": "2026-12-23",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072720",
-   "department": null
-  },
-  {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072719",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "보험개발원, 「사람 살리는 금융」릴레이 캠페인 동참",
-   "published_at": "2026-12-23",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072719",
    "department": null
   },
   {
@@ -625,17 +569,6 @@
    "department": null
   },
   {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072650",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "보험개발원, 사랑의 연탄 배달 봉사로 지역사회에 온기 전해",
-   "published_at": "2026-12-07",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072650",
-   "department": null
-  },
-  {
    "id": "kiri:cId=919339&catId=4&searchCon=&searchWord=&page=1",
    "agency": "보험연구원",
    "agency_key": "kiri",
@@ -677,17 +610,6 @@
    "title": "실손보험 선택형 할인특약/계약전환 할인 내 실손의료보험료, 내 선택으로 가벼워집니다",
    "published_at": "2026-11-20",
    "url": "https://www.klia.or.kr/board/1/view.do?boardNo=123853&boardMngNo=1&seq=3",
-   "department": null
-  },
-  {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072586",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "보험개발원, 2026 아시아보험포럼(IIRFA)서 \"지속가능한 보험산업을 위한 솔루션\" 논의",
-   "published_at": "2026-11-20",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072586",
    "department": null
   },
   {
@@ -922,17 +844,6 @@
    "department": null
   },
   {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072486",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "보험개발원, 대전장애인종합복지관에 장애인 이동용 차량 기부",
-   "published_at": "2026-10-29",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072486",
-   "department": null
-  },
-  {
    "id": "klia:oard/1/view.do?boardNo=123831&boardMngNo=1&seq=2",
    "agency": "생명보험협회",
    "agency_key": "klia",
@@ -977,17 +888,6 @@
    "department": "금융사기대응단"
   },
   {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072381",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "보험개발원, 글로벌 리더들과 보험의 미래 패러다임 전환 논의",
-   "published_at": "2026-10-06",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072381",
-   "department": null
-  },
-  {
    "id": "kiri:cId=882439&catId=7&searchCon=&searchWord=&page=1",
    "agency": "보험연구원",
    "agency_key": "kiri",
@@ -1007,17 +907,6 @@
    "title": "[권호 : 2026-03] 해약환급금준비금 이슈와 과제",
    "published_at": "2026-10-01",
    "url": "https://www.kiri.or.kr/report/reportList.do?docId=873439&catId=7&searchCon=&searchWord=&page=1",
-   "department": null
-  },
-  {
-   "id": "kidi:or.kr/user/nd11592.do?mode=View&boardNo=00072348",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보도자료",
-   "category": "보도자료",
-   "title": "추석 귀성길, 올해는 9월 23일 가장 조심하세요",
-   "published_at": "2026-09-28",
-   "url": "https://www.kidi.or.kr/user/nd11592.do?mode=View&boardNo=00072348",
    "department": null
   },
   {
@@ -2594,28 +2483,6 @@
    "department": null
   },
   {
-   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00070072",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보험뉴스",
-   "category": "업계동향",
-   "title": "추석연휴 기간 자동차보험 대인사고 발생동향",
-   "published_at": "2024-09-10",
-   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00070072",
-   "department": null
-  },
-  {
-   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069945",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보험뉴스",
-   "category": "업계동향",
-   "title": "항공기 지연·결항 때 증빙자료 제출없이 보험금 받는다",
-   "published_at": "2024-07-15",
-   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069945",
-   "department": null
-  },
-  {
    "id": "fss:/view.do?prcdntSlno=13&menuNo=201194&pageIndex=1",
    "agency": "금융감독원",
    "agency_key": "fss",
@@ -2759,17 +2626,6 @@
    "department": null
   },
   {
-   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069915",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보험뉴스",
-   "category": "업계동향",
-   "title": "폭우 때 차량 결함으로 침수…보상받기 어려워",
-   "published_at": "2024-07-04",
-   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069915",
-   "department": null
-  },
-  {
    "id": "fss:6/view.do?nttId=136216&menuNo=200200&pageIndex=1",
    "agency": "금융감독원",
    "agency_key": "fss",
@@ -2779,83 +2635,6 @@
    "published_at": "2024-05-27",
    "url": "https://www.fss.or.kr/fss/bbs/B0000186/view.do?nttId=136216&menuNo=200200&pageIndex=1",
    "department": "금융민원국"
-  },
-  {
-   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069723",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보험뉴스",
-   "category": "업계동향",
-   "title": "MZ외국인에게 꼭 필요한 '이것' ... 외국인 보험 가입자 41% 돌파",
-   "published_at": "2024-05-20",
-   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069723",
-   "department": null
-  },
-  {
-   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069689",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보험뉴스",
-   "category": "업계동향",
-   "title": "5∼6월 어린이 교통사고 피해 최다…주의·서행운전 필요",
-   "published_at": "2024-05-03",
-   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069689",
-   "department": null
-  },
-  {
-   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069688",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보험뉴스",
-   "category": "업계동향",
-   "title": "재난안전의무보험 종합정보시스템 개통…보상 사각지대 개선",
-   "published_at": "2024-05-03",
-   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069688",
-   "department": null
-  },
-  {
-   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069433",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보험뉴스",
-   "category": "업계동향",
-   "title": "보험개발원 \"데이터 혁신 플랫폼으로 도약\"",
-   "published_at": "2024-02-02",
-   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069433",
-   "department": null
-  },
-  {
-   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069406",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보험뉴스",
-   "category": "업계동향",
-   "title": "日대형 보험사 ‘요양업’ 진출 속도… 韓도 올해부터 본격화",
-   "published_at": "2024-01-23",
-   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069406",
-   "department": null
-  },
-  {
-   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069290",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보험뉴스",
-   "category": "업계동향",
-   "title": "'상생금융' 압박… 결국, 自保 불똥 \"자보료 인하폭 1.5% → 3%?\"",
-   "published_at": "2023-11-28",
-   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069290",
-   "department": null
-  },
-  {
-   "id": "kidi:.or.kr/user/nd6941.do?mode=View&boardNo=00069289",
-   "agency": "보험개발원",
-   "agency_key": "kidi",
-   "board": "보험뉴스",
-   "category": "업계동향",
-   "title": "\"변액보험, 원금손실 가능성 잊지마세요\"",
-   "published_at": "2023-11-28",
-   "url": "https://www.kidi.or.kr/user/nd6941.do?mode=View&boardNo=00069289",
-   "department": null
   },
   {
    "id": "fss:0/view.do?nttId=131672&menuNo=201193&pageIndex=1",
