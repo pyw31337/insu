@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "insu-20261231T223250Z",
-  "observed_at": "2026-12-31T22:32:50.460182+00:00",
+  "run_id": "insu-20261231T230619Z",
+  "observed_at": "2026-12-31T23:06:19.015724+00:00",
   "service_id": "insu",
   "source": "fss.or.kr + 32_korean_insurers_catalog + law(crosslink)",
   "stages": {
@@ -42,8 +42,8 @@
     "increment": 0
   },
   "artifacts": {
-    "ledger": "8e32bc89f232bcfab6e544ddd4870318e8acf50617e4e957b14478ba13e3f62a",
-    "live_intel": "a25b97e153c8736ae950febd33e52f6b3ac507081864fab82b1be4bc95421bf3",
+    "ledger": "006e7c594ae971e9b26cba7cf913d8ac903b2be568ad5fce7dd89942444fb715",
+    "live_intel": "c1799904f768b147710bd20b7696bc23d326c2355e0300c39fa86946d474a302",
     "docs_index": "45282e02320147768e4849f00dc0861b1f92c06b1ce4ca67c8d93e880f1003ef"
   },
   "note": "External FSS advisories, insurer disclosure documents, and Let's Law insurance cross-links separated from curated ledger."
