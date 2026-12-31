@@ -15,8 +15,10 @@ permissions:
   contents: write
 
 concurrency:
-  group: regen-product-shells
+  group: insu-main-writer
   cancel-in-progress: false
+  # 서로 다른 워크플로가 함께 대기해도 대기 중인 실행이 취소되지 않게 한다.
+  queue: max
 
 jobs:
   regen:
@@ -50,7 +52,7 @@ jobs:
           if git status --porcelain product/ | grep -q .; then
             git add product/
             git commit -m "chore(insu): regenerate product shells for product.js v${version}"
-            git pull --rebase origin main && git push origin HEAD:main
+            bash scripts/ci/push_retry.sh main --product-shells
           else
             echo "No changes"
           fi

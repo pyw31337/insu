@@ -5,12 +5,20 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: insu-main-writer
+  cancel-in-progress: false
+  # 서로 다른 워크플로가 함께 대기해도 대기 중인 실행이 취소되지 않게 한다.
+  queue: max
+
 jobs:
   ingest:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+      - name: 대기 중 갱신된 최신 브랜치 반영
+        run: git pull --ff-only --no-tags origin "$GITHUB_REF_NAME"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -32,14 +40,4 @@ jobs:
           git add data/
           if git diff --quiet && git diff --staged --quiet; then echo "변경 없음 — 커밋 생략"; exit 0; fi
           git commit -m "chore(auto-ingest): 24/7 daily policy update $(date -u +'%Y-%m-%d')"
-          for i in 1 2 3 4 5; do
-            if git push origin "HEAD:${{ github.ref_name }}"; then exit 0; fi
-            echo "::warning::push 거부 ($i/5) — 원격이 앞서 있어 재기반 후 재시도"
-            if ! git pull --rebase origin "${{ github.ref_name }}"; then
-              git rebase --abort 2>/dev/null || true
-              git pull --rebase -X theirs origin "${{ github.ref_name }}" || { git rebase --abort 2>/dev/null || true; }
-            fi
-            sleep $((i * 4))
-          done
-          echo "::error::push 5회 모두 실패 — 수집 결과가 반영되지 않았습니다"
-          exit 1
+          bash scripts/ci/push_retry.sh "$GITHUB_REF_NAME"

@@ -12,8 +12,10 @@ permissions:
   actions: write
 
 concurrency:
-  group: admin-status
+  group: insu-main-writer
   cancel-in-progress: false
+  # 서로 다른 워크플로가 함께 대기해도 대기 중인 실행이 취소되지 않게 한다.
+  queue: max
 
 jobs:
   status:
@@ -37,10 +39,6 @@ jobs:
           git add data/admin
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -m "chore(admin): 관리 화면 상태 갱신 $(date -u +'%Y-%m-%d %H:%M')"
-          for attempt in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && break
-            sleep $((attempt * 5))
-            [ "$attempt" = 3 ] && exit 1
-          done
+          bash scripts/ci/push_retry.sh main || exit 1
           # 배포 워크플로가 있는 서비스만 깨운다(저장소 브랜치를 그대로 서빙하는 서비스는 커밋만으로 반영된다)
           if [ -n "pages.yml" ]; then gh workflow run "pages.yml" --ref main || echo "::warning::페이지 배포를 깨우지 못했어요(수동으로 실행해 주세요)"; fi
