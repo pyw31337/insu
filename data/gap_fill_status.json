@@ -1,0 +1,111 @@
+{
+  "schema": "insu.gap_fill_status.v1",
+  "updated_at": "2027-01-01T08:59:51+09:00",
+  "queue_source": "https://pyw31337.github.io/lets-sdk/data/gap-queue/by-owner/insu.json",
+  "counts": {
+    "total_in_queue": 12,
+    "processed": 12,
+    "already_resolved": 1,
+    "newly_resolved": 0,
+    "pending": 11
+  },
+  "collector_runs": [
+    {
+      "collector": "fss_live_collector",
+      "exit_code": 0,
+      "ok": true,
+      "tail": "[keep] 문서 색인 10619건 유지 (원격 0건)\n[OK] FSS notices=320, providers=33, docs=10619, law_prec=33, law_bills=40"
+    }
+  ],
+  "newly_resolved": [],
+  "pending_top": [
+    {
+      "kind": "insu_scene",
+      "name": "약관해석",
+      "count": 68,
+      "source_service": "",
+      "candidates": 0,
+      "reason": "not_found_in_official_sources"
+    },
+    {
+      "kind": "insu_scene",
+      "name": "면책",
+      "count": 51,
+      "source_service": "",
+      "candidates": 0,
+      "reason": "not_found_in_official_sources"
+    },
+    {
+      "kind": "insu_scene",
+      "name": "고지의무",
+      "count": 24,
+      "source_service": "",
+      "candidates": 0,
+      "reason": "not_found_in_official_sources"
+    },
+    {
+      "kind": "insu_scene",
+      "name": "자동차보험",
+      "count": 5,
+      "source_service": "",
+      "candidates": 0,
+      "reason": "not_found_in_official_sources"
+    },
+    {
+      "kind": "insu_scene",
+      "name": "실손보험",
+      "count": 4,
+      "source_service": "",
+      "candidates": 0,
+      "reason": "not_found_in_official_sources"
+    },
+    {
+      "kind": "insu_scene",
+      "name": "상해보험",
+      "count": 3,
+      "source_service": "",
+      "candidates": 0,
+      "reason": "not_found_in_official_sources"
+    },
+    {
+      "kind": "insu_scene",
+      "name": "실손의료비",
+      "count": 3,
+      "source_service": "",
+      "candidates": 0,
+      "reason": "not_found_in_official_sources"
+    },
+    {
+      "kind": "insu_scene",
+      "name": "간편심사보험",
+      "count": 2,
+      "source_service": "",
+      "candidates": 0,
+      "reason": "not_found_in_official_sources"
+    },
+    {
+      "kind": "insu_scene",
+      "name": "암보험",
+      "count": 2,
+      "source_service": "",
+      "candidates": 0,
+      "reason": "not_found_in_official_sources"
+    },
+    {
+      "kind": "insu_scene",
+      "name": "화재보험",
+      "count": 2,
+      "source_service": "",
+      "candidates": 0,
+      "reason": "not_found_in_official_sources"
+    },
+    {
+      "kind": "insu_scene",
+      "name": "후유장해",
+      "count": 2,
+      "source_service": "",
+      "candidates": 0,
+      "reason": "not_found_in_official_sources"
+    }
+  ]
+}

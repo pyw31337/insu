@@ -1,10 +1,10 @@
 {
   "schema": "lets.ledger_index.v1",
   "owner": "insu",
-  "updated_at": "2026-12-31T12:57:22+09:00",
+  "updated_at": "2027-01-01T08:59:51+09:00",
   "kinds": {
     "insu_product": {
-      "count": 5783,
+      "count": 5791,
       "shard_template": "ledger/name-shards/product/{shard}.json",
       "buckets": 256
     },
