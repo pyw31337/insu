@@ -4,6 +4,12 @@
 공개된 공식 게시판만 수집한다(로그인·캡차·우회 없음). 각 어댑터는 실제 HTTP 응답에서
 파싱한 제목·게시일·원문 링크만 레코드로 만든다. 수집 실패·차단은 blocked 에 그대로 남긴다.
 
+장애 대응 (2027-01-01)
+- 보험개발원(kidi.or.kr)처럼 일시적인 연결 오류는 get_retry 로 3회까지 다시 시도한다.
+- 그래도 실패한 게시판은 직전 정본(data/insu_associations.json)의 항목을 그대로 유지하고
+  원천 상태를 status="stale"(stale_items=n)로 남긴다 — 원천이 하루 끊겼다고 원장 항목이
+  사라지지 않게 한다(2027-01-01 340→320건 회귀).
+
 수집 원천
 - 금융감독원: 보도자료·소비자경보·소비자유의사항·분쟁조정결정례·분쟁조정사례·분쟁해결기준·
   보험사기 적발통계·금융분쟁통계·보험회사종합공시·보험상품자료
@@ -98,6 +104,27 @@ def session() -> requests.Session:
     s = requests.Session()
     s.headers.update(HEADERS)
     return s
+
+
+def get_retry(s: requests.Session, url: str, *, params: dict | None = None, timeout: int = 40,
+              attempts: int = 3, backoff: tuple[float, ...] = (2.0, 5.0), what: str = "") -> requests.Response:
+    """일시적인 연결 오류(리셋·타임아웃·SSL 끊김)는 짧게 쉬었다가 다시 시도한다.
+
+    2026-12-29·2027-01-01 보험개발원(kidi.or.kr)이 `Max retries exceeded ... ConnectionError`로
+    한 번 끊겼을 때 그 원천 20건이 통째로 빠졌다. 같은 요청을 그대로 3회까지 다시 보낸다.
+    """
+    last: Exception | None = None
+    for i in range(max(1, attempts)):
+        try:
+            return s.get(url, params=params, timeout=timeout)
+        except (requests.ConnectionError, requests.Timeout) as e:
+            last = e
+            if i + 1 < attempts:
+                wait = backoff[min(i, len(backoff) - 1)]
+                log(f"    ! {what or url} 연결 실패({type(e).__name__}) — {wait:.0f}s 후 재시도 {i + 1}/{attempts - 1}")
+                time.sleep(wait)
+    assert last is not None
+    raise last
 
 
 def date_of(s: str | None) -> str | None:
@@ -236,7 +263,8 @@ def kidi_rows(s: requests.Session, path: str) -> list[dict]:
     out = []
     base = urljoin(KIDI, path)
     for page in range(1, 3):
-        r = s.get(base, params={"pageIndex": page}, timeout=40)
+        r = get_retry(s, base, params={"pageIndex": page}, timeout=40,
+                      what=f"보험개발원 {path} p{page}")
         if r.status_code != 200:
             break
         r.encoding = "utf-8"
@@ -279,11 +307,37 @@ def kiri_rows(s: requests.Session, cat: str) -> list[dict]:
     return out
 
 
+def previous_items_by_board(path: Path) -> dict[tuple, list[dict]]:
+    """직전 정본(data/insu_associations.json)의 항목을 (agency_key, board)로 묶는다.
+
+    원천이 일시 오류로 실패한 날 그 게시판의 항목이 원장에서 사라지지 않게 하려고 쓴다
+    (2027-01-01 보험개발원 연결 실패로 340→320건).
+    """
+    try:
+        prev = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return {}
+    out: dict[tuple, list[dict]] = {}
+    for it in prev.get("items") or []:
+        key = (it.get("agency_key"), it.get("board"))
+        out.setdefault(key, []).append(it)
+    return out
+
+
+def carry_forward(prev_by_board: dict[tuple, list[dict]], agency_key: str, board: str,
+                  items: list[dict]) -> int:
+    """이번에 실패한 게시판의 직전 항목을 items 에 그대로 다시 넣고 몇 건인지 돌려준다."""
+    carried = prev_by_board.get((agency_key, board)) or []
+    items.extend(carried)
+    return len(carried)
+
+
 def main() -> int:
     s = session()
     items: list[dict] = []
     sources: list[dict] = []
     blocked: list[dict] = []
+    prev_by_board = previous_items_by_board(OUT)
 
     def add(agency: str, agency_key: str, board: str, category: str, rows: list[dict],
             url: str, ok: bool = True, error: str | None = None) -> None:
@@ -300,10 +354,23 @@ def main() -> int:
                 "url": row["url"], "department": row.get("department"),
             })
             n += 1
+        status = "ok" if ok else "error"
+        kept = 0
+        if not ok:
+            # 이번에 실패한 게시판은 직전 정본의 항목을 그대로 유지한다(원문 링크·게시일 변경 없음).
+            kept = carry_forward(prev_by_board, agency_key, board, items)
+            if kept:
+                status = "stale"
         sources.append({"agency": agency, "agency_key": agency_key, "board": board,
-                        "url": url, "items": n, "status": "ok" if ok else "error",
-                        "error": error})
-        log(f"  {agency} · {board}: {n}건" + ("" if ok else f" ({error})"))
+                        "url": url, "items": n if ok else kept, "status": status,
+                        "error": (error or "")[:240] or None,
+                        **(({"stale_items": kept} if kept else {}))})
+        if ok:
+            log(f"  {agency} · {board}: {n}건")
+        elif kept:
+            log(f"  {agency} · {board}: 0건 ({error}) — 직전 수집 {kept}건 유지(stale)")
+        else:
+            log(f"  {agency} · {board}: 0건 ({error})")
 
     for board, menu, label, category, pages in FSS_BOARDS:
         try:
@@ -314,13 +381,13 @@ def main() -> int:
                 log(f"  [필터] {label} {before}→{len(rows)}건 (보험 관련)")
             add("금융감독원", "fss", label, category, rows, f"{FSS}/fss/bbs/{board}/list.do?menuNo={menu}")
         except Exception as e:  # noqa: BLE001
-            add("금융감독원", "fss", label, category, [], f"{FSS}/fss/bbs/{board}/list.do?menuNo={menu}", False, str(e)[:120])
+            add("금융감독원", "fss", label, category, [], f"{FSS}/fss/bbs/{board}/list.do?menuNo={menu}", False, str(e)[:240])
     for path, menu, label, category, _pages in FSS_JOBS:
         try:
             rows = fss_job_rows(s, path, menu)
             add("금융감독원", "fss", label, category, rows, FSS + path)
         except Exception as e:  # noqa: BLE001
-            add("금융감독원", "fss", label, category, [], FSS + path, False, str(e)[:120])
+            add("금융감독원", "fss", label, category, [], FSS + path, False, str(e)[:240])
 
     # robots.txt 가 전면 금지한 협회 호스트는 요청하지 않는다(scripts/insu/robots_block.py)
     for board, label, category, _pages in ([] if is_blocked(KLIA) else KLIA_BOARDS):
@@ -328,7 +395,7 @@ def main() -> int:
             rows = klia_rows(s, board)
             add("생명보험협회", "klia", label, category, rows, f"{KLIA}/board/{board}/list.do")
         except Exception as e:  # noqa: BLE001
-            add("생명보험협회", "klia", label, category, [], f"{KLIA}/board/{board}/list.do", False, str(e)[:120])
+            add("생명보험협회", "klia", label, category, [], f"{KLIA}/board/{board}/list.do", False, str(e)[:240])
 
     try:
         if is_blocked(CONSUMER):
@@ -338,21 +405,21 @@ def main() -> int:
             f"{CONSUMER}/counselCase/dispute/list.do")
     except Exception as e:  # noqa: BLE001
         add("생명보험협회 소비자포털", "consumer", "분쟁사례 및 판례", "분쟁·판례", [],
-            f"{CONSUMER}/counselCase/dispute/list.do", False, str(e)[:120])
+            f"{CONSUMER}/counselCase/dispute/list.do", False, str(e)[:240])
 
     for path, label, category, _pages in KIDI_BOARDS:
         try:
             rows = kidi_rows(s, path)
             add("보험개발원", "kidi", label, category, rows, urljoin(KIDI, path))
         except Exception as e:  # noqa: BLE001
-            add("보험개발원", "kidi", label, category, [], urljoin(KIDI, path), False, str(e)[:120])
+            add("보험개발원", "kidi", label, category, [], urljoin(KIDI, path), False, str(e)[:240])
 
     for cat, label in KIRI_LISTS:
         try:
             rows = kiri_rows(s, cat)
             add("보험연구원", "kiri", label, "연구·통계", rows, f"{KIRI}/report/reportList.do?catId={cat}")
         except Exception as e:  # noqa: BLE001
-            add("보험연구원", "kiri", label, "연구·통계", [], f"{KIRI}/report/reportList.do?catId={cat}", False, str(e)[:120])
+            add("보험연구원", "kiri", label, "연구·통계", [], f"{KIRI}/report/reportList.do?catId={cat}", False, str(e)[:240])
 
     # 손해보험협회 — 이 환경에서 TCP 연결 자체가 막힌다(외국 IP 차단). 시도 결과를 남긴다.
     for host in ("https://www.knia.or.kr/", "https://kpub.knia.or.kr/"):
@@ -385,7 +452,8 @@ def main() -> int:
         "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "counts": {"items": len(rows), "by_agency": by_agency, "by_category": by_category,
                    "sources_ok": sum(1 for x in sources if x["status"] == "ok"),
-                   "sources_error": sum(1 for x in sources if x["status"] != "ok")},
+                   "sources_error": sum(1 for x in sources if x["status"] != "ok"),
+                   "sources_stale": sum(1 for x in sources if x["status"] == "stale")},
         "sources": sources,
         "blocked": blocked,
         "items": rows,
