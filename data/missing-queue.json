@@ -1,0 +1,77 @@
+{
+  "schema": "lets.missing_queue.v1",
+  "service": "insu",
+  "updated_at": "2026-12-31T11:36:53+09:00",
+  "items": [
+    {
+      "id": "8a28d9460272",
+      "name": "AIA생명",
+      "entity_kind": "org",
+      "owner": "people",
+      "source_service": "insu",
+      "context_url": "https://pyw31337.github.io/insu/insurers.html#insurers-other",
+      "context_snippet": "그 밖의 보험사: AIA생명",
+      "count": 1,
+      "status": "open",
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "ext": {
+        "aliases": [
+          "에이아이에이생명보험",
+          "에이아이에이생명보험 주식회사",
+          "AIA Life Insurance Co. Ltd."
+        ],
+        "dart_corp_code": "01295517",
+        "dart_corp_name": "에이아이에이생명보험 주식회사",
+        "dart_verified_at": "2026-12-31"
+      }
+    },
+    {
+      "id": "c2cf20bf9e04",
+      "name": "캐롯손해보험",
+      "entity_kind": "org",
+      "owner": "people",
+      "source_service": "insu",
+      "context_url": "https://pyw31337.github.io/insu/insurers.html#insurers-other",
+      "context_snippet": "그 밖의 보험사: 캐롯손해보험",
+      "count": 1,
+      "status": "open",
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "ext": {
+        "aliases": [
+          "캐롯손해보험주식회사",
+          "Carrot Co., Ltd"
+        ],
+        "dart_corp_code": "01393934",
+        "dart_corp_name": "캐롯손해보험주식회사",
+        "dart_verified_at": "2026-12-31"
+      }
+    },
+    {
+      "id": "007f6b3b358d",
+      "name": "악사손해보험",
+      "entity_kind": "org",
+      "owner": "people",
+      "source_service": "insu",
+      "context_url": "https://pyw31337.github.io/insu/insurers.html#insurers-other",
+      "context_snippet": "그 밖의 보험사: 악사손해보험",
+      "count": 1,
+      "status": "open",
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "ext": {
+        "aliases": [
+          "악사손해보험(주)",
+          "AXA General Insurance Co.,Ltd"
+        ],
+        "dart_corp_code": "00383198",
+        "dart_corp_name": "악사손해보험(주)",
+        "dart_verified_at": "2026-12-31"
+      }
+    }
+  ]
+}
