@@ -2,6 +2,9 @@
 
 - data/law_entity_links.json(검증 지도)은 렛츠인슈가 가진 법제처 precSeq·의안번호 중
   렛츠로 원장에 실제로 있는 것만 담는다.
+- 교차 링크(law_crosslinks)의 판례·법안 목록은 최신 40건 창이라 지도를 만든 뒤에도 새 항목이 들어오며
+  옛 항목이 창 밖으로 밀려난다. 그래서 지도 무결성 검사는 현재 창과 지도 생성 시점의 스냅샷
+  (tests/fixtures/law_links_source_snapshot.json)의 합집합을 본다.
 - data.js 의 law_url 은 지도에 있는 항목에만 붙고, 공식 원문 링크(law.go.kr / likms)는 그대로 남는다.
 """
 import json
@@ -67,19 +70,32 @@ class TestLawLinkMap(unittest.TestCase):
     def test_map_entries_exist_in_insu_sources(self):
         live = load_json("data", "insu_live_intel.json")
         lc = live["law_crosslinks"]
+        snapshot = load_json("tests", "fixtures", "law_links_source_snapshot.json")
         seqs = {str(p["source_id"]) for p in lc["precedents"]}
         seqs |= {seq_from_official_url(p.get("url")) for p in load_json("data", "vendor", "insurance_disputes_db.json")["cases"]
                  if p.get("source") == "court"}
         seqs |= {seq_from_official_url(p.get("url")) for s in load_json("data", "claim_examination_matrix.json")["claim_scenarios"]
                  for p in s.get("evidence", {}).get("precedents", [])}
-        bill_nos = {str(b["bill_no"]) for b in lc["bills"]}
+        # 최신 40건 창에서 밀려난 항목은 지도 생성 시점 스냅샷으로 확인한다
+        seqs |= set(snapshot["precedents"])
+        bill_nos = {str(b["bill_no"]) for b in lc["bills"]} | set(snapshot["bills"])
+        current_prec_cases = {str(p["source_id"]): p.get("case_number") for p in lc["precedents"]}
+        current_bills = {str(b["bill_no"]): b.get("bill_name") for b in lc["bills"]}
         for seq, rec in self.map["precedents"].items():
             self.assertIn(seq, seqs)
             self.assertRegex(rec["y"], r"^\d{4}$")
             self.assertTrue(rec["case_no"])
+            if seq in current_prec_cases:
+                self.assertEqual(norm_case_no(rec["case_no"]), norm_case_no(current_prec_cases[seq]))
+            if seq in snapshot["precedents"]:
+                self.assertEqual(norm_case_no(rec["case_no"]), norm_case_no(snapshot["precedents"][seq]))
         for no, rec in self.map["bills"].items():
             self.assertIn(no, bill_nos)
             self.assertTrue(rec["name"])
+            if no in current_bills:
+                self.assertEqual(rec["name"], current_bills[no])
+            if no in snapshot["bills"]:
+                self.assertEqual(rec["name"], snapshot["bills"][no])
 
     def test_precedent_lookup_and_guards(self):
         url = self.links.precedent_url(seq="605061")

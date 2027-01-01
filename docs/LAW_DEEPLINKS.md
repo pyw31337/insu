@@ -32,5 +32,10 @@ python3 scripts/insu/build_law_links.py        # 렛츠로 라이브 원장과 �
 python3 scripts/insu/build_v3_bundle.py        # data.js 재생성
 ```
 
+교차 링크 목록은 최신 40건 창이라 시간이 지나면 옛 항목이 밀려난다. 지도를 새로 만들면
+`tests/fixtures/law_links_source_snapshot.json`도 그 시점의 `law_crosslinks`(판례 `source_id`→`case_number`,
+법안 `bill_no`→`bill_name`)로 함께 갱신한다 — `tests/test_law_links.py`가 현재 창과 이 스냅샷의 합집합으로
+지도 항목의 출처를 검증한다.
+
 로컬 체크아웃으로 검증하려면 `--law-dir ../law`. 현재 지도가 최신인지만 보려면 `--check`.
 렛츠로 원장에 없는 항목은 지도에 넣지 않으므로 외부 원문 링크만 남는다(깨진 내부 링크 없음).
