@@ -1,6 +1,6 @@
 {
  "schema": "letsinsu.associations.v1",
- "updated_at": "2026-12-31T22:23:36+00:00",
+ "updated_at": "2027-01-01T22:32:21+00:00",
  "counts": {
   "items": 320,
   "by_agency": {
@@ -21,7 +21,8 @@
    "자료": 29
   },
   "sources_ok": 18,
-  "sources_error": 4
+  "sources_error": 4,
+  "sources_stale": 0
  },
  "sources": [
   {
@@ -166,7 +167,7 @@
    "url": "https://www.kidi.or.kr/user/nd11592.do",
    "items": 0,
    "status": "error",
-   "error": "HTTPSConnectionPool(host='www.kidi.or.kr', port=443): Max retries exceeded with url: /user/nd11592.do?pageIndex=1 (Cause"
+   "error": "HTTPSConnectionPool(host='www.kidi.or.kr', port=443): Max retries exceeded with url: /user/nd11592.do?pageIndex=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kidi.or.kr', port=443) at 0x7f7381ef3d10>, 'Connection to www.kidi.o"
   },
   {
    "agency": "보험개발원",
@@ -175,7 +176,7 @@
    "url": "https://www.kidi.or.kr/user/nd29455.do",
    "items": 0,
    "status": "error",
-   "error": "HTTPSConnectionPool(host='www.kidi.or.kr', port=443): Max retries exceeded with url: /user/nd29455.do?pageIndex=1 (Cause"
+   "error": "HTTPSConnectionPool(host='www.kidi.or.kr', port=443): Max retries exceeded with url: /user/nd29455.do?pageIndex=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kidi.or.kr', port=443) at 0x7f7381ef3890>, 'Connection to www.kidi.o"
   },
   {
    "agency": "보험개발원",
@@ -184,7 +185,7 @@
    "url": "https://www.kidi.or.kr/user/nd6941.do",
    "items": 0,
    "status": "error",
-   "error": "HTTPSConnectionPool(host='www.kidi.or.kr', port=443): Max retries exceeded with url: /user/nd6941.do?pageIndex=1 (Caused"
+   "error": "HTTPSConnectionPool(host='www.kidi.or.kr', port=443): Max retries exceeded with url: /user/nd6941.do?pageIndex=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kidi.or.kr', port=443) at 0x7f7381d08f50>, 'Connection to www.kidi.or"
   },
   {
    "agency": "보험연구원",

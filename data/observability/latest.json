@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "insu-20261231T230619Z",
-  "observed_at": "2026-12-31T23:06:19.015724+00:00",
+  "run_id": "insu-20270101T224210Z",
+  "observed_at": "2027-01-01T22:42:10.848308+00:00",
   "service_id": "insu",
   "source": "fss.or.kr + 32_korean_insurers_catalog + law(crosslink)",
   "stages": {
@@ -9,18 +9,18 @@
       "status": "success",
       "ok": 393,
       "external_fetched": 393,
-      "ledger_verified": 10663,
+      "ledger_verified": 10727,
       "artifact": true
     },
     "analyze": {
       "status": "success",
-      "ok": 10692,
+      "ok": 10756,
       "detail": "Official insurer document index & law precedent/bill cross-links"
     },
     "quality": {
       "status": "partial",
-      "quality_issue_count": 397,
-      "truncated_docs": 345,
+      "quality_issue_count": 337,
+      "truncated_docs": 285,
       "unreadable_docs": 52,
       "detail": "Documents whose extracted text is cut off, garbled or empty"
     },
@@ -30,21 +30,21 @@
     }
   },
   "counts": {
-    "records": 11056,
+    "records": 11120,
     "external_fetched": 393,
     "fss_live_notices": 320,
     "insurers_catalog": 33,
-    "official_policy_docs": 10619,
+    "official_policy_docs": 10683,
     "law_crosslinked_precedents": 33,
     "law_crosslinked_bills": 40,
     "curated_claim_terms": 11,
-    "published_total": 11056,
+    "published_total": 11120,
     "increment": 0
   },
   "artifacts": {
     "ledger": "006e7c594ae971e9b26cba7cf913d8ac903b2be568ad5fce7dd89942444fb715",
-    "live_intel": "c1799904f768b147710bd20b7696bc23d326c2355e0300c39fa86946d474a302",
-    "docs_index": "45282e02320147768e4849f00dc0861b1f92c06b1ce4ca67c8d93e880f1003ef"
+    "live_intel": "1a2c774445a737fc523dce3247f8d5154792d8ffd57383d016f5ee60a45a0034",
+    "docs_index": "3ce138ba1898596cac494eaa79ec563e78472568a88830e975aa8a99d3f78224"
   },
   "note": "External FSS advisories, insurer disclosure documents, and Let's Law insurance cross-links separated from curated ledger."
 }

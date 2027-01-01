@@ -1,7 +1,7 @@
 {
  "schema": "letsinsu.type_coverage.v2",
- "updated_at": "2026-12-31T22:31:57+00:00",
- "source_updated_at": "2026-12-31T22:31:53+00:00",
+ "updated_at": "2027-01-01T22:41:21+00:00",
+ "source_updated_at": "2027-01-01T22:41:19+00:00",
  "population": {
   "basis": "screen_products",
   "source": "data/site/list/all.json",
@@ -18,8 +18,8 @@
   "categorized": 4020,
   "other": 1736,
   "versions": 37498,
-  "documents": 10619,
-  "indexed_docs": 10457,
+  "documents": 10683,
+  "indexed_docs": 10521,
   "insurers": 30
  },
  "categories": [
@@ -293,7 +293,7 @@
    "short": "3대 진단",
    "products": 743,
    "versions": 3027,
-   "documents": 743,
+   "documents": 751,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -519,13 +519,73 @@
    "doc_samples": [
     {
      "insurer": "AIG손해보험",
-     "title": "무배당 AIG 참 기특한 암보험2404(순수보장형(1종)) · 보험약관 · 2024-04-01",
+     "title": "무배당 AIG 올케어 간편암보험 · 보험약관 · 2024-08-05",
      "kind": "policy_terms",
      "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/6ebae60e8059fbadff407678e5fe5d918096c8f4cd03020a5f553c2afdf9ec3f.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=277988&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 220935,
-     "indexed_at": "2026-12-31T22:20:02+00:00"
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d18141f39d08ea910a92f56adb895b524df0de5eca28f1cb8dd60bfe8a5ef7a7.txt",
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=303924&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 244475,
+     "indexed_at": "2027-01-01T22:14:15+00:00"
+    },
+    {
+     "insurer": "AIG손해보험",
+     "title": "무배당 AIG 올케어 암보험 · 보험약관 · 2024-08-05",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/b692b266a13e942c1cf5d2c5b0467dabd101b12a839cc9ed1fd919c033b2df9d.txt",
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=303920&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 265087,
+     "indexed_at": "2027-01-01T22:14:03+00:00"
+    },
+    {
+     "insurer": "AIG손해보험",
+     "title": "무배당 AIG 내심 바라던 간편암보험 · 보험약관 · 2024-08-05",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8d27e3243006a56d7566bac7d4d6581c05a1675447bb005c592a8c450383ac5c.txt",
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=303916&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 272539,
+     "indexed_at": "2027-01-01T22:12:53+00:00"
+    },
+    {
+     "insurer": "AIG손해보험",
+     "title": "무배당 AIG 내심 바라던 암보험 · 보험약관 · 2024-07-15",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/dba14f4f9e5119973f455b27e4853b642c441b0e7429a9089c50f5dbeb7a4ff7.txt",
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=299279&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 294867,
+     "indexed_at": "2027-01-01T22:12:44+00:00"
+    },
+    {
+     "insurer": "AIG손해보험",
+     "title": "무배당 AIG 암치료비보장보험(GA)2404 · 보험약관 · 2024-04-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/4222dd584213bc11ae1d00b8faf94f17efeb5068b89fd19e5595559946eaeeb2.txt",
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=278412&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 202886,
+     "indexed_at": "2027-01-01T22:12:17+00:00"
+    },
+    {
+     "insurer": "AIG손해보험",
+     "title": "무배당 AIG 올인원 간편암보험2404(2종) · 보험약관 · 2024-04-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/0364abb4ac5b15aab6b856841d91c21e45338cc21bf7787d30088082f2d6c178.txt",
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=278409&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 130060,
+     "indexed_at": "2027-01-01T22:10:25+00:00"
+    },
+    {
+     "insurer": "AIG손해보험",
+     "title": "무배당 AIG 참 기특한 암보험2404(만기환급형(2종)) · 보험약관 · 2024-04-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/39ee4c8f3f6932b05a0cb4a00c3fce75ed9dc28648926ef3dbc7e7923309c9d9.txt",
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=277991&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 226485,
+     "indexed_at": "2027-01-01T22:09:58+00:00"
     },
     {
      "insurer": "AIG손해보험",
@@ -536,66 +596,6 @@
      "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=278167&fileSeq=1&fileType=&fileGb=&viewType=",
      "text_chars": 125191,
      "indexed_at": "2026-12-31T22:18:08+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 올인원 간편암보험2309(2종) · 보험약관 · 2024-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c79a9dfdebddcb81892f0070d23ed6e0a99ea22db1349eb7e67649805d369591.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=257823&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 129355,
-     "indexed_at": "2026-12-29T22:16:35+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 올인원 간편암보험2309(1종) · 보험약관 · 2024-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/bfe42cea30744caded5484ff5f5beb927c4a3cceea9f636f9b9feb2baad6acde.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=257820&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 124547,
-     "indexed_at": "2026-12-29T22:16:34+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 참 기특한 암보험2309(만기환급형(2종)) · 보험약관 · 2024-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f07c02bc8b693fba04f64c5b7885c22bc978c65ed8e1ec731e355edb05fed0cc.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=257955&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 225623,
-     "indexed_at": "2026-12-29T22:16:24+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 참 기특한 암보험2309(순수보장형(1종)) · 보험약관 · 2024-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/a6aca0ee8bbdd39e38af39516c0ad1f89b63a5892e6460506634bf3f09f53707.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=257952&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 220347,
-     "indexed_at": "2026-12-29T22:16:23+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "무배당현대해상두배받는암보험(Hi2607) 3종(연만기자동갱신형) · 보험약관 · 2026-07-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c9fd160369e2ef64f20b5aab2de1835ae665442e1cb60851cc412a66ff83fa5c.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/e711b1be7dd7d5437d4fda1d89331b5d.pdf",
-     "text_chars": 949460,
-     "indexed_at": "2026-12-29T22:16:21+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "무배당현대해상두배받는암보험(Hi2607) 1종(세만기(표준형)) · 보험약관 · 2026-07-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/1e7279fbaae6dd82f8e7693141dbf18f995491e22215a33b02fc490d978350f0.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/56c8a324eb89e3e1f0f274c5ba65d433.pdf",
-     "text_chars": 953441,
-     "indexed_at": "2026-12-29T22:16:08+00:00"
     }
    ]
   },
@@ -829,7 +829,7 @@
    "short": "운전자",
    "products": 184,
    "versions": 1119,
-   "documents": 628,
+   "documents": 629,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -975,6 +975,16 @@
    "doc_samples": [
     {
      "insurer": "현대해상",
+     "title": "무배당현대해상하이바이크운전자보험(Hi2601) · 보험약관 · 2026-01-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/87e1fd59d993fbf35b8f78d5a52d3fbcaa3a2c4b45206166ad129907a89d37d0.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260109095143232.pdf",
+     "text_chars": 376241,
+     "indexed_at": "2027-01-01T22:10:06+00:00"
+    },
+    {
+     "insurer": "현대해상",
      "title": "무배당현대해상다이렉트오토바이운전자보험(Hi2601) · 보험약관 · 2026-01-01",
      "kind": "policy_terms",
      "kind_label": "약관",
@@ -1042,16 +1052,6 @@
      "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/20260810095346101.pdf",
      "text_chars": 20180,
      "indexed_at": "2026-12-27T22:06:17+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "무배당현대해상뉴하이카운전자상해보험(Hi2607) · 상품요약서 · 2026-08-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/34b2e0fd5aef7c37c88455a35f8990396a8de66c0a98f0df3ada884cdbafc729.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202608/20260807162640651.pdf",
-     "text_chars": 69774,
-     "indexed_at": "2026-12-27T22:06:16+00:00"
     }
    ]
   },
@@ -1061,7 +1061,7 @@
    "short": "암",
    "products": 554,
    "versions": 2354,
-   "documents": 618,
+   "documents": 626,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -1287,13 +1287,73 @@
    "doc_samples": [
     {
      "insurer": "AIG손해보험",
-     "title": "무배당 AIG 참 기특한 암보험2404(순수보장형(1종)) · 보험약관 · 2024-04-01",
+     "title": "무배당 AIG 올케어 간편암보험 · 보험약관 · 2024-08-05",
      "kind": "policy_terms",
      "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/6ebae60e8059fbadff407678e5fe5d918096c8f4cd03020a5f553c2afdf9ec3f.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=277988&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 220935,
-     "indexed_at": "2026-12-31T22:20:02+00:00"
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d18141f39d08ea910a92f56adb895b524df0de5eca28f1cb8dd60bfe8a5ef7a7.txt",
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=303924&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 244475,
+     "indexed_at": "2027-01-01T22:14:15+00:00"
+    },
+    {
+     "insurer": "AIG손해보험",
+     "title": "무배당 AIG 올케어 암보험 · 보험약관 · 2024-08-05",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/b692b266a13e942c1cf5d2c5b0467dabd101b12a839cc9ed1fd919c033b2df9d.txt",
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=303920&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 265087,
+     "indexed_at": "2027-01-01T22:14:03+00:00"
+    },
+    {
+     "insurer": "AIG손해보험",
+     "title": "무배당 AIG 내심 바라던 간편암보험 · 보험약관 · 2024-08-05",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8d27e3243006a56d7566bac7d4d6581c05a1675447bb005c592a8c450383ac5c.txt",
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=303916&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 272539,
+     "indexed_at": "2027-01-01T22:12:53+00:00"
+    },
+    {
+     "insurer": "AIG손해보험",
+     "title": "무배당 AIG 내심 바라던 암보험 · 보험약관 · 2024-07-15",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/dba14f4f9e5119973f455b27e4853b642c441b0e7429a9089c50f5dbeb7a4ff7.txt",
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=299279&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 294867,
+     "indexed_at": "2027-01-01T22:12:44+00:00"
+    },
+    {
+     "insurer": "AIG손해보험",
+     "title": "무배당 AIG 암치료비보장보험(GA)2404 · 보험약관 · 2024-04-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/4222dd584213bc11ae1d00b8faf94f17efeb5068b89fd19e5595559946eaeeb2.txt",
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=278412&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 202886,
+     "indexed_at": "2027-01-01T22:12:17+00:00"
+    },
+    {
+     "insurer": "AIG손해보험",
+     "title": "무배당 AIG 올인원 간편암보험2404(2종) · 보험약관 · 2024-04-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/0364abb4ac5b15aab6b856841d91c21e45338cc21bf7787d30088082f2d6c178.txt",
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=278409&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 130060,
+     "indexed_at": "2027-01-01T22:10:25+00:00"
+    },
+    {
+     "insurer": "AIG손해보험",
+     "title": "무배당 AIG 참 기특한 암보험2404(만기환급형(2종)) · 보험약관 · 2024-04-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/39ee4c8f3f6932b05a0cb4a00c3fce75ed9dc28648926ef3dbc7e7923309c9d9.txt",
+     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=277991&fileSeq=1&fileType=&fileGb=&viewType=",
+     "text_chars": 226485,
+     "indexed_at": "2027-01-01T22:09:58+00:00"
     },
     {
      "insurer": "AIG손해보험",
@@ -1304,66 +1364,6 @@
      "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=278167&fileSeq=1&fileType=&fileGb=&viewType=",
      "text_chars": 125191,
      "indexed_at": "2026-12-31T22:18:08+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 올인원 간편암보험2309(2종) · 보험약관 · 2024-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c79a9dfdebddcb81892f0070d23ed6e0a99ea22db1349eb7e67649805d369591.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=257823&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 129355,
-     "indexed_at": "2026-12-29T22:16:35+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 올인원 간편암보험2309(1종) · 보험약관 · 2024-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/bfe42cea30744caded5484ff5f5beb927c4a3cceea9f636f9b9feb2baad6acde.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=257820&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 124547,
-     "indexed_at": "2026-12-29T22:16:34+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 참 기특한 암보험2309(만기환급형(2종)) · 보험약관 · 2024-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f07c02bc8b693fba04f64c5b7885c22bc978c65ed8e1ec731e355edb05fed0cc.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=257955&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 225623,
-     "indexed_at": "2026-12-29T22:16:24+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "무배당 AIG 참 기특한 암보험2309(순수보장형(1종)) · 보험약관 · 2024-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/a6aca0ee8bbdd39e38af39516c0ad1f89b63a5892e6460506634bf3f09f53707.txt",
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=257952&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 220347,
-     "indexed_at": "2026-12-29T22:16:23+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "무배당현대해상두배받는암보험(Hi2607) 3종(연만기자동갱신형) · 보험약관 · 2026-07-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c9fd160369e2ef64f20b5aab2de1835ae665442e1cb60851cc412a66ff83fa5c.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/e711b1be7dd7d5437d4fda1d89331b5d.pdf",
-     "text_chars": 949460,
-     "indexed_at": "2026-12-29T22:16:21+00:00"
-    },
-    {
-     "insurer": "현대해상",
-     "title": "무배당현대해상두배받는암보험(Hi2607) 1종(세만기(표준형)) · 보험약관 · 2026-07-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/1e7279fbaae6dd82f8e7693141dbf18f995491e22215a33b02fc490d978350f0.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202607/56c8a324eb89e3e1f0f274c5ba65d433.pdf",
-     "text_chars": 953441,
-     "indexed_at": "2026-12-29T22:16:08+00:00"
     }
    ],
    "hidden": true,
@@ -3255,7 +3255,7 @@
    "short": "연금·저축",
    "products": 452,
    "versions": 3800,
-   "documents": 754,
+   "documents": 764,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -3473,83 +3473,83 @@
    "doc_samples": [
     {
      "insurer": "현대해상",
-     "title": "무배당현대해상리치웨이저축보험(Hi2601) · 보험약관 · 2026-01-01",
+     "title": "무배당 현대 개인형퇴직연금 자산관리 보험(개인형) · 보험약관 · 2026-09-28",
      "kind": "policy_terms",
      "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d3fa96f72f9dca38ddf0032db956032b48f390dea048c8cc578e7ee05db256dd.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260109145806541.pdf",
-     "text_chars": 104621,
-     "indexed_at": "2026-12-31T22:19:39+00:00"
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/1a70c86283deb65e775dc4c46694ca06eb5c9497b7c254dd9fff92bddc862030.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/001cc3d6cdab7eb672149b5592e33b0d.pdf",
+     "text_chars": 31594,
+     "indexed_at": "2027-01-01T22:13:43+00:00"
     },
     {
      "insurer": "현대해상",
-     "title": "무배당현대해상다이렉트저축보험(Hi2601) · 보험약관 · 2026-01-01",
+     "title": "무배당 현대 이율보증형(신탁제공용) 보험 · 보험약관 · 2026-11-30",
      "kind": "policy_terms",
      "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/78ad65d1c381e07c3f2a8f3c8cb40085694cd947705c97c3c4df6d0b652c1b78.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202602/8722aef49629707927100ecc3f179581.pdf",
-     "text_chars": 72066,
-     "indexed_at": "2026-12-31T22:19:31+00:00"
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/0acae3b2611c1e19ab4f1ac95085e86b13ceaf1af54469d15a053bd6d2b878b9.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202611/1cc9e25f51b7ed8acda4d4beb0532eee.pdf",
+     "text_chars": 9178,
+     "indexed_at": "2027-01-01T22:12:19+00:00"
     },
     {
      "insurer": "현대해상",
-     "title": "무배당 현대 이율보증형Ⅱ(신탁제공용) 보험 · 상품요약서 · 2026-09-28",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/adef29396107152bc61a4050a522ea64ee40e8a990a6c3f2d926b76ff4f783d3.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/16339950e10e5d571c307f639a2db44f.pdf",
-     "text_chars": 1026,
-     "indexed_at": "2026-12-31T22:18:01+00:00"
+     "title": "무배당 현대 확정기여형 자산관리 퇴직연금보험 · 보험약관 · 2026-09-28",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f4931dbb37bb81181136a243c4c201bbe3f2f3cc94fee648cda8b5e391719dca.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/649e7a9082d0e7af17b5646894583428.pdf",
+     "text_chars": 34480,
+     "indexed_at": "2027-01-01T22:11:52+00:00"
     },
     {
      "insurer": "현대해상",
-     "title": "무배당 현대 확정급여형 자산관리 퇴직연금보험 · 상품요약서 · 2026-09-28",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c88be1b327f757aa0260b685b65d71b5cee49e76397bf2501b02154d8079bdde.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/32b6e127850e69daff746025bf19b532.pdf",
-     "text_chars": 11417,
-     "indexed_at": "2026-12-31T22:17:58+00:00"
+     "title": "무배당 현대 확정급여형 자산관리 퇴직연금보험 · 보험약관 · 2026-09-28",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8a1d37678ce844947caf80389fd9d604a62e06ae39cbfa44e2e965eb00431f0f.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/b55805c13ef0244bb51847130d1ad68e.pdf",
+     "text_chars": 30784,
+     "indexed_at": "2027-01-01T22:11:52+00:00"
     },
     {
      "insurer": "현대해상",
-     "title": "무배당 현대 확정기여형 자산관리 퇴직연금보험 · 상품요약서 · 2026-09-28",
+     "title": "무배당 현대 개인형퇴직연금 자산관리 보험(개인형) · 상품요약서 · 2026-09-28",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/b07f5fa2d1442c322da37aad5bae168a08ffc1e7229ffb568633f827d0fdfbbe.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/3f4a2cb53bc55a25142d7f6a4796d311.pdf",
-     "text_chars": 12868,
-     "indexed_at": "2026-12-31T22:17:53+00:00"
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/901e60b4d797667dea8f064b1935ad29aa1bf19336cc897a11b020070fbabcf9.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/fb0f026e049828e50e74e4d71c0f2bcd.pdf",
+     "text_chars": 12321,
+     "indexed_at": "2027-01-01T22:10:28+00:00"
     },
     {
      "insurer": "현대해상",
-     "title": "연금저축손해보험현대해상하이로연금보험(Hi2601) · 상품요약서 · 2026-01-01",
+     "title": "무배당 현대 이율보증형(신탁제공용) 보험 · 상품요약서 · 2026-11-30",
      "kind": "product_summary",
      "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/376f6948e66b51c4f30bec8710d2e256fba639d6488a6c256589ca26e2893685.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260114143553124.pdf",
-     "text_chars": 15891,
-     "indexed_at": "2026-12-31T22:17:50+00:00"
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/3812869c60fb80c0a077e79f559a5fae1fc3e4a1a94f9141c4039500bc434eec.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202611/d00450b6b2b6934c7b792ebbb5054129.pdf",
+     "text_chars": 1023,
+     "indexed_at": "2027-01-01T22:10:26+00:00"
     },
     {
      "insurer": "현대해상",
-     "title": "연금저축손해보험현대해상다이렉트연금보험(Hi2601) · 상품요약서 · 2026-01-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/bda0348001bda1cf19ec8b686752ccd20ab3ba13d34cb11c317001ac2715357a.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260114134641954.pdf",
-     "text_chars": 13620,
-     "indexed_at": "2026-12-31T22:16:10+00:00"
+     "title": "연금저축손해보험현대해상하이로연금보험(Hi2601) · 보험약관 · 2026-01-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d4263a2542140d047a986457d9a6249631b95ff2dd75fb35cb3b83ae592c8929.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/9b607b66ee5a51be8f4be0a4e38f5c08.pdf",
+     "text_chars": 282894,
+     "indexed_at": "2027-01-01T22:10:22+00:00"
     },
     {
      "insurer": "현대해상",
-     "title": "연금저축손해보험 현대해상노후웰스보험(Hi2601) · 상품요약서 · 2026-01-01",
-     "kind": "product_summary",
-     "kind_label": "상품요약서",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d2474d0110626df6590557d870cebba677cfa25732ff8e3bf63aa163075c9dca.txt",
-     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260113160049300.pdf",
-     "text_chars": 16100,
-     "indexed_at": "2026-12-31T22:16:07+00:00"
+     "title": "연금저축손해보험 현대해상노후웰스보험(Hi2601) · 보험약관 · 2026-01-01",
+     "kind": "policy_terms",
+     "kind_label": "약관",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/e6ecc65dd93baa1d93c6a47e0d47445c8826e5e369a698c4dc0d483aedffe694.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/135809d4f6daa4a3210f112e9fb7700f.pdf",
+     "text_chars": 272900,
+     "indexed_at": "2027-01-01T22:10:09+00:00"
     }
    ]
   },
@@ -3559,7 +3559,7 @@
    "short": "여행",
    "products": 138,
    "versions": 2564,
-   "documents": 637,
+   "documents": 642,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -3712,6 +3712,16 @@
    ],
    "doc_samples": [
     {
+     "insurer": "현대해상",
+     "title": "골프보험 · 상품요약서 · 2025-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/4155b6b85d86223956a79a398f492a5ee393f99222ababc00d6ea8d4eee46e17.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202501/dd862bf3304ce22bfdd3958b239e7ce6.pdf",
+     "text_chars": 1612,
+     "indexed_at": "2027-01-01T22:12:46+00:00"
+    },
+    {
      "insurer": "롯데손해보험",
      "title": "let:safe 롯데카드회원여행보험 · 보험약관 · 2025-09-01",
      "kind": "policy_terms",
@@ -3780,16 +3790,6 @@
      "source_url": "https://www.samsungfire.com/publication/pdf/50906_0_20260606_file1.pdf",
      "text_chars": 151551,
      "indexed_at": "2026-12-27T22:11:04+00:00"
-    },
-    {
-     "insurer": "삼성화재",
-     "title": "골프보험 · 보험약관 · 2026-01-01",
-     "kind": "policy_terms",
-     "kind_label": "약관",
-     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/1f96d39cfe8625f25fad2f1dd6fceb552ac449afc82e5ca7156706b1f999e114.txt",
-     "source_url": "https://www.samsungfire.com/publication/pdf/KR1173P_0_20260101_file1.pdf",
-     "text_chars": 137061,
-     "indexed_at": "2026-12-27T22:07:18+00:00"
     }
    ]
   },
@@ -4019,7 +4019,7 @@
    "short": "화재·재물",
    "products": 117,
    "versions": 1376,
-   "documents": 475,
+   "documents": 494,
    "doc_basis": "고유 원문 문서",
    "insurers": [
     {
@@ -4165,6 +4165,16 @@
    "doc_samples": [
     {
      "insurer": "현대해상",
+     "title": "Hi-주택화재상해보험 · 상품요약서 · 2025-01-01",
+     "kind": "product_summary",
+     "kind_label": "상품요약서",
+     "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/39e97b58b2d737b6027b28877f2a5e92b291f1529cbff3fd7e1b4de0392fc354.txt",
+     "source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202501/8cabd1dbf147de3a38b49695a192a409.pdf",
+     "text_chars": 2499,
+     "indexed_at": "2027-01-01T22:12:32+00:00"
+    },
+    {
+     "insurer": "현대해상",
      "title": "무배당현대해상다이렉트H사업장화재보험(Hi2601) · 보험약관 · 2026-01-01",
      "kind": "policy_terms",
      "kind_label": "약관",
@@ -4231,16 +4241,6 @@
      "text_url": null,
      "source_url": "https://www.heungkukfire.co.kr/common/download.do?filePath=%2FUpload%2Fgongsi%2Fgoods%2F&fileRealName=%EC%95%84%ED%8C%8C%ED%8A%B8%EC%A2%85%ED%95%A9%EB%B3%B4%ED%97%98%E2%85%A1_3.%EC%82%AC%EC%97%85%EB%B0%A9%EB%B2%95%EC%84%9C%EB%B3%84%EC%A7%80.pdf&fileSaveName=1783909605749172.pdf&mode=View",
      "text_chars": 932,
-     "indexed_at": "2026-12-23T23:53:41+00:00"
-    },
-    {
-     "insurer": "AIG손해보험",
-     "title": "주택화재보험II · 사업방법서 · 2021-08-01",
-     "kind": "business_method",
-     "kind_label": "사업방법서",
-     "text_url": null,
-     "source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=114065&fileSeq=1&fileType=&fileGb=&viewType=",
-     "text_chars": 379,
      "indexed_at": "2026-12-23T23:53:41+00:00"
     }
    ]

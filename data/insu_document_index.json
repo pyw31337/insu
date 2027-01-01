@@ -1,6 +1,6 @@
 {
 "schema": "letsinsu.document_index.v3",
-"updated_at": "2026-12-31T22:30:23+00:00",
+"updated_at": "2027-01-01T22:38:34+00:00",
 "source": "r2:letsinsu-text/archive/document_text",
 "archive": {
 "storage": "cloudflare-r2",
@@ -12,27 +12,27 @@
 "pull_command": "python3 scripts/insu/pull_archive.py",
 "note": "main 에는 텍스트가 없다(.gitignore). 원문은 R2 공개 URL(위 base_raw_url) 또는 pull_command 로 받는다. insu-archive 브랜치는 동결된 레거시 사본이다."
 },
-"count": 10619,
+"count": 10683,
 "counts": {
-"documents": 10619,
-"with_insurer": 10619,
-"text_extracted": 10615,
+"documents": 10683,
+"with_insurer": 10683,
+"text_extracted": 10679,
 "low_value": 162,
-"truncated": 345,
+"truncated": 285,
 "garbled": 30,
 "empty": 22,
-"with_product": 10346,
-"total_text_chars": 843846589,
+"with_product": 10410,
+"total_text_chars": 865090696,
 "kinds": {
 "unclassified": 10,
 "business_method": 1768,
-"product_summary": 6879,
-"policy_terms": 2167,
+"product_summary": 6882,
+"policy_terms": 2228,
 "sale_disclosure": 247
 },
 "by_insurer": {
 "ABL생명": 102,
-"AIG손해보험": 1044,
+"AIG손해보험": 1062,
 "DB생명": 107,
 "DB손해보험": 340,
 "IBK연금보험": 8,
@@ -47,7 +47,7 @@
 "농협생명": 84,
 "동양생명": 94,
 "라이나생명": 490,
-"롯데손해보험": 1239,
+"롯데손해보험": 1266,
 "메리츠화재": 10,
 "메트라이프생명": 66,
 "미래에셋생명": 52,
@@ -61,7 +61,7 @@
 "하나손해보험": 91,
 "한화생명": 92,
 "한화손해보험": 1,
-"현대해상": 956,
+"현대해상": 975,
 "흥국생명": 51,
 "흥국화재": 2247
 }
@@ -3592,8 +3592,8 @@
 "file_name": "downLoadFiles.do",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 399195,
+"truncated": false,
 "bytes": 1922521,
 "low_value": false,
 "document_kinds": [
@@ -3615,7 +3615,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/d094fa520d9dc3d40de5f96b422b0461e8aa28093949f69778bbd7f18ae6cded.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d094fa520d9dc3d40de5f96b422b0461e8aa28093949f69778bbd7f18ae6cded.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d094fa520d9dc3d40de5f96b422b0461e8aa28093949f69778bbd7f18ae6cded.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d094fa520d9dc3d40de5f96b422b0461e8aa28093949f69778bbd7f18ae6cded.txt",
+"reextracted_at": "2027-01-01T22:36:06+00:00"
 },
 {
 "sha256": "3bfdeb57bd88e0f48eff0f1adc0ba2246dbce515f817275da988b54ef1ef4a53",
@@ -12379,6 +12380,38 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/98d246b4601bb0f5c2302d5bfe8adbbe94c4f3dff4964563bbb1b572b3fc8ea9.txt"
 },
 {
+"sha256": "8d27e3243006a56d7566bac7d4d6581c05a1675447bb005c592a8c450383ac5c",
+"title": "무배당 AIG 내심 바라던 간편암보험 · 보험약관 · 2024-08-05",
+"file_name": "downLoadFiles.do",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 272539,
+"truncated": false,
+"bytes": 4170474,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-011",
+"insurer": "AIG손해보험",
+"product_name": "무배당 AIG 내심 바라던 간편암보험",
+"product_code": "aig:L0437",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2024-08-05",
+"sale_end": "2024-09-30",
+"version_status": "판매중지",
+"source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=303916&fileSeq=1&fileType=&fileGb=&viewType=",
+"source_system": "AIG손해보험 상품공시 API",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8d27e3243006a56d7566bac7d4d6581c05a1675447bb005c592a8c450383ac5c.txt",
+"indexed_at": "2027-01-01T22:12:53+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/8d27e3243006a56d7566bac7d4d6581c05a1675447bb005c592a8c450383ac5c.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8d27e3243006a56d7566bac7d4d6581c05a1675447bb005c592a8c450383ac5c.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8d27e3243006a56d7566bac7d4d6581c05a1675447bb005c592a8c450383ac5c.txt"
+},
+{
 "sha256": "f5894ab5afd15b4debfaf074c874ad6ac1568e78fa4faa9acd9a7f705875d90c",
 "title": "무배당 AIG 내심 바라던 간편암보험 · 상품요약서 · 2024-10-01",
 "file_name": "",
@@ -12722,6 +12755,38 @@
 "origin": "terms-bulk",
 "text_path": "insu/document_text/d8f2fb5848ee4c7cca04d905a565239ed723f29ac33e3d40469e634d12d3e055.txt",
 "text_pack": "bulk-20261223.tar.xz"
+},
+{
+"sha256": "dba14f4f9e5119973f455b27e4853b642c441b0e7429a9089c50f5dbeb7a4ff7",
+"title": "무배당 AIG 내심 바라던 암보험 · 보험약관 · 2024-07-15",
+"file_name": "downLoadFiles.do",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 294867,
+"truncated": false,
+"bytes": 4298903,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-011",
+"insurer": "AIG손해보험",
+"product_name": "무배당 AIG 내심 바라던 암보험",
+"product_code": "aig:L0436",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2024-07-15",
+"sale_end": "2024-09-30",
+"version_status": "판매중지",
+"source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=299279&fileSeq=1&fileType=&fileGb=&viewType=",
+"source_system": "AIG손해보험 상품공시 API",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/dba14f4f9e5119973f455b27e4853b642c441b0e7429a9089c50f5dbeb7a4ff7.txt",
+"indexed_at": "2027-01-01T22:12:44+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/dba14f4f9e5119973f455b27e4853b642c441b0e7429a9089c50f5dbeb7a4ff7.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/dba14f4f9e5119973f455b27e4853b642c441b0e7429a9089c50f5dbeb7a4ff7.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/dba14f4f9e5119973f455b27e4853b642c441b0e7429a9089c50f5dbeb7a4ff7.txt"
 },
 {
 "sha256": "2c5f7ff6381ed5b4b61d8a8f17db639bfbdaac82483519dabb9b6581a3b14284",
@@ -14713,6 +14778,70 @@
 "text_path": "insu/document_text/6be791450cb9d52e97d5073fdb9be50968813d4a2a08777559b4242e46d66873.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/6be791450cb9d52e97d5073fdb9be50968813d4a2a08777559b4242e46d66873.txt",
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/6be791450cb9d52e97d5073fdb9be50968813d4a2a08777559b4242e46d66873.txt"
+},
+{
+"sha256": "2f332e2d5b6996b7d6afdfdbb8cf4c4fd36fdc3ad6c0f231022e4bde92c878e4",
+"title": "무배당 AIG 다이렉트 입원비집중보장보험2404 · 보험약관 · 2024-04-01",
+"file_name": "downLoadFiles.do",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 75178,
+"truncated": false,
+"bytes": 4873104,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-011",
+"insurer": "AIG손해보험",
+"product_name": "무배당 AIG 다이렉트 입원비집중보장보험2404",
+"product_code": "aig:L0433",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2024-04-01",
+"sale_end": "2024-06-16",
+"version_status": "판매중지",
+"source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=278087&fileSeq=1&fileType=&fileGb=&viewType=",
+"source_system": "AIG손해보험 상품공시 API",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/2f332e2d5b6996b7d6afdfdbb8cf4c4fd36fdc3ad6c0f231022e4bde92c878e4.txt",
+"indexed_at": "2027-01-01T22:12:29+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/2f332e2d5b6996b7d6afdfdbb8cf4c4fd36fdc3ad6c0f231022e4bde92c878e4.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/2f332e2d5b6996b7d6afdfdbb8cf4c4fd36fdc3ad6c0f231022e4bde92c878e4.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2f332e2d5b6996b7d6afdfdbb8cf4c4fd36fdc3ad6c0f231022e4bde92c878e4.txt"
+},
+{
+"sha256": "315b525393c33e5c468ffdd56ec66b7b09fa4497ed870f6dc46682861b9d96f3",
+"title": "무배당 AIG 다이렉트 입원비집중보장보험2404 · 보험약관 · 2024-06-17",
+"file_name": "downLoadFiles.do",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 75180,
+"truncated": false,
+"bytes": 4872916,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-011",
+"insurer": "AIG손해보험",
+"product_name": "무배당 AIG 다이렉트 입원비집중보장보험2404",
+"product_code": "aig:L0433",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2024-06-17",
+"sale_end": "2024-09-30",
+"version_status": "판매중지",
+"source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=293549&fileSeq=1&fileType=&fileGb=&viewType=",
+"source_system": "AIG손해보험 상품공시 API",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/315b525393c33e5c468ffdd56ec66b7b09fa4497ed870f6dc46682861b9d96f3.txt",
+"indexed_at": "2027-01-01T22:12:32+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/315b525393c33e5c468ffdd56ec66b7b09fa4497ed870f6dc46682861b9d96f3.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/315b525393c33e5c468ffdd56ec66b7b09fa4497ed870f6dc46682861b9d96f3.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/315b525393c33e5c468ffdd56ec66b7b09fa4497ed870f6dc46682861b9d96f3.txt"
 },
 {
 "sha256": "29c2b08dd74b48663d0252139d96cdd60b59e7d48f655f1a05ee348d9dda9bd9",
@@ -20485,6 +20614,38 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/7bbe6792afdf43b59c28feb8be34a6b1cf0a8801e8ffec476dd2934a4d9888f6.txt"
 },
 {
+"sha256": "4222dd584213bc11ae1d00b8faf94f17efeb5068b89fd19e5595559946eaeeb2",
+"title": "무배당 AIG 암치료비보장보험(GA)2404 · 보험약관 · 2024-04-01",
+"file_name": "downLoadFiles.do",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 202886,
+"truncated": false,
+"bytes": 3972460,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-011",
+"insurer": "AIG손해보험",
+"product_name": "무배당 AIG 암치료비보장보험(GA)2404",
+"product_code": "aig:L0432",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2024-04-01",
+"sale_end": "2024-06-30",
+"version_status": "판매중지",
+"source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=278412&fileSeq=1&fileType=&fileGb=&viewType=",
+"source_system": "AIG손해보험 상품공시 API",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/4222dd584213bc11ae1d00b8faf94f17efeb5068b89fd19e5595559946eaeeb2.txt",
+"indexed_at": "2027-01-01T22:12:17+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/4222dd584213bc11ae1d00b8faf94f17efeb5068b89fd19e5595559946eaeeb2.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/4222dd584213bc11ae1d00b8faf94f17efeb5068b89fd19e5595559946eaeeb2.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4222dd584213bc11ae1d00b8faf94f17efeb5068b89fd19e5595559946eaeeb2.txt"
+},
+{
 "sha256": "e3998c081455046506acda45120db2567de00b9cbb7b6b072af839c755d5cd3b",
 "title": "무배당 AIG 올인원 3N5 간편건강보험(2종, 325간편고지형) · 상품요약서 · 2025-01-01",
 "file_name": "",
@@ -22678,6 +22839,38 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c79a9dfdebddcb81892f0070d23ed6e0a99ea22db1349eb7e67649805d369591.txt"
 },
 {
+"sha256": "e4aef1fe4cc94d95323f93565a15d37292885e7e3fd8bf79ac34221105434e1e",
+"title": "무배당 AIG 올인원 간편암보험2404(1종) · 보험약관 · 2024-04-01",
+"file_name": "downLoadFiles.do",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 124978,
+"truncated": false,
+"bytes": 5271269,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-011",
+"insurer": "AIG손해보험",
+"product_name": "무배당 AIG 올인원 간편암보험2404(1종)",
+"product_code": "aig:L0427",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2024-04-01",
+"sale_end": "2024-09-30",
+"version_status": "판매중지",
+"source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=278405&fileSeq=1&fileType=&fileGb=&viewType=",
+"source_system": "AIG손해보험 상품공시 API",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/e4aef1fe4cc94d95323f93565a15d37292885e7e3fd8bf79ac34221105434e1e.txt",
+"indexed_at": "2027-01-01T22:10:11+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/e4aef1fe4cc94d95323f93565a15d37292885e7e3fd8bf79ac34221105434e1e.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/e4aef1fe4cc94d95323f93565a15d37292885e7e3fd8bf79ac34221105434e1e.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/e4aef1fe4cc94d95323f93565a15d37292885e7e3fd8bf79ac34221105434e1e.txt"
+},
+{
 "sha256": "54e4bf1496c22bbbb16ef6e5d6311ce6c3f1bd36b38d67f22175cb7e1efa86de",
 "title": "무배당 AIG 올인원 간편암보험2404(1종) · 상품요약서 · 2024-10-01",
 "file_name": "",
@@ -22770,6 +22963,38 @@
 "text_path": "insu/document_text/1965acd33a9801e417d80d76aeb816df5aa6b9a092da6cb88dfd530bcc29805f.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/1965acd33a9801e417d80d76aeb816df5aa6b9a092da6cb88dfd530bcc29805f.txt",
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/1965acd33a9801e417d80d76aeb816df5aa6b9a092da6cb88dfd530bcc29805f.txt"
+},
+{
+"sha256": "0364abb4ac5b15aab6b856841d91c21e45338cc21bf7787d30088082f2d6c178",
+"title": "무배당 AIG 올인원 간편암보험2404(2종) · 보험약관 · 2024-04-01",
+"file_name": "downLoadFiles.do",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 130060,
+"truncated": false,
+"bytes": 5295711,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-011",
+"insurer": "AIG손해보험",
+"product_name": "무배당 AIG 올인원 간편암보험2404(2종)",
+"product_code": "aig:L0428",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2024-04-01",
+"sale_end": "2024-07-14",
+"version_status": "판매중지",
+"source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=278409&fileSeq=1&fileType=&fileGb=&viewType=",
+"source_system": "AIG손해보험 상품공시 API",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/0364abb4ac5b15aab6b856841d91c21e45338cc21bf7787d30088082f2d6c178.txt",
+"indexed_at": "2027-01-01T22:10:25+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/0364abb4ac5b15aab6b856841d91c21e45338cc21bf7787d30088082f2d6c178.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/0364abb4ac5b15aab6b856841d91c21e45338cc21bf7787d30088082f2d6c178.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/0364abb4ac5b15aab6b856841d91c21e45338cc21bf7787d30088082f2d6c178.txt"
 },
 {
 "sha256": "a7d8545b53ce1160bd47022273786f7d343244b81183dd4c136024f465e0ee92",
@@ -23644,6 +23869,38 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/699393c3d24062c6e96a7cdc798f51b69e762ae6a8705e2550f1d2373a82b299.txt"
 },
 {
+"sha256": "d18141f39d08ea910a92f56adb895b524df0de5eca28f1cb8dd60bfe8a5ef7a7",
+"title": "무배당 AIG 올케어 간편암보험 · 보험약관 · 2024-08-05",
+"file_name": "downLoadFiles.do",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 244475,
+"truncated": false,
+"bytes": 6132846,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-011",
+"insurer": "AIG손해보험",
+"product_name": "무배당 AIG 올케어 간편암보험",
+"product_code": "aig:L0439",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2024-08-05",
+"sale_end": "2024-09-30",
+"version_status": "판매중지",
+"source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=303924&fileSeq=1&fileType=&fileGb=&viewType=",
+"source_system": "AIG손해보험 상품공시 API",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d18141f39d08ea910a92f56adb895b524df0de5eca28f1cb8dd60bfe8a5ef7a7.txt",
+"indexed_at": "2027-01-01T22:14:15+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/d18141f39d08ea910a92f56adb895b524df0de5eca28f1cb8dd60bfe8a5ef7a7.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d18141f39d08ea910a92f56adb895b524df0de5eca28f1cb8dd60bfe8a5ef7a7.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d18141f39d08ea910a92f56adb895b524df0de5eca28f1cb8dd60bfe8a5ef7a7.txt"
+},
+{
 "sha256": "c181c4f4c1ff8f3e1527e30ae688515fca006a5ac4a724a33e7c0a0138435ae0",
 "title": "무배당 AIG 올케어 간편암보험 · 상품요약서 · 2024-10-01",
 "file_name": "",
@@ -23988,6 +24245,38 @@
 "origin": "terms-bulk",
 "text_path": "insu/document_text/1976df74a600d2fe2e1258b2a27d84de49b97cacdcbc8b4d43f139c968461821.txt",
 "text_pack": "bulk-20261223.tar.xz"
+},
+{
+"sha256": "b692b266a13e942c1cf5d2c5b0467dabd101b12a839cc9ed1fd919c033b2df9d",
+"title": "무배당 AIG 올케어 암보험 · 보험약관 · 2024-08-05",
+"file_name": "downLoadFiles.do",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 265087,
+"truncated": false,
+"bytes": 6234372,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-011",
+"insurer": "AIG손해보험",
+"product_name": "무배당 AIG 올케어 암보험",
+"product_code": "aig:L0438",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2024-08-05",
+"sale_end": "2024-09-30",
+"version_status": "판매중지",
+"source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=303920&fileSeq=1&fileType=&fileGb=&viewType=",
+"source_system": "AIG손해보험 상품공시 API",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/b692b266a13e942c1cf5d2c5b0467dabd101b12a839cc9ed1fd919c033b2df9d.txt",
+"indexed_at": "2027-01-01T22:14:03+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/b692b266a13e942c1cf5d2c5b0467dabd101b12a839cc9ed1fd919c033b2df9d.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/b692b266a13e942c1cf5d2c5b0467dabd101b12a839cc9ed1fd919c033b2df9d.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/b692b266a13e942c1cf5d2c5b0467dabd101b12a839cc9ed1fd919c033b2df9d.txt"
 },
 {
 "sha256": "2e7d261639d16863f1754676c0f5ffd4fa8f133d2b1e2379f7894e712ec06141",
@@ -24770,6 +25059,38 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/7e05d8bd93b250a2b577e5e45146f660507c01a7c71fb675a8d4117361517117.txt"
 },
 {
+"sha256": "c58e9acaba9acbef41618706a1e724c2f164f75e72436a4235d078c3e0f98b07",
+"title": "무배당 AIG 중대질병전문보장보험2404 · 보험약관 · 2024-04-01",
+"file_name": "downLoadFiles.do",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 86260,
+"truncated": false,
+"bytes": 4927627,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-011",
+"insurer": "AIG손해보험",
+"product_name": "무배당 AIG 중대질병전문보장보험2404",
+"product_code": "aig:L0429",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2024-04-01",
+"sale_end": "2024-06-16",
+"version_status": "판매중지",
+"source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=278080&fileSeq=1&fileType=&fileGb=&viewType=",
+"source_system": "AIG손해보험 상품공시 API",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c58e9acaba9acbef41618706a1e724c2f164f75e72436a4235d078c3e0f98b07.txt",
+"indexed_at": "2027-01-01T22:10:39+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/c58e9acaba9acbef41618706a1e724c2f164f75e72436a4235d078c3e0f98b07.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c58e9acaba9acbef41618706a1e724c2f164f75e72436a4235d078c3e0f98b07.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c58e9acaba9acbef41618706a1e724c2f164f75e72436a4235d078c3e0f98b07.txt"
+},
+{
 "sha256": "71c738028f465d9b7b9551beb0f4835b0702d91d6ea289990d15ddcf1aa56912",
 "title": "무배당 AIG 중대질병전문보장보험2404 · 상품요약서 · 2024-06-17",
 "file_name": "",
@@ -24799,6 +25120,70 @@
 "text_path": "insu/document_text/71c738028f465d9b7b9551beb0f4835b0702d91d6ea289990d15ddcf1aa56912.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/71c738028f465d9b7b9551beb0f4835b0702d91d6ea289990d15ddcf1aa56912.txt",
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/71c738028f465d9b7b9551beb0f4835b0702d91d6ea289990d15ddcf1aa56912.txt"
+},
+{
+"sha256": "2ccb6db5e832e9832dc85f594764db1a314f3bcd30f4501cedec30472db3f13b",
+"title": "무배당 AIG 중대질병전문보장보험2404 · 보험약관 · 2024-06-17",
+"file_name": "downLoadFiles.do",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 87976,
+"truncated": false,
+"bytes": 4965661,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-011",
+"insurer": "AIG손해보험",
+"product_name": "무배당 AIG 중대질병전문보장보험2404",
+"product_code": "aig:L0429",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2024-06-17",
+"sale_end": "2024-09-30",
+"version_status": "판매중지",
+"source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=293542&fileSeq=1&fileType=&fileGb=&viewType=",
+"source_system": "AIG손해보험 상품공시 API",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/2ccb6db5e832e9832dc85f594764db1a314f3bcd30f4501cedec30472db3f13b.txt",
+"indexed_at": "2027-01-01T22:10:40+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/2ccb6db5e832e9832dc85f594764db1a314f3bcd30f4501cedec30472db3f13b.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/2ccb6db5e832e9832dc85f594764db1a314f3bcd30f4501cedec30472db3f13b.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2ccb6db5e832e9832dc85f594764db1a314f3bcd30f4501cedec30472db3f13b.txt"
+},
+{
+"sha256": "d6700005a15a89b81dccd8fb395b6cd6638efc6470c0faa0e9929ad33e1f2abc",
+"title": "무배당 AIG 중대질병전문보장보험2404 · 보험약관 · 2024-10-01",
+"file_name": "downLoadFiles.do",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 91729,
+"truncated": false,
+"bytes": 6997692,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-011",
+"insurer": "AIG손해보험",
+"product_name": "무배당 AIG 중대질병전문보장보험2404",
+"product_code": "aig:L0429",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2024-10-01",
+"sale_end": "2024-12-31",
+"version_status": "판매중지",
+"source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=316188&fileSeq=1&fileType=&fileGb=&viewType=",
+"source_system": "AIG손해보험 상품공시 API",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d6700005a15a89b81dccd8fb395b6cd6638efc6470c0faa0e9929ad33e1f2abc.txt",
+"indexed_at": "2027-01-01T22:10:49+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/d6700005a15a89b81dccd8fb395b6cd6638efc6470c0faa0e9929ad33e1f2abc.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d6700005a15a89b81dccd8fb395b6cd6638efc6470c0faa0e9929ad33e1f2abc.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d6700005a15a89b81dccd8fb395b6cd6638efc6470c0faa0e9929ad33e1f2abc.txt"
 },
 {
 "sha256": "6a95e9be47f6eaf37b9007d909cdfaa578459a3fc279cc6c0f394190aa80b22c",
@@ -25236,6 +25621,70 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/bfa55ad255123a34ed4bb3522dbe743158890239b4d0059eb36b22e1a79feed4.txt"
 },
 {
+"sha256": "3507de0d4836727d8fe040a0e42bfc20addfa79a350ef0c3c5262846f579fd88",
+"title": "무배당 AIG 중대질병집중보장보험2404 · 보험약관 · 2024-04-01",
+"file_name": "downLoadFiles.do",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 75636,
+"truncated": false,
+"bytes": 4871153,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-011",
+"insurer": "AIG손해보험",
+"product_name": "무배당 AIG 중대질병집중보장보험2404",
+"product_code": "aig:L0430",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2024-04-01",
+"sale_end": "2024-09-30",
+"version_status": "판매중지",
+"source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=278083&fileSeq=1&fileType=&fileGb=&viewType=",
+"source_system": "AIG손해보험 상품공시 API",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/3507de0d4836727d8fe040a0e42bfc20addfa79a350ef0c3c5262846f579fd88.txt",
+"indexed_at": "2027-01-01T22:10:46+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/3507de0d4836727d8fe040a0e42bfc20addfa79a350ef0c3c5262846f579fd88.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/3507de0d4836727d8fe040a0e42bfc20addfa79a350ef0c3c5262846f579fd88.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3507de0d4836727d8fe040a0e42bfc20addfa79a350ef0c3c5262846f579fd88.txt"
+},
+{
+"sha256": "3c6ebe045013f96c83e7d92ade54f0bfce819a60ff787f2fb7f9fc93b0c0ba97",
+"title": "무배당 AIG 중대질병집중보장보험2404 · 보험약관 · 2024-10-01",
+"file_name": "downLoadFiles.do",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 79395,
+"truncated": false,
+"bytes": 6947251,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-011",
+"insurer": "AIG손해보험",
+"product_name": "무배당 AIG 중대질병집중보장보험2404",
+"product_code": "aig:L0430",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2024-10-01",
+"sale_end": "2024-12-31",
+"version_status": "판매중지",
+"source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=316191&fileSeq=1&fileType=&fileGb=&viewType=",
+"source_system": "AIG손해보험 상품공시 API",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/3c6ebe045013f96c83e7d92ade54f0bfce819a60ff787f2fb7f9fc93b0c0ba97.txt",
+"indexed_at": "2027-01-01T22:10:58+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/3c6ebe045013f96c83e7d92ade54f0bfce819a60ff787f2fb7f9fc93b0c0ba97.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/3c6ebe045013f96c83e7d92ade54f0bfce819a60ff787f2fb7f9fc93b0c0ba97.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3c6ebe045013f96c83e7d92ade54f0bfce819a60ff787f2fb7f9fc93b0c0ba97.txt"
+},
+{
 "sha256": "3a631931bf2658335a0828ba4da04aea596c7c938bac17f1f8b078faa828680e",
 "title": "무배당 AIG 참 기특한 상해보험1904 · 상품요약서 · 2019-04-01",
 "file_name": "",
@@ -25577,6 +26026,38 @@
 "text_path": "insu/document_text/a6aca0ee8bbdd39e38af39516c0ad1f89b63a5892e6460506634bf3f09f53707.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/a6aca0ee8bbdd39e38af39516c0ad1f89b63a5892e6460506634bf3f09f53707.txt",
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a6aca0ee8bbdd39e38af39516c0ad1f89b63a5892e6460506634bf3f09f53707.txt"
+},
+{
+"sha256": "39ee4c8f3f6932b05a0cb4a00c3fce75ed9dc28648926ef3dbc7e7923309c9d9",
+"title": "무배당 AIG 참 기특한 암보험2404(만기환급형(2종)) · 보험약관 · 2024-04-01",
+"file_name": "downLoadFiles.do",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 226485,
+"truncated": false,
+"bytes": 5952384,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-011",
+"insurer": "AIG손해보험",
+"product_name": "무배당 AIG 참 기특한 암보험2404(만기환급형(2종))",
+"product_code": "aig:L0426",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2024-04-01",
+"sale_end": "2024-07-14",
+"version_status": "판매중지",
+"source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=277991&fileSeq=1&fileType=&fileGb=&viewType=",
+"source_system": "AIG손해보험 상품공시 API",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/39ee4c8f3f6932b05a0cb4a00c3fce75ed9dc28648926ef3dbc7e7923309c9d9.txt",
+"indexed_at": "2027-01-01T22:09:58+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/39ee4c8f3f6932b05a0cb4a00c3fce75ed9dc28648926ef3dbc7e7923309c9d9.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/39ee4c8f3f6932b05a0cb4a00c3fce75ed9dc28648926ef3dbc7e7923309c9d9.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/39ee4c8f3f6932b05a0cb4a00c3fce75ed9dc28648926ef3dbc7e7923309c9d9.txt"
 },
 {
 "sha256": "6ebae60e8059fbadff407678e5fe5d918096c8f4cd03020a5f553c2afdf9ec3f",
@@ -27330,6 +27811,38 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d228aff37f0804fd305d3cc5dd66034841f45cafa645ad279ba3d11f9c693288.txt"
 },
 {
+"sha256": "e2a57786782c46eea9e495fd770f4dcb96cf904c9f162492155e91755ecd1ea9",
+"title": "무배당 AIG 참 든든한 시니어 보험2404 · 보험약관 · 2024-04-01",
+"file_name": "downLoadFiles.do",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 100691,
+"truncated": false,
+"bytes": 5024416,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-011",
+"insurer": "AIG손해보험",
+"product_name": "무배당 AIG 참 든든한 시니어 보험2404",
+"product_code": "aig:L0431",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2024-04-01",
+"sale_end": "2024-06-16",
+"version_status": "판매중지",
+"source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=278170&fileSeq=1&fileType=&fileGb=&viewType=",
+"source_system": "AIG손해보험 상품공시 API",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/e2a57786782c46eea9e495fd770f4dcb96cf904c9f162492155e91755ecd1ea9.txt",
+"indexed_at": "2027-01-01T22:12:02+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/e2a57786782c46eea9e495fd770f4dcb96cf904c9f162492155e91755ecd1ea9.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/e2a57786782c46eea9e495fd770f4dcb96cf904c9f162492155e91755ecd1ea9.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/e2a57786782c46eea9e495fd770f4dcb96cf904c9f162492155e91755ecd1ea9.txt"
+},
+{
 "sha256": "747f85c5b3d23ed323ee6b7d7d2e709a1412a6df001bd5df1c14250d28d7c28a",
 "title": "무배당 AIG 참 든든한 시니어 보험2404 · 상품요약서 · 2024-06-17",
 "file_name": "",
@@ -27359,6 +27872,70 @@
 "text_path": "insu/document_text/747f85c5b3d23ed323ee6b7d7d2e709a1412a6df001bd5df1c14250d28d7c28a.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/747f85c5b3d23ed323ee6b7d7d2e709a1412a6df001bd5df1c14250d28d7c28a.txt",
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/747f85c5b3d23ed323ee6b7d7d2e709a1412a6df001bd5df1c14250d28d7c28a.txt"
+},
+{
+"sha256": "e62b3d3e213eaff32e3c877439f93544845634f88b28dcbdb37975240d32e23b",
+"title": "무배당 AIG 참 든든한 시니어 보험2404 · 보험약관 · 2024-06-17",
+"file_name": "downLoadFiles.do",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 102406,
+"truncated": false,
+"bytes": 5061996,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-011",
+"insurer": "AIG손해보험",
+"product_name": "무배당 AIG 참 든든한 시니어 보험2404",
+"product_code": "aig:L0431",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2024-06-17",
+"sale_end": "2024-09-30",
+"version_status": "판매중지",
+"source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=293545&fileSeq=1&fileType=&fileGb=&viewType=",
+"source_system": "AIG손해보험 상품공시 API",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/e62b3d3e213eaff32e3c877439f93544845634f88b28dcbdb37975240d32e23b.txt",
+"indexed_at": "2027-01-01T22:12:04+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/e62b3d3e213eaff32e3c877439f93544845634f88b28dcbdb37975240d32e23b.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/e62b3d3e213eaff32e3c877439f93544845634f88b28dcbdb37975240d32e23b.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/e62b3d3e213eaff32e3c877439f93544845634f88b28dcbdb37975240d32e23b.txt"
+},
+{
+"sha256": "e9a5731831fe02b740a1511d4881da97b1ae6d0526f0bc4793d4270cefd441ad",
+"title": "무배당 AIG 참 든든한 시니어 보험2404 · 보험약관 · 2024-10-01",
+"file_name": "downLoadFiles.do",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 106124,
+"truncated": false,
+"bytes": 7056917,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-011",
+"insurer": "AIG손해보험",
+"product_name": "무배당 AIG 참 든든한 시니어 보험2404",
+"product_code": "aig:L0431",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2024-10-01",
+"sale_end": "2024-12-31",
+"version_status": "판매중지",
+"source_url": "https://www.aig.co.kr/downLoadFiles.do?fileId=316920&fileSeq=1&fileType=&fileGb=&viewType=",
+"source_system": "AIG손해보험 상품공시 API",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/e9a5731831fe02b740a1511d4881da97b1ae6d0526f0bc4793d4270cefd441ad.txt",
+"indexed_at": "2027-01-01T22:12:17+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/e9a5731831fe02b740a1511d4881da97b1ae6d0526f0bc4793d4270cefd441ad.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/e9a5731831fe02b740a1511d4881da97b1ae6d0526f0bc4793d4270cefd441ad.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/e9a5731831fe02b740a1511d4881da97b1ae6d0526f0bc4793d4270cefd441ad.txt"
 },
 {
 "sha256": "34ad0f11ffa37abdb3f4ff32a2759c5fadc32ba86ccbce6cd1f4e0b672b94206",
@@ -54552,8 +55129,8 @@
 "file_name": "20260606_15301_1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 226716,
+"truncated": false,
 "bytes": 1195384,
 "low_value": false,
 "document_kinds": [
@@ -54575,7 +55152,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/a55d482b42f4f23cccbbe99e33cd2df418fbfb87145cc1a410f1489386e9cb4d.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/a55d482b42f4f23cccbbe99e33cd2df418fbfb87145cc1a410f1489386e9cb4d.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a55d482b42f4f23cccbbe99e33cd2df418fbfb87145cc1a410f1489386e9cb4d.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a55d482b42f4f23cccbbe99e33cd2df418fbfb87145cc1a410f1489386e9cb4d.txt",
+"reextracted_at": "2027-01-01T22:36:10+00:00"
 },
 {
 "sha256": "f6c56f8d056441d188171f8e84f39fe637eaf560cf4f141a49ca0f100d162887",
@@ -54769,8 +55347,8 @@
 "file_name": "20260606_15317_1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 152886,
+"truncated": false,
 "bytes": 769092,
 "low_value": false,
 "document_kinds": [
@@ -54792,7 +55370,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/c66c823cb4a8ce9a499df800b8c236b5df18447707103e73c2d8d42eb9ff6e47.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c66c823cb4a8ce9a499df800b8c236b5df18447707103e73c2d8d42eb9ff6e47.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c66c823cb4a8ce9a499df800b8c236b5df18447707103e73c2d8d42eb9ff6e47.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c66c823cb4a8ce9a499df800b8c236b5df18447707103e73c2d8d42eb9ff6e47.txt",
+"reextracted_at": "2027-01-01T22:36:11+00:00"
 },
 {
 "sha256": "bb4a6a5706879704c2c6e2ae31788346e250d067aeeb298262305645ab5d084c",
@@ -54862,8 +55441,8 @@
 "file_name": "20260606_16116_1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 267841,
+"truncated": false,
 "bytes": 1373177,
 "low_value": false,
 "document_kinds": [
@@ -54885,7 +55464,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/ae293b755e317002f44c849c4f01d2264f368d97331fbf73e2d7e20b1aa1da4b.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/ae293b755e317002f44c849c4f01d2264f368d97331fbf73e2d7e20b1aa1da4b.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/ae293b755e317002f44c849c4f01d2264f368d97331fbf73e2d7e20b1aa1da4b.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/ae293b755e317002f44c849c4f01d2264f368d97331fbf73e2d7e20b1aa1da4b.txt",
+"reextracted_at": "2027-01-01T22:36:12+00:00"
 },
 {
 "sha256": "a9cb3d18df95e92ef5a4d7135392c9e0b374cb8393e81eda981ef59eb644decf",
@@ -58678,8 +59258,8 @@
 "file_name": "20260606_15332_1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 260149,
+"truncated": false,
 "bytes": 1341420,
 "low_value": false,
 "document_kinds": [
@@ -58701,7 +59281,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/02c04a0a59bc791aeb7d1bdd2d00130287a9c07c813a53b8b3446c5358908038.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/02c04a0a59bc791aeb7d1bdd2d00130287a9c07c813a53b8b3446c5358908038.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/02c04a0a59bc791aeb7d1bdd2d00130287a9c07c813a53b8b3446c5358908038.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/02c04a0a59bc791aeb7d1bdd2d00130287a9c07c813a53b8b3446c5358908038.txt",
+"reextracted_at": "2027-01-01T22:36:12+00:00"
 },
 {
 "sha256": "59899d820c513d9166bcc94c613be31bbad44a4bc2aaf03cf4ee0f0a414f79cb",
@@ -58740,8 +59321,8 @@
 "file_name": "20260606_15339_1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 260148,
+"truncated": false,
 "bytes": 1341282,
 "low_value": false,
 "document_kinds": [
@@ -58763,7 +59344,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/9ec2477a7ba5b559f09b84a22e4b02894be37f15add88f042ad12502cd5f7892.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/9ec2477a7ba5b559f09b84a22e4b02894be37f15add88f042ad12502cd5f7892.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9ec2477a7ba5b559f09b84a22e4b02894be37f15add88f042ad12502cd5f7892.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9ec2477a7ba5b559f09b84a22e4b02894be37f15add88f042ad12502cd5f7892.txt",
+"reextracted_at": "2027-01-01T22:36:13+00:00"
 },
 {
 "sha256": "060994882c40d870077dc57e1e38f42648ca3de43ed52cb9c29bbc083f3864c2",
@@ -58833,8 +59415,8 @@
 "file_name": "20260606_15313_1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 268019,
+"truncated": false,
 "bytes": 1372895,
 "low_value": false,
 "document_kinds": [
@@ -58856,7 +59438,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/140bcf072373ba96b5d93c4bad22d3cb64e5742f49eefe5adad1bd6ec017f5a2.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/140bcf072373ba96b5d93c4bad22d3cb64e5742f49eefe5adad1bd6ec017f5a2.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/140bcf072373ba96b5d93c4bad22d3cb64e5742f49eefe5adad1bd6ec017f5a2.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/140bcf072373ba96b5d93c4bad22d3cb64e5742f49eefe5adad1bd6ec017f5a2.txt",
+"reextracted_at": "2027-01-01T22:36:17+00:00"
 },
 {
 "sha256": "539cf5909a0c08b28277c16c33caba3d291280782e036ba30cd85281dd6b3906",
@@ -58957,8 +59540,8 @@
 "file_name": "20260606_15319_1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 165132,
+"truncated": false,
 "bytes": 825800,
 "low_value": false,
 "document_kinds": [
@@ -58980,7 +59563,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/91bef76e6b49e30867bd75f267aa8776b0a3b0f53e493eba030df1197f3f96ec.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/91bef76e6b49e30867bd75f267aa8776b0a3b0f53e493eba030df1197f3f96ec.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/91bef76e6b49e30867bd75f267aa8776b0a3b0f53e493eba030df1197f3f96ec.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/91bef76e6b49e30867bd75f267aa8776b0a3b0f53e493eba030df1197f3f96ec.txt",
+"reextracted_at": "2027-01-01T22:36:18+00:00"
 },
 {
 "sha256": "f78243fc7261b66eb5f77771db1b059e849ed2245c62f435c53b723963392308",
@@ -59050,8 +59634,8 @@
 "file_name": "20260606_15333_1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 244330,
+"truncated": false,
 "bytes": 1272604,
 "low_value": false,
 "document_kinds": [
@@ -59073,7 +59657,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/30b4fb2aacb3ce4cb2cc39731916257b0508f30efd41492bb856f44692908af8.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/30b4fb2aacb3ce4cb2cc39731916257b0508f30efd41492bb856f44692908af8.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/30b4fb2aacb3ce4cb2cc39731916257b0508f30efd41492bb856f44692908af8.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/30b4fb2aacb3ce4cb2cc39731916257b0508f30efd41492bb856f44692908af8.txt",
+"reextracted_at": "2027-01-01T22:36:19+00:00"
 },
 {
 "sha256": "a4d99d931e7a472b87a1a472edad44d9f44e0269b2c2d39b307768e7d1a2c722",
@@ -59112,8 +59697,8 @@
 "file_name": "20260606_15324_1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 241887,
+"truncated": false,
 "bytes": 1262171,
 "low_value": false,
 "document_kinds": [
@@ -59135,7 +59720,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/a27645d0b9e3890b82d3280cf7ffd6b1b420ce7d2a2dd163ba28bb9834fc25ee.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/a27645d0b9e3890b82d3280cf7ffd6b1b420ce7d2a2dd163ba28bb9834fc25ee.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a27645d0b9e3890b82d3280cf7ffd6b1b420ce7d2a2dd163ba28bb9834fc25ee.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a27645d0b9e3890b82d3280cf7ffd6b1b420ce7d2a2dd163ba28bb9834fc25ee.txt",
+"reextracted_at": "2027-01-01T22:36:20+00:00"
 },
 {
 "sha256": "97252ebe18bed44ac02f8966fb477170d46f6b8b422f4bae12fbd67b8ed611f6",
@@ -59236,8 +59822,8 @@
 "file_name": "20260606_15325_1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 162940,
+"truncated": false,
 "bytes": 816663,
 "low_value": false,
 "document_kinds": [
@@ -59259,7 +59845,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/a06414a7c469a697c42a47354bbc1e954fcfd7c6730bb41ad42652b217257565.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/a06414a7c469a697c42a47354bbc1e954fcfd7c6730bb41ad42652b217257565.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a06414a7c469a697c42a47354bbc1e954fcfd7c6730bb41ad42652b217257565.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a06414a7c469a697c42a47354bbc1e954fcfd7c6730bb41ad42652b217257565.txt",
+"reextracted_at": "2027-01-01T22:36:20+00:00"
 },
 {
 "sha256": "3a798f5121592c060b58342372e901bbdfabc295eb2bbbb65f093f4f6f13782d",
@@ -65817,8 +66404,8 @@
 "file_name": "20260622_15243_1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 202960,
+"truncated": false,
 "bytes": 1101460,
 "low_value": false,
 "document_kinds": [
@@ -65840,7 +66427,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/011b79189ad61045b85de09f38c2ec8b5b11d5ca1020d8637fdafafd70630f14.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/011b79189ad61045b85de09f38c2ec8b5b11d5ca1020d8637fdafafd70630f14.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/011b79189ad61045b85de09f38c2ec8b5b11d5ca1020d8637fdafafd70630f14.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/011b79189ad61045b85de09f38c2ec8b5b11d5ca1020d8637fdafafd70630f14.txt",
+"reextracted_at": "2027-01-01T22:36:07+00:00"
 },
 {
 "sha256": "34b662caf120e7e6b43206cf3c48bc8c8bce5e396c832dbcce62d88e4d4a06c8",
@@ -65973,8 +66561,8 @@
 "file_name": "20260606_15307_1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 259424,
+"truncated": false,
 "bytes": 1338404,
 "low_value": false,
 "document_kinds": [
@@ -65996,7 +66584,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/9b3e969acd24ba9693996dcf82ceb0b835fc60eb5c3e35d6361ae85574ead1ac.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/9b3e969acd24ba9693996dcf82ceb0b835fc60eb5c3e35d6361ae85574ead1ac.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9b3e969acd24ba9693996dcf82ceb0b835fc60eb5c3e35d6361ae85574ead1ac.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9b3e969acd24ba9693996dcf82ceb0b835fc60eb5c3e35d6361ae85574ead1ac.txt",
+"reextracted_at": "2027-01-01T22:36:21+00:00"
 },
 {
 "sha256": "99ec7a7e88607e9d3e854af4a9b1c308fde751aed7b9308e6660bee10fa14a2e",
@@ -66035,8 +66624,8 @@
 "file_name": "20260606_15322_1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 243756,
+"truncated": false,
 "bytes": 1271316,
 "low_value": false,
 "document_kinds": [
@@ -66058,7 +66647,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/35a344941b3c6b8603eafcf4a81056acd74f4cb2b954226e1ddc0bb8e4c7432f.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/35a344941b3c6b8603eafcf4a81056acd74f4cb2b954226e1ddc0bb8e4c7432f.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/35a344941b3c6b8603eafcf4a81056acd74f4cb2b954226e1ddc0bb8e4c7432f.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/35a344941b3c6b8603eafcf4a81056acd74f4cb2b954226e1ddc0bb8e4c7432f.txt",
+"reextracted_at": "2027-01-01T22:36:22+00:00"
 },
 {
 "sha256": "63c0d17afda1ae05516254b141cfea4eb20c3c806d1621cf2d7e8d6456010c76",
@@ -111414,8 +112004,8 @@
 "file_name": "JIK_YAK.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 191560,
+"truncated": false,
 "bytes": 3884421,
 "low_value": false,
 "document_kinds": [
@@ -111437,7 +112027,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/419e2ab23c42152af1e08fca434bb5edff5487423e892c16d0cddfb7978c2774.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/419e2ab23c42152af1e08fca434bb5edff5487423e892c16d0cddfb7978c2774.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/419e2ab23c42152af1e08fca434bb5edff5487423e892c16d0cddfb7978c2774.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/419e2ab23c42152af1e08fca434bb5edff5487423e892c16d0cddfb7978c2774.txt",
+"reextracted_at": "2027-01-01T22:35:26+00:00"
 },
 {
 "sha256": "897eb92a3b43319af5edcb5af5240cfb61b08b73c47d24611bb3bddb40c66b99",
@@ -111539,8 +112130,8 @@
 "file_name": "CM_MZ_YAK.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 194306,
+"truncated": false,
 "bytes": 3773654,
 "low_value": false,
 "document_kinds": [
@@ -111562,7 +112153,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/f938ca91125bca442a67c6ac74b3a2ddf217ebe7ca1cb6a994c17aac15e558f7.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f938ca91125bca442a67c6ac74b3a2ddf217ebe7ca1cb6a994c17aac15e558f7.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/f938ca91125bca442a67c6ac74b3a2ddf217ebe7ca1cb6a994c17aac15e558f7.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/f938ca91125bca442a67c6ac74b3a2ddf217ebe7ca1cb6a994c17aac15e558f7.txt",
+"reextracted_at": "2027-01-01T22:35:27+00:00"
 },
 {
 "sha256": "2421fd1291902c49806d98d9aeff554262a58007a1b315bad6820d3386840a24",
@@ -117065,8 +117657,8 @@
 "file_name": "18_20260606_yak.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 273164,
+"truncated": false,
 "bytes": 2852560,
 "low_value": false,
 "document_kinds": [
@@ -117088,7 +117680,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/8e93721a9c65fd7293e1eb295925fe09d32b2dac9badc025c017b575c6c38917.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8e93721a9c65fd7293e1eb295925fe09d32b2dac9badc025c017b575c6c38917.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8e93721a9c65fd7293e1eb295925fe09d32b2dac9badc025c017b575c6c38917.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8e93721a9c65fd7293e1eb295925fe09d32b2dac9badc025c017b575c6c38917.txt",
+"reextracted_at": "2027-01-01T22:36:23+00:00"
 },
 {
 "sha256": "91a1778fb29419411dfc951fb7af49e8b75097958e8ac1f86adcf778d99889fc",
@@ -117350,8 +117943,8 @@
 "file_name": "4_20260606_yak.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 350900,
+"truncated": false,
 "bytes": 3624018,
 "low_value": false,
 "document_kinds": [
@@ -117373,7 +117966,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/d249c541c6ca17f04533240f4cdcbb39269f641582827f397322450fb024d496.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d249c541c6ca17f04533240f4cdcbb39269f641582827f397322450fb024d496.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d249c541c6ca17f04533240f4cdcbb39269f641582827f397322450fb024d496.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d249c541c6ca17f04533240f4cdcbb39269f641582827f397322450fb024d496.txt",
+"reextracted_at": "2027-01-01T22:36:24+00:00"
 },
 {
 "sha256": "7d47e3e12e33ac80bc621a9d4a6a576c2f158375a24df76e187f460864a37901",
@@ -117444,8 +118038,8 @@
 "file_name": "57_20260606_yak.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 348962,
+"truncated": false,
 "bytes": 3652310,
 "low_value": false,
 "document_kinds": [
@@ -117467,7 +118061,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/d14def3c5411d3c04c76b2a47b42497246b9877cb7b90d80b6bf705cb48fd4f4.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d14def3c5411d3c04c76b2a47b42497246b9877cb7b90d80b6bf705cb48fd4f4.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d14def3c5411d3c04c76b2a47b42497246b9877cb7b90d80b6bf705cb48fd4f4.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d14def3c5411d3c04c76b2a47b42497246b9877cb7b90d80b6bf705cb48fd4f4.txt",
+"reextracted_at": "2027-01-01T22:36:25+00:00"
 },
 {
 "sha256": "cac3c082563331c257b4517b11e35bb5a7c1ce69842fa0f1de618c2320d5f731",
@@ -117538,8 +118133,8 @@
 "file_name": "58_20260606_yak.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 352177,
+"truncated": false,
 "bytes": 3610228,
 "low_value": false,
 "document_kinds": [
@@ -117561,7 +118156,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/43adc882af30b34bb47b08140653a438ac626b25ac4576be41e8ca3b58d1b6bc.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/43adc882af30b34bb47b08140653a438ac626b25ac4576be41e8ca3b58d1b6bc.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/43adc882af30b34bb47b08140653a438ac626b25ac4576be41e8ca3b58d1b6bc.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/43adc882af30b34bb47b08140653a438ac626b25ac4576be41e8ca3b58d1b6bc.txt",
+"reextracted_at": "2027-01-01T22:36:27+00:00"
 },
 {
 "sha256": "7ed9c82774a26cf37fa4128366f150671469e7e0788ebe200de5250d4e7a313c",
@@ -117791,8 +118387,8 @@
 "file_name": "5_20260606_yak.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 264079,
+"truncated": false,
 "bytes": 2798061,
 "low_value": false,
 "document_kinds": [
@@ -117814,7 +118410,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/06727bcf884f31dabdeacd42039256652965ee1a0fb8a3009fdbdc7105e729c9.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/06727bcf884f31dabdeacd42039256652965ee1a0fb8a3009fdbdc7105e729c9.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/06727bcf884f31dabdeacd42039256652965ee1a0fb8a3009fdbdc7105e729c9.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/06727bcf884f31dabdeacd42039256652965ee1a0fb8a3009fdbdc7105e729c9.txt",
+"reextracted_at": "2027-01-01T22:36:28+00:00"
 },
 {
 "sha256": "e37dfb4989c0581fb51924a4e9d210011c1581c5e6729291916933bbc50ee814",
@@ -118075,8 +118672,8 @@
 "file_name": "32_20260606_yak.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 392295,
+"truncated": false,
 "bytes": 3850084,
 "low_value": false,
 "document_kinds": [
@@ -118098,7 +118695,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/bfb83b7f23cdc07cbf98b768e7b0538ec1cbbbef2eab8b70b252699bb92cbf8b.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/bfb83b7f23cdc07cbf98b768e7b0538ec1cbbbef2eab8b70b252699bb92cbf8b.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/bfb83b7f23cdc07cbf98b768e7b0538ec1cbbbef2eab8b70b252699bb92cbf8b.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/bfb83b7f23cdc07cbf98b768e7b0538ec1cbbbef2eab8b70b252699bb92cbf8b.txt",
+"reextracted_at": "2027-01-01T22:36:29+00:00"
 },
 {
 "sha256": "45ebe9783f7d0a34d72a199c952b8e585c5e9da0bf49ce7815deac91aa3275f2",
@@ -118421,8 +119019,8 @@
 "file_name": "14_20260606_yak.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 252059,
+"truncated": false,
 "bytes": 2661008,
 "low_value": false,
 "document_kinds": [
@@ -118444,7 +119042,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/646e28f24698f8ca3144809fa2ff2b4263dee0939ec8078e4a8f4139dae03efc.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/646e28f24698f8ca3144809fa2ff2b4263dee0939ec8078e4a8f4139dae03efc.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/646e28f24698f8ca3144809fa2ff2b4263dee0939ec8078e4a8f4139dae03efc.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/646e28f24698f8ca3144809fa2ff2b4263dee0939ec8078e4a8f4139dae03efc.txt",
+"reextracted_at": "2027-01-01T22:36:30+00:00"
 },
 {
 "sha256": "25c43c1f598160fd504596dfffa58e3610e5142deabee3872b7442401e98c5db",
@@ -118705,8 +119304,8 @@
 "file_name": "33_20260606_yak.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 251643,
+"truncated": false,
 "bytes": 2676250,
 "low_value": false,
 "document_kinds": [
@@ -118728,7 +119327,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/4c5e643b1f2684962e9878f7f492a088aa85d7192f69894aef2cfbba462586c1.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/4c5e643b1f2684962e9878f7f492a088aa85d7192f69894aef2cfbba462586c1.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4c5e643b1f2684962e9878f7f492a088aa85d7192f69894aef2cfbba462586c1.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4c5e643b1f2684962e9878f7f492a088aa85d7192f69894aef2cfbba462586c1.txt",
+"reextracted_at": "2027-01-01T22:36:31+00:00"
 },
 {
 "sha256": "9a6bd8d40d1e9bb1644da79aa73cc01221f45c95a61790bc60ff949d116ac61b",
@@ -120933,6 +121533,102 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c344e2bc6239e34e4aacb34410f058de85969d520d1343de3fa0a9607efed883.txt"
 },
 {
+"sha256": "9379952051025a3677613c765325ea3b9a31dda86593d1ab2c7671ad90c28cfe",
+"title": "let:safe 도난보험 · 보험약관 · 2025-01-01",
+"file_name": "41_20250101_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 87450,
+"truncated": false,
+"bytes": 1368033,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 도난보험",
+"product_code": "lotte:0055",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-01-01",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/41_20250101_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/9379952051025a3677613c765325ea3b9a31dda86593d1ab2c7671ad90c28cfe.txt",
+"indexed_at": "2027-01-01T22:12:33+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/9379952051025a3677613c765325ea3b9a31dda86593d1ab2c7671ad90c28cfe.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/9379952051025a3677613c765325ea3b9a31dda86593d1ab2c7671ad90c28cfe.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9379952051025a3677613c765325ea3b9a31dda86593d1ab2c7671ad90c28cfe.txt"
+},
+{
+"sha256": "5a65e88624ce9319270107ff4b7b0286dd764639497d92f2c54029a35e0aca27",
+"title": "let:safe 도난보험 · 보험약관 · 2025-04-01",
+"file_name": "41_20250401_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 87726,
+"truncated": false,
+"bytes": 1369744,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 도난보험",
+"product_code": "lotte:0055",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-04-01",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/41_20250401_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/5a65e88624ce9319270107ff4b7b0286dd764639497d92f2c54029a35e0aca27.txt",
+"indexed_at": "2027-01-01T22:12:37+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/5a65e88624ce9319270107ff4b7b0286dd764639497d92f2c54029a35e0aca27.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/5a65e88624ce9319270107ff4b7b0286dd764639497d92f2c54029a35e0aca27.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/5a65e88624ce9319270107ff4b7b0286dd764639497d92f2c54029a35e0aca27.txt"
+},
+{
+"sha256": "56292916e19f60de6454a0451c0608c2690aa03a4f08f07ae34e79d360830cf2",
+"title": "let:safe 도난보험 · 보험약관 · 2025-06-30",
+"file_name": "41_20250630_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 88190,
+"truncated": false,
+"bytes": 1371357,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 도난보험",
+"product_code": "lotte:0055",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-06-30",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/41_20250630_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/56292916e19f60de6454a0451c0608c2690aa03a4f08f07ae34e79d360830cf2.txt",
+"indexed_at": "2027-01-01T22:12:41+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/56292916e19f60de6454a0451c0608c2690aa03a4f08f07ae34e79d360830cf2.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/56292916e19f60de6454a0451c0608c2690aa03a4f08f07ae34e79d360830cf2.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/56292916e19f60de6454a0451c0608c2690aa03a4f08f07ae34e79d360830cf2.txt"
+},
+{
 "sha256": "3fac2bacdb3c6650a135268b756b2ba562ce524c561e4f253a6ae2a15a0657f0",
 "title": "let:safe 도난보험 · 상품요약서 · 2025-09-01",
 "file_name": "",
@@ -120962,6 +121658,38 @@
 "text_path": "insu/document_text/3fac2bacdb3c6650a135268b756b2ba562ce524c561e4f253a6ae2a15a0657f0.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/3fac2bacdb3c6650a135268b756b2ba562ce524c561e4f253a6ae2a15a0657f0.txt",
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/3fac2bacdb3c6650a135268b756b2ba562ce524c561e4f253a6ae2a15a0657f0.txt"
+},
+{
+"sha256": "8f47f58ebe6bffd56fecb33f67ccf392f9146236f61abac7687d263925a8a683",
+"title": "let:safe 도난보험 · 보험약관 · 2025-09-01",
+"file_name": "41_20250901_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 88197,
+"truncated": false,
+"bytes": 1481425,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 도난보험",
+"product_code": "lotte:0055",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-09-01",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/41_20250901_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8f47f58ebe6bffd56fecb33f67ccf392f9146236f61abac7687d263925a8a683.txt",
+"indexed_at": "2027-01-01T22:12:47+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/8f47f58ebe6bffd56fecb33f67ccf392f9146236f61abac7687d263925a8a683.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8f47f58ebe6bffd56fecb33f67ccf392f9146236f61abac7687d263925a8a683.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8f47f58ebe6bffd56fecb33f67ccf392f9146236f61abac7687d263925a8a683.txt"
 },
 {
 "sha256": "d181c1af3ff80c7a949f1b84b95a8c0f078447c6f97f4e3adb59e8275715132f",
@@ -121057,6 +121785,102 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/64e9c421eb43df15692ad0b4c9b8fdab2f6fe115a8fc3573eccd3fd961f1e469.txt"
 },
 {
+"sha256": "17578247d549d5cade0f8e88035f57f3a1f2ad5159ac75e5ca5c54397399bdeb",
+"title": "let:safe 도난보험Ⅱ · 보험약관 · 2025-01-01",
+"file_name": "42_20250101_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 48350,
+"truncated": false,
+"bytes": 620468,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 도난보험Ⅱ",
+"product_code": "lotte:0056",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-01-01",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/42_20250101_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/17578247d549d5cade0f8e88035f57f3a1f2ad5159ac75e5ca5c54397399bdeb.txt",
+"indexed_at": "2027-01-01T22:13:46+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/17578247d549d5cade0f8e88035f57f3a1f2ad5159ac75e5ca5c54397399bdeb.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/17578247d549d5cade0f8e88035f57f3a1f2ad5159ac75e5ca5c54397399bdeb.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/17578247d549d5cade0f8e88035f57f3a1f2ad5159ac75e5ca5c54397399bdeb.txt"
+},
+{
+"sha256": "bf4225cee4eb1a812c48cb39c0d6ea1fedfba5ba12e00678517bd3004debd413",
+"title": "let:safe 도난보험Ⅱ · 보험약관 · 2025-04-01",
+"file_name": "42_20250401_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 48602,
+"truncated": false,
+"bytes": 621409,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 도난보험Ⅱ",
+"product_code": "lotte:0056",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-04-01",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/42_20250401_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/bf4225cee4eb1a812c48cb39c0d6ea1fedfba5ba12e00678517bd3004debd413.txt",
+"indexed_at": "2027-01-01T22:13:47+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/bf4225cee4eb1a812c48cb39c0d6ea1fedfba5ba12e00678517bd3004debd413.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/bf4225cee4eb1a812c48cb39c0d6ea1fedfba5ba12e00678517bd3004debd413.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/bf4225cee4eb1a812c48cb39c0d6ea1fedfba5ba12e00678517bd3004debd413.txt"
+},
+{
+"sha256": "91d8fdcfdfd964999fc30a252c68f1d8b6402f9b76a7f3cfd901846a53b279ef",
+"title": "let:safe 도난보험Ⅱ · 보험약관 · 2025-06-30",
+"file_name": "42_20250630_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 49054,
+"truncated": false,
+"bytes": 622787,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 도난보험Ⅱ",
+"product_code": "lotte:0056",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-06-30",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/42_20250630_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/91d8fdcfdfd964999fc30a252c68f1d8b6402f9b76a7f3cfd901846a53b279ef.txt",
+"indexed_at": "2027-01-01T22:13:54+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/91d8fdcfdfd964999fc30a252c68f1d8b6402f9b76a7f3cfd901846a53b279ef.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/91d8fdcfdfd964999fc30a252c68f1d8b6402f9b76a7f3cfd901846a53b279ef.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/91d8fdcfdfd964999fc30a252c68f1d8b6402f9b76a7f3cfd901846a53b279ef.txt"
+},
+{
 "sha256": "20ebac8a08431d5cdfc2783a0c8aebf7cca2d016352cf0718c995be0780ca45f",
 "title": "let:safe 도난보험Ⅱ · 상품요약서 · 2025-09-01",
 "file_name": "",
@@ -121086,6 +121910,38 @@
 "text_path": "insu/document_text/20ebac8a08431d5cdfc2783a0c8aebf7cca2d016352cf0718c995be0780ca45f.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/20ebac8a08431d5cdfc2783a0c8aebf7cca2d016352cf0718c995be0780ca45f.txt",
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/20ebac8a08431d5cdfc2783a0c8aebf7cca2d016352cf0718c995be0780ca45f.txt"
+},
+{
+"sha256": "5cd4151aa1a6db6a5dba8bf2b8d66c02099e6d61ab23519ea991b3ee0fa235dc",
+"title": "let:safe 도난보험Ⅱ · 보험약관 · 2025-09-01",
+"file_name": "42_20250901_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 49071,
+"truncated": false,
+"bytes": 732142,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 도난보험Ⅱ",
+"product_code": "lotte:0056",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-09-01",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/42_20250901_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/5cd4151aa1a6db6a5dba8bf2b8d66c02099e6d61ab23519ea991b3ee0fa235dc.txt",
+"indexed_at": "2027-01-01T22:14:00+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/5cd4151aa1a6db6a5dba8bf2b8d66c02099e6d61ab23519ea991b3ee0fa235dc.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/5cd4151aa1a6db6a5dba8bf2b8d66c02099e6d61ab23519ea991b3ee0fa235dc.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/5cd4151aa1a6db6a5dba8bf2b8d66c02099e6d61ab23519ea991b3ee0fa235dc.txt"
 },
 {
 "sha256": "f66351d115b4b238f5feca376f96fa046524ebe16cf505ecf257de142a2a7c1a",
@@ -121181,6 +122037,38 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/52d0c586fd1b85859b101928162211907deca2abf7db7cf304c0908ab33ed1aa.txt"
 },
 {
+"sha256": "2b653f9b687b39308aa508f01bc3288d3a0c8a6430c1ea871dd310ebefca921f",
+"title": "let:safe 동산종합보험 · 보험약관 · 2025-01-01",
+"file_name": "39_20250101_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 101284,
+"truncated": false,
+"bytes": 1458775,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 동산종합보험",
+"product_code": "lotte:0053",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-01-01",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/39_20250101_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/2b653f9b687b39308aa508f01bc3288d3a0c8a6430c1ea871dd310ebefca921f.txt",
+"indexed_at": "2027-01-01T22:12:07+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/2b653f9b687b39308aa508f01bc3288d3a0c8a6430c1ea871dd310ebefca921f.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/2b653f9b687b39308aa508f01bc3288d3a0c8a6430c1ea871dd310ebefca921f.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2b653f9b687b39308aa508f01bc3288d3a0c8a6430c1ea871dd310ebefca921f.txt"
+},
+{
 "sha256": "8b0ef7389e7e9ab1efffbdaf85cd4bcac3d1e451c6a1484dc6c67512237347cd",
 "title": "let:safe 동산종합보험 · 상품요약서 · 2025-04-01",
 "file_name": "",
@@ -121210,6 +122098,38 @@
 "text_path": "insu/document_text/8b0ef7389e7e9ab1efffbdaf85cd4bcac3d1e451c6a1484dc6c67512237347cd.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8b0ef7389e7e9ab1efffbdaf85cd4bcac3d1e451c6a1484dc6c67512237347cd.txt",
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8b0ef7389e7e9ab1efffbdaf85cd4bcac3d1e451c6a1484dc6c67512237347cd.txt"
+},
+{
+"sha256": "2bac32767f85921758fbdb6b151fb7239c9f1c642b558c843b16270659770643",
+"title": "let:safe 동산종합보험 · 보험약관 · 2025-04-01",
+"file_name": "39_20250401_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 101490,
+"truncated": false,
+"bytes": 1459444,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 동산종합보험",
+"product_code": "lotte:0053",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-04-01",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/39_20250401_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/2bac32767f85921758fbdb6b151fb7239c9f1c642b558c843b16270659770643.txt",
+"indexed_at": "2027-01-01T22:12:19+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/2bac32767f85921758fbdb6b151fb7239c9f1c642b558c843b16270659770643.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/2bac32767f85921758fbdb6b151fb7239c9f1c642b558c843b16270659770643.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2bac32767f85921758fbdb6b151fb7239c9f1c642b558c843b16270659770643.txt"
 },
 {
 "sha256": "670b1ed07f3242281eb292fb4491694700daa2a778662e8511bbc011c3c5977e",
@@ -121243,6 +122163,38 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/670b1ed07f3242281eb292fb4491694700daa2a778662e8511bbc011c3c5977e.txt"
 },
 {
+"sha256": "4982b091249adaec6af8d35ca8b9f1285b1ccd2c97a6841a3a814de5fc6181ef",
+"title": "let:safe 동산종합보험 · 보험약관 · 2025-06-30",
+"file_name": "39_20250630_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 101965,
+"truncated": false,
+"bytes": 1460810,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 동산종합보험",
+"product_code": "lotte:0053",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-06-30",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/39_20250630_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/4982b091249adaec6af8d35ca8b9f1285b1ccd2c97a6841a3a814de5fc6181ef.txt",
+"indexed_at": "2027-01-01T22:12:21+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/4982b091249adaec6af8d35ca8b9f1285b1ccd2c97a6841a3a814de5fc6181ef.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/4982b091249adaec6af8d35ca8b9f1285b1ccd2c97a6841a3a814de5fc6181ef.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4982b091249adaec6af8d35ca8b9f1285b1ccd2c97a6841a3a814de5fc6181ef.txt"
+},
+{
 "sha256": "f93bdcc7fdc130964be41c1714c9f00b33a06b4db1e08d044d94bb976d240172",
 "title": "let:safe 동산종합보험 · 상품요약서 · 2025-09-01",
 "file_name": "",
@@ -121272,6 +122224,38 @@
 "text_path": "insu/document_text/f93bdcc7fdc130964be41c1714c9f00b33a06b4db1e08d044d94bb976d240172.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f93bdcc7fdc130964be41c1714c9f00b33a06b4db1e08d044d94bb976d240172.txt",
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/f93bdcc7fdc130964be41c1714c9f00b33a06b4db1e08d044d94bb976d240172.txt"
+},
+{
+"sha256": "2911d1134deb60f42070573f6c5641d21ee96ba9fb24a2a40677c7df373c7adc",
+"title": "let:safe 동산종합보험 · 보험약관 · 2025-09-01",
+"file_name": "39_20250901_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 101942,
+"truncated": false,
+"bytes": 1574869,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 동산종합보험",
+"product_code": "lotte:0053",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-09-01",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/39_20250901_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/2911d1134deb60f42070573f6c5641d21ee96ba9fb24a2a40677c7df373c7adc.txt",
+"indexed_at": "2027-01-01T22:12:31+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/2911d1134deb60f42070573f6c5641d21ee96ba9fb24a2a40677c7df373c7adc.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/2911d1134deb60f42070573f6c5641d21ee96ba9fb24a2a40677c7df373c7adc.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2911d1134deb60f42070573f6c5641d21ee96ba9fb24a2a40677c7df373c7adc.txt"
 },
 {
 "sha256": "a4e90587695283442705c1bae28f0b245427576894d7fa47e2b06b5f140f2558",
@@ -122065,8 +123049,8 @@
 "file_name": "25_20260606_yak.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 228076,
+"truncated": false,
 "bytes": 2139552,
 "low_value": false,
 "document_kinds": [
@@ -122088,7 +123072,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/eedc671e1e369a6019bce38c16c04873d07f087f4780cc9f7fa201a5fbbc5c1c.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/eedc671e1e369a6019bce38c16c04873d07f087f4780cc9f7fa201a5fbbc5c1c.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/eedc671e1e369a6019bce38c16c04873d07f087f4780cc9f7fa201a5fbbc5c1c.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/eedc671e1e369a6019bce38c16c04873d07f087f4780cc9f7fa201a5fbbc5c1c.txt",
+"reextracted_at": "2027-01-01T22:36:33+00:00"
 },
 {
 "sha256": "64a08975538c7e99f629929166173c491bbb0b01522643fdbf0af8ae934657e9",
@@ -122436,6 +123421,38 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/eaa5f1bfd7f8692133ff29d0c64d03f17b59eeb05ce62035b8a12283359c8011.txt"
 },
 {
+"sha256": "c86f3aacc5b44a7cece14dc91d7a96b4413f53e1d813956cfb6bd28661a6947f",
+"title": "let:safe 수리비용보험 · 보험약관 · 2025-01-01",
+"file_name": "43_20250101_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 28572,
+"truncated": false,
+"bytes": 439237,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 수리비용보험",
+"product_code": "lotte:0057",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-01-01",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/43_20250101_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c86f3aacc5b44a7cece14dc91d7a96b4413f53e1d813956cfb6bd28661a6947f.txt",
+"indexed_at": "2027-01-01T22:14:08+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/c86f3aacc5b44a7cece14dc91d7a96b4413f53e1d813956cfb6bd28661a6947f.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c86f3aacc5b44a7cece14dc91d7a96b4413f53e1d813956cfb6bd28661a6947f.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c86f3aacc5b44a7cece14dc91d7a96b4413f53e1d813956cfb6bd28661a6947f.txt"
+},
+{
 "sha256": "4500b3b9b51d03bb4dc88a9bcfdd91d8e9c791a7b07667f13d578e4d6d486dbb",
 "title": "let:safe 수리비용보험 · 보험약관 · 2026-01-01",
 "file_name": "43_20260101_yak.pdf",
@@ -122592,6 +123609,38 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/de4ab08ab8b87c03a51071078bbc4e4f929bfef65990f7010f2bdde2eb3d2b2b.txt"
 },
 {
+"sha256": "610ed8a720665dc45294405710c88a04cea50e6bfe0386b9baaeafafac7910cc",
+"title": "let:safe 수상레저종합보험 · 보험약관 · 2025-01-01",
+"file_name": "36_20250101_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 98411,
+"truncated": false,
+"bytes": 1498037,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 수상레저종합보험",
+"product_code": "lotte:0050",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-01-01",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/36_20250101_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/610ed8a720665dc45294405710c88a04cea50e6bfe0386b9baaeafafac7910cc.txt",
+"indexed_at": "2027-01-01T22:10:28+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/610ed8a720665dc45294405710c88a04cea50e6bfe0386b9baaeafafac7910cc.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/610ed8a720665dc45294405710c88a04cea50e6bfe0386b9baaeafafac7910cc.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/610ed8a720665dc45294405710c88a04cea50e6bfe0386b9baaeafafac7910cc.txt"
+},
+{
 "sha256": "60fc058a92c01c7272f7ea56ff50815b3c7078e6ae9cd59adaae2edbe5cb54aa",
 "title": "let:safe 수상레저종합보험 · 상품요약서 · 2025-04-01",
 "file_name": "",
@@ -122621,6 +123670,38 @@
 "text_path": "insu/document_text/60fc058a92c01c7272f7ea56ff50815b3c7078e6ae9cd59adaae2edbe5cb54aa.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/60fc058a92c01c7272f7ea56ff50815b3c7078e6ae9cd59adaae2edbe5cb54aa.txt",
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/60fc058a92c01c7272f7ea56ff50815b3c7078e6ae9cd59adaae2edbe5cb54aa.txt"
+},
+{
+"sha256": "5d2ef44e09435e803f21ef3cea4c7cbbfd89f920a27456dbb66936cd5b22f265",
+"title": "let:safe 수상레저종합보험 · 보험약관 · 2025-04-01",
+"file_name": "36_20250401_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 98822,
+"truncated": false,
+"bytes": 1352217,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 수상레저종합보험",
+"product_code": "lotte:0050",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-04-01",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/36_20250401_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/5d2ef44e09435e803f21ef3cea4c7cbbfd89f920a27456dbb66936cd5b22f265.txt",
+"indexed_at": "2027-01-01T22:10:31+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/5d2ef44e09435e803f21ef3cea4c7cbbfd89f920a27456dbb66936cd5b22f265.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/5d2ef44e09435e803f21ef3cea4c7cbbfd89f920a27456dbb66936cd5b22f265.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/5d2ef44e09435e803f21ef3cea4c7cbbfd89f920a27456dbb66936cd5b22f265.txt"
 },
 {
 "sha256": "7d55c15b4a52970216807b5f7db8f00adc1d7cb09ada971c60036b23633f1bce",
@@ -122654,6 +123735,38 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/7d55c15b4a52970216807b5f7db8f00adc1d7cb09ada971c60036b23633f1bce.txt"
 },
 {
+"sha256": "6699df34a30f5192d7a392f9fafac5711a6c0bc84f0c792f8747380e938822d4",
+"title": "let:safe 수상레저종합보험 · 보험약관 · 2025-06-30",
+"file_name": "36_20250630_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 99478,
+"truncated": false,
+"bytes": 1353526,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 수상레저종합보험",
+"product_code": "lotte:0050",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-06-30",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/36_20250630_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/6699df34a30f5192d7a392f9fafac5711a6c0bc84f0c792f8747380e938822d4.txt",
+"indexed_at": "2027-01-01T22:10:35+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/6699df34a30f5192d7a392f9fafac5711a6c0bc84f0c792f8747380e938822d4.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/6699df34a30f5192d7a392f9fafac5711a6c0bc84f0c792f8747380e938822d4.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/6699df34a30f5192d7a392f9fafac5711a6c0bc84f0c792f8747380e938822d4.txt"
+},
+{
 "sha256": "1a57a2001116bd45b3239b04fcdf91ec867e0aa412934226dfc7efaa52c5d6eb",
 "title": "let:safe 수상레저종합보험 · 상품요약서 · 2025-09-01",
 "file_name": "",
@@ -122683,6 +123796,38 @@
 "text_path": "insu/document_text/1a57a2001116bd45b3239b04fcdf91ec867e0aa412934226dfc7efaa52c5d6eb.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/1a57a2001116bd45b3239b04fcdf91ec867e0aa412934226dfc7efaa52c5d6eb.txt",
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/1a57a2001116bd45b3239b04fcdf91ec867e0aa412934226dfc7efaa52c5d6eb.txt"
+},
+{
+"sha256": "d943dfd402bbfa61cc7fb41ab8a5209f4b61c7f5b9ba51b28ee15f07c499ba12",
+"title": "let:safe 수상레저종합보험 · 보험약관 · 2025-09-01",
+"file_name": "36_20250901_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 99492,
+"truncated": false,
+"bytes": 1470485,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 수상레저종합보험",
+"product_code": "lotte:0050",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-09-01",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/36_20250901_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d943dfd402bbfa61cc7fb41ab8a5209f4b61c7f5b9ba51b28ee15f07c499ba12.txt",
+"indexed_at": "2027-01-01T22:10:41+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/d943dfd402bbfa61cc7fb41ab8a5209f4b61c7f5b9ba51b28ee15f07c499ba12.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d943dfd402bbfa61cc7fb41ab8a5209f4b61c7f5b9ba51b28ee15f07c499ba12.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d943dfd402bbfa61cc7fb41ab8a5209f4b61c7f5b9ba51b28ee15f07c499ba12.txt"
 },
 {
 "sha256": "ad719178ca8886ae4ea6485ebb9d278774c4a79687203b9215dc40338bf686eb",
@@ -123260,8 +124405,8 @@
 "file_name": "7_20260606_yak.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 151133,
+"truncated": false,
 "bytes": 1692278,
 "low_value": false,
 "document_kinds": [
@@ -123283,7 +124428,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/9b3348aca86faf5462b35928ac9e755fc1adaa7ae1f701674e263858f72aa006.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/9b3348aca86faf5462b35928ac9e755fc1adaa7ae1f701674e263858f72aa006.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9b3348aca86faf5462b35928ac9e755fc1adaa7ae1f701674e263858f72aa006.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9b3348aca86faf5462b35928ac9e755fc1adaa7ae1f701674e263858f72aa006.txt",
+"reextracted_at": "2027-01-01T22:36:34+00:00"
 },
 {
 "sha256": "adf04fea109c321f54fbcab5ff0c7d47113cd0a93eb0d41da7132ba286fff651",
@@ -123546,8 +124692,8 @@
 "file_name": "30_20260606_yak.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 160162,
+"truncated": false,
 "bytes": 1771969,
 "low_value": false,
 "document_kinds": [
@@ -123569,7 +124715,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/0248cef3f5502fab04cf9d1d3ab29e311bc19bb7294e59abcf3d444628a42abe.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/0248cef3f5502fab04cf9d1d3ab29e311bc19bb7294e59abcf3d444628a42abe.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/0248cef3f5502fab04cf9d1d3ab29e311bc19bb7294e59abcf3d444628a42abe.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/0248cef3f5502fab04cf9d1d3ab29e311bc19bb7294e59abcf3d444628a42abe.txt",
+"reextracted_at": "2027-01-01T22:36:35+00:00"
 },
 {
 "sha256": "924af024e5502111b9c729056541d5b6838806776f6ceeafd857fd1317361205",
@@ -123767,8 +124914,8 @@
 "file_name": "8_20260606_yak.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 155334,
+"truncated": false,
 "bytes": 1657042,
 "low_value": false,
 "document_kinds": [
@@ -123790,7 +124937,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/6dd99f867aba47aa1f8c001add1b96fcd2e05513b73d8891833f305c3c42f3c9.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/6dd99f867aba47aa1f8c001add1b96fcd2e05513b73d8891833f305c3c42f3c9.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/6dd99f867aba47aa1f8c001add1b96fcd2e05513b73d8891833f305c3c42f3c9.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/6dd99f867aba47aa1f8c001add1b96fcd2e05513b73d8891833f305c3c42f3c9.txt",
+"reextracted_at": "2027-01-01T22:36:36+00:00"
 },
 {
 "sha256": "178743e767ad6dbb453b16f701ea8732208b99a1e9f9899ce34d51d72e094456",
@@ -123989,8 +125137,8 @@
 "file_name": "15_20260606_yak.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 159089,
+"truncated": false,
 "bytes": 1729365,
 "low_value": false,
 "document_kinds": [
@@ -124012,7 +125160,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/2fa70f97cf75ff9061dc118f132eed899666f231a5ed343626547210bfea9ca2.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/2fa70f97cf75ff9061dc118f132eed899666f231a5ed343626547210bfea9ca2.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2fa70f97cf75ff9061dc118f132eed899666f231a5ed343626547210bfea9ca2.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/2fa70f97cf75ff9061dc118f132eed899666f231a5ed343626547210bfea9ca2.txt",
+"reextracted_at": "2027-01-01T22:36:36+00:00"
 },
 {
 "sha256": "4c2ed1bb7bc2fcfdf560e6dab7d8d012d9431114c393dee82d46d7d3d30b09c6",
@@ -124110,6 +125259,38 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/609a34fd3d11d848a4b8ca4807248d4be005732230f2c0c0d0caaf57513ce726.txt"
 },
 {
+"sha256": "d155be40ea861d1957c7d404074b2a8c1d17e2c2b6805f8d711ed3756d754539",
+"title": "let:safe 아파트종합보험 · 보험약관 · 2025-06-30",
+"file_name": "34_20250630_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 93966,
+"truncated": false,
+"bytes": 622031,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 아파트종합보험",
+"product_code": "lotte:0048",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-06-30",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/34_20250630_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d155be40ea861d1957c7d404074b2a8c1d17e2c2b6805f8d711ed3756d754539.txt",
+"indexed_at": "2027-01-01T22:09:42+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/d155be40ea861d1957c7d404074b2a8c1d17e2c2b6805f8d711ed3756d754539.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d155be40ea861d1957c7d404074b2a8c1d17e2c2b6805f8d711ed3756d754539.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d155be40ea861d1957c7d404074b2a8c1d17e2c2b6805f8d711ed3756d754539.txt"
+},
+{
 "sha256": "d0d10b0d2ab955eded0a8f5d754c5c51bd75d1937035a64f607a44a7c65c3644",
 "title": "let:safe 아파트종합보험 · 상품요약서 · 2025-09-01",
 "file_name": "",
@@ -124139,6 +125320,38 @@
 "text_path": "insu/document_text/d0d10b0d2ab955eded0a8f5d754c5c51bd75d1937035a64f607a44a7c65c3644.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d0d10b0d2ab955eded0a8f5d754c5c51bd75d1937035a64f607a44a7c65c3644.txt",
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d0d10b0d2ab955eded0a8f5d754c5c51bd75d1937035a64f607a44a7c65c3644.txt"
+},
+{
+"sha256": "77a6c70dd9e1bf21c4adea2e12ae49f307680bcaa7840044b5e922b8ef54a4bb",
+"title": "let:safe 아파트종합보험 · 보험약관 · 2025-09-01",
+"file_name": "34_20250901_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 94028,
+"truncated": false,
+"bytes": 739924,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 아파트종합보험",
+"product_code": "lotte:0048",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-09-01",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/34_20250901_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/77a6c70dd9e1bf21c4adea2e12ae49f307680bcaa7840044b5e922b8ef54a4bb.txt",
+"indexed_at": "2027-01-01T22:09:45+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/77a6c70dd9e1bf21c4adea2e12ae49f307680bcaa7840044b5e922b8ef54a4bb.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/77a6c70dd9e1bf21c4adea2e12ae49f307680bcaa7840044b5e922b8ef54a4bb.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/77a6c70dd9e1bf21c4adea2e12ae49f307680bcaa7840044b5e922b8ef54a4bb.txt"
 },
 {
 "sha256": "4d55f2b8128b38fc28886802afc14ca621a949b3e82ade07fcc90e9000e13dea",
@@ -124234,6 +125447,134 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/440d779c0c004d2cf0dddf99e9bb9bbe28a07fda55f533294d09c7ab0e5d787e.txt"
 },
 {
+"sha256": "4ad0f54f3c17d435af792c684a40b76dedae285d46f64216b24010a3d7e11294",
+"title": "let:safe 아파트종합보험(공제용) · 보험약관 · 2025-01-01",
+"file_name": "38_20250101_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 93570,
+"truncated": false,
+"bytes": 623302,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 아파트종합보험(공제용)",
+"product_code": "lotte:0052",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-01-01",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/38_20250101_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/4ad0f54f3c17d435af792c684a40b76dedae285d46f64216b24010a3d7e11294.txt",
+"indexed_at": "2027-01-01T22:10:49+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/4ad0f54f3c17d435af792c684a40b76dedae285d46f64216b24010a3d7e11294.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/4ad0f54f3c17d435af792c684a40b76dedae285d46f64216b24010a3d7e11294.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4ad0f54f3c17d435af792c684a40b76dedae285d46f64216b24010a3d7e11294.txt"
+},
+{
+"sha256": "43a14f9fae88be283e8af15ea76b3d49fd1315966b122a45cbc171420e673d72",
+"title": "let:safe 아파트종합보험(공제용) · 보험약관 · 2025-04-01",
+"file_name": "38_20250401_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 93861,
+"truncated": false,
+"bytes": 624381,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 아파트종합보험(공제용)",
+"product_code": "lotte:0052",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-04-01",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/38_20250401_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/43a14f9fae88be283e8af15ea76b3d49fd1315966b122a45cbc171420e673d72.txt",
+"indexed_at": "2027-01-01T22:11:55+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/43a14f9fae88be283e8af15ea76b3d49fd1315966b122a45cbc171420e673d72.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/43a14f9fae88be283e8af15ea76b3d49fd1315966b122a45cbc171420e673d72.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/43a14f9fae88be283e8af15ea76b3d49fd1315966b122a45cbc171420e673d72.txt"
+},
+{
+"sha256": "04d37705065bf08ecd078cfe1654be9d5ad8a2905ad5e556f864fb785d72f7d4",
+"title": "let:safe 아파트종합보험(공제용) · 보험약관 · 2025-06-30",
+"file_name": "38_20250630_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 94336,
+"truncated": false,
+"bytes": 625783,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 아파트종합보험(공제용)",
+"product_code": "lotte:0052",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-06-30",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/38_20250630_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/04d37705065bf08ecd078cfe1654be9d5ad8a2905ad5e556f864fb785d72f7d4.txt",
+"indexed_at": "2027-01-01T22:11:57+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/04d37705065bf08ecd078cfe1654be9d5ad8a2905ad5e556f864fb785d72f7d4.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/04d37705065bf08ecd078cfe1654be9d5ad8a2905ad5e556f864fb785d72f7d4.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/04d37705065bf08ecd078cfe1654be9d5ad8a2905ad5e556f864fb785d72f7d4.txt"
+},
+{
+"sha256": "c89eee5e5170aa7ed9f63060ad1d8034ddf9f9f5137d4019705f3e767f4c13c0",
+"title": "let:safe 아파트종합보험(공제용) · 보험약관 · 2025-09-01",
+"file_name": "38_20250901_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 94310,
+"truncated": false,
+"bytes": 745166,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 아파트종합보험(공제용)",
+"product_code": "lotte:0052",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-09-01",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/38_20250901_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c89eee5e5170aa7ed9f63060ad1d8034ddf9f9f5137d4019705f3e767f4c13c0.txt",
+"indexed_at": "2027-01-01T22:12:00+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/c89eee5e5170aa7ed9f63060ad1d8034ddf9f9f5137d4019705f3e767f4c13c0.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c89eee5e5170aa7ed9f63060ad1d8034ddf9f9f5137d4019705f3e767f4c13c0.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c89eee5e5170aa7ed9f63060ad1d8034ddf9f9f5137d4019705f3e767f4c13c0.txt"
+},
+{
 "sha256": "1594559dde46a4a963b674e2aceef3ae11fe5ce710763f6a5001eb9d7b2494a6",
 "title": "let:safe 아파트종합보험(공제용) · 보험약관 · 2026-01-01",
 "file_name": "38_20260101_yak.pdf",
@@ -124325,6 +125666,134 @@
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/5e020aff594533868e7714168d0217a91c01d5cfa06a5be79ada004f0d23d913.txt",
 "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/5e020aff594533868e7714168d0217a91c01d5cfa06a5be79ada004f0d23d913.txt",
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/5e020aff594533868e7714168d0217a91c01d5cfa06a5be79ada004f0d23d913.txt"
+},
+{
+"sha256": "fb0bd6c7db43ec39cec1d40681ca48a6f5d82f370e1259e25a5e11e1ae08a642",
+"title": "let:safe 아파트종합보험Ⅱ · 보험약관 · 2025-01-01",
+"file_name": "35_20250101_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 93274,
+"truncated": false,
+"bytes": 620841,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 아파트종합보험Ⅱ",
+"product_code": "lotte:0049",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-01-01",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/35_20250101_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/fb0bd6c7db43ec39cec1d40681ca48a6f5d82f370e1259e25a5e11e1ae08a642.txt",
+"indexed_at": "2027-01-01T22:10:00+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/fb0bd6c7db43ec39cec1d40681ca48a6f5d82f370e1259e25a5e11e1ae08a642.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/fb0bd6c7db43ec39cec1d40681ca48a6f5d82f370e1259e25a5e11e1ae08a642.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/fb0bd6c7db43ec39cec1d40681ca48a6f5d82f370e1259e25a5e11e1ae08a642.txt"
+},
+{
+"sha256": "277cef957c8b60e128ba9577c08599a55af535737346f375970f77f4dcfb0cfe",
+"title": "let:safe 아파트종합보험Ⅱ · 보험약관 · 2025-04-01",
+"file_name": "35_20250401_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 93565,
+"truncated": false,
+"bytes": 621858,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 아파트종합보험Ⅱ",
+"product_code": "lotte:0049",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-04-01",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/35_20250401_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/277cef957c8b60e128ba9577c08599a55af535737346f375970f77f4dcfb0cfe.txt",
+"indexed_at": "2027-01-01T22:10:07+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/277cef957c8b60e128ba9577c08599a55af535737346f375970f77f4dcfb0cfe.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/277cef957c8b60e128ba9577c08599a55af535737346f375970f77f4dcfb0cfe.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/277cef957c8b60e128ba9577c08599a55af535737346f375970f77f4dcfb0cfe.txt"
+},
+{
+"sha256": "f5e3dc366284445df8416ad85b269b6eee8418d3d4485ca9cb7e1561a99fae52",
+"title": "let:safe 아파트종합보험Ⅱ · 보험약관 · 2025-06-30",
+"file_name": "35_20250630_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 94040,
+"truncated": false,
+"bytes": 623211,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 아파트종합보험Ⅱ",
+"product_code": "lotte:0049",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-06-30",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/35_20250630_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f5e3dc366284445df8416ad85b269b6eee8418d3d4485ca9cb7e1561a99fae52.txt",
+"indexed_at": "2027-01-01T22:10:12+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/f5e3dc366284445df8416ad85b269b6eee8418d3d4485ca9cb7e1561a99fae52.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f5e3dc366284445df8416ad85b269b6eee8418d3d4485ca9cb7e1561a99fae52.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/f5e3dc366284445df8416ad85b269b6eee8418d3d4485ca9cb7e1561a99fae52.txt"
+},
+{
+"sha256": "5fe4800c4458299a05d523b6b8ed7d9b5fdc944c5659b9e2b82a2ec1c5f213ff",
+"title": "let:safe 아파트종합보험Ⅱ · 보험약관 · 2025-09-01",
+"file_name": "35_20250901_yak.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 94118,
+"truncated": false,
+"bytes": 742076,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-007",
+"insurer": "롯데손해보험",
+"product_name": "let:safe 아파트종합보험Ⅱ",
+"product_code": "lotte:0049",
+"product_group": "일반",
+"doc_kind": "policy_terms",
+"sale_start": "2025-09-01",
+"sale_end": null,
+"version_status": "판매중지",
+"source_url": "https://www.lotteins.co.kr/upload/C/newProduct/35_20250901_yak.pdf",
+"source_system": "롯데손해보험 상품목록",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/5fe4800c4458299a05d523b6b8ed7d9b5fdc944c5659b9e2b82a2ec1c5f213ff.txt",
+"indexed_at": "2027-01-01T22:10:23+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/5fe4800c4458299a05d523b6b8ed7d9b5fdc944c5659b9e2b82a2ec1c5f213ff.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/5fe4800c4458299a05d523b6b8ed7d9b5fdc944c5659b9e2b82a2ec1c5f213ff.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/5fe4800c4458299a05d523b6b8ed7d9b5fdc944c5659b9e2b82a2ec1c5f213ff.txt"
 },
 {
 "sha256": "492e3d2e940d4de701038bddb4e309bd48a673f14df02dd06ccd04cdcad8aa82",
@@ -154623,8 +156092,8 @@
 "file_name": "KR1343P_0_20260606_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 237293,
+"truncated": false,
 "bytes": 4713756,
 "low_value": false,
 "document_kinds": [
@@ -154646,7 +156115,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/31f47f643cabb0d2c23c1dc7645f45b2cb86f8f87539c3aa158f0fdaa18b3dc3.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/31f47f643cabb0d2c23c1dc7645f45b2cb86f8f87539c3aa158f0fdaa18b3dc3.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/31f47f643cabb0d2c23c1dc7645f45b2cb86f8f87539c3aa158f0fdaa18b3dc3.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/31f47f643cabb0d2c23c1dc7645f45b2cb86f8f87539c3aa158f0fdaa18b3dc3.txt",
+"reextracted_at": "2027-01-01T22:36:51+00:00"
 },
 {
 "sha256": "426df35db431c49e4ef9e62ff56745b2e0453714240296efed58684a012ca5c6",
@@ -181107,8 +182577,8 @@
 "file_name": "ZPB397020_0_20260701_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 599017,
+"truncated": false,
 "bytes": 4580280,
 "low_value": false,
 "document_kinds": [
@@ -181130,7 +182600,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/97ccb49484b66e519f007aa519765dd839a0301930d27c72c53e406ff1aec2ac.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/97ccb49484b66e519f007aa519765dd839a0301930d27c72c53e406ff1aec2ac.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/97ccb49484b66e519f007aa519765dd839a0301930d27c72c53e406ff1aec2ac.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/97ccb49484b66e519f007aa519765dd839a0301930d27c72c53e406ff1aec2ac.txt",
+"reextracted_at": "2027-01-01T22:35:29+00:00"
 },
 {
 "sha256": "345c9f50343c722e2d63075d460624961bea9c085e655a9a9f76894bd29d9c6c",
@@ -181448,8 +182919,8 @@
 "file_name": "ZPB331070_0_20260701_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 325284,
+"truncated": false,
 "bytes": 2930337,
 "low_value": false,
 "document_kinds": [
@@ -181471,7 +182942,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/77558d5f35956fda389736534e9e15f99d502bfe1351cfa67558735e7cb7be1f.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/77558d5f35956fda389736534e9e15f99d502bfe1351cfa67558735e7cb7be1f.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/77558d5f35956fda389736534e9e15f99d502bfe1351cfa67558735e7cb7be1f.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/77558d5f35956fda389736534e9e15f99d502bfe1351cfa67558735e7cb7be1f.txt",
+"reextracted_at": "2027-01-01T22:35:30+00:00"
 },
 {
 "sha256": "b0ce7e66642fe8d2b9f8762c201ac53b7a1b6780ea05f2e9863a00dbfa1c201c",
@@ -181541,8 +183013,8 @@
 "file_name": "ZPY009010_0_20260701_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 239254,
+"truncated": false,
 "bytes": 1904068,
 "low_value": false,
 "document_kinds": [
@@ -181564,7 +183036,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/da0896f67142d0de4bdb88ec9d56be2060691f108d70a0ebef563defbddcf2f6.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/da0896f67142d0de4bdb88ec9d56be2060691f108d70a0ebef563defbddcf2f6.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/da0896f67142d0de4bdb88ec9d56be2060691f108d70a0ebef563defbddcf2f6.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/da0896f67142d0de4bdb88ec9d56be2060691f108d70a0ebef563defbddcf2f6.txt",
+"reextracted_at": "2027-01-01T22:35:31+00:00"
 },
 {
 "sha256": "231aeeea25114ec9df3febe48744a9995b0b6964d05ec46bfcf6977db353b4d0",
@@ -183284,8 +184757,8 @@
 "file_name": "ZPB233170_0_20260701_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 1020210,
+"truncated": false,
 "bytes": 7789159,
 "low_value": false,
 "document_kinds": [
@@ -183307,7 +184780,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/c0f572e96e0b2b587acabc00c0274aaeb91cbdc41f59f43e776d8af896800571.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c0f572e96e0b2b587acabc00c0274aaeb91cbdc41f59f43e776d8af896800571.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c0f572e96e0b2b587acabc00c0274aaeb91cbdc41f59f43e776d8af896800571.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c0f572e96e0b2b587acabc00c0274aaeb91cbdc41f59f43e776d8af896800571.txt",
+"reextracted_at": "2027-01-01T22:35:34+00:00"
 },
 {
 "sha256": "8c23bb3793ca79b604f67879ce600f45fb6fa0b8fa3c8b0dcfbd53a4040c5297",
@@ -183346,8 +184820,8 @@
 "file_name": "ZPB334030_0_20260701_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 433990,
+"truncated": false,
 "bytes": 3412978,
 "low_value": false,
 "document_kinds": [
@@ -183369,7 +184843,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/12ab9fcc71d61acd6cf4c4f50298ca891a7bc2530824b2de42c729c6ea56cd93.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/12ab9fcc71d61acd6cf4c4f50298ca891a7bc2530824b2de42c729c6ea56cd93.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/12ab9fcc71d61acd6cf4c4f50298ca891a7bc2530824b2de42c729c6ea56cd93.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/12ab9fcc71d61acd6cf4c4f50298ca891a7bc2530824b2de42c729c6ea56cd93.txt",
+"reextracted_at": "2027-01-01T22:35:35+00:00"
 },
 {
 "sha256": "fdc709314319784acf71bd5c03766d87ec6de4f2bf4bae350a52eead3dff3d6b",
@@ -183966,8 +185441,8 @@
 "file_name": "ZPB039300_0_20260701_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 599848,
+"truncated": false,
 "bytes": 4527710,
 "low_value": false,
 "document_kinds": [
@@ -183989,7 +185464,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/c3297f9b803ffea2dbc5e9ce6ee878b316bd378da8766870203a8c9bfd4cc183.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c3297f9b803ffea2dbc5e9ce6ee878b316bd378da8766870203a8c9bfd4cc183.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c3297f9b803ffea2dbc5e9ce6ee878b316bd378da8766870203a8c9bfd4cc183.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c3297f9b803ffea2dbc5e9ce6ee878b316bd378da8766870203a8c9bfd4cc183.txt",
+"reextracted_at": "2027-01-01T22:35:37+00:00"
 },
 {
 "sha256": "d8953541f33ab85d0d29241a5fb41ee378aea09aa8ceb48c09818154c8c95ade",
@@ -185366,8 +186842,8 @@
 "file_name": "ZPB320090_0_20260701_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 333404,
+"truncated": false,
 "bytes": 2946060,
 "low_value": false,
 "document_kinds": [
@@ -185389,7 +186865,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/8a4c42d274d98187ee1c9be28967111ada276f8b59effdc710fd6a98341c9d91.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8a4c42d274d98187ee1c9be28967111ada276f8b59effdc710fd6a98341c9d91.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8a4c42d274d98187ee1c9be28967111ada276f8b59effdc710fd6a98341c9d91.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8a4c42d274d98187ee1c9be28967111ada276f8b59effdc710fd6a98341c9d91.txt",
+"reextracted_at": "2027-01-01T22:35:39+00:00"
 },
 {
 "sha256": "181999b94ef6b9928db9993ea1c379847d3e88573196ed46a29abf92f7f92e34",
@@ -185459,8 +186936,8 @@
 "file_name": "ZPY008010_0_20260701_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 236668,
+"truncated": false,
 "bytes": 1890418,
 "low_value": false,
 "document_kinds": [
@@ -185482,7 +186959,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/455fb7bbe57635899c2e2f20d6cd1c38fec15b5412783e9fbd036d20c59cad8d.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/455fb7bbe57635899c2e2f20d6cd1c38fec15b5412783e9fbd036d20c59cad8d.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/455fb7bbe57635899c2e2f20d6cd1c38fec15b5412783e9fbd036d20c59cad8d.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/455fb7bbe57635899c2e2f20d6cd1c38fec15b5412783e9fbd036d20c59cad8d.txt",
+"reextracted_at": "2027-01-01T22:35:40+00:00"
 },
 {
 "sha256": "7474e37aed159b7ed7597dcd367fd3885428a6c864b06f61197c91b3a8fd6466",
@@ -185676,8 +187154,8 @@
 "file_name": "ZPB212100_0_20260701_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 359705,
+"truncated": false,
 "bytes": 3053667,
 "low_value": false,
 "document_kinds": [
@@ -185699,7 +187177,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/0e457bd3c4706d3b6d004579e7f47079b4d569836aea37f7037e8eeb99769096.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/0e457bd3c4706d3b6d004579e7f47079b4d569836aea37f7037e8eeb99769096.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/0e457bd3c4706d3b6d004579e7f47079b4d569836aea37f7037e8eeb99769096.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/0e457bd3c4706d3b6d004579e7f47079b4d569836aea37f7037e8eeb99769096.txt",
+"reextracted_at": "2027-01-01T22:35:41+00:00"
 },
 {
 "sha256": "159c7b413b21db3d21ceaaea882aea30eacc86b9f2f8648fb466d37dd77589a0",
@@ -190092,8 +191571,8 @@
 "file_name": "ZPB368030_0_20260701_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 468713,
+"truncated": false,
 "bytes": 3646255,
 "low_value": false,
 "document_kinds": [
@@ -190115,7 +191594,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/1f4901e0a86006aa871bb699c52b286cbbe0618be285984b1559126d9adcf379.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/1f4901e0a86006aa871bb699c52b286cbbe0618be285984b1559126d9adcf379.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/1f4901e0a86006aa871bb699c52b286cbbe0618be285984b1559126d9adcf379.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/1f4901e0a86006aa871bb699c52b286cbbe0618be285984b1559126d9adcf379.txt",
+"reextracted_at": "2027-01-01T22:35:42+00:00"
 },
 {
 "sha256": "5d6bb68d95861a60650e7402a451bc1c41afcb4ae56c41f2189c6f2ee851c090",
@@ -191239,8 +192719,8 @@
 "file_name": "ZPB201220_0_20260701_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 917245,
+"truncated": false,
 "bytes": 6645819,
 "low_value": false,
 "document_kinds": [
@@ -191262,7 +192742,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/d377f2bea3825509655f6f8e2d7a748b882756b3d0e6181564401b72f3b1d009.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d377f2bea3825509655f6f8e2d7a748b882756b3d0e6181564401b72f3b1d009.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d377f2bea3825509655f6f8e2d7a748b882756b3d0e6181564401b72f3b1d009.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d377f2bea3825509655f6f8e2d7a748b882756b3d0e6181564401b72f3b1d009.txt",
+"reextracted_at": "2027-01-01T22:35:44+00:00"
 },
 {
 "sha256": "c4cf6c4e636ebdeb5035fc2c1563e822164ca50344441cf4476fccca8f9e9dd9",
@@ -191270,8 +192751,8 @@
 "file_name": "ZPB256120_0_20260701_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 907116,
+"truncated": false,
 "bytes": 6589449,
 "low_value": false,
 "document_kinds": [
@@ -191293,7 +192774,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/c4cf6c4e636ebdeb5035fc2c1563e822164ca50344441cf4476fccca8f9e9dd9.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c4cf6c4e636ebdeb5035fc2c1563e822164ca50344441cf4476fccca8f9e9dd9.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c4cf6c4e636ebdeb5035fc2c1563e822164ca50344441cf4476fccca8f9e9dd9.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c4cf6c4e636ebdeb5035fc2c1563e822164ca50344441cf4476fccca8f9e9dd9.txt",
+"reextracted_at": "2027-01-01T22:35:47+00:00"
 },
 {
 "sha256": "f8d3d4b32bfa5b74f1f7fcd47fdfa89b32b1eb34d576144de43c3e6078930065",
@@ -191895,8 +193377,8 @@
 "file_name": "ZPB301120_0_20260701_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 1893008,
+"truncated": false,
 "bytes": 13187853,
 "low_value": false,
 "document_kinds": [
@@ -191918,7 +193400,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/171da9a81b61f75f03bfea54174fd4b49766570f934859adcfeb4c0a25dd7dea.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/171da9a81b61f75f03bfea54174fd4b49766570f934859adcfeb4c0a25dd7dea.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/171da9a81b61f75f03bfea54174fd4b49766570f934859adcfeb4c0a25dd7dea.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/171da9a81b61f75f03bfea54174fd4b49766570f934859adcfeb4c0a25dd7dea.txt",
+"reextracted_at": "2027-01-01T22:35:51+00:00"
 },
 {
 "sha256": "faf8283ba658c54865d18bb2e641be3836c18137eaad358a5300de1638498f6b",
@@ -191988,8 +193471,8 @@
 "file_name": "ZPB323100_0_20260701_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 1914585,
+"truncated": false,
 "bytes": 13171873,
 "low_value": false,
 "document_kinds": [
@@ -192011,7 +193494,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/a426eb44e7b79cf3c866a92a2711cd9e7e3e7fc1bda452e18527c887f5dc8006.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/a426eb44e7b79cf3c866a92a2711cd9e7e3e7fc1bda452e18527c887f5dc8006.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a426eb44e7b79cf3c866a92a2711cd9e7e3e7fc1bda452e18527c887f5dc8006.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a426eb44e7b79cf3c866a92a2711cd9e7e3e7fc1bda452e18527c887f5dc8006.txt",
+"reextracted_at": "2027-01-01T22:35:57+00:00"
 },
 {
 "sha256": "c8b9d6fee52d4627d131060aaa81165afe826e0df81afe3af79b14d0d8738834",
@@ -192484,8 +193968,8 @@
 "file_name": "ZPB247070_0_20260701_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 544389,
+"truncated": false,
 "bytes": 4187272,
 "low_value": false,
 "document_kinds": [
@@ -192507,7 +193991,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/9e920dd06ce9ce24002694550f0b1110710e288bf9125ad4e096b492f377badd.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/9e920dd06ce9ce24002694550f0b1110710e288bf9125ad4e096b492f377badd.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9e920dd06ce9ce24002694550f0b1110710e288bf9125ad4e096b492f377badd.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/9e920dd06ce9ce24002694550f0b1110710e288bf9125ad4e096b492f377badd.txt",
+"reextracted_at": "2027-01-01T22:35:59+00:00"
 },
 {
 "sha256": "3a4374d732135c6128e066cfdac7aecc17e810f5a2a89ece9a8fdd3b3990fee6",
@@ -196611,8 +198096,8 @@
 "file_name": "ZPB211110_0_20260701_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 379098,
+"truncated": false,
 "bytes": 3134643,
 "low_value": false,
 "document_kinds": [
@@ -196634,7 +198119,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/4b9ee1cc2f03fc70f8b4b301bd6f804cf2e461e38649420d75ef062957b48693.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/4b9ee1cc2f03fc70f8b4b301bd6f804cf2e461e38649420d75ef062957b48693.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4b9ee1cc2f03fc70f8b4b301bd6f804cf2e461e38649420d75ef062957b48693.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4b9ee1cc2f03fc70f8b4b301bd6f804cf2e461e38649420d75ef062957b48693.txt",
+"reextracted_at": "2027-01-01T22:36:00+00:00"
 },
 {
 "sha256": "88329c7bc6e30d5417cbf37117b5bff770988c8230fca7629b61bc40567f5c76",
@@ -198163,8 +199649,8 @@
 "file_name": "ZPB316090_0_20260701_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 387956,
+"truncated": false,
 "bytes": 3371492,
 "low_value": false,
 "document_kinds": [
@@ -198186,7 +199672,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/78fa7f40da997078cc2bc3c725142a9f4de00db5bf2c484ca5c128c39c00ff1d.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/78fa7f40da997078cc2bc3c725142a9f4de00db5bf2c484ca5c128c39c00ff1d.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/78fa7f40da997078cc2bc3c725142a9f4de00db5bf2c484ca5c128c39c00ff1d.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/78fa7f40da997078cc2bc3c725142a9f4de00db5bf2c484ca5c128c39c00ff1d.txt",
+"reextracted_at": "2027-01-01T22:36:01+00:00"
 },
 {
 "sha256": "a43cb59a6fe3057d85226702d42317038c4403ad2e6511d784fd0b888a479577",
@@ -198256,8 +199743,8 @@
 "file_name": "ZPY006010_0_20260701_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 236999,
+"truncated": false,
 "bytes": 1944483,
 "low_value": false,
 "document_kinds": [
@@ -198279,7 +199766,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/1c5f230a07b6b44baef13078d8d53c24f60bf5a6d0a49b5ba2a960d813761418.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/1c5f230a07b6b44baef13078d8d53c24f60bf5a6d0a49b5ba2a960d813761418.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/1c5f230a07b6b44baef13078d8d53c24f60bf5a6d0a49b5ba2a960d813761418.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/1c5f230a07b6b44baef13078d8d53c24f60bf5a6d0a49b5ba2a960d813761418.txt",
+"reextracted_at": "2027-01-01T22:36:02+00:00"
 },
 {
 "sha256": "a1b279fe1a7f3e1b3cc2ed19ada1a50fc3e182582327c07929312d7b431d6b17",
@@ -198349,8 +199837,8 @@
 "file_name": "ZPB432020_0_20260701_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 379070,
+"truncated": false,
 "bytes": 3306249,
 "low_value": false,
 "document_kinds": [
@@ -198372,7 +199860,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/43352a7213428799fd71c70af6f50fac8e2c81d92dc1afef506ef589a4054d3c.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/43352a7213428799fd71c70af6f50fac8e2c81d92dc1afef506ef589a4054d3c.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/43352a7213428799fd71c70af6f50fac8e2c81d92dc1afef506ef589a4054d3c.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/43352a7213428799fd71c70af6f50fac8e2c81d92dc1afef506ef589a4054d3c.txt",
+"reextracted_at": "2027-01-01T22:36:04+00:00"
 },
 {
 "sha256": "36fa4c99924571e046c15e8a8b30bac11cbb4d5664840871589d23556ffdf7ba",
@@ -198442,8 +199931,8 @@
 "file_name": "ZPY007010_0_20260701_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 239523,
+"truncated": false,
 "bytes": 1964230,
 "low_value": false,
 "document_kinds": [
@@ -198465,7 +199954,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/dbfc64964c96ca7de98b5732ad32dbcf4bc1a538bed6f88684affb83c516e35b.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/dbfc64964c96ca7de98b5732ad32dbcf4bc1a538bed6f88684affb83c516e35b.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/dbfc64964c96ca7de98b5732ad32dbcf4bc1a538bed6f88684affb83c516e35b.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/dbfc64964c96ca7de98b5732ad32dbcf4bc1a538bed6f88684affb83c516e35b.txt",
+"reextracted_at": "2027-01-01T22:36:05+00:00"
 },
 {
 "sha256": "16b95dbac9a4b3672f9d99ffca0cd961d3ec68113ff23e75fb6087a329ebde9f",
@@ -207421,8 +208911,8 @@
 "file_name": "KR1341P_0_20260606_file1.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 266514,
+"truncated": false,
 "bytes": 5249598,
 "low_value": false,
 "document_kinds": [
@@ -207444,7 +208934,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/c941efcd943ccf0a3a6737e8e76f7ba59dfe01756279d3010a5655508b4703ab.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c941efcd943ccf0a3a6737e8e76f7ba59dfe01756279d3010a5655508b4703ab.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c941efcd943ccf0a3a6737e8e76f7ba59dfe01756279d3010a5655508b4703ab.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c941efcd943ccf0a3a6737e8e76f7ba59dfe01756279d3010a5655508b4703ab.txt",
+"reextracted_at": "2027-01-01T22:36:53+00:00"
 },
 {
 "sha256": "bed002fd35ace998e646e33bfc31f55d620581363086a9045a55e62e55ccb7f0",
@@ -228416,6 +229907,102 @@
 "truncated": false
 },
 {
+"sha256": "eff38e0cfccd8320cebd0e5184896558846e486c121a775d9ab38de261310f0b",
+"title": "( )IoT제휴안심상해보험 · 보험약관 · 2025-01-01",
+"file_name": "faab98f61aebdd0e8108b76c21c745a5.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 131165,
+"truncated": false,
+"bytes": 2657975,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-002",
+"insurer": "현대해상",
+"product_name": "( )IoT제휴안심상해보험",
+"product_code": "hyundai:cd6bc70ff0fc",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2025-01-01",
+"sale_end": "2025-06-29",
+"version_status": "판매중",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202501/faab98f61aebdd0e8108b76c21c745a5.pdf",
+"source_system": "현대해상 상품공시",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/eff38e0cfccd8320cebd0e5184896558846e486c121a775d9ab38de261310f0b.txt",
+"indexed_at": "2027-01-01T22:13:47+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/eff38e0cfccd8320cebd0e5184896558846e486c121a775d9ab38de261310f0b.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/eff38e0cfccd8320cebd0e5184896558846e486c121a775d9ab38de261310f0b.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/eff38e0cfccd8320cebd0e5184896558846e486c121a775d9ab38de261310f0b.txt"
+},
+{
+"sha256": "f1ad69d213cd7be637e7af7d6980f069dc1b40662502e94889999d7e528e8703",
+"title": "( )IoT제휴안심상해보험 · 보험약관 · 2025-06-30",
+"file_name": "cfe3ca6321ceab23e62bc2eacbf8c11e.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 137706,
+"truncated": false,
+"bytes": 1920367,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-002",
+"insurer": "현대해상",
+"product_name": "( )IoT제휴안심상해보험",
+"product_code": "hyundai:cd6bc70ff0fc",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2025-06-30",
+"sale_end": "2025-08-31",
+"version_status": "판매중",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202507/cfe3ca6321ceab23e62bc2eacbf8c11e.pdf",
+"source_system": "현대해상 상품공시",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f1ad69d213cd7be637e7af7d6980f069dc1b40662502e94889999d7e528e8703.txt",
+"indexed_at": "2027-01-01T22:13:52+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/f1ad69d213cd7be637e7af7d6980f069dc1b40662502e94889999d7e528e8703.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f1ad69d213cd7be637e7af7d6980f069dc1b40662502e94889999d7e528e8703.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/f1ad69d213cd7be637e7af7d6980f069dc1b40662502e94889999d7e528e8703.txt"
+},
+{
+"sha256": "786eda075451096632fdc0fc3af10db801db6fdc27671e2a7a667c225f310eb4",
+"title": "( )IoT제휴안심상해보험 · 보험약관 · 2025-09-01",
+"file_name": "40898fff7e211e0f671287f4ede2d594.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 137164,
+"truncated": false,
+"bytes": 1920851,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-002",
+"insurer": "현대해상",
+"product_name": "( )IoT제휴안심상해보험",
+"product_code": "hyundai:cd6bc70ff0fc",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2025-09-01",
+"sale_end": "2025-12-31",
+"version_status": "판매중",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202509/40898fff7e211e0f671287f4ede2d594.pdf",
+"source_system": "현대해상 상품공시",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/786eda075451096632fdc0fc3af10db801db6fdc27671e2a7a667c225f310eb4.txt",
+"indexed_at": "2027-01-01T22:13:59+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/786eda075451096632fdc0fc3af10db801db6fdc27671e2a7a667c225f310eb4.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/786eda075451096632fdc0fc3af10db801db6fdc27671e2a7a667c225f310eb4.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/786eda075451096632fdc0fc3af10db801db6fdc27671e2a7a667c225f310eb4.txt"
+},
+{
 "sha256": "f9ac33709cf43027ad40b9ec821e694409c788bc7bd0031de333431ede7dd901",
 "title": "( )IoT제휴안심상해보험 · 사업방법서 · 2026-01-01",
 "file_name": "669f3077-eeeb-401d-957e-bdb93fb47c4d.pdf",
@@ -228476,6 +230063,70 @@
 "text_path": "insu/document_text/135d279dc9bfb89c925c20196f20fb91bef411bc063d187babe974fa3a8aba9e.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/135d279dc9bfb89c925c20196f20fb91bef411bc063d187babe974fa3a8aba9e.txt",
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/135d279dc9bfb89c925c20196f20fb91bef411bc063d187babe974fa3a8aba9e.txt"
+},
+{
+"sha256": "fbdef4c6c0c2b980496a4df98409ba15c6b65c4a3474a242db2d048f3afc853d",
+"title": "()가정종합보험 · 상품요약서 · 2025-01-01",
+"file_name": "31cecbfc468f876aa760524423825011.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 1340,
+"truncated": false,
+"bytes": 124155,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"product_summary"
+],
+"insurer_id": "insurer-002",
+"insurer": "현대해상",
+"product_name": "()가정종합보험",
+"product_code": "hyundai:c0ef6e1ab2ff",
+"product_group": "장기보험",
+"doc_kind": "product_summary",
+"sale_start": "2025-01-01",
+"sale_end": "2025-03-31",
+"version_status": "판매중",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202501/31cecbfc468f876aa760524423825011.pdf",
+"source_system": "현대해상 상품공시",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/fbdef4c6c0c2b980496a4df98409ba15c6b65c4a3474a242db2d048f3afc853d.txt",
+"indexed_at": "2027-01-01T22:10:31+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/fbdef4c6c0c2b980496a4df98409ba15c6b65c4a3474a242db2d048f3afc853d.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/fbdef4c6c0c2b980496a4df98409ba15c6b65c4a3474a242db2d048f3afc853d.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/fbdef4c6c0c2b980496a4df98409ba15c6b65c4a3474a242db2d048f3afc853d.txt"
+},
+{
+"sha256": "c132fa7bd052a9a885d2c61e03ebfffa1fdead02572226f34ed3108574fcabd3",
+"title": "()가정종합보험 · 보험약관 · 2025-01-01",
+"file_name": "a3e634abc5a249ac7dd64ea7dd9145c6.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 270412,
+"truncated": false,
+"bytes": 5416569,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-002",
+"insurer": "현대해상",
+"product_name": "()가정종합보험",
+"product_code": "hyundai:c0ef6e1ab2ff",
+"product_group": "장기보험",
+"doc_kind": "policy_terms",
+"sale_start": "2025-01-01",
+"sale_end": "2025-03-31",
+"version_status": "판매중",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202501/a3e634abc5a249ac7dd64ea7dd9145c6.pdf",
+"source_system": "현대해상 상품공시",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c132fa7bd052a9a885d2c61e03ebfffa1fdead02572226f34ed3108574fcabd3.txt",
+"indexed_at": "2027-01-01T22:14:13+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/c132fa7bd052a9a885d2c61e03ebfffa1fdead02572226f34ed3108574fcabd3.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/c132fa7bd052a9a885d2c61e03ebfffa1fdead02572226f34ed3108574fcabd3.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/c132fa7bd052a9a885d2c61e03ebfffa1fdead02572226f34ed3108574fcabd3.txt"
 },
 {
 "sha256": "e16e8c2245a2634e8a60003f46e53b1e4b062768875627e19df947725b7a89da",
@@ -229980,6 +231631,38 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/e78267f19ec63ec26bf68cf48fd46d40f3b93288b833346271116db9824c679b.txt"
 },
 {
+"sha256": "39e97b58b2d737b6027b28877f2a5e92b291f1529cbff3fd7e1b4de0392fc354",
+"title": "Hi-주택화재상해보험 · 상품요약서 · 2025-01-01",
+"file_name": "8cabd1dbf147de3a38b49695a192a409.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 2499,
+"truncated": false,
+"bytes": 132116,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"product_summary"
+],
+"insurer_id": "insurer-002",
+"insurer": "현대해상",
+"product_name": "Hi-주택화재상해보험",
+"product_code": "hyundai:25128d0818a0",
+"product_group": "장기보험",
+"doc_kind": "product_summary",
+"sale_start": "2025-01-01",
+"sale_end": "2025-06-29",
+"version_status": "판매중",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202501/8cabd1dbf147de3a38b49695a192a409.pdf",
+"source_system": "현대해상 상품공시",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/39e97b58b2d737b6027b28877f2a5e92b291f1529cbff3fd7e1b4de0392fc354.txt",
+"indexed_at": "2027-01-01T22:12:32+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/39e97b58b2d737b6027b28877f2a5e92b291f1529cbff3fd7e1b4de0392fc354.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/39e97b58b2d737b6027b28877f2a5e92b291f1529cbff3fd7e1b4de0392fc354.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/39e97b58b2d737b6027b28877f2a5e92b291f1529cbff3fd7e1b4de0392fc354.txt"
+},
+{
 "sha256": "c3be9e62c5610c04409896205f10905b29fdd5c89eed4c33267530d6808d5023",
 "title": "Hi-주택화재상해보험 · 보험약관 · 2026-01-01",
 "file_name": "9c66c0fa19cb062ca1c852ab3c7c5984.pdf",
@@ -230205,8 +231888,8 @@
 "file_name": "fd2f1c7b6d1fd078d5a28ce8bee784c6.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 293932,
+"truncated": false,
 "bytes": 19204582,
 "low_value": false,
 "document_kinds": [
@@ -230228,7 +231911,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/0db45a241554e4ff3a2add9335ee4c498f2078ec84ff502a5c6eba32afa6b0a9.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/0db45a241554e4ff3a2add9335ee4c498f2078ec84ff502a5c6eba32afa6b0a9.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/0db45a241554e4ff3a2add9335ee4c498f2078ec84ff502a5c6eba32afa6b0a9.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/0db45a241554e4ff3a2add9335ee4c498f2078ec84ff502a5c6eba32afa6b0a9.txt",
+"reextracted_at": "2027-01-01T22:36:09+00:00"
 },
 {
 "sha256": "2c1684f93ce7999dc18b56328717aeb04099f93052c03ca83c72d423df71d9eb",
@@ -231303,6 +232987,38 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/ae0785b48b8baf479eccef4fb942a45bba899c457fab5141260c41620c82c4c5.txt"
 },
 {
+"sha256": "4155b6b85d86223956a79a398f492a5ee393f99222ababc00d6ea8d4eee46e17",
+"title": "골프보험 · 상품요약서 · 2025-01-01",
+"file_name": "dd862bf3304ce22bfdd3958b239e7ce6.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 1612,
+"truncated": false,
+"bytes": 211946,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"product_summary"
+],
+"insurer_id": "insurer-002",
+"insurer": "현대해상",
+"product_name": "골프보험",
+"product_code": "hyundai:575ee6b78c89",
+"product_group": "장기보험",
+"doc_kind": "product_summary",
+"sale_start": "2025-01-01",
+"sale_end": "2025-06-29",
+"version_status": "판매중",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202501/dd862bf3304ce22bfdd3958b239e7ce6.pdf",
+"source_system": "현대해상 상품공시",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/4155b6b85d86223956a79a398f492a5ee393f99222ababc00d6ea8d4eee46e17.txt",
+"indexed_at": "2027-01-01T22:12:46+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/4155b6b85d86223956a79a398f492a5ee393f99222ababc00d6ea8d4eee46e17.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/4155b6b85d86223956a79a398f492a5ee393f99222ababc00d6ea8d4eee46e17.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4155b6b85d86223956a79a398f492a5ee393f99222ababc00d6ea8d4eee46e17.txt"
+},
+{
 "sha256": "e9de471937ed1547ac591b9ff02e3d68f43a0066ae56f0ec4474703978628231",
 "title": "골프보험 · 상품요약서 · 2026-01-01",
 "file_name": "3c6650de43c10b090694eda64d3a76d4.pdf",
@@ -231681,8 +233397,8 @@
 "file_name": "fcfb060b4250a6436de72243182a93fb.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 250387,
+"truncated": false,
 "bytes": 3468784,
 "low_value": false,
 "document_kinds": [
@@ -231704,7 +233420,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/a6a90a905bbc4df0cd3e0d824667d9ff58533a2a451e48c3e0af9bf573712864.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/a6a90a905bbc4df0cd3e0d824667d9ff58533a2a451e48c3e0af9bf573712864.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a6a90a905bbc4df0cd3e0d824667d9ff58533a2a451e48c3e0af9bf573712864.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a6a90a905bbc4df0cd3e0d824667d9ff58533a2a451e48c3e0af9bf573712864.txt",
+"reextracted_at": "2027-01-01T22:36:54+00:00"
 },
 {
 "sha256": "ddedd0073ec08a116916760c5c4d1fd51dff5301fbf73d4b398f0abcd979c853",
@@ -232243,8 +233960,8 @@
 "file_name": "bc73d95f58d337647439e661c7c7bb9f.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 270368,
+"truncated": false,
 "bytes": 3688208,
 "low_value": false,
 "document_kinds": [
@@ -232266,7 +233983,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/19fcd2966b4d17fdca41bd8edfdfff028a4de3ba38ed3574e83406262ec3c878.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/19fcd2966b4d17fdca41bd8edfdfff028a4de3ba38ed3574e83406262ec3c878.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/19fcd2966b4d17fdca41bd8edfdfff028a4de3ba38ed3574e83406262ec3c878.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/19fcd2966b4d17fdca41bd8edfdfff028a4de3ba38ed3574e83406262ec3c878.txt",
+"reextracted_at": "2027-01-01T22:36:55+00:00"
 },
 {
 "sha256": "c42cab48fafbb17777a4823800506ca318b0153b166b06d522dba056521f0149",
@@ -238443,10 +240161,10 @@
 {
 "sha256": "901e60b4d797667dea8f064b1935ad29aa1bf19336cc897a11b020070fbabcf9",
 "title": "무배당 현대 개인형퇴직연금 자산관리 보험(개인형) · 상품요약서 · 2026-09-28",
-"file_name": "25e68482-eb13-4d4c-b8b3-d91c8e9980ea.pdf",
+"file_name": "fb0f026e049828e50e74e4d71c0f2bcd.pdf",
 "format": "pdf",
-"extractor": "pdftotext",
-"text_chars": 16550,
+"extractor": "pdf_text",
+"text_chars": 12321,
 "truncated": false,
 "bytes": 96665,
 "low_value": false,
@@ -238456,16 +240174,16 @@
 "insurer_id": "insurer-002",
 "insurer": "현대해상",
 "product_name": "무배당 현대 개인형퇴직연금 자산관리 보험(개인형)",
-"product_code": null,
-"product_group": "",
+"product_code": "hyundai:dd1c2649d138",
+"product_group": "퇴직연금",
 "doc_kind": "product_summary",
 "sale_start": "2026-09-28",
 "sale_end": null,
 "version_status": "판매중",
-"source_url": "hi_apnfl:25e68482-eb13-4d4c-b8b3-d91c8e9980ea",
-"source_system": "현대해상 상품공시실",
-"indexed_at": "2026-12-14T07:38:30+00:00",
-"origin": "terms-catalog",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/fb0f026e049828e50e74e4d71c0f2bcd.pdf",
+"source_system": "현대해상 상품공시",
+"indexed_at": "2027-01-01T22:10:28+00:00",
+"origin": "daily-harvest",
 "text_path": "insu/document_text/901e60b4d797667dea8f064b1935ad29aa1bf19336cc897a11b020070fbabcf9.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/901e60b4d797667dea8f064b1935ad29aa1bf19336cc897a11b020070fbabcf9.txt",
 "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/901e60b4d797667dea8f064b1935ad29aa1bf19336cc897a11b020070fbabcf9.txt",
@@ -238503,12 +240221,76 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/529e5b1779cb2416213a4dcd5fd527df435d1934057000872b2668e87b89d7fa.txt"
 },
 {
+"sha256": "1a70c86283deb65e775dc4c46694ca06eb5c9497b7c254dd9fff92bddc862030",
+"title": "무배당 현대 개인형퇴직연금 자산관리 보험(개인형) · 보험약관 · 2026-09-28",
+"file_name": "001cc3d6cdab7eb672149b5592e33b0d.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 31594,
+"truncated": false,
+"bytes": 265271,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-002",
+"insurer": "현대해상",
+"product_name": "무배당 현대 개인형퇴직연금 자산관리 보험(개인형)",
+"product_code": "hyundai:dd1c2649d138",
+"product_group": "퇴직연금",
+"doc_kind": "policy_terms",
+"sale_start": "2026-09-28",
+"sale_end": null,
+"version_status": "판매중",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/001cc3d6cdab7eb672149b5592e33b0d.pdf",
+"source_system": "현대해상 상품공시",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/1a70c86283deb65e775dc4c46694ca06eb5c9497b7c254dd9fff92bddc862030.txt",
+"indexed_at": "2027-01-01T22:13:43+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/1a70c86283deb65e775dc4c46694ca06eb5c9497b7c254dd9fff92bddc862030.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/1a70c86283deb65e775dc4c46694ca06eb5c9497b7c254dd9fff92bddc862030.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/1a70c86283deb65e775dc4c46694ca06eb5c9497b7c254dd9fff92bddc862030.txt"
+},
+{
+"sha256": "5002cf1ca9d4ff22de3d2b3ba2d29ae114078cd9df922bc6c7a307161b81393e",
+"title": "무배당 현대 이율보증형(신탁제공용) 보험 · 보험약관 · 2026-09-28",
+"file_name": "f3d205bb11c44d4c1eaa58ccf3557d4e.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 6592,
+"truncated": false,
+"bytes": 129496,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-002",
+"insurer": "현대해상",
+"product_name": "무배당 현대 이율보증형(신탁제공용) 보험",
+"product_code": "hyundai:e5b5debed7e2",
+"product_group": "퇴직연금",
+"doc_kind": "policy_terms",
+"sale_start": "2026-09-28",
+"sale_end": "2026-11-29",
+"version_status": "판매중",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/f3d205bb11c44d4c1eaa58ccf3557d4e.pdf",
+"source_system": "현대해상 상품공시",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/5002cf1ca9d4ff22de3d2b3ba2d29ae114078cd9df922bc6c7a307161b81393e.txt",
+"indexed_at": "2027-01-01T22:12:15+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/5002cf1ca9d4ff22de3d2b3ba2d29ae114078cd9df922bc6c7a307161b81393e.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/5002cf1ca9d4ff22de3d2b3ba2d29ae114078cd9df922bc6c7a307161b81393e.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/5002cf1ca9d4ff22de3d2b3ba2d29ae114078cd9df922bc6c7a307161b81393e.txt"
+},
+{
 "sha256": "3812869c60fb80c0a077e79f559a5fae1fc3e4a1a94f9141c4039500bc434eec",
 "title": "무배당 현대 이율보증형(신탁제공용) 보험 · 상품요약서 · 2026-11-30",
-"file_name": "a1126016-7ee4-46a7-8c98-002782b12090.pdf",
+"file_name": "d00450b6b2b6934c7b792ebbb5054129.pdf",
 "format": "pdf",
-"extractor": "pdftotext",
-"text_chars": 1153,
+"extractor": "pdf_text",
+"text_chars": 1023,
 "truncated": false,
 "bytes": 45114,
 "low_value": false,
@@ -238518,16 +240300,16 @@
 "insurer_id": "insurer-002",
 "insurer": "현대해상",
 "product_name": "무배당 현대 이율보증형(신탁제공용) 보험",
-"product_code": null,
-"product_group": "",
+"product_code": "hyundai:e5b5debed7e2",
+"product_group": "퇴직연금",
 "doc_kind": "product_summary",
 "sale_start": "2026-11-30",
 "sale_end": null,
 "version_status": "판매중",
-"source_url": "hi_apnfl:a1126016-7ee4-46a7-8c98-002782b12090",
-"source_system": "현대해상 상품공시실",
-"indexed_at": "2026-12-14T07:39:39+00:00",
-"origin": "terms-catalog",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202611/d00450b6b2b6934c7b792ebbb5054129.pdf",
+"source_system": "현대해상 상품공시",
+"indexed_at": "2027-01-01T22:10:26+00:00",
+"origin": "daily-harvest",
 "text_path": "insu/document_text/3812869c60fb80c0a077e79f559a5fae1fc3e4a1a94f9141c4039500bc434eec.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/3812869c60fb80c0a077e79f559a5fae1fc3e4a1a94f9141c4039500bc434eec.txt",
 "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/3812869c60fb80c0a077e79f559a5fae1fc3e4a1a94f9141c4039500bc434eec.txt",
@@ -238563,6 +240345,38 @@
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/488ce7afb7b1eb90db70275c0bdc64ddffa502b5ce6341e8959951e74f5cb3ab.txt",
 "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/488ce7afb7b1eb90db70275c0bdc64ddffa502b5ce6341e8959951e74f5cb3ab.txt",
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/488ce7afb7b1eb90db70275c0bdc64ddffa502b5ce6341e8959951e74f5cb3ab.txt"
+},
+{
+"sha256": "0acae3b2611c1e19ab4f1ac95085e86b13ceaf1af54469d15a053bd6d2b878b9",
+"title": "무배당 현대 이율보증형(신탁제공용) 보험 · 보험약관 · 2026-11-30",
+"file_name": "1cc9e25f51b7ed8acda4d4beb0532eee.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 9178,
+"truncated": false,
+"bytes": 141018,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-002",
+"insurer": "현대해상",
+"product_name": "무배당 현대 이율보증형(신탁제공용) 보험",
+"product_code": "hyundai:e5b5debed7e2",
+"product_group": "퇴직연금",
+"doc_kind": "policy_terms",
+"sale_start": "2026-11-30",
+"sale_end": null,
+"version_status": "판매중",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202611/1cc9e25f51b7ed8acda4d4beb0532eee.pdf",
+"source_system": "현대해상 상품공시",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/0acae3b2611c1e19ab4f1ac95085e86b13ceaf1af54469d15a053bd6d2b878b9.txt",
+"indexed_at": "2027-01-01T22:12:19+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/0acae3b2611c1e19ab4f1ac95085e86b13ceaf1af54469d15a053bd6d2b878b9.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/0acae3b2611c1e19ab4f1ac95085e86b13ceaf1af54469d15a053bd6d2b878b9.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/0acae3b2611c1e19ab4f1ac95085e86b13ceaf1af54469d15a053bd6d2b878b9.txt"
 },
 {
 "sha256": "adef29396107152bc61a4050a522ea64ee40e8a990a6c3f2d926b76ff4f783d3",
@@ -238627,6 +240441,38 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/4b702e2b64282e244285c42c6503975c164d7d837511c1d8e1e8f9e24d14d840.txt"
 },
 {
+"sha256": "d417d60f7acb282e4b96fd8cd137c0781539e2d3c297f6501795c2e907a5f746",
+"title": "무배당 현대 이율보증형Ⅱ(신탁제공용) 보험 · 보험약관 · 2026-09-28",
+"file_name": "06192c4678bb97ee7ba2f6ab5d69632b.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 6437,
+"truncated": false,
+"bytes": 131504,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-002",
+"insurer": "현대해상",
+"product_name": "무배당 현대 이율보증형Ⅱ(신탁제공용) 보험",
+"product_code": "hyundai:dc324333a4f5",
+"product_group": "퇴직연금",
+"doc_kind": "policy_terms",
+"sale_start": "2026-09-28",
+"sale_end": null,
+"version_status": "판매중",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/06192c4678bb97ee7ba2f6ab5d69632b.pdf",
+"source_system": "현대해상 상품공시",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d417d60f7acb282e4b96fd8cd137c0781539e2d3c297f6501795c2e907a5f746.txt",
+"indexed_at": "2027-01-01T22:12:04+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/d417d60f7acb282e4b96fd8cd137c0781539e2d3c297f6501795c2e907a5f746.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d417d60f7acb282e4b96fd8cd137c0781539e2d3c297f6501795c2e907a5f746.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d417d60f7acb282e4b96fd8cd137c0781539e2d3c297f6501795c2e907a5f746.txt"
+},
+{
 "sha256": "433db6f1c044df4c20d7c61c87cbaabc360d3dd13bf4dbcd51ed5a435a4a2ce7",
 "title": "무배당 현대 퇴직연금 연금전환특약 · 사업방법서 · 2026-05-18",
 "file_name": "1cd1dee8-8483-484d-a475-eaf60af644a1.pdf",
@@ -238656,6 +240502,38 @@
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/433db6f1c044df4c20d7c61c87cbaabc360d3dd13bf4dbcd51ed5a435a4a2ce7.txt",
 "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/433db6f1c044df4c20d7c61c87cbaabc360d3dd13bf4dbcd51ed5a435a4a2ce7.txt",
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/433db6f1c044df4c20d7c61c87cbaabc360d3dd13bf4dbcd51ed5a435a4a2ce7.txt"
+},
+{
+"sha256": "079b09afed7fddb11acd406292ee6faf5ee900936cfef9cd85d5c374317967e6",
+"title": "무배당 현대 퇴직연금 연금전환특약 · 보험약관 · 2026-05-18",
+"file_name": "c73eb45e1f717166b5fdfb38fd321ae2.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 4683,
+"truncated": false,
+"bytes": 141425,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-002",
+"insurer": "현대해상",
+"product_name": "무배당 현대 퇴직연금 연금전환특약",
+"product_code": "hyundai:8f32238ef1d3",
+"product_group": "퇴직연금",
+"doc_kind": "policy_terms",
+"sale_start": "2026-05-18",
+"sale_end": null,
+"version_status": "판매중",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202605/c73eb45e1f717166b5fdfb38fd321ae2.pdf",
+"source_system": "현대해상 상품공시",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/079b09afed7fddb11acd406292ee6faf5ee900936cfef9cd85d5c374317967e6.txt",
+"indexed_at": "2027-01-01T22:11:56+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/079b09afed7fddb11acd406292ee6faf5ee900936cfef9cd85d5c374317967e6.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/079b09afed7fddb11acd406292ee6faf5ee900936cfef9cd85d5c374317967e6.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/079b09afed7fddb11acd406292ee6faf5ee900936cfef9cd85d5c374317967e6.txt"
 },
 {
 "sha256": "c88be1b327f757aa0260b685b65d71b5cee49e76397bf2501b02154d8079bdde",
@@ -238720,6 +240598,38 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/dc6a3b0b0af9ead21232b853aa7498155a024b371c5349df954e3a3eb9cc3eb8.txt"
 },
 {
+"sha256": "8a1d37678ce844947caf80389fd9d604a62e06ae39cbfa44e2e965eb00431f0f",
+"title": "무배당 현대 확정급여형 자산관리 퇴직연금보험 · 보험약관 · 2026-09-28",
+"file_name": "b55805c13ef0244bb51847130d1ad68e.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 30784,
+"truncated": false,
+"bytes": 251502,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-002",
+"insurer": "현대해상",
+"product_name": "무배당 현대 확정급여형 자산관리 퇴직연금보험",
+"product_code": "hyundai:2be4c9b3c30d",
+"product_group": "퇴직연금",
+"doc_kind": "policy_terms",
+"sale_start": "2026-09-28",
+"sale_end": null,
+"version_status": "판매중",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/b55805c13ef0244bb51847130d1ad68e.pdf",
+"source_system": "현대해상 상품공시",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8a1d37678ce844947caf80389fd9d604a62e06ae39cbfa44e2e965eb00431f0f.txt",
+"indexed_at": "2027-01-01T22:11:52+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/8a1d37678ce844947caf80389fd9d604a62e06ae39cbfa44e2e965eb00431f0f.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8a1d37678ce844947caf80389fd9d604a62e06ae39cbfa44e2e965eb00431f0f.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8a1d37678ce844947caf80389fd9d604a62e06ae39cbfa44e2e965eb00431f0f.txt"
+},
+{
 "sha256": "b07f5fa2d1442c322da37aad5bae168a08ffc1e7229ffb568633f827d0fdfbbe",
 "title": "무배당 현대 확정기여형 자산관리 퇴직연금보험 · 상품요약서 · 2026-09-28",
 "file_name": "3f4a2cb53bc55a25142d7f6a4796d311.pdf",
@@ -238780,6 +240690,38 @@
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/7a88b560200d5597e5406ebffa67fd30579ed15b31c0c356c37ebe945c2e6e74.txt",
 "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/7a88b560200d5597e5406ebffa67fd30579ed15b31c0c356c37ebe945c2e6e74.txt",
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/7a88b560200d5597e5406ebffa67fd30579ed15b31c0c356c37ebe945c2e6e74.txt"
+},
+{
+"sha256": "f4931dbb37bb81181136a243c4c201bbe3f2f3cc94fee648cda8b5e391719dca",
+"title": "무배당 현대 확정기여형 자산관리 퇴직연금보험 · 보험약관 · 2026-09-28",
+"file_name": "649e7a9082d0e7af17b5646894583428.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 34480,
+"truncated": false,
+"bytes": 271687,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-002",
+"insurer": "현대해상",
+"product_name": "무배당 현대 확정기여형 자산관리 퇴직연금보험",
+"product_code": "hyundai:2f5e85aa43a2",
+"product_group": "퇴직연금",
+"doc_kind": "policy_terms",
+"sale_start": "2026-09-28",
+"sale_end": null,
+"version_status": "판매중",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202609/649e7a9082d0e7af17b5646894583428.pdf",
+"source_system": "현대해상 상품공시",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f4931dbb37bb81181136a243c4c201bbe3f2f3cc94fee648cda8b5e391719dca.txt",
+"indexed_at": "2027-01-01T22:11:52+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/f4931dbb37bb81181136a243c4c201bbe3f2f3cc94fee648cda8b5e391719dca.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/f4931dbb37bb81181136a243c4c201bbe3f2f3cc94fee648cda8b5e391719dca.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/f4931dbb37bb81181136a243c4c201bbe3f2f3cc94fee648cda8b5e391719dca.txt"
 },
 {
 "sha256": "500ffd309520d22fff88e2c48c1850290475d79509b2c86c761ee3801471eb1b",
@@ -249688,6 +251630,38 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/bb7840c8b0c9e862a82192bdb0b4188e7e0a0a4e97255b16dd54b7f4823ba753.txt"
 },
 {
+"sha256": "d3b215a8da3f07f4cfff3113482fa001709ea0c72d206a30ac2684b883fc006c",
+"title": "무배당현대해상성공마스터재산종합보험(Hi2601)1종(금리고정형) · 보험약관 · 2026-01-01",
+"file_name": "20260114134742656.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 878319,
+"truncated": false,
+"bytes": 9455335,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-002",
+"insurer": "현대해상",
+"product_name": "무배당현대해상성공마스터재산종합보험(Hi2601)1종(금리고정형)",
+"product_code": "hyundai:592d3eb01f59",
+"product_group": "저축성보험",
+"doc_kind": "policy_terms",
+"sale_start": "2026-01-01",
+"sale_end": null,
+"version_status": "판매중",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260114134742656.pdf",
+"source_system": "현대해상 상품공시",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d3b215a8da3f07f4cfff3113482fa001709ea0c72d206a30ac2684b883fc006c.txt",
+"indexed_at": "2027-01-01T22:09:56+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/d3b215a8da3f07f4cfff3113482fa001709ea0c72d206a30ac2684b883fc006c.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d3b215a8da3f07f4cfff3113482fa001709ea0c72d206a30ac2684b883fc006c.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d3b215a8da3f07f4cfff3113482fa001709ea0c72d206a30ac2684b883fc006c.txt"
+},
+{
 "sha256": "9f8e8a33763efd374ab2dca46fc20bd78c526e69df1cb62f25e4c6a6b152ead8",
 "title": "무배당현대해상성공마스터재산종합보험(Hi2601)2종(금리연동형) · 상품요약서 · 2026-01-01",
 "file_name": "20260114140101998.pdf",
@@ -250784,6 +252758,38 @@
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/0f0f6e5ee54f591ee1d1b31465acc2aa37446063a65a182518b4c0be902add3f.txt",
 "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/0f0f6e5ee54f591ee1d1b31465acc2aa37446063a65a182518b4c0be902add3f.txt",
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/0f0f6e5ee54f591ee1d1b31465acc2aa37446063a65a182518b4c0be902add3f.txt"
+},
+{
+"sha256": "87e1fd59d993fbf35b8f78d5a52d3fbcaa3a2c4b45206166ad129907a89d37d0",
+"title": "무배당현대해상하이바이크운전자보험(Hi2601) · 보험약관 · 2026-01-01",
+"file_name": "20260109095143232.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 376241,
+"truncated": false,
+"bytes": 4716527,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-002",
+"insurer": "현대해상",
+"product_name": "무배당현대해상하이바이크운전자보험(Hi2601)",
+"product_code": "hyundai:25e6ed218f87",
+"product_group": "저축성보험",
+"doc_kind": "policy_terms",
+"sale_start": "2026-01-01",
+"sale_end": null,
+"version_status": "판매중",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/20260109095143232.pdf",
+"source_system": "현대해상 상품공시",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/87e1fd59d993fbf35b8f78d5a52d3fbcaa3a2c4b45206166ad129907a89d37d0.txt",
+"indexed_at": "2027-01-01T22:10:06+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/87e1fd59d993fbf35b8f78d5a52d3fbcaa3a2c4b45206166ad129907a89d37d0.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/87e1fd59d993fbf35b8f78d5a52d3fbcaa3a2c4b45206166ad129907a89d37d0.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/87e1fd59d993fbf35b8f78d5a52d3fbcaa3a2c4b45206166ad129907a89d37d0.txt"
 },
 {
 "sha256": "a26d3ef963d5e480e92a77614dcc5a1dc60ffbdc99be55538342c076f7c3e6f1",
@@ -252874,6 +254880,38 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d2474d0110626df6590557d870cebba677cfa25732ff8e3bf63aa163075c9dca.txt"
 },
 {
+"sha256": "e6ecc65dd93baa1d93c6a47e0d47445c8826e5e369a698c4dc0d483aedffe694",
+"title": "연금저축손해보험 현대해상노후웰스보험(Hi2601) · 보험약관 · 2026-01-01",
+"file_name": "135809d4f6daa4a3210f112e9fb7700f.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 272900,
+"truncated": false,
+"bytes": 3561434,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-002",
+"insurer": "현대해상",
+"product_name": "연금저축손해보험 현대해상노후웰스보험(Hi2601)",
+"product_code": "hyundai:0cf73432e4c1",
+"product_group": "저축성보험",
+"doc_kind": "policy_terms",
+"sale_start": "2026-01-01",
+"sale_end": null,
+"version_status": "판매중",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/135809d4f6daa4a3210f112e9fb7700f.pdf",
+"source_system": "현대해상 상품공시",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/e6ecc65dd93baa1d93c6a47e0d47445c8826e5e369a698c4dc0d483aedffe694.txt",
+"indexed_at": "2027-01-01T22:10:09+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/e6ecc65dd93baa1d93c6a47e0d47445c8826e5e369a698c4dc0d483aedffe694.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/e6ecc65dd93baa1d93c6a47e0d47445c8826e5e369a698c4dc0d483aedffe694.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/e6ecc65dd93baa1d93c6a47e0d47445c8826e5e369a698c4dc0d483aedffe694.txt"
+},
+{
 "sha256": "54e16346002a2a5a100b5867a8d59db06fa9affe016f02c9a95601f1ade400a7",
 "title": "연금저축손해보험 현대해상다이렉트연금보험(Hi1601) · 상품요약서 · 2016-07-04",
 "file_name": "d8afa86d-ec48-4d09-a416-7afb70fe301e.pdf",
@@ -253494,6 +255532,38 @@
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/bda0348001bda1cf19ec8b686752ccd20ab3ba13d34cb11c317001ac2715357a.txt"
 },
 {
+"sha256": "845bc25c069424df7d8fe41d25d013a0e74fd3a83e88da7efe5f9a3278fb1c85",
+"title": "연금저축손해보험현대해상다이렉트연금보험(Hi2601) · 보험약관 · 2026-01-01",
+"file_name": "79fe6147fe24b1747bc7e3177a7d2431.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 206115,
+"truncated": false,
+"bytes": 2899154,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-002",
+"insurer": "현대해상",
+"product_name": "연금저축손해보험현대해상다이렉트연금보험(Hi2601)",
+"product_code": "hyundai:e0e153101900",
+"product_group": "저축성보험",
+"doc_kind": "policy_terms",
+"sale_start": "2026-01-01",
+"sale_end": null,
+"version_status": "판매중",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202602/79fe6147fe24b1747bc7e3177a7d2431.pdf",
+"source_system": "현대해상 상품공시",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/845bc25c069424df7d8fe41d25d013a0e74fd3a83e88da7efe5f9a3278fb1c85.txt",
+"indexed_at": "2027-01-01T22:10:13+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/845bc25c069424df7d8fe41d25d013a0e74fd3a83e88da7efe5f9a3278fb1c85.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/845bc25c069424df7d8fe41d25d013a0e74fd3a83e88da7efe5f9a3278fb1c85.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/845bc25c069424df7d8fe41d25d013a0e74fd3a83e88da7efe5f9a3278fb1c85.txt"
+},
+{
 "sha256": "4bc49518839807719d93a1121f92d195a78d7e7664c3557287b1855013d6b637",
 "title": "연금저축손해보험현대해상다이렉트하이로연금보험(Hi2004) · 상품요약서 · 2020-04-01",
 "file_name": "ccad3faa-ff7e-4aa3-83df-961b8c0100a3.pdf",
@@ -253585,6 +255655,38 @@
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/376f6948e66b51c4f30bec8710d2e256fba639d6488a6c256589ca26e2893685.txt",
 "text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/376f6948e66b51c4f30bec8710d2e256fba639d6488a6c256589ca26e2893685.txt",
 "archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/376f6948e66b51c4f30bec8710d2e256fba639d6488a6c256589ca26e2893685.txt"
+},
+{
+"sha256": "d4263a2542140d047a986457d9a6249631b95ff2dd75fb35cb3b83ae592c8929",
+"title": "연금저축손해보험현대해상하이로연금보험(Hi2601) · 보험약관 · 2026-01-01",
+"file_name": "9b607b66ee5a51be8f4be0a4e38f5c08.pdf",
+"format": "pdf",
+"extractor": "pdf_text",
+"text_chars": 282894,
+"truncated": false,
+"bytes": 3259806,
+"low_value": false,
+"text_quality": null,
+"document_kinds": [
+"policy_terms"
+],
+"insurer_id": "insurer-002",
+"insurer": "현대해상",
+"product_name": "연금저축손해보험현대해상하이로연금보험(Hi2601)",
+"product_code": "hyundai:107cfe58aff4",
+"product_group": "저축성보험",
+"doc_kind": "policy_terms",
+"sale_start": "2026-01-01",
+"sale_end": null,
+"version_status": "판매중",
+"source_url": "https://www.hi.co.kr/FileActionServlet/preview/0/data/202601/9b607b66ee5a51be8f4be0a4e38f5c08.pdf",
+"source_system": "현대해상 상품공시",
+"text_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d4263a2542140d047a986457d9a6249631b95ff2dd75fb35cb3b83ae592c8929.txt",
+"indexed_at": "2027-01-01T22:10:22+00:00",
+"origin": "daily-harvest",
+"text_path": "insu/document_text/d4263a2542140d047a986457d9a6249631b95ff2dd75fb35cb3b83ae592c8929.txt",
+"archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/d4263a2542140d047a986457d9a6249631b95ff2dd75fb35cb3b83ae592c8929.txt",
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/d4263a2542140d047a986457d9a6249631b95ff2dd75fb35cb3b83ae592c8929.txt"
 },
 {
 "sha256": "9d839232fa1b0004fae37c20a2d715725297ef29d6767566c64fcddf4cb78262",
@@ -256145,8 +258247,8 @@
 "file_name": "d7218f90c80af020d541759cd5da9d86.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 286109,
+"truncated": false,
 "bytes": 3815211,
 "low_value": false,
 "document_kinds": [
@@ -256168,7 +258270,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/a46e92f9522533ecb9823a11da8f0206019cf0c718668f300aeb56b4632e5660.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/a46e92f9522533ecb9823a11da8f0206019cf0c718668f300aeb56b4632e5660.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a46e92f9522533ecb9823a11da8f0206019cf0c718668f300aeb56b4632e5660.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/a46e92f9522533ecb9823a11da8f0206019cf0c718668f300aeb56b4632e5660.txt",
+"reextracted_at": "2027-01-01T22:36:56+00:00"
 },
 {
 "sha256": "18f65bdefff33771c861e6adcd6f08b9774e3a6f210160c2ec0e41a0c9236d76",
@@ -256238,8 +258341,8 @@
 "file_name": "bdf98792213a46343fa3b6cd66d05f1d.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 287213,
+"truncated": false,
 "bytes": 3825729,
 "low_value": false,
 "document_kinds": [
@@ -256261,7 +258364,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/973428883b7f83eb160bd95aaf6abbb013abb14af53183f8a3b37e534bfc00ab.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/973428883b7f83eb160bd95aaf6abbb013abb14af53183f8a3b37e534bfc00ab.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/973428883b7f83eb160bd95aaf6abbb013abb14af53183f8a3b37e534bfc00ab.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/973428883b7f83eb160bd95aaf6abbb013abb14af53183f8a3b37e534bfc00ab.txt",
+"reextracted_at": "2027-01-01T22:36:57+00:00"
 },
 {
 "sha256": "dace42e9eea211ce4f36d6f764a45eff29bfffa311b5a9c320f40f955ea34fb0",
@@ -256766,8 +258870,8 @@
 "file_name": "a004a646fca818fd23b1979f372b2e87.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 307313,
+"truncated": false,
 "bytes": 3428288,
 "low_value": false,
 "document_kinds": [
@@ -256789,7 +258893,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/51d7c0d05000ce76b2ee2d215ab8dceafffd9ea86f5288ce0619c521d57bb552.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/51d7c0d05000ce76b2ee2d215ab8dceafffd9ea86f5288ce0619c521d57bb552.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/51d7c0d05000ce76b2ee2d215ab8dceafffd9ea86f5288ce0619c521d57bb552.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/51d7c0d05000ce76b2ee2d215ab8dceafffd9ea86f5288ce0619c521d57bb552.txt",
+"reextracted_at": "2027-01-01T22:36:59+00:00"
 },
 {
 "sha256": "abca5140417c3ef942372de016a8401f9ae6f9ab212469b97c68ee9a86e73b62",
@@ -257325,8 +259430,8 @@
 "file_name": "e72a6ae444f1324173b833b78d06af78.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 265953,
+"truncated": false,
 "bytes": 3635234,
 "low_value": false,
 "document_kinds": [
@@ -257348,7 +259453,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/53bdab9008cfe902aacf5014da2ff33b701404d552c9daa7b5b82504289f821b.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/53bdab9008cfe902aacf5014da2ff33b701404d552c9daa7b5b82504289f821b.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/53bdab9008cfe902aacf5014da2ff33b701404d552c9daa7b5b82504289f821b.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/53bdab9008cfe902aacf5014da2ff33b701404d552c9daa7b5b82504289f821b.txt",
+"reextracted_at": "2027-01-01T22:37:08+00:00"
 },
 {
 "sha256": "725fcce6a4c9ca354f16910599ccfa8caa6d1b5b698b9be1f40ca65374de6c8b",
@@ -257450,8 +259556,8 @@
 "file_name": "4071646a094607ff42246102501370ad.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 253558,
+"truncated": false,
 "bytes": 3482235,
 "low_value": false,
 "document_kinds": [
@@ -257473,7 +259579,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/8d48193f93e256ea5bdacf83a58f2ca8e90cf4b57fa03c1b0723e1a6c80fa9a3.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/8d48193f93e256ea5bdacf83a58f2ca8e90cf4b57fa03c1b0723e1a6c80fa9a3.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8d48193f93e256ea5bdacf83a58f2ca8e90cf4b57fa03c1b0723e1a6c80fa9a3.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/8d48193f93e256ea5bdacf83a58f2ca8e90cf4b57fa03c1b0723e1a6c80fa9a3.txt",
+"reextracted_at": "2027-01-01T22:37:16+00:00"
 },
 {
 "sha256": "98908648322bd4cce5711bcbb52301e7a7fc3376c48482d15cb2fe8e76ddfda6",
@@ -257543,8 +259650,8 @@
 "file_name": "526899a70cfde4e7c319a919b5961449.pdf",
 "format": "pdf",
 "extractor": "pdf_text",
-"text_chars": 150000,
-"truncated": true,
+"text_chars": 253191,
+"truncated": false,
 "bytes": 3471124,
 "low_value": false,
 "document_kinds": [
@@ -257566,7 +259673,8 @@
 "origin": "daily-harvest",
 "text_path": "insu/document_text/e575afba82fc1c2b36c698b96c5b9e5a257bad2919b8fc4e18a120df3f89e0a2.txt",
 "archive_raw_url": "https://pub-20fe4e60828440bda576eb7483739b9a.r2.dev/archive/document_text/e575afba82fc1c2b36c698b96c5b9e5a257bad2919b8fc4e18a120df3f89e0a2.txt",
-"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/e575afba82fc1c2b36c698b96c5b9e5a257bad2919b8fc4e18a120df3f89e0a2.txt"
+"archive_legacy_url": "https://raw.githubusercontent.com/pyw31337/insu/insu-archive/insu/document_text/e575afba82fc1c2b36c698b96c5b9e5a257bad2919b8fc4e18a120df3f89e0a2.txt",
+"reextracted_at": "2027-01-01T22:37:24+00:00"
 },
 {
 "sha256": "dc0f1fada0b3cd185274b8cc1b536ef83dd8f0d1dcbe93d178065f5be7d6bc28",
