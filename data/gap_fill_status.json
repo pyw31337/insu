@@ -1,6 +1,6 @@
 {
   "schema": "insu.gap_fill_status.v1",
-  "updated_at": "2027-01-01T08:59:51+09:00",
+  "updated_at": "2027-01-02T09:26:52+09:00",
   "queue_source": "https://pyw31337.github.io/lets-sdk/data/gap-queue/by-owner/insu.json",
   "counts": {
     "total_in_queue": 12,
@@ -14,7 +14,7 @@
       "collector": "fss_live_collector",
       "exit_code": 0,
       "ok": true,
-      "tail": "[keep] 문서 색인 10619건 유지 (원격 0건)\n[OK] FSS notices=320, providers=33, docs=10619, law_prec=33, law_bills=40"
+      "tail": "[keep] 문서 색인 10683건 유지 (원격 0건)\n[OK] FSS notices=320, providers=33, docs=10683, law_prec=33, law_bills=40"
     }
   ],
   "newly_resolved": [],
